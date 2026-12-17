@@ -22,7 +22,7 @@
   "private": true,
   "type": "module",
   "overrides": {
-    "@hackclub/tokens": "2.0.0"
+    "@hackclub/tokens": "$@hackclub/tokens"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.3",
