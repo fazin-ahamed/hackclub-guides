@@ -21,14 +21,14 @@ export type GuideCard = {
 
 const YEAR = 365 * 24 * 60 * 60 * 1000;
 
-// "45 minutes", "2 hours", "2-3 hours", "1 hour 30 minutes", "half an hour" -> minutes, for sorting.
+// "45 minutes", "2 hours", "2-3 hours", "1 hour 30 minutes", "1h30m", "half an hour" -> minutes, for sorting.
 // A range counts as its lower end.
 export function toMinutes(time?: string) {
   if (!time) return 9999;
   const t = time.toLowerCase().replace(/half an hour/g, '30 minutes').replace(/\ban hour\b/g, '1 hour');
   let total = 0;
   let found = false;
-  for (const m of t.matchAll(/(\d+(?:\.\d+)?)(?:\s*(?:-|to)\s*\d+(?:\.\d+)?)?\s*(hours?|hrs?|h|minutes?|mins?|m)\b/g)) {
+  for (const m of t.matchAll(/(\d+(?:\.\d+)?)(?:\s*(?:-|to)\s*\d+(?:\.\d+)?)?\s*(hours?|hrs?|h|minutes?|mins?|m)(?![a-z])/g)) {
     found = true;
     total += m[2].startsWith('h') ? parseFloat(m[1]) * 60 : parseFloat(m[1]);
   }
@@ -55,6 +55,7 @@ export async function getGuides(): Promise<GuideCard[]> {
       problems.push(`${where}: ysws "${g.ysws}" is not a program. Use one of: ${[...programs.keys()].join(', ')}`);
     if (g.type === 'link') {
       if (!g.url) problems.push(`${where}: a guide with type: link needs a url`);
+      else if (!isWebUrl(g.url)) problems.push(`${where}: url must start with https:// or http://`);
       continue;
     }
     if (!g.difficulty) problems.push(`${where}: add difficulty (beginner, intermediate or advanced)`);
@@ -64,16 +65,21 @@ export async function getGuides(): Promise<GuideCard[]> {
   if (problems.length) throw new Error(`Some guides need fixing:\n  ${problems.join('\n  ')}`);
 
   // "hardware" and "Hardware" are one topic: keep the first spelling seen.
-  const spelling = new Map<string, string>();
-  const tidy = (xs: string[]) => [
-    ...new Set(
-      xs.map((x) => {
-        const k = x.trim().toLowerCase();
-        if (!spelling.has(k)) spelling.set(k, x.trim());
-        return spelling.get(k)!;
-      }),
-    ),
-  ];
+  // Topics and languages keep separate spellings, so one list can't rename the other.
+  const tidier = () => {
+    const spelling = new Map<string, string>();
+    return (xs: string[]) => [
+      ...new Set(
+        xs.map((x) => {
+          const k = x.trim().toLowerCase();
+          if (!spelling.has(k)) spelling.set(k, x.trim());
+          return spelling.get(k)!;
+        }),
+      ),
+    ];
+  };
+  const tidyTopic = tidier();
+  const tidyLanguage = tidier();
 
   return guides
     .map((d) => ({
@@ -84,8 +90,8 @@ export async function getGuides(): Promise<GuideCard[]> {
       author: d.data.author,
       ysws: d.data.ysws,
       yswsName: d.data.ysws ? programs.get(d.data.ysws) ?? d.data.ysws : undefined,
-      topics: tidy(d.data.topics),
-      languages: tidy(d.data.languages),
+      topics: tidyTopic(d.data.topics),
+      languages: tidyLanguage(d.data.languages),
       difficulty: d.data.difficulty,
       time: d.data.time,
       minutes: toMinutes(d.data.time),
@@ -93,7 +99,7 @@ export async function getGuides(): Promise<GuideCard[]> {
       outdated: d.data.last_checked ? Date.now() - d.data.last_checked.getTime() > YEAR : true,
       // A local thumbnail only works after the upload script swaps in its CDN link.
       thumbnail: isWebUrl(d.data.thumbnail) ? d.data.thumbnail : undefined,
-      href: d.data.type === 'link' ? d.data.url : undefined,
+      href: d.data.type === 'link' && isWebUrl(d.data.url) ? d.data.url : undefined,
     }))
     .sort((a, b) => a.title.localeCompare(b.title));
 }

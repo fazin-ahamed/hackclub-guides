@@ -160,10 +160,20 @@ for (const item of todo) {
   b.push(item);
 }
 const failures = [];
+// If the CDN refuses (quota full) or the network drops, stop calling it but keep going below,
+// so links and the manifest are still saved for everything that did upload.
+let stopped = null;
+const call = async (...a) => {
+  try { return await api(...a); }
+  catch (e) { stopped = e.message; failures.push(`stopped early: ${e.message}`); return null; }
+};
 for (const [n, chunk] of batches.entries()) {
+  if (stopped) break;
   const form = new FormData();
   for (const [abs, info] of chunk) form.append("files[]", new Blob([await readFile(abs)]), info.name);
-  const { status, data } = await api("POST", "/uploads", form);
+  const res = await call("POST", "/uploads", form);
+  if (!res) break;
+  const { status, data } = res;
   const byName = new Map();
   for (const up of data.uploads ?? []) {
     if (!byName.has(up.filename)) byName.set(up.filename, []);
@@ -182,7 +192,10 @@ for (const [n, chunk] of batches.entries()) {
 // Copy external images
 for (const u of remote.keys()) {
   if (manifest[u]) { urlFor.set(u, manifest[u]); continue; }
-  const { status, data } = await api("POST", "/upload_from_url", JSON.stringify({ url: sourceUrl(u) }), { "Content-Type": "application/json" });
+  if (stopped) continue;
+  const res = await call("POST", "/upload_from_url", JSON.stringify({ url: sourceUrl(u) }), { "Content-Type": "application/json" });
+  if (!res) continue;
+  const { status, data } = res;
   if (data.url) { urlFor.set(u, data.url); manifest[u] = data.url; console.log(`  copied ${u} -> ${data.url}`); }
   else failures.push(`${u}: ${status} ${data.code ?? ""} ${data.message ?? ""}`);
 }

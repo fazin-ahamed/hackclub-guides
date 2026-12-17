@@ -13,7 +13,6 @@ export default defineConfig({
     starlight({
       title: 'Hack Club Guides',
       description: 'Every Hack Club guide, workshop, jam and YSWS guide in one place.',
-      logo: { src: './assets/icon.svg', alt: 'Hack Club Guides' },
       favicon: '/favicon.svg',
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/fazin-ahamed/hackclub-guides' },
@@ -29,6 +28,7 @@ export default defineConfig({
       components: {
         Sidebar: './src/overrides/Sidebar.astro',
         PageTitle: './src/overrides/PageTitle.astro',
+        SiteTitle: './src/overrides/SiteTitle.astro',
       },
       sidebar: [
         {

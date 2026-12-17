@@ -71,6 +71,19 @@
     return [...list].sort(order[sort] ?? order.az);
   });
 
+  // Arrow keys move between levels, like any radio group; Tab enters and leaves the group once.
+  const levelOptions = ['', ...levels];
+  const levelKeys = (e: KeyboardEvent) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    const jump = e.key === 'Home' ? 0 : e.key === 'End' ? levelOptions.length - 1 : undefined;
+    if (step === undefined && jump === undefined) return;
+    e.preventDefault();
+    const i = jump ?? (levelOptions.indexOf(level) + step! + levelOptions.length) % levelOptions.length;
+    level = levelOptions[i];
+    const group = e.currentTarget as HTMLElement;
+    queueMicrotask(() => (group.querySelectorAll('button')[i] as HTMLButtonElement)?.focus());
+  };
+
   const reset = () => { q = ''; topic = ''; language = ''; level = ''; if (!fixedYsws) ysws = ''; sort = 'az'; hideOutdated = false; };
 </script>
 
@@ -81,9 +94,16 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 4 11.6l4.4 4.4 1.4-1.4-4.4-4.4A6.5 6.5 0 0 0 10.5 4Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z" /></svg>
       <input type="search" placeholder="Search {guides.length} guides" bind:value={q} />
     </label>
-    <div class="segmented" role="radiogroup" aria-label="Skill level">
-      {#each ['', ...levels] as l}
-        <button type="button" role="radio" aria-checked={level === l} class:on={level === l} onclick={() => (level = l)}>
+    <div class="segmented" role="radiogroup" aria-label="Skill level" tabindex="-1" onkeydown={levelKeys}>
+      {#each levelOptions as l}
+        <button
+          type="button"
+          role="radio"
+          aria-checked={level === l}
+          tabindex={level === l ? 0 : -1}
+          class:on={level === l}
+          onclick={() => (level = l)}
+        >
           {l ? l[0].toUpperCase() + l.slice(1) : 'Any level'}
         </button>
       {/each}

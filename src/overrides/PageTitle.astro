@@ -6,13 +6,29 @@ import { getEntry } from 'astro:content';
 const { entry } = Astro.locals.starlightRoute;
 const d = entry.data;
 const isGuide = entry.id.startsWith('guides/');
+const isHome = entry.id === '' || entry.id === 'index';
 const program = d.ysws ? await getEntry('docs', `ysws/${d.ysws}`) : undefined;
 const checked = d.last_checked;
 const outdated = !checked || Date.now() - checked.getTime() > 365 * 24 * 60 * 60 * 1000;
 const fmt = (x: Date) => x.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
 
-<Default />
+{
+  isHome ? (
+    <div class="home-head not-content">
+      <h1 id="_top">
+        Learn to build <span class="accent">anything</span>
+      </h1>
+      <p>Guides, workshops and jams from Hack Club and every YSWS program. Pick your level, pick a topic, start building.</p>
+      <div class="actions">
+        <a class="btn primary" href="/contribute/">Write a guide</a>
+        <a class="btn" href="https://hackclub.com/slack">Ask in Slack</a>
+      </div>
+    </div>
+  ) : (
+    <Default />
+  )
+}
 {
   isGuide && (
     <div class="guide-meta not-content">
@@ -33,6 +49,19 @@ const fmt = (x: Date) => x.toLocaleDateString('en-US', { month: 'short', year: '
 }
 
 <style>
+  .home-head { display: grid; gap: 0.75rem; padding-bottom: 0.5rem; }
+  .home-head h1 { font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.1; letter-spacing: -0.02em; color: var(--g-ink); margin: 0; }
+  .home-head .accent { color: var(--hc-red); }
+  .home-head p { color: var(--g-muted); font-size: 1.05rem; max-width: 38rem; margin: 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.375rem; }
+  .btn {
+    display: inline-flex; align-items: center; height: 2.25rem; padding: 0 0.95rem;
+    border-radius: var(--g-r-control); background: var(--g-fill); color: var(--g-ink);
+    font-weight: 600; font-size: 0.9rem; text-decoration: none; transition: background 0.12s ease;
+  }
+  .btn:hover { background: var(--g-fill-strong); }
+  .btn.primary { background: var(--hc-red); color: #fff; }
+  .btn.primary:hover { background: var(--hc-red-dark, var(--hc-red)); }
   .guide-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-top: 0.9rem; font-size: 0.85rem; }
   .pill { padding: 0.2rem 0.6rem; border-radius: 0.45rem; background: var(--g-fill); color: var(--sl-color-gray-2); font-weight: 600; text-transform: capitalize; text-decoration: none; }
   .level-beginner { background: color-mix(in srgb, var(--hc-green) 14%, transparent); color: var(--level-green); }

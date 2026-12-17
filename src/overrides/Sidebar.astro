@@ -2,7 +2,10 @@
 // Starlight's sidebar with a filter box on top, like Hack Club Orchard's docs.
 // Press "/" anywhere to jump to it.
 import Default from '@astrojs/starlight/components/Sidebar.astro';
+import SiteTitle from './SiteTitle.astro';
 ---
+
+<div class="panel-brand"><SiteTitle /></div>
 
 <div class="filter">
   <input
@@ -54,6 +57,11 @@ import Default from '@astrojs/starlight/components/Sidebar.astro';
 </script>
 
 <style>
+  /* On wide screens the logo sits at the top of the sidebar panel, like Orchard's docs. */
+  .panel-brand { display: none; }
+  @media (min-width: 50rem) {
+    .panel-brand { display: block; padding: 0.375rem 0.25rem 1.125rem; }
+  }
   .no-match { font-size: 0.85rem; color: var(--g-muted); padding: 0 0.6rem; }
   .filter { position: relative; margin-bottom: 1rem; }
   input {
