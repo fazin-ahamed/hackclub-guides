@@ -1,42 +1,38 @@
 /*
- * Hack Club Guides: a maker's notebook.
+ * Hack Club Guides.
  *
  * Built on Hack Club's own design system (@hackclub/tokens and @hackclub/css-base, from
- * design.hackclub.com): Zarathustra for headings, Phantom Sans for everything else, the brand
- * palette and pill buttons. The notebook part is this site's own twist: dotted paper, index
- * cards with a strip of tape, a red margin rule beside each guide and handwritten notes in
- * Caveat (the hand font hackclub.com uses for its annotations). No gradients.
- * Layout follows Orchard's docs: a floating sidebar panel with the logo on top.
- * Written for this repo; nothing here is copied from Orchard or hackclub.com.
+ * design.hackclub.com): Phantom Sans, the brand red, pill buttons, rounded photo cards.
+ * Layout follows the guide sites Hack Club already runs:
+ *   - home: a plain hero, search and filters, then picture cards grouped by topic (workshops, jams)
+ *   - guide pages: a sidebar on the left, the guide in the middle, "On this page" on the right
+ * No gradients and no decoration: the guides' own pictures carry the page.
+ * Written for this repo; nothing here is copied from hackclub.com, Orchard or the workshops site.
  */
 
 :root {
   --sl-font: var(--hc-font-sans);
   --sl-font-mono: var(--hc-font-mono);
-  --g-font-display: var(--hc-font-display);
-  --g-font-hand: 'Caveat', 'Comic Sans MS', cursive;
-  --sl-text-h1: clamp(2.25rem, 4vw, 3rem);
+  --sl-text-h1: clamp(2rem, 4.5vw, 2.75rem);
   --sl-nav-height: 3.75rem;
-  --sl-sidebar-width: 18rem;
+  --sl-sidebar-width: 17.5rem;
   --sl-content-width: 46rem;
 
-  /* dark (Starlight's default): ink paper, cream text */
+  /* dark */
   --g-canvas: var(--hc-ink);
-  --g-paper: #1f1f27;
-  --g-paper-hover: #262630;
+  --g-paper: #222129;
+  --g-sunken: #1e1d24;
   --g-ink: var(--hc-cream);
-  --g-muted: rgba(255, 246, 235, 0.62);
-  --g-rule: rgba(255, 246, 235, 0.09);
+  --g-soft: rgba(255, 246, 235, 0.78);
+  --g-muted: rgba(255, 246, 235, 0.6);
+  --g-rule: rgba(255, 246, 235, 0.08);
+  --g-rule-strong: rgba(255, 246, 235, 0.16);
   --g-fill: rgba(255, 246, 235, 0.06);
-  --g-fill-strong: rgba(255, 246, 235, 0.11);
-  --g-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='1.5' cy='1.5' r='1.1' fill='%23fff6eb' fill-opacity='.08'/%3E%3C/svg%3E");
   --g-red-text: var(--hc-red-light);
-  --g-margin-rule: rgba(255, 92, 114, 0.35);
-  --g-marker: rgba(241, 196, 15, 0.22);
-  --g-shadow: 0 1px 0 rgba(255, 246, 235, 0.04) inset, 0 2px 14px rgba(0, 0, 0, 0.45);
-  --g-shadow-lift: 0 1px 0 rgba(255, 246, 235, 0.05) inset, 0 14px 30px rgba(0, 0, 0, 0.55);
-  --g-r-card: var(--hc-radius-photo, 10px);
-  --g-r-panel: 1.125rem;
+  --g-warn: #ffb35c;
+  --g-start-bg: #24161b;
+  --g-card-shadow: 0 0 0 1px rgba(255, 246, 235, 0.06), 0 2px 10px rgba(0, 0, 0, 0.35);
+  --g-card-shadow-hover: 0 0 0 1px rgba(255, 246, 235, 0.1), 0 12px 28px rgba(0, 0, 0, 0.5);
 
   --sl-color-accent-low: rgba(236, 55, 80, 0.16);
   --sl-color-accent: var(--hc-red);
@@ -48,66 +44,59 @@
   --sl-color-gray-3: #a49d96;
   --sl-color-gray-4: #6d6862;
   --sl-color-gray-5: #3d3a40;
-  --sl-color-gray-6: #26262f;
+  --sl-color-gray-6: #26252d;
   --sl-color-black: var(--g-canvas);
   --sl-color-bg: var(--g-canvas);
   --sl-color-bg-nav: var(--g-canvas);
-  --sl-color-bg-sidebar: var(--g-paper);
+  --sl-color-bg-sidebar: var(--g-canvas);
   --sl-color-hairline-light: var(--g-rule);
   --sl-color-hairline: var(--g-rule);
   --sl-color-hairline-shade: var(--g-rule);
 }
 
 :root[data-theme='light'] {
-  --g-canvas: #fdf8f2;
+  --g-canvas: var(--hc-paper);
   --g-paper: var(--hc-paper);
-  --g-paper-hover: #fffdfa;
+  --g-sunken: #f4f5f8;
   --g-ink: var(--hc-ink);
-  --g-muted: rgba(23, 23, 29, 0.66);
-  --g-rule: rgba(23, 23, 29, 0.1);
+  --g-soft: rgba(23, 23, 29, 0.78);
+  --g-muted: rgba(23, 23, 29, 0.6);
+  --g-rule: rgba(23, 23, 29, 0.09);
+  --g-rule-strong: rgba(23, 23, 29, 0.16);
   --g-fill: rgba(23, 23, 29, 0.05);
-  --g-fill-strong: rgba(23, 23, 29, 0.09);
-  --g-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='1.5' cy='1.5' r='1.1' fill='%2317171d' fill-opacity='.11'/%3E%3C/svg%3E");
   --g-red-text: var(--hc-red-dark);
-  --g-margin-rule: rgba(236, 55, 80, 0.32);
-  --g-marker: rgba(241, 196, 15, 0.4);
-  --g-shadow: 0 0 0 1px rgba(91, 52, 18, 0.06), 0 2px 12px rgba(91, 52, 18, 0.09);
-  --g-shadow-lift: 0 0 0 1px rgba(91, 52, 18, 0.08), 0 16px 32px rgba(91, 52, 18, 0.14);
+  --g-warn: #b45309;
+  --g-start-bg: #fff0f2;
+  --g-card-shadow: 0 0 0 1px rgba(23, 23, 29, 0.07), 0 2px 8px rgba(23, 23, 29, 0.06);
+  --g-card-shadow-hover: 0 0 0 1px rgba(23, 23, 29, 0.08), 0 14px 30px rgba(23, 23, 29, 0.12);
 
   --sl-color-accent-high: var(--hc-red-dark);
   --sl-color-gray-1: #2b2a30;
   --sl-color-gray-2: #3f3d44;
   --sl-color-gray-3: #6b6670;
   --sl-color-gray-4: #9a948f;
-  --sl-color-gray-5: #ddd5cb;
-  --sl-color-gray-6: #f3ece3;
-  --sl-color-gray-7: #faf5ee;
+  --sl-color-gray-5: #e2e4ea;
+  --sl-color-gray-6: #f4f5f8;
+  --sl-color-gray-7: #fafbfc;
 }
 
-/* Dotted notebook paper behind everything */
 html,
-body { background-color: var(--g-canvas); }
-body { background-image: var(--g-dots); background-attachment: fixed; }
-header.header,
-.main-frame,
-.page { background: transparent; }
-
-::selection { background: var(--g-marker); color: inherit; }
+body { background: var(--g-canvas); }
+::selection { background: color-mix(in srgb, var(--hc-red) 25%, transparent); }
 :focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
 
-/* Type: Zarathustra headings, Phantom Sans text */
-.sl-markdown-content :is(h1, h2, h3):not(:where(.not-content *)),
+/* Type: Phantom Sans everywhere, bold headings */
+.sl-markdown-content :is(h1, h2, h3, h4):not(:where(.not-content *)),
 h1#_top {
-  font-family: var(--g-font-display);
-  font-weight: 400;
-  letter-spacing: 0;
-  line-height: 1.08;
+  font-family: var(--hc-font-sans);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
   text-wrap: balance;
+  color: var(--g-ink);
 }
-h1#_top { font-size: var(--sl-text-h1); }
-.sl-markdown-content h2:not(:where(.not-content *)) { font-size: 2rem; margin-top: 2.5rem; }
-.sl-markdown-content h3:not(:where(.not-content *)) { font-size: 1.45rem; }
-.sl-markdown-content h4:not(:where(.not-content *)) { font-weight: 700; }
+.sl-markdown-content h2:not(:where(.not-content *)) { font-size: 1.75rem; margin-top: 2.75rem; }
+.sl-markdown-content h3:not(:where(.not-content *)) { font-size: 1.3rem; }
 .sl-markdown-content { font-size: 1.0625rem; line-height: 1.7; }
 .sl-markdown-content :is(p, li):not(:where(.not-content *)) { text-wrap: pretty; }
 .sl-markdown-content a:not(:where(.not-content *)) {
@@ -117,104 +106,66 @@ h1#_top { font-size: var(--sl-text-h1); }
   text-underline-offset: 0.22em;
 }
 .sl-markdown-content a:hover:not(:where(.not-content *)) { text-decoration-color: currentColor; }
-.sl-markdown-content mark { background: var(--g-marker); color: inherit; padding: 0 0.15em; border-radius: 0.15em; }
+.sl-markdown-content img:not(:where(.not-content *)) { border-radius: var(--hc-radius-lg); }
 
-/* Each guide gets a red margin rule, like a page in a school notebook */
-@media (min-width: 72rem) {
-  .main-pane .content-panel .sl-container { position: relative; }
-  .main-pane .content-panel .sl-container::before {
-    content: '';
-    position: absolute;
-    inset-block: -1.5rem;
-    inset-inline-start: -1.75rem;
-    border-inline-start: 2px solid var(--g-margin-rule);
-    pointer-events: none;
-  }
-  :root:has(.home-head) .main-pane .content-panel .sl-container::before { content: none; }
-}
-
-/* Header: transparent over the paper, search as a pill */
-header.header { border-bottom: 0; }
-@media (min-width: 50rem) {
-  header.header .title-wrapper { display: none; }
-  header.header .header { display: flex; justify-content: space-between; }
-  header.header .header > div:has(site-search) { flex: 0 1 24rem; }
-  header.header site-search { display: block; width: 100%; }
-  header.header site-search button[data-open-modal] { width: 100%; max-width: none; justify-content: flex-start; }
-  header.header site-search button[data-open-modal] kbd { margin-inline-start: auto; }
-}
+/* Header */
+header.header { border-bottom: 1px solid var(--g-rule); background: var(--g-canvas); }
 site-search button[data-open-modal] {
   height: 2.375rem;
-  border: 0;
+  border: 1.5px solid var(--g-rule-strong);
   border-radius: 999px;
   background: var(--g-paper);
-  box-shadow: var(--g-shadow);
   color: var(--g-muted);
   padding-inline: 1rem;
 }
-site-search button[data-open-modal]:hover { color: var(--g-ink); box-shadow: var(--g-shadow-lift); }
+site-search button[data-open-modal]:hover { color: var(--g-ink); border-color: var(--g-muted); }
 site-search button[data-open-modal] kbd { background: var(--g-fill); border: 0; border-radius: 999px; padding-inline: 0.5rem; }
-site-search dialog { border: 0; border-radius: var(--g-r-panel); box-shadow: var(--g-shadow-lift); }
+site-search dialog { border: 0; border-radius: var(--hc-radius-card); }
 
-/* The library home has no "On this page" column, so its cards get the full middle. */
-:root:has(.home-head) { --sl-content-width: 76rem; }
-:root:has(.home-head) .content-panel:has(.home-head) { padding-bottom: 0.5rem; }
-:root:has(.home-head) .content-panel + .content-panel { border-top: 0; padding-top: 0.25rem; }
-
-/* Sidebar: a floating paper panel on wide screens */
-.sidebar-pane { background: var(--g-paper); border: 0; scrollbar-width: thin; }
-.sidebar-content { padding: 0.875rem 0.75rem 1.5rem; }
+/* Pages with a sidebar: the brand sits in the sidebar, so the header only holds search and links. */
 @media (min-width: 50rem) {
-  header.header {
-    inset-inline: var(--sl-sidebar-width) 0;
-    width: auto;
-    padding-inline-start: 1rem;
-  }
-  .sidebar-pane {
-    inset-block: 0.75rem;
-    inset-inline-start: 0.75rem;
-    width: calc(var(--sl-sidebar-width) - 1.5rem);
-    height: auto;
-    border-radius: var(--g-r-panel);
-    box-shadow: var(--g-shadow);
-  }
-  .sidebar-pane::before { content: none; }
+  [data-has-sidebar] header.header .title-wrapper { display: none; }
+  [data-has-sidebar] header.header { inset-inline: var(--sl-sidebar-width) 0; width: auto; padding-inline-start: 1.5rem; }
+  [data-has-sidebar] header.header .header { display: flex; justify-content: space-between; }
+  [data-has-sidebar] header.header .header > div:has(site-search) { flex: 0 1 24rem; }
+  [data-has-sidebar] header.header site-search { display: block; width: 100%; }
+  [data-has-sidebar] header.header site-search button[data-open-modal] { width: 100%; max-width: none; justify-content: flex-start; }
+  [data-has-sidebar] header.header site-search button[data-open-modal] kbd { margin-inline-start: auto; }
+  [data-has-sidebar] .sidebar-pane { inset-block-start: 0; border-inline-end: 1px solid var(--g-rule); }
 }
-.right-sidebar { border-inline-start: 0; }
-.right-sidebar-panel { padding-top: 1.5rem; }
 
-/* Sections are labelled by hand; topics inside them are small and quiet */
+/* The home page has no sidebar: a wide middle for the card grid. */
+:root:not([data-has-sidebar]) { --sl-content-width: 72rem; }
+:root:not([data-has-sidebar]) .content-panel { border-top: 0; }
+:root:not([data-has-sidebar]) .content-panel + .content-panel { padding-top: 0; }
+
+/* Sidebar */
+.sidebar-pane { background: var(--g-canvas); scrollbar-width: thin; }
+.sidebar-content { padding: 0.875rem 0.75rem 1.5rem; }
 nav.sidebar ul.top-level > li > details > summary .group-label span,
 nav.sidebar ul.top-level > li > .group-label .large {
-  font-family: var(--g-font-hand);
-  font-size: 1.3rem;
-  font-weight: 500;
-  line-height: 1;
-  color: var(--g-red-text);
-}
-nav.sidebar ul ul summary .group-label span {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--g-muted);
 }
-nav.sidebar ul.top-level > li + li { margin-top: 1rem; }
+nav.sidebar ul ul summary .group-label span { font-size: 0.9rem; font-weight: 700; color: var(--g-ink); }
+nav.sidebar ul.top-level > li + li { margin-top: 1.25rem; }
 nav.sidebar summary { padding-block: 0.2rem; }
 nav.sidebar a {
-  border-radius: 0.375rem;
+  border-radius: var(--hc-radius-sm);
   padding: 0.3rem 0.6rem;
-  color: var(--sl-color-gray-2);
+  color: var(--g-soft);
   font-size: 0.925rem;
 }
 nav.sidebar .large { font-size: 0.925rem; }
 nav.sidebar a:hover { background: var(--g-fill); color: var(--g-ink); }
-/* The open page is marked like a highlighter on paper */
 nav.sidebar a[aria-current='page'],
 nav.sidebar a[aria-current='page']:hover {
-  background: var(--g-marker);
-  color: var(--g-ink);
-  font-weight: 600;
+  background: color-mix(in srgb, var(--hc-red) 12%, transparent);
+  color: var(--g-red-text);
+  font-weight: 700;
 }
 /* Program status: a small dot, green while it runs */
 nav.sidebar a[data-status] { display: flex; align-items: center; gap: 0.5rem; }
@@ -224,86 +175,67 @@ nav.sidebar a[data-status]::before {
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 50%;
-  background: var(--sl-color-gray-4);
+  background: var(--hc-gray);
 }
 nav.sidebar a[data-status='running']::before { background: var(--hc-green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--hc-green) 22%, transparent); }
 nav.sidebar ul ul li { border-inline-start: 0 !important; margin-inline-start: 0 !important; padding-inline-start: 0 !important; }
 nav.sidebar ul ul a { padding-inline-start: 0.6rem; }
 nav.sidebar ul ul ul a { padding-inline-start: 0.9rem; }
+.right-sidebar { border-inline-start: 0; }
+.right-sidebar-panel { padding-top: 1.5rem; }
 
-/* Table of contents */
-starlight-toc h2 { font-family: var(--g-font-hand); font-size: 1.25rem; font-weight: 500; color: var(--g-red-text); }
+/* On this page */
+starlight-toc h2 { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--g-muted); }
 starlight-toc a { color: var(--g-muted); font-size: 0.875rem; }
 starlight-toc a:hover { color: var(--g-ink); }
-starlight-toc a[aria-current='true'] { color: var(--g-ink); font-weight: 600; }
+starlight-toc a[aria-current='true'] { color: var(--g-red-text); font-weight: 600; }
 
-/* Buttons: Hack Club's pills. Black for the main action, an outline for the rest. */
+/* Buttons: Hack Club's pills */
 .sl-link-button,
 .action {
   border-radius: 999px !important;
   font-weight: 600;
   padding: 0.6rem 1.25rem !important;
-  transition: transform 0.15s var(--hc-ease-playful, ease), box-shadow 0.15s ease, background 0.15s ease;
+  transition: transform 0.15s var(--hc-ease-playful, ease), background 0.15s ease;
 }
 .sl-link-button:hover,
 .action:hover { transform: translateY(-1px); }
 .sl-link-button:active,
 .action:active { transform: scale(0.97); }
 .sl-link-button.primary,
-.action.primary { background: var(--g-ink) !important; border: 0 !important; color: var(--g-canvas) !important; }
+.action.primary { background: var(--hc-red) !important; border: 0 !important; color: #fff !important; }
 .sl-link-button.secondary,
-.action.secondary { background: transparent !important; border: 1.5px solid var(--g-ink) !important; color: var(--g-ink) !important; }
+.action.secondary { background: transparent !important; border: 1.5px solid var(--g-rule-strong) !important; color: var(--g-ink) !important; }
 .sl-link-button.secondary:hover,
-.action.secondary:hover { background: var(--g-fill) !important; }
+.action.secondary:hover { border-color: var(--g-ink) !important; }
 
-/* Raised paper instead of outlines */
-.sl-markdown-content .expressive-code { --ec-brdCol: transparent; }
-.sl-markdown-content .expressive-code .frame { border-radius: var(--g-r-card); box-shadow: var(--g-shadow); overflow: hidden; }
+/* Code, tables, asides */
+.sl-markdown-content .expressive-code .frame { border-radius: var(--hc-radius-lg); overflow: hidden; }
 .sl-markdown-content code:not(:where(.expressive-code *, .not-content *)) {
   padding: 0.125em 0.375em;
   border-radius: 0.3rem;
-  background: var(--g-fill-strong);
+  background: var(--g-sunken);
   font-size: 0.85em;
 }
-.sl-markdown-content table:not(:where(.not-content *)) {
-  border-radius: var(--g-r-card);
-  background: var(--g-paper);
-  box-shadow: var(--g-shadow);
-  overflow: hidden;
-}
+.sl-markdown-content table:not(:where(.not-content *)) { border-radius: var(--hc-radius-lg); overflow: hidden; }
 .sl-markdown-content :is(th, td):not(:where(.not-content *)) { border: 0; border-bottom: 1px solid var(--g-rule); }
-.sl-markdown-content th:not(:where(.not-content *)) { background: none; color: var(--g-muted); font-weight: 600; }
-
-/* Asides read like a note clipped into the notebook */
-.starlight-aside {
-  border: 0;
-  border-inline-start: 3px solid var(--sl-color-asides-border, var(--hc-blue));
-  border-radius: 0 var(--g-r-card) var(--g-r-card) 0;
-  background: var(--g-paper);
-  box-shadow: var(--g-shadow);
-}
+.sl-markdown-content th:not(:where(.not-content *)) { background: var(--g-sunken); font-weight: 700; }
+.starlight-aside { border: 0; border-inline-start: 3px solid var(--sl-color-asides-border, var(--hc-blue)); border-radius: 0 var(--hc-radius-lg) var(--hc-radius-lg) 0; }
 
 .pagination-links a,
-.sl-link-card,
-.card {
-  border: 0;
-  border-radius: var(--g-r-card);
+.sl-link-card {
+  border: 1px solid var(--g-rule);
+  border-radius: var(--hc-radius-lg);
   background: var(--g-paper);
-  box-shadow: var(--g-shadow);
+  box-shadow: none;
 }
 .pagination-links a:hover,
-.sl-link-card:hover { background: var(--g-paper-hover); box-shadow: var(--g-shadow-lift); }
-.pagination-links .link-title { font-family: var(--g-font-display); font-size: 1.2rem; }
+.sl-link-card:hover { border-color: var(--g-rule-strong); box-shadow: var(--g-card-shadow-hover); }
 
-/* Banner (for "sample content" or "outdated" notes) */
-.sl-banner {
-  background: var(--g-marker);
-  color: var(--g-ink);
-  border-bottom: 0;
-  font-size: 0.875rem;
-}
+.sl-banner { background: var(--g-sunken); color: var(--g-ink); border-bottom: 1px solid var(--g-rule); font-size: 0.875rem; }
 
-.main-pane .content-panel { border-top: 0; }
+/* Guides have their own edit button under the title, so the footer link would repeat it. */
+:root:has(.guide-head) footer .meta a[href*='/edit/'] { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }

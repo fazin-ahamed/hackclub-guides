@@ -96,15 +96,18 @@ Use Hack Club’s official design system, [hackclub/theme](https://github.com/ha
 
 Orchard’s code is AGPL-3.0, and its trademark policy covers the Orchard name and logo. Rebuild the layout from Starlight’s own overrides rather than copying Orchard’s files, unless you are fine with the guides site being AGPL too. The Orchard dashboard’s collapsible, resizable sidebar (a SvelteKit component) is a nice extra for later, but a guides site doesn’t need it.
 
-**Look: a maker’s notebook (Dec 17 2026).** Every official Hack Club site takes the brand (Phantom Sans, Zarathustra headings, the red and the palette, pill buttons, the flag) and adds one idea of its own: hackclub.com has red sketches, polaroids and stickers; Blueprint is a fairground; Stasis is scrambled terminal text on beige paper; Orchard has a red blossom hero; Nest is all monospace terminal. The guides site’s idea is a notebook of things to build:
+**Look (Dec 17 2026).** The first try was a “maker’s notebook” (dotted paper, taped index cards, handwriting). It read as made by AI, because the decoration did the work. The look now follows the three guide sites Hack Club already runs:
 
-- Dotted paper background, cream in light mode and ink in dark mode.
-- Zarathustra for every heading, Phantom Sans for text, Caveat for a few handwritten notes (section labels, “start here”, “needs a fresh check!”). hackclub.com uses Caveat the same way.
-- Guides are index cards with a strip of tape in their topic’s color and a slight tilt that straightens on hover.
-- No tags or pills: a card’s facts are one plain line (level dots, time, tools), and the program shows in the small caps line above the title.
-- Each guide page has a red margin rule, like a school notebook, and its facts as one line under the title.
-- The open page in the sidebar is marked like a highlighter. Buttons are Hack Club’s black and outline pills.
-- Red line drawings on the home page, drawn for this site.
+- **guides.hackclub.com:** a red hero and a grid of cards, but the cards show only text, so nothing stands out.
+- **workshops.hackclub.com:** a plain white top with a red title, a “start here” row, then one section per topic with a heading, one line about it and a grid of cards with a screenshot. A guide page has a colored band with the title and author, an “Edit this page” button and a “share what you made” box at the end.
+- **jams.hackclub.com:** a big search, filters for topic, level and time, a count (“12 jams found”), three big starter cards, then a grid of pictures and titles. A jam page has a breadcrumb, slides and video tabs, and a “you finished the jam” card.
+
+What our site takes from them:
+
+- **Home, no sidebar:** a red “Hack Club Guides” title and one line about the site, a big search, plain-word filter rows (topic, level, time) and selects for language, program and sort. With no filter: a “New here?” box with three beginner guides, then one section per topic with a heading, one line about the topic and picture cards, then the YSWS programs with a status dot. With a filter: “N guides found” and one grid.
+- **Cards:** the guide’s picture on top (16:10), then a bold title, one line about it and a quiet line of facts (“Beginner · 1 hour · for Hackpad”). Guides without a picture show no empty box.
+- **Guide pages keep the sidebar:** a breadcrumb back to the topic, the title, one line about it, the author with the facts as small pills, an “Edit this guide” button, the guide’s picture, and at the end a card to share what you built in #ship or improve the guide.
+- **Type and color:** Phantom Sans everywhere with bold headings, Hack Club red for the title, links and the chosen filter. White in light mode, ink in dark mode. No gradients, no tilt, no handwriting.
 
 **Sidebar structure.** Start here (All guides, Beginner guides, Write a guide), then Guides by topic, one small heading per topic, then YSWS programs with a green dot while a program runs. The topic groups and program dots are built from each page’s front matter, so a new guide lands in the right place without touching the config.
 
@@ -231,6 +234,38 @@ Guide images go on cdn.hackclub.com, not in the repo. Contributors just drop ima
 - Thumbnails become URLs after upload, so the schema takes `thumbnail` as a string, not Astro’s local `image()` helper. Astro’s `<Image>` can still optimize them if cdn.hackclub.com is in `image.domains`.
 - CI should fail a PR that adds an image over a few MB, so the CDN isn’t filled with raw phone photos.
 
+## Pictures, videos, PDFs and slides
+
+Old guides use every kind of media, and moving them should lose none of it. Today:
+
+- **Workshops** (hackclub/hackclub): Markdown pictures and GIFs, many as old `cdn.hackclub.com/rescue?url=` links, YouTube `<iframe>` embeds (Sprig, PICO-8), YouTube links behind a thumbnail picture (Selenium), relative `img/` folders, and repl.it embeds that no longer work.
+- **Jams** (hackclub/jams): a Figma slide deck for every jam (`presentation`, `presentationPlay`, `presentationPDF`), plus optional `video`, `poster` and `notes` fields. The jam page shows Slides and Video as tabs.
+
+**What our guides will support:**
+
+| Kind | How a guide writes it | What the site shows |
+| --- | --- | --- |
+| Picture or GIF | `![step 3](./step-3.png)` | Full-width, rounded, a caption from the alt text, click to zoom. Moved to the CDN by `upload-images.mjs`. |
+| Video file | `<Video src="./demo.mp4" />` | A native player with a poster frame, no autoplay. Uploaded to the CDN like pictures, with a size limit. |
+| YouTube or Vimeo | `<YouTube id="GEbDRR_cqJI" />` | A lazy embed: a thumbnail until it's clicked, then youtube-nocookie.com, so pages stay fast and private. |
+| PDF | `<Pdf src="./slides.pdf" />` | Shown inline with a Download button, and a plain link on phones, where inline PDFs work badly. |
+| Slides | `<Slides figma="..." pdf="..." />` | Figma, Google Slides or Canva in an embed, with Present, PDF and Open buttons, like the jam pages. |
+| PowerPoint or Keynote | `<Slides pptx="./deck.pptx" />` | A Download button, plus a PDF copy made in CI (LibreOffice), so it can be read in the browser. |
+| Code playgrounds | `<Embed src="https://sprig.hackclub.com/..." />` | Allowed hosts only (Sprig, CodePen, CodeSandbox, StackBlitz, Replit, Wokwi, Tinkercad, Onshape). Others become a link card. |
+| 3D models | `<Model src="./case.stl" />` | A small STL or 3MF viewer for CAD and Hardware guides, loaded only when scrolled into view. |
+| Files to download | `<Download src="./firmware.uf2" />` | A file card with name, size and type, for KiCad files, firmware and printables. |
+
+**How it works:**
+
+- Each component is a small Astro component in `src/components/media/`, exported once so guides can use them in `.mdx` without imports (Starlight's `components` option or an auto-import).
+- Plain Markdown still works. A remark plugin turns a bare YouTube, Figma or PDF link on its own line into the matching embed, so contributors don't have to learn components.
+- `upload-images.mjs` grows into `upload-media.mjs`: it also uploads video, PDF, PPTX and model files, with size limits per kind (for example pictures 5 MB, PDFs 20 MB, video 50 MB). Bigger videos go to YouTube instead.
+- The migration scripts map jam fields (`presentation`, `presentationPDF`, `video`) to the `<Slides>` and `<Video>` components, turn workshop `<iframe>`s into `<YouTube>` or `<Embed>`, and swap dead repl.it embeds for a note and a link.
+- CI checks every embed host against the allow list and fails a guide that links a file that isn't there.
+- Every embed has a text fallback (a link and a title), so the guide still works with scripts off, in search results and in the printable version.
+
+**Things to settle:** whether CDN storage is fine for videos or they should always go to YouTube, and whether eps wants an org YouTube channel for guide videos.
+
 ## Development order
 
 Each step is one small PR, so it can be reviewed and previewed on its own.
@@ -243,9 +278,10 @@ Each step is one small PR, so it can be reviewed and previewed on its own.
 6. **YSWS:** a page per program and the first YSWS guides, with `upload-images.mjs --remote` for their images.
 7. **Library home:** the guide card grid and the Svelte filter and sort bar, with filters in the URL.
 8. **Workshops:** a migration script for the 184 workshops, adding topic and difficulty, flagging the 109 repl.it ones, moving their images to the CDN.
-9. **Polish:** Pagefind search, outdated badges, `/api/guides.json`, the link submission form.
+9. **Media:** the `src/components/media/` embeds, the bare-link remark plugin and `upload-media.mjs`. Do this before moving workshops and jams, so their videos and slides move over in one go.
+10. **Polish:** Pagefind search, outdated badges, `/api/guides.json`, the link submission form.
 
-One way to split it with your friend: you take 1, 2 and 7 (stack and UI), they take 3, 4 and 5 (content and scripts), then you split YSWS and workshops by program.
+One way to split it with your friend: you take 1, 2, 7 and 9 (stack, UI and media embeds), they take 3, 4 and 5 (content and scripts), then you split YSWS and workshops by program.
 
 ## Open points
 

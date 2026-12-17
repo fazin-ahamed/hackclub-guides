@@ -51,7 +51,6 @@ export default defineConfig({
       lastUpdated: true,
       customCss: [
         '@hackclub/css-base/fonts.css',
-        '@fontsource/caveat/500.css',
         '@hackclub/tokens/tokens.css',
         './src/styles/hackclub.css',
       ],
@@ -59,6 +58,7 @@ export default defineConfig({
         Sidebar: './src/overrides/Sidebar.astro',
         PageTitle: './src/overrides/PageTitle.astro',
         SiteTitle: './src/overrides/SiteTitle.astro',
+        MarkdownContent: './src/overrides/MarkdownContent.astro',
       },
       sidebar: [
         {

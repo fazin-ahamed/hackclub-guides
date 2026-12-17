@@ -103,7 +103,8 @@ for (const file of files) {
       const bare = u.split(/[?#]/)[0];
       let rel = bare;
       try { rel = decodeURI(bare); } catch { /* a literal % in the name: use it as written */ }
-      const abs = path.resolve(path.dirname(file), rel);
+      // "/x.png" is a file in public/; anything else is relative to the guide.
+      const abs = rel.startsWith("/") ? path.join(ROOT, "public", rel) : path.resolve(path.dirname(file), rel);
       const s = await stat(abs).catch(() => null);
       if (!s) { console.warn(`  missing image ${u} in ${path.relative(ROOT, file)}`); continue; }
       if (!local.has(abs)) {

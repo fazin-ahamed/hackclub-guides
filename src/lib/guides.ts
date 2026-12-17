@@ -38,6 +38,8 @@ export function toMinutes(time?: string) {
 }
 
 const isWebUrl = (u?: string) => !!u && /^https?:\/\//.test(u);
+// A picture is a web address, or a file in public/ written as /path (like the sample pictures).
+const isPicture = (u?: string) => isWebUrl(u) || (!!u && /^\/[^/]/.test(u));
 
 export async function getGuides(): Promise<GuideCard[]> {
   const docs = await getCollection('docs');
@@ -97,8 +99,8 @@ export async function getGuides(): Promise<GuideCard[]> {
       minutes: toMinutes(d.data.time),
       lastChecked: d.data.last_checked?.toISOString().slice(0, 10),
       outdated: d.data.last_checked ? Date.now() - d.data.last_checked.getTime() > YEAR : true,
-      // A local thumbnail only works after the upload script swaps in its CDN link.
-      thumbnail: isWebUrl(d.data.thumbnail) ? d.data.thumbnail : undefined,
+      // A ./relative thumbnail only works after the upload script swaps in its CDN link.
+      thumbnail: isPicture(d.data.thumbnail) ? d.data.thumbnail : undefined,
       href: d.data.type === 'link' && isWebUrl(d.data.url) ? d.data.url : undefined,
     }))
     .sort((a, b) => a.title.localeCompare(b.title));

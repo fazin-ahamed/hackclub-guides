@@ -1,115 +1,153 @@
 ---
-// Starlight's page title. The home page gets the notebook cover; a guide gets one line of plain facts under its title.
+// Starlight's page title.
+// Home: a plain hero, like the top of workshops.hackclub.com.
+// A guide: a link back to its topic, the title, one line about it, who wrote it and the facts that
+// decide whether to start (level, time, program), an edit button and the guide's own picture.
 import Default from '@astrojs/starlight/components/PageTitle.astro';
 import { getEntry } from 'astro:content';
-import Doodles from '../components/Doodles.astro';
+import flag from '../assets/flag-standalone.svg';
 
-const { entry } = Astro.locals.starlightRoute;
+const { entry, editUrl } = Astro.locals.starlightRoute;
 const d = entry.data;
 const isGuide = entry.id.startsWith('guides/');
 const isHome = entry.id === '' || entry.id === 'index';
 const program = d.ysws ? await getEntry('docs', `ysws/${d.ysws}`) : undefined;
 const checked = d.last_checked;
 const outdated = !checked || Date.now() - checked.getTime() > 365 * 24 * 60 * 60 * 1000;
-const levels = ['beginner', 'intermediate', 'advanced'];
-const dots = (l?: string) => { const n = l ? levels.indexOf(l) + 1 : 0; return '●'.repeat(n) + '○'.repeat(3 - n); };
 const fmt = (x: Date) => x.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const level = d.difficulty ? d.difficulty[0].toUpperCase() + d.difficulty.slice(1) : '';
+const topic = d.topics[0];
+const byHackClub = !d.author || d.author === 'Hack Club';
+// A ./relative picture only works after the upload script swaps in its CDN link.
+const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumbnail : undefined;
 ---
 
 {
   isHome ? (
-    <div class="home-head not-content">
-      <div class="cover-text">
-        <p class="hand hello">a notebook of things to build, by Hack Clubbers</p>
-        <h1 id="_top">
-          Learn to build <span class="scribbled">anything<svg viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12c40-8 80-10 120-7 30 2 60 3 94-4M18 15c50-5 110-6 180-3" /></svg></span>.
-        </h1>
-        <p class="lede">Guides, workshops and jams from Hack Club and every YSWS program, in one place. Pick your level, pick a topic, start building.</p>
-        <div class="actions">
-          <a class="btn primary" href="/contribute/">Write a guide</a>
-          <a class="btn" href="https://hackclub.com/slack">Ask in Slack</a>
-        </div>
+    <div class="hero not-content">
+      <h1 id="_top">Hack Club Guides</h1>
+      <p class="lede">
+        Step-by-step guides for building real things, from your first website to your own keyboard. Written by Hack
+        Clubbers, for Hack Clubbers.
+      </p>
+      <p class="sub">
+        Workshops, jams and every YSWS program's guides, in one place. <a href="/contribute/">Write a guide</a>
+      </p>
+    </div>
+  ) : isGuide ? (
+    <div class="guide-head not-content">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Guides</a>
+        {topic && (
+          <>
+            <span aria-hidden="true">/</span>
+            <a href={`/?topic=${encodeURIComponent(topic)}`}>{topic}</a>
+          </>
+        )}
+      </nav>
+      <h1 id="_top">{d.title}</h1>
+      {d.description && <p class="lede">{d.description}</p>}
+      <div class="byline">
+        <span class="author">
+          {byHackClub ? (
+            <img class="avatar flag" src={flag.src} alt="" width="28" height="16" />
+          ) : (
+            <span class="avatar initial" aria-hidden="true">
+              {d.author!.trim()[0]?.toUpperCase()}
+            </span>
+          )}
+          <span>
+            by <strong>{d.author ?? 'Hack Club'}</strong>
+          </span>
+        </span>
+        <ul class="facts">
+          {level && <li>{level}</li>}
+          {d.time && <li>{d.time}</li>}
+          {d.languages.length > 0 && <li>{d.languages.join(', ')}</li>}
+          {program && (
+            <li>
+              for <a href={`/ysws/${d.ysws}/`}>{program.data.title}</a>
+            </li>
+          )}
+        </ul>
+        {editUrl && (
+          <a class="edit" href={editUrl.href}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 17.25V20h2.75L17.8 8.94l-2.75-2.75L4 17.25Zm15.71-9.04a1 1 0 0 0 0-1.42l-2.5-2.5a1 1 0 0 0-1.42 0l-1.83 1.84 3.75 3.75 2-1.67Z" />
+            </svg>
+            Edit this guide
+          </a>
+        )}
       </div>
-      <div class="art">
-        <Doodles />
-        <p class="hand arrow-note">start here <span aria-hidden="true">↙</span></p>
-      </div>
+      {outdated && (
+        <p class="stale">
+          {checked
+            ? `Last checked ${fmt(checked)}. Some steps may have changed since, so tell us if one doesn't work.`
+            : "Nobody has checked this guide yet. If a step doesn't work, tell us or fix it."}
+        </p>
+      )}
+      {cover && <img class="cover" src={cover} alt="" />}
     </div>
   ) : (
     <Default />
   )
 }
-{
-  isGuide && (
-    <p class="guide-meta not-content">
-      {d.difficulty && (
-        <span class="level">
-          <span class="dots" aria-hidden="true">{dots(d.difficulty)}</span>
-          <span class="cap">{d.difficulty}</span>
-        </span>
-      )}
-      {d.time && <span>{d.time}</span>}
-      {d.languages.length > 0 && <span>{d.languages.join(', ')}</span>}
-      {program && (
-        <span>
-          for <a href={`/ysws/${d.ysws}/`}>{program.data.title}</a>
-        </span>
-      )}
-      {d.author && <span>by {d.author}</span>}
-      {outdated ? (
-        <span class="hand stale">{checked ? `last checked ${fmt(checked)}, needs a fresh look` : 'not checked yet'}</span>
-      ) : (
-        <span class="checked">Checked {fmt(checked!)}</span>
-      )}
-    </p>
-  )
-}
 
 <style>
-  .hand { font-family: var(--g-font-hand); font-weight: 500; color: var(--g-red-text); }
-
-  .home-head { display: grid; gap: 2rem; align-items: center; padding: 1rem 0 0.5rem; }
-  @media (min-width: 64rem) {
-    .home-head { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
-  }
-  .cover-text { display: grid; gap: 1rem; justify-items: start; }
-  .hello { margin: 0; font-size: 1.5rem; line-height: 1; transform: rotate(-2deg); }
-  /* The id keeps this above the h1#_top rule in hackclub.css. */
-  .home-head h1#_top {
+  /* Home */
+  .hero { padding: 2.5rem 0 0.5rem; text-align: center; }
+  .hero h1#_top {
     margin: 0;
-    font-family: var(--g-font-display);
-    font-weight: 400;
-    font-size: clamp(2.75rem, 6vw, 4.75rem);
-    line-height: 0.95;
-    letter-spacing: -0.01em;
+    font-family: var(--hc-font-sans);
+    font-weight: 700;
+    font-size: clamp(2.75rem, 7vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--hc-red);
+  }
+  .hero .lede { max-width: 36rem; margin: 1rem auto 0; font-size: 1.3rem; line-height: 1.45; color: var(--g-ink); text-wrap: balance; }
+  .hero .sub { margin: 0.75rem auto 0; font-size: 1rem; color: var(--g-muted); }
+  .hero .sub a { margin-left: 0.25rem; color: var(--g-red-text); font-weight: 600; }
+
+  /* Guide */
+  .guide-head { padding-top: 0.25rem; }
+  .crumbs { display: flex; gap: 0.5rem; font-size: 0.9rem; font-weight: 600; color: var(--g-muted); }
+  .crumbs a { color: var(--g-muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--g-red-text); }
+  .guide-head h1#_top {
+    margin: 0.6rem 0 0;
+    font-family: var(--hc-font-sans);
+    font-weight: 700;
+    font-size: clamp(2rem, 4.5vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
     color: var(--g-ink);
   }
-  .scribbled { position: relative; display: inline-block; color: var(--hc-red); }
-  .scribbled svg { position: absolute; left: -2%; bottom: -0.32em; width: 104%; height: 0.38em; overflow: visible; }
-  .scribbled path { fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-  .lede { margin: 0.25rem 0 0; max-width: 34rem; font-size: 1.15rem; line-height: 1.55; color: var(--g-muted); }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.5rem; }
-  .btn {
-    display: inline-flex; align-items: center; height: 2.75rem; padding: 0 1.3rem;
-    border-radius: 999px; border: 1.5px solid var(--g-ink); color: var(--g-ink);
-    font-weight: 600; font-size: 0.975rem; text-decoration: none;
-    transition: transform 0.15s var(--hc-ease-playful, ease), background 0.15s ease;
+  .guide-head .lede { margin: 0.6rem 0 0; font-size: 1.2rem; line-height: 1.5; color: var(--g-muted); }
+  .byline { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.25rem; padding: 0.9rem 0; border-block: 1px solid var(--g-rule); }
+  .author { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.95rem; color: var(--g-muted); }
+  .author strong { color: var(--g-ink); }
+  .avatar { width: 2rem; height: 2rem; border-radius: 50%; flex: none; }
+  .avatar.flag { object-fit: contain; padding: 0.4rem 0.2rem; background: var(--g-sunken); }
+  .initial { display: grid; place-items: center; background: var(--hc-red); color: #fff; font-weight: 700; }
+  .facts { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0; padding: 0; list-style: none; }
+  .facts li { margin: 0; padding: 0.2rem 0.65rem; border-radius: 999px; background: var(--g-sunken); font-size: 0.85rem; font-weight: 600; color: var(--g-ink); }
+  .facts a { color: var(--g-red-text); text-decoration: none; }
+  .facts a:hover { text-decoration: underline; }
+  .edit {
+    display: inline-flex; align-items: center; gap: 0.4rem; margin-left: auto; padding: 0.4rem 0.9rem;
+    border-radius: 999px; border: 1.5px solid var(--g-rule-strong); font-size: 0.875rem; font-weight: 600;
+    color: var(--g-ink); text-decoration: none; transition: border-color 0.15s ease, color 0.15s ease;
   }
-  .btn:hover { transform: translateY(-1px); background: var(--g-fill); }
-  .btn:active { transform: scale(0.97); }
-  .btn.primary { background: var(--g-ink); color: var(--g-canvas); }
-  .btn.primary:hover { background: var(--g-ink); }
+  .edit:hover { border-color: var(--hc-red); color: var(--g-red-text); }
+  .edit svg { width: 1rem; fill: currentColor; }
+  .stale { margin: 1rem 0 0; padding: 0.7rem 0.9rem; border-radius: var(--hc-radius-md); background: color-mix(in srgb, var(--hc-orange) 14%, transparent); font-size: 0.9rem; color: var(--g-ink); }
+  .cover { display: block; width: 100%; margin-top: 1.5rem; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--hc-radius-card); background: var(--g-sunken); }
 
-  .art { position: relative; display: none; }
-  @media (min-width: 64rem) { .art { display: block; } }
-  .arrow-note { position: absolute; left: 0.5rem; bottom: -1.75rem; margin: 0; font-size: 1.5rem; transform: rotate(-5deg); }
-
-  .guide-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0; margin: 1rem 0 0; font-size: 0.925rem; color: var(--g-muted); }
-  .guide-meta > span + span::before { content: '·'; margin: 0 0.6em; }
-  .guide-meta a { color: var(--g-red-text); font-weight: 600; text-decoration: none; }
-  .guide-meta a:hover { text-decoration: underline; }
-  .level { color: var(--g-ink); font-weight: 600; }
-  .cap { text-transform: capitalize; }
-  .dots { margin-right: 0.4em; font-size: 0.65rem; letter-spacing: 0.1em; vertical-align: 0.12em; color: var(--g-red-text); }
-  .stale { font-size: 1.2rem; line-height: 1; }
+  @media (max-width: 40rem) {
+    .hero { padding-top: 1.5rem; }
+    .hero .lede { font-size: 1.1rem; }
+    .hero .sub { font-size: 0.9rem; }
+    .edit { margin-left: 0; }
+  }
 </style>

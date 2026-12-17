@@ -1,0 +1,47 @@
+---
+// Starlight's page body. A guide ends with a card that asks people to share what they built,
+// like the "We'd love to see what you've made" box on workshops.hackclub.com.
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+
+const { entry, editUrl } = Astro.locals.starlightRoute;
+const isGuide = entry.id.startsWith('guides/') && entry.data.type !== 'link';
+---
+
+<Default><slot /></Default>
+{
+  isGuide && (
+    <aside class="finish not-content" aria-label="You finished the guide">
+      <div>
+        <p class="big">You built it!</p>
+        <p>Share what you made in the #ship channel on the Hack Club Slack. People there love seeing new projects.</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://hackclub.slack.com/messages/ship">Share in #ship</a>
+        {editUrl && (
+          <a class="btn" href={editUrl.href}>
+            Improve this guide
+          </a>
+        )}
+      </div>
+    </aside>
+  )
+}
+
+<style>
+  .finish {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem;
+    margin-top: 3rem; padding: 1.5rem 1.75rem; border-radius: var(--hc-radius-card);
+    background: var(--g-sunken);
+  }
+  .finish p { margin: 0; max-width: 30rem; color: var(--g-muted); }
+  .finish .big { margin-bottom: 0.3rem; font-size: 1.5rem; font-weight: 700; color: var(--g-ink); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .btn {
+    display: inline-flex; align-items: center; height: 2.6rem; padding: 0 1.2rem; border-radius: 999px;
+    border: 1.5px solid var(--g-rule-strong); font-weight: 600; font-size: 0.95rem; color: var(--g-ink);
+    text-decoration: none; transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: var(--g-ink); }
+  .btn.primary { background: var(--hc-red); border-color: var(--hc-red); color: #fff; }
+  .btn.primary:hover { border-color: var(--hc-red); }
+</style>

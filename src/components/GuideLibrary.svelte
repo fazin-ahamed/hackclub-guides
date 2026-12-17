@@ -1,23 +1,28 @@
 <script lang="ts">
   import type { GuideCard } from '../lib/guides';
+  import { blurbFor, sortTopics } from '../lib/topics';
 
-  let { guides, base = '/', fixedYsws = '' }: { guides: GuideCard[]; base?: string; fixedYsws?: string } = $props();
+  type Program = { slug: string; title: string; status: string };
+  let {
+    guides,
+    base = '/',
+    fixedYsws = '',
+    programs = [],
+  }: { guides: GuideCard[]; base?: string; fixedYsws?: string; programs?: Program[] } = $props();
 
   const uniq = (xs: (string | undefined)[]) => [...new Set(xs.filter(Boolean) as string[])].sort();
-  const topics = uniq(guides.flatMap((g) => g.topics));
+  const topics = sortTopics(uniq(guides.flatMap((g) => g.topics)));
   const languages = uniq(guides.flatMap((g) => g.languages));
-  const programs = uniq(guides.map((g) => g.ysws));
+  const yswsSlugs = uniq(guides.map((g) => g.ysws));
   const programName = (slug: string) => guides.find((g) => g.ysws === slug)?.yswsName ?? slug;
   const levels = ['beginner', 'intermediate', 'advanced'];
-  // Each topic gets one Hack Club color, used for the strip of tape on its cards.
-  const palette = ['var(--hc-green)', 'var(--hc-cyan)', 'var(--hc-blue)', 'var(--hc-purple)', 'var(--hc-orange)', 'var(--hc-yellow)', 'var(--hc-red)'];
-  // Picked from a hash of the name, so a topic keeps its color and a card keeps its tilt on every page.
-  const hash = (t: string) => { let h = 0; for (const c of t.toLowerCase()) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
-  const tape = (t?: string) => (t ? palette[hash(t) % palette.length] : 'var(--hc-gray)');
-  const tilts = [-0.9, -0.5, -0.2, 0.3, 0.6, 1];
-  const tilt = (slug: string) => `${tilts[hash(slug) % tilts.length]}deg`;
   const levelName = (l?: string) => (l ? l[0].toUpperCase() + l.slice(1) : '');
-  const levelDots = (l?: string) => { const n = l ? levels.indexOf(l) + 1 : 0; return '●'.repeat(n) + '○'.repeat(3 - n); };
+  // Time filters, by the guide's lower estimate in minutes.
+  const lengths: Record<string, { label: string; fits: (m: number) => boolean }> = {
+    short: { label: 'Under an hour', fits: (m) => m < 60 },
+    medium: { label: '1 to 3 hours', fits: (m) => m >= 60 && m <= 180 },
+    long: { label: 'Longer', fits: (m) => m > 180 && m < 9999 },
+  };
 
   // Guides with no level go last when sorting easiest first.
   const rank = (g: GuideCard) => (g.difficulty ? levels.indexOf(g.difficulty) : levels.length);
@@ -26,19 +31,25 @@
   let topic = $state('');
   let language = $state('');
   let level = $state('');
+  let length = $state('');
   let ysws = $state(fixedYsws);
   let sort = $state('az');
   let hideOutdated = $state(false);
+  // On phones the filters fold away behind one button, so the guides show sooner.
+  let filtersOpen = $state(false);
 
   // Filters live in the URL, so a filtered list can be shared as a link.
   $effect(() => {
     const p = new URLSearchParams(location.search);
     q = p.get('q') ?? '';
-    topic = p.get('topic') ?? '';
+    const askedTopic = p.get('topic') ?? '';
+    topic = topics.find((t) => t.toLowerCase() === askedTopic.toLowerCase()) ?? '';
     language = p.get('lang') ?? '';
-    // Only a known level counts, so a mistyped link never leaves the level control without a tab stop.
+    // Only a known value counts, so a mistyped link never leaves a row with nothing chosen.
     const askedLevel = (p.get('level') ?? '').toLowerCase();
     level = levels.includes(askedLevel) ? askedLevel : '';
+    const askedLength = p.get('time') ?? '';
+    length = askedLength in lengths ? askedLength : '';
     if (!fixedYsws) ysws = p.get('ysws') ?? '';
     sort = p.get('sort') ?? 'az';
   });
@@ -48,6 +59,7 @@
     if (topic) p.set('topic', topic);
     if (language) p.set('lang', language);
     if (level) p.set('level', level);
+    if (length) p.set('time', length);
     if (ysws && !fixedYsws) p.set('ysws', ysws);
     if (sort !== 'az') p.set('sort', sort);
     const s = p.toString();
@@ -55,14 +67,22 @@
     window.dispatchEvent(new Event('guides:urlchange'));
   });
 
+  const filtering = $derived(
+    !!(q.trim() || topic || language || level || length || (ysws && !fixedYsws) || hideOutdated || sort !== 'az'),
+  );
+
   const shown = $derived.by(() => {
     const needle = q.trim().toLowerCase();
     const list = guides.filter(
       (g) =>
-        (!needle || `${g.title} ${g.description} ${g.topics.join(' ')} ${g.languages.join(' ')}`.toLowerCase().includes(needle)) &&
+        (!needle ||
+          `${g.title} ${g.description} ${g.topics.join(' ')} ${g.languages.join(' ')} ${g.yswsName ?? ''}`
+            .toLowerCase()
+            .includes(needle)) &&
         (!topic || g.topics.includes(topic)) &&
         (!language || g.languages.includes(language)) &&
         (!level || g.difficulty === level) &&
+        (!length || lengths[length].fits(g.minutes)) &&
         (!ysws || g.ysws === ysws) &&
         (!hideOutdated || !g.outdated),
     );
@@ -75,59 +95,120 @@
     return [...list].sort(order[sort] ?? order.az);
   });
 
-  // Arrow keys move between levels, like any radio group; Tab enters and leaves the group once.
-  const levelOptions = ['', ...levels];
-  const levelKeys = (e: KeyboardEvent) => {
-    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-    const jump = e.key === 'Home' ? 0 : e.key === 'End' ? levelOptions.length - 1 : undefined;
+  // The home page, before anything is filtered: a few beginner guides to start with,
+  // then one section per topic. A guide sits under its first topic only.
+  const starters = [...guides]
+    .filter((g) => g.difficulty === 'beginner' && !g.href)
+    .sort((a, b) => Number(!!b.thumbnail) - Number(!!a.thumbnail) || a.minutes - b.minutes)
+    .slice(0, 3);
+  const sections = topics
+    .map((t) => ({
+      topic: t,
+      blurb: blurbFor(t),
+      items: guides
+        .filter((g) => g.topics[0] === t)
+        .sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title)),
+    }))
+    .filter((s) => s.items.length);
+  const noTopic = guides.filter((g) => !g.topics.length);
+
+  // Each row of choices is a radio group: arrow keys move inside it, Tab enters and leaves it once.
+  const rowKeys = (options: string[], get: () => string, set: (v: string) => void) => (e: KeyboardEvent) => {
+    const steps: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+    const step = steps[e.key];
+    const jump = e.key === 'Home' ? 0 : e.key === 'End' ? options.length - 1 : undefined;
     if (step === undefined && jump === undefined) return;
     e.preventDefault();
-    const i = jump ?? (levelOptions.indexOf(level) + step! + levelOptions.length) % levelOptions.length;
-    level = levelOptions[i];
+    const i = jump ?? (options.indexOf(get()) + step + options.length) % options.length;
+    set(options[i]);
     const group = e.currentTarget as HTMLElement;
-    queueMicrotask(() => (group.querySelectorAll('button')[i] as HTMLButtonElement)?.focus());
+    queueMicrotask(() => (group.querySelectorAll('button')[i] as HTMLButtonElement | undefined)?.focus());
   };
+  const topicOptions = ['', ...topics];
+  const levelOptions = ['', ...levels];
+  const lengthOptions = ['', ...Object.keys(lengths)];
 
-  const reset = () => { q = ''; topic = ''; language = ''; level = ''; if (!fixedYsws) ysws = ''; sort = 'az'; hideOutdated = false; };
+  const reset = () => {
+    q = '';
+    topic = '';
+    language = '';
+    level = '';
+    length = '';
+    if (!fixedYsws) ysws = '';
+    sort = 'az';
+    hideOutdated = false;
+  };
+  const facts = (g: GuideCard) =>
+    [levelName(g.difficulty), g.time, !fixedYsws && g.yswsName ? `for ${g.yswsName}` : ''].filter(Boolean);
 </script>
 
-<div class="library not-content">
-  <div class="bar">
-    <label class="search">
-      <span class="sr-only">Search guides</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 4 11.6l4.4 4.4 1.4-1.4-4.4-4.4A6.5 6.5 0 0 0 10.5 4Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z" /></svg>
-      <input type="search" placeholder="What do you want to build?" bind:value={q} />
-    </label>
-  </div>
+{#snippet card(g: GuideCard, big = false)}
+  <a class="card" class:big href={g.href ?? `${base}${g.slug}/`} rel={g.href ? 'noopener' : undefined}>
+    {#if g.thumbnail}
+      <img class="pic" src={g.thumbnail} alt="" loading="lazy" />
+    {/if}
+    <span class="body">
+      <span class="title">{g.title}{#if g.href}<span class="ext" aria-label=" (opens another site)"> ↗</span>{/if}</span>
+      <span class="desc">{g.description}</span>
+      <span class="facts">
+        {#each facts(g) as f}<span>{f}</span>{/each}
+        {#if g.outdated}<span class="stale">needs a fresh check</span>{/if}
+      </span>
+    </span>
+  </a>
+{/snippet}
 
-  <div class="filters">
-    <div class="levels" role="radiogroup" aria-label="Skill level" tabindex="-1" onkeydown={levelKeys}>
-      {#each levelOptions as l}
+{#snippet choices(label: string, options: string[], names: (v: string) => string, get: () => string, set: (v: string) => void)}
+  <div class="row">
+    <span class="row-label" aria-hidden="true">{label}</span>
+    <div class="choices" role="radiogroup" aria-label={label} tabindex="-1" onkeydown={rowKeys(options, get, set)}>
+      {#each options as o}
         <button
           type="button"
           role="radio"
-          aria-checked={level === l}
-          tabindex={level === l ? 0 : -1}
-          class:on={level === l}
-          onclick={() => (level = l)}
+          aria-checked={get() === o}
+          tabindex={get() === o ? 0 : -1}
+          class:on={get() === o}
+          onclick={() => set(o)}>{names(o)}</button
         >
-          {l ? levelName(l) : 'Any level'}
-        </button>
       {/each}
     </div>
-    <div class="selects">
-      <select bind:value={topic} aria-label="Topic">
-        <option value="">All topics</option>
-        {#each topics as t}<option value={t}>{t}</option>{/each}
-      </select>
+  </div>
+{/snippet}
+
+<div class="library not-content" class:program={!!fixedYsws}>
+  <label class="search">
+    <span class="sr-only">Search guides</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"
+      ><path
+        d="M10.5 4a6.5 6.5 0 1 0 4 11.6l4.4 4.4 1.4-1.4-4.4-4.4A6.5 6.5 0 0 0 10.5 4Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"
+      /></svg
+    >
+    <input
+      type="search"
+      placeholder={fixedYsws ? 'Search these guides' : 'Search for a macropad, a Discord bot, a game…'}
+      bind:value={q}
+    />
+  </label>
+
+  <button type="button" class="filters-toggle" aria-expanded={filtersOpen} aria-controls="guide-filters" onclick={() => (filtersOpen = !filtersOpen)}>
+    Filters{#if filtering} (on){/if}
+  </button>
+  <div class="filters" class:open={filtersOpen} id="guide-filters">
+    {#if !fixedYsws}
+      {@render choices('Topic', topicOptions, (o) => o || 'All', () => topic, (v) => (topic = v))}
+    {/if}
+    {@render choices('Level', levelOptions, (o) => (o ? levelName(o) : 'Any'), () => level, (v) => (level = v))}
+    {@render choices('Time', lengthOptions, (o) => (o ? lengths[o].label : 'Any'), () => length, (v) => (length = v))}
+    <div class="row more">
       <select bind:value={language} aria-label="Language or tool">
         <option value="">Any language or tool</option>
         {#each languages as l}<option value={l}>{l}</option>{/each}
       </select>
       {#if !fixedYsws}
         <select bind:value={ysws} aria-label="YSWS program">
-          <option value="">All YSWS programs</option>
-          {#each programs as p}<option value={p}>{programName(p)}</option>{/each}
+          <option value="">Any YSWS program</option>
+          {#each yswsSlugs as p}<option value={p}>{programName(p)}</option>{/each}
         </select>
       {/if}
       <select bind:value={sort} aria-label="Sort">
@@ -136,109 +217,194 @@
         <option value="short">Shortest first</option>
         <option value="new">Recently checked</option>
       </select>
+      <label class="toggle"><input type="checkbox" bind:checked={hideOutdated} /> Hide guides that need a check</label>
     </div>
   </div>
 
-  <div class="meta">
-    <span>{shown.length === guides.length ? `All ${guides.length} guides` : `${shown.length} of ${guides.length} guides`}</span>
-    <label class="toggle"><input type="checkbox" bind:checked={hideOutdated} /> Hide guides that need a check</label>
-    {#if q || topic || language || level || (ysws && !fixedYsws) || hideOutdated}
-      <button class="reset" onclick={reset}>Clear filters</button>
+  {#if filtering || fixedYsws}
+    <div class="found">
+      <p>{shown.length === 1 ? '1 guide found' : `${shown.length} guides found`}</p>
+      {#if filtering}<button class="reset" onclick={reset}>Clear filters</button>{/if}
+    </div>
+    {#if shown.length}
+      <ul class="grid">
+        {#each shown as g (g.slug)}<li>{@render card(g)}</li>{/each}
+      </ul>
+    {:else}
+      <div class="empty">
+        <p>No guide matches these filters yet.</p>
+        <p><a href="{base}contribute/">Write the first one</a> or <button class="reset" onclick={reset}>clear the filters</button>.</p>
+      </div>
     {/if}
-  </div>
-
-  {#if shown.length}
-    <ul class="grid">
-      {#each shown as g (g.slug)}
-        <li style:--tape={tape(g.topics[0])} style:--tilt={tilt(g.slug)}>
-          <a class="card" href={g.href ?? `${base}${g.slug}/`} rel={g.href ? 'noopener' : undefined}>
-            <span class="tape" aria-hidden="true"></span>
-            {#if g.thumbnail}<img class="cover" src={g.thumbnail} alt="" loading="lazy" />{/if}
-            <div class="body">
-              <p class="kicker">
-                {g.topics[0] ?? g.type}{#if g.yswsName && !fixedYsws}<span class="sep" aria-hidden="true">/</span>{g.yswsName}{/if}{#if g.href}<span class="ext"> ↗</span>{/if}
-              </p>
-              <h3>{g.title}</h3>
-              <p class="desc">{g.description}</p>
-              <p class="facts">
-                {#if g.difficulty}<span class="level"><span class="dots" aria-hidden="true">{levelDots(g.difficulty)}</span>{levelName(g.difficulty)}</span>{/if}
-                {#if g.time}<span>{g.time}</span>{/if}
-                {#if g.languages.length}<span>{g.languages.slice(0, 2).join(', ')}</span>{/if}
-              </p>
-              {#if g.outdated}<p class="note">needs a fresh check!</p>{/if}
-            </div>
-          </a>
-        </li>
-      {/each}
-    </ul>
   {:else}
-    <div class="empty">
-      <p class="hand">Nothing here yet.</p>
-      <p>No guide matches these filters. <a href="{base}contribute/">Write the first one</a>.</p>
-    </div>
+    {#if starters.length}
+      <section class="start" aria-labelledby="start-here">
+        <h2 id="start-here">New here? Start with one of these</h2>
+        <p class="blurb">Short beginner guides. Each one ends with something you can show your friends.</p>
+        <ul class="grid three">
+          {#each starters as g (g.slug)}<li>{@render card(g, true)}</li>{/each}
+        </ul>
+      </section>
+    {/if}
+
+    {#each sections as s (s.topic)}
+      <section aria-labelledby="topic-{s.topic}">
+        <div class="topic-head">
+          <h2 id="topic-{s.topic}">{s.topic}</h2>
+          {#if s.items.length > 1}<button class="see-all" onclick={() => (topic = s.topic)}>All {s.topic} guides →</button>{/if}
+        </div>
+        {#if s.blurb}<p class="blurb">{s.blurb}</p>{/if}
+        <ul class="grid">
+          {#each s.items as g (g.slug)}<li>{@render card(g)}</li>{/each}
+        </ul>
+      </section>
+    {/each}
+
+    {#if noTopic.length}
+      <section aria-labelledby="topic-more">
+        <h2 id="topic-more">More guides</h2>
+        <ul class="grid">
+          {#each noTopic as g (g.slug)}<li>{@render card(g)}</li>{/each}
+        </ul>
+      </section>
+    {/if}
+
+    {#if programs.length}
+      <section aria-labelledby="from-ysws">
+        <h2 id="from-ysws">Guides from YSWS programs</h2>
+        <p class="blurb">Every program's guides stay here after the program ends.</p>
+        <ul class="programs">
+          {#each programs as p (p.slug)}
+            <li>
+              <a href="{base}ysws/{p.slug}/">
+                <span class="dot" data-status={p.status} aria-hidden="true"></span>
+                <span class="name">{p.title}</span>
+                <span class="state">{p.status === 'running' ? 'Running now' : p.status === 'upcoming' ? 'Coming soon' : 'Ended'}</span>
+              </a>
+            </li>
+          {/each}
+        </ul>
+      </section>
+    {/if}
   {/if}
 </div>
 
 <style>
   .library { margin-top: 2rem; }
+  .program { margin-top: 1rem; }
 
-  .search { display: flex; align-items: center; gap: 0.75rem; padding: 0 1.25rem; border-radius: 999px; background: var(--g-paper); box-shadow: var(--g-shadow); transition: box-shadow 0.15s ease; }
-  .search:hover { box-shadow: var(--g-shadow-lift); }
-  .search:focus-within { box-shadow: var(--g-shadow-lift), 0 0 0 2px var(--hc-red); }
+  /* Search: one big pill */
+  .search {
+    display: flex; align-items: center; gap: 0.75rem; max-width: 40rem; margin: 0 auto; padding: 0 1.25rem;
+    border-radius: 999px; background: var(--g-paper); border: 1.5px solid var(--g-rule-strong);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .program .search { margin: 0; max-width: none; }
+  .search:hover { border-color: var(--g-muted); }
+  .search:focus-within { border-color: var(--hc-red); box-shadow: 0 0 0 3px color-mix(in srgb, var(--hc-red) 18%, transparent); }
   .search svg { width: 1.2rem; fill: var(--g-muted); flex: none; }
-  .search input { flex: 1; min-width: 0; border: 0; background: none; padding: 0.9rem 0; font: inherit; font-size: 1.0625rem; color: var(--g-ink); outline: none; }
+  .search input { flex: 1; min-width: 0; border: 0; background: none; padding: 0.95rem 0; font: inherit; font-size: 1.0625rem; color: var(--g-ink); outline: none; }
   .search input::placeholder { color: var(--g-muted); }
 
-  .filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.25rem; margin-top: 1rem; }
-  /* Levels read like words in a sentence; the chosen one gets a highlighter stroke */
-  .levels { display: flex; flex-wrap: wrap; gap: 0.25rem; }
-  .levels button { font: inherit; font-size: 0.95rem; font-weight: 600; border: 0; background: none; color: var(--g-muted); padding: 0.25rem 0.55rem; border-radius: 0.3rem; cursor: pointer; transition: color 0.12s ease, background 0.12s ease; }
-  .levels button:hover { color: var(--g-ink); }
-  .levels button.on { color: var(--g-ink); background: var(--g-marker); }
-
-  .selects { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  select { font: inherit; font-size: 0.875rem; font-weight: 600; padding: 0.45rem 2rem 0.45rem 0.9rem; border: 1.5px solid var(--g-rule); border-radius: 999px; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238492a6'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") no-repeat right 0.6rem center / 1rem; color: var(--g-ink); appearance: none; cursor: pointer; transition: border-color 0.12s ease; }
-  select:hover { border-color: var(--g-ink); }
-  select:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
+  /* Filters: plain words in rows, the chosen one in red */
+  .filters { display: grid; gap: 0.4rem; margin: 1.25rem 0 0; padding: 0.9rem 1.1rem; border-radius: var(--hc-radius-lg); background: var(--g-sunken); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; }
+  .row-label { width: 3.25rem; flex: none; font-size: 0.8rem; font-weight: 700; color: var(--g-muted); }
+  .choices { display: flex; flex-wrap: wrap; gap: 0.15rem; }
+  .choices button {
+    font: inherit; font-size: 0.95rem; font-weight: 600; border: 0; background: none; color: var(--g-muted);
+    padding: 0.3rem 0.65rem; border-radius: 999px; cursor: pointer; transition: color 0.12s ease, background 0.12s ease;
+  }
+  .choices button:hover { color: var(--g-ink); background: var(--g-fill); }
+  .choices button.on { color: #fff; background: var(--hc-red); }
+  .more { gap: 0.5rem; padding-top: 0.6rem; margin-top: 0.2rem; border-top: 1px solid var(--g-rule); }
+  select {
+    font: inherit; font-size: 0.875rem; font-weight: 600; padding: 0.4rem 2rem 0.4rem 0.85rem;
+    border: 1.5px solid var(--g-rule-strong); border-radius: 999px;
+    background: var(--g-paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238492a6'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") no-repeat right 0.6rem center / 1rem;
+    color: var(--g-ink); appearance: none; cursor: pointer;
+  }
+  select:hover { border-color: var(--g-muted); }
   select option { background: var(--g-paper); color: var(--g-ink); }
-
-  .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; margin: 1.25rem 0 1.75rem; font-size: 0.875rem; color: var(--g-muted); }
-  .toggle { display: flex; gap: 0.4rem; align-items: center; cursor: pointer; }
+  .toggle { display: flex; gap: 0.4rem; align-items: center; margin-left: auto; font-size: 0.875rem; color: var(--g-muted); cursor: pointer; }
   .toggle input { accent-color: var(--hc-red); }
-  .reset { margin-left: auto; font: inherit; font-size: 0.875rem; font-weight: 600; border: 0; padding: 0; background: none; color: var(--g-red-text); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+  .choices button:focus-visible, select:focus-visible, .reset:focus-visible, .see-all:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
 
-  /* Guides as index cards, pinned up with a strip of tape in the topic's color */
-  .grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
-  .grid li { display: flex; }
-  .card { position: relative; display: flex; flex-direction: column; width: 100%; border-radius: var(--g-r-card); background: var(--g-paper); box-shadow: var(--g-shadow); text-decoration: none; color: inherit; transform: rotate(var(--tilt)); transition: transform 0.25s var(--hc-ease-playful, ease), box-shadow 0.25s ease; }
-  .card:hover { transform: rotate(0deg) translateY(-4px); box-shadow: var(--g-shadow-lift); }
-  .card:active { transform: rotate(0deg) scale(0.99); }
-  .card:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 4px; transform: rotate(0deg); }
-  .tape { position: absolute; top: -0.6rem; left: 50%; width: 4.75rem; height: 1.25rem; transform: translateX(-50%) rotate(-3deg); background: color-mix(in srgb, var(--tape) 55%, transparent); border-radius: 2px; z-index: 1; }
-  .cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--g-r-card) var(--g-r-card) 0 0; }
-  .body { padding: 1.4rem 1.25rem 1.15rem; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
-  .kicker { margin: 0; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--g-muted); }
-  .sep { margin: 0 0.4em; opacity: 0.5; }
+  .found { display: flex; align-items: baseline; gap: 1rem; margin: 2rem 0 1rem; }
+  .found p { margin: 0; font-weight: 700; color: var(--g-ink); }
+  .reset { font: inherit; font-size: 0.9rem; font-weight: 600; border: 0; padding: 0; background: none; color: var(--g-red-text); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+
+  /* One section per topic */
+  section { margin-top: 3.5rem; }
+  h2 { margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; color: var(--g-ink); }
+  .blurb { margin: 0.35rem 0 1.25rem; color: var(--g-muted); font-size: 1.05rem; }
+  .topic-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .see-all { font: inherit; font-size: 0.95rem; font-weight: 600; border: 0; padding: 0; background: none; color: var(--g-red-text); cursor: pointer; white-space: nowrap; }
+  .see-all:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+  /* The starter box */
+  .start { margin-top: 2.5rem; padding: 1.75rem; border-radius: var(--hc-radius-card); background: var(--g-start-bg); }
+  .start h2 { font-size: 1.6rem; }
+
+  .grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); }
+  .grid.three { grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+  .grid li { display: flex; margin: 0; }
+
+  /* Cards lead with a picture of what you'll build */
+  .card {
+    display: flex; flex-direction: column; width: 100%; overflow: hidden; border-radius: var(--hc-radius-lg);
+    background: var(--g-paper); box-shadow: var(--g-card-shadow); text-decoration: none; color: inherit;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--g-card-shadow-hover); }
+  .card:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 3px; }
+  .pic { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--g-fill); }
+  .body { display: flex; flex-direction: column; gap: 0.35rem; flex: 1; padding: 1rem 1.1rem 1.05rem; }
+  .title { font-size: 1.125rem; font-weight: 700; line-height: 1.25; color: var(--g-ink); text-wrap: balance; }
+  .big .title { font-size: 1.3rem; }
   .ext { color: var(--g-red-text); }
-  h3 { margin: 0; font-family: var(--g-font-display); font-weight: 400; font-size: 1.45rem; line-height: 1.12; color: var(--g-ink); text-wrap: balance; }
-  .desc { margin: 0; font-size: 0.925rem; color: var(--g-muted); line-height: 1.5; }
-  /* Plain facts on one line, divided by a rule: no pills */
-  .facts { display: flex; flex-wrap: wrap; gap: 0.25rem 0; margin: auto 0 0; padding-top: 0.8rem; border-top: 1px dashed var(--g-rule); font-size: 0.825rem; font-weight: 600; color: var(--sl-color-gray-2); }
-  .facts > span + span::before { content: '·'; margin: 0 0.5em; color: var(--g-muted); }
-  .level { white-space: nowrap; }
-  .dots { margin-right: 0.35em; font-size: 0.6rem; letter-spacing: 0.1em; vertical-align: 0.15em; color: var(--g-red-text); }
-  .note { position: absolute; right: 0.9rem; bottom: -0.95rem; margin: 0; padding: 0 0.4rem; transform: rotate(-4deg); font-family: var(--g-font-hand); font-size: 1.15rem; line-height: 1.2; color: var(--g-red-text); background: var(--g-canvas); border-radius: 0.3rem; }
+  .desc { font-size: 0.925rem; line-height: 1.45; color: var(--g-muted); }
+  .facts { display: flex; flex-wrap: wrap; gap: 0.15rem 0; margin-top: auto; padding-top: 0.5rem; font-size: 0.825rem; font-weight: 600; color: var(--g-soft); }
+  .facts > span + span::before { content: '·'; margin: 0 0.45em; color: var(--g-muted); }
+  .stale { color: var(--g-warn); }
+
+  /* YSWS programs as a short list with a status dot */
+  .programs { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+  .programs li { margin: 0; }
+  .programs a {
+    display: flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1rem; border-radius: var(--hc-radius-lg);
+    background: var(--g-paper); box-shadow: var(--g-card-shadow); text-decoration: none; color: var(--g-ink);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .programs a:hover { transform: translateY(-2px); box-shadow: var(--g-card-shadow-hover); }
+  .name { font-weight: 700; }
+  .state { margin-left: auto; font-size: 0.8rem; color: var(--g-muted); }
+  .dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--hc-gray); flex: none; }
+  .dot[data-status='running'] { background: var(--hc-green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--hc-green) 25%, transparent); }
+  .dot[data-status='upcoming'] { background: var(--hc-orange); }
 
   .empty { padding: 3rem 1rem; text-align: center; color: var(--g-muted); }
   .empty p { margin: 0.25rem 0; }
-  .empty .hand { font-family: var(--g-font-hand); font-size: 1.75rem; color: var(--g-red-text); }
-  .empty a { color: var(--g-red-text); }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .empty a { color: var(--g-red-text); font-weight: 600; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .filters-toggle { display: none; }
   @media (max-width: 40rem) {
+    .filters-toggle {
+      display: block; margin: 0.75rem auto 0; padding: 0.45rem 1.1rem; border-radius: 999px;
+      border: 1.5px solid var(--g-rule-strong); background: none; font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--g-ink); cursor: pointer;
+    }
+    .filters-toggle[aria-expanded='true'] { border-color: var(--hc-red); color: var(--g-red-text); }
+    .filters:not(.open) { display: none; }
     .search input { font-size: 1rem; }
-    .selects select { flex: 1 1 45%; }
+    .filters { padding: 0.85rem; }
+    .row-label { width: 100%; }
+    .more select { flex: 1 1 45%; }
+    .toggle { margin-left: 0; }
+    .start { padding: 1.25rem; }
+    section { margin-top: 2.75rem; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .card, .card:hover { transform: none; }
+    .card, .card:hover, .programs a, .programs a:hover { transform: none; }
   }
 </style>
