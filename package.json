@@ -1,0 +1,36 @@
+{
+  "name": "hackclub-guides",
+  "version": "1.0.0",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "upload-images": "node scripts/upload-images.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fazin-ahamed/hackclub-guides.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fazin-ahamed/hackclub-guides/issues"
+  },
+  "homepage": "https://github.com/fazin-ahamed/hackclub-guides#readme",
+  "private": true,
+  "type": "module",
+  "overrides": {
+    "@hackclub/tokens": "2.0.0"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.3",
+    "@astrojs/svelte": "^9.1.7",
+    "@hackclub/components": "^2.0.0",
+    "@hackclub/css-base": "^2.0.0",
+    "@hackclub/tokens": "^2.0.0",
+    "astro": "^7.5.2",
+    "svelte": "^5.61.1"
+  }
+}

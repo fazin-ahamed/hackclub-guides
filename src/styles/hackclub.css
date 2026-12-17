@@ -1,0 +1,129 @@
+/* Starlight, dressed in Hack Club's design tokens (@hackclub/tokens). */
+
+:root {
+  --sl-font: var(--hc-font-sans);
+  --sl-font-mono: var(--hc-font-mono);
+  --sl-text-h1: 2.5rem;
+  --sl-sidebar-width: 17rem;
+  --sl-content-width: 48rem;
+
+  /* dark (Starlight's default) */
+  --sl-color-accent-low: #3a1520;
+  --sl-color-accent: var(--hc-red);
+  --sl-color-accent-high: #ffb3bf;
+  --sl-color-white: #fff6eb;
+  --sl-color-gray-1: #f4ebe1;
+  --sl-color-gray-2: #c9c0b8;
+  --sl-color-gray-3: #8492a6;
+  --sl-color-gray-4: #5d6472;
+  --sl-color-gray-5: #3c4858;
+  --sl-color-gray-6: #2a2a33;
+  --sl-color-black: #17171d;
+  --sl-color-bg-nav: #1f1f27;
+  --sl-color-bg-sidebar: #17171d;
+  --sl-color-hairline-light: rgba(255, 255, 255, 0.08);
+  --sl-color-hairline: rgba(255, 255, 255, 0.1);
+
+  --level-green: #33d6a6;
+  --level-orange: #ff8c37;
+  --level-yellow: #f1c40f;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #ffe1e6;
+  --sl-color-accent: var(--hc-red);
+  --sl-color-accent-high: var(--hc-red-dark);
+  --sl-color-white: #17171d;
+  --sl-color-gray-1: #1f2d3d;
+  --sl-color-gray-2: #3c4858;
+  --sl-color-gray-3: #5d6472;
+  --sl-color-gray-4: #8492a6;
+  --sl-color-gray-5: #c7cdd6;
+  --sl-color-gray-6: #eef0f4;
+  --sl-color-gray-7: #f9fafc;
+  --sl-color-black: #ffffff;
+  --sl-color-bg-nav: #ffffff;
+  --sl-color-bg-sidebar: #f9fafc;
+  --sl-color-hairline-light: rgba(0, 0, 0, 0.06);
+  --sl-color-hairline: rgba(0, 0, 0, 0.09);
+
+  --level-green: #128a66;
+  --level-orange: #b85a12;
+  --level-yellow: #8a6d00;
+}
+
+/* Headings in Phantom Sans bold, like hackclub.com */
+.sl-markdown-content :is(h1, h2, h3, h4),
+h1#_top {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+h1#_top { font-size: var(--sl-text-h1); }
+
+/* Header */
+header.header {
+  border-bottom: 1px solid var(--sl-color-hairline);
+  backdrop-filter: saturate(180%) blur(12px);
+}
+.site-title { font-weight: 700; font-size: 1.15rem; gap: 0.6rem; }
+.site-title img { border-radius: var(--hc-radius-sm); }
+
+/* Sidebar like Orchard: quiet section labels, pill-shaped current link */
+nav.sidebar .group-label .large,
+nav.sidebar summary .group-label span {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sl-color-gray-3);
+  font-weight: 700;
+}
+nav.sidebar a {
+  border-radius: var(--hc-radius-md);
+  padding-inline: 0.6rem;
+  transition: background 0.1s ease;
+}
+nav.sidebar a:hover { background: var(--sl-color-gray-6); color: var(--sl-color-white); }
+nav.sidebar a[aria-current='page'] {
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-text-accent);
+  font-weight: 700;
+}
+
+/* Links and buttons */
+.sl-markdown-content a { text-underline-offset: 0.2em; }
+.sl-link-button.primary,
+.action.primary {
+  background: var(--hc-red);
+  border-color: var(--hc-red);
+  color: #fff;
+  border-radius: var(--hc-radius-pill);
+  box-shadow: var(--hc-shadow-glow);
+}
+.action.secondary, .sl-link-button.secondary { border-radius: var(--hc-radius-pill); }
+
+/* Cards, asides and code in Hack Club's radii */
+.sl-markdown-content :is(pre, .expressive-code .frame) { border-radius: var(--hc-radius-lg); }
+.starlight-aside { border-radius: var(--hc-radius-lg); border-inline-start-width: 4px; }
+
+/* Splash hero on the library home */
+.hero { padding-block: 2.5rem 0.5rem; }
+.hero h1 {
+  font-family: var(--hc-font-display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  background: linear-gradient(90deg, var(--hc-orange), var(--hc-red));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero .tagline { color: var(--sl-color-gray-2); font-size: 1.2rem; max-width: 38rem; }
+
+/* Banner (used for notes like "sample content" or "outdated") */
+.sl-banner {
+  background: color-mix(in srgb, var(--hc-yellow) 18%, var(--sl-color-black));
+  color: var(--sl-color-white);
+  border-bottom: 1px solid color-mix(in srgb, var(--hc-yellow) 40%, transparent);
+  font-size: 0.9rem;
+}

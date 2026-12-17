@@ -1,0 +1,11 @@
+---
+// Server side: load every guide, then hand the list to the Svelte filter island.
+import GuideLibrary from './GuideLibrary.svelte';
+import { getGuides } from '../lib/guides';
+
+const { ysws = '' } = Astro.props;
+const all = await getGuides();
+const guides = ysws ? all.filter((g) => g.ysws === ysws) : all;
+---
+
+<GuideLibrary client:load guides={guides} fixedYsws={ysws} base="/" />

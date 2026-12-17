@@ -1,0 +1,82 @@
+---
+// Starlight's sidebar with a filter box on top, like Hack Club Orchard's docs.
+// Press "/" anywhere to jump to it.
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+---
+
+<div class="filter">
+  <input
+    type="text"
+    placeholder="Filter guides"
+    aria-label="Filter the sidebar"
+    aria-keyshortcuts="/"
+    autocomplete="off"
+    spellcheck="false"
+    data-sidebar-filter
+  />
+  <kbd aria-hidden="true">/</kbd>
+</div>
+<div data-sidebar-list><Default /></div>
+<p class="no-match" data-sidebar-empty hidden>Nothing matches. Try the search at the top.</p>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('[data-sidebar-filter]');
+  const list = document.querySelector<HTMLElement>('[data-sidebar-list]');
+  if (input && list) {
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      list.querySelectorAll<HTMLLIElement>('li').forEach((li) => {
+        const link = li.querySelector(':scope > a');
+        if (!link) return;
+        li.hidden = !!q && !link.textContent!.toLowerCase().includes(q);
+      });
+      list.querySelectorAll<HTMLDetailsElement>('details').forEach((d) => {
+        if (q) d.open = true;
+        const visible = [...d.querySelectorAll('li')].some((li) => !li.hidden && li.querySelector(':scope > a'));
+        (d.closest('li') ?? d).toggleAttribute('hidden', !!q && !visible);
+      });
+      const any = [...list.querySelectorAll('li')].some((li) => !li.hidden && li.querySelector(':scope > a'));
+      document.querySelector('[data-sidebar-empty]')?.toggleAttribute('hidden', !q || any);
+    });
+    document.addEventListener('keydown', (e) => {
+      const t = e.target as HTMLElement;
+      if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(t.tagName) && !t.isContentEditable) {
+        e.preventDefault();
+        input.focus();
+      }
+      if (e.key === 'Escape' && document.activeElement === input) {
+        input.value = '';
+        input.dispatchEvent(new Event('input'));
+        input.blur();
+      }
+    });
+  }
+</script>
+
+<style>
+  .no-match { font-size: 0.85rem; color: var(--sl-color-gray-3); padding: 0 0.6rem; }
+  .filter { position: relative; margin-bottom: 0.75rem; }
+  input {
+    width: 100%;
+    padding: 0.5rem 2rem 0.5rem 0.8rem;
+    border-radius: var(--hc-radius-md);
+    border: 1px solid var(--sl-color-hairline);
+    background: var(--sl-color-bg-nav);
+    color: var(--sl-color-white);
+    font: inherit;
+    font-size: 0.9rem;
+  }
+  input:focus { outline: none; border-color: var(--hc-red); box-shadow: var(--hc-shadow-focus); }
+  kbd {
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--hc-font-mono);
+    font-size: 0.75rem;
+    padding: 0 0.35rem;
+    border-radius: var(--hc-radius-sm);
+    border: 1px solid var(--sl-color-hairline);
+    color: var(--sl-color-gray-3);
+  }
+</style>
