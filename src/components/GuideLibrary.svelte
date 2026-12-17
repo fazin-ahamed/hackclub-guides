@@ -1,6 +1,8 @@
 <script lang="ts">
   import type { GuideCard, Program } from '../lib/guides';
   import { colorFor, sortTopics } from '../lib/topics';
+  // Kubai line icons (https://icons.kubai.design, MIT). They move when their row or card is hovered.
+  import { ArrowRight, ArrowUpRight, Search } from 'kubai-icons-svelte/line';
 
   let {
     guides,
@@ -133,17 +135,13 @@
 {/snippet}
 
 {#snippet ext(g: GuideCard)}
-  {#if g.href}<span class="ext" aria-hidden="true"> ↗</span><span class="sr-only"> (opens another site)</span>{/if}
+  {#if g.href}<span class="ext" aria-hidden="true"><ArrowUpRight size={15} strokeWidth={2.2} trigger="auto" /></span><span class="sr-only"> (opens another site)</span>{/if}
 {/snippet}
 
 <div class="library not-content" class:program={!!fixedYsws} id="guides">
   <label class="search">
     <span class="sr-only">Search guides</span>
-    <svg viewBox="0 0 24 24" aria-hidden="true"
-      ><path
-        d="M10.5 4a6.5 6.5 0 1 0 4 11.6l4.4 4.4 1.4-1.4-4.4-4.4A6.5 6.5 0 0 0 10.5 4Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"
-      /></svg
-    >
+    <Search size={19} trigger="parent" />
     <input
       type="search"
       placeholder={fixedYsws ? 'Search these guides' : 'Search for a macropad, a Discord bot, a game…'}
@@ -188,7 +186,7 @@
                     <span class="state">{p.status === 'running' ? 'Running now' : p.status === 'upcoming' ? 'Coming soon' : 'Ended'}</span>
                   </span>
                   {#if p.description}<span class="pdesc">{p.description}</span>{/if}
-                  <span class="count">{p.guides === 1 ? '1 guide' : `${p.guides} guides`} <span aria-hidden="true">→</span></span>
+                  <span class="count">{p.guides === 1 ? '1 guide' : `${p.guides} guides`} <ArrowRight size={15} strokeWidth={2.2} trigger="auto" /></span>
                 </span>
               </a>
             </li>
@@ -289,7 +287,7 @@
   }
   .search:hover { border-color: var(--g-muted); }
   .search:focus-within { border-color: var(--hc-red); box-shadow: 0 0 0 3px color-mix(in srgb, var(--hc-red) 18%, transparent); }
-  .search svg { width: 1.2rem; fill: var(--g-muted); flex: none; }
+  .search :global(svg) { color: var(--g-muted); flex: none; }
   .search input { flex: 1; min-width: 0; border: 0; background: none; padding: 0.9rem 0; font: inherit; font-size: 1.0625rem; color: var(--g-ink); outline: none; }
   .search input::placeholder { color: var(--g-muted); }
 
@@ -366,7 +364,7 @@
   select {
     font: inherit; font-size: 0.85rem; font-weight: 600; padding: 0.4rem 2rem 0.4rem 0.85rem;
     border: 1.5px solid var(--g-rule-strong); border-radius: 999px;
-    background: var(--g-paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238492a6'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") no-repeat right 0.6rem center / 1rem;
+    background: var(--g-paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9.5L12 15.5L18 9.5' stroke='%238492a6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 0.6rem center / 1rem;
     color: var(--g-ink); appearance: none; cursor: pointer;
   }
   select:hover { border-color: var(--g-muted); }
@@ -400,6 +398,8 @@
   .starter .pic.ph { font-size: 1.4rem; }
   .title { font-size: 1.1rem; font-weight: 700; line-height: 1.25; color: var(--g-ink); text-wrap: balance; transition: color 0.12s ease; }
   .ext { color: var(--g-red-text); }
+  .ext :global(svg) { vertical-align: -0.15em; margin-inline-start: 0.15em; }
+  .count :global(svg) { vertical-align: -0.2em; }
   .desc { font-size: 0.925rem; line-height: 1.45; color: var(--g-muted); }
   .facts { display: flex; flex-wrap: wrap; font-size: 0.825rem; font-weight: 600; color: var(--g-soft); }
   .facts > span + span::before { content: '·'; margin: 0 0.4em; color: var(--g-muted); }

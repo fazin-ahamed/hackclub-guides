@@ -26,3 +26,5 @@ Images go next to the guide. After merge, `scripts/upload-images.mjs` moves them
 - `src/components/GuideLibrary.svelte` the search, filter and sort bar
 - `src/overrides/` Starlight's sidebar (with the `/` filter) and page title (with level, time and program)
 - `src/styles/hackclub.css` Starlight mapped onto Hack Club's tokens
+- `src/components/Icon.astro` and `src/lib/icons.ts` the icons, from [Kubai Icons](https://icons.kubai.design) (MIT). Line icons for buttons and arrows, the full-colour ones for the credits. Add an icon to `src/lib/icons.ts` before using it.
+- `public/icons/kubai/` the Kubai icons that replace Starlight's own (search, theme, menu, arrows). `npm run icons` writes them.

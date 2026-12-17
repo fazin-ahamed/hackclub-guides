@@ -3,6 +3,7 @@
 // The choice is kept in localStorage, and a small script in <head> (astro.config.mjs) puts it back
 // before the page paints, so the sidebar never flashes open on the next page.
 import Default from '@astrojs/starlight/components/Header.astro';
+import Icon from '../components/Icon.astro';
 const { hasSidebar } = Astro.locals.starlightRoute;
 ---
 
@@ -10,11 +11,7 @@ const { hasSidebar } = Astro.locals.starlightRoute;
   {
     hasSidebar && (
       <button type="button" class="fold" data-sidebar-toggle aria-controls="starlight__sidebar" aria-expanded="true">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="3.5" y="4.5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8" />
-          <path d="M9.5 4.5v15" stroke="currentColor" stroke-width="1.8" />
-          <path class="fill" d="M5.5 7.5h2v9h-2z" />
-        </svg>
+        <Icon name="sidebar" size={22} strokeWidth={1.8} />
         <span class="sr-only" data-label>Hide the sidebar</span>
       </button>
     )
@@ -23,6 +20,8 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 </div>
 
 <script>
+  import '../scripts/kubai';
+
   const KEY = 'guides:sidebar';
   const root = document.documentElement;
   const button = document.querySelector<HTMLButtonElement>('[data-sidebar-toggle]');
@@ -58,9 +57,7 @@ const { hasSidebar } = Astro.locals.starlightRoute;
   }
   .fold:hover { background: var(--g-fill); color: var(--g-ink); }
   .fold:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
-  .fold svg { width: 1.35rem; height: 1.35rem; }
-  .fill { fill: currentColor; opacity: 0.35; }
-  :global(:root[data-sidebar='hidden']) .fill { opacity: 0; }
+  .fold :global(svg) { width: 1.35rem; height: 1.35rem; }
   /* On phones Starlight's own menu button opens the sidebar, so this one only shows on wider screens. */
   @media (min-width: 50rem) { .fold { display: grid; } }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -8,6 +8,7 @@ import Default from '@astrojs/starlight/components/PageTitle.astro';
 import { sortTopics } from '../lib/topics';
 import { getGuides, getPrograms, authorsOf } from '../lib/guides';
 import flag from '../assets/flag-standalone.svg';
+import Icon from '../components/Icon.astro';
 
 const { entry, editUrl } = Astro.locals.starlightRoute;
 const d = entry.data;
@@ -65,7 +66,7 @@ const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumb
             )}
           </span>
           <span class="band-text">
-            A {program.name} guide. <span class="more">See all {program.guides} →</span>
+            A {program.name} guide. <span class="more">See all {program.guides} <Icon name="arrow-right" size={15} /></span>
           </span>
         </a>
       )}
@@ -101,9 +102,7 @@ const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumb
         </ul>
         {editUrl && (
           <a class="edit" href={editUrl.href}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 17.25V20h2.75L17.8 8.94l-2.75-2.75L4 17.25Zm15.71-9.04a1 1 0 0 0 0-1.42l-2.5-2.5a1 1 0 0 0-1.42 0l-1.83 1.84 3.75 3.75 2-1.67Z" />
-            </svg>
+            <Icon name="pencil" size={17} />
             Edit this guide
           </a>
         )}
@@ -144,7 +143,7 @@ const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumb
         {program.site && (
           <a class="edit" href={program.site}>
             Program site
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42L17.59 5H14V3ZM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" /></svg>
+            <Icon name="external-link" size={17} />
           </a>
         )}
       </div>
@@ -205,7 +204,7 @@ const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumb
     color: var(--g-ink); text-decoration: none; transition: border-color 0.15s ease, color 0.15s ease;
   }
   .edit:hover { border-color: var(--hc-red); color: var(--g-red-text); }
-  .edit svg { width: 1rem; fill: currentColor; }
+  .edit :global(svg) { width: 1.05rem; height: 1.05rem; flex: none; }
   .stale { margin: 1rem 0 0; padding: 0.7rem 0.9rem; border-radius: var(--hc-radius-md); background: color-mix(in srgb, var(--hc-orange) 14%, transparent); font-size: 0.9rem; color: var(--g-ink); }
   .cover { display: block; width: 100%; margin-top: 1.5rem; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--hc-radius-card); background: var(--g-sunken); }
 
@@ -225,6 +224,7 @@ const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumb
   .word img { height: 1.4rem; width: 1.4rem; }
   .band-text strong, .band-text { line-height: 1.35; }
   .more { font-weight: 600; color: var(--g-ink); white-space: nowrap; }
+  .more :global(svg) { width: 0.95em; height: 0.95em; vertical-align: -0.15em; margin-inline-start: 0.1em; }
 
   /* Program page */
   .program-head { padding-top: 0.25rem; }
@@ -241,7 +241,7 @@ const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumb
   }
   .program-head .lede { margin: 0.5rem 0 0; font-size: 1.2rem; line-height: 1.5; color: var(--g-muted); }
   .facts .status.running { background: color-mix(in srgb, var(--hc-green) 18%, transparent); }
-  .edit svg { width: 0.95rem; }
+  .edit :global(svg) { width: 1rem; height: 1rem; }
   .art { margin: 0.75rem 0 0; font-size: 0.85rem; color: var(--g-muted); }
 
   @media (max-width: 40rem) {
