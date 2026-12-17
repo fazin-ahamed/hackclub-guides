@@ -51,7 +51,7 @@ const programs = ysws
   .sort((a, b) => (a.status === 'running' ? 0 : 1) - (b.status === 'running' ? 0 : 1) || byName(a, b))
   .map((p) => ({
     slug: p.slug,
-    attrs: { ...iconAttrs(p), 'data-status': p.status ?? 'ended', title: p.status === 'running' ? 'Running now' : 'Ended' },
+    attrs: { ...iconAttrs(p), 'data-status': p.status ?? 'ended', title: { running: 'Running now', upcoming: 'Coming soon' }[p.status] ?? 'Ended' },
   }));
 
 // No domain yet: set SITE_URL in the hosting provider (Vercel or GitHub Pages).
@@ -65,6 +65,8 @@ export default defineConfig({
       title: 'Hack Club Guides',
       description: 'Every Hack Club guide, workshop, jam and YSWS guide in one place.',
       favicon: '/favicon.svg',
+      // No Previous/Next links: they follow sidebar order, and guides end with "What to build next" instead.
+      pagination: false,
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/fazin-ahamed/hackclub-guides' },
         { icon: 'slack', label: 'Hack Club Slack', href: 'https://hackclub.com/slack' },

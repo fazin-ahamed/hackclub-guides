@@ -2,8 +2,11 @@
 // Two styles: thin "line" icons for buttons and arrows, and the full-colour "layered" icons
 // for the few places that should stand out, like the credits. Only the icons named here end up
 // in the build, so add an icon to this list before using it.
-import { ArrowRight, ArrowUp, ArrowUpRight, Check, ExternalLink, Link, MessageCircleQuestion, Pencil, Sidebar } from 'kubai-icons/line';
-import { Award, GitBranch, Globe, HandHeart, PartyPopper, Users } from 'kubai-icons';
+import {
+  ArrowRight, ArrowUp, ArrowUpRight, Check, ChevronDown, CircleCheck, ClockAlert, ExternalLink, FlagTriangleRight, Hourglass, Keyboard,
+  Link, Live, MessageCircleQuestion, Pencil, RotateCcw, Sidebar,
+} from 'kubai-icons/line';
+import { Award, Certificate, Clapperboard, GitBranch, Globe, HandHeart, PartyPopper, Presentation, Users } from 'kubai-icons';
 import type { KubaiIconData } from 'kubai-icons';
 
 export const line = {
@@ -11,19 +14,31 @@ export const line = {
   'arrow-up': ArrowUp,
   'arrow-up-right': ArrowUpRight,
   check: Check,
+  'chevron-down': ChevronDown,
+  'circle-check': CircleCheck,
+  'clock-alert': ClockAlert,
   'external-link': ExternalLink,
+  keyboard: Keyboard,
   link: Link,
+  // Program status: on air while it runs, a finish flag once it ends, an hourglass before it starts
+  live: Live,
+  ended: FlagTriangleRight,
+  upcoming: Hourglass,
   'message-question': MessageCircleQuestion,
   pencil: Pencil,
+  'rotate-ccw': RotateCcw,
   sidebar: Sidebar,
 } satisfies Record<string, KubaiIconData>;
 
 export const layered = {
   award: Award,
+  certificate: Certificate,
+  clapperboard: Clapperboard,
   'git-branch': GitBranch,
   globe: Globe,
   'hand-heart': HandHeart,
   'party-popper': PartyPopper,
+  presentation: Presentation,
   users: Users,
 } satisfies Record<string, KubaiIconData>;
 

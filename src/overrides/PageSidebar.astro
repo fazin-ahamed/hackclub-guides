@@ -1,13 +1,22 @@
 ---
 // The column on the right of a page. On a guide it's a step list: the guide's sections, numbered,
-// on one line that fills in as you read, with "Step 2 of 4" on top, and three quiet actions under it.
+// with "Step 2 of 4" on top, a line that fills as you tick steps off, and quiet actions under it.
+// Each step also ends with a checkpoint in the page ("Mark step 2 done", then "Next: ..."), so a
+// guide feels like a course you work through. Progress stays in this browser (see lib/progress.ts).
 // Every other page keeps Starlight's own "On this page" list.
 import Default from '@astrojs/starlight/components/PageSidebar.astro';
 import MobileTableOfContents from '@astrojs/starlight/components/MobileTableOfContents.astro';
 import Icon from '../components/Icon.astro';
+import { getPrograms } from '../lib/guides';
 
 const { entry, toc } = Astro.locals.starlightRoute;
 const isGuide = entry.id.startsWith('guides/') && entry.data.type !== 'link';
+const program = isGuide && entry.data.ysws ? (await getPrograms()).find((p) => p.slug === entry.data.ysws) : undefined;
+// "Stuck?" opens the program's own channel while it runs, and Hack Club's Slack otherwise.
+const help =
+  program?.help && program.status === 'running'
+    ? { href: program.help.url, label: `Ask in #${program.help.channel}` }
+    : { href: 'https://hackclub.com/slack/', label: 'Stuck? Ask in Slack' };
 // The first item is the page title ("Overview"); the rest are the guide's own sections.
 const steps = toc ? toc.items.slice(1) : [];
 ---
@@ -18,40 +27,58 @@ const steps = toc ? toc.items.slice(1) : [];
       <div class="lg:sl-hidden">
         <MobileTableOfContents />
       </div>
-      <div class="right-sidebar-panel guide-rail sl-hidden lg:sl-block">
+      <div class="right-sidebar-panel guide-rail sl-hidden lg:sl-block" data-guide={entry.id}>
         <div class="rail">
           <p class="where" aria-live="polite">
             <span data-rail-label>{steps.length} steps</span>
+            <span class="done-count" data-rail-done hidden />
           </p>
           <div class="bar" aria-hidden="true"><i data-rail-bar /></div>
           <nav aria-label="Steps in this guide">
-              <ol class="steps">
-                <li class="intro">
-                  <a href="#_top">
-                    <span class="n" aria-hidden="true" />
-                    <span>Intro</span>
+            <ol class="steps">
+              <li class="intro">
+                <a href="#_top">
+                  <span class="n" aria-hidden="true" />
+                  <span>Intro</span>
+                </a>
+              </li>
+              {steps.map((s, i) => (
+                <li>
+                  <a href={'#' + s.slug}>
+                    <span class="n" aria-hidden="true">
+                      <b>{i + 1}</b>
+                      <Icon name="check" size={13} strokeWidth={2.4} class="tick" />
+                    </span>
+                    <span>{s.text}</span>
                   </a>
                 </li>
-                {steps.map((s, i) => (
-                  <li>
-                    <a href={'#' + s.slug}>
-                      <span class="n" aria-hidden="true">
-                        <b>{i + 1}</b>
-                        <Icon name="check" size={13} strokeWidth={2.4} class="tick" />
-                      </span>
-                      <span>{s.text}</span>
-                    </a>
-                  </li>
-                ))}
-              </ol>
+              ))}
+            </ol>
           </nav>
           <ul class="actions">
             <li><a href="#_top"><Icon name="arrow-up" size={16} />Back to top</a></li>
             <li><button type="button" data-copy-link><Icon name="link" size={16} /><span>Copy link</span></button></li>
-            <li><a href="https://hackclub.com/slack/"><Icon name="message-question" size={16} />Stuck? Ask in Slack</a></li>
+            <li><a href={help.href}><Icon name="message-question" size={16} />{help.label}</a></li>
+            <li hidden data-reset-wrap>
+              <button type="button" data-reset><Icon name="rotate-ccw" size={16} /><span>Start over</span></button>
+            </li>
+            <li class="keys"><Icon name="keyboard" size={16} /><span><kbd>[</kbd> <kbd>]</kbd> move between steps</span></li>
           </ul>
         </div>
       </div>
+      {/* The checkpoint that closes each step. The script copies it under every step. */}
+      <template data-checkpoint-tpl>
+        <div class="checkpoint not-content" data-checkpoint>
+          <button type="button" class="cp-btn" aria-pressed="false" data-cp-toggle>
+            <span class="cp-box" aria-hidden="true"><Icon name="check" size={16} strokeWidth={2.6} /></span>
+            <span data-cp-text>Mark this step done</span>
+          </button>
+          <a class="cp-next" href="#" data-cp-next hidden>
+            <span data-cp-next-text>Next step</span>
+            <Icon name="arrow-right" size={16} strokeWidth={2.2} />
+          </a>
+        </div>
+      </template>
     </>
   ) : (
     <Default />
@@ -59,13 +86,107 @@ const steps = toc ? toc.items.slice(1) : [];
 }
 
 <script>
-  // Mark the step you're reading, fill the line up to it, and say which step it is.
+  import { read, write, type GuideProgress } from '../lib/progress';
+
   for (const rail of document.querySelectorAll<HTMLElement>('.guide-rail')) {
+    const id = rail.dataset.guide!;
     const links = [...rail.querySelectorAll<HTMLAnchorElement>('.steps a')];
-    const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
-    const label = rail.querySelector<HTMLElement>('[data-rail-label]');
-    const bar = rail.querySelector<HTMLElement>('[data-rail-bar]');
-    const total = links.length - 1;
+    const slugs = links.map((a) => decodeURIComponent(a.hash.slice(1)));
+    const heads = slugs.map((s) => document.getElementById(s));
+    const titles = links.map((a) => a.textContent!.trim().replace(/^\d+\s*/, ''));
+    const steps = slugs.slice(1); // without the intro
+    const total = steps.length;
+    const label = rail.querySelector<HTMLElement>('[data-rail-label]')!;
+    const doneLabel = rail.querySelector<HTMLElement>('[data-rail-done]')!;
+    const bar = rail.querySelector<HTMLElement>('[data-rail-bar]')!;
+    const resetWrap = rail.querySelector<HTMLElement>('[data-reset-wrap]')!;
+    const finish = document.querySelector<HTMLElement>('.finish');
+    const tally = document.querySelector<HTMLElement>('[data-finish-tally]');
+    if (finish) finish.id ||= 'you-built-it';
+
+    const saved = read(id);
+    const state: GuideProgress = {
+      done: (saved?.done ?? []).filter((s) => steps.includes(s)),
+      total,
+      last: saved?.last,
+      at: Date.now(),
+    };
+    const isDone = (s: string) => state.done.includes(s);
+    const save = () => write(id, state.done.length || state.last ? { ...state, at: Date.now() } : undefined);
+
+    // Put a checkpoint at the end of every step: just before the next step's heading, and for the
+    // last step at the end of the guide's text.
+    const tpl = document.querySelector<HTMLTemplateElement>('[data-checkpoint-tpl]');
+    const body = document.querySelector('.sl-markdown-content');
+    const checkpoints: HTMLElement[] = [];
+    if (tpl && body) {
+      steps.forEach((slug, i) => {
+        const cp = tpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
+        cp.dataset.step = slug;
+        const next = heads[i + 2];
+        const anchor = next?.closest('.sl-heading-wrapper') ?? next;
+        if (anchor && body.contains(anchor)) anchor.before(cp);
+        else body.append(cp);
+        checkpoints.push(cp);
+        cp.querySelector('[data-cp-toggle]')!.addEventListener('click', () => toggle(slug, i));
+      });
+    }
+
+    const paint = () => {
+      const n = state.done.length;
+      links.forEach((a, i) => a.parentElement!.toggleAttribute('data-done', i > 0 && isDone(slugs[i])));
+      bar.style.width = `${(n / total) * 100}%`;
+      doneLabel.hidden = n === 0;
+      doneLabel.textContent = n === total ? 'All done' : `${n} done`;
+      resetWrap.hidden = n === 0;
+      checkpoints.forEach((cp, i) => {
+        const slug = steps[i];
+        const on = isDone(slug);
+        const btn = cp.querySelector<HTMLButtonElement>('[data-cp-toggle]')!;
+        btn.setAttribute('aria-pressed', String(on));
+        cp.toggleAttribute('data-on', on);
+        cp.querySelector('[data-cp-text]')!.textContent = on ? `Step ${i + 1} done` : `Mark step ${i + 1} done`;
+        const next = cp.querySelector<HTMLAnchorElement>('[data-cp-next]')!;
+        const nextText = cp.querySelector<HTMLElement>('[data-cp-next-text]')!;
+        next.hidden = !on;
+        if (i + 1 < total) {
+          next.href = '#' + steps[i + 1];
+          nextText.textContent = `Next: ${titles[i + 2]}`;
+        } else {
+          next.href = '#' + (finish?.id ?? '_top');
+          nextText.textContent = n === total ? 'You finished every step' : 'Finish up';
+        }
+      });
+      if (tally) {
+        tally.hidden = n !== total;
+        tally.textContent = total === 1 ? 'Step done' : `All ${total} steps done`;
+      }
+    };
+
+    const toggle = (slug: string, i: number) => {
+      const wasAll = state.done.length === total;
+      state.done = isDone(slug) ? state.done.filter((s) => s !== slug) : [...state.done, slug];
+      if (i + 1 < total) state.last = steps[i + 1];
+      save();
+      paint();
+      // Ticking off the last open step finishes the guide: celebrate and show the share card.
+      if (!wasAll && state.done.length === total && finish) {
+        finish.removeAttribute('data-complete');
+        void finish.offsetWidth; // restart the animation
+        finish.setAttribute('data-complete', '');
+        finish.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+      }
+    };
+
+    rail.querySelector('[data-reset]')?.addEventListener('click', () => {
+      state.done = [];
+      state.last = undefined;
+      finish?.removeAttribute('data-complete');
+      save();
+      paint();
+    });
+
+    // Mark the step you're reading and say which step it is.
     let shown = -1;
     const update = () => {
       // A step counts as the one you're on once its heading is in the top third of the screen.
@@ -79,14 +200,31 @@ const steps = toc ? toc.items.slice(1) : [];
       links.forEach((a, i) => {
         if (i === at) a.setAttribute('aria-current', 'step');
         else a.removeAttribute('aria-current');
-        a.parentElement!.toggleAttribute('data-done', i > 0 && i < at);
       });
-      if (label) label.innerHTML = at === 0 ? `${total} steps` : `<b>Step ${at}</b> of ${total}`;
-      if (bar) bar.style.width = `${(at / total) * 100}%`;
+      label.innerHTML = at === 0 ? `${total} steps` : `<b>Step ${at}</b> of ${total}`;
+      // Remember where they were, so the home page can offer to carry on from here.
+      if (at > 0 && state.last !== slugs[at]) {
+        state.last = slugs[at];
+        save();
+      }
     };
     addEventListener('scroll', update, { passive: true });
     addEventListener('resize', update);
+    paint();
     update();
+
+    // [ and ] jump to the previous and next step, like flipping pages.
+    addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || (e.key !== '[' && e.key !== ']')) return;
+      const t = e.target as HTMLElement;
+      if (t.closest('input, textarea, select, [contenteditable]')) return;
+      const to = Math.max(0, Math.min(total, (shown < 0 ? 0 : shown) + (e.key === ']' ? 1 : -1)));
+      const target = to === 0 ? document.body : heads[to];
+      if (!target) return;
+      e.preventDefault();
+      history.replaceState(null, '', to === 0 ? location.pathname : '#' + slugs[to]);
+      target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
 
     const copy = rail.querySelector<HTMLButtonElement>('[data-copy-link]');
     copy?.addEventListener('click', async () => {
@@ -105,10 +243,11 @@ const steps = toc ? toc.items.slice(1) : [];
 <style>
   .guide-rail { padding-top: 2.75rem; }
   .rail { position: sticky; top: calc(var(--sl-nav-height) + 1.5rem); max-width: 15rem; }
-  .where { margin: 0 0 0.5rem; font-size: 0.8rem; color: var(--g-muted); }
+  .where { display: flex; justify-content: space-between; gap: 0.5rem; margin: 0 0 0.5rem; font-size: 0.8rem; color: var(--g-muted); }
   .where :global(b) { font-weight: 700; color: var(--g-ink); }
-  .bar { height: 4px; border-radius: 99px; background: var(--g-rule-strong); overflow: hidden; margin-bottom: 1.25rem; }
-  .bar i { display: block; height: 100%; width: 0; background: var(--hc-red); border-radius: inherit; transition: width 0.3s var(--hc-ease-playful, ease); }
+  .done-count { font-weight: 700; color: var(--g-red-text, var(--hc-red)); }
+  .bar { height: 6px; border-radius: 99px; background: var(--g-rule-strong); overflow: hidden; margin-bottom: 1.25rem; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--hc-red); border-radius: inherit; transition: width 0.45s var(--hc-ease-playful, ease); }
 
   .steps { list-style: none; padding: 0; margin: 0; position: relative; }
   /* The line that joins the step numbers. */
@@ -125,17 +264,18 @@ const steps = toc ? toc.items.slice(1) : [];
   .n {
     position: relative; flex: none; display: grid; place-items: center; width: 1.4rem; height: 1.4rem;
     border-radius: 50%; background: var(--sl-color-bg); border: 2px solid var(--g-rule-strong);
-    font-size: 0.7rem; color: var(--g-muted);
+    font-size: 0.7rem; color: var(--g-muted); transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
   }
   .n b { font-weight: 700; }
   .intro .n { width: 0.75rem; height: 0.75rem; margin-inline: 0.325rem; }
   .n :global(.tick) { display: none; }
   .steps a[aria-current] { color: var(--g-ink); font-weight: 700; }
-  .steps a[aria-current] .n { border-color: var(--hc-red); background: var(--hc-red); color: #fff; }
-  li[data-done] .n { border-color: var(--hc-red); background: var(--sl-color-bg); color: var(--hc-red); }
+  .steps a[aria-current] .n { border-color: var(--hc-red); color: var(--hc-red); transform: scale(1.12); }
+  li[data-done] .n { border-color: var(--hc-red); background: var(--hc-red); color: #fff; }
   li[data-done] .n b { display: none; }
   li[data-done] .n :global(.tick) { display: block; }
   li[data-done] a { color: var(--g-ink); }
+  li[data-done] a[aria-current] .n { color: #fff; }
 
   .actions { list-style: none; padding: 1rem 0 0; margin: 1.25rem 0 0; border-top: 1px solid var(--g-rule); display: grid; gap: 0.15rem; }
   .actions li { margin: 0; }
@@ -144,4 +284,40 @@ const steps = toc ? toc.items.slice(1) : [];
     font: inherit; font-size: 0.85rem; color: var(--g-muted); text-decoration: none;
   }
   .actions a:hover, .actions button:hover { color: var(--g-ink); }
+  .keys { display: flex; align-items: center; gap: 0.55rem; padding: 0.6rem 0 0; font-size: 0.78rem; color: var(--g-muted); }
+  .keys kbd {
+    display: inline-grid; place-items: center; min-width: 1.3rem; height: 1.3rem; padding: 0 0.25rem; border-radius: 0.3rem;
+    border: 1px solid var(--g-rule-strong); border-bottom-width: 2px; font: 700 0.75rem/1 var(--__sl-font-mono, monospace); color: var(--g-ink);
+  }
+
+  /* The checkpoint at the end of each step (copied into the guide's text by the script). */
+  .checkpoint {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    margin: 2.25rem 0 2.5rem; padding: 0.7rem 0.7rem 0.7rem 0.8rem; border-radius: 1rem;
+    border: 1.5px dashed var(--g-rule-strong); background: var(--sl-color-bg);
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .checkpoint[data-on] { border-style: solid; border-color: color-mix(in srgb, var(--hc-red) 45%, transparent); background: color-mix(in srgb, var(--hc-red) 6%, var(--sl-color-bg)); }
+  .cp-btn {
+    display: inline-flex; align-items: center; gap: 0.65rem; padding: 0.35rem 0.6rem 0.35rem 0.35rem; border: 0; border-radius: 0.7rem;
+    background: none; cursor: pointer; font: inherit; font-weight: 700; font-size: 0.95rem; color: var(--g-ink);
+  }
+  .cp-btn:hover .cp-box { border-color: var(--hc-red); }
+  .cp-btn:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
+  .cp-box {
+    display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 0.5rem;
+    border: 2px solid var(--g-rule-strong); color: transparent; background: var(--sl-color-bg);
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.25s var(--hc-ease-playful, ease);
+  }
+  .checkpoint[data-on] .cp-box { background: var(--hc-red); border-color: var(--hc-red); color: #fff; transform: rotate(-6deg) scale(1.08); }
+  .cp-next {
+    display: inline-flex; align-items: center; gap: 0.45rem; height: 2.4rem; padding: 0 1.1rem; border-radius: 999px;
+    background: var(--hc-red); color: #fff !important; font-weight: 700; font-size: 0.9rem; text-decoration: none;
+    transition: transform 0.15s ease;
+  }
+  .cp-next:hover { transform: translateX(2px); }
+  .cp-next[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .checkpoint[data-on] .cp-box, .steps a[aria-current] .n { transform: none; }
+  }
 </style>
