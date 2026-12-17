@@ -205,7 +205,10 @@ function cleanBody(body, { title, base }) {
         if (!fence) {
           fence = f[1][0];
           // The highlighter only knows lower-case language names ("JavaScript" fails, "javascript" works).
-          return line.replace(/^(\s*(?:`{3,}|~{3,})\s*)([A-Za-z][\w+#-]*)/, (_, a, lang) => a + lang.toLowerCase());
+          // A name with other marks after it ("w!") isn't a language at all, so it shows as plain text.
+          return line
+            .replace(/^(\s*(?:`{3,}|~{3,})\s*)[A-Za-z][\w+#-]*[^\w\s+#-]\S*\s*$/, '$1text')
+            .replace(/^(\s*(?:`{3,}|~{3,})\s*)([A-Za-z][\w+#-]*)/, (_, a, lang) => a + lang.toLowerCase());
         }
         if (f[1][0] === fence) fence = null;
         return line;
@@ -412,7 +415,7 @@ const keywordTopic = { cad: 'CAD', hardware: 'Hardware', pcb: 'Hardware', 'web d
 // ---------- 3. Program guides: the guides Hack Club's programs keep in their own repos ----------
 
 // programs/manifest.json lists them and programs/files holds each file with who changed it (from its
-// git history). Running programs have a page here and their guides link to it. A guide from a program
+// git history). Programs with a page here (running or ended) link their guides to it. A guide from a program
 // that has ended stays only when it still teaches something on its own, and names the program in its
 // credits. A repo with a licence (MIT) is copied in full. A repo with no licence is listed as a link to
 // the original, since nobody has given permission to copy it.
@@ -517,7 +520,7 @@ if (existsSync(join(progDir, 'manifest.json')))
         authors: authors.length ? authors : [{ name: 'Hack Club', github: 'hackclub' }],
         credits: m.ended ? [{ name, for: `the program it was first written for (ended)`, url: `https://github.com/hackclub/${m.repo}` }] : [],
         alsoAt: [github, ...(replaces[id] ?? [])],
-        ysws: !m.ended && programs.has(m.program) ? m.program : undefined,
+        ysws: programs.has(m.program) ? m.program : undefined,
         topics: topicsFor(`${title} ${description}`, raw.slice(0, 1500)),
         languages: languagesIn(raw),
         difficulty: /advanced project|assumes some previous knowledge/i.test(raw.slice(0, 1500)) ? 'advanced' : words > 4500 ? 'intermediate' : 'beginner',

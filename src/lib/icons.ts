@@ -3,7 +3,7 @@
 // for the few places that should stand out, like the credits. Only the icons named here end up
 // in the build, so add an icon to this list before using it.
 import {
-  ArrowRight, ArrowUp, ArrowUpRight, Check, CircleCheck, ClockAlert, ExternalLink, FlagTriangleRight, Hourglass, Keyboard,
+  ArrowRight, ArrowUp, ArrowUpRight, Check, ChevronDown, CircleCheck, ClockAlert, ExternalLink, FlagTriangleRight, Hourglass, Keyboard,
   Link, Live, MessageCircleQuestion, Pencil, RotateCcw, Sidebar,
 } from 'kubai-icons/line';
 import { Award, Certificate, Clapperboard, GitBranch, Globe, HandHeart, PartyPopper, Presentation, Users } from 'kubai-icons';
@@ -14,6 +14,7 @@ export const line = {
   'arrow-up': ArrowUp,
   'arrow-up-right': ArrowUpRight,
   check: Check,
+  'chevron-down': ChevronDown,
   'circle-check': CircleCheck,
   'clock-alert': ClockAlert,
   'external-link': ExternalLink,

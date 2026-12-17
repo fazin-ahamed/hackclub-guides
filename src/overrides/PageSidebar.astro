@@ -7,9 +7,16 @@
 import Default from '@astrojs/starlight/components/PageSidebar.astro';
 import MobileTableOfContents from '@astrojs/starlight/components/MobileTableOfContents.astro';
 import Icon from '../components/Icon.astro';
+import { getPrograms } from '../lib/guides';
 
 const { entry, toc } = Astro.locals.starlightRoute;
 const isGuide = entry.id.startsWith('guides/') && entry.data.type !== 'link';
+const program = isGuide && entry.data.ysws ? (await getPrograms()).find((p) => p.slug === entry.data.ysws) : undefined;
+// "Stuck?" opens the program's own channel while it runs, and Hack Club's Slack otherwise.
+const help =
+  program?.help && program.status === 'running'
+    ? { href: program.help.url, label: `Ask in #${program.help.channel}` }
+    : { href: 'https://hackclub.com/slack/', label: 'Stuck? Ask in Slack' };
 // The first item is the page title ("Overview"); the rest are the guide's own sections.
 const steps = toc ? toc.items.slice(1) : [];
 ---
@@ -51,7 +58,7 @@ const steps = toc ? toc.items.slice(1) : [];
           <ul class="actions">
             <li><a href="#_top"><Icon name="arrow-up" size={16} />Back to top</a></li>
             <li><button type="button" data-copy-link><Icon name="link" size={16} /><span>Copy link</span></button></li>
-            <li><a href="https://hackclub.com/slack/"><Icon name="message-question" size={16} />Stuck? Ask in Slack</a></li>
+            <li><a href={help.href}><Icon name="message-question" size={16} />{help.label}</a></li>
             <li hidden data-reset-wrap>
               <button type="button" data-reset><Icon name="rotate-ccw" size={16} /><span>Start over</span></button>
             </li>

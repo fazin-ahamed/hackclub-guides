@@ -27,6 +27,16 @@
     programs = [],
   }: { guides: GuideCard[]; base?: string; fixedYsws?: string; programs?: Program[] } = $props();
 
+  // A phone shows a shorter search hint, so it isn't cut off.
+  let narrow = $state(false);
+  $effect(() => {
+    const mq = matchMedia('(max-width: 30rem)');
+    const set = () => (narrow = mq.matches);
+    set();
+    mq.addEventListener('change', set);
+    return () => mq.removeEventListener('change', set);
+  });
+
   const uniq = (xs: (string | undefined)[]) => [...new Set(xs.filter(Boolean) as string[])].sort();
   const topics = sortTopics(uniq(guides.flatMap((g) => g.topics)));
   const yswsSlugs = uniq(guides.map((g) => g.ysws));
@@ -195,7 +205,7 @@
     <Search size={19} trigger="parent" />
     <input
       type="search"
-      placeholder={fixedYsws ? 'Search these guides' : 'Search for a macropad, a Discord bot, a game…'}
+      placeholder={fixedYsws ? 'Search these guides' : narrow ? 'Search guides' : 'Search for a macropad, a Discord bot, a game…'}
       bind:value={q}
     />
   </label>
@@ -547,6 +557,14 @@
     .row .pic.ph :global(svg) { width: 1.6rem; height: 1.6rem; }
     .row .desc { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .title { font-size: 1.025rem; }
+    /* Program cards turn into rows: the logo on its colour at the left, the words beside it */
+    .programs { grid-template-columns: 1fr; gap: 0.75rem; }
+    .pcard { flex-direction: row; }
+    .stage { flex: none; width: 6.5rem; height: auto; min-height: 6rem; padding: 0.75rem; }
+    .stage img { max-height: 3.25rem; }
+    .word { font-size: 1rem; flex-direction: column; text-align: center; }
+    .pbody { padding: 0.75rem 0.9rem; gap: 0.25rem; }
+    .name { font-size: 1rem; }
     section { margin-top: 2.5rem; }
     h2 { font-size: 1.35rem; }
   }
