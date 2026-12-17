@@ -1,0 +1,314 @@
+/*
+ * Hack Club Guides.
+ *
+ * Built on Hack Club's own design system (@hackclub/tokens and @hackclub/css-base, from
+ * design.hackclub.com): Phantom Sans, the brand red, pill buttons, rounded photo cards.
+ * Layout follows the guide sites Hack Club already runs:
+ *   - every page has a sidebar on the left that folds away (button at the top left of the header)
+ *   - home: a short intro, search, three starter guides, the YSWS programs, then every guide as a list
+ *   - guide pages: the guide in the middle, "On this page" on the right
+ * No gradients and no decoration: the guides' own pictures carry the page.
+ * Written for this repo; nothing here is copied from hackclub.com, Orchard or the workshops site.
+ */
+
+:root {
+  --sl-font: var(--hc-font-sans);
+  --sl-font-mono: var(--hc-font-mono);
+  --sl-text-h1: clamp(2rem, 4.5vw, 2.75rem);
+  --sl-nav-height: 3.75rem;
+  --sl-sidebar-width: 17.5rem;
+  --sl-content-width: 46rem;
+
+  /* dark */
+  --g-canvas: var(--hc-ink);
+  --g-paper: #222129;
+  --g-sunken: #1e1d24;
+  --g-ink: var(--hc-cream);
+  --g-soft: rgba(255, 246, 235, 0.78);
+  --g-muted: rgba(255, 246, 235, 0.6);
+  --g-rule: rgba(255, 246, 235, 0.08);
+  --g-rule-strong: rgba(255, 246, 235, 0.16);
+  --g-fill: rgba(255, 246, 235, 0.06);
+  --g-red-text: var(--hc-red-light);
+  --g-warn: #ffb35c;
+  --g-start-bg: #24161b;
+  --g-card-shadow: 0 0 0 1px rgba(255, 246, 235, 0.06), 0 2px 10px rgba(0, 0, 0, 0.35);
+  --g-card-shadow-hover: 0 0 0 1px rgba(255, 246, 235, 0.1), 0 12px 28px rgba(0, 0, 0, 0.5);
+
+  --sl-color-accent-low: rgba(236, 55, 80, 0.16);
+  --sl-color-accent: var(--hc-red);
+  --sl-color-accent-high: #ffb3bf;
+  --sl-color-text-accent: var(--g-red-text);
+  --sl-color-white: var(--g-ink);
+  --sl-color-gray-1: #f4ebe1;
+  --sl-color-gray-2: #d2c9bf;
+  --sl-color-gray-3: #a49d96;
+  --sl-color-gray-4: #6d6862;
+  --sl-color-gray-5: #3d3a40;
+  --sl-color-gray-6: #26252d;
+  --sl-color-black: var(--g-canvas);
+  --sl-color-bg: var(--g-canvas);
+  --sl-color-bg-nav: var(--g-canvas);
+  --sl-color-bg-sidebar: var(--g-canvas);
+  --sl-color-hairline-light: var(--g-rule);
+  --sl-color-hairline: var(--g-rule);
+  --sl-color-hairline-shade: var(--g-rule);
+}
+
+:root[data-theme='light'] {
+  --g-canvas: var(--hc-paper);
+  --g-paper: var(--hc-paper);
+  --g-sunken: #f4f5f8;
+  --g-ink: var(--hc-ink);
+  --g-soft: rgba(23, 23, 29, 0.78);
+  --g-muted: rgba(23, 23, 29, 0.6);
+  --g-rule: rgba(23, 23, 29, 0.09);
+  --g-rule-strong: rgba(23, 23, 29, 0.16);
+  --g-fill: rgba(23, 23, 29, 0.05);
+  --g-red-text: var(--hc-red-dark);
+  --g-warn: #b45309;
+  --g-start-bg: #fff0f2;
+  --g-card-shadow: 0 0 0 1px rgba(23, 23, 29, 0.07), 0 2px 8px rgba(23, 23, 29, 0.06);
+  --g-card-shadow-hover: 0 0 0 1px rgba(23, 23, 29, 0.08), 0 14px 30px rgba(23, 23, 29, 0.12);
+
+  --sl-color-accent-high: var(--hc-red-dark);
+  --sl-color-gray-1: #2b2a30;
+  --sl-color-gray-2: #3f3d44;
+  --sl-color-gray-3: #6b6670;
+  --sl-color-gray-4: #9a948f;
+  --sl-color-gray-5: #e2e4ea;
+  --sl-color-gray-6: #f4f5f8;
+  --sl-color-gray-7: #fafbfc;
+}
+
+html,
+body { background: var(--g-canvas); }
+::selection { background: color-mix(in srgb, var(--hc-red) 25%, transparent); }
+:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
+
+/* Type: Phantom Sans everywhere, bold headings */
+.sl-markdown-content :is(h1, h2, h3, h4):not(:where(.not-content *)),
+h1#_top {
+  font-family: var(--hc-font-sans);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  text-wrap: balance;
+  color: var(--g-ink);
+}
+.sl-markdown-content h2:not(:where(.not-content *)) { font-size: 1.75rem; margin-top: 2.75rem; }
+.sl-markdown-content h3:not(:where(.not-content *)) { font-size: 1.3rem; }
+.sl-markdown-content { font-size: 1.0625rem; line-height: 1.7; }
+.sl-markdown-content :is(p, li):not(:where(.not-content *)) { text-wrap: pretty; }
+.sl-markdown-content a:not(:where(.not-content *)) {
+  color: var(--g-red-text);
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.22em;
+}
+.sl-markdown-content a:hover:not(:where(.not-content *)) { text-decoration-color: currentColor; }
+.sl-markdown-content img:not(:where(.not-content *)) { border-radius: var(--hc-radius-lg); }
+
+/* Header */
+header.header { border-bottom: 1px solid var(--g-rule); background: var(--g-canvas); }
+site-search button[data-open-modal] {
+  height: 2.375rem;
+  border: 1.5px solid var(--g-rule-strong);
+  border-radius: 999px;
+  background: var(--g-paper);
+  color: var(--g-muted);
+  padding-inline: 1rem;
+}
+site-search button[data-open-modal]:hover { color: var(--g-ink); border-color: var(--g-muted); }
+site-search button[data-open-modal] kbd { background: var(--g-fill); border: 0; border-radius: 999px; padding-inline: 0.5rem; }
+site-search dialog { border: 0; border-radius: var(--hc-radius-card); }
+
+/* Pages with a sidebar: the brand sits in the sidebar, so the header only holds search and links. */
+@media (min-width: 50rem) {
+  [data-has-sidebar] header.header .title-wrapper { display: none; }
+  [data-has-sidebar] header.header { inset-inline: var(--sl-sidebar-width) 0; width: auto; padding-inline-start: 1.5rem; }
+  [data-has-sidebar] header.header .header { display: flex; justify-content: space-between; }
+  [data-has-sidebar] header.header .header > div:has(site-search) { flex: 0 1 24rem; }
+  [data-has-sidebar] header.header site-search { display: block; width: 100%; }
+  [data-has-sidebar] header.header site-search button[data-open-modal] { width: 100%; max-width: none; justify-content: flex-start; }
+  [data-has-sidebar] header.header site-search button[data-open-modal] kbd { margin-inline-start: auto; }
+  [data-has-sidebar] .sidebar-pane { inset-block-start: 0; border-inline-end: 1px solid var(--g-rule); }
+}
+
+/* The sidebar folds away on wide screens (button in src/overrides/Header.astro).
+   Folded, the page uses the full width and the logo moves back into the header. */
+@media (min-width: 50rem) {
+  :root[data-has-sidebar][data-sidebar='hidden'] { --sl-content-inline-start: 0rem; }
+  :root[data-sidebar='hidden'] .sidebar-pane { display: none; }
+  :root[data-has-sidebar][data-sidebar='hidden'] header.header { inset-inline: 0; padding-inline-start: var(--sl-nav-pad-x); }
+  :root[data-has-sidebar][data-sidebar='hidden'] header.header .title-wrapper { display: flex; margin-inline-end: 1rem; }
+}
+
+/* Pages without a sidebar (404) and the home page: a wider middle for the list of guides. */
+:root:not([data-has-sidebar]),
+:root:has(.hero) { --sl-content-width: 60rem; }
+:root[data-sidebar='hidden']:has(.hero) { --sl-content-width: 68rem; }
+:root:not([data-has-sidebar]) .content-panel,
+:root:has(.hero) .content-panel + .content-panel { border-top: 0; }
+:root:not([data-has-sidebar]) .content-panel + .content-panel,
+:root:has(.hero) .content-panel + .content-panel { padding-top: 0; }
+
+/* Sidebar */
+.sidebar-pane { background: var(--g-canvas); scrollbar-width: thin; }
+.sidebar-content { padding: 0.875rem 0.75rem 1.5rem; }
+nav.sidebar ul.top-level > li > details > summary .group-label span,
+nav.sidebar ul.top-level > li > .group-label .large {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--g-muted);
+}
+nav.sidebar ul ul summary .group-label span { font-size: 0.9rem; font-weight: 700; color: var(--g-ink); }
+nav.sidebar ul.top-level > li + li { margin-top: 1.25rem; }
+nav.sidebar summary { padding-block: 0.2rem; }
+nav.sidebar a {
+  border-radius: var(--hc-radius-sm);
+  padding: 0.3rem 0.6rem;
+  color: var(--g-soft);
+  font-size: 0.925rem;
+}
+nav.sidebar .large { font-size: 0.925rem; }
+nav.sidebar a:hover { background: var(--g-fill); color: var(--g-ink); }
+nav.sidebar a[aria-current='page'],
+nav.sidebar a[aria-current='page']:hover {
+  background: color-mix(in srgb, var(--hc-red) 12%, transparent);
+  color: var(--g-red-text);
+  font-weight: 700;
+}
+/* Program status: a small dot, green while it runs */
+nav.sidebar a[data-status] { display: flex; align-items: center; gap: 0.5rem; }
+nav.sidebar a[data-status]::before {
+  content: '';
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--hc-gray);
+}
+nav.sidebar a[data-status='running']::before { background: var(--hc-green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--hc-green) 22%, transparent); }
+/* A program with its own icon shows the icon, with the green dot moved to the end while it runs. */
+nav.sidebar a[data-status][data-icon]::before {
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 0.35rem;
+  background: var(--icon) center / 85% no-repeat, var(--plate);
+  box-shadow: none;
+}
+nav.sidebar a[data-status='running'][data-icon]::after {
+  content: '';
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-inline-start: auto;
+  border-radius: 50%;
+  background: var(--hc-green);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--hc-green) 22%, transparent);
+}
+/* A guide made for a program carries that program's icon at the end of its line. */
+nav.sidebar a[data-program] { display: flex; align-items: center; gap: 0.5rem; }
+nav.sidebar a[data-program][data-icon]::after {
+  content: '';
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-inline-start: auto;
+  border-radius: 0.3rem;
+  background: var(--icon) center / 85% no-repeat, var(--plate);
+}
+nav.sidebar ul ul li { border-inline-start: 0 !important; margin-inline-start: 0 !important; padding-inline-start: 0 !important; }
+nav.sidebar ul ul a { padding-inline-start: 0.6rem; }
+nav.sidebar ul ul ul a { padding-inline-start: 0.9rem; }
+.right-sidebar { border-inline-start: 0; }
+.right-sidebar-panel { padding-top: 1.5rem; }
+
+/* On this page */
+starlight-toc h2 { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--g-muted); }
+starlight-toc a { color: var(--g-muted); font-size: 0.875rem; }
+starlight-toc a:hover { color: var(--g-ink); }
+starlight-toc a[aria-current='true'] { color: var(--g-red-text); font-weight: 600; }
+
+/* Buttons: Hack Club's pills */
+.sl-link-button,
+.action {
+  border-radius: 999px !important;
+  font-weight: 600;
+  padding: 0.6rem 1.25rem !important;
+  transition: transform 0.15s var(--hc-ease-playful, ease), background 0.15s ease;
+}
+.sl-link-button:hover,
+.action:hover { transform: translateY(-1px); }
+.sl-link-button:active,
+.action:active { transform: scale(0.97); }
+.sl-link-button.primary,
+.action.primary { background: var(--hc-red) !important; border: 0 !important; color: #fff !important; }
+.sl-link-button.secondary,
+.action.secondary { background: transparent !important; border: 1.5px solid var(--g-rule-strong) !important; color: var(--g-ink) !important; }
+.sl-link-button.secondary:hover,
+.action.secondary:hover { border-color: var(--g-ink) !important; }
+
+/* Code, tables, asides */
+.sl-markdown-content .expressive-code .frame { border-radius: var(--hc-radius-lg); overflow: hidden; }
+.sl-markdown-content code:not(:where(.expressive-code *, .not-content *)) {
+  padding: 0.125em 0.375em;
+  border-radius: 0.3rem;
+  background: var(--g-sunken);
+  font-size: 0.85em;
+}
+.sl-markdown-content table:not(:where(.not-content *)) { border-radius: var(--hc-radius-lg); overflow: hidden; }
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) { border: 0; border-bottom: 1px solid var(--g-rule); }
+.sl-markdown-content th:not(:where(.not-content *)) { background: var(--g-sunken); font-weight: 700; }
+.starlight-aside { border: 0; border-inline-start: 3px solid var(--sl-color-asides-border, var(--hc-blue)); border-radius: 0 var(--hc-radius-lg) var(--hc-radius-lg) 0; }
+
+.pagination-links a,
+.sl-link-card {
+  border: 1px solid var(--g-rule);
+  border-radius: var(--hc-radius-lg);
+  background: var(--g-paper);
+  box-shadow: none;
+}
+.pagination-links a:hover,
+.sl-link-card:hover { border-color: var(--g-rule-strong); box-shadow: var(--g-card-shadow-hover); }
+
+.sl-banner { background: var(--g-sunken); color: var(--g-ink); border-bottom: 1px solid var(--g-rule); font-size: 0.875rem; }
+
+/* Guides have their own edit button under the title, so the footer link would repeat it. */
+:root:has(.guide-head) footer .meta a[href*='/edit/'] { display: none; }
+
+/* Kubai icons (icons.kubai.design, MIT) in place of Starlight's own. scripts/kubai-masks.mjs writes them to
+   public/icons/kubai/; here each one is a mask over the icon's box, so it keeps Starlight's size, place,
+   rotation and text colour. Our own icons come from src/components/Icon.astro instead. */
+:is(
+  site-search button[data-open-modal] > svg,
+  .sl-theme-icon-dark, .sl-theme-icon-light, .sl-theme-icon-auto, starlight-theme-select svg.caret,
+  .sl-menu-button svg, summary > svg.caret, .pagination-links a > svg, footer .meta a[href*='/edit/'] > svg
+) {
+  background-color: currentColor;
+  -webkit-mask: var(--ki) center / contain no-repeat;
+  mask: var(--ki) center / contain no-repeat;
+}
+:is(
+  site-search button[data-open-modal] > svg,
+  .sl-theme-icon-dark, .sl-theme-icon-light, .sl-theme-icon-auto, starlight-theme-select svg.caret,
+  .sl-menu-button svg, summary > svg.caret, .pagination-links a > svg, footer .meta a[href*='/edit/'] > svg
+) > * { display: none; }
+site-search button[data-open-modal] > svg { --ki: url('/icons/kubai/search.svg'); }
+.sl-theme-icon-dark { --ki: url('/icons/kubai/moon.svg'); }
+.sl-theme-icon-light { --ki: url('/icons/kubai/sun.svg'); }
+.sl-theme-icon-auto { --ki: url('/icons/kubai/laptop.svg'); }
+starlight-theme-select svg.caret { --ki: url('/icons/kubai/chevron-down.svg'); }
+.sl-menu-button .open-menu { --ki: url('/icons/kubai/menu.svg'); }
+.sl-menu-button .close-menu { --ki: url('/icons/kubai/x.svg'); }
+summary > svg.caret { --ki: url('/icons/kubai/chevron-right.svg'); }
+.pagination-links a[rel='prev'] > svg { --ki: url('/icons/kubai/arrow-left.svg'); }
+.pagination-links a[rel='next'] > svg { --ki: url('/icons/kubai/arrow-right.svg'); }
+footer .meta a[href*='/edit/'] > svg { --ki: url('/icons/kubai/pencil.svg'); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+}

@@ -1,0 +1,26 @@
+---
+// Hack Club's flag (from github.com/hackclub/assets) and the word "Guides".
+import flag from '../assets/flag-standalone.svg';
+const { siteTitleHref } = Astro.locals.starlightRoute;
+---
+
+<a href={siteTitleHref} class="site-title brand">
+  <img src={flag.src} width={flag.width} height={flag.height} alt="Hack Club" />
+  <span translate="no">Guides</span>
+</a>
+
+<style>
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    text-decoration: none;
+    color: var(--g-ink);
+    font-family: var(--hc-font-sans);
+    font-weight: 700;
+    font-size: 1.35rem;
+    white-space: nowrap;
+  }
+  img { height: 1.75rem; width: auto; }
+  span { line-height: 1; transform: translateY(0.08em); }
+</style>

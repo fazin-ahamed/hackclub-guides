@@ -1,0 +1,147 @@
+---
+// Starlight's page body. A guide ends with its credits (who wrote it, who else helped, where it first
+// lived, the program it was made for and everyone who edited it), then a card that asks people to share
+// what they built, like the "We'd love to see what you've made" box on workshops.hackclub.com.
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import { authorsOf, getPrograms } from '../lib/guides';
+import Icon from '../components/Icon.astro';
+
+const { entry, editUrl } = Astro.locals.starlightRoute;
+const d = entry.data;
+const isGuide = entry.id.startsWith('guides/') && d.type !== 'link';
+const authors = authorsOf(d);
+const program = isGuide && d.ysws ? (await getPrograms()).find((p) => p.slug === d.ysws) : undefined;
+const repo = 'https://github.com/fazin-ahamed/hackclub-guides';
+const history = entry.filePath ? `${repo}/commits/main/${entry.filePath.replace(/^\.?\//, '')}` : undefined;
+const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+const iconOk = (u?: string) => !!u && /^(https:\/\/|\/[^/])/.test(u);
+---
+
+<Default><slot /></Default>
+{
+  isGuide && (
+    <section class="credits not-content" aria-labelledby="credits-title">
+      <h2 id="credits-title">Credits</h2>
+      <dl>
+        <div>
+          <dt><Icon kind="layered" name="users" size={22} />Written by</dt>
+          <dd>
+            {authors.map((a, i) => (
+              <>
+                {i > 0 && (i === authors.length - 1 ? ' and ' : ', ')}
+                {a.github ? (
+                  <a class="person" href={`https://github.com/${a.github}`}>
+                    <img src={`https://github.com/${a.github}.png?size=48`} alt="" width="24" height="24" loading="lazy" />
+                    {a.name}
+                  </a>
+                ) : (
+                  <span class="person">{a.name}</span>
+                )}
+              </>
+            ))}
+          </dd>
+        </div>
+        {d.credits.length > 0 && (
+          <div>
+            <dt><Icon kind="layered" name="hand-heart" size={22} />Thanks to</dt>
+            <dd>
+              <ul>
+                {d.credits.map((c) => (
+                  <li>
+                    {c.url ? <a href={c.url}>{c.name}</a> : <strong>{c.name}</strong>}, for {c.for}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        )}
+        {d.source && (
+          <div>
+            <dt><Icon kind="layered" name="globe" size={22} />First published on</dt>
+            <dd>
+              <a href={d.source}>{host(d.source)}</a>
+            </dd>
+          </div>
+        )}
+        {program && (
+          <div>
+            <dt><Icon kind="layered" name="award" size={22} />Made for</dt>
+            <dd>
+              <a class="person" href={`/ysws/${program.slug}/`}>
+                {iconOk(program.icon) && <img class="square" src={program.icon} alt="" width="24" height="24" style={`background: ${program.color}`} />}
+                {program.name}
+              </a>
+            </dd>
+          </div>
+        )}
+        {history && (
+          <div>
+            <dt><Icon kind="layered" name="git-branch" size={22} />Everyone who changed it</dt>
+            <dd>
+              <a href={history}>See every edit on GitHub</a>
+            </dd>
+          </div>
+        )}
+      </dl>
+    </section>
+  )
+}
+{
+  isGuide && (
+    <aside class="finish not-content" aria-label="You finished the guide">
+      <Icon kind="layered" name="party-popper" size={48} class="cheer" />
+      <div class="say">
+        <p class="big">You built it!</p>
+        <p>Share what you made in the #ship channel on the Hack Club Slack. People there love seeing new projects.</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://hackclub.slack.com/messages/ship">Share in #ship</a>
+        {editUrl && (
+          <a class="btn" href={editUrl.href}>
+            <Icon name="pencil" size={17} />
+            Improve this guide
+          </a>
+        )}
+      </div>
+    </aside>
+  )
+}
+
+<style>
+  .credits { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--g-rule); }
+  .credits h2 { margin: 0 0 1rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--g-muted); }
+  .credits dl { display: grid; gap: 0.85rem; margin: 0; }
+  .credits dl > div { display: grid; grid-template-columns: 13.5rem 1fr; gap: 0.25rem 1rem; align-items: center; }
+  .credits dt { display: flex; align-items: center; gap: 0.55rem; font-size: 0.9rem; font-weight: 600; color: var(--g-muted); }
+  .credits dt :global(svg) { flex: none; width: 1.4rem; height: 1.4rem; }
+  .credits dd { margin: 0; color: var(--g-ink); line-height: 1.5; }
+  .credits ul { margin: 0; padding: 0; list-style: none; }
+  .credits li + li { margin-top: 0.2rem; }
+  .credits a { color: var(--g-ink); font-weight: 600; text-decoration-color: var(--g-rule-strong); text-underline-offset: 0.2em; }
+  .credits a:hover { color: var(--g-red-text); text-decoration-color: currentColor; }
+  .person { display: inline-flex; align-items: center; gap: 0.4rem; vertical-align: middle; }
+  .person img { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--g-sunken); }
+  .person img.square { border-radius: 0.35rem; padding: 0.1rem; }
+  @media (max-width: 40rem) {
+    .credits dl > div { grid-template-columns: 1fr; }
+  }
+  .finish {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem;
+    margin-top: 2rem; padding: 1.5rem 1.75rem; border-radius: var(--hc-radius-card);
+    background: var(--g-sunken);
+  }
+  .finish :global(.cheer) { flex: none; width: 3rem; height: 3rem; }
+  .finish .say { flex: 1 1 18rem; }
+  .finish p { margin: 0; max-width: 30rem; color: var(--g-muted); }
+  .finish .big { margin-bottom: 0.3rem; font-size: 1.5rem; font-weight: 700; color: var(--g-ink); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.45rem; height: 2.6rem; padding: 0 1.2rem; border-radius: 999px;
+    border: 1.5px solid var(--g-rule-strong); font-weight: 600; font-size: 0.95rem; color: var(--g-ink);
+    text-decoration: none; transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: var(--g-ink); }
+  .btn.primary { background: var(--hc-red); border-color: var(--hc-red); color: #fff; }
+  .btn.primary:hover { border-color: var(--hc-red); }
+  .btn :global(svg) { flex: none; width: 1.05rem; height: 1.05rem; margin-inline-start: -0.2rem; }
+</style>

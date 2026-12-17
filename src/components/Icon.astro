@@ -1,0 +1,22 @@
+---
+// One Kubai icon, drawn at build time, so it shows before any script runs.
+// The script in Header.astro then wakes it up: the icon moves when its button or link is hovered.
+// kind="line" (default) follows the text colour; kind="layered" is the full-colour style, tinted
+// from `color` (Hack Club red unless told otherwise).
+import { toSvg } from 'kubai-icons';
+import { layered, line, type LayeredName, type LineName } from '../lib/icons';
+
+type Props =
+  | { kind?: 'line'; name: LineName; size?: number; strokeWidth?: number; color?: string; class?: string }
+  | { kind: 'layered'; name: LayeredName; size?: number; color?: string; class?: string };
+
+const { kind = 'line', name, size = 20, color, class: className } = Astro.props;
+const strokeWidth = 'strokeWidth' in Astro.props ? Astro.props.strokeWidth : undefined;
+const icon = kind === 'layered' ? layered[name as LayeredName] : line[name as LineName];
+const tint = kind === 'layered' ? (color ?? 'var(--hc-red)') : color;
+let svg = toSvg(icon, { size, ...(tint && { color: tint }), ...(strokeWidth && { strokeWidth }) });
+svg = svg.replace('<svg ', `<svg data-ki="${kind}:${name}" ${className ? `data-ki-class="${className}" ` : ''}`);
+if (className) svg = svg.replace('class="kubai-icon', `class="${className} kubai-icon`);
+---
+
+<Fragment set:html={svg} />
