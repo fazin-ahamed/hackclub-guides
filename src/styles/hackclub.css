@@ -181,35 +181,40 @@ nav.sidebar a[aria-current='page']:hover {
   color: var(--g-red-text);
   font-weight: 700;
 }
-/* Program status: a small dot, green while it runs */
+/* Program status. No dots: a program that is running shows Hack Club red's on-air mark at the end of its line,
+   one that is coming soon an hourglass, and one that has ended fades back (grey icon, quieter name). */
 nav.sidebar a[data-status] { display: flex; align-items: center; gap: 0.5rem; }
-nav.sidebar a[data-status]::before {
+nav.sidebar a[data-status]:not([data-icon])::before {
   content: '';
   flex: none;
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: var(--hc-gray);
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 0.35rem;
+  background: var(--g-fill);
 }
-nav.sidebar a[data-status='running']::before { background: var(--hc-green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--hc-green) 22%, transparent); }
-/* A program with its own icon shows the icon, with the green dot moved to the end while it runs. */
+/* A program with its own icon shows it on the program's own colour. */
 nav.sidebar a[data-status][data-icon]::before {
+  content: '';
+  flex: none;
   width: 1.4rem;
   height: 1.4rem;
   border-radius: 0.35rem;
   background: var(--icon) center / 85% no-repeat, var(--plate);
-  box-shadow: none;
+  transition: filter 0.15s ease, opacity 0.15s ease;
 }
-nav.sidebar a[data-status='running'][data-icon]::after {
+nav.sidebar a:is([data-status='running'], [data-status='upcoming'])::after {
   content: '';
   flex: none;
-  width: 0.45rem;
-  height: 0.45rem;
+  width: 1rem;
+  height: 1rem;
   margin-inline-start: auto;
-  border-radius: 50%;
-  background: var(--hc-green);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--hc-green) 22%, transparent);
+  -webkit-mask: var(--ki) center / contain no-repeat;
+  mask: var(--ki) center / contain no-repeat;
 }
+nav.sidebar a[data-status='running']::after { --ki: url('/icons/kubai/live.svg'); background: var(--hc-red); }
+nav.sidebar a[data-status='upcoming']::after { --ki: url('/icons/kubai/upcoming.svg'); background: color-mix(in srgb, var(--hc-orange) 85%, var(--g-ink)); }
+nav.sidebar a[data-status='ended']:not([aria-current='page']) { color: var(--g-muted); }
+nav.sidebar a[data-status='ended']:not([aria-current='page'], :hover, :focus-visible)::before { filter: grayscale(1); opacity: 0.55; }
 /* A guide made for a program carries that program's icon at the end of its line. */
 nav.sidebar a[data-program] { display: flex; align-items: center; gap: 0.5rem; }
 nav.sidebar a[data-program][data-icon]::after {
@@ -286,7 +291,8 @@ starlight-toc a[aria-current='true'] { color: var(--g-red-text); font-weight: 60
 :is(
   site-search button[data-open-modal] > svg,
   .sl-theme-icon-dark, .sl-theme-icon-light, .sl-theme-icon-auto, starlight-theme-select svg.caret,
-  .sl-menu-button svg, summary > svg.caret, .pagination-links a > svg, footer .meta a[href*='/edit/'] > svg
+  .sl-menu-button svg, summary > svg.caret, .pagination-links a > svg, footer .meta a[href*='/edit/'] > svg,
+  .sl-anchor-icon > svg, .starlight-aside__icon
 ) {
   background-color: currentColor;
   -webkit-mask: var(--ki) center / contain no-repeat;
@@ -295,7 +301,8 @@ starlight-toc a[aria-current='true'] { color: var(--g-red-text); font-weight: 60
 :is(
   site-search button[data-open-modal] > svg,
   .sl-theme-icon-dark, .sl-theme-icon-light, .sl-theme-icon-auto, starlight-theme-select svg.caret,
-  .sl-menu-button svg, summary > svg.caret, .pagination-links a > svg, footer .meta a[href*='/edit/'] > svg
+  .sl-menu-button svg, summary > svg.caret, .pagination-links a > svg, footer .meta a[href*='/edit/'] > svg,
+  .sl-anchor-icon > svg, .starlight-aside__icon
 ) > * { display: none; }
 site-search button[data-open-modal] > svg { --ki: url('/icons/kubai/search.svg'); }
 .sl-theme-icon-dark { --ki: url('/icons/kubai/moon.svg'); }
@@ -308,6 +315,17 @@ summary > svg.caret { --ki: url('/icons/kubai/chevron-right.svg'); }
 .pagination-links a[rel='prev'] > svg { --ki: url('/icons/kubai/arrow-left.svg'); }
 .pagination-links a[rel='next'] > svg { --ki: url('/icons/kubai/arrow-right.svg'); }
 footer .meta a[href*='/edit/'] > svg { --ki: url('/icons/kubai/pencil.svg'); }
+/* Heading links: a quiet # that turns red on hover, in place of Starlight's chain link */
+.sl-anchor-icon > svg { --ki: url('/icons/kubai/hash.svg'); }
+.sl-markdown-content .sl-anchor-link { color: var(--g-muted); transition: color 0.12s ease, opacity 0.12s ease; }
+.sl-markdown-content .sl-anchor-link:hover,
+.sl-markdown-content .sl-anchor-link:focus-visible { color: var(--g-red-text); }
+/* Asides keep their colours; only the icon changes */
+.starlight-aside--note .starlight-aside__icon { --ki: url('/icons/kubai/info.svg'); }
+.starlight-aside--tip .starlight-aside__icon { --ki: url('/icons/kubai/lightbulb.svg'); }
+.starlight-aside--caution .starlight-aside__icon { --ki: url('/icons/kubai/triangle-alert.svg'); }
+.starlight-aside--danger .starlight-aside__icon { --ki: url('/icons/kubai/octagon-alert.svg'); }
+.starlight-aside__icon { width: 1.15em; height: 1.15em; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }

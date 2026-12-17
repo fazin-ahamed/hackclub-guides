@@ -18,6 +18,19 @@ const names = {
   'arrow-left': line.ArrowLeft,
   'arrow-right': line.ArrowRight,
   pencil: line.Pencil,
+  // Heading anchors
+  hash: line.Hash,
+  // Program status in the sidebar: on air, finished, not started yet
+  live: line.Live,
+  ended: line.FlagTriangleRight,
+  upcoming: line.Hourglass,
+  // A guide nobody has checked lately
+  'clock-alert': line.ClockAlert,
+  // Asides (:::note, :::tip, :::caution, :::danger)
+  info: line.Info,
+  lightbulb: line.Lightbulb,
+  'triangle-alert': line.TriangleAlert,
+  'octagon-alert': line.OctagonAlert,
 };
 
 const dir = new URL('../public/icons/kubai/', import.meta.url);

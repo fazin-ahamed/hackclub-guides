@@ -20,6 +20,7 @@ const program = programs.find((p) => (isProgram ? `ysws/${p.slug}` === entry.id 
 const authors = authorsOf(d);
 const pic = (u?: string) => (u && /^(https:\/\/|\/[^/])/.test(u) ? u : undefined);
 const statusText = { running: 'Running now', ended: 'Ended', upcoming: 'Coming soon' };
+const statusIcon = { running: 'live', ended: 'ended', upcoming: 'upcoming' } as const;
 const checked = d.last_checked;
 const outdated = !checked || Date.now() - checked.getTime() > 365 * 24 * 60 * 60 * 1000;
 const fmt = (x: Date) => x.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -96,6 +97,7 @@ const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumb
       </div>
       {outdated && (
         <p class="stale">
+          <Icon name="clock-alert" size={16} />
           {checked
             ? `Last checked ${fmt(checked)}, so a step may have changed. Tell us if one doesn't work.`
             : "Nobody has checked this guide yet. If a step doesn't work, tell us or fix it."}
@@ -124,7 +126,10 @@ const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumb
       {program.description && <p class="lede">{program.description}</p>}
       <div class="byline">
         <ul class="facts">
-          <li class={`status ${program.status}`}>{statusText[program.status]}</li>
+          <li class={`status ${program.status}`}>
+            <Icon name={statusIcon[program.status]} size={17} strokeWidth={2.2} />
+            {statusText[program.status]}
+          </li>
           <li>{program.guides} {program.guides === 1 ? 'guide' : 'guides'}</li>
         </ul>
         {program.site && (
@@ -201,8 +206,9 @@ const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumb
   }
   .edit:hover { color: var(--g-red-text); background: var(--g-fill); }
   .edit :global(svg) { width: 1rem; height: 1rem; flex: none; }
-  .stale { display: flex; align-items: baseline; gap: 0.5rem; margin: 0.6rem 0 0; font-size: 0.85rem; color: var(--g-muted); }
-  .stale::before { content: ''; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--hc-orange); transform: translateY(-0.05rem); }
+  /* A clock with a mark: the guide may be out of date. Orange like Hack Club's warnings, but only the icon. */
+  .stale { display: flex; align-items: flex-start; gap: 0.45rem; margin: 0.6rem 0 0; font-size: 0.85rem; line-height: 1.4; color: var(--g-muted); }
+  .stale :global(svg) { flex: none; width: 1rem; height: 1rem; margin-top: 0.05rem; color: color-mix(in srgb, var(--hc-orange) 85%, var(--g-ink)); }
   .cover { display: block; width: 100%; margin-top: 1.5rem; aspect-ratio: 2 / 1; max-height: 24rem; object-fit: cover; border-radius: var(--hc-radius-card); background: var(--g-sunken); }
 
   /* Program page */
@@ -220,10 +226,15 @@ const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumb
   }
   .program-head .lede { margin: 0.5rem 0 0; font-size: 1.2rem; line-height: 1.5; color: var(--g-muted); }
   .program-head .byline { padding: 0.9rem 0; border-block: 1px solid var(--g-rule); }
-  .program-head .facts { gap: 0.3rem; }
-  .program-head .facts li + li::before { content: none; }
-  .program-head .facts li { padding: 0.2rem 0.65rem; border-radius: 999px; background: var(--g-sunken); font-size: 0.85rem; font-weight: 600; color: var(--g-ink); }
-  .facts .status.running { background: color-mix(in srgb, var(--hc-green) 18%, transparent); }
+  /* Status: an icon and a word, no coloured pill. Running gets Hack Club red's on-air mark; ended is a
+     quiet finish flag; coming soon an hourglass. The guide count follows in the same plain line. */
+  .program-head .facts li { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.95rem; font-weight: 600; color: var(--g-soft); }
+  .program-head .facts li + li::before { content: '·'; margin: 0 0.15em 0 0.55em; color: var(--g-muted); }
+  .facts .status { color: var(--g-ink); font-weight: 700; }
+  .facts .status :global(svg) { flex: none; width: 1.1rem; height: 1.1rem; }
+  .facts .status.running :global(svg) { color: var(--hc-red); }
+  .facts .status.ended { color: var(--g-muted); }
+  .facts .status.upcoming :global(svg) { color: color-mix(in srgb, var(--hc-orange) 85%, var(--g-ink)); }
   .program-head .edit { padding: 0.4rem 0.9rem; border-radius: 999px; border: 1.5px solid var(--g-rule-strong); color: var(--g-ink); }
   .program-head .edit:hover { border-color: var(--hc-red); background: none; }
   .word { display: inline-flex; align-items: center; gap: 0.4rem; color: #fff; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; }

@@ -2,7 +2,22 @@
   import type { GuideCard, Program } from '../lib/guides';
   import { colorFor, sortTopics } from '../lib/topics';
   // Kubai line icons (https://icons.kubai.design, MIT). They move when their row or card is hovered.
-  import { ArrowRight, ArrowUpRight, Search } from 'kubai-icons-svelte/line';
+  import {
+    ArrowRight, ArrowUpRight, BookOpen, Bot, Cpu, Cube, FlagTriangleRight, Gamepad, Globe, Hourglass, Live, Search,
+    Sparkles, SquareTerminal,
+  } from 'kubai-icons-svelte/line';
+
+  // One icon per topic, for the tabs and for guides that have no picture yet. A topic not listed here gets the book.
+  const topicIcons: Record<string, typeof Globe> = {
+    web: Globe, games: Gamepad, hardware: Cpu, cad: Cube, bots: Bot, terminal: SquareTerminal, ai: Sparkles,
+  };
+  const iconFor = (t: string) => topicIcons[t.toLowerCase()] ?? BookOpen;
+  // Program status: on air while it runs, a finish flag once it ends, an hourglass before it starts.
+  const statusOf = {
+    running: { icon: Live, text: 'Running now' },
+    upcoming: { icon: Hourglass, text: 'Coming soon' },
+    ended: { icon: FlagTriangleRight, text: 'Ended' },
+  } as const;
 
   let {
     guides,
@@ -119,8 +134,9 @@
   {#if g.thumbnail}
     <img class="pic" src={g.thumbnail} alt="" loading="lazy" />
   {:else}
-    <!-- No picture yet: the topic's color and name, so the rows still line up. -->
-    <span class="pic ph" style="--c: {colorFor(g.topics[0] ?? '')}" aria-hidden="true">{g.topics[0] ?? 'Guide'}</span>
+    {@const Topic = iconFor(g.topics[0] ?? '')}
+    <!-- No picture yet: the topic's icon, color and name, so the rows still line up. -->
+    <span class="pic ph" style="--c: {colorFor(g.topics[0] ?? '')}" aria-hidden="true"><Topic size={28} strokeWidth={1.8} trigger="parent" /><span>{g.topics[0] ?? 'Guide'}</span></span>
   {/if}
 {/snippet}
 
@@ -176,6 +192,7 @@
         <p class="blurb">You Ship, We Ship programs send you something real for what you build. Their guides stay here after a program ends.</p>
         <ul class="programs">
           {#each programs as p (p.slug)}
+            {@const s = statusOf[p.status] ?? statusOf.ended}
             <li>
               <a class="pcard" href="{base}ysws/{p.slug}/" data-status={p.status}>
                 <span class="stage" style="--plate: {p.color}">
@@ -184,7 +201,7 @@
                 <span class="pbody">
                   <span class="ptop">
                     <span class="name">{p.name}</span>
-                    <span class="state">{p.status === 'running' ? 'Running now' : p.status === 'upcoming' ? 'Coming soon' : 'Ended'}</span>
+                    <span class="state"><s.icon size={16} strokeWidth={2.2} trigger="auto" />{s.text}</span>
                   </span>
                   {#if p.description}<span class="pdesc">{p.description}</span>{/if}
                   <span class="count">{p.guides === 1 ? '1 guide' : `${p.guides} guides`} <ArrowRight size={15} strokeWidth={2.2} trigger="auto" /></span>
@@ -212,8 +229,9 @@
       <div class="tabs" role="group" aria-label="Topic">
         <button type="button" class:on={!topic} aria-pressed={!topic} onclick={() => (topic = '')}>All <span class="n">{guides.length}</span></button>
         {#each tabs as t (t.topic)}
+          {@const Topic = iconFor(t.topic)}
           <button type="button" class:on={topic === t.topic} aria-pressed={topic === t.topic} style="--c: {t.color}" onclick={() => (topic = topic === t.topic ? '' : t.topic)}>
-            <span class="swatch" aria-hidden="true"></span>{t.topic} <span class="n">{t.count}</span>
+            <span class="ti" aria-hidden="true"><Topic size={17} strokeWidth={2} trigger="parent" /></span>{t.topic} <span class="n">{t.count}</span>
           </button>
         {/each}
       </div>
@@ -313,9 +331,14 @@
   .pbody { display: flex; flex-direction: column; gap: 0.35rem; flex: 1; padding: 0.85rem 1rem 1rem; }
   .ptop { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
   .name { font-size: 1.05rem; font-weight: 700; }
-  .state { flex: none; padding: 0.1rem 0.55rem; border-radius: 999px; background: var(--g-sunken); font-size: 0.75rem; font-weight: 700; color: var(--g-muted); }
-  [data-status='running'] .state { background: color-mix(in srgb, var(--hc-green) 18%, transparent); color: color-mix(in srgb, var(--hc-green) 65%, var(--g-ink)); }
-  [data-status='upcoming'] .state { background: color-mix(in srgb, var(--hc-orange) 18%, transparent); color: var(--g-ink); }
+  /* Status: an icon and a word, no coloured pill. Running gets Hack Club red's on-air mark; ended is a
+     quiet finish flag; coming soon an hourglass. */
+  .state { flex: none; display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.8rem; font-weight: 700; color: var(--g-muted); }
+  .state :global(svg) { flex: none; }
+  [data-status='running'] .state { color: var(--g-ink); }
+  [data-status='running'] .state :global(svg) { color: var(--hc-red); }
+  [data-status='upcoming'] .state { color: var(--g-ink); }
+  [data-status='upcoming'] .state :global(svg) { color: color-mix(in srgb, var(--hc-orange) 85%, var(--g-ink)); }
   .pdesc { font-size: 0.875rem; line-height: 1.45; color: var(--g-muted); display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .count { margin-top: auto; padding-top: 0.35rem; font-size: 0.85rem; font-weight: 700; color: var(--g-soft); }
   .pcard:hover .count { color: var(--g-red-text); }
@@ -344,7 +367,9 @@
   .tabs button:hover { color: var(--g-ink); }
   .tabs button.on { color: var(--g-ink); border-bottom-color: var(--c); }
   .tabs button:focus-visible { outline: 2px solid var(--hc-red); outline-offset: -2px; border-radius: 0.4rem; }
-  .swatch { width: 0.55rem; height: 0.55rem; border-radius: 2px; background: var(--c); }
+  /* Each topic's icon, in the topic's color (darkened a little so it reads on white and on dark) */
+  .ti { display: inline-grid; color: color-mix(in srgb, var(--c) 80%, var(--g-ink)); }
+  .ti :global(svg) { display: block; }
   .n { font-size: 0.8rem; font-weight: 600; color: var(--g-muted); }
 
   .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1rem 0 0.5rem; }
@@ -373,11 +398,15 @@
   .main { display: flex; flex-direction: column; gap: 0.25rem; }
 
   .pic { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--g-fill); }
+  /* No picture yet: the topic's icon over its name, on a tint of its color */
   .pic.ph {
-    display: grid; place-items: center; font-size: 0.95rem; font-weight: 700;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35rem;
+    font-size: 0.95rem; font-weight: 700;
     color: color-mix(in srgb, var(--c) 75%, var(--g-ink)); background: color-mix(in srgb, var(--c) 14%, var(--g-paper));
   }
-  .starter .pic.ph { font-size: 1.4rem; }
+  .pic.ph :global(svg) { flex: none; width: 1.75rem; height: 1.75rem; }
+  .starter .pic.ph { font-size: 1.4rem; gap: 0.6rem; }
+  .starter .pic.ph :global(svg) { width: 3rem; height: 3rem; }
   .title { font-size: 1.1rem; font-weight: 700; line-height: 1.25; color: var(--g-ink); text-wrap: balance; transition: color 0.12s ease; }
   .ext { color: var(--g-red-text); }
   .ext :global(svg) { vertical-align: -0.15em; margin-inline-start: 0.15em; }
@@ -409,7 +438,9 @@
     .starters li { flex: 0 0 78%; scroll-snap-align: start; }
     .row { grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.9rem; align-items: start; }
     .row .pic { aspect-ratio: 1; }
-    .row .pic.ph { font-size: 0.65rem; }
+    /* On a phone the square is too small for the word, so only the icon shows */
+    .row .pic.ph > span { display: none; }
+    .row .pic.ph :global(svg) { width: 1.6rem; height: 1.6rem; }
     .row .desc { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .title { font-size: 1.025rem; }
     section { margin-top: 2.5rem; }
