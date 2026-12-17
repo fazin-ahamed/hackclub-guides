@@ -1,0 +1,6 @@
+Sample files for the design preview, all made for this repo.
+
+555-timer-parts.pdf
+  A two-page parts list and wiring table for the "Blink an LED with a 555 timer" sample guide.
+case-base.stl
+  A 60 x 40 x 20 mm open box with 2 mm walls, for the "3D printed case" sample guide.

@@ -2,7 +2,7 @@
 // Two styles: thin "line" icons for buttons and arrows, and the full-colour "layered" icons
 // for the few places that should stand out, like the credits. Only the icons named here end up
 // in the build, so add an icon to this list before using it.
-import { ArrowRight, ArrowUp, ArrowUpRight, Check, ExternalLink, Link, MessageCircleQuestion, Pencil, Sidebar } from 'kubai-icons/line';
+import { ArrowRight, ArrowUp, ArrowUpRight, Check, ChevronDown, ExternalLink, Link, MessageCircleQuestion, Pencil, Sidebar } from 'kubai-icons/line';
 import { Award, GitBranch, Globe, HandHeart, PartyPopper, Users } from 'kubai-icons';
 import type { KubaiIconData } from 'kubai-icons';
 
@@ -11,6 +11,7 @@ export const line = {
   'arrow-up': ArrowUp,
   'arrow-up-right': ArrowUpRight,
   check: Check,
+  'chevron-down': ChevronDown,
   'external-link': ExternalLink,
   link: Link,
   'message-question': MessageCircleQuestion,

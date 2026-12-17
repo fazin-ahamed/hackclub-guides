@@ -30,10 +30,13 @@
     "astro": "^7.5.2",
     "kubai-icons": "^0.28.0",
     "kubai-icons-svelte": "^0.28.0",
-    "svelte": "^5.61.1"
+    "pdfjs-dist": "^5.7.284",
+    "svelte": "^5.61.1",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/three": "^0.187.0",
     "typescript": "^5.9.3"
   }
 }

@@ -20,7 +20,7 @@ const iconOk = (u?: string) => !!u && /^(https:\/\/|\/[^/])/.test(u);
 const submit = program?.status === 'running' ? program.submit : undefined;
 const next = isGuide ? await whatNext(entry.id, d.build_next) : [];
 // Bare links to videos, PDFs and slides become embeds (see src/lib/embeds.ts).
-const body = embed(await Astro.slots.render('default'));
+const body = await embed(await Astro.slots.render('default'));
 const levelName = (l?: string) => (l ? l[0].toUpperCase() + l.slice(1) : '');
 ---
 
@@ -154,17 +154,9 @@ const levelName = (l?: string) => (l ? l[0].toUpperCase() + l.slice(1) : '');
   )
 }
 
-{
-  isGuide && (
-    <dialog class="zoom" aria-label="Picture">
-      <form method="dialog"><button class="close" aria-label="Close">×</button></form>
-      <img alt="" />
-    </dialog>
-  )
-}
-
 <script>
   import { load, onChange, setDone } from '../lib/progress';
+  import { setUpMedia } from '../scripts/media';
 
   const body = document.querySelector<HTMLElement>('.sl-markdown-content');
   const isGuide = !!document.querySelector('.finish');
@@ -206,26 +198,8 @@ const levelName = (l?: string) => (l ? l[0].toUpperCase() + l.slice(1) : '');
     paint();
   }
 
-  // Click a picture in a guide to see it big. Escape, the × or a click outside closes it.
-  const zoom = document.querySelector<HTMLDialogElement>('dialog.zoom');
-  if (body && zoom) {
-    const big = zoom.querySelector('img')!;
-    for (const img of body.querySelectorAll<HTMLImageElement>('img')) {
-      if (img.closest('a')) continue;
-      img.classList.add('zoomable');
-      img.tabIndex = 0;
-      img.setAttribute('role', 'button');
-      img.setAttribute('aria-label', `${img.alt || 'Picture'}, open bigger`);
-      const open = () => {
-        big.src = img.currentSrc || img.src;
-        big.alt = img.alt;
-        zoom.showModal();
-      };
-      img.addEventListener('click', open);
-      img.addEventListener('keydown', (e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), open()));
-    }
-    zoom.addEventListener('click', (e) => e.target === zoom && zoom.close());
-  }
+  // Pictures, clips, videos, PDFs and 3D models in the guide (see src/lib/embeds.ts).
+  if (body) setUpMedia(body);
 </script>
 
 <style>
@@ -284,12 +258,13 @@ const levelName = (l?: string) => (l ? l[0].toUpperCase() + l.slice(1) : '');
   .next .m { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--g-muted); }
   .next .plate { width: 1.1rem; height: 1.1rem; border-radius: 0.25rem; padding: 0.08rem; }
 
-  .zoom { max-width: min(92vw, 80rem); max-height: 92vh; padding: 0; border: 0; border-radius: 0.75rem; background: transparent; overflow: visible; }
-  .zoom::backdrop { background: rgba(10, 10, 14, 0.82); }
-  .zoom img { display: block; max-width: min(92vw, 80rem); max-height: 92vh; border-radius: 0.75rem; }
-  .zoom .close {
-    position: absolute; top: -0.9rem; right: -0.9rem; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 0;
-    background: var(--hc-paper, #fff); color: var(--hc-ink, #17171d); font-size: 1.4rem; line-height: 1; cursor: pointer;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  /* On a phone the next guides are a short list: small picture on the left, name and level on the right */
+  @media (max-width: 40rem) {
+    .next ul { grid-template-columns: 1fr; gap: 0.5rem; }
+    .next a { display: grid; grid-template-columns: 5.5rem 1fr; grid-template-rows: auto auto; column-gap: 0.85rem; row-gap: 0.15rem; align-items: center; }
+    .next .pic { grid-row: span 2; aspect-ratio: 4 / 3; border-radius: 0.55rem; }
+    .next .t { align-self: end; font-size: 0.95rem; }
+    .next .m { align-self: start; }
+    .next .pic .blank img.big { width: 2.25rem; height: 2.25rem; }
   }
 </style>

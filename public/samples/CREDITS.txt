@@ -9,3 +9,7 @@ first-website.jpg, godot-platformer.jpg
 
 first-website-result.png
   A screenshot of the code in the "Your first website" sample guide, made for this repo.
+first-website-phone.png
+  The same page at phone width, made for this repo.
+first-website-style.mp4
+  A 4-second clip of the page before and after style.css, made for this repo.
