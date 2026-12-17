@@ -90,6 +90,7 @@ export default defineConfig({
         PageTitle: './src/overrides/PageTitle.astro',
         SiteTitle: './src/overrides/SiteTitle.astro',
         MarkdownContent: './src/overrides/MarkdownContent.astro',
+        PageSidebar: './src/overrides/PageSidebar.astro',
       },
       // Browse first (everything, then by topic, then by program), and writing a guide last.
       sidebar: [
