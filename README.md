@@ -18,13 +18,32 @@ Add a Markdown file to `src/content/docs/guides/`. The fields at the top are che
 
 Images go next to the guide. After merge, `scripts/upload-images.mjs` moves them to cdn.hackclub.com (it needs the `CDN_API_KEY` secret, never committed).
 
+## Guides moved from the old sites
+
+Every guide from [workshops.hackclub.com](https://workshops.hackclub.com), [jams.hackclub.com](https://jams.hackclub.com) (jams, batches and its guide list) and [guides.hackclub.com](https://guides.hackclub.com) lives here now. `scripts/import-guides.mjs` moved them:
+
+```sh
+# clones of hackclub/hackclub (workshops/ only), hackclub/jams, plus guides.hackclub.com/api/guides saved as guides-api.json
+node scripts/import-guides.mjs ../hcg-sources
+```
+
+- A guide that was on more than one site is kept once; the log lists each duplicate it dropped.
+- Every moved guide keeps its authors and a link to where it first lived. Workshop text is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (code MIT), as in hackclub/hackclub, and those pages say so in their credits.
+- Moved guides carry `imported: true`. Running the script again rewrites only those, so edit a moved guide by removing that line first.
+- Topics and levels were guessed from each guide's title and description. Fix any that look wrong.
+- Cover pictures that no longer load were left out (the topic icon shows instead). Translations were not moved yet.
+
+## Progress through a guide
+
+Each step of a guide ends with a checkpoint ("Mark step 2 done", then "Next: ..."). Ticked steps fill the step list on the right, the home page offers to pick up where you left off, and finishing every step opens the "You built it!" card. Progress stays in the reader's browser (`src/lib/progress.ts`); nothing is sent anywhere. `[` and `]` move between steps.
+
 ## Where things are
 
 - `src/content/docs/guides/` guides
 - `src/content/docs/ysws/` one page per YSWS program
 - `src/content.config.ts` the fields a guide can have
 - `src/components/GuideLibrary.svelte` the search, filter and sort bar
-- `src/overrides/` Starlight's sidebar (with the `/` filter) and page title (with level, time and program)
+- `src/overrides/` Starlight's sidebar (with the `/` filter), page title (with level, time and program), the step list and checkpoints (`PageSidebar.astro`) and the credits, video and slides (`MarkdownContent.astro`)
 - `src/styles/hackclub.css` Starlight mapped onto Hack Club's tokens
 - `src/components/Icon.astro` and `src/lib/icons.ts` the icons, from [Kubai Icons](https://icons.kubai.design) (MIT). Line icons for buttons and arrows, the full-colour ones for the credits. Add an icon to `src/lib/icons.ts` before using it.
 - `public/icons/kubai/` the Kubai icons that replace Starlight's own (search, theme, menu, arrows). `npm run icons` writes them.

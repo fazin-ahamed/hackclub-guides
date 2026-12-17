@@ -327,6 +327,27 @@ footer .meta a[href*='/edit/'] > svg { --ki: url('/icons/kubai/pencil.svg'); }
 .starlight-aside--danger .starlight-aside__icon { --ki: url('/icons/kubai/octagon-alert.svg'); }
 .starlight-aside__icon { width: 1.15em; height: 1.15em; }
 
+/* Pieces the moved jams and workshops use inside a guide's text. */
+.sl-markdown-content .jam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; align-items: start; }
+.sl-markdown-content .jam-grid > * { margin-top: 0; }
+.sl-markdown-content .jam-grid img { width: 100%; border-radius: 0.75rem; }
+.sl-markdown-content .jam-comment {
+  margin-block: 1.5rem; padding: 0.9rem 1.1rem; border-radius: 1rem; border: 1px solid var(--g-rule);
+  background: var(--g-sunken); font-size: 0.95rem;
+}
+.sl-markdown-content .jam-comment > :first-child { margin-top: 0; }
+.sl-markdown-content .jam-comment-by { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--g-muted); }
+/* Folded hints and answers: a quiet box you open when you're stuck */
+.sl-markdown-content details:not(nav details) {
+  margin-block: 1.25rem; padding: 0.15rem 1rem; border-radius: 0.85rem; border: 1.5px solid var(--g-rule-strong);
+  background: var(--sl-color-bg);
+}
+.sl-markdown-content details:not(nav details) > summary {
+  cursor: pointer; padding-block: 0.6rem; font-weight: 700; color: var(--g-ink); list-style-position: inside;
+}
+.sl-markdown-content details:not(nav details)[open] { border-color: color-mix(in srgb, var(--hc-red) 40%, var(--g-rule-strong)); padding-bottom: 0.75rem; }
+.sl-markdown-content details:not(nav details) > summary:hover { color: var(--g-red-text); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
 }
