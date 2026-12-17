@@ -13,7 +13,6 @@
 
   const uniq = (xs: (string | undefined)[]) => [...new Set(xs.filter(Boolean) as string[])].sort();
   const topics = sortTopics(uniq(guides.flatMap((g) => g.topics)));
-  const languages = uniq(guides.flatMap((g) => g.languages));
   const yswsSlugs = uniq(guides.map((g) => g.ysws));
   const programName = (slug: string) => guides.find((g) => g.ysws === slug)?.yswsName ?? slug;
   const levels = ['beginner', 'intermediate', 'advanced'];
@@ -35,7 +34,6 @@
   let length = $state('');
   let ysws = $state(fixedYsws);
   let sort = $state('az');
-  let hideOutdated = $state(false);
   // On phones the filters fold away behind one button, so the guides show sooner.
   let filtersOpen = $state(false);
 
@@ -70,7 +68,7 @@
   });
 
   const filtering = $derived(
-    !!(q.trim() || topic || language || level || length || (ysws && !fixedYsws) || hideOutdated || sort !== 'az'),
+    !!(q.trim() || topic || language || level || length || (ysws && !fixedYsws) || sort !== 'az'),
   );
 
   const shown = $derived.by(() => {
@@ -85,8 +83,7 @@
         (!language || g.languages.includes(language)) &&
         (!level || g.difficulty === level) &&
         (!length || lengths[length].fits(g.minutes)) &&
-        (!ysws || g.ysws === ysws) &&
-        (!hideOutdated || !g.outdated),
+        (!ysws || g.ysws === ysws),
     );
     const order: Record<string, (a: GuideCard, b: GuideCard) => number> = {
       az: (a, b) => a.title.localeCompare(b.title),
@@ -113,7 +110,6 @@
     length = '';
     if (!fixedYsws) ysws = '';
     sort = 'az';
-    hideOutdated = false;
   };
   const facts = (g: GuideCard) =>
     [levelName(g.difficulty), g.time].filter(Boolean);
@@ -128,9 +124,15 @@
   {/if}
 {/snippet}
 
-{#snippet badge(p: NonNullable<GuideCard['program']>)}
-  <span class="badge" class:logo={!!p.logo} style="--plate: {p.color}" title="A {p.name} guide">
-    {#if p.logo}<img src={p.logo} alt="{p.name}" />{:else}{#if p.icon}<img class="icon" src={p.icon} alt="" />{/if}{p.name}{/if}
+{#snippet mark(p: NonNullable<GuideCard['program']>)}
+  <span class="mark" title="A {p.name} guide">{#if p.icon}<span class="ic" style="--plate: {p.color}"><img src={p.icon} alt="" /></span>{/if}{p.name}</span>
+{/snippet}
+
+<!-- One quiet line under a guide: level, time and the program it was made for. -->
+{#snippet sub(g: GuideCard, withProgram = true)}
+  <span class="sub">
+    {#each facts(g) as f}<span>{f}</span>{/each}
+    {#if withProgram && g.program}{@render mark(g.program)}{/if}
   </span>
 {/snippet}
 
@@ -160,8 +162,7 @@
                 {@render thumb(g)}
                 <span class="title">{g.title}</span>
                 <span class="desc">{g.description}</span>
-                <span class="facts">{#each facts(g) as f}<span>{f}</span>{/each}</span>
-                {#if g.program}{@render badge(g.program)}{/if}
+                {@render sub(g)}
               </a>
             </li>
           {/each}
@@ -227,10 +228,6 @@
         <option value="">Any length</option>
         {#each Object.entries(lengths) as [k, v]}<option value={k}>{v.label}</option>{/each}
       </select>
-      <select bind:value={language} aria-label="Language or tool">
-        <option value="">Any language or tool</option>
-        {#each languages as l}<option value={l}>{l}</option>{/each}
-      </select>
       {#if !fixedYsws}
         <select bind:value={ysws} aria-label="YSWS program">
           <option value="">Any YSWS program</option>
@@ -243,7 +240,6 @@
         <option value="short">Shortest first</option>
         <option value="new">Recently checked</option>
       </select>
-      <label class="toggle"><input type="checkbox" bind:checked={hideOutdated} /> Hide guides that need a check</label>
     </div>
 
     {#if shown.length}
@@ -255,12 +251,7 @@
               <span class="main">
                 <span class="title">{g.title}{@render ext(g)}</span>
                 <span class="desc">{g.description}</span>
-              </span>
-              <span class="meta">
-                {#if g.topics[0]}<span class="topic" style="--c: {colorFor(g.topics[0])}">{g.topics[0]}</span>{/if}
-                <span class="facts">{#each [levelName(g.difficulty), g.time].filter(Boolean) as f}<span>{f}</span>{/each}</span>
-                {#if !fixedYsws && g.program}{@render badge(g.program)}{/if}
-                {#if g.outdated}<span class="stale">needs a fresh check</span>{/if}
+                {@render sub(g, !fixedYsws)}
               </span>
             </a>
           </li>
@@ -316,7 +307,7 @@
   .pcard:hover { transform: translateY(-2px); border-color: var(--g-rule-strong); box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--g-ink) 35%, transparent); }
   .pcard:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 3px; }
   .stage { display: grid; place-items: center; height: 7.5rem; padding: 1rem 1.25rem; background: var(--plate); }
-  .stage img { max-height: 100%; max-width: 100%; object-fit: contain; }
+  .stage img { max-height: 5.5rem; max-width: 100%; object-fit: contain; }
   .word { display: inline-flex; align-items: center; gap: 0.5rem; color: #fff; font-size: 1.6rem; font-weight: 700; letter-spacing: -0.015em; }
   .word img { width: 1.6rem; height: 1.6rem; }
   .pbody { display: flex; flex-direction: column; gap: 0.35rem; flex: 1; padding: 0.85rem 1rem 1rem; }
@@ -329,15 +320,11 @@
   .count { margin-top: auto; padding-top: 0.35rem; font-size: 0.85rem; font-weight: 700; color: var(--g-soft); }
   .pcard:hover .count { color: var(--g-red-text); }
 
-  /* Which program a guide was made for: its logo on the program's own colour */
-  .badge {
-    display: inline-flex; align-items: center; gap: 0.35rem; height: 1.6rem; padding: 0 0.55rem; border-radius: 0.4rem;
-    background: var(--plate); color: #fff; font-size: 0.75rem; font-weight: 700; white-space: nowrap;
-  }
-  .badge.logo { padding: 0.2rem 0.5rem; }
-  .badge img { height: 100%; width: auto; max-width: 6rem; object-fit: contain; }
-  .badge img.icon { height: 1rem; width: 1rem; }
-  .starter .badge { margin-top: 0.4rem; align-self: flex-start; }
+  /* Which program a guide was made for: its icon and name, in the same quiet line as the facts */
+  .mark { display: inline-flex; align-items: center; gap: 0.35rem; }
+  /* The icon sits on the program's own colour, so a light or see-through icon still shows */
+  .mark .ic { display: grid; place-items: center; width: 1.15rem; height: 1.15rem; border-radius: 0.3rem; background: var(--plate); overflow: hidden; }
+  .mark img { width: 100%; height: 100%; object-fit: contain; }
 
   /* Every guide */
   .program .all { margin-top: 1.5rem; }
@@ -369,16 +356,14 @@
   }
   select:hover { border-color: var(--g-muted); }
   select option { background: var(--g-paper); color: var(--g-ink); }
-  .toggle { display: flex; gap: 0.4rem; align-items: center; margin-left: auto; font-size: 0.85rem; color: var(--g-muted); cursor: pointer; }
-  .toggle input { accent-color: var(--hc-red); }
   select:focus-visible, .reset:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
 
-  /* The list: one row per guide, picture on the left, the facts on the right */
+  /* The list: one row per guide, a small picture, then the title, one line about it and the facts */
   .rows { list-style: none; padding: 0; margin: 0; }
   .rows li { margin: 0; border-bottom: 1px solid var(--g-rule); }
   .row {
-    display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 11rem; align-items: center; gap: 1.25rem;
-    padding: 1rem 0.75rem; margin-inline: -0.75rem; border-radius: var(--hc-radius-lg); text-decoration: none; color: inherit;
+    display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: center; gap: 1.25rem;
+    padding: 0.85rem 0.75rem; margin-inline: -0.75rem; border-radius: var(--hc-radius-lg); text-decoration: none; color: inherit;
     transition: background 0.12s ease;
   }
   .row:hover { background: var(--g-fill); }
@@ -386,9 +371,6 @@
   .row:focus-visible { outline: 2px solid var(--hc-red); outline-offset: -2px; }
   .row .pic { border-radius: var(--hc-radius-md); outline: 1px solid var(--g-rule); outline-offset: -1px; }
   .main { display: flex; flex-direction: column; gap: 0.25rem; }
-  .meta { display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; }
-  .topic { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; font-weight: 700; color: var(--g-ink); }
-  .topic::before { content: ''; width: 0.55rem; height: 0.55rem; border-radius: 2px; background: var(--c); }
 
   .pic { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--g-fill); }
   .pic.ph {
@@ -401,10 +383,9 @@
   .ext :global(svg) { vertical-align: -0.15em; margin-inline-start: 0.15em; }
   .count :global(svg) { vertical-align: -0.2em; }
   .desc { font-size: 0.925rem; line-height: 1.45; color: var(--g-muted); }
-  .facts { display: flex; flex-wrap: wrap; font-size: 0.825rem; font-weight: 600; color: var(--g-soft); }
-  .facts > span + span::before { content: '·'; margin: 0 0.4em; color: var(--g-muted); }
-  .starter .facts { margin-top: 0.15rem; }
-  .stale { font-size: 0.8rem; font-weight: 600; color: var(--g-warn); }
+  .sub { display: flex; flex-wrap: wrap; align-items: center; margin-top: 0.15rem; font-size: 0.825rem; font-weight: 600; color: var(--g-soft); }
+  .sub > span + span::before { content: '·'; margin: 0 0.45em; color: var(--g-muted); }
+  .row .pic.ph { font-size: 0.8rem; }
 
   .empty { padding: 3rem 1rem; text-align: center; color: var(--g-muted); }
   .empty p { margin: 0.25rem 0; }
@@ -413,8 +394,6 @@
 
   .filters-toggle { display: none; }
   @media (max-width: 62rem) {
-    .row { grid-template-columns: 8rem minmax(0, 1fr); }
-    .meta { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.75rem; margin-top: -0.75rem; }
   }
   @media (max-width: 40rem) {
     .filters-toggle {
@@ -424,15 +403,13 @@
     .filters-toggle[aria-expanded='true'] { border-color: var(--hc-red); color: var(--g-red-text); }
     .toolbar:not(.open) { display: none; }
     .toolbar select { flex: 1 1 45%; }
-    .toggle { margin-left: 0; }
     .search input { font-size: 1rem; }
     /* The three starters slide sideways on a phone, so the page stays short */
     .starters { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--sl-content-pad-x); gap: 1rem; margin-inline: calc(-1 * var(--sl-content-pad-x)); padding: 0 var(--sl-content-pad-x) 0.5rem; }
     .starters li { flex: 0 0 78%; scroll-snap-align: start; }
-    .row { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.9rem; align-items: start; }
+    .row { grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.9rem; align-items: start; }
     .row .pic { aspect-ratio: 1; }
-    .row .pic.ph { font-size: 0.75rem; }
-    .meta { margin-top: -0.4rem; }
+    .row .pic.ph { font-size: 0.65rem; }
     .row .desc { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .title { font-size: 1.025rem; }
     section { margin-top: 2.5rem; }
