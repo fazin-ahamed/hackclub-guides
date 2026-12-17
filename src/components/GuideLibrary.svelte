@@ -9,6 +9,17 @@
   const programs = uniq(guides.map((g) => g.ysws));
   const programName = (slug: string) => guides.find((g) => g.ysws === slug)?.yswsName ?? slug;
   const levels = ['beginner', 'intermediate', 'advanced'];
+  // One Hack Club color per topic, as a small dot on each card.
+  const palette = ['var(--hc-green)', 'var(--hc-cyan)', 'var(--hc-blue)', 'var(--hc-purple)', 'var(--hc-orange)', 'var(--hc-yellow)', 'var(--hc-red)'];
+  // Picked from the topic's name, so a topic keeps its color on every page.
+  const dot = (t?: string) => {
+    if (!t) return 'var(--hc-muted)';
+    let h = 0;
+    for (const c of t.toLowerCase()) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    return palette[h % palette.length];
+  };
+  // Guides with no level go last when sorting easiest first.
+  const rank = (g: GuideCard) => (g.difficulty ? levels.indexOf(g.difficulty) : levels.length);
 
   let q = $state('');
   let topic = $state('');
@@ -55,7 +66,7 @@
       az: (a, b) => a.title.localeCompare(b.title),
       new: (a, b) => (b.lastChecked ?? '').localeCompare(a.lastChecked ?? ''),
       short: (a, b) => a.minutes - b.minutes,
-      easy: (a, b) => levels.indexOf(a.difficulty ?? 'x') - levels.indexOf(b.difficulty ?? 'x'),
+      easy: (a, b) => rank(a) - rank(b),
     };
     return [...list].sort(order[sort] ?? order.az);
   });
@@ -70,11 +81,14 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 4 11.6l4.4 4.4 1.4-1.4-4.4-4.4A6.5 6.5 0 0 0 10.5 4Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z" /></svg>
       <input type="search" placeholder="Search {guides.length} guides" bind:value={q} />
     </label>
+    <div class="segmented" role="radiogroup" aria-label="Skill level">
+      {#each ['', ...levels] as l}
+        <button type="button" role="radio" aria-checked={level === l} class:on={level === l} onclick={() => (level = l)}>
+          {l ? l[0].toUpperCase() + l.slice(1) : 'Any level'}
+        </button>
+      {/each}
+    </div>
     <div class="selects">
-      <select bind:value={level} aria-label="Skill level">
-        <option value="">Any level</option>
-        {#each levels as l}<option value={l}>{l[0].toUpperCase() + l.slice(1)}</option>{/each}
-      </select>
       <select bind:value={topic} aria-label="Topic">
         <option value="">All topics</option>
         {#each topics as t}<option value={t}>{t}</option>{/each}
@@ -110,18 +124,20 @@
     <ul class="grid">
       {#each shown as g (g.slug)}
         <li>
-          <a class="card" href={`${base}${g.slug}/`}>
-            <div class="thumb" data-topic={g.topics[0] ?? 'other'}>
-              {#if g.thumbnail}<img src={g.thumbnail} alt="" loading="lazy" />{:else}<span>{g.topics[0] ?? g.type}</span>{/if}
-              {#if g.yswsName && !fixedYsws}<span class="ysws">{g.yswsName}</span>{/if}
-            </div>
+          <a class="card" href={g.href ?? `${base}${g.slug}/`} rel={g.href ? 'noopener' : undefined}>
+            {#if g.thumbnail}<img class="cover" src={g.thumbnail} alt="" loading="lazy" />{/if}
             <div class="body">
+              <div class="top">
+                <span class="topic" style:--dot={dot(g.topics[0])}>{g.topics[0] ?? g.type}</span>
+                {#if g.href}<span class="ext">Link ↗</span>{/if}
+                {#if g.yswsName && !fixedYsws}<span class="ysws">{g.yswsName}</span>{/if}
+              </div>
               <h3>{g.title}</h3>
               <p>{g.description}</p>
               <div class="tags">
                 {#if g.difficulty}<span class="pill level-{g.difficulty}">{g.difficulty}</span>{/if}
                 {#if g.time}<span class="pill plain">{g.time}</span>{/if}
-                {#each g.languages.slice(0, 2) as l}<span class="pill">{l}</span>{/each}
+                {#each g.languages.slice(0, 2) as l}<span class="pill plain">{l}</span>{/each}
                 {#if g.outdated}<span class="pill warn">Needs a check</span>{/if}
               </div>
             </div>
@@ -135,42 +151,56 @@
 </div>
 
 <style>
-  .library { margin-top: 1.5rem; }
-  .bar { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
-  .search { flex: 1 1 18rem; display: flex; align-items: center; gap: 0.5rem; padding: 0 0.9rem; border-radius: var(--hc-radius-pill); background: var(--sl-color-bg-nav); border: 1px solid var(--sl-color-hairline); box-shadow: var(--hc-shadow-pill); }
-  .search:focus-within { border-color: var(--hc-red); box-shadow: var(--hc-shadow-focus); }
-  .search svg { width: 1.1rem; fill: var(--sl-color-gray-3); }
-  .search input { flex: 1; border: 0; background: none; padding: 0.7rem 0; font: inherit; font-size: 1rem; color: var(--sl-color-white); outline: none; }
+  .library { margin-top: 1.75rem; }
+  .bar { display: flex; flex-wrap: wrap; gap: 0.625rem; align-items: center; }
+  .search { flex: 1 1 100%; display: flex; align-items: center; gap: 0.6rem; padding: 0 0.9rem; border-radius: 0.75rem; background: var(--g-fill); transition: background 0.12s ease, box-shadow 0.12s ease; }
+  .search:hover { background: var(--g-fill-strong); }
+  .search:focus-within { background: var(--g-surface); box-shadow: var(--g-shadow), 0 0 0 2px var(--hc-red); }
+  .search svg { width: 1.1rem; fill: var(--g-muted); flex: none; }
+  .search input { flex: 1; min-width: 0; border: 0; background: none; padding: 0.75rem 0; font: inherit; font-size: 1rem; color: var(--g-ink); outline: none; }
+  .search input::placeholder { color: var(--g-muted); }
+
+  .segmented { display: inline-flex; gap: 0.125rem; padding: 0.1875rem; border-radius: var(--g-r-control); background: var(--g-fill); }
+  .segmented button { font: inherit; font-size: 0.875rem; font-weight: 600; border: 0; background: none; color: var(--g-muted); padding: 0.375rem 0.75rem; border-radius: 0.5rem; cursor: pointer; transition: background 0.12s ease, color 0.12s ease; }
+  .segmented button:hover { color: var(--g-ink); }
+  .segmented button.on { background: var(--g-surface); color: var(--g-ink); box-shadow: var(--g-shadow); }
+
   .selects { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  select { font: inherit; font-size: 0.9rem; padding: 0.55rem 2rem 0.55rem 0.9rem; border-radius: var(--hc-radius-pill); border: 1px solid var(--sl-color-hairline); background: var(--sl-color-bg-nav) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238492a6'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") no-repeat right 0.6rem center / 1rem; color: var(--sl-color-white); appearance: none; cursor: pointer; }
-  select:focus { outline: none; border-color: var(--hc-red); box-shadow: var(--hc-shadow-focus); }
-  .meta { display: flex; gap: 1rem; align-items: center; margin: 1rem 0 1.25rem; font-size: 0.9rem; color: var(--sl-color-gray-3); }
-  .toggle { display: flex; gap: 0.35rem; align-items: center; cursor: pointer; }
+  select { font: inherit; font-size: 0.875rem; font-weight: 600; padding: 0.5rem 2rem 0.5rem 0.8rem; border: 0; border-radius: var(--g-r-control); background: var(--g-fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238f97a5'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") no-repeat right 0.55rem center / 1rem; color: var(--g-ink); appearance: none; cursor: pointer; }
+  select:hover { background-color: var(--g-fill-strong); }
+  select:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
+
+  .meta { display: flex; gap: 1rem; align-items: center; margin: 1.1rem 0 1rem; font-size: 0.875rem; color: var(--g-muted); }
+  .toggle { display: flex; gap: 0.4rem; align-items: center; cursor: pointer; }
   .toggle input { accent-color: var(--hc-red); }
-  .reset { margin-left: auto; font: inherit; font-size: 0.9rem; border: 0; background: none; color: var(--sl-color-text-accent); cursor: pointer; text-decoration: underline; }
-  .grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
-  .card { display: flex; flex-direction: column; height: 100%; border-radius: var(--hc-radius-card); overflow: hidden; background: var(--sl-color-bg-nav); border: 1px solid var(--sl-color-hairline); box-shadow: var(--hc-shadow-card); text-decoration: none; color: inherit; transition: transform 0.12s ease, box-shadow 0.12s ease; }
-  .card:hover { transform: translateY(-3px) scale(1.01); box-shadow: var(--hc-shadow-raised), 0 0 0 2px var(--hc-red); }
-  .thumb { position: relative; aspect-ratio: 16 / 8; display: grid; place-items: center; background: linear-gradient(135deg, var(--hc-orange), var(--hc-red)); color: #fff; }
-  .thumb[data-topic='Hardware'] { background: linear-gradient(135deg, var(--hc-green), var(--hc-cyan)); }
-  .thumb[data-topic='CAD'] { background: linear-gradient(135deg, var(--hc-cyan), var(--hc-blue)); }
-  .thumb[data-topic='Games'] { background: linear-gradient(135deg, var(--hc-purple), var(--hc-red)); }
-  .thumb[data-topic='Bots'] { background: linear-gradient(135deg, var(--hc-blue), var(--hc-purple)); }
-  .thumb[data-topic='Terminal'] { background: linear-gradient(135deg, #3c4858, #17171d); }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .thumb > span:first-child { font-family: var(--hc-font-display); font-size: 1.8rem; text-transform: lowercase; opacity: 0.95; }
-  .ysws { position: absolute; top: 0.6rem; left: 0.6rem; padding: 0.15rem 0.6rem; border-radius: var(--hc-radius-pill); background: rgba(0, 0, 0, 0.45); color: #fff; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; backdrop-filter: blur(4px); }
+  .reset { margin-left: auto; font: inherit; font-size: 0.875rem; font-weight: 600; border: 0; border-radius: 0.5rem; padding: 0.25rem 0.6rem; background: var(--g-fill); color: var(--g-ink); cursor: pointer; }
+  .reset:hover { background: var(--g-fill-strong); }
+
+  .grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr)); }
+  .card { display: flex; flex-direction: column; height: 100%; border-radius: var(--g-r-card); overflow: hidden; background: var(--g-surface); box-shadow: var(--g-shadow); text-decoration: none; color: inherit; transition: box-shadow 0.15s ease, background 0.15s ease, transform 0.15s ease; }
+  .card:hover { background: var(--g-surface-hover); box-shadow: var(--g-shadow-hover); transform: translateY(-1px); }
+  .card:active { transform: scale(0.99); }
+  .cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
   .body { padding: 1rem 1.1rem 1.1rem; display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
-  h3 { margin: 0; font-size: 1.1rem; font-weight: 700; line-height: 1.25; color: var(--sl-color-white); }
-  p { margin: 0; font-size: 0.9rem; color: var(--sl-color-gray-2); line-height: 1.45; }
-  .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto; padding-top: 0.5rem; }
-  .pill { font-size: 0.75rem; padding: 0.1rem 0.55rem; border-radius: var(--hc-radius-pill); background: var(--sl-color-gray-6); color: var(--sl-color-gray-2); text-transform: capitalize; }
+  .top { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; font-weight: 600; color: var(--g-muted); }
+  .topic { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .topic::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--dot); }
+  .ext { color: var(--g-accent-text); }
+  .ysws { margin-left: auto; padding: 0.1rem 0.5rem; border-radius: 0.4rem; background: var(--g-accent-tint); color: var(--g-accent-text); }
+  h3 { margin: 0.15rem 0 0; font-size: 1.075rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; color: var(--g-ink); }
+  p { margin: 0; font-size: 0.9rem; color: var(--g-muted); line-height: 1.5; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: auto; padding-top: 0.6rem; }
+  .pill { font-size: 0.75rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 0.4rem; background: var(--g-fill); color: var(--sl-color-gray-2); text-transform: capitalize; }
   .plain { text-transform: none; }
-  @media (max-width: 40rem) { .thumb { aspect-ratio: 16 / 6; } .selects select { flex: 1 1 45%; } }
-  .level-beginner { background: color-mix(in srgb, var(--hc-green) 20%, transparent); color: var(--level-green); }
-  .level-intermediate { background: color-mix(in srgb, var(--hc-orange) 22%, transparent); color: var(--level-orange); }
-  .level-advanced { background: color-mix(in srgb, var(--hc-red) 20%, transparent); color: var(--hc-red-text); }
-  .warn { background: color-mix(in srgb, var(--hc-yellow) 25%, transparent); color: var(--level-yellow); text-transform: none; }
-  .empty { padding: 2rem; text-align: center; border: 2px dashed var(--sl-color-hairline); border-radius: var(--hc-radius-card); }
+  .level-beginner { background: color-mix(in srgb, var(--hc-green) 14%, transparent); color: var(--level-green); }
+  .level-intermediate { background: color-mix(in srgb, var(--hc-orange) 16%, transparent); color: var(--level-orange); }
+  .level-advanced { background: color-mix(in srgb, var(--hc-red) 14%, transparent); color: var(--g-accent-text); }
+  .warn { background: color-mix(in srgb, var(--hc-yellow) 18%, transparent); color: var(--level-yellow); text-transform: none; }
+  .empty { padding: 2.5rem 1rem; text-align: center; border-radius: var(--g-r-card); background: var(--g-fill-quiet); color: var(--g-muted); }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (max-width: 40rem) {
+    .segmented { width: 100%; overflow-x: auto; }
+    .segmented button { flex: 1; white-space: nowrap; padding-inline: 0.5rem; }
+    .selects select { flex: 1 1 45%; }
+  }
 </style>

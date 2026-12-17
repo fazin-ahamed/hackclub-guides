@@ -54,29 +54,35 @@ import Default from '@astrojs/starlight/components/Sidebar.astro';
 </script>
 
 <style>
-  .no-match { font-size: 0.85rem; color: var(--sl-color-gray-3); padding: 0 0.6rem; }
-  .filter { position: relative; margin-bottom: 0.75rem; }
+  .no-match { font-size: 0.85rem; color: var(--g-muted); padding: 0 0.6rem; }
+  .filter { position: relative; margin-bottom: 1rem; }
   input {
     width: 100%;
-    padding: 0.5rem 2rem 0.5rem 0.8rem;
-    border-radius: var(--hc-radius-md);
-    border: 1px solid var(--sl-color-hairline);
-    background: var(--sl-color-bg-nav);
-    color: var(--sl-color-white);
+    padding: 0.5rem 2rem 0.5rem 0.75rem;
+    border: 0;
+    border-radius: var(--g-r-control);
+    background: var(--g-fill);
+    color: var(--g-ink);
     font: inherit;
-    font-size: 0.9rem;
+    font-size: 0.875rem;
+    transition: background 0.12s ease, box-shadow 0.12s ease;
   }
-  input:focus { outline: none; border-color: var(--hc-red); box-shadow: var(--hc-shadow-focus); }
+  input::placeholder { color: var(--g-muted); }
+  input:hover { background: var(--g-fill-strong); }
+  input:focus { outline: none; background: var(--g-surface); box-shadow: var(--g-shadow), 0 0 0 2px var(--hc-red); }
   kbd {
     position: absolute;
     right: 0.5rem;
     top: 50%;
     transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    min-width: 1.25rem;
+    height: 1.25rem;
     font-family: var(--hc-font-mono);
-    font-size: 0.75rem;
-    padding: 0 0.35rem;
-    border-radius: var(--hc-radius-sm);
-    border: 1px solid var(--sl-color-hairline);
-    color: var(--sl-color-gray-3);
+    font-size: 0.7rem;
+    border-radius: 0.3rem;
+    background: var(--g-fill);
+    color: var(--g-muted);
   }
 </style>
