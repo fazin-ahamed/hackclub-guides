@@ -21,16 +21,16 @@
   "homepage": "https://github.com/fazin-ahamed/hackclub-guides#readme",
   "private": true,
   "type": "module",
-  "overrides": {
-    "@hackclub/tokens": "$@hackclub/tokens"
-  },
   "dependencies": {
     "@astrojs/starlight": "^0.43.3",
     "@astrojs/svelte": "^9.1.7",
-    "@hackclub/components": "^2.0.0",
     "@hackclub/css-base": "^2.0.0",
     "@hackclub/tokens": "^2.0.0",
     "astro": "^7.5.2",
     "svelte": "^5.61.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
   }
 }

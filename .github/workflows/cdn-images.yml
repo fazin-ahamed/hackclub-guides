@@ -18,7 +18,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/upload-images.mjs
+      # If some images fail, still commit the ones that made it (and the manifest),
+      # so the next run doesn't upload them twice. The last step then fails the job.
+      - id: upload
+        run: node scripts/upload-images.mjs
+        continue-on-error: true
         env:
           CDN_API_KEY: ${{ secrets.CDN_API_KEY }}
       - name: Commit rewritten links
@@ -30,3 +34,8 @@ jobs:
             git commit -m "Move guide images to cdn.hackclub.com [skip ci]"
             git push
           fi
+      - name: Fail if some images didn't upload
+        if: steps.upload.outcome == 'failure'
+        run: |
+          echo "Some images failed to upload. See the upload step's log."
+          exit 1

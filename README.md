@@ -2,7 +2,7 @@
 
 One library for every Hack Club guide, workshop, jam and YSWS guide, sortable by skill level, topic, language and program.
 
-Built with [Astro](https://astro.build), [Starlight](https://starlight.astro.build) and [Svelte](https://svelte.dev), styled with Hack Club's design system ([hackclub/theme](https://github.com/hackclub/theme)). The plan behind it is in [docs/PLAN.md](docs/PLAN.md).
+Built with [Astro](https://astro.build), [Starlight](https://starlight.astro.build) and [Svelte](https://svelte.dev), styled with Hack Club's colors and fonts from the [`@hackclub/tokens` and `@hackclub/css-base`](https://github.com/hackclub/theme) packages. (`@hackclub/theme` itself can't be installed from npm right now, because its dependencies were never published.) The plan behind it is in [docs/PLAN.md](docs/PLAN.md).
 
 ## Run it
 

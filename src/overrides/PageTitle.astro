@@ -9,7 +9,7 @@ const isGuide = entry.id.startsWith('guides/');
 const program = d.ysws ? await getEntry('docs', `ysws/${d.ysws}`) : undefined;
 const checked = d.last_checked;
 const outdated = !checked || Date.now() - checked.getTime() > 365 * 24 * 60 * 60 * 1000;
-const fmt = (x: Date) => x.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+const fmt = (x: Date) => x.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
 
 <Default />
@@ -33,15 +33,15 @@ const fmt = (x: Date) => x.toLocaleDateString('en-US', { month: 'short', year: '
 }
 
 <style>
-  .guide-meta { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin-top: 0.75rem; font-size: 0.85rem; }
-  .pill { padding: 0.15rem 0.65rem; border-radius: var(--hc-radius-pill); background: var(--sl-color-gray-6); color: var(--sl-color-gray-2); text-transform: capitalize; text-decoration: none; }
-  .level-beginner { background: color-mix(in srgb, var(--hc-green) 20%, transparent); color: var(--level-green); }
-  .level-intermediate { background: color-mix(in srgb, var(--hc-orange) 22%, transparent); color: var(--level-orange); }
-  .level-advanced { background: color-mix(in srgb, var(--hc-red) 20%, transparent); color: var(--hc-red-text); }
-  .ysws { background: var(--sl-color-accent-low); color: var(--sl-color-text-accent); font-weight: 700; text-transform: none; }
-  .ysws:hover { text-decoration: underline; }
+  .guide-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-top: 0.9rem; font-size: 0.85rem; }
+  .pill { padding: 0.2rem 0.6rem; border-radius: 0.45rem; background: var(--g-fill); color: var(--sl-color-gray-2); font-weight: 600; text-transform: capitalize; text-decoration: none; }
+  .level-beginner { background: color-mix(in srgb, var(--hc-green) 14%, transparent); color: var(--level-green); }
+  .level-intermediate { background: color-mix(in srgb, var(--hc-orange) 16%, transparent); color: var(--level-orange); }
+  .level-advanced { background: color-mix(in srgb, var(--hc-red) 14%, transparent); color: var(--g-accent-text); }
+  .ysws { background: var(--g-accent-tint); color: var(--g-accent-text); text-transform: none; }
+  .ysws:hover { background: color-mix(in srgb, var(--hc-red) 22%, transparent); }
   .plain { text-transform: none; }
-  .by { color: var(--sl-color-gray-3); }
-  .checked { margin-left: auto; color: var(--sl-color-gray-3); }
+  .by { color: var(--g-muted); margin-left: 0.25rem; }
+  .checked { margin-left: auto; color: var(--g-muted); }
   .checked.warn { color: var(--level-yellow); }
 </style>

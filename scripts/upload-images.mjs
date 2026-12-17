@@ -35,11 +35,6 @@ const REMOTE = args.has("--remote");
 const KEEP_LOCAL = args.has("--keep-local");
 const KEY = process.env.CDN_API_KEY;
 
-if (!DRY && !KEY) {
-  console.error("CDN_API_KEY is not set. Export it in your shell (or use a GitHub secret). Use --dry-run to preview.");
-  process.exit(1);
-}
-
 const auth = { Authorization: `Bearer ${KEY}` };
 const isCdn = (u) => /^https:\/\/cdn\.hackclub\.com\/(?!rescue)/.test(u);
 const isRemote = (u) => /^https?:\/\//.test(u);
@@ -105,7 +100,10 @@ for (const file of files) {
       if (!remote.has(u)) remote.set(u, []);
       remote.get(u).push({ file, ...ref });
     } else if (IMAGE_EXT.test(u.split(/[?#]/)[0])) {
-      const abs = path.resolve(path.dirname(file), decodeURI(u.split(/[?#]/)[0]));
+      const bare = u.split(/[?#]/)[0];
+      let rel = bare;
+      try { rel = decodeURI(bare); } catch { /* a literal % in the name: use it as written */ }
+      const abs = path.resolve(path.dirname(file), rel);
       const s = await stat(abs).catch(() => null);
       if (!s) { console.warn(`  missing image ${u} in ${path.relative(ROOT, file)}`); continue; }
       if (!local.has(abs)) {
@@ -126,10 +124,21 @@ if (DRY) {
   process.exit(0);
 }
 
-const me = await api("GET", "/me");
+const pending = [...local.values()].filter((i) => !manifest[i.hash]).length + [...remote.keys()].filter((u) => !manifest[u]).length;
+if (!KEY) {
+  if (!pending) { console.log("Nothing new to upload."); }
+  else {
+    console.error(`CDN_API_KEY is not set, so ${pending} image(s) can't be uploaded. Export it in your shell (or add the GitHub secret). Use --dry-run to preview.`);
+    process.exit(1);
+  }
+}
+
+const me = KEY && pending ? await api("GET", "/me") : { status: 200, data: null };
 if (me.status === 200) {
-  const { storage_used, storage_limit, quota_tier } = me.data;
-  console.log(`CDN account: ${quota_tier}, ${(storage_used / 2 ** 20).toFixed(1)} of ${(storage_limit / 2 ** 20).toFixed(0)} MiB used`);
+  if (me.data) {
+    const { storage_used, storage_limit, quota_tier } = me.data;
+    console.log(`CDN account: ${quota_tier}, ${(storage_used / 2 ** 20).toFixed(1)} of ${(storage_limit / 2 ** 20).toFixed(0)} MiB used`);
+  }
 } else {
   console.error(`Could not read the CDN account (status ${me.status}). Is the key right?`);
   process.exit(1);
@@ -142,9 +151,16 @@ for (const [abs, info] of local) {
   if (manifest[info.hash]) urlFor.set(abs, manifest[info.hash]);
   else todo.push([abs, info]);
 }
+// The CDN answers with file names, so two files with the same name never share a batch:
+// that way each answer matches exactly one file.
+const batches = [];
+for (const item of todo) {
+  let b = batches.find((x) => x.length < BATCH && !x.some(([, i]) => i.name === item[1].name));
+  if (!b) batches.push((b = []));
+  b.push(item);
+}
 const failures = [];
-for (let i = 0; i < todo.length; i += BATCH) {
-  const chunk = todo.slice(i, i + BATCH);
+for (const [n, chunk] of batches.entries()) {
   const form = new FormData();
   for (const [abs, info] of chunk) form.append("files[]", new Blob([await readFile(abs)]), info.name);
   const { status, data } = await api("POST", "/uploads", form);
@@ -153,12 +169,14 @@ for (let i = 0; i < todo.length; i += BATCH) {
     if (!byName.has(up.filename)) byName.set(up.filename, []);
     byName.get(up.filename).push(up);
   }
+  for (const [name, ups] of byName) if (ups.length > 1) failures.push(`${name}: the CDN answered twice for one file, skipped`);
+  for (const name of [...byName.keys()]) if (byName.get(name).length > 1) byName.delete(name);
   for (const [abs, info] of chunk) {
-    const up = byName.get(info.name)?.shift();
+    const up = byName.get(info.name)?.[0];
     if (up) { urlFor.set(abs, up.url); manifest[info.hash] = up.url; console.log(`  uploaded ${info.name} -> ${up.url}`); }
   }
   for (const f of data.failed ?? []) failures.push(`${f.filename}: ${f.reason}`);
-  if (status !== 201 && !(data.uploads ?? []).length) failures.push(`batch ${i / BATCH + 1}: status ${status} ${data.message ?? ""}`);
+  if (status !== 201 && !(data.uploads ?? []).length) failures.push(`batch ${n + 1}: status ${status} ${data.message ?? ""}`);
 }
 
 // Copy external images
