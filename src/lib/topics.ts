@@ -7,8 +7,9 @@ export const topicOrder: { name: string; blurb: string; color: string }[] = [
   { name: 'Hardware', color: 'var(--hc-red)', blurb: 'Bring projects off the screen with circuits, PCBs and keyboards.' },
   { name: 'CAD', color: 'var(--hc-orange)', blurb: 'Design parts and cases, then print or cut them.' },
   { name: 'Bots', color: 'var(--hc-cyan)', blurb: 'Bots for Slack, Discord and anywhere else people chat.' },
-  { name: 'Terminal', color: 'var(--hc-green)', blurb: 'Tools that run in the command line.' },
+  { name: 'Terminal', color: 'var(--hc-green)', blurb: 'Scripts and tools that run in the terminal, many of them in Python.' },
   { name: 'AI', color: 'var(--hc-yellow)', blurb: 'Projects that learn, talk or see.' },
+  { name: 'Clubs', color: 'var(--hc-muted)', blurb: 'Run your club: first meetings, leaders and workshops for your members.' },
 ];
 
 export const blurbFor = (topic: string) =>
