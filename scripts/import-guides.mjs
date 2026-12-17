@@ -23,7 +23,7 @@ if (!src) {
 }
 
 const CC = 'CC BY-SA 4.0';
-const log = { made: 0, dupes: [], skipped: [], noPicture: [] };
+const log = { made: 0, dupes: [], skipped: [], noPicture: [], removed: [] };
 
 // ---------- small helpers ----------
 
@@ -401,16 +401,187 @@ for (const dir of readdirSync(wsDir).sort()) {
   });
 }
 
-// ---------- 3. Links: jams' guide list and guides.hackclub.com's table ----------
-
 // Which program a link was made for, by its address. Only programs that have a page here.
 const programs = new Set(readdirSync(join(root, 'src/content/docs/ysws')).map((f) => f.replace(/\.mdx?$/, '')));
 const yswsFor = (url) => {
-  const u = normUrl(url);
-  const p = u.startsWith('blueprint.hackclub.com/hackpad') ? 'hackpad' : u.split('.')[0];
+  const p = normUrl(url).split('.')[0];
   return programs.has(p) ? p : undefined;
 };
 const keywordTopic = { cad: 'CAD', hardware: 'Hardware', pcb: 'Hardware', 'web development': 'Web', web: 'Web', game: 'Games', games: 'Games', 'game development': 'Games', ai: 'AI', linux: 'Terminal', github: 'Web', git: 'Web' };
+
+// ---------- 3. Program guides: the guides Hack Club's programs keep in their own repos ----------
+
+// programs/manifest.json lists them and programs/files holds each file with who changed it (from its
+// git history). Running programs have a page here and their guides link to it. A guide from a program
+// that has ended stays only when it still teaches something on its own, and names the program in its
+// credits. A repo with a licence (MIT) is copied in full. A repo with no licence is listed as a link to
+// the original, since nobody has given permission to copy it.
+const progDir = join(src, 'programs');
+const programName = { tty: 'tty', cupid: 'Cupid', sprig: 'Sprig', forge: 'Forge', folktale: 'Folktale', storyboard: 'Storyboard', highway: 'Highway', stasis: 'Stasis', blueprint: 'Blueprint', hackcraft: 'Hackcraft' };
+const programSite = { tty: 'https://tty.hackclub.com', cupid: 'https://cupid.hackclub.com', sprig: 'https://sprig.hackclub.com', highway: 'https://highway.hackclub.com' };
+// The same projects from Blueprint and Highway, linked from the old guide lists: the newer guide replaces them.
+const replaces = {
+  'forge/guides/blinky/guide.md': ['https://blueprint.hackclub.com/starter-projects/blinky'],
+  'forge/guides/squeak/guide.md': ['https://blueprint.hackclub.com/starter-projects/squeak'],
+  'forge/guides/split-keyboard/guide.md': ['https://blueprint.hackclub.com/starter-projects/split-keyboard'],
+  'forge/guides/flightcontroller/guide.md': ['https://blueprint.hackclub.com/starter-projects/flightcontroller'],
+  'forge/guides/midi/guide.md': ['https://blueprint.hackclub.com/starter-projects/midi'],
+  'forge/guides/hackpad/guide.md': ['https://blueprint.hackclub.com/hackpad'],
+  'highway/app/views/guides/custom-keycaps.md': ['https://highway.hackclub.com/guides/custom-keycaps'],
+  'highway/app/views/guides/markdown.md': ['https://highway.hackclub.com/guides/beautiful-readmes'],
+};
+// People who wrote a guide that someone else committed.
+const writtenBy = { 'tty/guides/kovid.mdx': [{ name: 'Kovid Goyal' }] };
+// Where a guide opens with a greeting instead of saying what it covers, a short summary of it.
+const H = 'highway/app/views/guides/';
+const blurbs = {
+  [H + 'anicept-vex-corexy.md']: 'How one maker designed and built a CoreXY 3D printer, with the safety rules to follow first.',
+  [H + 'game-console.md']: 'How one maker built a retro game console from scratch with RetroPie, and what they learned.',
+  [H + 'markdown.md']: 'Write good looking READMEs and journals in Markdown, from titles to tables.',
+  [H + 'doublerow.md']: 'Wire a big keyboard with encoders, a screen and RGB on a Pico without an IO expander.',
+  [H + 'decorative-cad-tips.md']: 'Fusion techniques for the decorative parts of a case: patterns, text, fillets and more.',
+  [H + 'JLC-cost-optimizing.md']: 'Bring down the cost of a JLCPCB order, from board size to assembly choices.',
+  [H + 'jukebox.md']: 'How one maker built a real version of the Minecraft jukebox.',
+  'stasis/app/starter-projects/content/bluetooth.mdx': 'Build a small display that shows messages sent from your phone over Bluetooth.',
+  'stasis/app/starter-projects/content/spotify-display.mdx': 'Build an ESP32 screen that shows what you are playing on Spotify, from CAD to code.',
+  'folktale/guide/4-how-to-code.md': 'The Python you need for a text adventure: printing, variables, input and if statements.',
+  'folktale/guide/5-gamedev.md': 'Plan and write a text adventure game in Python, one room at a time.',
+};
+
+// "| title | Blinky |" tables (Blueprint, Forge) or --- front matter (tty, Storyboard) -> fields and body.
+function programFront(text) {
+  if (text.startsWith('---\n')) return splitFront(text);
+  const data = {};
+  const lines = text.split('\n');
+  let i = 0;
+  while (i < lines.length && /^\s*\|/.test(lines[i])) {
+    const m = lines[i].match(/^\s*\|\s*([a-z]+)\s*\|\s*(.*?)\s*\|\s*$/i);
+    if (m && !/^-+$/.test(m[1])) data[m[1].toLowerCase()] = m[2];
+    i++;
+  }
+  return [data, i ? lines.slice(i).join('\n') : text];
+}
+const capital = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+// "Made by @Kai Pereira", "Written by: alexren", "guide by @egg_splats" near the top -> that person.
+function namedAuthor(body) {
+  const m = body.slice(0, 1500).match(/(?:made|written|guide|tutorial) by:?\s*\[?@?([A-Za-z][\w .'-]{1,30}?)(?:\]|\s*[!(,.\n*]|\s+on\b|\s+and\b|$)/im);
+  return m ? m[1].trim() : undefined;
+}
+
+if (existsSync(join(progDir, 'manifest.json')))
+  for (const m of JSON.parse(read(join(progDir, 'manifest.json'))))
+    for (const p of m.paths) {
+      const file = join(progDir, 'files', m.repo, p);
+      if (!existsSync(file)) {
+        log.skipped.push(`${m.repo}/${p}: not downloaded`);
+        continue;
+      }
+      const id = `${m.repo}/${p}`;
+      const history = existsSync(`${file}.authors.json`) ? JSON.parse(read(`${file}.authors.json`)) : { people: [] };
+      let [data, raw] = programFront(read(file));
+      raw = raw.replace(/^\s*---\s*\n/, '');
+      // Program rules that don't apply here: AI policies, Highway's tiers and points.
+      raw = raw.replace(/^> \[!WARNING\]\n(?:>.*\n)+/m, '').replace(/^#{2,6}\s*Tier \d+ project.*\n/gim, '');
+      const h1 = raw.match(/^#\s+(.+)$/m)?.[1].replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_]/g, '').trim();
+      const title = capital(data.title || (h1 && h1 === h1.toUpperCase() ? capital(h1.toLowerCase()) : h1) || p.split('/').slice(-2, -1)[0]);
+      const description = capital(
+        blurbs[id] ||
+          data.description ||
+          raw
+            .replace(/^#.*$/gm, '')
+            .split(/\n\s*\n/)
+            .map((x) => x.replace(/!\[[^\]]*\]\([^)]*\)|<[^>]+>|^>\s*/gm, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').trim())
+            .find((x) => x.length > 30 && !/^(written|made) by/i.test(x))
+            ?.match(/^[^.!?]+[.!?]?/)?.[0] ||
+          title,
+      );
+      const people = [...(writtenBy[id] ?? []), ...(namedAuthor(raw) ? [{ name: namedAuthor(raw) }] : []), ...history.people.map((x) => ({ name: x.name, github: x.github ?? undefined }))];
+      const seen = new Set();
+      const authors = people.filter((a) => {
+        const k = [a.name, a.github].filter(Boolean).map((s) => s.toLowerCase().replace(/[^a-z0-9]/g, ''));
+        if (k.some((x) => seen.has(x))) return false;
+        k.forEach((x) => seen.add(x));
+        return true;
+      });
+      const name = programName[m.program] ?? m.program;
+      const github = `https://github.com/hackclub/${m.repo}/blob/${m.branch}/${p}`;
+      const words = raw.split(/\s+/).length;
+      const ended = m.ended
+        ? `\n:::note[First written for ${name}]\n${name} was a Hack Club program that has ended, so its points, tiers and prizes no longer apply. The guide itself still works.\n:::\n\n`
+        : '';
+      const g = {
+        kind: 'program',
+        slug: m.mode === 'link' || m.ended ? undefined : `${m.program}-${p.split('/').pop() === 'guide.md' ? p.split('/').slice(-2, -1)[0] : p.split('/').pop().replace(/\.mdx?$/, '')}`,
+        title,
+        description,
+        authors: authors.length ? authors : [{ name: 'Hack Club', github: 'hackclub' }],
+        credits: m.ended ? [{ name, for: `the program it was first written for (ended)`, url: `https://github.com/hackclub/${m.repo}` }] : [],
+        alsoAt: [github, ...(replaces[id] ?? [])],
+        ysws: !m.ended && programs.has(m.program) ? m.program : undefined,
+        topics: topicsFor(`${title} ${description}`, raw.slice(0, 1500)),
+        languages: languagesIn(raw),
+        difficulty: /advanced project|assumes some previous knowledge/i.test(raw.slice(0, 1500)) ? 'advanced' : words > 4500 ? 'intermediate' : 'beginner',
+        time: words > 6000 ? '4+ hours' : words > 3000 ? '2-3 hours' : words > 1200 ? '1 hour' : '30 minutes',
+      };
+      if (m.mode === 'full') {
+        const site = programSite[m.program];
+        const base = `https://raw.githubusercontent.com/hackclub/${m.repo}/${m.branch}/${p.split('/').slice(0, -1).join('/')}/`;
+        // Links to the program's own pages ("/editor/") go to its site; Highway's pictures are in its repo.
+        let body = raw.replace(/(\]\()\/(?!\/)([^)\s]*)/g, (_, pre, path) =>
+          m.repo === 'highway' && path.startsWith('app/') ? `${pre}https://raw.githubusercontent.com/hackclub/highway/main/${path}` : `${pre}${site}/${path}`,
+        );
+        add({ ...g, type: 'guide', source: github, license: m.license, body: ended + changedToolsNote(body) + cleanBody(body, { title, base }) });
+      } else {
+        add({
+          ...g,
+          type: 'link',
+          url: github,
+          license: undefined,
+          body: `${ended}${name} keeps this guide in its own repo. It has no licence that lets us copy it here, so [read it on GitHub](${github}).\n`,
+        });
+      }
+    }
+
+// Hackcraft's guides are pages on its site, not files in its repo.
+for (const [path, title, description] of [
+  ['guide', 'Make your first Minecraft mod', 'Set up a Fabric mod in IntelliJ IDEA and add your first item to Minecraft.'],
+  ['guide/mixin', 'Change Minecraft with Mixins', 'Use Mixins to change how Minecraft itself works, without editing the game.'],
+])
+  add({
+    kind: 'program',
+    type: 'link',
+    title,
+    description,
+    authors: [{ name: 'Hack Club', github: 'hackclub' }],
+    url: `https://hackcraft.hackclub.com/${path}`,
+    alsoAt: [],
+    ysws: programs.has('hackcraft') ? 'hackcraft' : undefined,
+    topics: ['Games'],
+    languages: ['Java'],
+    difficulty: path === 'guide' ? 'beginner' : 'intermediate',
+    time: '1 hour',
+    body: `Hackcraft keeps this guide on its own site: [open it](https://hackcraft.hackclub.com/${path}).\n`,
+  });
+
+// ---------- 4. Links: jams' guide list and guides.hackclub.com's table ----------
+
+// Links that no longer lead to a guide.
+const gone = {
+  'guides.hackclub.app/index.php/linux': 'the page answers 404 (Not Found)',
+  'hermes.hackclub.com': 'Hermes ended on 1 August 2025 and its site now shows only a short landing page, with no guide left on it',
+};
+// Hack Club events that have ended, by their site's name, from hackclub.com/api/v1/events.
+const endedEvents = { athena: 'the Athena Award', daydream: 'Daydream' };
+const eventsFile = join(progDir, 'all-events.json');
+if (existsSync(eventsFile))
+  for (const e of JSON.parse(read(eventsFile)))
+    if (e.status === 'ended' && e.url) endedEvents[normUrl(e.url).split('.')[0]] ??= e.name.trim();
+const endedNote = (url) => {
+  const host = normUrl(url).split('/')[0];
+  if (!host.endsWith('hackclub.com')) return '';
+  const label = host.split('.').slice(0, -2).find((l) => endedEvents[l]);
+  return label ? `It was made for ${endedEvents[label]}, a Hack Club event that has ended, so its prizes are closed. The tutorial itself still works.\n\n` : '';
+};
 
 const links = new Map();
 const jamList = join(src, 'jams/guides_data/data.json');
@@ -441,6 +612,10 @@ for (const l of links.values()) {
     log.dupes.push(`${l.title} (link to ${u}) is already here in full`);
     continue;
   }
+  if (gone[u]) {
+    log.removed.push(`${l.title}: ${gone[u]}`);
+    continue;
+  }
   const kt = keywordTopic[(l.keyword ?? '').toLowerCase()];
   const topics = topicsFor([l.title, l.alsoNamed, l.description, l.keyword].filter(Boolean).join(' '));
   add({
@@ -456,7 +631,7 @@ for (const l of links.values()) {
     difficulty: l.difficulty ? level(l.difficulty) : undefined,
     time: tidyTime(l.time),
     thumbnail: l.thumbnail,
-    body: `Listed on ${l.from}. This guide lives on its own site: [open it](${l.url}).\n`,
+    body: `${endedNote(l.url)}Listed on ${l.from}. This guide lives on its own site: [open it](${l.url}).\n`,
   });
   // The other title from the second list should still find it.
   if (l.alsoNamed) byTitle.set(key(l.alsoNamed), [...made.values()].find((g) => g.url === l.url)?.slug);
@@ -511,3 +686,4 @@ const kinds = [...made.values()].reduce((n, g) => ((n[g.kind] = (n[g.kind] ?? 0)
 console.log(`Wrote ${log.made} guides:`, kinds);
 if (log.dupes.length) console.log(`\nDuplicates (${log.dupes.length}):\n  ${log.dupes.join('\n  ')}`);
 if (log.skipped.length) console.log(`\nSkipped:\n  ${log.skipped.join('\n  ')}`);
+if (log.removed.length) console.log(`\nRemoved (${log.removed.length}):\n  ${log.removed.join('\n  ')}`);
