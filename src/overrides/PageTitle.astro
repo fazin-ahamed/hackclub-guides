@@ -1,10 +1,11 @@
 ---
 // Starlight's page title.
-// Home: a plain hero, like the top of workshops.hackclub.com.
+// Home: the name and what the site is on the left, pictures of three things you can build on the right.
 // A guide: a link back to its topic, the title, one line about it, who wrote it and the facts that
 // decide whether to start (level, time, program), an edit button and the guide's own picture.
 import Default from '@astrojs/starlight/components/PageTitle.astro';
-import { getEntry } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
+import { getGuides } from '../lib/guides';
 import flag from '../assets/flag-standalone.svg';
 
 const { entry, editUrl } = Astro.locals.starlightRoute;
@@ -19,20 +20,57 @@ const level = d.difficulty ? d.difficulty[0].toUpperCase() + d.difficulty.slice(
 const topic = d.topics[0];
 const byHackClub = !d.author || d.author === 'Hack Club';
 // A ./relative picture only works after the upload script swaps in its CDN link.
+// The home hero: counts, and three guides that have pictures, beginner ones first.
+const all = isHome ? await getGuides() : [];
+const counts = isHome
+  ? {
+      guides: all.length,
+      topics: new Set(all.flatMap((g) => g.topics)).size,
+      programs: (await getCollection('docs')).filter((x) => x.id.startsWith('ysws/')).length,
+    }
+  : undefined;
+const photos = all
+  .filter((g) => g.thumbnail && !g.href)
+  .sort((a, b) => Number(b.difficulty === 'beginner') - Number(a.difficulty === 'beginner'))
+  .slice(0, 3)
+  // The last one sits in front, so the first pick shows least; turn the list round.
+  .reverse();
 const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumbnail : undefined;
 ---
 
 {
   isHome ? (
     <div class="hero not-content">
-      <h1 id="_top">Hack Club Guides</h1>
-      <p class="lede">
-        Step-by-step guides for building real things, from your first website to your own keyboard. Written by Hack
-        Clubbers, for Hack Clubbers.
-      </p>
-      <p class="sub">
-        Workshops, jams and every YSWS program's guides, in one place. <a href="/contribute/">Write a guide</a>
-      </p>
+      <div class="hero-text">
+        <h1 id="_top">Hack Club Guides</h1>
+        <p class="lede">
+          Step-by-step guides for building real things, from your first website to your own keyboard. Written by Hack
+          Clubbers, for Hack Clubbers.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#guides">Find a guide</a>
+          <a class="btn" href="/contribute/">Write a guide</a>
+        </div>
+        {counts && (
+          <p class="counts">
+            <span><strong>{counts.guides}</strong> guides</span>
+            <span><strong>{counts.topics}</strong> topics</span>
+            <span><strong>{counts.programs}</strong> YSWS programs</span>
+          </p>
+        )}
+      </div>
+      {photos.length > 0 && (
+        <ul class="photos" aria-label="Some things you can build">
+          {photos.map((g) => (
+            <li>
+              <a href={`/${g.slug}/`}>
+                <img src={g.thumbnail} alt="" width="320" height="200" />
+                <span>{g.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   ) : isGuide ? (
     <div class="guide-head not-content">
@@ -95,19 +133,45 @@ const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumb
 
 <style>
   /* Home */
-  .hero { padding: 2.5rem 0 0.5rem; text-align: center; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 3rem; padding: 2.5rem 0 1rem; }
   .hero h1#_top {
     margin: 0;
     font-family: var(--hc-font-sans);
     font-weight: 700;
-    font-size: clamp(2.75rem, 7vw, 4.5rem);
+    font-size: clamp(2.75rem, 6vw, 4.5rem);
     line-height: 1;
     letter-spacing: -0.02em;
     color: var(--hc-red);
   }
-  .hero .lede { max-width: 36rem; margin: 1rem auto 0; font-size: 1.3rem; line-height: 1.45; color: var(--g-ink); text-wrap: balance; }
-  .hero .sub { margin: 0.75rem auto 0; font-size: 1rem; color: var(--g-muted); }
-  .hero .sub a { margin-left: 0.25rem; color: var(--g-red-text); font-weight: 600; }
+  .hero .lede { max-width: 32rem; margin: 1.1rem 0 0; font-size: 1.3rem; line-height: 1.45; color: var(--g-ink); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.6rem; }
+  .btn {
+    display: inline-flex; align-items: center; padding: 0.7rem 1.4rem; border-radius: 999px; font-weight: 700; text-decoration: none;
+    border: 2px solid var(--g-rule-strong); color: var(--g-ink); transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+  }
+  .btn:hover { border-color: var(--g-ink); transform: translateY(-1px); }
+  .btn.primary { background: var(--hc-red); border-color: var(--hc-red); color: #fff; }
+  .btn.primary:hover { background: var(--hc-red-dark); border-color: var(--hc-red-dark); }
+  .btn:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 3px; }
+  .counts { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin: 1.6rem 0 0; font-size: 0.95rem; color: var(--g-muted); }
+  .counts strong { color: var(--g-ink); font-size: 1.1rem; }
+
+  /* Three photos, slightly turned, like prints pinned to a board */
+  .photos { position: relative; list-style: none; margin: 0; padding: 0; height: 25rem; }
+  .photos li { position: absolute; width: 54%; margin: 0; }
+  .photos li:nth-child(1) { left: 0; top: 0; rotate: -5deg; z-index: 1; }
+  .photos li:nth-child(2) { right: 0; top: 2.5rem; rotate: 4deg; z-index: 2; }
+  .photos li:nth-child(3) { left: 8%; bottom: 0; rotate: -1.5deg; z-index: 3; }
+  .photos a {
+    display: block; padding: 0.55rem 0.55rem 0.7rem; border-radius: var(--hc-radius-md); background: var(--g-paper);
+    box-shadow: var(--g-card-shadow-hover); text-decoration: none; color: var(--g-ink);
+    transition: transform 0.2s var(--hc-ease-playful);
+  }
+  .photos a:hover { transform: scale(1.04) rotate(0deg); }
+  .photos li:hover { z-index: 4; }
+  .photos a:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 3px; }
+  .photos img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--hc-radius-sm); background: var(--g-sunken); }
+  .photos span { display: block; margin-top: 0.45rem; font-size: 0.85rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   /* Guide */
   .guide-head { padding-top: 0.25rem; }
@@ -144,10 +208,16 @@ const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumb
   .stale { margin: 1rem 0 0; padding: 0.7rem 0.9rem; border-radius: var(--hc-radius-md); background: color-mix(in srgb, var(--hc-orange) 14%, transparent); font-size: 0.9rem; color: var(--g-ink); }
   .cover { display: block; width: 100%; margin-top: 1.5rem; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--hc-radius-card); background: var(--g-sunken); }
 
+  @media (max-width: 56rem) {
+    .hero { grid-template-columns: 1fr; gap: 2rem; padding-top: 1.5rem; }
+    .photos { height: 19rem; max-width: 32rem; }
+  }
   @media (max-width: 40rem) {
-    .hero { padding-top: 1.5rem; }
+    .photos { display: none; }
     .hero .lede { font-size: 1.1rem; }
-    .hero .sub { font-size: 0.9rem; }
     .edit { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .photos a, .photos a:hover, .btn:hover { transition: none; transform: none; }
   }
 </style>
