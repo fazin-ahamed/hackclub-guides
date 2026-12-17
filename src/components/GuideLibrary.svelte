@@ -3,6 +3,8 @@
   import { colorFor, sortTopics } from '../lib/topics';
   // Kubai line icons (https://icons.kubai.design, MIT). They move when their row or card is hovered.
   import { ArrowRight, ArrowUpRight, Search } from 'kubai-icons-svelte/line';
+  import { onMount } from 'svelte';
+  import { onChange, unfinished } from '../lib/progress';
 
   let {
     guides,
@@ -102,6 +104,18 @@
     .slice(0, 3);
   const tabs = topics.map((t) => ({ topic: t, color: colorFor(t), count: guides.filter((g) => g.topics.includes(t)).length }));
 
+  // Guides this person started (ticked a step) but hasn't finished, from their own browser.
+  let started = $state<{ g: GuideCard; done: number; total: number }[]>([]);
+  onMount(() => {
+    const read = () =>
+      (started = unfinished()
+        .map((s) => ({ g: guides.find((g) => `${base}${g.slug}/` === s.href)!, done: s.done.length, total: s.total }))
+        .filter((x) => x.g)
+        .slice(0, 2));
+    read();
+    onChange(read);
+  });
+
   const reset = () => {
     q = '';
     topic = '';
@@ -152,6 +166,26 @@
   </label>
 
   {#if !filtering && !fixedYsws}
+    {#if started.length}
+      <section aria-labelledby="pick-up">
+        <h2 id="pick-up">Pick up where you left off</h2>
+        <ul class="resume">
+          {#each started as s (s.g.slug)}
+            <li>
+              <a href="{base}{s.g.slug}/">
+                {@render thumb(s.g)}
+                <span class="rt">
+                  <span class="title">{s.g.title}</span>
+                  <span class="prog"><span class="track"><i style="width: {(s.done / s.total) * 100}%"></i></span>{s.done} of {s.total} steps done</span>
+                </span>
+                <span class="go" aria-hidden="true"><ArrowRight size={18} trigger="parent" /></span>
+              </a>
+            </li>
+          {/each}
+        </ul>
+      </section>
+    {/if}
+
     {#if starters.length}
       <section aria-labelledby="start-here">
         <h2 id="start-here">Never built anything? Start here</h2>
@@ -267,6 +301,22 @@
 </div>
 
 <style>
+  .resume { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+  .resume li { margin: 0; }
+  .resume a {
+    display: flex; align-items: center; gap: 0.9rem; padding: 0.6rem 0.9rem 0.6rem 0.6rem; border-radius: 1rem;
+    background: var(--g-paper); box-shadow: var(--g-card-shadow); color: var(--g-ink); text-decoration: none;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .resume a:hover { box-shadow: var(--g-card-shadow-hover); transform: translateY(-1px); }
+  .resume :global(.pic) { flex: none; width: 4.5rem; height: 3.2rem; border-radius: 0.6rem; object-fit: cover; font-size: 0.6rem; }
+  .resume .rt { flex: 1; display: grid; gap: 0.3rem; min-width: 0; }
+  .resume .title { font-weight: 700; line-height: 1.25; }
+  .resume .prog { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--g-muted); }
+  .resume .track { flex: none; width: 4rem; height: 4px; border-radius: 99px; background: var(--g-rule-strong); overflow: hidden; }
+  .resume .track i { display: block; height: 100%; background: var(--hc-green); }
+  .resume .go { color: var(--g-muted); }
+
   .library { margin-top: 1.75rem; scroll-margin-top: 5rem; }
   .program { margin-top: 1rem; }
 

@@ -9,6 +9,8 @@ export type Program = {
   icon?: string;
   logo?: string;
   color: string;
+  submit?: string;
+  help?: { channel: string; url: string };
   guides: number;
 };
 
@@ -27,6 +29,8 @@ export function toProgram(d: CollectionEntry<'docs'>, guides = 0): Program {
     icon: p?.icon,
     logo: p?.logo,
     color: p?.color ?? plateFor(d.id),
+    submit: p?.submit,
+    help: p?.help && { channel: p.help.channel, url: `https://hackclub.slack.com/archives/${p.help.id}` },
     guides,
   };
 }
@@ -104,6 +108,8 @@ export async function getGuides(): Promise<GuideCard[]> {
     const g = d.data;
     if (g.ysws && !programs.has(g.ysws))
       problems.push(`${where}: ysws "${g.ysws}" is not a program. Use one of: ${[...programs.keys()].join(', ')}`);
+    for (const n of g.build_next ?? [])
+      if (!guides.some((o) => o.id === `guides/${n}`)) problems.push(`${where}: build_next "${n}" is not a guide. Use a file name from src/content/docs/guides, without .md`);
     if (g.type === 'link') {
       if (!g.url) problems.push(`${where}: a guide with type: link needs a url`);
       else if (!isWebUrl(g.url)) problems.push(`${where}: url must start with https:// or http://`);
@@ -154,4 +160,27 @@ export async function getGuides(): Promise<GuideCard[]> {
       href: d.data.type === 'link' && isWebUrl(d.data.url) ? d.data.url : undefined,
     }))
     .sort((a, b) => a.title.localeCompare(b.title));
+}
+
+const levelRank = { beginner: 0, intermediate: 1, advanced: 2 } as const;
+
+// Up to three guides to try after this one. The guide's own `next` list comes first; the rest are
+// picked from guides that share its topic or program, the same level or one step harder first.
+export async function whatNext(slug: string, chosen: string[] = []): Promise<GuideCard[]> {
+  const all = await getGuides();
+  const here = all.find((g) => g.slug === slug);
+  if (!here) return [];
+  const picked = chosen.map((n) => all.find((g) => g.slug === `guides/${n}`)).filter((g): g is GuideCard => !!g);
+  const rank = (g: GuideCard) => levelRank[(g.difficulty ?? 'beginner') as keyof typeof levelRank];
+  const step = (g: GuideCard) => {
+    const d = rank(g) - rank(here);
+    return d === 0 || d === 1 ? 0 : d > 1 ? 1 : 2; // same level or one harder first, easier ones last
+  };
+  const score = (g: GuideCard) =>
+    (g.topics.some((t) => here.topics.includes(t)) ? 0 : 2) + (here.ysws && g.ysws === here.ysws ? 0 : 1) + step(g);
+  const rest = all
+    .filter((g) => g.slug !== slug && !g.href && !picked.includes(g))
+    .sort((a, b) => score(a) - score(b) || a.minutes - b.minutes);
+  // Related guides come first; if there are fewer than three, others at a fitting level fill the gaps.
+  return [...picked, ...rest].slice(0, 3);
 }

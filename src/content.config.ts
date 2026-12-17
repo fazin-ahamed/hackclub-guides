@@ -22,6 +22,9 @@ export const guideFields = z.object({
   last_checked: z.coerce.date().optional(),
   thumbnail: z.string().optional(), // CDN URL (a local ./cover.png only shows after the upload script runs)
   url: z.string().url().optional(), // for type: link
+  // Up to 3 guide slugs (like first-website) for "What to build next". Left out, the site picks them.
+  // (Not `next`: Starlight already uses that for its previous/next links.)
+  build_next: z.array(z.string()).max(3).optional(),
   // YSWS program pages
   program: z
     .object({
@@ -31,6 +34,10 @@ export const guideFields = z.object({
       icon: z.string().optional(), // small square picture for the sidebar and guide pages: /programs/<slug>/icon.png
       logo: z.string().optional(), // the program's wordmark for cards: /programs/<slug>/logo.webp
       art: z.string().optional(), // who made the logo, shown on the program page
+      // Where finished projects get submitted. Guides for a running program end with a button to it.
+      submit: z.string().url().optional(),
+      // The program's Slack channel for questions: "Stuck?" on its guides opens it.
+      help: z.object({ channel: z.string(), id: z.string().regex(/^C[A-Z0-9]{6,}$/) }).optional(),
     })
     .optional(),
 });

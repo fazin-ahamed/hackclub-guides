@@ -65,6 +65,8 @@ export default defineConfig({
       title: 'Hack Club Guides',
       description: 'Every Hack Club guide, workshop, jam and YSWS guide in one place.',
       favicon: '/favicon.svg',
+      // No Previous/Next links: they follow sidebar order, and guides end with "What to build next" instead.
+      pagination: false,
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/fazin-ahamed/hackclub-guides' },
         { icon: 'slack', label: 'Hack Club Slack', href: 'https://hackclub.com/slack' },

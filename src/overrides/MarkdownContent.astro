@@ -3,8 +3,9 @@
 // lived, the program it was made for and everyone who edited it), then a card that asks people to share
 // what they built, like the "We'd love to see what you've made" box on workshops.hackclub.com.
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
-import { authorsOf, getPrograms } from '../lib/guides';
+import { authorsOf, getPrograms, whatNext } from '../lib/guides';
 import Icon from '../components/Icon.astro';
+import { embed } from '../lib/embeds';
 
 const { entry, editUrl } = Astro.locals.starlightRoute;
 const d = entry.data;
@@ -15,9 +16,15 @@ const repo = 'https://github.com/fazin-ahamed/hackclub-guides';
 const history = entry.filePath ? `${repo}/commits/main/${entry.filePath.replace(/^\.?\//, '')}` : undefined;
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
 const iconOk = (u?: string) => !!u && /^(https:\/\/|\/[^/])/.test(u);
+// A running program with a submit page gets its own button at the end; ended programs don't.
+const submit = program?.status === 'running' ? program.submit : undefined;
+const next = isGuide ? await whatNext(entry.id, d.build_next) : [];
+// Bare links to videos, PDFs and slides become embeds (see src/lib/embeds.ts).
+const body = embed(await Astro.slots.render('default'));
+const levelName = (l?: string) => (l ? l[0].toUpperCase() + l.slice(1) : '');
 ---
 
-<Default><slot /></Default>
+<Default><Fragment set:html={body} /></Default>
 {
   isGuide && (
     <section class="credits not-content" aria-labelledby="credits-title">
@@ -92,10 +99,20 @@ const iconOk = (u?: string) => !!u && /^(https:\/\/|\/[^/])/.test(u);
       <Icon kind="layered" name="party-popper" size={48} class="cheer" />
       <div class="say">
         <p class="big">You built it!</p>
-        <p>Share what you made in the #ship channel on the Hack Club Slack. People there love seeing new projects.</p>
+        {submit ? (
+          <p>Submit it to {program!.name} on its site, then share it in #ship on the Hack Club Slack. People there love seeing new projects.</p>
+        ) : (
+          <p>Share what you made in the #ship channel on the Hack Club Slack. People there love seeing new projects.</p>
+        )}
       </div>
       <div class="actions">
-        <a class="btn primary" href="https://hackclub.slack.com/messages/ship">Share in #ship</a>
+        {submit && (
+          <a class="btn primary" href={submit}>
+            {iconOk(program!.icon) && <img class="plate" src={program!.icon} alt="" width="20" height="20" style={`background: ${program!.color}`} />}
+            Submit to {program!.name}
+          </a>
+        )}
+        <a class:list={['btn', { primary: !submit }]} href="https://hackclub.slack.com/messages/ship">Share in #ship</a>
         {editUrl && (
           <a class="btn" href={editUrl.href}>
             <Icon name="pencil" size={17} />
@@ -106,6 +123,110 @@ const iconOk = (u?: string) => !!u && /^(https:\/\/|\/[^/])/.test(u);
     </aside>
   )
 }
+
+{
+  next.length > 0 && (
+    <section class="next not-content" aria-labelledby="next-title">
+      <h2 id="next-title">What to build next</h2>
+      <ul>
+        {next.map((g) => (
+          <li>
+            <a href={`/${g.slug}/`}>
+              <span class="pic">
+                {g.thumbnail ? (
+                  <img src={g.thumbnail} alt="" loading="lazy" />
+                ) : (
+                  <span class="blank" aria-hidden="true">
+                    {g.program?.icon ? <img class="big" src={g.program.icon} alt="" style={`background: ${g.program.color}`} /> : <span>{g.topics[0]}</span>}
+                  </span>
+                )}
+              </span>
+              <span class="t">{g.title}</span>
+              <span class="m">
+                {[levelName(g.difficulty), g.time].filter(Boolean).join(' · ')}
+                {g.program?.icon && <img class="plate" src={g.program.icon} alt={g.program.name} title={`A ${g.program.name} guide`} style={`background: ${g.program.color}`} />}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+{
+  isGuide && (
+    <dialog class="zoom" aria-label="Picture">
+      <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+      <img alt="" />
+    </dialog>
+  )
+}
+
+<script>
+  import { load, onChange, setDone } from '../lib/progress';
+
+  const body = document.querySelector<HTMLElement>('.sl-markdown-content');
+  const isGuide = !!document.querySelector('.finish');
+
+  // "Mark step done" at the end of each section; it shares its ticks with the step list on the right.
+  if (body && isGuide) {
+    const title = document.getElementById('_top')?.textContent?.trim() ?? document.title;
+    const wrappers = [...body.querySelectorAll<HTMLElement>(':scope > .sl-heading-wrapper.level-h2')];
+    const total = wrappers.length;
+    const buttons: HTMLButtonElement[] = [];
+    wrappers.forEach((w, i) => {
+      const id = w.querySelector('h2')?.id;
+      if (!id) return;
+      const name = w.querySelector('h2')!.textContent!.trim();
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'step-done not-content';
+      btn.dataset.step = id;
+      btn.dataset.name = name;
+      btn.addEventListener('click', () => {
+        const on = btn.getAttribute('aria-pressed') !== 'true';
+        setDone(id, on, { title, total });
+      });
+      const end = wrappers[i + 1] ?? null;
+      body.insertBefore(btn, end);
+      buttons.push(btn);
+    });
+    const paint = () => {
+      const done = new Set(load()?.done ?? []);
+      for (const b of buttons) {
+        const on = done.has(b.dataset.step!);
+        b.setAttribute('aria-pressed', String(on));
+        b.innerHTML = on
+          ? `<span class="box" aria-hidden="true">✓</span>Done: ${b.dataset.name}`
+          : `<span class="box" aria-hidden="true"></span>Mark “${b.dataset.name}” done`;
+      }
+    };
+    onChange(paint);
+    paint();
+  }
+
+  // Click a picture in a guide to see it big. Escape, the × or a click outside closes it.
+  const zoom = document.querySelector<HTMLDialogElement>('dialog.zoom');
+  if (body && zoom) {
+    const big = zoom.querySelector('img')!;
+    for (const img of body.querySelectorAll<HTMLImageElement>('img')) {
+      if (img.closest('a')) continue;
+      img.classList.add('zoomable');
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', `${img.alt || 'Picture'}, open bigger`);
+      const open = () => {
+        big.src = img.currentSrc || img.src;
+        big.alt = img.alt;
+        zoom.showModal();
+      };
+      img.addEventListener('click', open);
+      img.addEventListener('keydown', (e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), open()));
+    }
+    zoom.addEventListener('click', (e) => e.target === zoom && zoom.close());
+  }
+</script>
 
 <style>
   .credits { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--g-rule); }
@@ -144,4 +265,31 @@ const iconOk = (u?: string) => !!u && /^(https:\/\/|\/[^/])/.test(u);
   .btn.primary { background: var(--hc-red); border-color: var(--hc-red); color: #fff; }
   .btn.primary:hover { border-color: var(--hc-red); }
   .btn :global(svg) { flex: none; width: 1.05rem; height: 1.05rem; margin-inline-start: -0.2rem; }
+  .btn .plate { width: 1.25rem; height: 1.25rem; border-radius: 0.3rem; padding: 0.1rem; margin-inline-start: -0.35rem; }
+
+  .next { margin-top: 2.5rem; }
+  .next h2 { margin: 0 0 1rem; font-size: 1.35rem; font-weight: 700; color: var(--g-ink); }
+  .next ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .next li { margin: 0; }
+  .next a { display: grid; gap: 0.35rem; height: 100%; color: var(--g-ink); text-decoration: none; }
+  .next .pic { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 0.75rem; background: var(--g-sunken); }
+  .next .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s ease; }
+  .next a:hover .pic img { transform: scale(1.04); }
+  /* No picture yet: the program's icon (or the topic) on a plain tile */
+  .next .blank { display: grid; place-items: center; height: 100%; font-weight: 700; color: var(--g-muted); }
+  .next .pic .blank img.big { width: 3.25rem; height: 3.25rem; border-radius: 0.8rem; padding: 0.3rem; object-fit: contain; }
+  .next a:hover .pic .blank img.big { transform: rotate(-6deg) scale(1.06); }
+  .next .t { font-weight: 700; line-height: 1.3; }
+  .next a:hover .t { color: var(--g-red-text); }
+  .next .m { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--g-muted); }
+  .next .plate { width: 1.1rem; height: 1.1rem; border-radius: 0.25rem; padding: 0.08rem; }
+
+  .zoom { max-width: min(92vw, 80rem); max-height: 92vh; padding: 0; border: 0; border-radius: 0.75rem; background: transparent; overflow: visible; }
+  .zoom::backdrop { background: rgba(10, 10, 14, 0.82); }
+  .zoom img { display: block; max-width: min(92vw, 80rem); max-height: 92vh; border-radius: 0.75rem; }
+  .zoom .close {
+    position: absolute; top: -0.9rem; right: -0.9rem; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 0;
+    background: var(--hc-paper, #fff); color: var(--hc-ink, #17171d); font-size: 1.4rem; line-height: 1; cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  }
 </style>

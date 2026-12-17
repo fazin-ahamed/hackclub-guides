@@ -258,7 +258,7 @@ Old guides use every kind of media, and moving them should lose none of it. Toda
 **How it works:**
 
 - Each component is a small Astro component in `src/components/media/`, exported once so guides can use them in `.mdx` without imports (Starlight's `components` option or an auto-import).
-- Plain Markdown still works. A remark plugin turns a bare YouTube, Figma or PDF link on its own line into the matching embed, so contributors don't have to learn components.
+- Plain Markdown still works, and this part is built: a bare YouTube, Vimeo, video file, PDF, Google Slides or PowerPoint link on its own line becomes the matching embed (`src/lib/embeds.ts`), so contributors don't have to learn components. A path to a file in `public/`, like `/files/parts.pdf`, works too. Pictures open in a zoom view when clicked. The components above come later, for the cases a bare link can't cover.
 - `upload-images.mjs` grows into `upload-media.mjs`: it also uploads video, PDF, PPTX and model files, with size limits per kind (for example pictures 5 MB, PDFs 20 MB, video 50 MB). Bigger videos go to YouTube instead.
 - The migration scripts map jam fields (`presentation`, `presentationPDF`, `video`) to the `<Slides>` and `<Video>` components, turn workshop `<iframe>`s into `<YouTube>` or `<Embed>`, and swap dead repl.it embeds for a note and a link.
 - CI checks every embed host against the allow list and fails a guide that links a file that isn't there.
