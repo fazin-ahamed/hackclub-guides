@@ -1,4 +1,50 @@
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export type Program = {
+  slug: string;
+  name: string;
+  description: string;
+  status: 'running' | 'ended' | 'upcoming';
+  site?: string;
+  icon?: string;
+  logo?: string;
+  color: string;
+  guides: number;
+};
+
+// A program without its own colour still gets a plate, from Hack Club's palette, picked by name.
+const plates = ['#1f2d3d', '#8492a6', '#ec3750', '#338eda', '#a633d6', '#33d6a6'];
+const plateFor = (slug: string) => plates[[...slug].reduce((n, c) => n + c.charCodeAt(0), 0) % plates.length];
+
+export function toProgram(d: CollectionEntry<'docs'>, guides = 0): Program {
+  const p = d.data.program;
+  return {
+    slug: d.id.replace('ysws/', ''),
+    name: d.data.title,
+    description: d.data.description ?? '',
+    status: p?.status ?? 'ended',
+    site: p?.site,
+    icon: p?.icon,
+    logo: p?.logo,
+    color: p?.color ?? plateFor(d.id),
+    guides,
+  };
+}
+
+export async function getPrograms(): Promise<Program[]> {
+  const docs = await getCollection('docs');
+  const count = (slug: string) => docs.filter((d) => d.id.startsWith('guides/') && d.data.ysws === slug).length;
+  return docs
+    .filter((d) => d.id.startsWith('ysws/'))
+    .map((d) => toProgram(d, count(d.id.replace('ysws/', ''))))
+    .sort((a, b) => Number(b.status === 'running') - Number(a.status === 'running') || a.name.localeCompare(b.name));
+}
+
+// Everyone who wrote a guide: authors, or the older single author line.
+export function authorsOf(d: CollectionEntry<'docs'>['data']) {
+  if (d.authors?.length) return d.authors;
+  return [{ name: d.author ?? 'Hack Club', github: !d.author || d.author === 'Hack Club' ? 'hackclub' : undefined }];
+}
 
 export type GuideCard = {
   slug: string;
@@ -8,6 +54,7 @@ export type GuideCard = {
   author?: string;
   ysws?: string;
   yswsName?: string;
+  program?: Pick<Program, 'slug' | 'name' | 'icon' | 'logo' | 'color'>;
   topics: string[];
   languages: string[];
   difficulty?: string;
@@ -41,10 +88,12 @@ const isWebUrl = (u?: string) => !!u && /^https?:\/\//.test(u);
 // A picture is a web address, or a file in public/ written as /path (like the sample pictures).
 const isPicture = (u?: string) => isWebUrl(u) || (!!u && /^\/[^/]/.test(u));
 
+const badgeOf = (p?: Program) => (p ? { slug: p.slug, name: p.name, icon: p.icon, logo: p.logo, color: p.color } : undefined);
+
 export async function getGuides(): Promise<GuideCard[]> {
   const docs = await getCollection('docs');
   const programs = new Map(
-    docs.filter((d) => d.id.startsWith('ysws/')).map((d) => [d.id.replace('ysws/', ''), d.data.title]),
+    docs.filter((d) => d.id.startsWith('ysws/')).map((d) => [d.id.replace('ysws/', ''), toProgram(d)]),
   );
   const guides = docs.filter((d) => d.id.startsWith('guides/'));
 
@@ -89,9 +138,10 @@ export async function getGuides(): Promise<GuideCard[]> {
       title: d.data.title,
       description: d.data.description ?? '',
       type: d.data.type ?? 'guide',
-      author: d.data.author,
+      author: authorsOf(d.data).map((a) => a.name).join(' and '),
       ysws: d.data.ysws,
-      yswsName: d.data.ysws ? programs.get(d.data.ysws) ?? d.data.ysws : undefined,
+      yswsName: d.data.ysws ? programs.get(d.data.ysws)?.name ?? d.data.ysws : undefined,
+      program: badgeOf(programs.get(d.data.ysws ?? '')),
       topics: tidyTopic(d.data.topics),
       languages: tidyLanguage(d.data.languages),
       difficulty: d.data.difficulty,

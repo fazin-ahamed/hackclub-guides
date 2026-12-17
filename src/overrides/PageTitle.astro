@@ -1,25 +1,29 @@
 ---
 // Starlight's page title.
 // Home: the name and one plain sentence about what's here, with the counts worked into it.
-// A guide: a link back to its topic, the title, one line about it, who wrote it and the facts that
-// decide whether to start (level, time, program), an edit button and the guide's own picture.
+// A guide: a link back to its topic, the program it was made for (with that program's logo), the title,
+// one line about it, who wrote it, the facts that decide whether to start, an edit button and its picture.
+// A YSWS program page: the program's logo on its own colour, what it is, whether it runs, and its site.
 import Default from '@astrojs/starlight/components/PageTitle.astro';
-import { getEntry } from 'astro:content';
 import { sortTopics } from '../lib/topics';
-import { getGuides } from '../lib/guides';
+import { getGuides, getPrograms, authorsOf } from '../lib/guides';
 import flag from '../assets/flag-standalone.svg';
 
 const { entry, editUrl } = Astro.locals.starlightRoute;
 const d = entry.data;
 const isGuide = entry.id.startsWith('guides/');
 const isHome = entry.id === '' || entry.id === 'index';
-const program = d.ysws ? await getEntry('docs', `ysws/${d.ysws}`) : undefined;
+const isProgram = entry.id.startsWith('ysws/');
+const programs = isGuide || isProgram ? await getPrograms() : [];
+const program = programs.find((p) => (isProgram ? `ysws/${p.slug}` === entry.id : p.slug === d.ysws));
+const authors = authorsOf(d);
+const pic = (u?: string) => (u && /^(https:\/\/|\/[^/])/.test(u) ? u : undefined);
+const statusText = { running: 'Running now', ended: 'Ended', upcoming: 'Coming soon' };
 const checked = d.last_checked;
 const outdated = !checked || Date.now() - checked.getTime() > 365 * 24 * 60 * 60 * 1000;
 const fmt = (x: Date) => x.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 const level = d.difficulty ? d.difficulty[0].toUpperCase() + d.difficulty.slice(1) : '';
 const topic = d.topics[0];
-const byHackClub = !d.author || d.author === 'Hack Club';
 // The home intro: how many guides there are and the first few topics, so the line stays true.
 const all = isHome ? await getGuides() : [];
 const topicNames = isHome ? sortTopics([...new Set(all.flatMap((g) => g.topics))]) : [];
@@ -48,30 +52,52 @@ const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumb
           </>
         )}
       </nav>
+      {program && (
+        <a class="band" href={`/ysws/${program.slug}/`} style={`--plate: ${program.color}`}>
+          <span class="plate">
+            {pic(program.logo) ? (
+              <img src={program.logo} alt={program.name} />
+            ) : (
+              <span class="word">
+                {pic(program.icon) && <img src={program.icon} alt="" />}
+                {program.name}
+              </span>
+            )}
+          </span>
+          <span class="band-text">
+            A {program.name} guide. <span class="more">See all {program.guides} →</span>
+          </span>
+        </a>
+      )}
       <h1 id="_top">{d.title}</h1>
       {d.description && <p class="lede">{d.description}</p>}
       <div class="byline">
         <span class="author">
-          {byHackClub ? (
-            <img class="avatar flag" src={flag.src} alt="" width="28" height="16" />
-          ) : (
-            <span class="avatar initial" aria-hidden="true">
-              {d.author!.trim()[0]?.toUpperCase()}
-            </span>
-          )}
+          <span class="faces">
+            {authors.map((a) =>
+              a.github ? (
+                <img class="avatar" src={`https://github.com/${a.github}.png?size=64`} alt="" width="32" height="32" loading="lazy" />
+              ) : a.name === 'Hack Club' ? (
+                <img class="avatar flag" src={flag.src} alt="" width="28" height="16" />
+              ) : (
+                <span class="avatar initial" aria-hidden="true">{a.name.trim()[0]?.toUpperCase()}</span>
+              ),
+            )}
+          </span>
           <span>
-            by <strong>{d.author ?? 'Hack Club'}</strong>
+            by{' '}
+            {authors.map((a, i) => (
+              <>
+                {i > 0 && (i === authors.length - 1 ? ' and ' : ', ')}
+                {a.github ? <a class="who" href={`https://github.com/${a.github}`}>{a.name}</a> : <strong>{a.name}</strong>}
+              </>
+            ))}
           </span>
         </span>
         <ul class="facts">
           {level && <li>{level}</li>}
           {d.time && <li>{d.time}</li>}
           {d.languages.length > 0 && <li>{d.languages.join(', ')}</li>}
-          {program && (
-            <li>
-              for <a href={`/ysws/${d.ysws}/`}>{program.data.title}</a>
-            </li>
-          )}
         </ul>
         {editUrl && (
           <a class="edit" href={editUrl.href}>
@@ -90,6 +116,39 @@ const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumb
         </p>
       )}
       {cover && <img class="cover" src={cover} alt="" />}
+    </div>
+  ) : isProgram && program ? (
+    <div class="program-head not-content">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Guides</a>
+        <span aria-hidden="true">/</span>
+        <a href="/#programs">YSWS programs</a>
+      </nav>
+      <div class="stage" style={`--plate: ${program.color}`}>
+        {pic(program.logo) ? (
+          <img class="logo" src={program.logo} alt="" />
+        ) : (
+          <span class="word big">
+            {pic(program.icon) && <img src={program.icon} alt="" />}
+            {program.name}
+          </span>
+        )}
+      </div>
+      <h1 id="_top">{program.name}</h1>
+      {program.description && <p class="lede">{program.description}</p>}
+      <div class="byline">
+        <ul class="facts">
+          <li class={`status ${program.status}`}>{statusText[program.status]}</li>
+          <li>{program.guides} {program.guides === 1 ? 'guide' : 'guides'}</li>
+        </ul>
+        {program.site && (
+          <a class="edit" href={program.site}>
+            Program site
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42L17.59 5H14V3ZM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" /></svg>
+          </a>
+        )}
+      </div>
+      {d.program?.art && <p class="art">{d.program.art}</p>}
     </div>
   ) : (
     <Default />
@@ -129,7 +188,11 @@ const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumb
   .byline { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.25rem; padding: 0.9rem 0; border-block: 1px solid var(--g-rule); }
   .author { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.95rem; color: var(--g-muted); }
   .author strong { color: var(--g-ink); }
-  .avatar { width: 2rem; height: 2rem; border-radius: 50%; flex: none; }
+  .faces { display: inline-flex; }
+  .faces > * + * { margin-inline-start: -0.5rem; box-shadow: 0 0 0 2px var(--g-paper); }
+  .who { color: var(--g-ink); font-weight: 700; text-decoration: none; }
+  .who:hover { color: var(--g-red-text); text-decoration: underline; }
+  .avatar { width: 2rem; height: 2rem; border-radius: 50%; flex: none; background: var(--g-sunken); }
   .avatar.flag { object-fit: contain; padding: 0.4rem 0.2rem; background: var(--g-sunken); }
   .initial { display: grid; place-items: center; background: var(--hc-red); color: #fff; font-weight: 700; }
   .facts { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0; padding: 0; list-style: none; }
@@ -146,7 +209,45 @@ const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumb
   .stale { margin: 1rem 0 0; padding: 0.7rem 0.9rem; border-radius: var(--hc-radius-md); background: color-mix(in srgb, var(--hc-orange) 14%, transparent); font-size: 0.9rem; color: var(--g-ink); }
   .cover { display: block; width: 100%; margin-top: 1.5rem; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--hc-radius-card); background: var(--g-sunken); }
 
+  /* The program a guide was made for, with its logo on the program's own colour */
+  .band {
+    display: flex; align-items: center; gap: 0.9rem; margin-top: 1rem; padding: 0.4rem 1rem 0.4rem 0.4rem;
+    border-radius: var(--hc-radius-md); background: var(--g-sunken); color: var(--g-soft); text-decoration: none;
+    font-size: 0.95rem; width: fit-content; max-width: 100%;
+  }
+  .band:hover .more { color: var(--g-red-text); text-decoration: underline; }
+  .plate {
+    display: flex; align-items: center; justify-content: center; flex: none; height: 3.25rem; min-width: 6.5rem; padding: 0.4rem 0.8rem;
+    border-radius: calc(var(--hc-radius-md) - 0.2rem); background: var(--plate);
+  }
+  .plate img { display: block; height: auto; width: auto; max-height: 2.45rem; max-width: 8rem; }
+  .word { display: inline-flex; align-items: center; gap: 0.4rem; color: #fff; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; }
+  .word img { height: 1.4rem; width: 1.4rem; }
+  .band-text strong, .band-text { line-height: 1.35; }
+  .more { font-weight: 600; color: var(--g-ink); white-space: nowrap; }
+
+  /* Program page */
+  .program-head { padding-top: 0.25rem; }
+  .stage {
+    display: grid; place-items: center; margin-top: 1rem; height: clamp(10rem, 24vw, 15rem); padding: 1.5rem;
+    border-radius: var(--hc-radius-card); background: var(--plate);
+  }
+  .stage .logo { max-height: 100%; max-width: min(32rem, 90%); object-fit: contain; }
+  .word.big { font-size: clamp(2.25rem, 6vw, 3.5rem); gap: 0.75rem; }
+  .word.big img { height: 1em; width: 1em; }
+  .program-head h1#_top {
+    margin: 1.25rem 0 0; font-family: var(--hc-font-sans); font-weight: 700;
+    font-size: clamp(2rem, 4.5vw, 2.75rem); line-height: 1.1; letter-spacing: -0.015em; color: var(--g-ink);
+  }
+  .program-head .lede { margin: 0.5rem 0 0; font-size: 1.2rem; line-height: 1.5; color: var(--g-muted); }
+  .facts .status.running { background: color-mix(in srgb, var(--hc-green) 18%, transparent); }
+  .edit svg { width: 0.95rem; }
+  .art { margin: 0.75rem 0 0; font-size: 0.85rem; color: var(--g-muted); }
+
   @media (max-width: 40rem) {
+    .band { gap: 0.7rem; font-size: 0.9rem; }
+    .plate { height: 2.75rem; min-width: 5rem; }
+    .plate img { max-height: 1.95rem; max-width: 6.5rem; }
     .hero .lede { font-size: 1.1rem; }
     .edit { margin-left: 0; }
   }

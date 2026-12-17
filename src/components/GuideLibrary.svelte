@@ -1,8 +1,7 @@
 <script lang="ts">
-  import type { GuideCard } from '../lib/guides';
+  import type { GuideCard, Program } from '../lib/guides';
   import { colorFor, sortTopics } from '../lib/topics';
 
-  type Program = { slug: string; title: string; status: string };
   let {
     guides,
     base = '/',
@@ -104,11 +103,6 @@
     .slice(0, 3);
   const tabs = topics.map((t) => ({ topic: t, color: colorFor(t), count: guides.filter((g) => g.topics.includes(t)).length }));
 
-  const guideCount = (slug: string) => {
-    const n = guides.filter((g) => g.ysws === slug).length;
-    return n === 1 ? '1 guide' : `${n} guides`;
-  };
-
   const reset = () => {
     q = '';
     topic = '';
@@ -120,7 +114,7 @@
     hideOutdated = false;
   };
   const facts = (g: GuideCard) =>
-    [levelName(g.difficulty), g.time, !fixedYsws && g.yswsName ? `for ${g.yswsName}` : ''].filter(Boolean);
+    [levelName(g.difficulty), g.time].filter(Boolean);
 </script>
 
 {#snippet thumb(g: GuideCard)}
@@ -130,6 +124,12 @@
     <!-- No picture yet: the topic's color and name, so the rows still line up. -->
     <span class="pic ph" style="--c: {colorFor(g.topics[0] ?? '')}" aria-hidden="true">{g.topics[0] ?? 'Guide'}</span>
   {/if}
+{/snippet}
+
+{#snippet badge(p: NonNullable<GuideCard['program']>)}
+  <span class="badge" class:logo={!!p.logo} style="--plate: {p.color}" title="A {p.name} guide">
+    {#if p.logo}<img src={p.logo} alt="{p.name}" />{:else}{#if p.icon}<img class="icon" src={p.icon} alt="" />{/if}{p.name}{/if}
+  </span>
 {/snippet}
 
 {#snippet ext(g: GuideCard)}
@@ -163,6 +163,7 @@
                 <span class="title">{g.title}</span>
                 <span class="desc">{g.description}</span>
                 <span class="facts">{#each facts(g) as f}<span>{f}</span>{/each}</span>
+                {#if g.program}{@render badge(g.program)}{/if}
               </a>
             </li>
           {/each}
@@ -171,16 +172,24 @@
     {/if}
 
     {#if programs.length}
-      <section aria-labelledby="from-ysws">
+      <section aria-labelledby="from-ysws" id="programs">
         <h2 id="from-ysws">YSWS programs</h2>
         <p class="blurb">You Ship, We Ship programs send you something real for what you build. Their guides stay here after a program ends.</p>
         <ul class="programs">
           {#each programs as p (p.slug)}
             <li>
-              <a href="{base}ysws/{p.slug}/" data-status={p.status}>
-                <span class="dot" aria-hidden="true"></span>
-                <span class="name">{p.title}</span>
-                <span class="state">{p.status === 'running' ? 'Running now' : p.status === 'upcoming' ? 'Coming soon' : 'Ended'} · {guideCount(p.slug)}</span>
+              <a class="pcard" href="{base}ysws/{p.slug}/" data-status={p.status}>
+                <span class="stage" style="--plate: {p.color}">
+                  {#if p.logo}<img src={p.logo} alt="" />{:else}<span class="word">{#if p.icon}<img src={p.icon} alt="" />{/if}{p.name}</span>{/if}
+                </span>
+                <span class="pbody">
+                  <span class="ptop">
+                    <span class="name">{p.name}</span>
+                    <span class="state">{p.status === 'running' ? 'Running now' : p.status === 'upcoming' ? 'Coming soon' : 'Ended'}</span>
+                  </span>
+                  {#if p.description}<span class="pdesc">{p.description}</span>{/if}
+                  <span class="count">{p.guides === 1 ? '1 guide' : `${p.guides} guides`} <span aria-hidden="true">→</span></span>
+                </span>
               </a>
             </li>
           {/each}
@@ -252,7 +261,7 @@
               <span class="meta">
                 {#if g.topics[0]}<span class="topic" style="--c: {colorFor(g.topics[0])}">{g.topics[0]}</span>{/if}
                 <span class="facts">{#each [levelName(g.difficulty), g.time].filter(Boolean) as f}<span>{f}</span>{/each}</span>
-                {#if !fixedYsws && g.yswsName}<span class="for">for {g.yswsName}</span>{/if}
+                {#if !fixedYsws && g.program}{@render badge(g.program)}{/if}
                 {#if g.outdated}<span class="stale">needs a fresh check</span>{/if}
               </span>
             </a>
@@ -298,22 +307,39 @@
   .starter:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 4px; border-radius: var(--hc-radius-lg); }
   .starter .title { font-size: 1.15rem; }
 
-  /* YSWS programs: a short list with a status dot */
-  .programs { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
-  .programs li { margin: 0; }
-  .programs a {
-    display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 0.6rem; padding: 0.7rem 1.1rem 0.75rem 0.95rem;
-    border-radius: var(--hc-radius-lg); border: 1.5px solid var(--g-rule-strong); text-decoration: none; color: var(--g-ink);
-    transition: border-color 0.15s ease;
+  /* YSWS programs: a card each, the program's logo on its own colour, then what it is */
+  .programs { list-style: none; padding: 0; margin: 1.1rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr)); gap: 1rem; }
+  .programs li { margin: 0; display: flex; }
+  .pcard {
+    display: flex; flex-direction: column; width: 100%; border-radius: var(--hc-radius-card); overflow: hidden;
+    border: 1px solid var(--g-rule); background: var(--g-paper); text-decoration: none; color: var(--g-ink);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
   }
-  .programs a:hover { border-color: var(--g-ink); }
-  .programs a:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 3px; }
-  .dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--hc-gray); grid-row: span 2; align-self: start; margin-top: 0.45rem; }
-  [data-status='running'] .dot { background: var(--hc-green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--hc-green) 25%, transparent); }
-  [data-status='upcoming'] .dot { background: var(--hc-orange); }
+  .pcard:hover { transform: translateY(-2px); border-color: var(--g-rule-strong); box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--g-ink) 35%, transparent); }
+  .pcard:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 3px; }
+  .stage { display: grid; place-items: center; height: 7.5rem; padding: 1rem 1.25rem; background: var(--plate); }
+  .stage img { max-height: 100%; max-width: 100%; object-fit: contain; }
+  .word { display: inline-flex; align-items: center; gap: 0.5rem; color: #fff; font-size: 1.6rem; font-weight: 700; letter-spacing: -0.015em; }
+  .word img { width: 1.6rem; height: 1.6rem; }
+  .pbody { display: flex; flex-direction: column; gap: 0.35rem; flex: 1; padding: 0.85rem 1rem 1rem; }
+  .ptop { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
   .name { font-size: 1.05rem; font-weight: 700; }
-  .state { font-size: 0.825rem; color: var(--g-muted); }
-  [data-status='running'] .state { color: var(--hc-green); font-weight: 600; }
+  .state { flex: none; padding: 0.1rem 0.55rem; border-radius: 999px; background: var(--g-sunken); font-size: 0.75rem; font-weight: 700; color: var(--g-muted); }
+  [data-status='running'] .state { background: color-mix(in srgb, var(--hc-green) 18%, transparent); color: color-mix(in srgb, var(--hc-green) 65%, var(--g-ink)); }
+  [data-status='upcoming'] .state { background: color-mix(in srgb, var(--hc-orange) 18%, transparent); color: var(--g-ink); }
+  .pdesc { font-size: 0.875rem; line-height: 1.45; color: var(--g-muted); display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .count { margin-top: auto; padding-top: 0.35rem; font-size: 0.85rem; font-weight: 700; color: var(--g-soft); }
+  .pcard:hover .count { color: var(--g-red-text); }
+
+  /* Which program a guide was made for: its logo on the program's own colour */
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.35rem; height: 1.6rem; padding: 0 0.55rem; border-radius: 0.4rem;
+    background: var(--plate); color: #fff; font-size: 0.75rem; font-weight: 700; white-space: nowrap;
+  }
+  .badge.logo { padding: 0.2rem 0.5rem; }
+  .badge img { height: 100%; width: auto; max-width: 6rem; object-fit: contain; }
+  .badge img.icon { height: 1rem; width: 1rem; }
+  .starter .badge { margin-top: 0.4rem; align-self: flex-start; }
 
   /* Every guide */
   .program .all { margin-top: 1.5rem; }
@@ -378,7 +404,6 @@
   .facts { display: flex; flex-wrap: wrap; font-size: 0.825rem; font-weight: 600; color: var(--g-soft); }
   .facts > span + span::before { content: '·'; margin: 0 0.4em; color: var(--g-muted); }
   .starter .facts { margin-top: 0.15rem; }
-  .for { font-size: 0.825rem; font-weight: 600; color: var(--g-soft); }
   .stale { font-size: 0.8rem; font-weight: 600; color: var(--g-warn); }
 
   .empty { padding: 3rem 1rem; text-align: center; color: var(--g-muted); }
@@ -414,6 +439,6 @@
     h2 { font-size: 1.35rem; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .row, .title, .starter .pic, .programs a, .tabs button { transition: none; }
+    .row, .title, .starter .pic, .pcard, .tabs button { transition: none; }
   }
 </style>

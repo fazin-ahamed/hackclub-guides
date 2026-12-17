@@ -1,13 +1,90 @@
 ---
-// Starlight's page body. A guide ends with a card that asks people to share what they built,
-// like the "We'd love to see what you've made" box on workshops.hackclub.com.
+// Starlight's page body. A guide ends with its credits (who wrote it, who else helped, where it first
+// lived, the program it was made for and everyone who edited it), then a card that asks people to share
+// what they built, like the "We'd love to see what you've made" box on workshops.hackclub.com.
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import { authorsOf, getPrograms } from '../lib/guides';
 
 const { entry, editUrl } = Astro.locals.starlightRoute;
-const isGuide = entry.id.startsWith('guides/') && entry.data.type !== 'link';
+const d = entry.data;
+const isGuide = entry.id.startsWith('guides/') && d.type !== 'link';
+const authors = authorsOf(d);
+const program = isGuide && d.ysws ? (await getPrograms()).find((p) => p.slug === d.ysws) : undefined;
+const repo = 'https://github.com/fazin-ahamed/hackclub-guides';
+const history = entry.filePath ? `${repo}/commits/main/${entry.filePath.replace(/^\.?\//, '')}` : undefined;
+const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+const iconOk = (u?: string) => !!u && /^(https:\/\/|\/[^/])/.test(u);
 ---
 
 <Default><slot /></Default>
+{
+  isGuide && (
+    <section class="credits not-content" aria-labelledby="credits-title">
+      <h2 id="credits-title">Credits</h2>
+      <dl>
+        <div>
+          <dt>Written by</dt>
+          <dd>
+            {authors.map((a, i) => (
+              <>
+                {i > 0 && (i === authors.length - 1 ? ' and ' : ', ')}
+                {a.github ? (
+                  <a class="person" href={`https://github.com/${a.github}`}>
+                    <img src={`https://github.com/${a.github}.png?size=48`} alt="" width="24" height="24" loading="lazy" />
+                    {a.name}
+                  </a>
+                ) : (
+                  <span class="person">{a.name}</span>
+                )}
+              </>
+            ))}
+          </dd>
+        </div>
+        {d.credits.length > 0 && (
+          <div>
+            <dt>Thanks to</dt>
+            <dd>
+              <ul>
+                {d.credits.map((c) => (
+                  <li>
+                    {c.url ? <a href={c.url}>{c.name}</a> : <strong>{c.name}</strong>}, for {c.for}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        )}
+        {d.source && (
+          <div>
+            <dt>First published on</dt>
+            <dd>
+              <a href={d.source}>{host(d.source)}</a>
+            </dd>
+          </div>
+        )}
+        {program && (
+          <div>
+            <dt>Made for</dt>
+            <dd>
+              <a class="person" href={`/ysws/${program.slug}/`}>
+                {iconOk(program.icon) && <img class="square" src={program.icon} alt="" width="24" height="24" style={`background: ${program.color}`} />}
+                {program.name}
+              </a>
+            </dd>
+          </div>
+        )}
+        {history && (
+          <div>
+            <dt>Everyone who changed it</dt>
+            <dd>
+              <a href={history}>See every edit on GitHub</a>
+            </dd>
+          </div>
+        )}
+      </dl>
+    </section>
+  )
+}
 {
   isGuide && (
     <aside class="finish not-content" aria-label="You finished the guide">
@@ -28,9 +105,25 @@ const isGuide = entry.id.startsWith('guides/') && entry.data.type !== 'link';
 }
 
 <style>
+  .credits { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--g-rule); }
+  .credits h2 { margin: 0 0 1rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--g-muted); }
+  .credits dl { display: grid; gap: 0.85rem; margin: 0; }
+  .credits dl > div { display: grid; grid-template-columns: 11rem 1fr; gap: 0.25rem 1rem; align-items: baseline; }
+  .credits dt { font-size: 0.9rem; font-weight: 600; color: var(--g-muted); }
+  .credits dd { margin: 0; color: var(--g-ink); line-height: 1.5; }
+  .credits ul { margin: 0; padding: 0; list-style: none; }
+  .credits li + li { margin-top: 0.2rem; }
+  .credits a { color: var(--g-ink); font-weight: 600; text-decoration-color: var(--g-rule-strong); text-underline-offset: 0.2em; }
+  .credits a:hover { color: var(--g-red-text); text-decoration-color: currentColor; }
+  .person { display: inline-flex; align-items: center; gap: 0.4rem; vertical-align: middle; }
+  .person img { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--g-sunken); }
+  .person img.square { border-radius: 0.35rem; padding: 0.1rem; }
+  @media (max-width: 40rem) {
+    .credits dl > div { grid-template-columns: 1fr; }
+  }
   .finish {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem;
-    margin-top: 3rem; padding: 1.5rem 1.75rem; border-radius: var(--hc-radius-card);
+    margin-top: 2rem; padding: 1.5rem 1.75rem; border-radius: var(--hc-radius-card);
     background: var(--g-sunken);
   }
   .finish p { margin: 0; max-width: 30rem; color: var(--g-muted); }

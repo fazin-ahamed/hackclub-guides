@@ -8,7 +8,12 @@ import { docsSchema } from '@astrojs/starlight/schema';
 // links) are checked in src/lib/guides.ts, which fails the build with a clear error.
 export const guideFields = z.object({
   type: z.enum(['guide', 'jam', 'batch', 'workshop', 'link']).optional(),
-  author: z.string().optional(),
+  author: z.string().optional(), // one name; use authors for more people or a GitHub picture
+  // Who wrote it. github shows their GitHub picture and links to their profile.
+  authors: z.array(z.object({ name: z.string(), github: z.string().optional() })).optional(),
+  // Anyone else to thank: art, photos, testing, the original version.
+  credits: z.array(z.object({ name: z.string(), for: z.string(), url: z.string().url().optional() })).default([]),
+  source: z.string().url().optional(), // where the guide first lived, like a workshops.hackclub.com page
   ysws: z.string().optional(), // slug of a page in src/content/docs/ysws
   topics: z.array(z.string()).default([]),
   languages: z.array(z.string()).default([]),
@@ -22,7 +27,10 @@ export const guideFields = z.object({
     .object({
       status: z.enum(['running', 'ended', 'upcoming']),
       site: z.string().url().optional(),
-      color: z.string().optional(),
+      color: z.string().optional(), // background behind the logo, like the program's own site
+      icon: z.string().optional(), // small square picture for the sidebar and guide pages: /programs/<slug>/icon.png
+      logo: z.string().optional(), // the program's wordmark for cards: /programs/<slug>/logo.webp
+      art: z.string().optional(), // who made the logo, shown on the program page
     })
     .optional(),
 });

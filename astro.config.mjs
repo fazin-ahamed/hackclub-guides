@@ -6,7 +6,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 
 // The sidebar is built from each page's front matter, so a new guide shows up under its
 // topic (and a new program under its status) without editing this file.
-/** @typedef {{ slug: string, title: string, topic: string, status?: string }} Page */
+/** @typedef {{ slug: string, title: string, topic: string, status?: string, icon?: string, color?: string, ysws?: string }} Page */
 /** @param {string} dir @returns {Page[]} */
 const front = (dir) =>
   readdirSync(new URL(`./src/content/docs/${dir}/`, import.meta.url))
@@ -17,20 +17,35 @@ const front = (dir) =>
       const head = text.replace(/\r\n?/g, '\n').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
       /** @param {string} k */
       const field = (k) => head.match(new RegExp(`^\\s*${k}:\\s*(.+)$`, 'm'))?.[1].trim().replace(/^['"]|['"]$/g, '');
-      return { slug: `${dir}/${f.replace(/\.mdx?$/, '')}`, title: field('title') ?? f, topic: field('topics')?.replace(/^\[|\].*$/g, '').split(',')[0].replace(/^-\s*/, '').trim() || 'More', status: field('status') };
+      return { slug: `${dir}/${f.replace(/\.mdx?$/, '')}`, title: field('title') ?? f, topic: field('topics')?.replace(/^\[|\].*$/g, '').split(',')[0].replace(/^-\s*/, '').trim() || 'More', status: field('status'), icon: field('icon'), color: field('color'), ysws: field('ysws') };
     });
 /** @param {Page} a @param {Page} b */
 const byName = (a, b) => a.title.localeCompare(b.title);
 
+// A program's icon shows next to its name, and next to every guide made for it.
+/** @param {Page} [p] */
+const iconAttrs = (p) =>
+  p?.icon && /^(https:\/\/|\/[^/])/.test(p.icon)
+    ? { 'data-icon': '', style: `--icon: url("${p.icon}"); --plate: ${/^#[0-9a-f]{3,8}$/i.test(p.color ?? '') ? p.color : 'transparent'}` }
+    : {};
+
+const ysws = front('ysws');
+const programOf = Object.fromEntries(ysws.map((p) => [p.slug.replace('ysws/', ''), p]));
 const guides = front('guides');
 const topicGroups = [...new Set(guides.map((g) => g.topic))].sort().map((topic) => ({
   label: topic,
   collapsed: false,
-  items: guides.filter((g) => g.topic === topic).sort(byName).map((g) => ({ slug: g.slug })),
+  items: guides
+    .filter((g) => g.topic === topic)
+    .sort(byName)
+    .map((g) => ({ slug: g.slug, attrs: g.ysws && programOf[g.ysws] ? { ...iconAttrs(programOf[g.ysws]), 'data-program': g.ysws, title: `A ${programOf[g.ysws].title} guide` } : {} })),
 }));
-const programs = front('ysws')
+const programs = ysws
   .sort((a, b) => (a.status === 'running' ? 0 : 1) - (b.status === 'running' ? 0 : 1) || byName(a, b))
-  .map((p) => ({ slug: p.slug, attrs: { 'data-status': p.status ?? 'ended', title: p.status === 'running' ? 'Running now' : 'Ended' } }));
+  .map((p) => ({
+    slug: p.slug,
+    attrs: { ...iconAttrs(p), 'data-status': p.status ?? 'ended', title: p.status === 'running' ? 'Running now' : 'Ended' },
+  }));
 
 // No domain yet: set SITE_URL in the hosting provider (Vercel or GitHub Pages).
 // When HQ points guides.hackclub.com here, only this line changes.

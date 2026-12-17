@@ -192,6 +192,35 @@ nav.sidebar a[data-status]::before {
   background: var(--hc-gray);
 }
 nav.sidebar a[data-status='running']::before { background: var(--hc-green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--hc-green) 22%, transparent); }
+/* A program with its own icon shows the icon, with the green dot moved to the end while it runs. */
+nav.sidebar a[data-status][data-icon]::before {
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 0.35rem;
+  background: var(--icon) center / 85% no-repeat, var(--plate);
+  box-shadow: none;
+}
+nav.sidebar a[data-status='running'][data-icon]::after {
+  content: '';
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-inline-start: auto;
+  border-radius: 50%;
+  background: var(--hc-green);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--hc-green) 22%, transparent);
+}
+/* A guide made for a program carries that program's icon at the end of its line. */
+nav.sidebar a[data-program] { display: flex; align-items: center; gap: 0.5rem; }
+nav.sidebar a[data-program][data-icon]::after {
+  content: '';
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-inline-start: auto;
+  border-radius: 0.3rem;
+  background: var(--icon) center / 85% no-repeat, var(--plate);
+}
 nav.sidebar ul ul li { border-inline-start: 0 !important; margin-inline-start: 0 !important; padding-inline-start: 0 !important; }
 nav.sidebar ul ul a { padding-inline-start: 0.6rem; }
 nav.sidebar ul ul ul a { padding-inline-start: 0.9rem; }
