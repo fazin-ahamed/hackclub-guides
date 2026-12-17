@@ -47,6 +47,14 @@ export default defineConfig({
         { icon: 'github', label: 'GitHub', href: 'https://github.com/fazin-ahamed/hackclub-guides' },
         { icon: 'slack', label: 'Hack Club Slack', href: 'https://hackclub.com/slack' },
       ],
+      // Put back a folded sidebar before the page paints (the button is in src/overrides/Header.astro).
+      head: [
+        {
+          tag: 'script',
+          content:
+            "try{if(localStorage.getItem('guides:sidebar')==='hidden')document.documentElement.dataset.sidebar='hidden'}catch(e){}",
+        },
+      ],
       editLink: { baseUrl: 'https://github.com/fazin-ahamed/hackclub-guides/edit/main/' },
       lastUpdated: true,
       customCss: [
@@ -55,6 +63,7 @@ export default defineConfig({
         './src/styles/hackclub.css',
       ],
       components: {
+        Header: './src/overrides/Header.astro',
         Sidebar: './src/overrides/Sidebar.astro',
         PageTitle: './src/overrides/PageTitle.astro',
         SiteTitle: './src/overrides/SiteTitle.astro',

@@ -4,8 +4,9 @@
  * Built on Hack Club's own design system (@hackclub/tokens and @hackclub/css-base, from
  * design.hackclub.com): Phantom Sans, the brand red, pill buttons, rounded photo cards.
  * Layout follows the guide sites Hack Club already runs:
- *   - home: a plain hero, search and filters, then picture cards grouped by topic (workshops, jams)
- *   - guide pages: a sidebar on the left, the guide in the middle, "On this page" on the right
+ *   - every page has a sidebar on the left that folds away (button at the top left of the header)
+ *   - home: a short intro, search, three starter guides, the YSWS programs, then every guide as a list
+ *   - guide pages: the guide in the middle, "On this page" on the right
  * No gradients and no decoration: the guides' own pictures carry the page.
  * Written for this repo; nothing here is copied from hackclub.com, Orchard or the workshops site.
  */
@@ -134,10 +135,23 @@ site-search dialog { border: 0; border-radius: var(--hc-radius-card); }
   [data-has-sidebar] .sidebar-pane { inset-block-start: 0; border-inline-end: 1px solid var(--g-rule); }
 }
 
-/* The home page has no sidebar: a wide middle for the card grid. */
-:root:not([data-has-sidebar]) { --sl-content-width: 72rem; }
-:root:not([data-has-sidebar]) .content-panel { border-top: 0; }
-:root:not([data-has-sidebar]) .content-panel + .content-panel { padding-top: 0; }
+/* The sidebar folds away on wide screens (button in src/overrides/Header.astro).
+   Folded, the page uses the full width and the logo moves back into the header. */
+@media (min-width: 50rem) {
+  :root[data-has-sidebar][data-sidebar='hidden'] { --sl-content-inline-start: 0rem; }
+  :root[data-sidebar='hidden'] .sidebar-pane { display: none; }
+  :root[data-has-sidebar][data-sidebar='hidden'] header.header { inset-inline: 0; padding-inline-start: var(--sl-nav-pad-x); }
+  :root[data-has-sidebar][data-sidebar='hidden'] header.header .title-wrapper { display: flex; margin-inline-end: 1rem; }
+}
+
+/* Pages without a sidebar (404) and the home page: a wider middle for the list of guides. */
+:root:not([data-has-sidebar]),
+:root:has(.hero) { --sl-content-width: 60rem; }
+:root[data-sidebar='hidden']:has(.hero) { --sl-content-width: 68rem; }
+:root:not([data-has-sidebar]) .content-panel,
+:root:has(.hero) .content-panel + .content-panel { border-top: 0; }
+:root:not([data-has-sidebar]) .content-panel + .content-panel,
+:root:has(.hero) .content-panel + .content-panel { padding-top: 0; }
 
 /* Sidebar */
 .sidebar-pane { background: var(--g-canvas); scrollbar-width: thin; }
