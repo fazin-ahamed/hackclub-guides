@@ -74,7 +74,8 @@ const fmt = (x: Date) => x.toLocaleDateString('en-US', { month: 'short', year: '
   }
   .cover-text { display: grid; gap: 1rem; justify-items: start; }
   .hello { margin: 0; font-size: 1.5rem; line-height: 1; transform: rotate(-2deg); }
-  .home-head h1 {
+  /* The id keeps this above the h1#_top rule in hackclub.css. */
+  .home-head h1#_top {
     margin: 0;
     font-family: var(--g-font-display);
     font-weight: 400;

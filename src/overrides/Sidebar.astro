@@ -23,6 +23,20 @@ import SiteTitle from './SiteTitle.astro';
 <p class="no-match" data-sidebar-empty hidden>Nothing matches. Try the search at the top.</p>
 
 <script>
+  // Starlight matches the current page by path only, so a filtered link such as
+  // "Beginner guides" (/?level=beginner&sort=short) never lights up. Match path + query here.
+  const markCurrent = () => {
+    const here = location.pathname + location.search;
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('nav.sidebar a[href]')];
+    const exact = links.find((a) => { const u = new URL(a.href); return u.origin === location.origin && u.pathname + u.search === here; });
+    if (!exact) return;
+    links.forEach((a) => a.removeAttribute('aria-current'));
+    exact.setAttribute('aria-current', 'page');
+  };
+  markCurrent();
+  window.addEventListener('guides:urlchange', markCurrent);
+  window.addEventListener('popstate', markCurrent);
+
   const input = document.querySelector<HTMLInputElement>('[data-sidebar-filter]');
   const list = document.querySelector<HTMLElement>('[data-sidebar-list]');
   if (input && list) {

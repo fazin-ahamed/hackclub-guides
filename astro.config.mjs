@@ -13,7 +13,8 @@ const front = (dir) =>
     .filter((f) => /\.mdx?$/.test(f))
     .map((f) => {
       const text = readFileSync(new URL(`./src/content/docs/${dir}/${f}`, import.meta.url), 'utf8');
-      const head = text.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
+      // Normalise Windows line endings so a CRLF checkout builds the same sidebar.
+      const head = text.replace(/\r\n?/g, '\n').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
       /** @param {string} k */
       const field = (k) => head.match(new RegExp(`^\\s*${k}:\\s*(.+)$`, 'm'))?.[1].trim().replace(/^['"]|['"]$/g, '');
       return { slug: `${dir}/${f.replace(/\.mdx?$/, '')}`, title: field('title') ?? f, topic: field('topics')?.replace(/^\[|\].*$/g, '').split(',')[0].replace(/^-\s*/, '').trim() || 'More', status: field('status') };

@@ -52,6 +52,7 @@
     if (sort !== 'az') p.set('sort', sort);
     const s = p.toString();
     history.replaceState(null, '', s ? `?${s}` : location.pathname);
+    window.dispatchEvent(new Event('guides:urlchange'));
   });
 
   const shown = $derived.by(() => {
