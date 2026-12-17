@@ -41,6 +41,18 @@
   const topics = sortTopics(uniq(guides.flatMap((g) => g.topics)));
   const yswsSlugs = uniq(guides.map((g) => g.ysws));
   const programName = (slug: string) => guides.find((g) => g.ysws === slug)?.yswsName ?? slug;
+  // The program filter: running programs first, then coming soon, then ended. A program with no guides
+  // here (Stardance kept none) is left out, since picking it would show an empty list.
+  const counted = (slug: string) => guides.filter((g) => g.ysws === slug).length;
+  const programGroups = programs.length
+    ? [
+        { label: 'Running now', items: programs.filter((p) => p.status === 'running') },
+        { label: 'Coming soon', items: programs.filter((p) => p.status === 'upcoming') },
+        { label: 'Ended', items: programs.filter((p) => p.status === 'ended') },
+      ]
+        .map((g) => ({ ...g, items: g.items.filter((p) => counted(p.slug)) }))
+        .filter((g) => g.items.length)
+    : [{ label: 'Programs', items: yswsSlugs.map((slug) => ({ slug, name: programName(slug) })) }];
   const levels = ['beginner', 'intermediate', 'advanced'];
   const levelName = (l?: string) => (l ? l[0].toUpperCase() + l.slice(1) : '');
   // Time filters, by the guide's lower estimate in minutes.
@@ -62,6 +74,10 @@
   let sort = $state('az');
   // On phones the filters fold away behind one button, so the guides show sooner.
   let filtersOpen = $state(false);
+  const picked = $derived(fixedYsws ? undefined : programs.find((p) => p.slug === ysws));
+  // How many folded filters are set, shown on the phone's Filters button so one isn't forgotten.
+  // The program dropdown stays in view, so it isn't counted.
+  const activeFilters = $derived([level, length, language].filter(Boolean).length);
 
   // Filters live in the URL, so a filtered list can be shared as a link.
   $effect(() => {
@@ -254,32 +270,6 @@
       </section>
     {/if}
 
-    {#if programs.length}
-      <section aria-labelledby="from-ysws" id="programs">
-        <h2 id="from-ysws">YSWS programs</h2>
-        <p class="blurb">You Ship, We Ship programs send you something real for what you build. Their guides stay here after a program ends.</p>
-        <ul class="programs">
-          {#each programs as p (p.slug)}
-            {@const s = statusOf[p.status] ?? statusOf.ended}
-            <li>
-              <a class="pcard" href="{base}ysws/{p.slug}/" data-status={p.status}>
-                <span class="stage" style="--plate: {p.color}">
-                  {#if p.logo}<img src={p.logo} alt="" />{:else}<span class="word">{#if p.icon}<img src={p.icon} alt="" />{/if}{p.name}</span>{/if}
-                </span>
-                <span class="pbody">
-                  <span class="ptop">
-                    <span class="name">{p.name}</span>
-                    <span class="state"><s.icon size={16} strokeWidth={2.2} trigger="auto" />{s.text}</span>
-                  </span>
-                  {#if p.description}<span class="pdesc">{p.description}</span>{/if}
-                  <span class="count">{p.guides === 1 ? '1 guide' : `${p.guides} guides`} <ArrowRight size={15} strokeWidth={2.2} trigger="auto" /></span>
-                </span>
-              </a>
-            </li>
-          {/each}
-        </ul>
-      </section>
-    {/if}
   {/if}
 
   <section class="all" aria-labelledby="all-guides">
@@ -289,7 +279,7 @@
       </h2>
       {#if filtering}<button type="button" class="reset" onclick={reset}>Clear filters</button>{/if}
       <button type="button" class="filters-toggle" aria-expanded={filtersOpen} aria-controls="guide-filters" onclick={() => (filtersOpen = !filtersOpen)}>
-        Filters
+        Filters{#if activeFilters}<span class="nf">{activeFilters}</span>{/if}
       </button>
     </div>
 
@@ -306,6 +296,16 @@
     {/if}
 
     <div class="toolbar" class:open={filtersOpen} id="guide-filters">
+      {#if !fixedYsws}
+        <select bind:value={ysws} aria-label="Program" class="program-pick" class:set={!!ysws}>
+          <option value="">All programs</option>
+          {#each programGroups as grp (grp.label)}
+            <optgroup label={grp.label}>
+              {#each grp.items as p (p.slug)}<option value={p.slug}>{p.name} ({counted(p.slug)})</option>{/each}
+            </optgroup>
+          {/each}
+        </select>
+      {/if}
       <select bind:value={level} aria-label="Level">
         <option value="">Any level</option>
         {#each levels as l}<option value={l}>{levelName(l)}</option>{/each}
@@ -314,12 +314,6 @@
         <option value="">Any length</option>
         {#each Object.entries(lengths) as [k, v]}<option value={k}>{v.label}</option>{/each}
       </select>
-      {#if !fixedYsws}
-        <select bind:value={ysws} aria-label="YSWS program">
-          <option value="">Any YSWS program</option>
-          {#each yswsSlugs as p}<option value={p}>{programName(p)}</option>{/each}
-        </select>
-      {/if}
       <select bind:value={sort} aria-label="Sort">
         <option value="az">A to Z</option>
         <option value="easy">Easiest first</option>
@@ -327,6 +321,16 @@
         <option value="new">Recently checked</option>
       </select>
     </div>
+
+    {#if picked}
+      {@const st = statusOf[picked.status] ?? statusOf.ended}
+      <a class="picked" href="{base}ysws/{picked.slug}/" data-status={picked.status}>
+        {#if picked.icon}<span class="ic" style="--plate: {picked.color}"><img src={picked.icon} alt="" /></span>{/if}
+        <span class="pn">{picked.name}</span>
+        <span class="state"><st.icon size={15} strokeWidth={2.2} trigger="auto" />{st.text}</span>
+        <span class="go">Program page <ArrowRight size={15} strokeWidth={2.2} trigger="parent" /></span>
+      </a>
+    {/if}
 
     {#if shown.length}
       <ul class="rows">
@@ -394,23 +398,6 @@
   .starter:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 4px; border-radius: var(--hc-radius-lg); }
   .starter .title { font-size: 1.15rem; }
 
-  /* YSWS programs: a card each, the program's logo on its own colour, then what it is */
-  .programs { list-style: none; padding: 0; margin: 1.1rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr)); gap: 1rem; }
-  .programs li { margin: 0; display: flex; }
-  .pcard {
-    display: flex; flex-direction: column; width: 100%; border-radius: var(--hc-radius-card); overflow: hidden;
-    border: 1px solid var(--g-rule); background: var(--g-paper); text-decoration: none; color: var(--g-ink);
-    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-  }
-  .pcard:hover { transform: translateY(-2px); border-color: var(--g-rule-strong); box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--g-ink) 35%, transparent); }
-  .pcard:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 3px; }
-  .stage { display: grid; place-items: center; height: 7.5rem; padding: 1rem 1.25rem; background: var(--plate); }
-  .stage img { max-height: 5.5rem; max-width: 100%; object-fit: contain; }
-  .word { display: inline-flex; align-items: center; gap: 0.5rem; color: #fff; font-size: 1.6rem; font-weight: 700; letter-spacing: -0.015em; }
-  .word img { width: 1.6rem; height: 1.6rem; }
-  .pbody { display: flex; flex-direction: column; gap: 0.35rem; flex: 1; padding: 0.85rem 1rem 1rem; }
-  .ptop { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
-  .name { font-size: 1.05rem; font-weight: 700; }
   /* Status: an icon and a word, no coloured pill. Running gets Hack Club red's on-air mark; ended is a
      quiet finish flag; coming soon an hourglass. */
   .state { flex: none; display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.8rem; font-weight: 700; color: var(--g-muted); }
@@ -419,9 +406,23 @@
   [data-status='running'] .state :global(svg) { color: var(--hc-red); }
   [data-status='upcoming'] .state { color: var(--g-ink); }
   [data-status='upcoming'] .state :global(svg) { color: color-mix(in srgb, var(--hc-orange) 85%, var(--g-ink)); }
-  .pdesc { font-size: 0.875rem; line-height: 1.45; color: var(--g-muted); display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .count { margin-top: auto; padding-top: 0.35rem; font-size: 0.85rem; font-weight: 700; color: var(--g-soft); }
-  .pcard:hover .count { color: var(--g-red-text); }
+  /* The program you filtered by: its icon, name and status on one line, linking to its page */
+  .picked {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; margin: 0.25rem 0 0.75rem; padding: 0.6rem 0.9rem;
+    border: 1px solid var(--g-rule); border-radius: var(--hc-radius-md); background: var(--g-paper); color: var(--g-ink); text-decoration: none;
+    transition: border-color 0.15s ease;
+  }
+  .picked:hover { border-color: var(--g-rule-strong); }
+  .picked:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
+  .picked .ic { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 0.4rem; background: var(--plate); overflow: hidden; }
+  .picked .ic img { width: 100%; height: 100%; object-fit: contain; }
+  .picked .pn { font-weight: 700; }
+  .picked .go { margin-left: auto; display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.875rem; font-weight: 700; color: var(--g-red-text); }
+  select.set { border-color: var(--g-ink); font-weight: 700; }
+  .filters-toggle .nf {
+    display: inline-grid; place-items: center; min-width: 1.2rem; height: 1.2rem; margin-left: 0.4rem; padding: 0 0.3rem;
+    border-radius: 999px; background: var(--hc-red); color: #fff; font-size: 0.75rem; font-weight: 700;
+  }
 
   /* Which program a guide was made for: its icon and name, in the same quiet line as the facts */
   .mark { display: inline-flex; align-items: center; gap: 0.35rem; }
@@ -543,7 +544,9 @@
       border: 1.5px solid var(--g-rule-strong); background: none; font: inherit; font-size: 0.875rem; font-weight: 600; color: var(--g-ink); cursor: pointer;
     }
     .filters-toggle[aria-expanded='true'] { border-color: var(--hc-red); color: var(--g-red-text); }
-    .toolbar:not(.open) { display: none; }
+    /* The program dropdown stays out on a phone; the other filters fold behind the Filters button */
+    .toolbar:not(.open) > :not(.program-pick) { display: none; }
+    .toolbar:not(.open) .program-pick { flex: 1 1 100%; }
     .toolbar select { flex: 1 1 45%; }
     .search input { font-size: 1rem; }
     /* The three starters slide sideways on a phone, so the page stays short */
@@ -557,18 +560,10 @@
     .row .pic.ph :global(svg) { width: 1.6rem; height: 1.6rem; }
     .row .desc { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .title { font-size: 1.025rem; }
-    /* Program cards turn into rows: the logo on its colour at the left, the words beside it */
-    .programs { grid-template-columns: 1fr; gap: 0.75rem; }
-    .pcard { flex-direction: row; }
-    .stage { flex: none; width: 6.5rem; height: auto; min-height: 6rem; padding: 0.75rem; }
-    .stage img { max-height: 3.25rem; }
-    .word { font-size: 1rem; flex-direction: column; text-align: center; }
-    .pbody { padding: 0.75rem 0.9rem; gap: 0.25rem; }
-    .name { font-size: 1rem; }
     section { margin-top: 2.5rem; }
     h2 { font-size: 1.35rem; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .row, .title, .starter .pic, .pcard, .tabs button { transition: none; }
+    .row, .title, .starter .pic, .picked, .tabs button { transition: none; }
   }
 </style>
