@@ -5,7 +5,7 @@
 //   CDN_API_KEY=sk_cdn_... node scripts/upload-images.mjs            # upload + rewrite
 //   node scripts/upload-images.mjs --dry-run                          # list what would change, no key needed
 //   CDN_API_KEY=... node scripts/upload-images.mjs --remote           # also copy external image URLs to the CDN
-//   CDN_API_KEY=... node scripts/upload-images.mjs --keep-local       # don't delete local files after upload
+//   CDN_API_KEY=... node scripts/upload-images.mjs --keep-local       # don't delete a guide's local files after upload (files in public/ are never deleted)
 //
 // The key is only ever read from the CDN_API_KEY environment variable (or a GitHub Actions secret).
 // Never commit it, never put it in a .env that git tracks.
@@ -218,7 +218,11 @@ for (const [file, list] of edits) {
 }
 await writeFile(MANIFEST, JSON.stringify(manifest, null, 2) + "\n");
 
-if (!KEEP_LOCAL) for (const abs of local.keys()) if (urlFor.has(abs)) await unlink(abs).catch(() => {});
+// Files in public/ are shared site files, so they stay; only a guide's own uploaded pictures are removed.
+const PUBLIC_DIR = path.join(ROOT, "public") + path.sep;
+if (!KEEP_LOCAL)
+  for (const abs of local.keys())
+    if (urlFor.has(abs) && !abs.startsWith(PUBLIC_DIR)) await unlink(abs).catch(() => {});
 
 if (failures.length) {
   console.error(`\n${failures.length} image(s) failed:\n  ` + failures.join("\n  "));

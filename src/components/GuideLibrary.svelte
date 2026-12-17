@@ -10,6 +10,8 @@
     programs = [],
   }: { guides: GuideCard[]; base?: string; fixedYsws?: string; programs?: Program[] } = $props();
 
+  // A topic like "Game Dev" has a space, which would break an id and aria-labelledby.
+  const topicId = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   const uniq = (xs: (string | undefined)[]) => [...new Set(xs.filter(Boolean) as string[])].sort();
   const topics = sortTopics(uniq(guides.flatMap((g) => g.topics)));
   const languages = uniq(guides.flatMap((g) => g.languages));
@@ -51,7 +53,8 @@
     const askedLength = p.get('time') ?? '';
     length = askedLength in lengths ? askedLength : '';
     if (!fixedYsws) ysws = p.get('ysws') ?? '';
-    sort = p.get('sort') ?? 'az';
+    const askedSort = p.get('sort') ?? '';
+    sort = ['az', 'easy', 'short', 'new'].includes(askedSort) ? askedSort : 'az';
   });
   $effect(() => {
     const p = new URLSearchParams();
@@ -148,7 +151,7 @@
       <img class="pic" src={g.thumbnail} alt="" loading="lazy" />
     {/if}
     <span class="body">
-      <span class="title">{g.title}{#if g.href}<span class="ext" aria-label=" (opens another site)"> ↗</span>{/if}</span>
+      <span class="title">{g.title}{#if g.href}<span class="ext" aria-hidden="true"> ↗</span><span class="sr-only"> (opens another site)</span>{/if}</span>
       <span class="desc">{g.description}</span>
       <span class="facts">
         {#each facts(g) as f}<span>{f}</span>{/each}
@@ -248,9 +251,9 @@
     {/if}
 
     {#each sections as s (s.topic)}
-      <section aria-labelledby="topic-{s.topic}">
+      <section aria-labelledby="topic-{topicId(s.topic)}">
         <div class="topic-head">
-          <h2 id="topic-{s.topic}">{s.topic}</h2>
+          <h2 id="topic-{topicId(s.topic)}">{s.topic}</h2>
           {#if s.items.length > 1}<button class="see-all" onclick={() => (topic = s.topic)}>All {s.topic} guides →</button>{/if}
         </div>
         {#if s.blurb}<p class="blurb">{s.blurb}</p>{/if}
