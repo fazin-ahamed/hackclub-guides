@@ -245,8 +245,6 @@ starlight-toc a[aria-current='true'] { color: var(--g-ink); font-weight: 600; }
 .pagination-links a:hover,
 .sl-link-card:hover { background: var(--g-surface-hover); box-shadow: var(--g-shadow-hover); }
 
-/* Library home: plain, confident title in Hack Club red, no gradient */
-
 /* Banner (for "sample content" or "outdated" notes) */
 .sl-banner {
   background: color-mix(in srgb, var(--hc-yellow) 14%, var(--g-canvas));

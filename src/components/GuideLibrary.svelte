@@ -35,7 +35,9 @@
     q = p.get('q') ?? '';
     topic = p.get('topic') ?? '';
     language = p.get('lang') ?? '';
-    level = p.get('level') ?? '';
+    // Only a known level counts, so a mistyped link never leaves the level control without a tab stop.
+    const askedLevel = (p.get('level') ?? '').toLowerCase();
+    level = levels.includes(askedLevel) ? askedLevel : '';
     if (!fixedYsws) ysws = p.get('ysws') ?? '';
     sort = p.get('sort') ?? 'az';
   });
