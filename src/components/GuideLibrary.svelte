@@ -10,8 +10,6 @@
     programs = [],
   }: { guides: GuideCard[]; base?: string; fixedYsws?: string; programs?: Program[] } = $props();
 
-  // A topic like "Game Dev" has a space, which would break an id and aria-labelledby.
-  const topicId = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   const uniq = (xs: (string | undefined)[]) => [...new Set(xs.filter(Boolean) as string[])].sort();
   const topics = sortTopics(uniq(guides.flatMap((g) => g.topics)));
   const languages = uniq(guides.flatMap((g) => g.languages));
@@ -250,10 +248,10 @@
       </section>
     {/if}
 
-    {#each sections as s (s.topic)}
-      <section aria-labelledby="topic-{topicId(s.topic)}">
+    {#each sections as s, i (s.topic)}
+      <section aria-labelledby="topic-section-{i}">
         <div class="topic-head">
-          <h2 id="topic-{topicId(s.topic)}">{s.topic}</h2>
+          <h2 id="topic-section-{i}">{s.topic}</h2>
           {#if s.items.length > 1}<button class="see-all" onclick={() => (topic = s.topic)}>All {s.topic} guides →</button>{/if}
         </div>
         {#if s.blurb}<p class="blurb">{s.blurb}</p>{/if}
