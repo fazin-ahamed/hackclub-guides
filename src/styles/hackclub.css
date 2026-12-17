@@ -1,118 +1,140 @@
 /*
- * Hack Club's colors and fonts (@hackclub/tokens, @hackclub/css-base) on Starlight,
- * laid out like Orchard's docs: a floating sidebar panel, borderless controls on soft
- * fills, and cards lifted by shadow instead of outlines. No gradients.
- * Written for this repo; nothing here is copied from Orchard.
+ * Hack Club Guides: a maker's notebook.
+ *
+ * Built on Hack Club's own design system (@hackclub/tokens and @hackclub/css-base, from
+ * design.hackclub.com): Zarathustra for headings, Phantom Sans for everything else, the brand
+ * palette and pill buttons. The notebook part is this site's own twist: dotted paper, index
+ * cards with a strip of tape, a red margin rule beside each guide and handwritten notes in
+ * Caveat (the hand font hackclub.com uses for its annotations). No gradients.
+ * Layout follows Orchard's docs: a floating sidebar panel with the logo on top.
+ * Written for this repo; nothing here is copied from Orchard or hackclub.com.
  */
 
 :root {
   --sl-font: var(--hc-font-sans);
   --sl-font-mono: var(--hc-font-mono);
-  --sl-text-h1: 2.25rem;
-  --sl-nav-height: 3.5rem;
-  --sl-sidebar-width: 17.5rem;
+  --g-font-display: var(--hc-font-display);
+  --g-font-hand: 'Caveat', 'Comic Sans MS', cursive;
+  --sl-text-h1: clamp(2.25rem, 4vw, 3rem);
+  --sl-nav-height: 3.75rem;
+  --sl-sidebar-width: 18rem;
   --sl-content-width: 46rem;
 
-  /* dark (Starlight's default) */
-  --g-canvas: #17171d;
-  --g-chrome: #111116;
-  --g-surface: #1f1f27;
-  --g-surface-hover: #262630;
-  --g-ink: #f4ebe1;
-  --g-muted: #8f97a5;
-  --g-rule: rgba(255, 255, 255, 0.07);
-  --g-fill-quiet: rgba(255, 255, 255, 0.04);
-  --g-fill: rgba(255, 255, 255, 0.07);
-  --g-fill-strong: rgba(255, 255, 255, 0.11);
-  --g-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
-  --g-shadow-hover: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 2px 4px rgba(0, 0, 0, 0.35), 0 12px 28px -12px rgba(0, 0, 0, 0.6);
-  --g-accent-tint: rgba(236, 55, 80, 0.16);
-  --g-accent-text: #ff6b81;
-  --g-r-control: 0.625rem;
-  --g-r-card: 1rem;
+  /* dark (Starlight's default): ink paper, cream text */
+  --g-canvas: var(--hc-ink);
+  --g-paper: #1f1f27;
+  --g-paper-hover: #262630;
+  --g-ink: var(--hc-cream);
+  --g-muted: rgba(255, 246, 235, 0.62);
+  --g-rule: rgba(255, 246, 235, 0.09);
+  --g-fill: rgba(255, 246, 235, 0.06);
+  --g-fill-strong: rgba(255, 246, 235, 0.11);
+  --g-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='1.5' cy='1.5' r='1.1' fill='%23fff6eb' fill-opacity='.08'/%3E%3C/svg%3E");
+  --g-red-text: var(--hc-red-light);
+  --g-margin-rule: rgba(255, 92, 114, 0.35);
+  --g-marker: rgba(241, 196, 15, 0.22);
+  --g-shadow: 0 1px 0 rgba(255, 246, 235, 0.04) inset, 0 2px 14px rgba(0, 0, 0, 0.45);
+  --g-shadow-lift: 0 1px 0 rgba(255, 246, 235, 0.05) inset, 0 14px 30px rgba(0, 0, 0, 0.55);
+  --g-r-card: var(--hc-radius-photo, 10px);
   --g-r-panel: 1.125rem;
 
-  --level-green: #33d6a6;
-  --level-orange: #ff9d57;
-  --level-yellow: #f1c40f;
-
-  --sl-color-accent-low: var(--g-accent-tint);
+  --sl-color-accent-low: rgba(236, 55, 80, 0.16);
   --sl-color-accent: var(--hc-red);
   --sl-color-accent-high: #ffb3bf;
-  --sl-color-text-accent: var(--g-accent-text);
+  --sl-color-text-accent: var(--g-red-text);
   --sl-color-white: var(--g-ink);
-  --sl-color-gray-1: #ece3d9;
-  --sl-color-gray-2: #c4bcb4;
-  --sl-color-gray-3: var(--g-muted);
-  --sl-color-gray-4: #5d6472;
-  --sl-color-gray-5: #3c4858;
+  --sl-color-gray-1: #f4ebe1;
+  --sl-color-gray-2: #d2c9bf;
+  --sl-color-gray-3: #a49d96;
+  --sl-color-gray-4: #6d6862;
+  --sl-color-gray-5: #3d3a40;
   --sl-color-gray-6: #26262f;
   --sl-color-black: var(--g-canvas);
   --sl-color-bg: var(--g-canvas);
   --sl-color-bg-nav: var(--g-canvas);
-  --sl-color-bg-sidebar: var(--g-chrome);
+  --sl-color-bg-sidebar: var(--g-paper);
   --sl-color-hairline-light: var(--g-rule);
   --sl-color-hairline: var(--g-rule);
   --sl-color-hairline-shade: var(--g-rule);
 }
 
 :root[data-theme='light'] {
-  --g-canvas: #ffffff;
-  --g-chrome: #f5f6f8;
-  --g-surface: #ffffff;
-  --g-surface-hover: #fafbfc;
-  --g-ink: #17171d;
-  --g-muted: #5d6472;
-  --g-rule: rgba(31, 45, 61, 0.09);
-  --g-fill-quiet: rgba(31, 45, 61, 0.035);
-  --g-fill: rgba(31, 45, 61, 0.06);
-  --g-fill-strong: rgba(31, 45, 61, 0.1);
-  --g-shadow: 0 0 0 1px rgba(31, 45, 61, 0.08), 0 1px 2px rgba(31, 45, 61, 0.06), 0 8px 24px -14px rgba(31, 45, 61, 0.25);
-  --g-shadow-hover: 0 0 0 1px rgba(31, 45, 61, 0.12), 0 2px 4px rgba(31, 45, 61, 0.08), 0 14px 28px -14px rgba(31, 45, 61, 0.3);
-  --g-accent-tint: rgba(236, 55, 80, 0.09);
-  --g-accent-text: var(--hc-red-dark);
-
-  --level-green: #0f8a64;
-  --level-orange: #b5560f;
-  --level-yellow: #8a6d00;
+  --g-canvas: #fdf8f2;
+  --g-paper: var(--hc-paper);
+  --g-paper-hover: #fffdfa;
+  --g-ink: var(--hc-ink);
+  --g-muted: rgba(23, 23, 29, 0.66);
+  --g-rule: rgba(23, 23, 29, 0.1);
+  --g-fill: rgba(23, 23, 29, 0.05);
+  --g-fill-strong: rgba(23, 23, 29, 0.09);
+  --g-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='1.5' cy='1.5' r='1.1' fill='%2317171d' fill-opacity='.11'/%3E%3C/svg%3E");
+  --g-red-text: var(--hc-red-dark);
+  --g-margin-rule: rgba(236, 55, 80, 0.32);
+  --g-marker: rgba(241, 196, 15, 0.4);
+  --g-shadow: 0 0 0 1px rgba(91, 52, 18, 0.06), 0 2px 12px rgba(91, 52, 18, 0.09);
+  --g-shadow-lift: 0 0 0 1px rgba(91, 52, 18, 0.08), 0 16px 32px rgba(91, 52, 18, 0.14);
 
   --sl-color-accent-high: var(--hc-red-dark);
-  --sl-color-gray-1: #1f2d3d;
-  --sl-color-gray-2: #3c4858;
-  --sl-color-gray-4: #8492a6;
-  --sl-color-gray-5: #c7cdd6;
-  --sl-color-gray-6: #eef0f4;
-  --sl-color-gray-7: #f9fafc;
+  --sl-color-gray-1: #2b2a30;
+  --sl-color-gray-2: #3f3d44;
+  --sl-color-gray-3: #6b6670;
+  --sl-color-gray-4: #9a948f;
+  --sl-color-gray-5: #ddd5cb;
+  --sl-color-gray-6: #f3ece3;
+  --sl-color-gray-7: #faf5ee;
 }
 
+/* Dotted notebook paper behind everything */
 html,
-body,
-.page { background: var(--g-canvas); }
+body { background-color: var(--g-canvas); }
+body { background-image: var(--g-dots); background-attachment: fixed; }
+header.header,
+.main-frame,
+.page { background: transparent; }
 
+::selection { background: var(--g-marker); color: inherit; }
 :focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
 
-/* Headings: Phantom Sans, tight and calm */
-.sl-markdown-content :is(h1, h2, h3, h4):not(:where(.not-content *)),
+/* Type: Zarathustra headings, Phantom Sans text */
+.sl-markdown-content :is(h1, h2, h3):not(:where(.not-content *)),
 h1#_top {
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  font-family: var(--g-font-display);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.08;
   text-wrap: balance;
 }
 h1#_top { font-size: var(--sl-text-h1); }
-.sl-markdown-content { font-size: 1rem; line-height: 1.7; }
+.sl-markdown-content h2:not(:where(.not-content *)) { font-size: 2rem; margin-top: 2.5rem; }
+.sl-markdown-content h3:not(:where(.not-content *)) { font-size: 1.45rem; }
+.sl-markdown-content h4:not(:where(.not-content *)) { font-weight: 700; }
+.sl-markdown-content { font-size: 1.0625rem; line-height: 1.7; }
 .sl-markdown-content :is(p, li):not(:where(.not-content *)) { text-wrap: pretty; }
 .sl-markdown-content a:not(:where(.not-content *)) {
-  color: var(--g-accent-text);
-  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
-  text-decoration-thickness: 1px;
+  color: var(--g-red-text);
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
   text-underline-offset: 0.22em;
 }
 .sl-markdown-content a:hover:not(:where(.not-content *)) { text-decoration-color: currentColor; }
+.sl-markdown-content mark { background: var(--g-marker); color: inherit; padding: 0 0.15em; border-radius: 0.15em; }
 
-/* Header: no rule, same color as the page */
-header.header { background: var(--g-canvas); border-bottom: 0; }
-/* The Hack Club flag sits in the sidebar panel on wide screens, so the header drops it there. */
+/* Each guide gets a red margin rule, like a page in a school notebook */
+@media (min-width: 72rem) {
+  .main-pane .content-panel .sl-container { position: relative; }
+  .main-pane .content-panel .sl-container::before {
+    content: '';
+    position: absolute;
+    inset-block: -1.5rem;
+    inset-inline-start: -1.75rem;
+    border-inline-start: 2px solid var(--g-margin-rule);
+    pointer-events: none;
+  }
+  :root:has(.home-head) .main-pane .content-panel .sl-container::before { content: none; }
+}
+
+/* Header: transparent over the paper, search as a pill */
+header.header { border-bottom: 0; }
 @media (min-width: 50rem) {
   header.header .title-wrapper { display: none; }
   header.header .header { display: flex; justify-content: space-between; }
@@ -121,25 +143,27 @@ header.header { background: var(--g-canvas); border-bottom: 0; }
   header.header site-search button[data-open-modal] { width: 100%; max-width: none; justify-content: flex-start; }
   header.header site-search button[data-open-modal] kbd { margin-inline-start: auto; }
 }
+site-search button[data-open-modal] {
+  height: 2.375rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--g-paper);
+  box-shadow: var(--g-shadow);
+  color: var(--g-muted);
+  padding-inline: 1rem;
+}
+site-search button[data-open-modal]:hover { color: var(--g-ink); box-shadow: var(--g-shadow-lift); }
+site-search button[data-open-modal] kbd { background: var(--g-fill); border: 0; border-radius: 999px; padding-inline: 0.5rem; }
+site-search dialog { border: 0; border-radius: var(--g-r-panel); box-shadow: var(--g-shadow-lift); }
+
 /* The library home has no "On this page" column, so its cards get the full middle. */
 :root:has(.home-head) { --sl-content-width: 76rem; }
 :root:has(.home-head) .content-panel:has(.home-head) { padding-bottom: 0.5rem; }
-:root:has(.home-head) .content-panel + .content-panel { border-top: 0; padding-top: 0.75rem; }
+:root:has(.home-head) .content-panel + .content-panel { border-top: 0; padding-top: 0.25rem; }
 
-site-search button[data-open-modal] {
-  height: 2.125rem;
-  border: 0;
-  border-radius: var(--g-r-control);
-  background: var(--g-fill);
-  color: var(--g-muted);
-}
-site-search button[data-open-modal]:hover { background: var(--g-fill-strong); color: var(--g-ink); }
-site-search button[data-open-modal] kbd { background: none; border: 0; }
-site-search dialog { border: 0; border-radius: var(--g-r-panel); box-shadow: var(--g-shadow-hover); }
-
-/* Sidebar: a floating panel on wide screens */
-.sidebar-pane { background: var(--g-chrome); border: 0; scrollbar-width: thin; }
-.sidebar-content { padding: 0.875rem 0.75rem 0; }
+/* Sidebar: a floating paper panel on wide screens */
+.sidebar-pane { background: var(--g-paper); border: 0; scrollbar-width: thin; }
+.sidebar-content { padding: 0.875rem 0.75rem 1.5rem; }
 @media (min-width: 50rem) {
   header.header {
     inset-inline: var(--sl-sidebar-width) 0;
@@ -147,91 +171,116 @@ site-search dialog { border: 0; border-radius: var(--g-r-panel); box-shadow: var
     padding-inline-start: 1rem;
   }
   .sidebar-pane {
-    inset-block: 0.625rem;
-    inset-inline-start: 0.625rem;
-    width: calc(var(--sl-sidebar-width) - 1.25rem);
+    inset-block: 0.75rem;
+    inset-inline-start: 0.75rem;
+    width: calc(var(--sl-sidebar-width) - 1.5rem);
     height: auto;
     border-radius: var(--g-r-panel);
     box-shadow: var(--g-shadow);
   }
-  /* the site title moves into the panel's top, so the header only holds search and links */
   .sidebar-pane::before { content: none; }
 }
 .right-sidebar { border-inline-start: 0; }
 .right-sidebar-panel { padding-top: 1.5rem; }
 
-nav.sidebar .group-label .large,
-nav.sidebar summary .group-label span {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  text-transform: none;
+/* Sections are labelled by hand; topics inside them are small and quiet */
+nav.sidebar ul.top-level > li > details > summary .group-label span,
+nav.sidebar ul.top-level > li > .group-label .large {
+  font-family: var(--g-font-hand);
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--g-red-text);
+}
+nav.sidebar ul ul summary .group-label span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--g-muted);
 }
-nav.sidebar ul.top-level > li + li { margin-top: 0.75rem; }
+nav.sidebar ul.top-level > li + li { margin-top: 1rem; }
+nav.sidebar summary { padding-block: 0.2rem; }
 nav.sidebar a {
-  border-radius: 0.5rem;
+  border-radius: 0.375rem;
   padding: 0.3rem 0.6rem;
   color: var(--sl-color-gray-2);
-  font-size: 0.9rem;
+  font-size: 0.925rem;
 }
+nav.sidebar .large { font-size: 0.925rem; }
 nav.sidebar a:hover { background: var(--g-fill); color: var(--g-ink); }
+/* The open page is marked like a highlighter on paper */
 nav.sidebar a[aria-current='page'],
 nav.sidebar a[aria-current='page']:hover {
-  background: var(--g-accent-tint);
-  color: var(--g-accent-text);
+  background: var(--g-marker);
+  color: var(--g-ink);
   font-weight: 600;
 }
-nav.sidebar .large { font-size: 0.9rem; }
+/* Program status: a small dot, green while it runs */
+nav.sidebar a[data-status] { display: flex; align-items: center; gap: 0.5rem; }
+nav.sidebar a[data-status]::before {
+  content: '';
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--sl-color-gray-4);
+}
+nav.sidebar a[data-status='running']::before { background: var(--hc-green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--hc-green) 22%, transparent); }
+nav.sidebar ul ul li { border-inline-start: 0 !important; margin-inline-start: 0 !important; padding-inline-start: 0 !important; }
+nav.sidebar ul ul a { padding-inline-start: 0.6rem; }
+nav.sidebar ul ul ul a { padding-inline-start: 0.9rem; }
 
 /* Table of contents */
-starlight-toc h2 { font-size: 0.75rem; font-weight: 600; color: var(--g-muted); }
-starlight-toc a { color: var(--g-muted); font-size: 0.85rem; }
+starlight-toc h2 { font-family: var(--g-font-hand); font-size: 1.25rem; font-weight: 500; color: var(--g-red-text); }
+starlight-toc a { color: var(--g-muted); font-size: 0.875rem; }
 starlight-toc a:hover { color: var(--g-ink); }
 starlight-toc a[aria-current='true'] { color: var(--g-ink); font-weight: 600; }
 
-/* Buttons: flat, soft fills, a press that shrinks a touch */
+/* Buttons: Hack Club's pills. Black for the main action, an outline for the rest. */
 .sl-link-button,
 .action {
-  border: 0 !important;
-  border-radius: 0.75rem !important;
+  border-radius: 999px !important;
   font-weight: 600;
-  padding: 0.6rem 1.1rem !important;
-  transition: background 0.12s ease, transform 0.08s ease;
+  padding: 0.6rem 1.25rem !important;
+  transition: transform 0.15s var(--hc-ease-playful, ease), box-shadow 0.15s ease, background 0.15s ease;
 }
+.sl-link-button:hover,
+.action:hover { transform: translateY(-1px); }
 .sl-link-button:active,
 .action:active { transform: scale(0.97); }
 .sl-link-button.primary,
-.action.primary { background: var(--hc-red) !important; color: #fff !important; }
-.sl-link-button.primary:hover,
-.action.primary:hover { background: var(--hc-red-dark) !important; }
+.action.primary { background: var(--g-ink) !important; border: 0 !important; color: var(--g-canvas) !important; }
 .sl-link-button.secondary,
-.action.secondary { background: var(--g-fill) !important; color: var(--g-ink) !important; }
+.action.secondary { background: transparent !important; border: 1.5px solid var(--g-ink) !important; color: var(--g-ink) !important; }
 .sl-link-button.secondary:hover,
-.action.secondary:hover { background: var(--g-fill-strong) !important; }
+.action.secondary:hover { background: var(--g-fill) !important; }
 
-/* Raised surfaces instead of outlines */
+/* Raised paper instead of outlines */
 .sl-markdown-content .expressive-code { --ec-brdCol: transparent; }
 .sl-markdown-content .expressive-code .frame { border-radius: var(--g-r-card); box-shadow: var(--g-shadow); overflow: hidden; }
 .sl-markdown-content code:not(:where(.expressive-code *, .not-content *)) {
   padding: 0.125em 0.375em;
-  border-radius: 0.375rem;
-  background: var(--g-fill);
+  border-radius: 0.3rem;
+  background: var(--g-fill-strong);
   font-size: 0.85em;
 }
 .sl-markdown-content table:not(:where(.not-content *)) {
   border-radius: var(--g-r-card);
+  background: var(--g-paper);
   box-shadow: var(--g-shadow);
   overflow: hidden;
 }
 .sl-markdown-content :is(th, td):not(:where(.not-content *)) { border: 0; border-bottom: 1px solid var(--g-rule); }
 .sl-markdown-content th:not(:where(.not-content *)) { background: none; color: var(--g-muted); font-weight: 600; }
 
+/* Asides read like a note clipped into the notebook */
 .starlight-aside {
   border: 0;
-  border-radius: var(--g-r-card);
-  background: color-mix(in srgb, var(--sl-color-asides-border, var(--hc-blue)) 10%, var(--g-surface));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sl-color-asides-border, var(--hc-blue)) 30%, transparent);
+  border-inline-start: 3px solid var(--sl-color-asides-border, var(--hc-blue));
+  border-radius: 0 var(--g-r-card) var(--g-r-card) 0;
+  background: var(--g-paper);
+  box-shadow: var(--g-shadow);
 }
 
 .pagination-links a,
@@ -239,27 +288,23 @@ starlight-toc a[aria-current='true'] { color: var(--g-ink); font-weight: 600; }
 .card {
   border: 0;
   border-radius: var(--g-r-card);
-  background: var(--g-surface);
+  background: var(--g-paper);
   box-shadow: var(--g-shadow);
 }
 .pagination-links a:hover,
-.sl-link-card:hover { background: var(--g-surface-hover); box-shadow: var(--g-shadow-hover); }
+.sl-link-card:hover { background: var(--g-paper-hover); box-shadow: var(--g-shadow-lift); }
+.pagination-links .link-title { font-family: var(--g-font-display); font-size: 1.2rem; }
 
 /* Banner (for "sample content" or "outdated" notes) */
 .sl-banner {
-  background: color-mix(in srgb, var(--hc-yellow) 14%, var(--g-canvas));
+  background: var(--g-marker);
   color: var(--g-ink);
   border-bottom: 0;
   font-size: 0.875rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  * { transition-duration: 0.01ms !important; }
-}
-
-/* Quieter page: no rules between the title and the body, no tree lines in the sidebar */
 .main-pane .content-panel { border-top: 0; }
-nav.sidebar ul ul li { border-inline-start: 0 !important; margin-inline-start: 0 !important; padding-inline-start: 0 !important; }
-nav.sidebar ul ul a { padding-inline-start: 0.6rem; }
-.sl-markdown-content h2:not(:where(.not-content *)) { font-size: 1.6rem; }
-.sl-markdown-content h3:not(:where(.not-content *)) { font-size: 1.25rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+}

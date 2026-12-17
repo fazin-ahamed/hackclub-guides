@@ -2,6 +2,34 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import svelte from '@astrojs/svelte';
+import { readdirSync, readFileSync } from 'node:fs';
+
+// The sidebar is built from each page's front matter, so a new guide shows up under its
+// topic (and a new program under its status) without editing this file.
+/** @typedef {{ slug: string, title: string, topic: string, status?: string }} Page */
+/** @param {string} dir @returns {Page[]} */
+const front = (dir) =>
+  readdirSync(new URL(`./src/content/docs/${dir}/`, import.meta.url))
+    .filter((f) => /\.mdx?$/.test(f))
+    .map((f) => {
+      const text = readFileSync(new URL(`./src/content/docs/${dir}/${f}`, import.meta.url), 'utf8');
+      const head = text.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
+      /** @param {string} k */
+      const field = (k) => head.match(new RegExp(`^\\s*${k}:\\s*(.+)$`, 'm'))?.[1].trim().replace(/^['"]|['"]$/g, '');
+      return { slug: `${dir}/${f.replace(/\.mdx?$/, '')}`, title: field('title') ?? f, topic: field('topics')?.replace(/^\[|\].*$/g, '').split(',')[0].replace(/^-\s*/, '').trim() || 'More', status: field('status') };
+    });
+/** @param {Page} a @param {Page} b */
+const byName = (a, b) => a.title.localeCompare(b.title);
+
+const guides = front('guides');
+const topicGroups = [...new Set(guides.map((g) => g.topic))].sort().map((topic) => ({
+  label: topic,
+  collapsed: false,
+  items: guides.filter((g) => g.topic === topic).sort(byName).map((g) => ({ slug: g.slug })),
+}));
+const programs = front('ysws')
+  .sort((a, b) => (a.status === 'running' ? 0 : 1) - (b.status === 'running' ? 0 : 1) || byName(a, b))
+  .map((p) => ({ slug: p.slug, attrs: { 'data-status': p.status ?? 'ended', title: p.status === 'running' ? 'Running now' : 'Ended' } }));
 
 // No domain yet: set SITE_URL in the hosting provider (Vercel or GitHub Pages).
 // When HQ points guides.hackclub.com here, only this line changes.
@@ -22,6 +50,7 @@ export default defineConfig({
       lastUpdated: true,
       customCss: [
         '@hackclub/css-base/fonts.css',
+        '@fontsource/caveat/500.css',
         '@hackclub/tokens/tokens.css',
         './src/styles/hackclub.css',
       ],
@@ -35,11 +64,12 @@ export default defineConfig({
           label: 'Start here',
           items: [
             { label: 'All guides', link: '/' },
+            { label: 'Beginner guides', link: '/?level=beginner&sort=short' },
             { label: 'Write a guide', slug: 'contribute' },
           ],
         },
-        { label: 'Guides', items: [{ autogenerate: { directory: 'guides' } }] },
-        { label: 'YSWS programs', items: [{ autogenerate: { directory: 'ysws' } }] },
+        { label: 'Guides by topic', items: topicGroups },
+        { label: 'YSWS programs', items: programs },
       ],
     }),
     svelte(),

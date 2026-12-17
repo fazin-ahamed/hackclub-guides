@@ -78,7 +78,7 @@ Use Hack Club’s official design system, [hackclub/theme](https://github.com/ha
 | --- | --- | --- |
 | @hackclub/tokens | Colors (light and dark), type, spacing, radii, shadows as CSS variables, JSON and a Tailwind v4 theme | `--hc-*` variables everywhere; optional Tailwind classes like `bg-hc-surface` |
 | @hackclub/css-base | Phantom Sans and Zarathustra fonts, element defaults, prose styles | Readable guide pages with no extra CSS |
-| @hackclub/components | Lit web components | `hc-nav` and `hc-footer` for site chrome, `hc-card` for guide cards, `hc-badge` for difficulty, YSWS and freshness labels, `hc-input` for search, `hc-prose`, `hc-callout` and `hc-code` inside guides, `hc-theme-toggle` for dark mode |
+| @hackclub/components | Lit web components | `hc-nav` and `hc-footer` for site chrome, `hc-card` for guide cards, `hc-input` for search, `hc-prose`, `hc-callout` and `hc-code` inside guides, `hc-theme-toggle` for dark mode |
 | @hackclub/theme | All of the above in one install, plus a CDN bundle | Simplest option: one install |
 
 - Icons come from icons.hackclub.com through `hc-icon`.
@@ -95,6 +95,18 @@ Use Hack Club’s official design system, [hackclub/theme](https://github.com/ha
 - **Mobile:** the sidebar becomes a menu, as Starlight does by default.
 
 Orchard’s code is AGPL-3.0, and its trademark policy covers the Orchard name and logo. Rebuild the layout from Starlight’s own overrides rather than copying Orchard’s files, unless you are fine with the guides site being AGPL too. The Orchard dashboard’s collapsible, resizable sidebar (a SvelteKit component) is a nice extra for later, but a guides site doesn’t need it.
+
+**Look: a maker’s notebook (Dec 17 2026).** Every official Hack Club site takes the brand (Phantom Sans, Zarathustra headings, the red and the palette, pill buttons, the flag) and adds one idea of its own: hackclub.com has red sketches, polaroids and stickers; Blueprint is a fairground; Stasis is scrambled terminal text on beige paper; Orchard has a red blossom hero; Nest is all monospace terminal. The guides site’s idea is a notebook of things to build:
+
+- Dotted paper background, cream in light mode and ink in dark mode.
+- Zarathustra for every heading, Phantom Sans for text, Caveat for a few handwritten notes (section labels, “start here”, “needs a fresh check!”). hackclub.com uses Caveat the same way.
+- Guides are index cards with a strip of tape in their topic’s color and a slight tilt that straightens on hover.
+- No tags or pills: a card’s facts are one plain line (level dots, time, tools), and the program shows in the small caps line above the title.
+- Each guide page has a red margin rule, like a school notebook, and its facts as one line under the title.
+- The open page in the sidebar is marked like a highlighter. Buttons are Hack Club’s black and outline pills.
+- Red line drawings on the home page, drawn for this site.
+
+**Sidebar structure.** Start here (All guides, Beginner guides, Write a guide), then Guides by topic, one small heading per topic, then YSWS programs with a green dot while a program runs. The topic groups and program dots are built from each page’s front matter, so a new guide lands in the right place without touching the config.
 
 ## Content migration: which guides to pull in
 

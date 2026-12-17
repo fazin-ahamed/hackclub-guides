@@ -1,5 +1,5 @@
 ---
-// Hack Club's flag (from github.com/hackclub/assets) and the word "Guides", like hackclub.com's own nav.
+// Hack Club's flag (from github.com/hackclub/assets) and the word "Guides", in Zarathustra like hackclub.com's headings.
 import flag from '../assets/flag-standalone.svg';
 const { siteTitleHref } = Astro.locals.starlightRoute;
 ---
@@ -16,11 +16,11 @@ const { siteTitleHref } = Astro.locals.starlightRoute;
     gap: 0.625rem;
     text-decoration: none;
     color: var(--g-ink);
-    font-weight: 700;
-    font-size: 1.125rem;
-    letter-spacing: -0.01em;
+    font-family: var(--g-font-display);
+    font-weight: 400;
+    font-size: 1.5rem;
     white-space: nowrap;
   }
   img { height: 1.75rem; width: auto; }
-  span { padding-left: 0.625rem; border-left: 1.5px solid var(--g-rule); line-height: 1.2; }
+  span { line-height: 1; transform: translateY(0.08em); }
 </style>
