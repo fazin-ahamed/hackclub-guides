@@ -67,8 +67,13 @@ export type GuideCard = {
   lastChecked?: string;
   outdated: boolean;
   thumbnail?: string;
+  cover: string; // the thumbnail, or a drawn picture for the guide's topic when it has none
   href?: string; // set for type: link, opens the linked site
 };
+
+// A guide with no picture of its own gets a drawn one, made by src/pages/covers/[slug].svg.ts.
+export const coverOf = (slug: string, thumbnail?: string) =>
+  thumbnail ?? `${import.meta.env.BASE_URL.replace(/\/$/, '')}/covers/${slug.replace(/^guides\//, '')}.svg`;
 
 const YEAR = 365 * 24 * 60 * 60 * 1000;
 
@@ -157,6 +162,7 @@ export async function getGuides(): Promise<GuideCard[]> {
       outdated: d.data.last_checked ? Date.now() - d.data.last_checked.getTime() > YEAR : true,
       // A ./relative thumbnail only works after the upload script swaps in its CDN link.
       thumbnail: isPicture(d.data.thumbnail) ? d.data.thumbnail : undefined,
+      cover: coverOf(d.id, isPicture(d.data.thumbnail) ? d.data.thumbnail : undefined),
       href: d.data.type === 'link' && isWebUrl(d.data.url) ? d.data.url : undefined,
     }))
     .sort((a, b) => a.title.localeCompare(b.title));

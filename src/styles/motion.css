@@ -1,0 +1,192 @@
+/* Motion: one set of timings for the whole site, page changes that fade instead of flashing,
+   a light/dark switch that spreads out from the theme picker, folding groups that slide open,
+   and dropdowns that open as styled menus where the browser allows it.
+   Anyone who asks their system for less motion gets none of it (see the end of hackclub.css). */
+
+:root {
+  --m-fast: 120ms;
+  --m-base: 200ms;
+  --m-slow: 320ms;
+  --m-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --m-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --m-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+/* ---------- Moving between pages ---------- */
+/* The header and the sidebar stay put while the page in the middle fades across. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  header.header { view-transition-name: site-header; }
+  #starlight__sidebar { view-transition-name: site-sidebar; }
+  /* The theme reveal covers the whole page, header and sidebar included. */
+  :root[data-theme-switching] header.header,
+  :root[data-theme-switching] #starlight__sidebar { view-transition-name: none; }
+  ::view-transition-group(site-header),
+  ::view-transition-group(site-sidebar) { animation-duration: 0s; }
+  ::view-transition-old(root) { animation: m-fade-out var(--m-fast) var(--m-ease) both; }
+  ::view-transition-new(root) { animation: m-rise-in var(--m-slow) var(--m-ease) both; }
+}
+@keyframes m-fade-out { to { opacity: 0; } }
+@keyframes m-rise-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* ---------- Light and dark ---------- */
+/* With view transitions: the new theme spreads out in a circle from where you picked it
+   (src/scripts/theme-transition.ts sets the centre and the size). */
+:root[data-theme-switching]::view-transition-old(root) { animation: none; }
+:root[data-theme-switching]::view-transition-new(root) {
+  animation: m-theme-reveal 520ms var(--m-ease-in-out) both;
+}
+@keyframes m-theme-reveal {
+  from { clip-path: circle(0 at var(--theme-x, 100%) var(--theme-y, 0)); }
+  to { clip-path: circle(var(--theme-r, 150vmax) at var(--theme-x, 100%) var(--theme-y, 0)); }
+}
+/* Without them: colours cross-fade for a moment instead of jumping. */
+:root.theme-fade,
+:root.theme-fade *,
+:root.theme-fade *::before,
+:root.theme-fade *::after {
+  transition: background-color var(--m-slow) var(--m-ease), color var(--m-slow) var(--m-ease),
+    border-color var(--m-slow) var(--m-ease), fill var(--m-slow) var(--m-ease), box-shadow var(--m-slow) var(--m-ease) !important;
+}
+/* The sun, moon or laptop turns a little as it changes. */
+starlight-theme-select :is(.sl-theme-icon-dark, .sl-theme-icon-light, .sl-theme-icon-auto) {
+  transition: transform var(--m-slow) var(--m-spring), opacity var(--m-base) var(--m-ease);
+}
+:root[data-theme-switching] starlight-theme-select :is(.sl-theme-icon-dark, .sl-theme-icon-light, .sl-theme-icon-auto) {
+  transform: rotate(-35deg) scale(0.85);
+}
+
+/* ---------- Folding groups (sidebar topics, hints in guides) ---------- */
+:root { interpolate-size: allow-keywords; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(nav.sidebar, .sl-markdown-content) details::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    opacity: 0;
+    transition: block-size var(--m-base) var(--m-ease), opacity var(--m-base) var(--m-ease),
+      content-visibility var(--m-base) allow-discrete;
+  }
+  :is(nav.sidebar, .sl-markdown-content) details[open]::details-content { block-size: auto; opacity: 1; }
+}
+summary > svg.caret { transition: transform var(--m-base) var(--m-ease); }
+
+/* ---------- Links and buttons in the sidebar ---------- */
+nav.sidebar a { transition: background-color var(--m-fast) var(--m-ease), color var(--m-fast) var(--m-ease); }
+nav.sidebar a[data-status]::before,
+nav.sidebar a[data-program]::after { transition: transform var(--m-base) var(--m-spring), filter var(--m-base) ease, opacity var(--m-base) ease; }
+nav.sidebar a[data-status]:hover::before { transform: scale(1.08) rotate(-4deg); }
+
+/* ---------- Dropdowns ---------- */
+/* Every dropdown the site draws itself (the library's filters, the theme picker) shares one look:
+   a pill when closed, and a rounded menu that drops down with a small fade when open. The open menu
+   is only stylable in browsers that support appearance: base-select; others keep their own menu. */
+.library .toolbar select,
+starlight-theme-select select {
+  transition: border-color var(--m-fast) var(--m-ease), background-color var(--m-fast) var(--m-ease),
+    box-shadow var(--m-fast) var(--m-ease), transform var(--m-fast) var(--m-ease);
+}
+.library .toolbar select:active { transform: scale(0.98); }
+
+@supports (appearance: base-select) {
+  .library .toolbar select,
+  .library .toolbar select::picker(select),
+  starlight-theme-select select,
+  starlight-theme-select select::picker(select) {
+    appearance: base-select;
+  }
+
+  /* Closed: our own chevron, which turns over while the menu is open. */
+  .library .toolbar select { background-image: none !important; padding-inline-end: 0.6rem !important; display: inline-flex; align-items: center; gap: 0.4rem; }
+  .library .toolbar select::picker-icon,
+  starlight-theme-select select::picker-icon {
+    content: '';
+    width: 0.95rem;
+    height: 0.95rem;
+    background: currentColor;
+    color: var(--g-muted);
+    -webkit-mask: url('/icons/kubai/chevron-down.svg') center / contain no-repeat;
+    mask: url('/icons/kubai/chevron-down.svg') center / contain no-repeat;
+    transition: rotate var(--m-base) var(--m-ease);
+  }
+  .library .toolbar select:open::picker-icon,
+  starlight-theme-select select:open::picker-icon { rotate: 180deg; }
+  /* Starlight draws its own caret beside the theme picker; base-select brings one already. */
+  starlight-theme-select svg.caret { display: none; }
+  .library .toolbar select:open { border-color: var(--g-ink); }
+
+  /* Open: a rounded card under the pill. */
+  .library .toolbar select::picker(select),
+  starlight-theme-select select::picker(select) {
+    margin-block: 0.4rem;
+    padding: 0.35rem;
+    min-width: anchor-size(width);
+    max-height: min(24rem, 70vh);
+    border: 1px solid var(--g-rule);
+    border-radius: 0.9rem;
+    background: var(--g-paper);
+    color: var(--g-ink);
+    box-shadow: 0 18px 40px -16px color-mix(in srgb, #000 45%, transparent), 0 2px 6px -2px color-mix(in srgb, #000 15%, transparent);
+    opacity: 0;
+    translate: 0 -4px;
+    scale: 0.98;
+    transform-origin: top center;
+    transition: opacity var(--m-base) var(--m-ease), translate var(--m-base) var(--m-ease), scale var(--m-base) var(--m-ease),
+      display var(--m-base) allow-discrete, overlay var(--m-base) allow-discrete;
+  }
+  .library .toolbar select:open::picker(select),
+  starlight-theme-select select:open::picker(select) { opacity: 1; translate: 0; scale: 1; }
+  @starting-style {
+    .library .toolbar select:open::picker(select),
+    starlight-theme-select select:open::picker(select) { opacity: 0; translate: 0 -4px; scale: 0.98; }
+  }
+
+  .library .toolbar option,
+  starlight-theme-select option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: 0.6rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--g-ink);
+    background: transparent;
+    cursor: pointer;
+    transition: background-color var(--m-fast) var(--m-ease), color var(--m-fast) var(--m-ease);
+  }
+  .library .toolbar option:is(:hover, :focus-visible),
+  starlight-theme-select option:is(:hover, :focus-visible) { background: var(--g-fill); outline: none; }
+  .library .toolbar option:checked,
+  starlight-theme-select option:checked { color: var(--g-red-text); }
+  .library .toolbar option::checkmark,
+  starlight-theme-select option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    content: '';
+    width: 0.9rem;
+    height: 0.9rem;
+    background: currentColor;
+    -webkit-mask: url('/icons/kubai/check.svg') center / contain no-repeat;
+    mask: url('/icons/kubai/check.svg') center / contain no-repeat;
+  }
+  .library .toolbar optgroup { padding-block: 0.15rem; }
+  .library .toolbar optgroup + optgroup { margin-top: 0.25rem; border-top: 1px solid var(--g-rule); padding-top: 0.4rem; }
+  .library .toolbar optgroup legend {
+    padding: 0.35rem 0.7rem 0.2rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--g-muted);
+  }
+}
+
+/* ---------- The guide list ---------- */
+/* Rows rise in, a few at a time, whenever the list changes (src/components/GuideLibrary.svelte). */
+@media (prefers-reduced-motion: no-preference) {
+  .library .rows > li,
+  .library .resume > li {
+    animation: m-rise-in var(--m-slow) var(--m-ease) both;
+    animation-delay: calc(min(var(--i, 0), 10) * 28ms);
+  }
+}

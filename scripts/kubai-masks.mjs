@@ -18,6 +18,8 @@ const names = {
   'arrow-left': line.ArrowLeft,
   'arrow-right': line.ArrowRight,
   pencil: line.Pencil,
+  // The chosen item in an open dropdown
+  check: line.Check,
   // Heading anchors
   hash: line.Hash,
   // Program status in the sidebar: on air, finished, not started yet

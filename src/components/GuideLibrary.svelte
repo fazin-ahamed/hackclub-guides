@@ -1,7 +1,6 @@
 <script lang="ts">
   import type { GuideCard, Program } from '../lib/guides';
   import Dropdown from './Dropdown.svelte';
-  import { coverArt } from '../lib/cover-art';
   import { colorFor, sortTopics } from '../lib/topics';
   // Kubai line icons (https://icons.kubai.design, MIT). They move when their row or card is hovered.
   import {
@@ -83,6 +82,7 @@
 
   let q = $state('');
   let topic = $state('');
+  let searchBox: HTMLInputElement | undefined = $state();
   let language = $state('');
   let level = $state('');
   let length = $state('');
@@ -112,6 +112,8 @@
     if (!fixedYsws) ysws = programGroups.some((grp) => grp.items.some((x) => x.slug === askedYsws)) ? askedYsws : '';
     const askedSort = p.get('sort') ?? '';
     sort = ['az', 'easy', 'short', 'new'].includes(askedSort) ? askedSort : 'az';
+    // "Show all" in the sidebar lands here ready to type.
+    if (p.get('focus') === 'search') requestAnimationFrame(() => { searchBox?.focus({ preventScroll: true }); searchBox?.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
   });
   $effect(() => {
     const p = new URLSearchParams();
@@ -196,12 +198,8 @@
 </script>
 
 {#snippet thumb(g: GuideCard)}
-  {#if g.thumbnail}
-    <img class="pic" src={g.thumbnail} alt="" loading="lazy" />
-  {:else}
-    <!-- No picture yet: the topic's art on the same tile as the pictures. -->
-    <span class="pic ph" style="--c: {colorFor(g.topics[0] ?? '')}" style:background-image={coverArt(g.topics[0] ?? '', g.title)} aria-hidden="true"></span>
-  {/if}
+  <!-- A guide with no picture of its own shows a drawn cover in its topic's color. -->
+  <img class="pic" class:drawn={!g.thumbnail} src={g.cover} alt="" loading="lazy" />
 {/snippet}
 
 {#snippet mark(p: NonNullable<GuideCard['program']>)}
@@ -233,7 +231,7 @@
   <label class="search">
     <span class="sr-only">Search guides</span>
     <Search size={19} trigger="parent" />
-    <input
+    <input bind:this={searchBox}
       type="search"
       placeholder={fixedYsws ? 'Search these guides' : narrow ? 'Search guides' : 'Search for a macropad, a Discord bot, a game…'}
       bind:value={q}
@@ -468,16 +466,6 @@
   .go { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--g-red-text); font-weight: 700; }
 
   .pic { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--g-fill); }
-  /* No picture yet: the topic's icon over its name, on a tint of its color */
-  .pic.ph {
-    background-size: cover;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35rem;
-    font-size: 0.95rem; font-weight: 700;
-    color: color-mix(in srgb, var(--c) 75%, var(--g-ink)); background: color-mix(in srgb, var(--c) 14%, var(--g-paper));
-  }
-  .pic.ph :global(svg) { flex: none; width: 1.75rem; height: 1.75rem; }
-  .starter .pic.ph { font-size: 1.4rem; gap: 0.6rem; }
-  .starter .pic.ph :global(svg) { width: 3rem; height: 3rem; }
   .title { font-size: 1.1rem; font-weight: 700; line-height: 1.25; color: var(--g-ink); text-wrap: balance; transition: color 0.12s ease; }
   .ext { color: var(--g-red-text); }
   .ext :global(svg) { vertical-align: -0.15em; margin-inline-start: 0.15em; }
@@ -485,7 +473,6 @@
   .desc { font-size: 0.925rem; line-height: 1.45; color: var(--g-muted); }
   .sub { display: flex; flex-wrap: wrap; align-items: center; margin-top: 0.15rem; font-size: 0.825rem; font-weight: 600; color: var(--g-soft); }
   .sub > span + span::before { content: '·'; margin: 0 0.45em; color: var(--g-muted); }
-  .card .pic.ph { font-size: 0.8rem; }
 
   .empty { padding: 3rem 1rem; text-align: center; color: var(--g-muted); }
   .empty p { margin: 0.25rem 0; }
@@ -510,9 +497,6 @@
     /* The three starters slide sideways on a phone, so the page stays short */
     .starters { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--sl-content-pad-x); gap: 1rem; margin-inline: calc(-1 * var(--sl-content-pad-x)); padding: 0 var(--sl-content-pad-x) 0.5rem; }
     .starters li { flex: 0 0 78%; scroll-snap-align: start; }
-    /* Two cards across is narrow, so a guide with no picture shows only its icon on its tile */
-    .card .pic.ph > span { display: none; }
-    .card .pic.ph :global(svg) { width: 1.6rem; height: 1.6rem; }
     .title { font-size: 1.025rem; }
     section { margin-top: 2.5rem; }
     h2 { font-size: 1.35rem; }
