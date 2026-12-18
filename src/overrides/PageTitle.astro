@@ -66,7 +66,10 @@ const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumb
         <span class="faces">
           {authors.map((a) =>
             a.github ? (
-              <img class="avatar" src={`https://github.com/${a.github}.png?size=64`} alt="" width="28" height="28" loading="lazy" />
+              // The author's initial sits under the picture, so a missing or blocked avatar still shows a letter.
+              <span class="avatar" data-initial={a.name.trim()[0]?.toUpperCase()}>
+                <img src={`https://github.com/${a.github}.png?size=64`} alt="" width="28" height="28" loading="lazy" onerror="this.remove()" />
+              </span>
             ) : a.name === 'Hack Club' ? (
               <img class="avatar flag" src={flag.src} alt="" width="28" height="16" />
             ) : (
@@ -193,12 +196,18 @@ const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumb
   .who { color: var(--g-ink); font-weight: 700; text-decoration: none; }
   .who:hover { color: var(--g-red-text); text-decoration: underline; }
   .who-line strong { color: var(--g-ink); }
-  .avatar { width: 1.75rem; height: 1.75rem; border-radius: 50%; flex: none; background: var(--g-sunken); }
+  .avatar { position: relative; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; flex: none; overflow: hidden; background: var(--g-sunken); color: var(--g-muted); font-size: 0.8rem; font-weight: 700; }
+  .avatar::before { content: attr(data-initial); }
+  span.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .avatar.flag { object-fit: contain; padding: 0.35rem 0.15rem; }
   .initial { display: grid; place-items: center; background: var(--hc-red); color: #fff; font-weight: 700; font-size: 0.85rem; }
   .facts { display: flex; flex-wrap: wrap; align-items: center; flex: 1; min-width: 0; margin: 0; padding: 0; list-style: none; font-size: 0.925rem; color: var(--g-muted); }
   .facts li { margin: 0; }
+  /* The dot goes between facts on one line only: a fact that wraps to the next line starts without one */
   .facts li + li::before { content: '·'; margin: 0 0.5em; }
+  .facts li { display: inline-flex; align-items: center; }
+  .facts li:first-child::before { content: none; }
+  @media (max-width: 40rem) { .facts li + li::before { margin: 0 0.4em; } }
   .edit {
     display: inline-flex; align-items: center; gap: 0.35rem; margin-left: auto; padding: 0.3rem 0.5rem;
     border-radius: 0.5rem; font-size: 0.875rem; font-weight: 600;
