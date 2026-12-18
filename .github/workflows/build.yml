@@ -15,3 +15,35 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: site
+          path: dist/
+          include-hidden-files: true
+          retention-days: 1
+
+  deploy:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: nest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist
+      - name: Publish static files for Nest
+        run: |
+          test -s dist/index.html
+          git fetch origin main
+          [ "$(git rev-parse origin/main)" = "$GITHUB_SHA" ] || exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git read-tree --empty
+          git --work-tree=dist add -f --all
+          commit=$(git commit-tree "$(git write-tree)" -m "Deploy $GITHUB_SHA")
+          git push --force origin "$commit:refs/heads/nest"
