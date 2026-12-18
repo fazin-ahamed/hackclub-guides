@@ -161,6 +161,17 @@
     .sort((a, b) => Number(!!b.thumbnail) - Number(!!a.thumbnail) || a.minutes - b.minutes)
     .slice(0, 3);
   const tabs = topics.map((t) => ({ topic: t, color: colorFor(t), count: guides.filter((g) => g.topics.includes(t)).length }));
+  // The home page shows each topic as its own row: a few guides, and a link to the whole topic.
+  const PER_TOPIC = 6;
+  const sections = topics.map((t) => ({
+    topic: t,
+    color: colorFor(t),
+    count: guides.filter((g) => g.topics.includes(t)).length,
+    items: guides
+      .filter((g) => g.topics.includes(t))
+      .sort((a, b) => a.title.localeCompare(b.title))
+      .slice(0, PER_TOPIC),
+  }));
 
   const reset = () => {
     q = '';
@@ -203,6 +214,15 @@
     {#each facts(g) as f}<span>{f}</span>{/each}
     {#if withProgram && g.program}{@render mark(g.program)}{/if}
   </span>
+{/snippet}
+
+{#snippet card(g: GuideCard)}
+  <a class="card" href={g.href ?? `${base}${g.slug}/`} rel={g.href ? 'noopener' : undefined}>
+    {@render thumb(g)}
+    <span class="title">{g.title}{@render ext(g)}</span>
+    <span class="desc">{g.description}</span>
+    {@render sub(g, !fixedYsws)}
+  </a>
 {/snippet}
 
 {#snippet ext(g: GuideCard)}
@@ -285,17 +305,24 @@
       </a>
     {/if}
 
-    {#if shown.length}
+    {#if !filtering && !fixedYsws && sections.length > 1}
+      {#each sections as s (s.topic)}
+        <div class="topic-row" style="--c: {s.color}">
+          <div class="topic-head">
+            <h3>{s.topic} <span class="n">{s.count}</span></h3>
+            <button type="button" class="see-all" onclick={() => (topic = s.topic)}>See all {s.count} <ArrowRight size={15} strokeWidth={2.2} trigger="parent" /></button>
+          </div>
+          <ul class="cards">
+            {#each s.items as g (g.slug)}
+              <li>{@render card(g)}</li>
+            {/each}
+          </ul>
+        </div>
+      {/each}
+    {:else if shown.length}
       <ul class="cards">
         {#each visible as g (g.slug)}
-          <li>
-            <a class="card" href={g.href ?? `${base}${g.slug}/`} rel={g.href ? 'noopener' : undefined}>
-              {@render thumb(g)}
-              <span class="title">{g.title}{@render ext(g)}</span>
-              <span class="desc">{g.description}</span>
-              {@render sub(g, !fixedYsws)}
-            </a>
-          </li>
+          <li>{@render card(g)}</li>
         {/each}
       </ul>
       {#if shown.length > limit}
@@ -408,6 +435,18 @@
      it and the facts. Two across on a phone, three from 40rem up, so a page of 24 fills whole rows. */
   .cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.75rem 1.25rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cards li { margin: 0; display: flex; min-width: 0; }
+
+  /* Home: one row per topic, with a coloured rule, its name and a link to the whole topic */
+  .topic-row { margin-top: 2.75rem; padding-left: 1rem; border-left: 4px solid var(--c); }
+  .topic-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 1.1rem; }
+  .topic-head h3 { margin: 0; font-size: 1.3rem; font-weight: 700; text-transform: capitalize; color: var(--g-ink); }
+  .topic-head .n { margin-left: 0.35rem; font-size: 0.85rem; font-weight: 600; color: var(--g-muted); }
+  .see-all {
+    display: inline-flex; align-items: center; gap: 0.3rem; padding: 0; border: 0; background: none; cursor: pointer;
+    font: inherit; font-size: 0.9rem; font-weight: 700; color: var(--g-red-text);
+  }
+  .see-all:hover { text-decoration: underline; }
+  .see-all:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 3px; border-radius: 4px; }
   .card { display: flex; flex-direction: column; gap: 0.3rem; width: 100%; text-decoration: none; color: inherit; border-radius: var(--hc-radius-lg); }
   .card .pic { border-radius: var(--hc-radius-lg); margin-bottom: 0.55rem; outline: 1px solid var(--g-rule); outline-offset: -1px; transition: outline-color 0.15s ease; }
   .card:hover .pic { outline: 2px solid var(--hc-red); outline-offset: 2px; }

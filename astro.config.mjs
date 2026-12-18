@@ -116,7 +116,7 @@ const programs = ysws
   .sort((a, b) => (a.status === 'running' ? 0 : 1) - (b.status === 'running' ? 0 : 1) || byName(a, b))
   .map((p) => ({
     slug: p.slug,
-    attrs: { ...iconAttrs(p), 'data-status': p.status ?? 'ended', title: { running: 'Running now', upcoming: 'Coming soon' }[p.status] ?? 'Ended' },
+    attrs: { ...iconAttrs(p), 'data-status': p.status ?? 'ended', title: { running: 'Running now', upcoming: 'Coming soon' }[p.status ?? 'ended'] ?? 'Ended' },
   }));
 
 // No domain yet: set SITE_URL in the hosting provider (Vercel or GitHub Pages).
