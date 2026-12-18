@@ -3,8 +3,8 @@
 // for the few places that should stand out, like the credits. Only the icons named here end up
 // in the build, so add an icon to this list before using it.
 import {
-  ArrowRight, ArrowUp, ArrowUpRight, Check, ChevronDown, CircleCheck, ClockAlert, ExternalLink, FlagTriangleRight, Hourglass, Keyboard,
-  Link, Live, MessageCircleQuestion, Pencil, RotateCcw, Sidebar,
+  ArrowRight, ArrowUp, ArrowUpRight, Braces, Check, ChevronDown, CircleCheck, Clock, ClockAlert, ExternalLink, FlagTriangleRight, Gauge,
+  Hourglass, Keyboard, Link, Live, MessageCircleQuestion, Pencil, Play, RotateCcw, Sidebar,
 } from 'kubai-icons/line';
 import { Award, Certificate, Clapperboard, GitBranch, Globe, HandHeart, PartyPopper, Presentation, Users } from 'kubai-icons';
 import type { KubaiIconData } from 'kubai-icons';
@@ -26,6 +26,11 @@ export const line = {
   upcoming: Hourglass,
   'message-question': MessageCircleQuestion,
   pencil: Pencil,
+  // A guide's facts under its title: level, time, steps and languages, and the button to start
+  level: Gauge,
+  clock: Clock,
+  code: Braces,
+  play: Play,
   'rotate-ccw': RotateCcw,
   sidebar: Sidebar,
 } satisfies Record<string, KubaiIconData>;

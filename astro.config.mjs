@@ -7,7 +7,7 @@ import { sortTopics } from './src/lib/topics.ts';
 
 // The sidebar is built from each page's front matter, so a new guide shows up under its
 // topic (and a new program under its status) without editing this file.
-/** @typedef {{ slug: string, title: string, topic: string, description?: string, languages?: string, level?: string, status?: string, icon?: string, color?: string, ysws?: string }} Page */
+/** @typedef {{ slug: string, title: string, topic: string, description?: string, languages?: string, level?: string, status?: string, icon?: string, color?: string, ysws?: string, type?: string }} Page */
 /** @param {string} dir @returns {Page[]} */
 const front = (dir) =>
   readdirSync(new URL(`./src/content/docs/${dir}/`, import.meta.url))
@@ -18,7 +18,7 @@ const front = (dir) =>
       const head = text.replace(/\r\n?/g, '\n').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
       /** @param {string} k */
       const field = (k) => head.match(new RegExp(`^\\s*${k}:\\s*(.+)$`, 'm'))?.[1].trim().replace(/^['"]|['"]$/g, '');
-      return { slug: `${dir}/${f.replace(/\.mdx?$/, '')}`, title: field('title') ?? f, topic: field('topics')?.replace(/^\[|\].*$/g, '').split(',')[0].replace(/^-\s*/, '').trim() || 'More', languages: field('languages'), description: field('description'), level: field('difficulty'), status: field('status'), icon: field('icon'), color: field('color'), ysws: field('ysws') };
+      return { slug: `${dir}/${f.replace(/\.mdx?$/, '')}`, title: field('title') ?? f, topic: field('topics')?.replace(/^\[|\].*$/g, '').split(',')[0].replace(/^-\s*/, '').trim() || 'More', languages: field('languages'), description: field('description'), level: field('difficulty'), status: field('status'), icon: field('icon'), color: field('color'), ysws: field('ysws'), type: field('type') };
     });
 /** @param {Page} a @param {Page} b */
 const byName = (a, b) => a.title.localeCompare(b.title);
@@ -101,11 +101,12 @@ const groupByLanguage = (list) => {
   return groups;
 };
 // Topics in the same order as the tabs on the home page (src/lib/topics.ts), folded until you open one.
-// The topic of the page you're on opens by itself.
+// The topic of the page you're on opens by itself. Guides you read here come before links to other
+// sites, then easiest first.
 const topicGroups = sortTopics([...new Set(guides.map((g) => g.topic))]).map((topic) => {
   const inTopic = guides
     .filter((g) => g.topic === topic)
-    .sort((a, b) => levelRank(a) - levelRank(b) || byName(a, b));
+    .sort((a, b) => (a.type === 'link' ? 1 : 0) - (b.type === 'link' ? 1 : 0) || levelRank(a) - levelRank(b) || byName(a, b));
   return {
     label: topic,
     collapsed: true,
@@ -150,6 +151,7 @@ export default defineConfig({
         '@hackclub/css-base/fonts.css',
         '@hackclub/tokens/tokens.css',
         './src/styles/hackclub.css',
+        './src/styles/motion.css',
       ],
       components: {
         Header: './src/overrides/Header.astro',

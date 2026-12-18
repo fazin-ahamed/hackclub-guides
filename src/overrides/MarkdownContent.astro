@@ -113,11 +113,18 @@ const levelName = (l?: string) => (l ? l[0].toUpperCase() + l.slice(1) : '');
         {d.license && (
           <div>
             <dt><Icon kind="layered" name="certificate" size={22} />Licence</dt>
-            <dd>
-              {d.license === 'CC BY-SA 4.0' ? <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> : d.license}
-              {d.source && ', moved here from the original with small changes for this site (layout, links and pictures)'}.
-              This page is shared under the same licence.
-            </dd>
+            {d.license === 'none' ? (
+              <dd>
+                None. The original repo has no open licence, so this copy stays its authors' work. It is here, with small changes for this
+                site (layout, links and pictures), so you can read it alongside the other guides{d.source && <>; the original is on <a href={d.source}>{host(d.source)}</a></>}.
+              </dd>
+            ) : (
+              <dd>
+                {d.license === 'CC BY-SA 4.0' ? <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> : d.license}
+                {d.source && ', moved here from the original with small changes for this site (layout, links and pictures)'}.
+                This page is shared under the same licence.
+              </dd>
+            )}
           </div>
         )}
         {program && (
@@ -183,13 +190,7 @@ const levelName = (l?: string) => (l ? l[0].toUpperCase() + l.slice(1) : '');
           <li>
             <a href={`/${g.slug}/`}>
               <span class="pic">
-                {g.thumbnail ? (
-                  <img src={g.thumbnail} alt="" loading="lazy" />
-                ) : (
-                  <span class="blank" aria-hidden="true">
-                    {g.program?.icon ? <img class="big" src={g.program.icon} alt="" style={`background: ${g.program.color}`} /> : <span>{g.topics[0]}</span>}
-                  </span>
-                )}
+                <img src={g.cover} alt="" loading="lazy" />
               </span>
               <span class="t">{g.title}</span>
               <span class="m">

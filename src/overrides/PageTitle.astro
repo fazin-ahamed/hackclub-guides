@@ -1,12 +1,13 @@
 ---
 // Starlight's page title.
 // Home: the name and one plain sentence about what's here, with the counts worked into it.
-// A guide: the program it was made for (its logo, small) and its topic, the title, one line about it,
-// then one quiet row: who wrote it and the facts that decide whether to start, with Edit on the right. Then its picture.
+// A guide: the program it was made for (its logo, small) and its topic, the title, one line about it and who wrote it.
+// Then its picture with a card of the facts that decide whether to start (level, time, languages) resting on
+// its lower edge, and a button that jumps to the first section.
 // A YSWS program page: the program's logo on its own colour, what it is, whether it runs, and its site.
 import Default from '@astrojs/starlight/components/PageTitle.astro';
 import { sortTopics } from '../lib/topics';
-import { getGuides, getPrograms, authorsOf } from '../lib/guides';
+import { getGuides, getPrograms, authorsOf, coverOf } from '../lib/guides';
 import flag from '../assets/flag-standalone.svg';
 import Icon from '../components/Icon.astro';
 
@@ -32,6 +33,19 @@ const topicNames = isHome ? sortTopics([...new Set(all.flatMap((g) => g.topics))
 const someTopics = topicNames.slice(0, 3).map((t) => t.toLowerCase());
 // A ./relative picture only works after the upload script swaps in its CDN link.
 const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumbnail : undefined;
+// A guide with no picture gets a drawn one in its topic's colour (src/pages/covers/[slug].svg.ts).
+const coverSrc = isGuide ? coverOf(entry.id, cover) : undefined;
+// The Start button jumps to the guide's first section heading.
+const firstHead = isGuide ? (Astro.locals.starlightRoute.headings ?? []).find((h) => h.depth === 2) : undefined;
+const levelPips = { beginner: 0, intermediate: 1, advanced: 2 } as Record<string, number>;
+type Stat = { icon: 'level' | 'clock' | 'code'; label: string; value: string; pips?: number };
+const stats: Stat[] = isGuide
+  ? ([
+      level && { icon: 'level', label: 'Level', value: level, pips: levelPips[d.difficulty ?? ''] },
+      d.time && { icon: 'clock', label: 'Time', value: d.time },
+      d.languages.length > 0 && { icon: 'code', label: d.languages.length > 1 ? 'Languages' : 'Language', value: d.languages.slice(0, 3).join(', ') },
+    ].filter(Boolean) as Stat[])
+  : [];
 ---
 
 {
@@ -62,7 +76,7 @@ const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumb
       </nav>
       <h1 id="_top">{d.title}</h1>
       {d.description && <p class="lede">{d.description}</p>}
-      <div class="byline">
+      <div class="byline guide-by">
         <span class="faces">
           {authors.map((a) =>
             a.github ? (
@@ -87,9 +101,6 @@ const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumb
               </>
             ))}
           </li>
-          {level && <li>{level}</li>}
-          {d.time && <li>{d.time}</li>}
-          {d.languages.length > 0 && <li>{d.languages.join(', ')}</li>}
         </ul>
         {editUrl && (
           <a class="edit" href={editUrl.href}>
@@ -98,15 +109,48 @@ const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumb
           </a>
         )}
       </div>
-      {outdated && (
-        <p class="stale">
-          <Icon name="clock-alert" size={16} />
-          {checked
-            ? `Last checked ${fmt(checked)}, so a step may have changed. Tell us if one doesn't work.`
-            : "Nobody has checked this guide yet. If a step doesn't work, tell us or fix it."}
-        </p>
+      {/* The picture, with the facts that decide whether to start resting on its lower edge. */}
+      <div class={`banner${cover ? '' : ' drawn'}`}>
+        <img class="cover" src={coverSrc} alt="" />
+      </div>
+      {stats.length > 0 && (
+        <ul class="stats" style={`--n: ${stats.length}`}>
+          {stats.map((s) => (
+            <li>
+              <span class="ic">
+                <Icon name={s.icon} size={20} strokeWidth={1.9} />
+              </span>
+              <span class="k">{s.label}</span>
+              <span class="v">
+                {s.value}
+                {s.pips !== undefined && (
+                  <span class="pips" aria-hidden="true">
+                    {[0, 1, 2].map((i) => (
+                      <i class={i <= s.pips! ? 'on' : ''} />
+                    ))}
+                  </span>
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
       )}
-      {cover && <img class="cover" src={cover} alt="" />}
+      <div class="go">
+        {firstHead && (
+          <a class="start" href={`#${firstHead.slug}`}>
+            <Icon name="play" size={18} strokeWidth={2.2} />
+            <span>Start the guide</span>
+          </a>
+        )}
+        {outdated && (
+          <p class="stale">
+            <Icon name="clock-alert" size={16} />
+            {checked
+              ? `Last checked ${fmt(checked)}, so a step may have changed. Tell us if one doesn't work.`
+              : "Nobody has checked this guide yet. If a step doesn't work, tell us or fix it."}
+          </p>
+        )}
+      </div>
     </div>
   ) : isProgram && program ? (
     <div class="program-head not-content">
@@ -215,7 +259,59 @@ const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumb
   /* A clock with a mark: the guide may be out of date. Orange like Hack Club's warnings, but only the icon. */
   .stale { display: flex; align-items: flex-start; gap: 0.45rem; margin: 0.6rem 0 0; font-size: 0.85rem; line-height: 1.4; color: var(--g-muted); }
   .stale :global(svg) { flex: none; width: 1rem; height: 1rem; margin-top: 0.05rem; color: color-mix(in srgb, var(--hc-orange) 85%, var(--g-ink)); }
-  .cover { display: block; width: 100%; margin-top: 1.5rem; aspect-ratio: 2 / 1; max-height: 24rem; object-fit: cover; border-radius: var(--hc-radius-card); background: var(--g-sunken); }
+  .guide-head h1#_top { font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: 1.05; letter-spacing: -0.025em; text-wrap: balance; }
+  .guide-head .lede { max-width: 40rem; font-size: 1.2rem; color: var(--g-soft); text-wrap: pretty; }
+  .guide-by { margin-top: 1rem; }
+  .guide-by .facts { font-size: 0.95rem; }
+
+  /* The picture in a thin frame that warms to red at one corner. A drawn cover is shorter. */
+  .banner {
+    position: relative; margin-top: 1.6rem; border-radius: calc(var(--hc-radius-card) + 4px); padding: 4px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--hc-red) 35%, var(--g-rule)), var(--g-rule) 45%, var(--g-rule));
+    box-shadow: 0 18px 40px -22px rgb(0 0 0 / 0.45);
+  }
+  .cover {
+    display: block; width: 100%; aspect-ratio: 2 / 1; max-height: 22rem; object-fit: cover;
+    border-radius: var(--hc-radius-card); background: var(--g-sunken);
+  }
+  .banner.drawn .cover { aspect-ratio: 16 / 6; }
+
+  /* The facts card rests half on the picture, half below it */
+  .stats {
+    position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    margin: -2.6rem 1.25rem 0; padding: 0; list-style: none;
+    border-radius: var(--hc-radius-lg); background: var(--g-paper); border: 1px solid var(--g-rule);
+    box-shadow: 0 12px 30px -16px rgb(0 0 0 / 0.35);
+  }
+  .stats li { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 0.65rem; align-items: center; margin: 0; padding: 0.85rem 1rem; min-width: 0; }
+  .stats li + li { border-inline-start: 1px solid var(--g-rule); }
+  .stats .ic {
+    grid-row: span 2; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 0.7rem;
+    background: color-mix(in srgb, var(--hc-red) 11%, transparent); color: var(--g-red-text);
+  }
+  .stats .ic :global(svg) { width: 1.25rem; height: 1.25rem; }
+  .stats .k { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--g-muted); }
+  .stats .v { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem 0.45rem; font-size: 1rem; font-weight: 700; line-height: 1.25; color: var(--g-ink); overflow-wrap: anywhere; }
+  .pips { display: inline-flex; align-items: flex-end; gap: 2px; height: 0.8rem; }
+  .pips i { width: 4px; border-radius: 2px; background: var(--g-rule-strong); }
+  .pips i:nth-child(1) { height: 40%; }
+  .pips i:nth-child(2) { height: 70%; }
+  .pips i:nth-child(3) { height: 100%; }
+  .pips i.on { background: var(--hc-red); }
+
+  /* Start: Hack Club's red pill. */
+  .go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.4rem; padding-bottom: 0.5rem; }
+  .start {
+    display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.3rem 0.7rem 1.05rem; border-radius: 999px;
+    background: var(--hc-red); color: #fff; font-weight: 700; font-size: 1rem; text-decoration: none;
+    box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--hc-red) 80%, transparent);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .start:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -8px color-mix(in srgb, var(--hc-red) 85%, transparent); color: #fff; }
+  .start:active { transform: translateY(0); }
+  .start:focus-visible { outline: 3px solid color-mix(in srgb, var(--hc-red) 45%, transparent); outline-offset: 3px; }
+  .start :global(svg) { width: 1.1rem; height: 1.1rem; }
+  .go .stale { flex: 1; min-width: 14rem; margin: 0; padding: 0.55rem 0.8rem; border-radius: 0.7rem; background: color-mix(in srgb, var(--hc-orange) 9%, transparent); }
 
   /* Program page */
   .program-head { padding-top: 0.25rem; }
@@ -252,6 +348,19 @@ const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumb
     /* On a phone the Edit link waits at the end of the guide, so the facts keep one tidy row */
     .guide-head .edit { display: none; }
     .byline { flex-wrap: nowrap; align-items: flex-start; }
-    .cover { aspect-ratio: 16 / 9; max-height: 13rem; margin-top: 1.25rem; }
+    .banner { margin-top: 1.25rem; padding: 3px; }
+    .cover, .banner.drawn .cover { aspect-ratio: 16 / 8; max-height: 13rem; }
+    /* On a phone the facts sit in a two-by-two grid under the picture */
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: -1.5rem 0.6rem 0; }
+    .stats li { padding: 0.7rem 0.75rem; column-gap: 0.55rem; }
+    .stats li + li { border-inline-start: 0; }
+    .stats li:nth-child(even) { border-inline-start: 1px solid var(--g-rule); }
+    .stats li:nth-child(n + 3) { border-top: 1px solid var(--g-rule); }
+    .stats li:last-child:nth-child(odd) { grid-column: span 2; }
+    .stats .ic { width: 2rem; height: 2rem; border-radius: 0.55rem; }
+    .stats .ic :global(svg) { width: 1.05rem; height: 1.05rem; }
+    .stats .v { font-size: 0.92rem; }
+    .go { margin-top: 1.1rem; padding-bottom: 1.25rem; }
+    .start { width: 100%; justify-content: center; }
   }
 </style>

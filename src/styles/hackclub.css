@@ -493,3 +493,74 @@ dialog.viewer.actual .viewer-stage img { max-width: none; max-height: none; curs
 }
 /* A heading lands below the sticky header, not under it. */
 h2[id], h3[id] { scroll-margin-top: 5rem; }
+
+/* ---------- Guide pages: the text itself ----------
+   A rule and some room above each big heading, so a long guide reads in clear parts.
+   Only on guide pages (they have a .guide-head). */
+:root:has(.guide-head) .sl-markdown-content .sl-heading-wrapper.level-h2:not(:where(.not-content *)) {
+  margin-top: 3.25rem; padding-top: 2rem; border-top: 1px solid var(--g-rule);
+}
+:root:has(.guide-head) .sl-markdown-content h2:not(:where(.not-content *)) { margin-top: 0; font-size: 1.9rem; letter-spacing: -0.015em; }
+:root:has(.guide-head) .sl-markdown-content .sl-heading-wrapper.level-h3:not(:where(.not-content *)) { margin-top: 2.25rem; }
+:root:has(.guide-head) .sl-markdown-content h3:not(:where(.not-content *)) {
+  padding-left: 0.75rem; border-left: 3px solid color-mix(in srgb, var(--hc-red) 55%, transparent);
+}
+
+/* Reading: a slightly larger, calmer text column */
+:root:has(.guide-head) .sl-markdown-content :is(p, li):not(:where(.not-content *)) { color: var(--g-soft); }
+:root:has(.guide-head) .sl-markdown-content :is(strong, b):not(:where(.not-content *)) { color: var(--g-ink); }
+.sl-markdown-content :is(ul, ol):not(:where(.not-content *)) { padding-inline-start: 1.4rem; }
+.sl-markdown-content li:not(:where(.not-content *)) + li { margin-top: 0.35rem; }
+.sl-markdown-content ul:not(:where(.not-content *)) > li::marker { color: var(--hc-red); }
+.sl-markdown-content ol:not(:where(.not-content *)) > li::marker { color: var(--g-red-text); font-weight: 700; }
+
+/* Inline code: a soft chip with a hairline, readable in both themes */
+.sl-markdown-content code:not(:where(.expressive-code *, .not-content *)) {
+  padding: 0.12em 0.4em; border-radius: 0.35rem; font-size: 0.86em;
+  background: color-mix(in srgb, var(--hc-red) 7%, var(--g-sunken)); color: var(--g-ink);
+  box-shadow: inset 0 0 0 1px var(--g-rule);
+}
+.sl-markdown-content a:not(:where(.not-content *)) code { color: inherit; }
+
+/* Code blocks: a card with a soft shadow, the file name as a tab */
+.sl-markdown-content .expressive-code { margin-block: 1.5rem; }
+.sl-markdown-content .expressive-code .frame {
+  box-shadow: 0 0 0 1px var(--g-rule), 0 14px 30px -22px rgb(0 0 0 / 0.5);
+}
+.sl-markdown-content .expressive-code .frame pre { border: 0 !important; }
+
+/* Quotes: a red bar and a tinted panel */
+.sl-markdown-content blockquote:not(:where(.not-content *)) {
+  margin-inline: 0; padding: 0.85rem 1.1rem; border: 0; border-inline-start: 3px solid var(--hc-red);
+  border-radius: 0 var(--hc-radius-lg) var(--hc-radius-lg) 0; background: color-mix(in srgb, var(--hc-red) 5%, var(--g-sunken));
+  color: var(--g-soft); font-style: normal;
+}
+.sl-markdown-content blockquote:not(:where(.not-content *)) > :first-child { margin-top: 0; }
+
+/* Pictures in the text sit on a hairline frame */
+.sl-markdown-content p > img:not(:where(.not-content *)) { box-shadow: 0 0 0 1px var(--g-rule), 0 14px 30px -24px rgb(0 0 0 / 0.5); }
+
+/* Tables: a rounded card */
+.sl-markdown-content table:not(:where(.not-content *)) { box-shadow: 0 0 0 1px var(--g-rule); border-collapse: separate; border-spacing: 0; }
+.sl-markdown-content tr:last-child > td:not(:where(.not-content *)) { border-bottom: 0; }
+
+/* Asides: a tinted card with the coloured bar */
+.starlight-aside { padding: 0.9rem 1.1rem; background: color-mix(in srgb, var(--sl-color-asides-border, var(--hc-blue)) 8%, var(--g-paper)); }
+.starlight-aside__title { font-weight: 700; letter-spacing: 0; }
+
+/* Keyboard keys */
+.sl-markdown-content kbd:not(:where(.not-content *)) {
+  padding: 0.1em 0.45em; border-radius: 0.35rem; border: 1px solid var(--g-rule-strong); border-bottom-width: 2px;
+  background: var(--g-paper); font: 700 0.8em/1.4 var(--__sl-font-mono, monospace); color: var(--g-ink);
+}
+
+/* A thin red line along the top of the window that fills as you read the guide */
+@supports (animation-timeline: scroll()) {
+  :root:has(.guide-head) body::after {
+    content: ''; position: fixed; inset: 0 0 auto; z-index: 100; height: 3px;
+    background: linear-gradient(90deg, var(--hc-orange), var(--hc-red));
+    transform-origin: 0 50%; transform: scaleX(0);
+    animation: hcg-read linear both; animation-timeline: scroll(root block);
+  }
+  @keyframes hcg-read { to { transform: scaleX(1); } }
+}

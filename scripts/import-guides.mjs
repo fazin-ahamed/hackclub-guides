@@ -208,7 +208,9 @@ function cleanBody(body, { title, base }) {
           // A name with other marks after it ("w!") isn't a language at all, so it shows as plain text.
           return line
             .replace(/^(\s*(?:`{3,}|~{3,})\s*)[A-Za-z][\w+#-]*[^\w\s+#-]\S*\s*$/, '$1text')
-            .replace(/^(\s*(?:`{3,}|~{3,})\s*)([A-Za-z][\w+#-]*)/, (_, a, lang) => a + lang.toLowerCase());
+            .replace(/^(\s*(?:`{3,}|~{3,})\s*)([A-Za-z][\w+#-]*)/, (_, a, lang) => a + lang.toLowerCase())
+            // GameMaker Language isn't one the highlighter knows; its syntax is close to JavaScript's.
+            .replace(/^(\s*(?:`{3,}|~{3,})\s*)gml\b/, '$1js title="GameMaker Language"');
         }
         if (f[1][0] === fence) fence = null;
         return line;
@@ -227,6 +229,12 @@ function changedToolsNote(body) {
   if (/repl\.it|replit/i.test(body))
     notes.push('It was written for repl.it (now Replit), which has changed a lot since. The steps work in any editor, such as [vscode.dev](https://vscode.dev) or [CodeSandbox](https://codesandbox.io), though some screens will look different.');
   if (/glitch\.com|glitch\.me/i.test(body)) notes.push('Glitch no longer hosts projects, so use another host, such as [GitHub Pages](https://pages.github.com), where it mentions Glitch.');
+  if (/c9\.io|cloud ?9 (workspace|account|sidebar|homepage|dashboard)|in cloud ?9|into cloud ?9/i.test(body))
+    notes.push('Cloud9 has closed, so use [GitHub Codespaces](https://github.com/features/codespaces) or [vscode.dev](https://vscode.dev) where it mentions Cloud9.');
+  if (/deploy[^.]{0,60}heroku|heroku (create|login)|git push heroku/i.test(body))
+    notes.push('Heroku no longer has a free plan, so host it on [Render](https://render.com) or [Nest](https://hackclub.app) instead where it uses Heroku.');
+  if (/api\.openai\.com\/v1\/completions|text-davinci/i.test(body))
+    notes.push('OpenAI has retired the text-davinci models and its old completions address. Send `messages` to `https://api.openai.com/v1/chat/completions` with a current model, as in [its quickstart](https://platform.openai.com/docs/quickstart), where the code calls `v1/completions`.');
   return notes.length ? `:::caution[Some tools have changed]\n${notes.join(' ')}\n:::\n\n` : '';
 }
 
@@ -245,7 +253,40 @@ const made = new Map(); // slug -> guide
 const byTitle = new Map(); // title key -> slug
 const byUrl = new Map(); // normalized url -> slug
 
+// Guides left out on purpose. Ended programs stay; these go because the guide itself no longer works,
+// because it is only about taking part in one program (shipping, submitting, grants, rules), or because it is empty.
+const cloud9 = 'it needs Cloud9, which has closed, and Hack Club had already moved it to its Retired section';
+const retired = {
+  ajar: cloud9,
+  bumpteroids: cloud9,
+  chat: cloud9,
+  'rails-notes': cloud9,
+  'todo-app-using-meanjs': cloud9,
+  'cringe-101': cloud9,
+  'styled-components': 'it is built on the Dark Sky API, which shut down in 2023',
+  'not-hotdog': "it uses Clarifai's old Python client (clarifai.rest), which Clarifai has removed",
+  'crappy-bird': 'it runs in Hack Club Game Lab, whose site is gone (Sprig took its place)',
+  gamelab: 'it runs in Hack Club Game Lab, whose site is gone (Sprig took its place)',
+  'about-funding-and-cost': "it is Forge's note on how to spend its grants, not a guide",
+  'get-a-hardware-project-ready-to-ship': "it is Voyage's checklist for shipping a project to its reviewers",
+  'tty-start': "it is tty's steps for tracking hours and shipping to its shop",
+  'onboard-grant': "it is OnBoard's steps for requesting its PCB grant",
+  'hardware-codex-index': "it is the Codex's journal format for Hack Club reviews",
+  'challenge-ridiculous-api': 'it only introduces a July 2018 challenge',
+  'p5-challenge': 'it only introduces a repl.it challenge and points to its boilerplate',
+  'your-first-ship': "it walks club members through Slack's ship channel, not a project",
+  'code-your-first-site-and-get-boba': "it is Boba Drops' slides for submitting a site to get boba",
+  wishlist: 'it is a list of workshop ideas, not a guide',
+  'fly-io': 'its page only says "Guide coming soon!"',
+  'make-the-case': 'its page is a two-line intro to steps the repo never added',
+};
+
 function add(g) {
+  const gone = retired[slugify(g.slug || g.title)];
+  if (gone) {
+    log.removed.push(`${g.title}: ${gone}`);
+    return;
+  }
   let slug = slugify(g.slug || g.title);
   const tkey = key(g.title);
   const urls = [g.source, g.url, ...(g.alsoAt ?? [])].filter(Boolean).map(normUrl);
@@ -471,6 +512,29 @@ function namedAuthor(body) {
   return m ? m[1].trim() : undefined;
 }
 
+// Some program guides are titled for their place in the program's own menu ("Nest" under "Hosting");
+// on their own here they need a title that says what you make.
+const retitle = {
+  'raspapi/src/content/guides/building/codespaces.md': 'Code your API in GitHub Codespaces',
+  'raspapi/src/content/guides/building/go.md': 'Build an API in Go',
+  'raspapi/src/content/guides/building/python-fastapi.md': 'Build an API in Python with FastAPI',
+  'raspapi/src/content/guides/building/ts-hono.md': 'Build an API in TypeScript with Hono',
+  'raspapi/src/content/guides/building/c-mongoose.md': 'Build an API in C with Mongoose',
+  'raspapi/src/content/guides/hosting/cf-tunnels.md': 'Put your API online with Cloudflare Tunnel',
+  'raspapi/src/content/guides/hosting/fly.md': 'Host your API on Fly.io',
+  'raspapi/src/content/guides/hosting/nest.md': 'Host your API on Nest',
+  'raspapi/src/content/guides/hosting/ngrok.md': 'Put your API online with ngrok',
+  'stern-docs/content/cloudfall/guides/immich.md': 'Host your own photo library with Immich',
+  'stern-docs/content/cloudfall/guides/jellyfin.md': 'Host your own media server with Jellyfin',
+  'stern-docs/content/cloudfall/guides/navidrome.md': 'Host your own music server with Navidrome',
+  'stern-docs/content/cloudfall/guides/pi-hole.md': 'Block ads on your network with Pi-hole',
+  'stern-docs/content/cloudfall/guides/syncthing.md': 'Sync files between devices with Syncthing',
+  'stern-docs/content/cloudfall/guides/tubearchivist.md': 'Archive YouTube videos with Tube Archivist',
+  'stern-docs/content/cloudfall/guides/minecraft-server.md': 'Run your own Minecraft server',
+  'fallen/platform/app/frontend/guides/tamagotchi-cad/overview.mdx': 'Design a case for a Tamagotchi in Onshape',
+  'fallen/platform/app/frontend/guides/tamagotchi-firmware/draw-it-and-run-it.mdx': 'Draw sprites for a Tamagotchi and run its firmware',
+};
+
 if (existsSync(join(progDir, 'manifest.json')))
   for (const m of JSON.parse(read(join(progDir, 'manifest.json'))))
     for (const p of m.paths) {
@@ -486,7 +550,8 @@ if (existsSync(join(progDir, 'manifest.json')))
       // Program rules that don't apply here: AI policies, Highway's tiers and points.
       raw = raw.replace(/^> \[!WARNING\]\n(?:>.*\n)+/m, '').replace(/^#{2,6}\s*Tier \d+ project.*\n/gim, '');
       const h1 = raw.match(/^#\s+(.+)$/m)?.[1].replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_]/g, '').trim();
-      const title = capital(data.title || (h1 && h1 === h1.toUpperCase() ? capital(h1.toLowerCase()) : h1) || p.split('/').slice(-2, -1)[0]);
+      const firstTitle = capital(data.title || (h1 && h1 === h1.toUpperCase() ? capital(h1.toLowerCase()) : h1) || p.split('/').slice(-2, -1)[0]);
+      const title = retitle[id] ?? firstTitle;
       const description = capital(
         blurbs[id] ||
           data.description ||
@@ -501,24 +566,27 @@ if (existsSync(join(progDir, 'manifest.json')))
       const people = [...(writtenBy[id] ?? []), ...(namedAuthor(raw) ? [{ name: namedAuthor(raw) }] : []), ...history.people.map((x) => ({ name: x.name, github: x.github ?? undefined }))];
       const seen = new Set();
       const authors = people.filter((a) => {
+        if (!/\p{L}/u.test(a.name ?? a.github ?? "")) return false; // git authors named "=" and the like
         const k = [a.name, a.github].filter(Boolean).map((s) => s.toLowerCase().replace(/[^a-z0-9]/g, ''));
         if (k.some((x) => seen.has(x))) return false;
         k.forEach((x) => seen.add(x));
         return true;
       });
-      const name = programName[m.program] ?? m.program;
-      const github = `https://github.com/hackclub/${m.repo}/blob/${m.branch}/${p}`;
+      const name = programName[m.program] ?? m.name ?? m.program;
+      const repoPath = `${m.owner ?? 'hackclub'}/${m.repo}`; // most program repos are Hack Club's; a few belong to their makers
+      const github = `https://github.com/${repoPath}/blob/${m.branch}/${p}`;
       const words = raw.split(/\s+/).length;
       const ended = m.ended
         ? `\n:::note[First written for ${name}]\n${name} was a Hack Club program that has ended, so its points, tiers and prizes no longer apply. The guide itself still works.\n:::\n\n`
         : '';
       const g = {
         kind: 'program',
-        slug: m.mode === 'link' || m.ended ? undefined : `${m.program}-${p.split('/').pop() === 'guide.md' ? p.split('/').slice(-2, -1)[0] : p.split('/').pop().replace(/\.mdx?$/, '')}`,
+        // A new title keeps the address the guide already had.
+        slug: m.mode === 'link' || m.ended || m.titleSlug ? (retitle[id] ? firstTitle : undefined) : `${m.program}-${p.split('/').pop() === 'guide.md' ? p.split('/').slice(-2, -1)[0] : p.split('/').pop().replace(/\.mdx?$/, '')}`,
         title,
         description,
         authors: authors.length ? authors : [{ name: 'Hack Club', github: 'hackclub' }],
-        credits: m.ended ? [{ name, for: `the program it was first written for (ended)`, url: `https://github.com/hackclub/${m.repo}` }] : [],
+        credits: [...(m.credits ?? []), ...(m.ended ? [{ name, for: `the program it was first written for (ended)`, url: `https://github.com/${repoPath}` }] : [])],
         alsoAt: [github, ...(replaces[id] ?? [])],
         ysws: programs.has(m.program) ? m.program : undefined,
         topics: topicsFor(`${title} ${description}`, raw.slice(0, 1500)),
@@ -527,13 +595,13 @@ if (existsSync(join(progDir, 'manifest.json')))
         time: words > 6000 ? '4+ hours' : words > 3000 ? '2-3 hours' : words > 1200 ? '1 hour' : '30 minutes',
       };
       if (m.mode === 'full') {
-        const site = programSite[m.program];
-        const base = `https://raw.githubusercontent.com/hackclub/${m.repo}/${m.branch}/${p.split('/').slice(0, -1).join('/')}/`;
+        const site = programSite[m.program] ?? m.site;
+        const base = `https://raw.githubusercontent.com/${repoPath}/${m.branch}/${p.split('/').slice(0, -1).join('/')}/`;
         // Links to the program's own pages ("/editor/") go to its site; Highway's pictures are in its repo.
         let body = raw.replace(/(\]\()\/(?!\/)([^)\s]*)/g, (_, pre, path) =>
           m.repo === 'highway' && path.startsWith('app/') ? `${pre}https://raw.githubusercontent.com/hackclub/highway/main/${path}` : `${pre}${site}/${path}`,
         );
-        add({ ...g, type: 'guide', source: github, license: m.license, body: ended + changedToolsNote(body) + cleanBody(body, { title, base }) });
+        add({ ...g, type: 'guide', source: github, license: m.unlicensed ? 'none' : m.license, body: ended + changedToolsNote(body) + cleanBody(body, { title, base }) });
       } else {
         add({
           ...g,
@@ -566,12 +634,48 @@ for (const [path, title, description] of [
     body: `Hackcraft keeps this guide on its own site: [open it](https://hackcraft.hackclub.com/${path}).\n`,
   });
 
+// Other programs' guides that are pages on their sites, with no repo to read them from.
+const sitePagesFile = join(progDir, 'site-pages.json');
+if (existsSync(sitePagesFile))
+  for (const sp of JSON.parse(read(sitePagesFile))) {
+    const g = {
+      kind: 'program',
+      title: sp.title,
+      description: sp.description,
+      authors: sp.authors ?? [{ name: 'Hack Club', github: 'hackclub' }],
+      alsoAt: [],
+      ysws: programs.has(sp.program) ? sp.program : undefined,
+      topics: sp.topics,
+      difficulty: sp.difficulty ?? 'beginner',
+      time: sp.time ?? '30 minutes',
+    };
+    // A copy of the page made by round2/scrape_sites.py, if there is one (no repo to copy from).
+    const copy = join(progDir, 'site-md', sp.program, `${sp.url.replace(/\/$/, '').split('/').pop()}.md`);
+    if (existsSync(copy)) {
+      let raw = read(copy);
+      const lines = raw.split('\n');
+      const h1 = lines.findIndex((l) => /^#\s/.test(l));
+      raw = (h1 >= 0 ? lines.slice(h1 + 1) : lines)
+        .filter((l) => !/^(?:\d+ [^\d]+){3,}$/.test(l.trim())) // the page's own table of contents, run together
+        .filter((l) => !/^_Written by\s*\[/.test(l.trim())) // the byline: authors are listed below the guide
+        .join('\n');
+      raw = raw.replace(/^\s*(Tip|Note|Warning|Important)\s*\n\n((?:  \* .*\n)+)/gm, (_, k, items) => `:::${k === 'Tip' ? 'tip' : k === 'Warning' ? 'caution' : 'note'}\n${items.replace(/^  /gm, '')}:::\n`);
+      add({ ...g, type: 'guide', source: sp.url, license: 'none', thumbnail: sp.thumbnail, languages: languagesIn(raw), body: (sp.note ? `${sp.note}\n\n` : '') + cleanBody(raw, { title: sp.title, base: sp.url.replace(/[^/]*$/, '') }) });
+    } else
+      add({ ...g, type: 'link', url: sp.url, languages: sp.languages ?? [], body: `${sp.name} keeps this guide on its own site: [open it](${sp.url}).\n` });
+  }
+
 // ---------- 4. Links: jams' guide list and guides.hackclub.com's table ----------
 
 // Links that no longer lead to a guide.
 const gone = {
   'guides.hackclub.app/index.php/linux': 'the page answers 404 (Not Found)',
   'hermes.hackclub.com': 'Hermes ended on 1 August 2025 and its site now shows only a short landing page, with no guide left on it',
+};
+// Links whose guide is here in full under another name.
+const coveredBy = {
+  'daydream.jumpstart.hackclub.com/attendee/guide.html': 'the Godot platformer jam',
+  'solder.hackclub.com/start': "Solder's KiCad and EasyEDA tutorials",
 };
 // Hack Club events that have ended, by their site's name, from hackclub.com/api/v1/events.
 const endedEvents = { athena: 'the Athena Award', daydream: 'Daydream' };
@@ -617,6 +721,10 @@ for (const l of links.values()) {
   }
   if (gone[u]) {
     log.removed.push(`${l.title}: ${gone[u]}`);
+    continue;
+  }
+  if (coveredBy[u]) {
+    log.dupes.push(`${l.title} (link to ${u}) is covered in full by ${coveredBy[u]}`);
     continue;
   }
   const kt = keywordTopic[(l.keyword ?? '').toLowerCase()];
