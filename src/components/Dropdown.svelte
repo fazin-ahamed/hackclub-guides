@@ -96,7 +96,7 @@
     class="btn"
     aria-haspopup="listbox"
     aria-expanded={open}
-    aria-label={label}
+    aria-label="{label}: {current?.label ?? ''}"
     onclick={() => show(!open)}
   >
     <span class="cur">{current?.label ?? ''}</span>

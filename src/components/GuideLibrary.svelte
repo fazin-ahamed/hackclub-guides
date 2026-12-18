@@ -13,50 +13,8 @@
   const topicIcons: Record<string, typeof Globe> = {
     web: Globe, games: Gamepad, hardware: Cpu, cad: Cube, bots: Bot, terminal: SquareTerminal, ai: Sparkles, clubs: Users,
   };
-  const iconFor = (t: string) => topicIcons[t.toLowerCase()] ?? BookOpen;
-  // A guide with no picture gets its topic's art: one drawing per topic, in the topic's color, on the
-  // same 16:10 tile as the pictures. Drawn as an SVG so it stays sharp at any size.
-  const art: Record<string, { color: string; shapes: string }> = {
-    web: {
-      color: '#338eda',
-      shapes: '<rect x="34" y="20" width="92" height="60" rx="6" fill="none" stroke="{c}" stroke-width="3"/><path d="M34 32H126" stroke="{c}" stroke-width="3"/><circle cx="42" cy="26" r="2.5" fill="{c}"/><circle cx="50" cy="26" r="2.5" fill="{c}"/><circle cx="58" cy="26" r="2.5" fill="{c}"/><rect x="46" y="42" width="30" height="22" rx="3" fill="{c}" fill-opacity=".35"/><rect x="82" y="42" width="34" height="8" rx="3" fill="{c}" fill-opacity=".35"/><rect x="82" y="56" width="22" height="8" rx="3" fill="{c}" fill-opacity=".35"/>',
-    },
-    games: {
-      color: '#a633d6',
-      shapes: '<path d="M52 36H108Q126 36 128 54L131 70Q133 82 120 82Q110 82 104 72L98 66H62L56 72Q50 82 40 82Q27 82 29 70L32 54Q34 36 52 36Z" fill="{c}" fill-opacity=".22" stroke="{c}" stroke-width="3" stroke-linejoin="round"/><path d="M50 52V66M43 59H57" stroke="{c}" stroke-width="3" stroke-linecap="round"/><circle cx="110" cy="54" r="3.5" fill="{c}"/><circle cx="118" cy="62" r="3.5" fill="{c}"/>',
-    },
-    hardware: {
-      color: '#ec3750',
-      shapes: '<rect x="50" y="30" width="60" height="40" rx="4" fill="{c}" fill-opacity=".22" stroke="{c}" stroke-width="3"/><rect x="62" y="42" width="36" height="16" rx="2" fill="{c}"/><path d="M60 22V30M72 22V30M84 22V30M96 22V30M60 70V78M72 70V78M84 70V78M96 70V78M42 40H50M42 50H50M42 60H50M110 40H118M110 50H118M110 60H118" stroke="{c}" stroke-width="3" stroke-linecap="round"/>',
-    },
-    cad: {
-      color: '#ff8c37',
-      shapes: '<path d="M80 18L122 40V68L80 90L38 68V40Z" fill="{c}" fill-opacity=".14" stroke="{c}" stroke-width="3" stroke-linejoin="round"/><path d="M38 40L80 62L122 40M80 62V90" fill="none" stroke="{c}" stroke-width="3" stroke-linejoin="round"/><path d="M80 62L122 40V68L80 90Z" fill="{c}" fill-opacity=".3"/>',
-    },
-    bots: {
-      color: '#5bc0de',
-      shapes: '<path d="M80 14V26" stroke="{c}" stroke-width="3" stroke-linecap="round"/><circle cx="80" cy="12" r="4" fill="{c}"/><rect x="44" y="26" width="72" height="54" rx="14" fill="{c}" fill-opacity=".22" stroke="{c}" stroke-width="3"/><circle cx="62" cy="50" r="7" fill="{c}"/><circle cx="98" cy="50" r="7" fill="{c}"/><path d="M66 66H94" stroke="{c}" stroke-width="3" stroke-linecap="round"/><path d="M36 48V62M124 48V62" stroke="{c}" stroke-width="3" stroke-linecap="round"/>',
-    },
-    terminal: {
-      color: '#33d6a6',
-      shapes: '<rect x="30" y="22" width="100" height="58" rx="6" fill="none" stroke="{c}" stroke-width="3"/><path d="M30 34H130" stroke="{c}" stroke-width="3"/><path d="M42 48L52 56L42 64" fill="none" stroke="{c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 66H96" stroke="{c}" stroke-width="3" stroke-linecap="round"/>',
-    },
-    ai: {
-      color: '#e6a700',
-      shapes: '<path d="M80 22C82 44 86 48 108 50C86 52 82 56 80 78C78 56 74 52 52 50C74 48 78 44 80 22Z" fill="{c}" fill-opacity=".35" stroke="{c}" stroke-width="3" stroke-linejoin="round"/><path d="M118 20L120 26L126 28L120 30L118 36L116 30L110 28L116 26Z" fill="{c}"/><path d="M40 74L42 79L47 81L42 83L40 88L38 83L33 81L38 79Z" fill="{c}" fill-opacity=".6"/>',
-    },
-    clubs: {
-      color: '#8492a6',
-      shapes: '<circle cx="58" cy="44" r="10" fill="{c}" fill-opacity=".35" stroke="{c}" stroke-width="3"/><circle cx="102" cy="44" r="10" fill="{c}" fill-opacity=".35" stroke="{c}" stroke-width="3"/><circle cx="80" cy="38" r="12" fill="{c}" fill-opacity=".5" stroke="{c}" stroke-width="3"/><path d="M36 78C36 64 46 60 58 60C64 60 68 61 72 64" fill="none" stroke="{c}" stroke-width="3" stroke-linecap="round"/><path d="M124 78C124 64 114 60 102 60C96 60 92 61 88 64" fill="none" stroke="{c}" stroke-width="3" stroke-linecap="round"/><path d="M58 82C58 66 68 62 80 62C92 62 102 66 102 82" fill="{c}" fill-opacity=".25" stroke="{c}" stroke-width="3" stroke-linecap="round"/>',
-    },
-  };
-  // A topic with no art of its own gets a plain page, so the tile is never blank.
-  const fallback = { color: '#8492a6', shapes: '<rect x="50" y="22" width="60" height="56" rx="4" fill="none" stroke="{c}" stroke-width="3"/><path d="M60 40H100M60 52H100M60 64H86" stroke="{c}" stroke-width="3" stroke-linecap="round"/>' };
-  const artFor = (topic: string) => {
-    const a = art[topic.toLowerCase()] ?? fallback;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">${a.shapes.replaceAll('{c}', a.color)}</svg>`;
-    return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-  };
+  // Only a topic the list names gets its icon; a plain lookup would also take inherited keys such as "constructor".
+  const iconFor = (t: string) => (Object.prototype.hasOwnProperty.call(topicIcons, t.toLowerCase()) ? topicIcons[t.toLowerCase()] : BookOpen);
   // Program status: on air while it runs, a finish flag once it ends, an hourglass before it starts.
   const statusOf = {
     running: { icon: Live, text: 'Running now' },
@@ -149,7 +107,9 @@
     level = levels.includes(askedLevel) ? askedLevel : '';
     const askedLength = p.get('time') ?? '';
     length = askedLength in lengths ? askedLength : '';
-    if (!fixedYsws) ysws = p.get('ysws') ?? '';
+    const askedYsws = p.get('ysws') ?? '';
+    // Only a program that exists counts, as with level and time, so a mistyped link never shows an empty list.
+    if (!fixedYsws) ysws = programs.some((x) => x.slug === askedYsws) ? askedYsws : '';
     const askedSort = p.get('sort') ?? '';
     sort = ['az', 'easy', 'short', 'new'].includes(askedSort) ? askedSort : 'az';
   });
@@ -442,7 +402,7 @@
   .field.set :global(.btn) { border-color: var(--g-ink); font-weight: 700; }
   .filters-toggle:hover { border-color: var(--g-muted); }
   .toolbar .field { flex: 0 1 auto; }
-  select:focus-visible, .reset:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
+  .reset:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
 
   /* The list is a grid of cards, like the starters: the picture on top, then the title, one line about
      it and the facts. Two across on a phone, three from 40rem up, so a page of 24 fills whole rows. */

@@ -8,6 +8,8 @@ export const prerender = true;
 export const GET: APIRoute = async ({ site }) => {
   const guides = await getGuides();
   const url = (slug: string) => (site ? new URL(`${slug}/`, site).href : `/${slug}/`);
+  // A thumbnail under public/ is resolved like url, so a consumer on another host can load it.
+  const absolute = (u?: string) => (u && site && u.startsWith('/') ? new URL(u, site).href : u ?? null);
   const body = {
     count: guides.length,
     guides: guides.map((g) => ({
@@ -21,11 +23,12 @@ export const GET: APIRoute = async ({ site }) => {
       languages: g.languages,
       difficulty: g.difficulty ?? null,
       time: g.time ?? null,
-      minutes: g.minutes,
+      // 9999 is the sort sentinel for a guide with no usable time; the feed says null instead.
+      minutes: g.minutes < 9999 ? g.minutes : null,
       program: g.yswsName ?? null,
       lastChecked: g.lastChecked ?? null,
       outdated: g.outdated,
-      thumbnail: g.thumbnail ?? null,
+      thumbnail: absolute(g.thumbnail),
     })),
   };
   return new Response(JSON.stringify(body, null, 2), {

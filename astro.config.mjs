@@ -38,7 +38,7 @@ const levels = ['beginner', 'intermediate', 'advanced'];
 /** @param {Page} g */
 const levelRank = (g) => (levels.includes(g.level ?? '') ? levels.indexOf(g.level ?? '') : levels.length);
 // A big topic (Web has over a hundred guides) is split into sub-groups by the guide's main language,
-// so no single list runs on. A small topic stays one flat list. Two levels at most: topic, then language.
+// so no single list runs on. A small topic stays one flat list. A big language with more than 15 guides is split again into categories.
 const SPLIT_AT = 12; // a topic with more guides than this gets language sub-groups
 const MIN_LANGUAGE = 4; // a language with fewer guides than this goes under "Other"
 /** @param {string} [raw] */
@@ -57,6 +57,7 @@ const guideItem = (g) => ({ slug: g.slug, attrs: g.ysws && programOf[g.ysws] ? {
 // Inside a big language group, guides are sorted into closed categories by words in the title and description.
 // The first rule that matches wins, so the narrower rules come first. A guide that matches none goes under "More".
 const CATEGORY_AT = 15; // a group with more guides than this is split into categories
+/** @type {[string, RegExp][]} */
 const categories = [
   ['Learn the basics', /\b(basics?|intro|introduction|getting started|starting|learn|functional programming|first)\b/i],
   ['Apps and tools', /\b(app|todo|to-do|notes?|dashboard|weather|calculator|calendar|pomodoro|stopwatch|clock|timer|password|editor|ide|notepad|search|shortener|form|quotes?|generator|mockup|typing|journal|navbar|menu|website|site|login)\b/i],
@@ -70,6 +71,7 @@ const categories = [
 const byCategory = (list) => {
   /** @type {Map<string, Page[]>} */
   const buckets = new Map(categories.map(([label]) => [label, []]));
+  /** @type {Page[]} */
   const more = [];
   for (const g of list) {
     const text = `${g.title} ${g.description ?? ''}`;
@@ -83,16 +85,17 @@ const byCategory = (list) => {
   if (more.length) groups.push({ label: 'More', collapsed: true, items: more.map(guideItem) });
   return groups;
 };
-/** @param {Page[]} xs */
+/** @param {Page[]} xs @returns {any[]} */
 const itemsOrCategories = (xs) => (xs.length > CATEGORY_AT ? byCategory(xs) : xs.map(guideItem));
 
-/** @param {Page[]} list */
+/** @param {Page[]} list @returns {any[]} */
 const groupByLanguage = (list) => {
   /** @type {Record<string, Page[]>} */
-  const byLang = {};
+  const byLang = Object.create(null); // no inherited keys, so a language named "constructor" is safe
   for (const g of list) (byLang[mainLanguage(g)] ??= []).push(g);
   const big = Object.keys(byLang).filter((l) => l !== 'Other' && byLang[l].length >= MIN_LANGUAGE).sort((a, b) => byLang[b].length - byLang[a].length || a.localeCompare(b));
-  const rest = Object.keys(byLang).filter((l) => !big.includes(l)).flatMap((l) => byLang[l]);
+  // The rest keeps the level-then-title order that the list came in, so "Other" also starts with the easiest guide.
+  const rest = list.filter((g) => !big.includes(mainLanguage(g)));
   const groups = big.map((label) => ({ label, collapsed: true, items: itemsOrCategories(byLang[label]) }));
   if (rest.length) groups.push({ label: 'Other', collapsed: true, items: itemsOrCategories(rest) });
   return groups;
