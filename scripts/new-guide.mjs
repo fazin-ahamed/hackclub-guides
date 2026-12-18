@@ -16,7 +16,11 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const guidesDir = join(root, 'src/content/docs/guides');
 const yswsDir = join(root, 'src/content/docs/ysws');
 const topicsFile = join(root, 'src/lib/topics.ts');
-const templateFile = join(root, '.github/guide-template.md');
+// The body of each kind of guide. The first line of each file says what it's for.
+const templates = {
+  build: join(root, '.github/templates/build.md'),
+  reference: join(root, '.github/templates/reference.md'),
+};
 
 const help = `Make a new guide in src/content/docs/guides.
 
@@ -33,6 +37,8 @@ Flags (any you leave out are asked, unless you add --yes):
   --languages "C++, Arduino"           optional
   --difficulty beginner                beginner, intermediate or advanced
   --time "2 hours"
+  --template build                     optional: build (default, the reader makes something) or
+                                       reference (explains an idea; no "You built it!" card)
   --link https://example.com/guide     only for a guide that lives on another site
   --yes                                don't ask anything: fail if a needed flag is missing
   --help                               show this
@@ -51,6 +57,7 @@ try {
       languages: { type: 'string' },
       difficulty: { type: 'string' },
       time: { type: 'string' },
+      template: { type: 'string' },
       link: { type: 'string' },
       yes: { type: 'boolean', short: 'y', default: false },
       help: { type: 'boolean', short: 'h', default: false },
@@ -201,6 +208,14 @@ const checks = {
     const v = oneLine(s, 'how long it takes', 30);
     if (!hasLength(v)) no('Write a length with a unit, like "45 minutes", "2 hours" or "2-3 hours".');
     return v;
+  },
+  template(s) {
+    const v = s.trim().toLowerCase();
+    if (isSkip(v)) return 'build';
+    const kinds = ['build', 'reference'];
+    const found = kinds[Number(v) - 1] ?? kinds.find((k) => k === v);
+    if (!found) no('Type build or reference (or 1 or 2). Press Enter for build.');
+    return found;
   },
   isLink(s) {
     const v = s.trim().toLowerCase();
@@ -358,6 +373,15 @@ const isLink =
     'Does the guide live on another site, so its card should just open that link?',
   ));
 const url = isLink ? await ask('link', 'Link to the guide:', args.link, checks.url) : undefined;
+const kind = isLink
+  ? 'build'
+  : await ask(
+      'template',
+      'Kind of guide (1 build, 2 reference, Enter for build):',
+      args.template,
+      checks.template,
+      `What is it?\n   1. build      the reader makes something, and ends with "You built it!"\n   2. reference  explains an idea, tool or rules, with no project to finish`,
+    );
 
 if (rl) rl.close();
 if (problems.length) {
@@ -387,13 +411,14 @@ const front = [
   `difficulty: ${difficulty}`,
   `time: ${q(time)}`,
   `last_checked: ${today}`,
+  ...(kind === 'reference' ? ['finish: false'] : []), // no "You built it!" card: there's nothing to build
   '---',
 ].join('\n');
 
 // The template starts with a note for people copying it by hand; the guide doesn't need it.
 const body = isLink
   ? `This guide lives on its own site: [open it](${url}).\n`
-  : readFileSync(templateFile, 'utf8').replace(/\r\n/g, '\n').replace(/^\s*<!--[\s\S]*?-->\s*/, '');
+  : readFileSync(templates[kind], 'utf8').replace(/\r\n/g, '\n').replace(/^\s*<!--[\s\S]*?-->\s*/, '');
 
 const file = fileFor(slug);
 const shortPath = `src/content/docs/guides/${slug}.md`;
@@ -423,4 +448,4 @@ ${
   ${isLink ? 2 : 3}. Run npm run dev and open http://localhost:4321/guides/${slug}/ to see it.
   ${isLink ? 3 : 4}. Open a pull request and tick its checklist. The build checks the front matter again.
 
-The full guide to writing one is at http://localhost:4321/contribute/ (src/content/docs/contribute.md).`);
+The full guide to writing one is at http://localhost:4321/write/ (src/content/docs/write/).`);

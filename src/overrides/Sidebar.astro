@@ -5,8 +5,36 @@
 // Each topic shows its first few guides (the sidebar puts the best place to start first) and a
 // "Show all" link that opens the full list on the home page.
 import Default from '@astrojs/starlight/components/Sidebar.astro';
+import type { StarlightRouteData } from '@astrojs/starlight/route-data';
 import SiteTitle from './SiteTitle.astro';
 import { getGuides } from '../lib/guides';
+import { writeNav } from '../lib/write-nav';
+
+// The "Write a guide" pages (src/content/docs/write) get their own sidebar, with no guide search.
+// Starlight draws whatever is in locals.starlightRoute.sidebar, so swap it for that page.
+const path = Astro.url.pathname.replace(/\/$/, '');
+const onWrite = path === '/write' || path.startsWith('/write/');
+if (onWrite) {
+  type Entry = StarlightRouteData['sidebar'][number];
+  Astro.locals.starlightRoute.sidebar = writeNav.map(
+    (group): Entry => ({
+      type: 'group',
+      label: group.label,
+      collapsed: false,
+      badge: undefined,
+      entries: group.items.map(
+        (item): Entry => ({
+          type: 'link',
+          label: item.label,
+          href: item.href,
+          isCurrent: item.href.replace(/\/$/, '') === path,
+          badge: undefined,
+          attrs: {},
+        }),
+      ),
+    }),
+  );
+}
 
 // How many guides each topic has: the same count the home page's topic tabs show.
 const guides = await getGuides();
