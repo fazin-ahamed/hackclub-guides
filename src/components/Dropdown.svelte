@@ -116,7 +116,7 @@
             class:act={r.i === active}
             onpointermove={() => (active = r.i)}
             onclick={() => pick(r.i)}
-          >{r.opt.label}</li>
+          ><span class="name">{r.opt.label}</span>{#if r.opt.value === value}<span class="tick" aria-hidden="true">✓</span>{/if}</li>
         {/if}
       {/each}
     </ul>
@@ -146,10 +146,14 @@
     box-shadow: 0 10px 28px rgb(0 0 0 / 0.14);
   }
   .list:focus { outline: none; }
-  .list li { padding: 0.5rem 0.7rem; border-radius: 0.6rem; font-size: 0.9rem; font-weight: 600; color: var(--g-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+  .list li {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.5rem 0.7rem; border-radius: 0.6rem;
+    font-size: 0.9rem; font-weight: 600; line-height: 1.25; color: var(--g-ink); white-space: nowrap; cursor: pointer;
+  }
+  .list .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .list .tick { flex: none; font-weight: 700; color: var(--hc-red); }
   .list li.act { background: var(--g-fill); }
   .list li.on { color: var(--g-red-text); }
-  .list li.on::after { content: '✓'; float: right; margin-left: 0.6rem; font-weight: 700; }
   .list li.grp {
     padding: 0.7rem 0.7rem 0.25rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
     color: var(--g-muted); cursor: default; background: none;

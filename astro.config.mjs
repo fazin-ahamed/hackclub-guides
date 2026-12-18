@@ -161,7 +161,7 @@ export default defineConfig({
           label: 'Start here',
           items: [
             { label: 'All guides', link: '/' },
-            { label: 'Beginner guides', link: '/?level=beginner&sort=short' },
+            { label: 'Beginner guides', link: '/?level=beginner' },
           ],
         },
         { label: 'Topics', items: topicGroups },
