@@ -1,5 +1,7 @@
 <script lang="ts">
   import type { GuideCard, Program } from '../lib/guides';
+  import Dropdown from './Dropdown.svelte';
+  import { coverArt } from '../lib/cover-art';
   import { colorFor, sortTopics } from '../lib/topics';
   // Kubai line icons (https://icons.kubai.design, MIT). They move when their row or card is hovered.
   import {
@@ -11,7 +13,8 @@
   const topicIcons: Record<string, typeof Globe> = {
     web: Globe, games: Gamepad, hardware: Cpu, cad: Cube, bots: Bot, terminal: SquareTerminal, ai: Sparkles, clubs: Users,
   };
-  const iconFor = (t: string) => topicIcons[t.toLowerCase()] ?? BookOpen;
+  // Only a topic the list names gets its icon; a plain lookup would also take inherited keys such as "constructor".
+  const iconFor = (t: string) => (Object.prototype.hasOwnProperty.call(topicIcons, t.toLowerCase()) ? topicIcons[t.toLowerCase()] : BookOpen);
   // Program status: on air while it runs, a finish flag once it ends, an hourglass before it starts.
   const statusOf = {
     running: { icon: Live, text: 'Running now' },
@@ -61,6 +64,20 @@
     long: { label: 'Longer', fits: (m) => m > 180 && m < 9999 },
   };
 
+  // The options for the four dropdowns, in the order they show.
+  const programOptions = $derived([
+    { value: '', label: 'All programs' },
+    ...programGroups.flatMap((grp) => grp.items.map((p) => ({ value: p.slug, label: `${p.name} (${counted(p.slug)})`, group: grp.label }))),
+  ]);
+  const levelOptions = [{ value: '', label: 'Any level' }, ...levels.map((l) => ({ value: l, label: levelName(l) }))];
+  const lengthOptions = [{ value: '', label: 'Any length' }, ...Object.entries(lengths).map(([k, v]) => ({ value: k, label: v.label }))];
+  const sortOptions = [
+    { value: 'az', label: 'A to Z' },
+    { value: 'easy', label: 'Easiest first' },
+    { value: 'short', label: 'Shortest first' },
+    { value: 'new', label: 'Recently checked' },
+  ];
+
   // Guides with no level go last when sorting easiest first.
   const rank = (g: GuideCard) => (g.difficulty ? levels.indexOf(g.difficulty) : levels.length);
 
@@ -90,7 +107,9 @@
     level = levels.includes(askedLevel) ? askedLevel : '';
     const askedLength = p.get('time') ?? '';
     length = askedLength in lengths ? askedLength : '';
-    if (!fixedYsws) ysws = p.get('ysws') ?? '';
+    const askedYsws = p.get('ysws') ?? '';
+    // Only a program the Program list offers counts (one that has guides), so a link never shows an empty list.
+    if (!fixedYsws) ysws = programGroups.some((grp) => grp.items.some((x) => x.slug === askedYsws)) ? askedYsws : '';
     const askedSort = p.get('sort') ?? '';
     sort = ['az', 'easy', 'short', 'new'].includes(askedSort) ? askedSort : 'az';
   });
@@ -169,9 +188,8 @@
   {#if g.thumbnail}
     <img class="pic" src={g.thumbnail} alt="" loading="lazy" />
   {:else}
-    {@const Topic = iconFor(g.topics[0] ?? '')}
-    <!-- No picture yet: the topic's icon, color and name, so the rows still line up. -->
-    <span class="pic ph" style="--c: {colorFor(g.topics[0] ?? '')}" aria-hidden="true"><Topic size={28} strokeWidth={1.8} trigger="parent" /><span>{g.topics[0] ?? 'Guide'}</span></span>
+    <!-- No picture yet: the topic's art on the same tile as the pictures. -->
+    <span class="pic ph" style="--c: {colorFor(g.topics[0] ?? '')}" style:background-image={coverArt(g.topics[0] ?? '', g.title)} aria-hidden="true"></span>
   {/if}
 {/snippet}
 
@@ -248,29 +266,13 @@
 
     <div class="toolbar" class:open={filtersOpen} id="guide-filters">
       {#if !fixedYsws}
-        <select bind:value={ysws} aria-label="Program" class="program-pick" class:set={!!ysws}>
-          <option value="">All programs</option>
-          {#each programGroups as grp (grp.label)}
-            <optgroup label={grp.label}>
-              {#each grp.items as p (p.slug)}<option value={p.slug}>{p.name} ({counted(p.slug)})</option>{/each}
-            </optgroup>
-          {/each}
-        </select>
+        <div class="field program-pick" class:set={!!ysws}>
+          <Dropdown bind:value={ysws} options={programOptions} label="Program" />
+        </div>
       {/if}
-      <select bind:value={level} aria-label="Level">
-        <option value="">Any level</option>
-        {#each levels as l}<option value={l}>{levelName(l)}</option>{/each}
-      </select>
-      <select bind:value={length} aria-label="Time">
-        <option value="">Any length</option>
-        {#each Object.entries(lengths) as [k, v]}<option value={k}>{v.label}</option>{/each}
-      </select>
-      <select bind:value={sort} aria-label="Sort">
-        <option value="az">A to Z</option>
-        <option value="easy">Easiest first</option>
-        <option value="short">Shortest first</option>
-        <option value="new">Recently checked</option>
-      </select>
+      <div class="field"><Dropdown bind:value={level} options={levelOptions} label="Level" /></div>
+      <div class="field"><Dropdown bind:value={length} options={lengthOptions} label="Time" /></div>
+      <div class="field"><Dropdown bind:value={sort} options={sortOptions} label="Sort" /></div>
     </div>
 
     {#if picked}
@@ -284,16 +286,14 @@
     {/if}
 
     {#if shown.length}
-      <ul class="rows">
+      <ul class="cards">
         {#each visible as g (g.slug)}
           <li>
-            <a class="row" href={g.href ?? `${base}${g.slug}/`} rel={g.href ? 'noopener' : undefined}>
+            <a class="card" href={g.href ?? `${base}${g.slug}/`} rel={g.href ? 'noopener' : undefined}>
               {@render thumb(g)}
-              <span class="main">
-                <span class="title">{g.title}{@render ext(g)}</span>
-                <span class="desc">{g.description}</span>
-                {@render sub(g, !fixedYsws)}
-              </span>
+              <span class="title">{g.title}{@render ext(g)}</span>
+              <span class="desc">{g.description}</span>
+              {@render sub(g, !fixedYsws)}
             </a>
           </li>
         {/each}
@@ -363,7 +363,6 @@
   .picked .ic img { width: 100%; height: 100%; object-fit: contain; }
   .picked .pn { font-weight: 700; }
   .picked .go { margin-left: auto; display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.875rem; font-weight: 700; color: var(--g-red-text); }
-  select.set { border-color: var(--g-ink); font-weight: 700; }
   .filters-toggle .nf {
     display: inline-grid; place-items: center; min-width: 1.2rem; height: 1.2rem; margin-left: 0.4rem; padding: 0 0.3rem;
     border-radius: 999px; background: var(--hc-red); color: #fff; font-size: 0.75rem; font-weight: 700;
@@ -399,25 +398,26 @@
   .n { font-size: 0.8rem; font-weight: 600; color: var(--g-muted); }
 
   .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1rem 0 0.5rem; }
-  select {
-    font: inherit; font-size: 0.85rem; font-weight: 600; padding: 0.4rem 2rem 0.4rem 0.85rem;
-    border: 1.5px solid var(--g-rule-strong); border-radius: 999px;
-    background: var(--g-paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9.5L12 15.5L18 9.5' stroke='%238492a6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 0.6rem center / 1rem;
-    color: var(--g-ink); appearance: none; cursor: pointer;
-  }
-  select:hover { border-color: var(--g-muted); }
-  select option { background: var(--g-paper); color: var(--g-ink); }
-  select:focus-visible, .reset:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
+  .field { display: flex; min-width: 0; max-width: 100%; }
+  .field.set :global(.btn) { border-color: var(--g-ink); font-weight: 700; }
+  .filters-toggle:hover { border-color: var(--g-muted); }
+  .toolbar .field { flex: 0 1 auto; }
+  .reset:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
 
-  /* The list: one row per guide, a small picture, then the title, one line about it and the facts */
-  .rows { list-style: none; padding: 0; margin: 0; }
-  .rows li { margin: 0; border-bottom: 1px solid var(--g-rule); }
-  .row {
-    display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: center; gap: 1.25rem;
-    padding: 0.85rem 0.75rem; margin-inline: -0.75rem; border-radius: var(--hc-radius-lg); text-decoration: none; color: inherit;
-    transition: background 0.12s ease;
+  /* The list is a grid of cards, like the starters: the picture on top, then the title, one line about
+     it and the facts. Two across on a phone, three from 40rem up, so a page of 24 fills whole rows. */
+  .cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.75rem 1.25rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards li { margin: 0; display: flex; min-width: 0; }
+  .card { display: flex; flex-direction: column; gap: 0.3rem; width: 100%; text-decoration: none; color: inherit; border-radius: var(--hc-radius-lg); }
+  .card .pic { border-radius: var(--hc-radius-lg); margin-bottom: 0.55rem; outline: 1px solid var(--g-rule); outline-offset: -1px; transition: outline-color 0.15s ease; }
+  .card:hover .pic { outline: 2px solid var(--hc-red); outline-offset: 2px; }
+  .card:hover .title { color: var(--g-red-text); }
+  .card:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 4px; }
+  .card .title { font-size: 1.05rem; }
+  .card .desc { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  @media (min-width: 40rem) {
+    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
-  .row:hover { background: var(--g-fill); }
   .more {
     display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; margin-top: 1rem; padding: 0.8rem 1rem;
     border-radius: 999px; border: 1.5px solid var(--g-rule-strong); background: none; cursor: pointer;
@@ -427,14 +427,11 @@
   .more:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
 
   .go { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--g-red-text); font-weight: 700; }
-  .row:hover .title { color: var(--g-red-text); }
-  .row:focus-visible { outline: 2px solid var(--hc-red); outline-offset: -2px; }
-  .row .pic { border-radius: var(--hc-radius-md); outline: 1px solid var(--g-rule); outline-offset: -1px; }
-  .main { display: flex; flex-direction: column; gap: 0.25rem; }
 
   .pic { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--g-fill); }
   /* No picture yet: the topic's icon over its name, on a tint of its color */
   .pic.ph {
+    background-size: cover;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35rem;
     font-size: 0.95rem; font-weight: 700;
     color: color-mix(in srgb, var(--c) 75%, var(--g-ink)); background: color-mix(in srgb, var(--c) 14%, var(--g-paper));
@@ -449,7 +446,7 @@
   .desc { font-size: 0.925rem; line-height: 1.45; color: var(--g-muted); }
   .sub { display: flex; flex-wrap: wrap; align-items: center; margin-top: 0.15rem; font-size: 0.825rem; font-weight: 600; color: var(--g-soft); }
   .sub > span + span::before { content: '·'; margin: 0 0.45em; color: var(--g-muted); }
-  .row .pic.ph { font-size: 0.8rem; }
+  .card .pic.ph { font-size: 0.8rem; }
 
   .empty { padding: 3rem 1rem; text-align: center; color: var(--g-muted); }
   .empty p { margin: 0.25rem 0; }
@@ -461,29 +458,27 @@
   }
   @media (max-width: 40rem) {
     .filters-toggle {
-      display: block; margin-left: auto; padding: 0.35rem 1rem; border-radius: 999px;
+      display: block; margin-left: auto; height: 2.5rem; box-sizing: border-box; padding: 0 1rem; border-radius: 999px;
       border: 1.5px solid var(--g-rule-strong); background: none; font: inherit; font-size: 0.875rem; font-weight: 600; color: var(--g-ink); cursor: pointer;
     }
     .filters-toggle[aria-expanded='true'] { border-color: var(--hc-red); color: var(--g-red-text); }
     /* The program dropdown stays out on a phone; the other filters fold behind the Filters button */
     .toolbar:not(.open) > :not(.program-pick) { display: none; }
     .toolbar:not(.open) .program-pick { flex: 1 1 100%; }
-    .toolbar select { flex: 1 1 45%; }
+    .toolbar .field { flex: 1 1 45%; }
+    .toolbar .program-pick { flex: 1 1 100%; }
     .search input { font-size: 1rem; }
     /* The three starters slide sideways on a phone, so the page stays short */
     .starters { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--sl-content-pad-x); gap: 1rem; margin-inline: calc(-1 * var(--sl-content-pad-x)); padding: 0 var(--sl-content-pad-x) 0.5rem; }
     .starters li { flex: 0 0 78%; scroll-snap-align: start; }
-    .row { grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.9rem; align-items: start; }
-    .row .pic { aspect-ratio: 1; }
-    /* On a phone the square is too small for the word, so only the icon shows */
-    .row .pic.ph > span { display: none; }
-    .row .pic.ph :global(svg) { width: 1.6rem; height: 1.6rem; }
-    .row .desc { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    /* Two cards across is narrow, so a guide with no picture shows only its icon on its tile */
+    .card .pic.ph > span { display: none; }
+    .card .pic.ph :global(svg) { width: 1.6rem; height: 1.6rem; }
     .title { font-size: 1.025rem; }
     section { margin-top: 2.5rem; }
     h2 { font-size: 1.35rem; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .row, .title, .starter .pic, .picked, .tabs button { transition: none; }
+    .card .pic, .title, .starter .pic, .picked, .tabs button { transition: none; }
   }
 </style>

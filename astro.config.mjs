@@ -7,7 +7,7 @@ import { sortTopics } from './src/lib/topics.ts';
 
 // The sidebar is built from each page's front matter, so a new guide shows up under its
 // topic (and a new program under its status) without editing this file.
-/** @typedef {{ slug: string, title: string, topic: string, level?: string, status?: string, icon?: string, color?: string, ysws?: string }} Page */
+/** @typedef {{ slug: string, title: string, topic: string, description?: string, languages?: string, level?: string, status?: string, icon?: string, color?: string, ysws?: string }} Page */
 /** @param {string} dir @returns {Page[]} */
 const front = (dir) =>
   readdirSync(new URL(`./src/content/docs/${dir}/`, import.meta.url))
@@ -18,7 +18,7 @@ const front = (dir) =>
       const head = text.replace(/\r\n?/g, '\n').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
       /** @param {string} k */
       const field = (k) => head.match(new RegExp(`^\\s*${k}:\\s*(.+)$`, 'm'))?.[1].trim().replace(/^['"]|['"]$/g, '');
-      return { slug: `${dir}/${f.replace(/\.mdx?$/, '')}`, title: field('title') ?? f, topic: field('topics')?.replace(/^\[|\].*$/g, '').split(',')[0].replace(/^-\s*/, '').trim() || 'More', level: field('difficulty'), status: field('status'), icon: field('icon'), color: field('color'), ysws: field('ysws') };
+      return { slug: `${dir}/${f.replace(/\.mdx?$/, '')}`, title: field('title') ?? f, topic: field('topics')?.replace(/^\[|\].*$/g, '').split(',')[0].replace(/^-\s*/, '').trim() || 'More', languages: field('languages'), description: field('description'), level: field('difficulty'), status: field('status'), icon: field('icon'), color: field('color'), ysws: field('ysws') };
     });
 /** @param {Page} a @param {Page} b */
 const byName = (a, b) => a.title.localeCompare(b.title);
@@ -37,16 +37,81 @@ const guides = front('guides');
 const levels = ['beginner', 'intermediate', 'advanced'];
 /** @param {Page} g */
 const levelRank = (g) => (levels.includes(g.level ?? '') ? levels.indexOf(g.level ?? '') : levels.length);
+// A big topic (Web has over a hundred guides) is split into sub-groups by the guide's main language,
+// so no single list runs on. A small topic stays one flat list. A big language with more than 15 guides is split again into categories.
+const SPLIT_AT = 12; // a topic with more guides than this gets language sub-groups
+const MIN_LANGUAGE = 4; // a language with fewer guides than this goes under "Other"
+/** @param {string} [raw] */
+const languageList = (raw = '') => raw.replace(/^\[|\]$/g, '').split(',').map((l) => l.trim().replace(/^['"]|['"]$/g, '')).filter(Boolean);
+/** @param {string} l */
+const normaliseLanguage = (l) => (/^(js|javascript)$/i.test(l) ? 'JavaScript' : /^(ts|typescript)$/i.test(l) ? 'TypeScript' : l);
+// The main language is the first one that is not HTML or CSS, since most web guides list HTML first.
+/** @param {Page} g */
+const mainLanguage = (g) => {
+  const langs = languageList(g.languages).map(normaliseLanguage);
+  const main = langs.find((l) => !/^(html|css)$/i.test(l));
+  return main ?? (langs.length ? 'HTML & CSS' : 'Other');
+};
+/** @param {Page} g */
+const guideItem = (g) => ({ slug: g.slug, attrs: g.ysws && programOf[g.ysws] ? { ...iconAttrs(programOf[g.ysws]), 'data-program': g.ysws, title: `A ${programOf[g.ysws].title} guide` } : {} });
+// Inside a big language group, guides are sorted into closed categories by words in the title and description.
+// The first rule that matches wins, so the narrower rules come first. A guide that matches none goes under "More".
+const CATEGORY_AT = 15; // a group with more guides than this is split into categories
+/** @type {[string, RegExp][]} */
+const categories = [
+  ['Learn the basics', /\b(basics?|intro|introduction|getting started|starting|learn|functional programming|first)\b/i],
+  ['Apps and tools', /\b(app|todo|to-do|notes?|dashboard|weather|calculator|calendar|pomodoro|stopwatch|clock|timer|password|editor|ide|notepad|search|shortener|form|quotes?|generator|mockup|typing|journal|navbar|menu|website|site|login)\b/i],
+  ['Games and graphics', /\b(games?|p5|p5\.js|canvas|paint|draw|fractals?|patterns?|particles?|simulation|3d|animat\w*|snow ?globe|art|visuali[sz]\w*|thunder\w*|lofi|paper\.js|geometric|sketch|splatter|trees?|wheels?|pad)\b/i],
+  ['Music and sound', /\b(music|audio|sound|tone|synth|piano|speech|voice|drum|oscill\w*)\b/i],
+  ['Hacks and easter eggs', /\b(extensions?|chrome|konami|easter|rickroll|hack\w*|kahoot|bitcoin|bank|slack)\b/i],
+  ['Frameworks', /\b(react|next\.?js|vue|mean\.?js|styled|hooks?|components?|svelte|leaflet)\b/i],
+  ['Real-time and backend', /\b(firebase|chat|websockets?|sockets?|apis?|serverless|netlify|node|servers?|real-?time|collaborat\w*|database|json)\b/i],
+];
+/** @param {Page[]} list */
+const byCategory = (list) => {
+  /** @type {Map<string, Page[]>} */
+  const buckets = new Map(categories.map(([label]) => [label, []]));
+  /** @type {Page[]} */
+  const more = [];
+  for (const g of list) {
+    const text = `${g.title} ${g.description ?? ''}`;
+    const hit = categories.find(([, re]) => re.test(text));
+    (hit ? buckets.get(hit[0]) : more)?.push(g);
+  }
+  const groups = categories
+    .map(([label]) => label)
+    .filter((label) => buckets.get(label)?.length)
+    .map((label) => ({ label, collapsed: true, items: (buckets.get(label) ?? []).map(guideItem) }));
+  if (more.length) groups.push({ label: 'More', collapsed: true, items: more.map(guideItem) });
+  return groups;
+};
+/** @param {Page[]} xs @returns {any[]} */
+const itemsOrCategories = (xs) => (xs.length > CATEGORY_AT ? byCategory(xs) : xs.map(guideItem));
+
+/** @param {Page[]} list @returns {any[]} */
+const groupByLanguage = (list) => {
+  /** @type {Record<string, Page[]>} */
+  const byLang = Object.create(null); // no inherited keys, so a language named "constructor" is safe
+  for (const g of list) (byLang[mainLanguage(g)] ??= []).push(g);
+  const big = Object.keys(byLang).filter((l) => l !== 'Other' && byLang[l].length >= MIN_LANGUAGE).sort((a, b) => byLang[b].length - byLang[a].length || a.localeCompare(b));
+  // The rest keeps the level-then-title order that the list came in, so "Other" also starts with the easiest guide.
+  const rest = list.filter((g) => !big.includes(mainLanguage(g)));
+  const groups = big.map((label) => ({ label, collapsed: true, items: itemsOrCategories(byLang[label]) }));
+  if (rest.length) groups.push({ label: 'Other', collapsed: true, items: itemsOrCategories(rest) });
+  return groups;
+};
 // Topics in the same order as the tabs on the home page (src/lib/topics.ts), folded until you open one.
 // The topic of the page you're on opens by itself.
-const topicGroups = sortTopics([...new Set(guides.map((g) => g.topic))]).map((topic) => ({
-  label: topic,
-  collapsed: true,
-  items: guides
+const topicGroups = sortTopics([...new Set(guides.map((g) => g.topic))]).map((topic) => {
+  const inTopic = guides
     .filter((g) => g.topic === topic)
-    .sort((a, b) => levelRank(a) - levelRank(b) || byName(a, b))
-    .map((g) => ({ slug: g.slug, attrs: g.ysws && programOf[g.ysws] ? { ...iconAttrs(programOf[g.ysws]), 'data-program': g.ysws, title: `A ${programOf[g.ysws].title} guide` } : {} })),
-}));
+    .sort((a, b) => levelRank(a) - levelRank(b) || byName(a, b));
+  return {
+    label: topic,
+    collapsed: true,
+    items: inTopic.length > SPLIT_AT ? groupByLanguage(inTopic) : inTopic.map(guideItem),
+  };
+});
 const programs = ysws
   .sort((a, b) => (a.status === 'running' ? 0 : 1) - (b.status === 'running' ? 0 : 1) || byName(a, b))
   .map((p) => ({
@@ -99,7 +164,7 @@ export default defineConfig({
           label: 'Start here',
           items: [
             { label: 'All guides', link: '/' },
-            { label: 'Beginner guides', link: '/?level=beginner&sort=short' },
+            { label: 'Beginner guides', link: '/?level=beginner' },
           ],
         },
         { label: 'Topics', items: topicGroups },

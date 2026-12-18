@@ -36,7 +36,16 @@ import SiteTitle from './SiteTitle.astro';
     const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-sidebar-list] a[href]')];
     const match = (a: HTMLAnchorElement, path: string) => { const u = new URL(a.href); return u.origin === location.origin && norm(u.pathname + u.search) === path; };
     // Exact path + query first; otherwise fall back to the plain path (e.g. "All guides" for any other filter).
-    const current = links.find((a) => match(a, here)) ?? links.find((a) => match(a, norm(location.pathname)));
+    // A filter on top of a sidebar filter ("Beginner guides" plus a topic) still lights up the most specific
+    // sidebar link whose filters are all set: "Beginner guides" rather than "All guides".
+    const active = new URLSearchParams(location.search);
+    const partial = links
+      .filter((a) => {
+        const u = new URL(a.href);
+        return u.origin === location.origin && norm(u.pathname) === norm(location.pathname) && [...u.searchParams].every(([k, v]) => active.get(k) === v);
+      })
+      .sort((a, b) => [...new URL(b.href).searchParams].length - [...new URL(a.href).searchParams].length)[0];
+    const current = links.find((a) => match(a, here)) ?? partial ?? links.find((a) => match(a, norm(location.pathname)));
     if (!current) return; // a page outside the sidebar keeps whatever Starlight marked
     links.forEach((a) => a.removeAttribute('aria-current'));
     current.setAttribute('aria-current', 'page');
@@ -55,7 +64,15 @@ import SiteTitle from './SiteTitle.astro';
     ? [...list.querySelectorAll<HTMLAnchorElement>('a[href*="/guides/"]')].map((a) => ({
         a,
         name: a.textContent!.trim().toLowerCase(),
-        topic: a.closest('details')?.querySelector('summary')?.textContent?.trim() ?? '',
+        // The groups above the guide, minus the section heading ("Topics"): "Web", or "Web · JavaScript"
+        // for a guide inside a language sub-group. A guide in a flat section keeps that section's name.
+        topic: (() => {
+          const names: string[] = [];
+          for (let d = a.closest('details'); d; d = d.parentElement?.closest('details') ?? null) {
+            names.unshift(d.querySelector(':scope > summary')?.textContent?.trim() ?? '');
+          }
+          return (names.length > 1 ? names.slice(1) : names).join(' · ');
+        })(),
       }))
     : [];
 
