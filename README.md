@@ -33,17 +33,13 @@ node scripts/import-guides.mjs ../hcg-sources
 - Topics and levels were guessed from each guide's title and description. Fix any that look wrong.
 - Cover pictures that no longer load were left out (the topic icon shows instead). Translations were not moved yet.
 
-## Progress through a guide
-
-Each step of a guide ends with a checkpoint ("Mark step 2 done", then "Next: ..."). Ticked steps fill the step list on the right, the home page offers to pick up where you left off, and finishing every step opens the "You built it!" card. Progress stays in the reader's browser (`src/lib/progress.ts`); nothing is sent anywhere. `[` and `]` move between steps.
-
 ## Where things are
 
 - `src/content/docs/guides/` guides
 - `src/content/docs/ysws/` one page per YSWS program
 - `src/content.config.ts` the fields a guide can have
 - `src/components/GuideLibrary.svelte` the search, filter and sort bar
-- `src/overrides/` Starlight's sidebar (with the `/` filter), page title (with level, time and program), the step list and checkpoints (`PageSidebar.astro`) and the credits, video and slides (`MarkdownContent.astro`)
+- `src/overrides/` Starlight's sidebar (with the `/` filter), page title (with level, time and program), and the credits, video and slides (`MarkdownContent.astro`)
 - `src/styles/hackclub.css` Starlight mapped onto Hack Club's tokens
 - `src/components/Icon.astro` and `src/lib/icons.ts` the icons, from [Kubai Icons](https://icons.kubai.design) (MIT). Line icons for buttons and arrows, the full-colour ones for the credits. Add an icon to `src/lib/icons.ts` before using it.
 - `public/icons/kubai/` the Kubai icons that replace Starlight's own (search, theme, menu, arrows). `npm run icons` writes them.
