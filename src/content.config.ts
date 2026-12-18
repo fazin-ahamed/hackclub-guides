@@ -17,6 +17,7 @@ export const guideFields = z.object({
   ysws: z.string().optional(), // slug of a page in src/content/docs/ysws
   topics: z.array(z.string()).default([]),
   languages: z.array(z.string()).default([]),
+  tags: z.array(z.string()).default([]), // extra words a guide is found by, like ["version control", "pcb"]; shown as chips
   difficulty: z.enum(['beginner', 'intermediate', 'advanced']).optional(),
   time: z.string().optional(), // "1 hour", "2-3 hours"
   last_checked: z.coerce.date().optional(),

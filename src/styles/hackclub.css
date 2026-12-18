@@ -12,6 +12,8 @@
  */
 
 :root {
+  /* Background for buttons with white text: #ec3750 gives 4.02:1, this gives 4.95:1 (WCAG AA needs 4.5:1) */
+  --hc-red-button: #d42c45;
   --sl-font: var(--hc-font-sans);
   --sl-font-mono: var(--hc-font-mono);
   --sl-text-h1: clamp(2rem, 4.5vw, 2.75rem);
@@ -401,7 +403,7 @@ starlight-toc ul ul a[aria-current='true']::before {
 .sl-link-button:active,
 .action:active { transform: scale(0.97); }
 .sl-link-button.primary,
-.action.primary { background: var(--hc-red) !important; border: 0 !important; color: #fff !important; }
+.action.primary { background: var(--hc-red-button) !important; border: 0 !important; color: #fff !important; }
 .sl-link-button.secondary,
 .action.secondary { background: transparent !important; border: 1.5px solid var(--g-rule-strong) !important; color: var(--g-ink) !important; }
 .sl-link-button.secondary:hover,
@@ -415,7 +417,8 @@ starlight-toc ul ul a[aria-current='true']::before {
   background: var(--g-sunken);
   font-size: 0.85em;
 }
-.sl-markdown-content table:not(:where(.not-content *)) { border-radius: var(--hc-radius-lg); overflow: hidden; }
+/* A wide table scrolls sideways inside its card instead of being cut off on a phone. */
+.sl-markdown-content table:not(:where(.not-content *)) { display: block; max-width: 100%; overflow-x: auto; border-radius: var(--hc-radius-lg); }
 .sl-markdown-content :is(th, td):not(:where(.not-content *)) { border: 0; border-bottom: 1px solid var(--g-rule); }
 .sl-markdown-content th:not(:where(.not-content *)) { background: var(--g-sunken); font-weight: 700; }
 .starlight-aside { border: 0; border-inline-start: 3px solid var(--sl-color-asides-border, var(--hc-blue)); border-radius: 0 var(--hc-radius-lg) var(--hc-radius-lg) 0; }
@@ -714,3 +717,4 @@ h2[id], h3[id] { scroll-margin-top: 5rem; }
   }
   @keyframes hcg-read { to { transform: scaleX(1); } }
 }
+

@@ -61,6 +61,7 @@ export type GuideCard = {
   program?: Pick<Program, 'slug' | 'name' | 'icon' | 'logo' | 'color'>;
   topics: string[];
   languages: string[];
+  tags: string[];
   difficulty?: string;
   time?: string;
   minutes: number;
@@ -155,6 +156,7 @@ export async function getGuides(): Promise<GuideCard[]> {
       program: badgeOf(programs.get(d.data.ysws ?? '')),
       topics: tidyTopic(d.data.topics),
       languages: tidyLanguage(d.data.languages),
+      tags: [...new Set(d.data.tags.map((t) => t.trim()).filter(Boolean))],
       difficulty: d.data.difficulty,
       time: d.data.time,
       minutes: toMinutes(d.data.time),

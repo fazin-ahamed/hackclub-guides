@@ -10,6 +10,7 @@ export const topicOrder: { name: string; blurb: string; color: string }[] = [
   { name: 'Terminal', color: 'var(--hc-green)', blurb: 'Scripts and tools that run in the terminal, many of them in Python.' },
   { name: 'AI', color: 'var(--hc-yellow)', blurb: 'Projects that learn, talk or see.' },
   { name: 'Clubs', color: 'var(--hc-muted)', blurb: 'Run your club: first meetings, leaders and workshops for your members.' },
+  { name: 'Tools', color: 'var(--hc-gray)', blurb: 'Tools you use while you build: git, GitHub and the command line.' },
 ];
 
 export const blurbFor = (topic: string) =>

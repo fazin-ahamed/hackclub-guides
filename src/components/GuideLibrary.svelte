@@ -199,7 +199,7 @@
 
 {#snippet thumb(g: GuideCard)}
   <!-- A guide with no picture of its own shows a drawn cover in its topic's color. -->
-  <img class="pic" class:drawn={!g.thumbnail} src={g.cover} alt="" loading="lazy" />
+  <img class="pic" class:drawn={!g.thumbnail} src={g.cover} alt="" loading="lazy" decoding="async" />
 {/snippet}
 
 {#snippet mark(p: NonNullable<GuideCard['program']>)}
@@ -228,6 +228,8 @@
 {/snippet}
 
 <div class="library not-content" class:program={!!fixedYsws} id="guides">
+  <!-- On the home page the header search (Ctrl K) does this job, so the box shows only on a program's page. -->
+  {#if fixedYsws}
   <label class="search">
     <span class="sr-only">Search guides</span>
     <Search size={19} trigger="parent" />
@@ -237,6 +239,7 @@
       bind:value={q}
     />
   </label>
+  {/if}
 
   {#if !filtering && !fixedYsws}
     {#if starters.length}
@@ -390,7 +393,7 @@
   .picked .go { margin-left: auto; display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.875rem; font-weight: 700; color: var(--g-red-text); }
   .filters-toggle .nf {
     display: inline-grid; place-items: center; min-width: 1.2rem; height: 1.2rem; margin-left: 0.4rem; padding: 0 0.3rem;
-    border-radius: 999px; background: var(--hc-red); color: #fff; font-size: 0.75rem; font-weight: 700;
+    border-radius: 999px; background: var(--hc-red-button); color: #fff; font-size: 0.75rem; font-weight: 700;
   }
 
   /* Which program a guide was made for: its icon and name, in the same quiet line as the facts */
@@ -435,7 +438,7 @@
   .cards li { margin: 0; display: flex; min-width: 0; }
 
   /* Home: one row per topic, with a coloured rule, its name and a link to the whole topic */
-  .topic-row { margin-top: 2.75rem; padding-left: 1rem; border-left: 4px solid var(--c); }
+  .topic-row { margin-top: 2.75rem; }
   .topic-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 1.1rem; }
   .topic-head h3 { margin: 0; font-size: 1.3rem; font-weight: 700; text-transform: capitalize; color: var(--g-ink); }
   .topic-head .n { margin-left: 0.35rem; font-size: 0.85rem; font-weight: 600; color: var(--g-muted); }
@@ -470,7 +473,8 @@
   .ext { color: var(--g-red-text); }
   .ext :global(svg) { vertical-align: -0.15em; margin-inline-start: 0.15em; }
   .count :global(svg) { vertical-align: -0.2em; }
-  .desc { font-size: 0.925rem; line-height: 1.45; color: var(--g-muted); }
+  /* Every description stops after two lines with "…", so the cards stay the same height. */
+  .desc { font-size: 0.925rem; line-height: 1.45; color: var(--g-muted); display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .sub { display: flex; flex-wrap: wrap; align-items: center; margin-top: 0.15rem; font-size: 0.825rem; font-weight: 600; color: var(--g-soft); }
   .sub > span + span::before { content: '·'; margin: 0 0.45em; color: var(--g-muted); }
 
