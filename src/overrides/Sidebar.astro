@@ -152,7 +152,7 @@ const searchByPath = Object.fromEntries(
   // How well one typed word matches a guide, lower is better, or -1 for no match. A word matches only the start
   // of a word in the text, never the middle of one ("ai" finds AI, not "Mail" or "Tailwind"). A whole word in
   // the title ranks first, then a whole topic, language, tag or program, then the description.
-  const rank = (g: (typeof guides)[number], w: string) => {
+  const rank = (g: (typeof guides)[number], w: string): number => {
     if (g.titleWords.includes(w)) return 0;
     if (g.titleWords.some((x) => x.startsWith(w))) return 1;
     if (g.metaWords.includes(w)) return 2;
