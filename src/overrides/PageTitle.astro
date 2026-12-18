@@ -204,7 +204,7 @@ const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumb
   .facts { display: flex; flex-wrap: wrap; align-items: center; flex: 1; min-width: 0; margin: 0; padding: 0; list-style: none; font-size: 0.925rem; color: var(--g-muted); }
   .facts li { margin: 0; }
   /* The dot follows a fact rather than leading the next one, so a wrapped line never starts with a dot */
-  .facts li:not(:last-child)::after { content: '·'; margin: 0 0.5em; }
+  .guide-head .facts li:not(:last-child)::after { content: '·'; margin: 0 0.5em; }
   .edit {
     display: inline-flex; align-items: center; gap: 0.35rem; margin-left: auto; padding: 0.3rem 0.5rem;
     border-radius: 0.5rem; font-size: 0.875rem; font-weight: 600;
