@@ -25,7 +25,10 @@ export const GET: APIRoute = async ({ site }) => {
       time: g.time ?? null,
       // 9999 is the sort sentinel for a guide with no usable time; the feed says null instead.
       minutes: g.minutes < 9999 ? g.minutes : null,
+      // The program's slug (see /api/programs.json) and its display name.
+      ysws: g.ysws ?? null,
       program: g.yswsName ?? null,
+      tags: g.tags,
       lastChecked: g.lastChecked ?? null,
       outdated: g.outdated,
       thumbnail: absolute(g.thumbnail),

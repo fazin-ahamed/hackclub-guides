@@ -17,6 +17,7 @@ export const guideFields = z.object({
   ysws: z.string().optional(), // slug of a page in src/content/docs/ysws
   topics: z.array(z.string()).default([]),
   languages: z.array(z.string()).default([]),
+  tags: z.array(z.string()).default([]), // extra words a guide is found by, like ["version control", "pcb"]; shown as chips
   difficulty: z.enum(['beginner', 'intermediate', 'advanced']).optional(),
   time: z.string().optional(), // "1 hour", "2-3 hours"
   last_checked: z.coerce.date().optional(),
@@ -26,6 +27,8 @@ export const guideFields = z.object({
   slides: z.string().url().optional(), // a jam's slide deck (Figma), shown above the guide
   video: z.string().url().optional(), // a walkthrough video, shown above the guide
   imported: z.boolean().optional(), // made by scripts/import-guides.mjs, which may rewrite it
+  // Set to false on guides that are not a build (reference, tips, process, links): hides the "You built it!" card.
+  finish: z.boolean().optional(),
   // Up to 3 guide slugs (like first-website) for "What to build next". Left out, the site picks them.
   // (Not `next`: Starlight already uses that for its previous/next links.)
   build_next: z.array(z.string()).max(3).optional(),

@@ -71,7 +71,8 @@ starlight-theme-select :is(.sl-theme-icon-dark, .sl-theme-icon-light, .sl-theme-
 summary > svg.caret { transition: transform var(--m-base) var(--m-ease); }
 
 /* ---------- Links and buttons in the sidebar ---------- */
-nav.sidebar a { transition: background-color var(--m-fast) var(--m-ease), color var(--m-fast) var(--m-ease); }
+nav.sidebar :is(ul a, summary),
+starlight-toc a { transition: background-color var(--m-fast) var(--m-ease), color var(--m-fast) var(--m-ease); }
 nav.sidebar a[data-status]::before,
 nav.sidebar a[data-program]::after { transition: transform var(--m-base) var(--m-spring), filter var(--m-base) ease, opacity var(--m-base) ease; }
 nav.sidebar a[data-status]:hover::before { transform: scale(1.08) rotate(-4deg); }

@@ -5,6 +5,7 @@
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 import { authorsOf, getPrograms, whatNext } from '../lib/guides';
 import Icon from '../components/Icon.astro';
+import PrevNext from '../components/PrevNext.astro';
 import { embed } from '../lib/embeds';
 
 const { entry, editUrl } = Astro.locals.starlightRoute;
@@ -49,7 +50,7 @@ const levelName = (l?: string) => (l ? l[0].toUpperCase() + l.slice(1) : '');
           <video src={videoFile} controls preload="none" playsinline />
         </div>
       )}
-      <p class="media-line">
+      <p class="media-line" data-pagefind-ignore>
         <Icon kind="layered" name={yt || videoFile ? 'clapperboard' : 'presentation'} size={22} />
         <span>
           {yt || videoFile ? 'Prefer watching? The video walks through the same steps.' : 'This guide was first run as a live workshop.'}
@@ -67,7 +68,7 @@ const levelName = (l?: string) => (l ? l[0].toUpperCase() + l.slice(1) : '');
 <Default><Fragment set:html={body} /></Default>
 {
   isGuide && (
-    <section class="credits not-content" aria-labelledby="credits-title">
+    <section class="credits not-content" aria-labelledby="credits-title" data-pagefind-ignore>
       <h2 id="credits-title">Credits</h2>
       <dl>
         <div>
@@ -151,8 +152,8 @@ const levelName = (l?: string) => (l ? l[0].toUpperCase() + l.slice(1) : '');
   )
 }
 {
-  isGuide && (
-    <aside class="finish not-content" aria-label="You finished the guide">
+  isGuide && d.finish !== false && (
+    <aside class="finish not-content" aria-label="You finished the guide" data-pagefind-ignore>
       <Icon kind="layered" name="party-popper" size={48} class="cheer" />
       <div class="say">
         <p class="big">You built it!</p>
@@ -181,9 +182,11 @@ const levelName = (l?: string) => (l ? l[0].toUpperCase() + l.slice(1) : '');
   )
 }
 
+{isGuide && <PrevNext slug={entry.id} />}
+
 {
   next.length > 0 && (
-    <section class="next not-content" aria-labelledby="next-title">
+    <section class="next not-content" aria-labelledby="next-title" data-pagefind-ignore>
       <h2 id="next-title">What to build next</h2>
       <ul>
         {next.map((g) => (
@@ -255,8 +258,8 @@ const levelName = (l?: string) => (l ? l[0].toUpperCase() + l.slice(1) : '');
     text-decoration: none; transition: transform 0.15s ease, border-color 0.15s ease;
   }
   .btn:hover { transform: translateY(-1px); border-color: var(--g-ink); }
-  .btn.primary { background: var(--hc-red); border-color: var(--hc-red); color: #fff; }
-  .btn.primary:hover { border-color: var(--hc-red); }
+  .btn.primary { background: var(--hc-red-button); border-color: var(--hc-red-button); color: #fff; }
+  .btn.primary:hover { border-color: var(--hc-red-button); }
   .btn :global(svg) { flex: none; width: 1.05rem; height: 1.05rem; margin-inline-start: -0.2rem; }
   .btn .plate { width: 1.25rem; height: 1.25rem; border-radius: 0.3rem; padding: 0.1rem; margin-inline-start: -0.35rem; }
 

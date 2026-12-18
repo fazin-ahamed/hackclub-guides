@@ -1,13 +1,25 @@
 ---
 // Starlight's sidebar with a search box on top, like Hack Club Orchard's docs.
-// Typing searches guide names only (not what's inside them) and swaps the sidebar for a short list
-// of the guides that match, each with its topic. The search at the top covers what's inside guides.
+// Typing searches each guide's title, description, topics, languages and tags (every word typed must match
+// somewhere, titles first) and swaps the sidebar for a list of the guides that match, each with its topic.
+// Typing a program's name also opens the YSWS programs group with just that program.
 // Press "/" anywhere to jump to it, Enter to open the first match, Escape to clear.
 // Each topic shows its first few guides (the sidebar puts the best place to start first) and a
-// "Show all" link that opens the full list with search on the home page. The rest stay in the page
-// for the search box.
+// "Show all" link that opens the full list on the home page. The rest stay in the page for the search box.
 import Default from '@astrojs/starlight/components/Sidebar.astro';
 import SiteTitle from './SiteTitle.astro';
+import { getGuides } from '../lib/guides';
+
+// How many guides each topic has: the same count the home page's topic tabs show.
+const guides = await getGuides();
+const topicCounts = Object.fromEntries(
+  [...new Set(guides.flatMap((g) => g.topics))].map((t) => [t, guides.filter((g) => g.topics.includes(t)).length]),
+);
+// What the search reads for each guide, keyed by its page path (without the trailing slash): title, description,
+// topics, languages, tags and program. The title comes from the content itself, not from the sidebar's link text.
+const searchByPath = Object.fromEntries(
+  guides.map((g) => [`/${g.slug}`, { title: g.title, desc: g.description, topics: g.topics, langs: g.languages, tags: g.tags, program: g.yswsName ?? '' }]),
+);
 ---
 
 <div class="panel-brand"><SiteTitle /></div>
@@ -27,9 +39,18 @@ import SiteTitle from './SiteTitle.astro';
 </div>
 <div class="results" id="sidebar-results" data-sidebar-results hidden aria-live="polite"></div>
 <div data-sidebar-list><Default /></div>
-<p class="no-match" data-sidebar-empty hidden>No guide has that in its name. The search at the top looks inside guides too.</p>
+<p class="no-match" data-sidebar-empty hidden>No guides match that. <a href="#" data-search-everywhere>Search inside every guide</a></p>
+
+<script is:inline type="application/json" id="sidebar-data" set:html={JSON.stringify({ topicCounts, searchByPath })} />
 
 <script>
+  // define:vars would make this script inline, and an inline script is not compiled: the TypeScript below
+  // would be a syntax error in the browser and the whole sidebar script (search included) would stop. So the
+  // data comes from the JSON above instead.
+  const { topicCounts, searchByPath } = JSON.parse(document.getElementById('sidebar-data')!.textContent!) as {
+    topicCounts: Record<string, number>;
+    searchByPath: Record<string, { title: string; desc: string; topics: string[]; langs: string[]; tags: string[]; program: string }>;
+  };
   // Starlight matches the current page by path only, so a filtered link such as
   // "Beginner guides" (/?level=beginner&sort=short) never lights up. Match path + query here.
   const markCurrent = () => {
@@ -57,13 +78,28 @@ import SiteTitle from './SiteTitle.astro';
   window.addEventListener('guides:urlchange', markCurrent);
   window.addEventListener('popstate', markCurrent);
 
-  // Keep each topic short: the first few guides, the page you're on, and a link to the rest.
+  // The groups around an element, outermost first: the section ("Topics"), the topic, then any sub-group.
+  const groupsAround = (el: Element) => {
+    const chain: HTMLDetailsElement[] = [];
+    for (let d = el.closest('details'); d; d = d.parentElement?.closest('details') ?? null) chain.unshift(d);
+    return chain;
+  };
+  // A group's own name, without the grey topic tag beside a sub-group ("C++", not "C++ Hardware").
+  const nameOf = (d: Element) => d.querySelector(':scope > summary .group-label > .large')?.textContent?.trim() ?? '';
+
+  // Keep each list short: the first few guides, the page you're on, and a link to the rest.
   const SHORT = 5;
   for (const group of document.querySelectorAll<HTMLDetailsElement>('[data-sidebar-list] details')) {
     const items = [...group.querySelectorAll<HTMLLIElement>(':scope > ul > li')];
-    // Only topics of guides: not the group of topics, and not the list of programs.
+    // Only lists of guides: not the group of topics, and not the list of programs.
     if (items.length <= SHORT + 1 || items.some((li) => li.querySelector('details') || !li.querySelector('a[href*="/guides/"]'))) continue;
-    const topic = group.querySelector(':scope > summary')?.textContent?.trim() ?? '';
+    // The link opens the topic on the home page, also from inside a sub-group ("Hardware > Other > PCB design"
+    // opens the Hardware guides), since the home page filters by topic, not by sidebar sub-group.
+    const chain = groupsAround(group);
+    const topicGroup = chain[1] ?? chain[0];
+    const topic = nameOf(topicGroup);
+    // The home page's count for this topic (every guide that carries it), so the number matches the tab.
+    const count = topicCounts[topic] ?? topicGroup.querySelectorAll('a[href*="/guides/"]').length;
     items.forEach((li, i) => {
       if (i < SHORT || li.querySelector('[aria-current="page"]')) return;
       li.hidden = true;
@@ -72,8 +108,8 @@ import SiteTitle from './SiteTitle.astro';
     const more = document.createElement('li');
     more.className = 'show-all';
     const a = document.createElement('a');
-    a.href = `/?topic=${encodeURIComponent(topic)}&focus=search#guides`;
-    a.textContent = `Show all ${items.length} ${topic} guides`;
+    a.href = `/?topic=${encodeURIComponent(topic)}#guides`;
+    a.textContent = `Show all ${count} ${topic} guides`;
     more.append(a);
     group.querySelector(':scope > ul')!.append(more);
   }
@@ -83,32 +119,110 @@ import SiteTitle from './SiteTitle.astro';
   const results = document.querySelector<HTMLElement>('[data-sidebar-results]');
   const empty = document.querySelector<HTMLElement>('[data-sidebar-empty]');
 
-  // Every guide in the sidebar, read once: its link, its name and its topic.
+  // Plain lower case for matching: no accents, odd spaces turned into plain ones ("Handwriting\u00a0Recognition").
+  const fold = (s: string) => s.normalize('NFKD').replace(/\p{M}/gu, '').replace(/[\s\u00a0]+/g, ' ').toLowerCase().trim();
+  const wordsOf = (s: string) => fold(s).split(/[^\p{L}\p{N}+#]+/u).filter(Boolean);
+
+  // Every guide in the sidebar, read once: its link, what the search reads, and its topic.
   const guides = list
-    ? [...list.querySelectorAll<HTMLAnchorElement>('a[href*="/guides/"]')].map((a) => ({
-        a,
-        name: a.textContent!.trim().toLowerCase(),
-        // The groups above the guide, minus the section heading ("Topics"): "Web", or "Web · JavaScript"
-        // for a guide inside a language sub-group. A guide in a flat section keeps that section's name.
-        topic: (() => {
-          const names: string[] = [];
-          for (let d = a.closest('details'); d; d = d.parentElement?.closest('details') ?? null) {
-            names.unshift(d.querySelector(':scope > summary')?.textContent?.trim() ?? '');
-          }
-          return (names.length > 1 ? names.slice(1) : names).join(' · ');
-        })(),
-      }))
+    ? [...list.querySelectorAll<HTMLAnchorElement>('a[href*="/guides/"]')].map((a) => {
+        const m = searchByPath[new URL(a.href).pathname.replace(/\/$/, '')];
+        const title = m?.title ?? a.textContent!;
+        const meta = m ? [...m.topics, ...m.langs, ...m.tags, m.program] : [];
+        return {
+          a,
+          title,
+          program: m?.program ?? '',
+          titleText: fold(title),
+          titleWords: wordsOf(title),
+          metaText: fold(meta.join(' ')),
+          metaWords: wordsOf(meta.join(' ')),
+          descText: fold(m?.desc ?? ''),
+          descWords: wordsOf(m?.desc ?? ''),
+          // The groups above the guide, minus the section heading ("Topics"): "Web", or "Web · JavaScript"
+          // for a guide inside a language sub-group. A guide in a flat section keeps that section's name.
+          topic: (() => {
+            const names = groupsAround(a).map(nameOf);
+            return (names.length > 1 ? names.slice(1) : names).join(' · ');
+          })(),
+        };
+      })
     : [];
 
+  // How well one typed word matches a guide, lower is better, or -1 for no match. A word matches only the start
+  // of a word in the text, never the middle of one ("ai" finds AI, not "Mail" or "Tailwind"). A whole word in
+  // the title ranks first, then a whole topic, language, tag or program, then the description.
+  const rank = (g: (typeof guides)[number], w: string): number => {
+    if (g.titleWords.includes(w)) return 0;
+    if (g.titleWords.some((x) => x.startsWith(w))) return 1;
+    if (g.metaWords.includes(w)) return 2;
+    if (g.metaWords.some((x) => x.startsWith(w))) return 3;
+    if (g.descWords.includes(w)) return 5;
+    if (g.descWords.some((x) => x.startsWith(w))) return 6;
+    return -1;
+  };
+
+  // Open the header search (Pagefind) with the sidebar's query already typed in.
+  const openSearch = (q: string) => {
+    document.querySelector<HTMLButtonElement>('button[data-open-modal]')?.click();
+    requestAnimationFrame(() => {
+      const box = document.querySelector<HTMLInputElement>('#starlight__search input');
+      if (!box) return;
+      box.value = q;
+      box.dispatchEvent(new Event('input'));
+      box.focus();
+    });
+  };
+
+  // Typing a program's name (or part of it) opens the YSWS programs group with just that program. Before the
+  // first keystroke the group's state is remembered, and clearing the box puts it back.
+  const programRows = list ? [...list.querySelectorAll<HTMLAnchorElement>('a[data-status]')].map((a) => a.closest('li')!) : [];
+  const programGroup = programRows[0]?.closest('details') ?? null;
+  let before: boolean | null = null;
+  const hiddenByProgram: HTMLElement[] = [];
+  const resetPrograms = () => {
+    if (before === null) return;
+    for (const li of programRows) li.hidden = false;
+    for (const el of hiddenByProgram) el.hidden = false;
+    hiddenByProgram.length = 0;
+    programGroup!.open = before;
+    before = null;
+  };
+  // Shows the matching program rows and returns whether any matched.
+  const showPrograms = (q: string) => {
+    const matches = programGroup ? programRows.filter((li) => li.textContent!.trim().toLowerCase().includes(q)) : [];
+    if (!matches.length) { resetPrograms(); return false; }
+    before ??= programGroup!.open;
+    for (const li of programRows) li.hidden = !matches.includes(li);
+    programGroup!.open = true;
+    // Keep only the programs group in the list: hide its siblings at every level above it.
+    for (const el of hiddenByProgram) el.hidden = false;
+    hiddenByProgram.length = 0;
+    for (let el: Element | null = programGroup!.closest('li'); el && list!.contains(el); el = el.parentElement?.closest('li') ?? null) {
+      for (const sib of el.parentElement!.children) if (sib !== el && sib instanceof HTMLElement && !sib.hidden) { sib.hidden = true; hiddenByProgram.push(sib); }
+    }
+    return true;
+  };
+
+  const MAX_HITS = 60;
   const show = (q: string) => {
-    // Every word typed has to be in the name, in any order: "pcb macro" finds "Design a macropad PCB".
-    const words = q.split(/\s+/).filter(Boolean);
-    const hits = guides.filter((g) => words.every((w) => g.name.includes(w)));
+    // Every word typed has to match somewhere in the guide, in any order ("pcb design" finds "Design a macropad
+    // PCB"). Best matches first: title, then topic and tags, then the description; ties go A to Z.
+    const query = wordsOf(q);
+    const all = query.length
+      ? guides
+          .map((g) => ({ g, ranks: query.map((w) => rank(g, w)) }))
+          .filter((x) => x.ranks.every((r) => r >= 0))
+          .map((x) => ({ g: x.g, score: x.ranks.reduce((n, r) => n + r, 0) }))
+          .sort((a, b) => a.score - b.score || a.g.title.localeCompare(b.g.title))
+          .map((x) => x.g)
+      : [];
+    const hits = all.slice(0, MAX_HITS);
     results!.replaceChildren();
     if (hits.length) {
       const label = document.createElement('p');
       label.className = 'label';
-      label.textContent = hits.length === 1 ? '1 guide' : `${hits.length} guides`;
+      label.textContent = all.length === 1 ? '1 guide' : all.length > hits.length ? `${all.length} guides, showing the first ${hits.length}` : `${all.length} guides`;
       const ul = document.createElement('ul');
       for (const g of hits) {
         const a = g.a.cloneNode(true) as HTMLAnchorElement;
@@ -116,23 +230,31 @@ import SiteTitle from './SiteTitle.astro';
         a.classList.add('hit');
         const where = document.createElement('span');
         where.className = 'where';
-        where.textContent = g.topic;
-        a.append(where);
+        where.textContent = [g.topic, g.program].filter(Boolean).join(' · ');
+        a.replaceChildren(Object.assign(document.createElement('span'), { className: 'name', textContent: g.title }), where);
         const li = document.createElement('li');
         li.append(a);
         ul.append(li);
       }
+      label.id = 'sidebar-results-label';
+      ul.setAttribute('aria-labelledby', label.id);
       results!.append(label, ul);
     }
+    const program = showPrograms(q);
     results!.hidden = !hits.length;
-    list!.hidden = true;
-    empty!.hidden = !!hits.length;
+    list!.hidden = !program;
+    empty!.hidden = !!hits.length || program;
   };
 
   if (input && list && results && empty) {
+    document.querySelector<HTMLAnchorElement>('[data-search-everywhere]')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      openSearch(input.value.trim());
+    });
     input.addEventListener('input', () => {
       const q = input.value.trim().toLowerCase();
       if (q) return show(q);
+      resetPrograms();
       results.hidden = true;
       list.hidden = false;
       empty.hidden = true;
@@ -158,6 +280,8 @@ import SiteTitle from './SiteTitle.astro';
         input.blur();
       }
     });
+    // A browser may restore the text after a reload or Back: filter by it so the box and the list agree.
+    if (input.value.trim()) input.dispatchEvent(new Event('input'));
   }
 </script>
 
@@ -168,26 +292,35 @@ import SiteTitle from './SiteTitle.astro';
     .panel-brand { display: block; padding: 0.375rem 0.25rem 1.125rem; }
   }
   /* "Show all" under each topic: quieter than a guide, with an arrow that moves on hover */
-  [data-sidebar-list] :global(li.show-all a) { display: flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.6rem; font-size: 0.8rem; font-weight: 700; color: var(--g-red-text, var(--hc-red)); text-decoration: none; border-radius: 0.5rem; }
+  [data-sidebar-list] :global(li.show-all a) { display: flex; align-items: center; gap: 0.35rem; padding-inline: var(--nav-pad, 0.625rem); font-size: 0.8125rem; font-weight: 700; color: var(--g-red-text, var(--hc-red)); text-decoration: none; }
   [data-sidebar-list] :global(li.show-all a::after) { content: '\2192'; transition: translate var(--m-base, 200ms) var(--m-ease, ease); }
   [data-sidebar-list] :global(li.show-all a:hover) { background: var(--g-fill); }
   [data-sidebar-list] :global(li.show-all a:hover::after) { translate: 3px 0; }
-  .no-match { font-size: 0.85rem; color: var(--g-muted); padding: 0 0.6rem; }
+  .no-match { font-size: 0.85rem; line-height: 1.5; color: var(--g-muted); padding: 0.25rem var(--nav-pad, 0.625rem); }
+  .no-match a { color: var(--g-red-text); font-weight: 600; text-underline-offset: 0.2em; }
   /* On a phone the header's search already covers guides, so the menu's own search box goes. */
   @media (max-width: 49.99rem) {
     .filter, .results, .no-match { display: none; }
   }
   input::-webkit-search-cancel-button { display: none; }
 
-  /* Matches: each guide's name with its program icon, and its topic under it */
+  /* Matches: a count, then rows like the sidebar's own links, each with its topic and program in small grey text */
   .results { margin: 0 0 1rem; }
-  .results :global(.label) { margin: 0 0 0.35rem; padding: 0 0.6rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--g-muted); }
+  .results :global(.label) { margin: 0 0 0.35rem; padding: 0 var(--nav-pad, 0.625rem); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--g-muted); }
   .results :global(ul) { list-style: none; margin: 0; padding: 0; }
   .results :global(li) { margin: 0; }
-  .results :global(a.hit) { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.5rem; padding: 0.4rem 0.6rem; border-radius: 0.6rem; font-size: 0.9rem; font-weight: 600; line-height: 1.3; text-decoration: none; color: var(--g-ink); }
-  .results :global(a:hover), .results :global(a:focus-visible) { background: var(--g-fill); outline: none; }
-  .results :global(.where) { flex-basis: 100%; order: 3; font-size: 0.75rem; font-weight: 600; color: var(--g-muted); }
+  .results :global(a.hit) { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; text-align: start; gap: 0.05rem; min-height: var(--nav-row, 2rem); padding: 0.3125rem var(--nav-pad, 0.625rem); border-radius: var(--hc-radius-sm, 0.5rem); font-size: var(--nav-text, 0.9rem); font-weight: 500; line-height: 1.35; text-decoration: none; color: var(--g-soft); }
+  .results :global(a.hit:hover) { background: var(--g-fill); color: var(--g-ink); }
+  .results :global(a.hit:focus-visible) { outline: 2px solid var(--hc-red); outline-offset: -2px; background: var(--g-fill); color: var(--g-ink); }
+  .results :global(a.hit::after) { display: none; }
+  .results :global(.where) { font-size: 0.75rem; font-weight: 400; line-height: 1.3; color: var(--g-muted); }
   .filter { position: relative; margin-bottom: 1rem; }
+  /* Wide screens: the box stays at the top while the list scrolls under it, so "/" never jumps you away. */
+  @media (min-width: 50rem) {
+    .filter { position: sticky; top: 0; z-index: 2; margin: -0.5rem 0 0.75rem; padding-block: 0.5rem; background: var(--g-canvas); }
+    /* Rows fade out under the box instead of being cut off at its edge. */
+    .filter::after { content: ''; position: absolute; inset-inline: 0; top: 100%; height: 0.75rem; background: linear-gradient(var(--g-canvas), transparent); pointer-events: none; }
+  }
   input {
     width: 100%;
     padding: 0.5rem 2.25rem 0.5rem 0.9rem;

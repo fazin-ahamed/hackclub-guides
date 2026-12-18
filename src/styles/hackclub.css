@@ -12,6 +12,8 @@
  */
 
 :root {
+  /* Background for buttons with white text: #ec3750 gives 4.02:1, this gives 4.95:1 (WCAG AA needs 4.5:1) */
+  --hc-red-button: #d42c45;
   --sl-font: var(--hc-font-sans);
   --sl-font-mono: var(--hc-font-mono);
   --sl-text-h1: clamp(2rem, 4.5vw, 2.75rem);
@@ -26,6 +28,11 @@
   --g-ink: var(--hc-cream);
   --g-soft: rgba(255, 246, 235, 0.78);
   --g-muted: rgba(255, 246, 235, 0.6);
+  /* Small grey text that has to stay readable on a hover fill too (6.1:1 there, 6.6:1 on the page) */
+  --g-label: rgba(255, 246, 235, 0.6);
+  /* The thin line beside nested lists in the sidebar and "On this page" */
+  --g-guide: rgba(255, 246, 235, 0.13);
+  --g-guide-strong: rgba(255, 246, 235, 0.3);
   --g-rule: rgba(255, 246, 235, 0.08);
   --g-rule-strong: rgba(255, 246, 235, 0.16);
   --g-fill: rgba(255, 246, 235, 0.06);
@@ -62,6 +69,9 @@
   --g-ink: var(--hc-ink);
   --g-soft: rgba(23, 23, 29, 0.78);
   --g-muted: rgba(23, 23, 29, 0.6);
+  --g-label: rgba(23, 23, 29, 0.65); /* 5.5:1 on white, 5.3:1 on a hover fill */
+  --g-guide: rgba(23, 23, 29, 0.12);
+  --g-guide-strong: rgba(23, 23, 29, 0.3);
   --g-rule: rgba(23, 23, 29, 0.09);
   --g-rule-strong: rgba(23, 23, 29, 0.16);
   --g-fill: rgba(23, 23, 29, 0.05);
@@ -153,33 +163,90 @@ site-search dialog { border: 0; border-radius: var(--hc-radius-card); }
 :root:not([data-has-sidebar]) .content-panel + .content-panel,
 :root:has(.hero) .content-panel + .content-panel { padding-top: 0; }
 
-/* Sidebar */
+/* Sidebar
+   Three kinds of row, told apart by type rather than by boxes:
+     section   START HERE, TOPICS, YSWS PROGRAMS: small grey capitals, with the space above doing the separating
+     group     a topic (ink, semibold) or a sub-group inside one (softer, semibold), each with a quiet chevron
+     link      a guide or a page (regular, soft grey until hovered)
+   Every row is the same height and has the same inline padding, so all labels at one depth start on one line.
+   A section's own list sits flush under its heading. Each list inside a group steps in by --nav-step and gets a
+   thin guide line under the first letter of its parent; the line starts below the parent and stops inside the
+   last child, and the branch that holds the page you're on is drawn a little stronger. */
+nav.sidebar {
+  --nav-pad: 0.625rem;   /* inline padding of every row */
+  --nav-step: 0.875rem;  /* how far each nested level steps in */
+  --nav-row: 2rem;       /* row height */
+  --nav-text: 0.875rem;  /* links and sub-groups */
+  --nav-topic: 0.925rem; /* topics */
+}
+@media (max-width: 49.99rem) {
+  /* The phone menu: bigger text and taller rows for thumbs */
+  nav.sidebar { --nav-row: 2.5rem; --nav-text: 1rem; --nav-topic: 1.0625rem; --nav-step: 1rem; }
+}
 .sidebar-pane { background: var(--g-canvas); scrollbar-width: thin; }
 .sidebar-content { padding: 0.875rem 0.75rem 1.5rem; }
-nav.sidebar ul.top-level > li > details > summary .group-label span,
-nav.sidebar ul.top-level > li > .group-label .large {
+nav.sidebar ul.top-level > li + li { margin-top: 1.5rem; }
+nav.sidebar ul ul > li + li { margin-top: 0.125rem; }
+
+/* Rows */
+nav.sidebar :is(ul a, summary) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--nav-row);
+  padding: 0.3125rem var(--nav-pad);
+  border-radius: var(--hc-radius-sm);
+  line-height: 1.35;
+  text-decoration: none;
+}
+nav.sidebar ul a { color: var(--g-soft); font-size: var(--nav-text); font-weight: 400; }
+/* Links outside the lists (the logo, and the GitHub and Slack links at the foot of the phone menu) keep their old look. */
+nav.sidebar a:not(ul a) { border-radius: var(--hc-radius-sm); padding: 0.3rem 0.6rem; color: var(--g-soft); font-size: 0.925rem; }
+nav.sidebar a:not(ul a):hover { background: var(--g-fill); color: var(--g-ink); }
+nav.sidebar ul a > span:first-child { flex: 1 1 auto; min-width: 0; }
+nav.sidebar :is(ul a, summary):hover { background: var(--g-fill); color: var(--g-ink); }
+nav.sidebar :is(ul a, summary):focus-visible { outline: 2px solid var(--hc-red); outline-offset: -2px; }
+nav.sidebar summary .group-label { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.4rem; min-width: 0; }
+nav.sidebar summary .group-label > * { margin: 0; }
+nav.sidebar summary svg.caret { width: 1rem; height: 1rem; margin-inline-start: auto; color: var(--g-label); }
+nav.sidebar summary:hover svg.caret { color: var(--g-ink); }
+
+/* Section headings */
+nav.sidebar ul.top-level > li > details > summary { min-height: 1.75rem; }
+nav.sidebar ul.top-level > li > details > summary .large {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--g-muted);
+  color: var(--g-label);
 }
-nav.sidebar ul ul summary .group-label span { font-size: 0.9rem; font-weight: 700; color: var(--g-ink); }
-nav.sidebar ul.top-level > li + li { margin-top: 1.25rem; }
-nav.sidebar summary { padding-block: 0.2rem; }
-nav.sidebar a {
-  border-radius: var(--hc-radius-sm);
-  padding: 0.3rem 0.6rem;
-  color: var(--g-soft);
-  font-size: 0.925rem;
+nav.sidebar ul.top-level > li > details > summary:hover .large { color: var(--g-ink); }
+/* Topics, then sub-groups and categories inside them */
+nav.sidebar ul ul summary .large { font-size: var(--nav-topic); font-weight: 600; color: var(--g-ink); }
+nav.sidebar ul ul ul summary .large { font-size: var(--nav-text); color: var(--g-soft); }
+nav.sidebar ul ul ul summary:hover .large { color: var(--g-ink); }
+
+/* A sub-group's topic, as small grey text beside its name: "C++ Hardware", "JavaScript Web".
+   Starlight draws it as a badge; here it is plain text, so it reads as a note rather than a button. */
+nav.sidebar .sl-badge.topic-tag {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: inherit;
+  letter-spacing: 0.01em;
+  color: var(--g-label);
+  overflow-wrap: normal;
 }
-nav.sidebar .large { font-size: 0.925rem; }
-nav.sidebar a:hover { background: var(--g-fill); color: var(--g-ink); }
+
+/* The page you're on: Hack Club red, and a short red mark on the guide line beside it */
 nav.sidebar a[aria-current='page'],
 nav.sidebar a[aria-current='page']:hover {
   background: color-mix(in srgb, var(--hc-red) 12%, transparent);
   color: var(--g-red-text);
-  font-weight: 700;
+  font-weight: 600;
 }
 /* Program status. No dots: a program that is running shows Hack Club red's on-air mark at the end of its line,
    one that is coming soon an hourglass, and one that has ended fades back (grey icon, quieter name). */
@@ -213,7 +280,7 @@ nav.sidebar a:is([data-status='running'], [data-status='upcoming'])::after {
 }
 nav.sidebar a[data-status='running']::after { --ki: url('/icons/kubai/live.svg'); background: var(--hc-red); }
 nav.sidebar a[data-status='upcoming']::after { --ki: url('/icons/kubai/upcoming.svg'); background: color-mix(in srgb, var(--hc-orange) 85%, var(--g-ink)); }
-nav.sidebar a[data-status='ended']:not([aria-current='page']) { color: var(--g-muted); }
+nav.sidebar a[data-status='ended']:not([aria-current='page'], :hover) { color: var(--g-label); }
 nav.sidebar a[data-status='ended']:not([aria-current='page'], :hover, :focus-visible)::before { filter: grayscale(1); opacity: 0.55; }
 /* A guide made for a program carries that program's icon at the end of its line. */
 nav.sidebar a[data-program] { display: flex; align-items: center; gap: 0.5rem; }
@@ -226,17 +293,102 @@ nav.sidebar a[data-program][data-icon]::after {
   border-radius: 0.3rem;
   background: var(--icon) center / 85% no-repeat, var(--plate);
 }
-nav.sidebar ul ul li { border-inline-start: 0 !important; margin-inline-start: 0 !important; padding-inline-start: 0 !important; }
-nav.sidebar ul ul a { padding-inline-start: 0.6rem; }
-nav.sidebar ul ul ul a { padding-inline-start: 0.9rem; }
+/* Nesting. Starlight draws a border on every nested item; that goes, and each nested list draws one line instead. */
+nav.sidebar ul ul li { border-inline-start: 0; margin-inline-start: 0; padding-inline-start: 0; }
+/* A section's own list (the topics, the programs) sits flush under its heading, with no line. */
+nav.sidebar ul.top-level > li > details > ul { margin: 0.125rem 0 0; padding: 0; }
+/* Every list inside a group steps in by one --nav-step... */
+nav.sidebar ul ul ul {
+  position: relative;
+  margin: 0.125rem 0 0.25rem;
+  padding: 0 0 0 var(--nav-step);
+}
+/* ...with a guide line right under the first letter of its parent's name, from just below the parent's row
+   to the middle of its own last row, so it never trails past the last child. */
+nav.sidebar ul ul ul::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(var(--nav-pad) - 0.5px);
+  inset-block: 0 calc(var(--nav-row) / 2 - 0.5rem);
+  width: 1px;
+  border-radius: 1px;
+  background: var(--g-guide);
+  transition: background-color var(--m-base, 200ms) var(--m-ease, ease);
+}
+/* The branch that leads to the page you're on is drawn a little stronger, so you can trace where you are. */
+nav.sidebar details:has(a[aria-current='page']) > ul::before { background: var(--g-guide-strong); }
+/* The page you're on gets a short red mark on its line. */
+nav.sidebar ul ul ul > li:has(> a[aria-current='page']) { position: relative; }
+nav.sidebar ul ul ul > li:has(> a[aria-current='page'])::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(var(--nav-pad) - var(--nav-step) - 1px);
+  inset-block: 0.375rem;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--hc-red);
+}
+@media (forced-colors: active) {
+  nav.sidebar ul ul ul::before { background: CanvasText; }
+  nav.sidebar ul ul ul > li:has(> a[aria-current='page'])::before { background: Highlight; }
+}
 .right-sidebar { border-inline-start: 0; }
-.right-sidebar-panel { padding-top: 1.5rem; }
+.right-sidebar-panel { padding-top: 1.5rem; padding-inline-start: 1.75rem; }
 
-/* On this page */
-starlight-toc h2 { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--g-muted); }
-starlight-toc a { color: var(--g-muted); font-size: 0.875rem; }
-starlight-toc a:hover { color: var(--g-ink); }
-starlight-toc a[aria-current='true'] { color: var(--g-red-text); font-weight: 600; }
+/* On this page: the same rows and guide lines as the sidebar, a size smaller.
+   Starlight indents each heading with padding (1rem per level); here every nested list steps in by --toc-step
+   instead and draws a guide line under its parent heading's first letter. */
+starlight-toc {
+  --toc-pad: 0.5rem;
+  --toc-step: 0.875rem;
+}
+starlight-toc h2 { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--g-label); }
+starlight-toc nav > ul { margin-inline-start: calc(var(--toc-pad) * -1); }
+starlight-toc li + li,
+starlight-toc ul ul { margin-top: 0.0625rem; }
+starlight-toc a {
+  display: block;
+  padding: 0.3rem var(--toc-pad);
+  border-radius: var(--hc-radius-sm);
+  color: var(--g-label);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  text-decoration: none;
+  text-wrap: pretty;
+}
+starlight-toc a:hover { background: var(--g-fill); color: var(--g-ink); }
+starlight-toc a:focus-visible { outline: 2px solid var(--hc-red); outline-offset: -2px; }
+starlight-toc ul ul { position: relative; padding-inline-start: var(--toc-step); }
+starlight-toc ul ul::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(var(--toc-pad) - 0.5px);
+  /* stops just short of the last heading's bottom, so even a single nested heading gets a proper line */
+  inset-block: 0.0625rem 0.375rem;
+  width: 1px;
+  border-radius: 1px;
+  background: var(--g-guide);
+}
+starlight-toc li:has(> a[aria-current='true']) > ul::before { background: var(--g-guide-strong); }
+starlight-toc a[aria-current='true'],
+starlight-toc a[aria-current='true']:hover {
+  position: relative;
+  background: color-mix(in srgb, var(--hc-red) 12%, transparent);
+  color: var(--g-red-text);
+  font-weight: 600;
+}
+starlight-toc ul ul a[aria-current='true']::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(var(--toc-pad) - var(--toc-step) - 1px);
+  inset-block: 0.3rem;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--hc-red);
+}
+@media (forced-colors: active) {
+  starlight-toc ul ul::before { background: CanvasText; }
+}
 
 /* Buttons: Hack Club's pills */
 .sl-link-button,
@@ -251,7 +403,7 @@ starlight-toc a[aria-current='true'] { color: var(--g-red-text); font-weight: 60
 .sl-link-button:active,
 .action:active { transform: scale(0.97); }
 .sl-link-button.primary,
-.action.primary { background: var(--hc-red) !important; border: 0 !important; color: #fff !important; }
+.action.primary { background: var(--hc-red-button) !important; border: 0 !important; color: #fff !important; }
 .sl-link-button.secondary,
 .action.secondary { background: transparent !important; border: 1.5px solid var(--g-rule-strong) !important; color: var(--g-ink) !important; }
 .sl-link-button.secondary:hover,
@@ -265,7 +417,8 @@ starlight-toc a[aria-current='true'] { color: var(--g-red-text); font-weight: 60
   background: var(--g-sunken);
   font-size: 0.85em;
 }
-.sl-markdown-content table:not(:where(.not-content *)) { border-radius: var(--hc-radius-lg); overflow: hidden; }
+/* A wide table scrolls sideways inside its card instead of being cut off on a phone. */
+.sl-markdown-content table:not(:where(.not-content *)) { display: block; max-width: 100%; overflow-x: auto; border-radius: var(--hc-radius-lg); }
 .sl-markdown-content :is(th, td):not(:where(.not-content *)) { border: 0; border-bottom: 1px solid var(--g-rule); }
 .sl-markdown-content th:not(:where(.not-content *)) { background: var(--g-sunken); font-weight: 700; }
 .starlight-aside { border: 0; border-inline-start: 3px solid var(--sl-color-asides-border, var(--hc-blue)); border-radius: 0 var(--hc-radius-lg) var(--hc-radius-lg) 0; }
@@ -554,13 +707,8 @@ h2[id], h3[id] { scroll-margin-top: 5rem; }
   background: var(--g-paper); font: 700 0.8em/1.4 var(--__sl-font-mono, monospace); color: var(--g-ink);
 }
 
-/* A thin red line along the top of the window that fills as you read the guide */
-@supports (animation-timeline: scroll()) {
-  :root:has(.guide-head) body::after {
-    content: ''; position: fixed; inset: 0 0 auto; z-index: 100; height: 3px;
-    background: linear-gradient(90deg, var(--hc-orange), var(--hc-red));
-    transform-origin: 0 50%; transform: scaleX(0);
-    animation: hcg-read linear both; animation-timeline: scroll(root block);
-  }
-  @keyframes hcg-read { to { transform: scaleX(1); } }
-}
+
+
+/* A YouTube video in a guide (src/lib/youtube-embed.mjs): 16:9, rounded like the other pictures in a guide */
+.yt-embed { position: relative; aspect-ratio: 16 / 9; margin: 1.5rem 0; border-radius: var(--hc-radius-lg); overflow: hidden; background: #000; }
+.yt-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
