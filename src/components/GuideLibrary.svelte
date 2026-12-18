@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { GuideCard, Program } from '../lib/guides';
   import Dropdown from './Dropdown.svelte';
+  import { coverArt } from '../lib/cover-art';
   import { colorFor, sortTopics } from '../lib/topics';
   // Kubai line icons (https://icons.kubai.design, MIT). They move when their row or card is hovered.
   import {
@@ -228,7 +229,7 @@
     <img class="pic" src={g.thumbnail} alt="" loading="lazy" />
   {:else}
     <!-- No picture yet: the topic's art on the same tile as the pictures. -->
-    <span class="pic ph" style="--c: {colorFor(g.topics[0] ?? '')}" style:background-image={artFor(g.topics[0] ?? '')} aria-hidden="true"></span>
+    <span class="pic ph" style="--c: {colorFor(g.topics[0] ?? '')}" style:background-image={coverArt(g.topics[0] ?? '', g.title)} aria-hidden="true"></span>
   {/if}
 {/snippet}
 

@@ -7,7 +7,7 @@ import { sortTopics } from './src/lib/topics.ts';
 
 // The sidebar is built from each page's front matter, so a new guide shows up under its
 // topic (and a new program under its status) without editing this file.
-/** @typedef {{ slug: string, title: string, topic: string, languages?: string, level?: string, status?: string, icon?: string, color?: string, ysws?: string }} Page */
+/** @typedef {{ slug: string, title: string, topic: string, description?: string, languages?: string, level?: string, status?: string, icon?: string, color?: string, ysws?: string }} Page */
 /** @param {string} dir @returns {Page[]} */
 const front = (dir) =>
   readdirSync(new URL(`./src/content/docs/${dir}/`, import.meta.url))
@@ -18,7 +18,7 @@ const front = (dir) =>
       const head = text.replace(/\r\n?/g, '\n').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
       /** @param {string} k */
       const field = (k) => head.match(new RegExp(`^\\s*${k}:\\s*(.+)$`, 'm'))?.[1].trim().replace(/^['"]|['"]$/g, '');
-      return { slug: `${dir}/${f.replace(/\.mdx?$/, '')}`, title: field('title') ?? f, topic: field('topics')?.replace(/^\[|\].*$/g, '').split(',')[0].replace(/^-\s*/, '').trim() || 'More', languages: field('languages'), level: field('difficulty'), status: field('status'), icon: field('icon'), color: field('color'), ysws: field('ysws') };
+      return { slug: `${dir}/${f.replace(/\.mdx?$/, '')}`, title: field('title') ?? f, topic: field('topics')?.replace(/^\[|\].*$/g, '').split(',')[0].replace(/^-\s*/, '').trim() || 'More', languages: field('languages'), description: field('description'), level: field('difficulty'), status: field('status'), icon: field('icon'), color: field('color'), ysws: field('ysws') };
     });
 /** @param {Page} a @param {Page} b */
 const byName = (a, b) => a.title.localeCompare(b.title);
@@ -54,6 +54,38 @@ const mainLanguage = (g) => {
 };
 /** @param {Page} g */
 const guideItem = (g) => ({ slug: g.slug, attrs: g.ysws && programOf[g.ysws] ? { ...iconAttrs(programOf[g.ysws]), 'data-program': g.ysws, title: `A ${programOf[g.ysws].title} guide` } : {} });
+// Inside a big language group, guides are sorted into closed categories by words in the title and description.
+// The first rule that matches wins, so the narrower rules come first. A guide that matches none goes under "More".
+const CATEGORY_AT = 15; // a group with more guides than this is split into categories
+const categories = [
+  ['Learn the basics', /\b(basics?|intro|introduction|getting started|starting|learn|functional programming|first)\b/i],
+  ['Apps and tools', /\b(app|todo|to-do|notes?|dashboard|weather|calculator|calendar|pomodoro|stopwatch|clock|timer|password|editor|ide|notepad|search|shortener|form|quotes?|generator|mockup|typing|journal|navbar|menu|website|site|login)\b/i],
+  ['Games and graphics', /\b(games?|p5|p5\.js|canvas|paint|draw|fractals?|patterns?|particles?|simulation|3d|animat\w*|snow ?globe|art|visuali[sz]\w*|thunder\w*|lofi|paper\.js|geometric|sketch|splatter|trees?|wheels?|pad)\b/i],
+  ['Music and sound', /\b(music|audio|sound|tone|synth|piano|speech|voice|drum|oscill\w*)\b/i],
+  ['Hacks and easter eggs', /\b(extensions?|chrome|konami|easter|rickroll|hack\w*|kahoot|bitcoin|bank|slack)\b/i],
+  ['Frameworks', /\b(react|next\.?js|vue|mean\.?js|styled|hooks?|components?|svelte|leaflet)\b/i],
+  ['Real-time and backend', /\b(firebase|chat|websockets?|sockets?|apis?|serverless|netlify|node|servers?|real-?time|collaborat\w*|database|json)\b/i],
+];
+/** @param {Page[]} list */
+const byCategory = (list) => {
+  /** @type {Map<string, Page[]>} */
+  const buckets = new Map(categories.map(([label]) => [label, []]));
+  const more = [];
+  for (const g of list) {
+    const text = `${g.title} ${g.description ?? ''}`;
+    const hit = categories.find(([, re]) => re.test(text));
+    (hit ? buckets.get(hit[0]) : more)?.push(g);
+  }
+  const groups = categories
+    .map(([label]) => label)
+    .filter((label) => buckets.get(label)?.length)
+    .map((label) => ({ label, collapsed: true, items: (buckets.get(label) ?? []).map(guideItem) }));
+  if (more.length) groups.push({ label: 'More', collapsed: true, items: more.map(guideItem) });
+  return groups;
+};
+/** @param {Page[]} xs */
+const itemsOrCategories = (xs) => (xs.length > CATEGORY_AT ? byCategory(xs) : xs.map(guideItem));
+
 /** @param {Page[]} list */
 const groupByLanguage = (list) => {
   /** @type {Record<string, Page[]>} */
@@ -61,8 +93,8 @@ const groupByLanguage = (list) => {
   for (const g of list) (byLang[mainLanguage(g)] ??= []).push(g);
   const big = Object.keys(byLang).filter((l) => l !== 'Other' && byLang[l].length >= MIN_LANGUAGE).sort((a, b) => byLang[b].length - byLang[a].length || a.localeCompare(b));
   const rest = Object.keys(byLang).filter((l) => !big.includes(l)).flatMap((l) => byLang[l]);
-  const groups = big.map((label) => ({ label, collapsed: true, items: byLang[label].map(guideItem) }));
-  if (rest.length) groups.push({ label: 'Other', collapsed: true, items: rest.map(guideItem) });
+  const groups = big.map((label) => ({ label, collapsed: true, items: itemsOrCategories(byLang[label]) }));
+  if (rest.length) groups.push({ label: 'Other', collapsed: true, items: itemsOrCategories(rest) });
   return groups;
 };
 // Topics in the same order as the tabs on the home page (src/lib/topics.ts), folded until you open one.

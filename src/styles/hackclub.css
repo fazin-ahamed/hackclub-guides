@@ -485,3 +485,11 @@ dialog.viewer.actual .viewer-stage img { max-width: none; max-height: none; curs
   .viewer-prev, .viewer-next { top: auto; bottom: calc(0.6rem + env(safe-area-inset-bottom)); translate: none; }
   .viewer-caption { padding-inline: 3.75rem; }
 }
+
+/* "On this page" links and other in-page links glide to their heading instead of jumping.
+   People who ask for reduced motion keep the instant jump. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+/* A heading lands below the sticky header, not under it. */
+h2[id], h3[id] { scroll-margin-top: 5rem; }
