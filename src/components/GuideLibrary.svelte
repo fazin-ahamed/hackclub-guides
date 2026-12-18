@@ -108,8 +108,8 @@
     const askedLength = p.get('time') ?? '';
     length = askedLength in lengths ? askedLength : '';
     const askedYsws = p.get('ysws') ?? '';
-    // Only a program that exists counts, as with level and time, so a mistyped link never shows an empty list.
-    if (!fixedYsws) ysws = programs.some((x) => x.slug === askedYsws) ? askedYsws : '';
+    // Only a program the Program list offers counts (one that has guides), so a link never shows an empty list.
+    if (!fixedYsws) ysws = programGroups.some((grp) => grp.items.some((x) => x.slug === askedYsws)) ? askedYsws : '';
     const askedSort = p.get('sort') ?? '';
     sort = ['az', 'easy', 'short', 'new'].includes(askedSort) ? askedSort : 'az';
   });
