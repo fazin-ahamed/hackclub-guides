@@ -7,8 +7,36 @@
 // Each topic shows its first few guides (the sidebar puts the best place to start first) and a
 // "Show all" link that opens the full list on the home page. The rest stay in the page for the search box.
 import Default from '@astrojs/starlight/components/Sidebar.astro';
+import type { StarlightRouteData } from '@astrojs/starlight/route-data';
 import SiteTitle from './SiteTitle.astro';
 import { getGuides } from '../lib/guides';
+import { writeNav } from '../lib/write-nav';
+
+// The "Write a guide" pages (src/content/docs/write) get their own sidebar, with no guide search.
+// Starlight draws whatever is in locals.starlightRoute.sidebar, so swap it for that page.
+const path = Astro.url.pathname.replace(/\/$/, '');
+const onWrite = path === '/write' || path.startsWith('/write/');
+if (onWrite) {
+  type Entry = StarlightRouteData['sidebar'][number];
+  Astro.locals.starlightRoute.sidebar = writeNav.map(
+    (group): Entry => ({
+      type: 'group',
+      label: group.label,
+      collapsed: false,
+      badge: undefined,
+      entries: group.items.map(
+        (item): Entry => ({
+          type: 'link',
+          label: item.label,
+          href: item.href,
+          isCurrent: item.href.replace(/\/$/, '') === path,
+          badge: undefined,
+          attrs: {},
+        }),
+      ),
+    }),
+  );
+}
 
 // How many guides each topic has: the same count the home page's topic tabs show.
 const guides = await getGuides();
@@ -24,22 +52,26 @@ const searchByPath = Object.fromEntries(
 
 <div class="panel-brand"><SiteTitle /></div>
 
-<div class="filter" role="search">
-  <input
-    type="search"
-    placeholder="Search guides"
-    aria-label="Search guides"
-    aria-controls="sidebar-results"
-    aria-keyshortcuts="/"
-    autocomplete="off"
-    spellcheck="false"
-    data-sidebar-filter
-  />
-  <kbd aria-hidden="true">/</kbd>
-</div>
-<div class="results" id="sidebar-results" data-sidebar-results hidden aria-live="polite"></div>
+{!onWrite && (
+  <div class="filter" role="search">
+    <input
+      type="search"
+      placeholder="Search guides"
+      aria-label="Search guides"
+      aria-controls="sidebar-results"
+      aria-keyshortcuts="/"
+      autocomplete="off"
+      spellcheck="false"
+      data-sidebar-filter
+    />
+    <kbd aria-hidden="true">/</kbd>
+  </div>
+)}
+{!onWrite && <div class="results" id="sidebar-results" data-sidebar-results hidden aria-live="polite"></div>}
 <div data-sidebar-list><Default /></div>
-<p class="no-match" data-sidebar-empty hidden>No guides match that. <a href="#" data-search-everywhere>Search inside every guide</a></p>
+{!onWrite && (
+  <p class="no-match" data-sidebar-empty hidden>No guides match that. <a href="#" data-search-everywhere>Search inside every guide</a></p>
+)}
 
 <script is:inline type="application/json" id="sidebar-data" set:html={JSON.stringify({ topicCounts, searchByPath })} />
 
@@ -177,24 +209,33 @@ const searchByPath = Object.fromEntries(
   // Typing a program's name (or part of it) opens the YSWS programs group with just that program. Before the
   // first keystroke the group's state is remembered, and clearing the box puts it back.
   const programRows = list ? [...list.querySelectorAll<HTMLAnchorElement>('a[data-status]')].map((a) => a.closest('li')!) : [];
-  const programGroup = programRows[0]?.closest('details') ?? null;
-  let before: boolean | null = null;
+  // The outer group (its label is the one in astro.config.mjs). Its running and ended subgroups sit inside it.
+  const programGroup =
+    [...(list?.querySelectorAll<HTMLDetailsElement>('details') ?? [])].find(
+      (d) => d.querySelector(':scope > summary')?.textContent?.trim() === 'YSWS programs',
+    ) ?? null;
+  let before: Map<HTMLDetailsElement, boolean> | null = null;
   const hiddenByProgram: HTMLElement[] = [];
   const resetPrograms = () => {
     if (before === null) return;
     for (const li of programRows) li.hidden = false;
     for (const el of hiddenByProgram) el.hidden = false;
     hiddenByProgram.length = 0;
-    programGroup!.open = before;
+    for (const [d, open] of before) d.open = open;
     before = null;
   };
   // Shows the matching program rows and returns whether any matched.
   const showPrograms = (q: string) => {
     const matches = programGroup ? programRows.filter((li) => li.textContent!.trim().toLowerCase().includes(q)) : [];
     if (!matches.length) { resetPrograms(); return false; }
-    before ??= programGroup!.open;
+    if (!before) {
+      before = new Map();
+      for (const d of [programGroup!, ...programGroup!.querySelectorAll<HTMLDetailsElement>('details')]) before.set(d, d.open);
+    }
     for (const li of programRows) li.hidden = !matches.includes(li);
-    programGroup!.open = true;
+    // Open every group between a matching program and the outer group (its ended group, say).
+    for (const li of matches)
+      for (let d = li.closest('details'); d && programGroup!.contains(d); d = d.parentElement?.closest('details') ?? null) d.open = true;
     // Keep only the programs group in the list: hide its siblings at every level above it.
     for (const el of hiddenByProgram) el.hidden = false;
     hiddenByProgram.length = 0;

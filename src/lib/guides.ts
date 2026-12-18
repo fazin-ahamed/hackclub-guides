@@ -9,6 +9,7 @@ export type Program = {
   icon?: string;
   logo?: string;
   color: string;
+  background?: string;
   submit?: string;
   help?: { channel: string; url: string };
   guides: number;
@@ -29,6 +30,7 @@ export function toProgram(d: CollectionEntry<'docs'>, guides = 0): Program {
     icon: p?.icon,
     logo: p?.logo,
     color: p?.color ?? plateFor(d.id),
+    background: p?.background,
     submit: p?.submit,
     help: p?.help && { channel: p.help.channel, url: `https://hackclub.slack.com/archives/${p.help.id}` },
     guides,

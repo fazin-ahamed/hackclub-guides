@@ -18,7 +18,7 @@ const front = (dir) =>
       const head = text.replace(/\r\n?/g, '\n').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
       /** @param {string} k */
       const field = (k) => head.match(new RegExp(`^\\s*${k}:\\s*(.+)$`, 'm'))?.[1].trim().replace(/^['"]|['"]$/g, '');
-      return { slug: `${dir}/${f.replace(/\.mdx?$/, '')}`, title: field('title') ?? f, topic: field('topics')?.replace(/^\[|\].*$/g, '').split(',')[0].replace(/^-\s*/, '').trim() || 'More', languages: field('languages'), description: field('description'), level: field('difficulty'), status: field('status'), icon: field('icon'), color: field('color'), ysws: field('ysws'), type: field('type') };
+      return { slug: `${dir}/${f.replace(/\.mdx?$/, '')}`, title: field('title') ?? f, topic: field('topics')?.replace(/^\[|\].*$/g, '').split(',')[0].replace(/^-\s*/, '').trim().replace(/^["']|["']$/g, '') || 'More', languages: field('languages'), description: field('description'), level: field('difficulty'), status: field('status'), icon: field('icon'), color: field('color'), ysws: field('ysws'), type: field('type') };
     });
 /** @param {Page} a @param {Page} b */
 const byName = (a, b) => a.title.localeCompare(b.title);
@@ -177,12 +177,19 @@ const topicGroups = sortTopics([...new Set(guides.map((g) => g.topic))]).map((to
     items: inTopic.length > SPLIT_AT ? groupByLanguage(inTopic, topic) : inTopic.map(guideItem),
   };
 });
-const programs = ysws
-  .sort((a, b) => (a.status === 'running' ? 0 : 1) - (b.status === 'running' ? 0 : 1) || byName(a, b))
-  .map((p) => ({
-    slug: p.slug,
-    attrs: { ...iconAttrs(p), 'data-status': p.status ?? 'ended', title: { running: 'Running now', upcoming: 'Coming soon' }[p.status ?? 'ended'] ?? 'Ended' },
-  }));
+const sortedPrograms = ysws.sort((a, b) => (a.status === 'running' ? 0 : 1) - (b.status === 'running' ? 0 : 1) || byName(a, b));
+/** @param {any} p */
+const programItem = (p) => ({
+  slug: p.slug,
+  attrs: { ...iconAttrs(p), 'data-status': p.status ?? 'ended', title: p.status === 'running' ? 'Running now' : p.status === 'upcoming' ? 'Coming soon' : 'Ended' },
+});
+// Running and upcoming programs open; ended ones (most of them) sit in a folded group below.
+const currentPrograms = sortedPrograms.filter((p) => p.status !== 'ended').map(programItem);
+const endedPrograms = sortedPrograms.filter((p) => p.status === 'ended').map(programItem);
+const programs = [
+  ...(currentPrograms.length ? [{ label: 'Running and coming soon', collapsed: false, items: currentPrograms }] : []),
+  ...(endedPrograms.length ? [{ label: 'Ended', collapsed: true, items: endedPrograms }] : []),
+];
 
 // No domain yet: set SITE_URL in the hosting provider (Vercel or GitHub Pages).
 // When HQ points guides.hackclub.com here, only this line changes.
@@ -190,11 +197,13 @@ const site = process.env.SITE_URL ?? 'https://hackclub-guides.vercel.app';
 
 export default defineConfig({
   site,
+  // The old contribute page moved to /write/ (its own sidebar).
+  redirects: { '/contribute': '/write/' },
   integrations: [
     starlight({
       title: 'Hack Club Guides',
       description: 'Every Hack Club guide, workshop, jam and YSWS guide in one place.',
-      favicon: '/favicon.svg',
+      favicon: '/favicon.png',
       // No Previous/Next links: they follow sidebar order, and guides end with "What to build next" instead.
       pagination: false,
       social: [
@@ -236,7 +245,7 @@ export default defineConfig({
         { label: 'Topics', items: topicGroups },
         { label: 'GitHub', collapsed: true, items: githubItems },
         { label: 'YSWS programs', collapsed: true, items: programs },
-        { label: 'Help out', items: [{ label: 'Write a guide', slug: 'contribute' }, { label: 'JSON API', slug: 'api' }] },
+        { label: 'Help out', items: [{ label: 'Write a guide', link: '/write/' }, { label: 'JSON API', slug: 'api' }] },
       ],
     }),
     svelte(),

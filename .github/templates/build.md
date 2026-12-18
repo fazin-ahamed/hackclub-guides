@@ -1,6 +1,8 @@
 <!--
-  The body of a new guide. `npm run new-guide` copies everything below this comment into
+  The "build" template: a guide where the reader makes something. This is the default for
+  `npm run new-guide`, which copies everything below this comment into
   src/content/docs/guides/<your-guide>.md, after the front matter it writes for you.
+  Want to explain an idea instead of building something? Use templates/reference.md.
   Copying it by hand? Paste the front matter from the "Write a guide" page first.
 
   The HTML comments below (like this one) are notes for you. Readers never see them, but
