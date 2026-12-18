@@ -217,7 +217,39 @@ function setUpPdfs(root: HTMLElement) {
   });
 }
 
-/* ---------- 3D models (STL): turn them with a finger or the mouse ---------- */
+/* ---------- 3D models (STL, GLB/GLTF, OBJ, 3MF): turn them with a finger or the mouse ---------- */
+
+// Loads one model file as a group, in the viewer's upright orientation. STL and 3MF are Z-up (3D printing
+// tools), so they are turned to stand up; GLB/GLTF and OBJ are already Y-up.
+async function loadModel(THREE: typeof import('three'), url: string) {
+  const ext = url.split('?')[0].split('.').pop()!.toLowerCase();
+  const bytes = await (await fetch(url)).arrayBuffer();
+  const paint = new THREE.MeshStandardMaterial({ color: 0xec3750, roughness: 0.55, metalness: 0.05 });
+  const group = new THREE.Group();
+  if (ext === 'stl') {
+    const { STLLoader } = await import('three/examples/jsm/loaders/STLLoader.js');
+    const geo = new STLLoader().parse(bytes);
+    geo.computeVertexNormals();
+    const mesh = new THREE.Mesh(geo, paint);
+    mesh.rotation.x = -Math.PI / 2;
+    group.add(mesh);
+  } else if (ext === '3mf') {
+    const { ThreeMFLoader } = await import('three/examples/jsm/loaders/3MFLoader.js');
+    const obj = new ThreeMFLoader().parse(bytes);
+    obj.rotation.x = -Math.PI / 2;
+    group.add(obj);
+  } else if (ext === 'obj') {
+    const { OBJLoader } = await import('three/examples/jsm/loaders/OBJLoader.js');
+    const obj = new OBJLoader().parse(new TextDecoder().decode(bytes));
+    obj.traverse((o) => { if ((o as any).isMesh && !(o as any).material?.map) (o as any).material = paint; });
+    group.add(obj);
+  } else {
+    const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
+    const gltf = await new GLTFLoader().parseAsync(bytes, '');
+    group.add(gltf.scene);
+  }
+  return group;
+}
 
 function setUpModels(root: HTMLElement) {
   root.querySelectorAll<HTMLElement>('[data-model]').forEach((fig) => {
@@ -225,15 +257,11 @@ function setUpModels(root: HTMLElement) {
       const stage = fig.querySelector<HTMLElement>('[data-model-stage]')!;
       const hint = stage.querySelector<HTMLElement>('.model-hint')!;
       try {
-        const [THREE, { STLLoader }, { OrbitControls }] = await Promise.all([
+        const [THREE, { OrbitControls }] = await Promise.all([
           import('three'),
-          import('three/examples/jsm/loaders/STLLoader.js'),
           import('three/examples/jsm/controls/OrbitControls.js'),
         ]);
-        const geo = new STLLoader().parse(await (await fetch(fig.dataset.model!)).arrayBuffer());
-        geo.computeVertexNormals();
-        geo.center();
-        geo.rotateX(-Math.PI / 2); // STL files are usually Z-up
+        const model = await loadModel(THREE, fig.dataset.model!);
 
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -244,11 +272,13 @@ function setUpModels(root: HTMLElement) {
         const sun = new THREE.DirectionalLight(0xffffff, 1.6);
         sun.position.set(1, 2, 1.5);
         scene.add(sun);
-        const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xec3750, roughness: 0.55, metalness: 0.05 }));
-        scene.add(mesh);
+        scene.add(model);
 
-        geo.computeBoundingSphere();
-        const r = geo.boundingSphere!.radius;
+        // Centre the model on its own middle, then size the camera to its bounds.
+        const box = new THREE.Box3().setFromObject(model);
+        const sphere = box.getBoundingSphere(new THREE.Sphere());
+        model.position.sub(sphere.center);
+        const r = sphere.radius || 1;
         const camera = new THREE.PerspectiveCamera(35, 1, r / 100, r * 100);
         camera.position.set(r * 1.9, r * 1.4, r * 2.3);
 

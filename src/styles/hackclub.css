@@ -707,14 +707,8 @@ h2[id], h3[id] { scroll-margin-top: 5rem; }
   background: var(--g-paper); font: 700 0.8em/1.4 var(--__sl-font-mono, monospace); color: var(--g-ink);
 }
 
-/* A thin red line along the top of the window that fills as you read the guide */
-@supports (animation-timeline: scroll()) {
-  :root:has(.guide-head) body::after {
-    content: ''; position: fixed; inset: 0 0 auto; z-index: 100; height: 3px;
-    background: linear-gradient(90deg, var(--hc-orange), var(--hc-red));
-    transform-origin: 0 50%; transform: scaleX(0);
-    animation: hcg-read linear both; animation-timeline: scroll(root block);
-  }
-  @keyframes hcg-read { to { transform: scaleX(1); } }
-}
 
+
+/* A YouTube video in a guide (src/lib/youtube-embed.mjs): 16:9, rounded like the other pictures in a guide */
+.yt-embed { position: relative; aspect-ratio: 16 / 9; margin: 1.5rem 0; border-radius: var(--hc-radius-lg); overflow: hidden; background: #000; }
+.yt-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }

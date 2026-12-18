@@ -152,7 +152,7 @@ const levelName = (l?: string) => (l ? l[0].toUpperCase() + l.slice(1) : '');
   )
 }
 {
-  isGuide && (
+  isGuide && d.finish !== false && (
     <aside class="finish not-content" aria-label="You finished the guide" data-pagefind-ignore>
       <Icon kind="layered" name="party-popper" size={48} class="cheer" />
       <div class="say">

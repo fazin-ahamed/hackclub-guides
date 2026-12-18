@@ -149,9 +149,27 @@ const groupByLanguage = (list, topic) => {
 // Topics in the same order as the tabs on the home page (src/lib/topics.ts), folded until you open one.
 // The topic of the page you're on opens by itself. Guides you read here come before links to other
 // sites, then easiest first.
+// GitHub has its own sidebar section (below), so these guides are left out of their topics.
+const GITHUB = new Set([
+  'guides/git-and-github',
+  'guides/guide-to-web-dev-04-git-and-github',
+  'guides/a-guide-to-git-commits',
+  'guides/making-your-first-commit',
+  'guides/learn-to-make-pull-requests',
+  'guides/github-pages',
+  'guides/codespaces',
+  'guides/outernet-git',
+  'guides/write-a-readme',
+  'guides/embassy-readme',
+]);
+const githubItems = guides
+  .filter((g) => GITHUB.has(g.slug))
+  .sort((a, b) => levelRank(a) - levelRank(b) || byName(a, b))
+  .map(guideItem);
+
 const topicGroups = sortTopics([...new Set(guides.map((g) => g.topic))]).map((topic) => {
   const inTopic = guides
-    .filter((g) => g.topic === topic)
+    .filter((g) => g.topic === topic && !GITHUB.has(g.slug))
     .sort((a, b) => (a.type === 'link' ? 1 : 0) - (b.type === 'link' ? 1 : 0) || levelRank(a) - levelRank(b) || byName(a, b));
   return {
     label: topic,
@@ -216,6 +234,7 @@ export default defineConfig({
           ],
         },
         { label: 'Topics', items: topicGroups },
+        { label: 'GitHub', collapsed: true, items: githubItems },
         { label: 'YSWS programs', collapsed: true, items: programs },
         { label: 'Help out', items: [{ label: 'Write a guide', slug: 'contribute' }, { label: 'JSON API', slug: 'api' }] },
       ],

@@ -27,6 +27,8 @@ export const guideFields = z.object({
   slides: z.string().url().optional(), // a jam's slide deck (Figma), shown above the guide
   video: z.string().url().optional(), // a walkthrough video, shown above the guide
   imported: z.boolean().optional(), // made by scripts/import-guides.mjs, which may rewrite it
+  // Set to false on guides that are not a build (reference, tips, process, links): hides the "You built it!" card.
+  finish: z.boolean().optional(),
   // Up to 3 guide slugs (like first-website) for "What to build next". Left out, the site picks them.
   // (Not `next`: Starlight already uses that for its previous/next links.)
   build_next: z.array(z.string()).max(3).optional(),

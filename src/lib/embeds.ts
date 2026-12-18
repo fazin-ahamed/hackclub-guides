@@ -14,10 +14,12 @@
 //   .pdf                                 the pages themselves, readable on phones too
 //   Google Slides                        the slides
 //   .ppt/.pptx/.key                      slides on the web open in Office's viewer; files here get a download card
-//   .stl                                 a 3D model you can turn, with a download button
+//   .stl .glb .gltf .obj .3mf           a 3D model you can turn, with a download button
 //   .zip, .3mf, .step, KiCad, .uf2 …     a download card with the file's name, type and size
 //
 // A link with its own words, like [the parts list](/files/parts.pdf), stays a plain link.
+// A YouTube or Vimeo link inside a sentence, like [watch this video](https://youtu.be/...), keeps the sentence
+// and gets its player under the paragraph.
 
 import { stat } from 'node:fs/promises';
 import path from 'node:path';
@@ -123,6 +125,16 @@ const FILE_KINDS: [RegExp, string][] = [
   [/\.key$/, 'Keynote slides'],
 ];
 
+// 3D models the page can turn (src/scripts/media.ts loads them with three.js).
+const MODEL = /\.(stl|glb|gltf|obj|3mf)$/;
+const MODEL_NAMES: Record<string, string> = {
+  stl: '3D model (STL)',
+  glb: '3D model (GLB)',
+  gltf: '3D model (glTF)',
+  obj: '3D model (OBJ)',
+  '3mf': '3D print model (3MF)',
+};
+
 const fileLink = (href: string, name: string, kind: string, bytes?: number, note = '') =>
   `<a class="file-card" href="${href}" download>` +
   `<span class="file-ext" aria-hidden="true">${esc((name.split('.').pop() ?? '').slice(0, 5).toUpperCase())}</span>` +
@@ -181,10 +193,11 @@ export async function embedFor(raw: string): Promise<string | undefined> {
       link('Open the slides'),
     );
   // 3D models: a model you can turn, drawn by src/scripts/media.ts, with the download under it.
-  if (lower.endsWith('.stl'))
+  const model = MODEL.exec(lower);
+  if (model)
     return (
       `<figure class="embed embed-model" data-model="${href}"><div class="model-stage" data-model-stage>` +
-      `<span class="model-hint">3D model</span></div>${fileLink(href, name, '3D model (STL)', await size())}</figure>`
+      `<span class="model-hint">3D model</span></div>${fileLink(href, name, MODEL_NAMES[model[1]], await size())}</figure>`
     );
   // PowerPoint on the web opens in Office's viewer. Office can't reach files on this site before it's live.
   if (!local && /\.(pptx?|ppsx?)$/.test(lower))
@@ -217,11 +230,27 @@ async function replaceAsync(s: string, re: RegExp, fn: (...m: string[]) => Promi
   return out.join('');
 }
 
+// A video linked inside a sentence, like "[watch this video](https://youtu.be/...)". The sentence stays as it is
+// and the player goes under its paragraph. Each video appears once per page.
+const VIDEO_LINK = /<a href="(https:\/\/(?:www\.|m\.)?(?:youtube\.com|youtu\.be|vimeo\.com)\/[^"]+)"/;
+async function videosInParagraphs(html: string): Promise<string> {
+  const seen = new Set<string>();
+  return replaceAsync(html, /<p>[\s\S]*?<\/p>/g, async (p) => {
+    const m = p.match(VIDEO_LINK);
+    if (!m || seen.has(m[1])) return p;
+    const fig = await embedFor(m[1]);
+    if (!fig) return p;
+    seen.add(m[1]);
+    return `${p}\n${fig}`;
+  });
+}
+
 export async function embed(html: string): Promise<string> {
   let out = await pictures(html);
   out = await replaceAsync(out, ALONE, async (all, href, text) =>
     unesc(text.trim()) !== unesc(href) ? all : ((await embedFor(href)) ?? all),
   );
   out = await replaceAsync(out, PATH, async (all, p) => (p.includes('..') ? all : ((await embedFor(p)) ?? all)));
+  out = await videosInParagraphs(out);
   return out;
 }
