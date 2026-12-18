@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { GuideCard, Program } from '../lib/guides';
+  import Dropdown from './Dropdown.svelte';
   import { colorFor, sortTopics } from '../lib/topics';
   // Kubai line icons (https://icons.kubai.design, MIT). They move when their row or card is hovered.
   import {
@@ -12,6 +13,49 @@
     web: Globe, games: Gamepad, hardware: Cpu, cad: Cube, bots: Bot, terminal: SquareTerminal, ai: Sparkles, clubs: Users,
   };
   const iconFor = (t: string) => topicIcons[t.toLowerCase()] ?? BookOpen;
+  // A guide with no picture gets its topic's art: one drawing per topic, in the topic's color, on the
+  // same 16:10 tile as the pictures. Drawn as an SVG so it stays sharp at any size.
+  const art: Record<string, { color: string; shapes: string }> = {
+    web: {
+      color: '#338eda',
+      shapes: '<rect x="34" y="20" width="92" height="60" rx="6" fill="none" stroke="{c}" stroke-width="3"/><path d="M34 32H126" stroke="{c}" stroke-width="3"/><circle cx="42" cy="26" r="2.5" fill="{c}"/><circle cx="50" cy="26" r="2.5" fill="{c}"/><circle cx="58" cy="26" r="2.5" fill="{c}"/><rect x="46" y="42" width="30" height="22" rx="3" fill="{c}" fill-opacity=".35"/><rect x="82" y="42" width="34" height="8" rx="3" fill="{c}" fill-opacity=".35"/><rect x="82" y="56" width="22" height="8" rx="3" fill="{c}" fill-opacity=".35"/>',
+    },
+    games: {
+      color: '#a633d6',
+      shapes: '<path d="M52 36H108Q126 36 128 54L131 70Q133 82 120 82Q110 82 104 72L98 66H62L56 72Q50 82 40 82Q27 82 29 70L32 54Q34 36 52 36Z" fill="{c}" fill-opacity=".22" stroke="{c}" stroke-width="3" stroke-linejoin="round"/><path d="M50 52V66M43 59H57" stroke="{c}" stroke-width="3" stroke-linecap="round"/><circle cx="110" cy="54" r="3.5" fill="{c}"/><circle cx="118" cy="62" r="3.5" fill="{c}"/>',
+    },
+    hardware: {
+      color: '#ec3750',
+      shapes: '<rect x="50" y="30" width="60" height="40" rx="4" fill="{c}" fill-opacity=".22" stroke="{c}" stroke-width="3"/><rect x="62" y="42" width="36" height="16" rx="2" fill="{c}"/><path d="M60 22V30M72 22V30M84 22V30M96 22V30M60 70V78M72 70V78M84 70V78M96 70V78M42 40H50M42 50H50M42 60H50M110 40H118M110 50H118M110 60H118" stroke="{c}" stroke-width="3" stroke-linecap="round"/>',
+    },
+    cad: {
+      color: '#ff8c37',
+      shapes: '<path d="M80 18L122 40V68L80 90L38 68V40Z" fill="{c}" fill-opacity=".14" stroke="{c}" stroke-width="3" stroke-linejoin="round"/><path d="M38 40L80 62L122 40M80 62V90" fill="none" stroke="{c}" stroke-width="3" stroke-linejoin="round"/><path d="M80 62L122 40V68L80 90Z" fill="{c}" fill-opacity=".3"/>',
+    },
+    bots: {
+      color: '#5bc0de',
+      shapes: '<path d="M80 14V26" stroke="{c}" stroke-width="3" stroke-linecap="round"/><circle cx="80" cy="12" r="4" fill="{c}"/><rect x="44" y="26" width="72" height="54" rx="14" fill="{c}" fill-opacity=".22" stroke="{c}" stroke-width="3"/><circle cx="62" cy="50" r="7" fill="{c}"/><circle cx="98" cy="50" r="7" fill="{c}"/><path d="M66 66H94" stroke="{c}" stroke-width="3" stroke-linecap="round"/><path d="M36 48V62M124 48V62" stroke="{c}" stroke-width="3" stroke-linecap="round"/>',
+    },
+    terminal: {
+      color: '#33d6a6',
+      shapes: '<rect x="30" y="22" width="100" height="58" rx="6" fill="none" stroke="{c}" stroke-width="3"/><path d="M30 34H130" stroke="{c}" stroke-width="3"/><path d="M42 48L52 56L42 64" fill="none" stroke="{c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 66H96" stroke="{c}" stroke-width="3" stroke-linecap="round"/>',
+    },
+    ai: {
+      color: '#e6a700',
+      shapes: '<path d="M80 22C82 44 86 48 108 50C86 52 82 56 80 78C78 56 74 52 52 50C74 48 78 44 80 22Z" fill="{c}" fill-opacity=".35" stroke="{c}" stroke-width="3" stroke-linejoin="round"/><path d="M118 20L120 26L126 28L120 30L118 36L116 30L110 28L116 26Z" fill="{c}"/><path d="M40 74L42 79L47 81L42 83L40 88L38 83L33 81L38 79Z" fill="{c}" fill-opacity=".6"/>',
+    },
+    clubs: {
+      color: '#8492a6',
+      shapes: '<circle cx="58" cy="44" r="10" fill="{c}" fill-opacity=".35" stroke="{c}" stroke-width="3"/><circle cx="102" cy="44" r="10" fill="{c}" fill-opacity=".35" stroke="{c}" stroke-width="3"/><circle cx="80" cy="38" r="12" fill="{c}" fill-opacity=".5" stroke="{c}" stroke-width="3"/><path d="M36 78C36 64 46 60 58 60C64 60 68 61 72 64" fill="none" stroke="{c}" stroke-width="3" stroke-linecap="round"/><path d="M124 78C124 64 114 60 102 60C96 60 92 61 88 64" fill="none" stroke="{c}" stroke-width="3" stroke-linecap="round"/><path d="M58 82C58 66 68 62 80 62C92 62 102 66 102 82" fill="{c}" fill-opacity=".25" stroke="{c}" stroke-width="3" stroke-linecap="round"/>',
+    },
+  };
+  // A topic with no art of its own gets a plain page, so the tile is never blank.
+  const fallback = { color: '#8492a6', shapes: '<rect x="50" y="22" width="60" height="56" rx="4" fill="none" stroke="{c}" stroke-width="3"/><path d="M60 40H100M60 52H100M60 64H86" stroke="{c}" stroke-width="3" stroke-linecap="round"/>' };
+  const artFor = (topic: string) => {
+    const a = art[topic.toLowerCase()] ?? fallback;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">${a.shapes.replaceAll('{c}', a.color)}</svg>`;
+    return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  };
   // Program status: on air while it runs, a finish flag once it ends, an hourglass before it starts.
   const statusOf = {
     running: { icon: Live, text: 'Running now' },
@@ -60,6 +104,20 @@
     medium: { label: '1 to 3 hours', fits: (m) => m >= 60 && m <= 180 },
     long: { label: 'Longer', fits: (m) => m > 180 && m < 9999 },
   };
+
+  // The options for the four dropdowns, in the order they show.
+  const programOptions = $derived([
+    { value: '', label: 'All programs' },
+    ...programGroups.flatMap((grp) => grp.items.map((p) => ({ value: p.slug, label: `${p.name} (${counted(p.slug)})`, group: grp.label }))),
+  ]);
+  const levelOptions = [{ value: '', label: 'Any level' }, ...levels.map((l) => ({ value: l, label: levelName(l) }))];
+  const lengthOptions = [{ value: '', label: 'Any length' }, ...Object.entries(lengths).map(([k, v]) => ({ value: k, label: v.label }))];
+  const sortOptions = [
+    { value: 'az', label: 'A to Z' },
+    { value: 'easy', label: 'Easiest first' },
+    { value: 'short', label: 'Shortest first' },
+    { value: 'new', label: 'Recently checked' },
+  ];
 
   // Guides with no level go last when sorting easiest first.
   const rank = (g: GuideCard) => (g.difficulty ? levels.indexOf(g.difficulty) : levels.length);
@@ -169,9 +227,8 @@
   {#if g.thumbnail}
     <img class="pic" src={g.thumbnail} alt="" loading="lazy" />
   {:else}
-    {@const Topic = iconFor(g.topics[0] ?? '')}
-    <!-- No picture yet: the topic's icon, color and name, so the rows still line up. -->
-    <span class="pic ph" style="--c: {colorFor(g.topics[0] ?? '')}" aria-hidden="true"><Topic size={28} strokeWidth={1.8} trigger="parent" /><span>{g.topics[0] ?? 'Guide'}</span></span>
+    <!-- No picture yet: the topic's art on the same tile as the pictures. -->
+    <span class="pic ph" style="--c: {colorFor(g.topics[0] ?? '')}" style:background-image={artFor(g.topics[0] ?? '')} aria-hidden="true"></span>
   {/if}
 {/snippet}
 
@@ -248,29 +305,13 @@
 
     <div class="toolbar" class:open={filtersOpen} id="guide-filters">
       {#if !fixedYsws}
-        <select bind:value={ysws} aria-label="Program" class="program-pick" class:set={!!ysws}>
-          <option value="">All programs</option>
-          {#each programGroups as grp (grp.label)}
-            <optgroup label={grp.label}>
-              {#each grp.items as p (p.slug)}<option value={p.slug}>{p.name} ({counted(p.slug)})</option>{/each}
-            </optgroup>
-          {/each}
-        </select>
+        <div class="field program-pick" class:set={!!ysws}>
+          <Dropdown bind:value={ysws} options={programOptions} label="Program" />
+        </div>
       {/if}
-      <select bind:value={level} aria-label="Level">
-        <option value="">Any level</option>
-        {#each levels as l}<option value={l}>{levelName(l)}</option>{/each}
-      </select>
-      <select bind:value={length} aria-label="Time">
-        <option value="">Any length</option>
-        {#each Object.entries(lengths) as [k, v]}<option value={k}>{v.label}</option>{/each}
-      </select>
-      <select bind:value={sort} aria-label="Sort">
-        <option value="az">A to Z</option>
-        <option value="easy">Easiest first</option>
-        <option value="short">Shortest first</option>
-        <option value="new">Recently checked</option>
-      </select>
+      <div class="field"><Dropdown bind:value={level} options={levelOptions} label="Level" /></div>
+      <div class="field"><Dropdown bind:value={length} options={lengthOptions} label="Time" /></div>
+      <div class="field"><Dropdown bind:value={sort} options={sortOptions} label="Sort" /></div>
     </div>
 
     {#if picked}
@@ -361,7 +402,6 @@
   .picked .ic img { width: 100%; height: 100%; object-fit: contain; }
   .picked .pn { font-weight: 700; }
   .picked .go { margin-left: auto; display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.875rem; font-weight: 700; color: var(--g-red-text); }
-  select.set { border-color: var(--g-ink); font-weight: 700; }
   .filters-toggle .nf {
     display: inline-grid; place-items: center; min-width: 1.2rem; height: 1.2rem; margin-left: 0.4rem; padding: 0 0.3rem;
     border-radius: 999px; background: var(--hc-red); color: #fff; font-size: 0.75rem; font-weight: 700;
@@ -397,19 +437,10 @@
   .n { font-size: 0.8rem; font-weight: 600; color: var(--g-muted); }
 
   .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1rem 0 0.5rem; }
-  /* Every control on the row shares one height and one pill shape, so the dropdowns sit level with the Filters button */
-  select {
-    box-sizing: border-box; height: 2.5rem; min-width: 0; max-width: 100%; line-height: 1.2;
-    text-overflow: ellipsis; white-space: nowrap;
-    font: inherit; font-size: 0.875rem; font-weight: 600; padding: 0 2rem 0 0.9rem;
-    border: 1.5px solid var(--g-rule-strong); border-radius: 999px;
-    background: var(--g-paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9.5L12 15.5L18 9.5' stroke='%238492a6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 0.6rem center / 1rem;
-    color: var(--g-ink); appearance: none; cursor: pointer;
-  }
-  select:hover { border-color: var(--g-muted); background-color: var(--g-fill); }
-  select.set { background-color: var(--g-paper); }
+  .field { display: flex; min-width: 0; max-width: 100%; }
+  .field.set :global(.btn) { border-color: var(--g-ink); font-weight: 700; }
   .filters-toggle:hover { border-color: var(--g-muted); }
-  select option { background: var(--g-paper); color: var(--g-ink); }
+  .toolbar .field { flex: 0 1 auto; }
   select:focus-visible, .reset:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
 
   /* The list is a grid of cards, like the starters: the picture on top, then the title, one line about
@@ -439,6 +470,7 @@
   .pic { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--g-fill); }
   /* No picture yet: the topic's icon over its name, on a tint of its color */
   .pic.ph {
+    background-size: cover;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35rem;
     font-size: 0.95rem; font-weight: 700;
     color: color-mix(in srgb, var(--c) 75%, var(--g-ink)); background: color-mix(in srgb, var(--c) 14%, var(--g-paper));
@@ -472,7 +504,8 @@
     /* The program dropdown stays out on a phone; the other filters fold behind the Filters button */
     .toolbar:not(.open) > :not(.program-pick) { display: none; }
     .toolbar:not(.open) .program-pick { flex: 1 1 100%; }
-    .toolbar select { flex: 1 1 45%; }
+    .toolbar .field { flex: 1 1 45%; }
+    .toolbar .program-pick { flex: 1 1 100%; }
     .search input { font-size: 1rem; }
     /* The three starters slide sideways on a phone, so the page stays short */
     .starters { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--sl-content-pad-x); gap: 1rem; margin-inline: calc(-1 * var(--sl-content-pad-x)); padding: 0 var(--sl-content-pad-x) 0.5rem; }
