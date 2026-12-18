@@ -55,7 +55,15 @@ import SiteTitle from './SiteTitle.astro';
     ? [...list.querySelectorAll<HTMLAnchorElement>('a[href*="/guides/"]')].map((a) => ({
         a,
         name: a.textContent!.trim().toLowerCase(),
-        topic: a.closest('details')?.querySelector('summary')?.textContent?.trim() ?? '',
+        // The groups above the guide, minus the section heading ("Topics"): "Web", or "Web · JavaScript"
+        // for a guide inside a language sub-group. A guide in a flat section keeps that section's name.
+        topic: (() => {
+          const names: string[] = [];
+          for (let d = a.closest('details'); d; d = d.parentElement?.closest('details') ?? null) {
+            names.unshift(d.querySelector(':scope > summary')?.textContent?.trim() ?? '');
+          }
+          return (names.length > 1 ? names.slice(1) : names).join(' · ');
+        })(),
       }))
     : [];
 
