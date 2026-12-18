@@ -36,7 +36,6 @@ const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumb
 // A guide with no picture gets a drawn one in its topic's colour (src/pages/covers/[slug].svg.ts).
 const coverSrc = isGuide ? coverOf(entry.id, cover) : undefined;
 // The Start button jumps to the guide's first section heading.
-const firstHead = isGuide ? (Astro.locals.starlightRoute.headings ?? []).find((h) => h.depth === 2) : undefined;
 const levelPips = { beginner: 0, intermediate: 1, advanced: 2 } as Record<string, number>;
 type Stat = { icon: 'level' | 'clock' | 'code'; label: string; value: string; pips?: number };
 const stats: Stat[] = isGuide
@@ -136,12 +135,6 @@ const stats: Stat[] = isGuide
         </ul>
       )}
       <div class="go">
-        {firstHead && (
-          <a class="start" href={`#${firstHead.slug}`}>
-            <Icon name="play" size={18} strokeWidth={2.2} />
-            <span>Start the guide</span>
-          </a>
-        )}
         {outdated && (
           <p class="stale">
             <Icon name="clock-alert" size={16} />
@@ -299,18 +292,7 @@ const stats: Stat[] = isGuide
   .pips i:nth-child(3) { height: 100%; }
   .pips i.on { background: var(--hc-red); }
 
-  /* Start: Hack Club's red pill. */
   .go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.4rem; padding-bottom: 0.5rem; }
-  .start {
-    display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.3rem 0.7rem 1.05rem; border-radius: 999px;
-    background: var(--hc-red); color: #fff; font-weight: 700; font-size: 1rem; text-decoration: none;
-    box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--hc-red) 80%, transparent);
-    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-  }
-  .start:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -8px color-mix(in srgb, var(--hc-red) 85%, transparent); color: #fff; }
-  .start:active { transform: translateY(0); }
-  .start:focus-visible { outline: 3px solid color-mix(in srgb, var(--hc-red) 45%, transparent); outline-offset: 3px; }
-  .start :global(svg) { width: 1.1rem; height: 1.1rem; }
   .go .stale { flex: 1; min-width: 14rem; margin: 0; padding: 0.55rem 0.8rem; border-radius: 0.7rem; background: color-mix(in srgb, var(--hc-orange) 9%, transparent); }
 
   /* Program page */
@@ -361,6 +343,5 @@ const stats: Stat[] = isGuide
     .stats .ic :global(svg) { width: 1.05rem; height: 1.05rem; }
     .stats .v { font-size: 0.92rem; }
     .go { margin-top: 1.1rem; padding-bottom: 1.25rem; }
-    .start { width: 100%; justify-content: center; }
   }
 </style>
