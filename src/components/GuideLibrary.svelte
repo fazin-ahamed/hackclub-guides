@@ -3,10 +3,9 @@
   import { colorFor, sortTopics } from '../lib/topics';
   // Kubai line icons (https://icons.kubai.design, MIT). They move when their row or card is hovered.
   import {
-    ArrowRight, ArrowUpRight, BookOpen, Bot, ChevronDown, CircleCheck, Cpu, Cube, FlagTriangleRight, Gamepad, Globe,
-    Hourglass, Live, Play, Search, Sparkles, SquareTerminal, Users,
+    ArrowRight, ArrowUpRight, BookOpen, Bot, ChevronDown, Cpu, Cube, FlagTriangleRight, Gamepad, Globe,
+    Hourglass, Live, Search, Sparkles, SquareTerminal, Users,
   } from 'kubai-icons-svelte/line';
-  import { readAll, type GuideProgress } from '../lib/progress';
 
   // One icon per topic, for the tabs and for guides that have no picture yet. A topic not listed here gets the book.
   const topicIcons: Record<string, typeof Globe> = {
@@ -153,29 +152,6 @@
     if (!fixedYsws) ysws = '';
     sort = 'az';
   };
-  // Progress saved in this browser by the guide pages: guides you started come back first, and every
-  // row shows how far you got. It's read after the page loads, so the built page stays the same for everyone.
-  let progress = $state<Record<string, GuideProgress>>({});
-  $effect(() => {
-    const load = () => (progress = readAll());
-    load();
-    addEventListener('guides:progress', load);
-    addEventListener('storage', load);
-    return () => {
-      removeEventListener('guides:progress', load);
-      removeEventListener('storage', load);
-    };
-  });
-  const bySlug = new Map(guides.map((g) => [g.slug, g]));
-  const doneOf = (p: GuideProgress) => Math.min(p.done.length, p.total);
-  const resume = $derived(
-    Object.entries(progress)
-      .filter(([id, p]) => bySlug.has(id) && p.total > 0 && doneOf(p) < p.total)
-      .sort((a, b) => b[1].at - a[1].at)
-      .slice(0, 3)
-      .map(([id, p]) => ({ g: bySlug.get(id)!, p })),
-  );
-
   // A long list shows a page at a time; any change to the filters starts again from the top.
   const PAGE = 24;
   let limit = $state(PAGE);
@@ -227,31 +203,6 @@
   </label>
 
   {#if !filtering && !fixedYsws}
-    {#if resume.length}
-      <section aria-labelledby="keep-going">
-        <h2 id="keep-going">Pick up where you left off</h2>
-        <ul class="resume">
-          {#each resume as { g, p } (g.slug)}
-            <li>
-              <a class="rcard" href="{base}{g.slug}/{p.last ? '#' + p.last : ''}">
-                {@render thumb(g)}
-                <span class="rbody">
-                  <span class="title">{g.title}</span>
-                  <span class="meter" role="progressbar" aria-label="Steps done" aria-valuemin="0" aria-valuemax={p.total} aria-valuenow={doneOf(p)}>
-                    <i style="width: {(doneOf(p) / p.total) * 100}%"></i>
-                  </span>
-                  <span class="rsub">
-                    <span>{doneOf(p) === 0 ? `${p.total} steps` : `${doneOf(p)} of ${p.total} steps done`}</span>
-                    <span class="go"><Play size={14} strokeWidth={2.4} trigger="parent" />{doneOf(p) === 0 ? 'Start' : 'Continue'}</span>
-                  </span>
-                </span>
-              </a>
-            </li>
-          {/each}
-        </ul>
-      </section>
-    {/if}
-
     {#if starters.length}
       <section aria-labelledby="start-here">
         <h2 id="start-here">Never built anything? Start here</h2>
@@ -335,7 +286,6 @@
     {#if shown.length}
       <ul class="rows">
         {#each visible as g (g.slug)}
-          {@const p = progress[g.slug]}
           <li>
             <a class="row" href={g.href ?? `${base}${g.slug}/`} rel={g.href ? 'noopener' : undefined}>
               {@render thumb(g)}
@@ -344,11 +294,6 @@
                 <span class="desc">{g.description}</span>
                 {@render sub(g, !fixedYsws)}
               </span>
-              {#if p && p.total && doneOf(p) === p.total}
-                <span class="mine done"><CircleCheck size={16} strokeWidth={2.4} trigger="parent" />Done</span>
-              {:else if p && doneOf(p) > 0}
-                <span class="mine" title="{doneOf(p)} of {p.total} steps done">{doneOf(p)}/{p.total}</span>
-              {/if}
             </a>
           </li>
         {/each}
@@ -473,13 +418,6 @@
     transition: background 0.12s ease;
   }
   .row:hover { background: var(--g-fill); }
-  /* How far you got, at the end of a row you've started */
-  .row:has(.mine) { grid-template-columns: 7.5rem minmax(0, 1fr) auto; }
-  .mine {
-    display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.6rem; border-radius: 999px;
-    border: 1.5px solid var(--g-rule-strong); font-size: 0.8rem; font-weight: 700; color: var(--g-muted); font-variant-numeric: tabular-nums;
-  }
-  .mine.done { border-color: transparent; background: color-mix(in srgb, var(--hc-red) 10%, transparent); color: var(--g-red-text); }
   .more {
     display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; margin-top: 1rem; padding: 0.8rem 1rem;
     border-radius: 999px; border: 1.5px solid var(--g-rule-strong); background: none; cursor: pointer;
@@ -488,23 +426,6 @@
   .more:hover { border-color: var(--g-ink); }
   .more:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
 
-  /* Pick up where you left off: a picture, the title and a progress line, as small cards */
-  .resume { list-style: none; padding: 0; margin: 1.1rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
-  .resume li { margin: 0; display: flex; }
-  .rcard {
-    display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: center; gap: 0.9rem; width: 100%;
-    padding: 0.7rem; border-radius: var(--hc-radius-card); border: 1px solid var(--g-rule); background: var(--g-paper);
-    text-decoration: none; color: inherit; transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-  }
-  .rcard:hover { transform: translateY(-2px); border-color: var(--g-rule-strong); box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--g-ink) 35%, transparent); }
-  .rcard:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 3px; }
-  .rcard .pic { border-radius: var(--hc-radius-md); aspect-ratio: 1; }
-  .rcard .pic.ph > span { display: none; }
-  .rbody { display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; }
-  .rcard .title { font-size: 1rem; }
-  .meter { display: block; height: 6px; border-radius: 99px; background: var(--g-rule-strong); overflow: hidden; }
-  .meter i { display: block; height: 100%; background: var(--hc-red); border-radius: inherit; }
-  .rsub { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.8rem; font-weight: 600; color: var(--g-muted); }
   .go { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--g-red-text); font-weight: 700; }
   .row:hover .title { color: var(--g-red-text); }
   .row:focus-visible { outline: 2px solid var(--hc-red); outline-offset: -2px; }
@@ -554,7 +475,6 @@
     .starters li { flex: 0 0 78%; scroll-snap-align: start; }
     .row { grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.9rem; align-items: start; }
     .row .pic { aspect-ratio: 1; }
-    .row:has(.mine) { grid-template-columns: 4.5rem minmax(0, 1fr) auto; }
     /* On a phone the square is too small for the word, so only the icon shows */
     .row .pic.ph > span { display: none; }
     .row .pic.ph :global(svg) { width: 1.6rem; height: 1.6rem; }

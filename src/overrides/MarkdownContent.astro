@@ -148,7 +148,6 @@ const levelName = (l?: string) => (l ? l[0].toUpperCase() + l.slice(1) : '');
     <aside class="finish not-content" aria-label="You finished the guide">
       <Icon kind="layered" name="party-popper" size={48} class="cheer" />
       <div class="say">
-        <p class="tally" data-finish-tally hidden />
         <p class="big">You built it!</p>
         {submit ? (
           <p>Submit it to {program!.name} on its site, then share it in #ship on the Hack Club Slack. People there love seeing new projects.</p>
@@ -239,14 +238,6 @@ const levelName = (l?: string) => (l ? l[0].toUpperCase() + l.slice(1) : '');
   .media-line :global(svg) { flex: none; width: 1.5rem; height: 1.5rem; }
   .media-line a { color: var(--g-ink); font-weight: 600; text-underline-offset: 0.2em; }
   .media-line a:hover { color: var(--g-red-text); }
-  .finish .tally { margin: 0 0 0.35rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--hc-red); }
-  .finish[data-complete] { animation: finish-pop 0.6s var(--hc-ease-playful, ease) both; box-shadow: inset 0 0 0 2px var(--hc-red); }
-  .finish[data-complete] :global(.cheer) { animation: cheer 0.9s ease 0.15s both; }
-  @keyframes finish-pop { 0% { transform: scale(0.97); } 60% { transform: scale(1.015); } 100% { transform: none; } }
-  @keyframes cheer { 0% { transform: rotate(-18deg) scale(0.6); } 55% { transform: rotate(10deg) scale(1.15); } 100% { transform: none; } }
-  @media (prefers-reduced-motion: reduce) {
-    .finish[data-complete], .finish[data-complete] :global(.cheer) { animation: none; }
-  }
   .finish {
     display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem;
     margin-top: 2rem; padding: 1.5rem 1.75rem; border-radius: var(--hc-radius-card);

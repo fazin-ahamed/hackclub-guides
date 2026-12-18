@@ -670,12 +670,23 @@ if (!process.argv.includes('--no-check')) {
 
 // ---------- write ----------
 
+// Guides taken out of the library on purpose (program-only process pages). Writing them again would undo that.
+const REMOVED = new Set([
+  'polygon-ysws-guide', 'tty-start', 'hosting-on-nest',
+  'building-your-project-wip', 'circuits-and-streaks', 'currency', 'developers', 'hardware-projects',
+  'inventory-feeds-and-profiles', 'navigating-treasure-island', 'quests-levels-and-xp', 'shipping-a-project',
+  'tracking-time', 'what-is-voyage', 'your-first-project-wip', 'blare-cad', 'blare-firmware', 'blare-pcb-design',
+  'builds', 'getting-started-with-blare', 'getting-started-with-fabricate', 'plan-your-blare-project',
+  'keep-a-project-journal', 'design-tips', 'good-journaling', 'using-the-macondo-api', 'tools-and-software',
+]);
+
 // Clear what an earlier run made, and the design-preview samples.
 for (const f of readdirSync(out)) {
   const text = read(join(out, f));
   if (/^imported: true$/m.test(text) || /Sample guide for the design preview/.test(text)) rmSync(join(out, f));
 }
 for (const g of made.values()) {
+  if (REMOVED.has(g.slug)) continue;
   const file = join(out, `${g.slug}.md`);
   if (existsSync(file)) {
     log.skipped.push(`${g.slug}: a hand-written guide already has this name`);
