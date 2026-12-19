@@ -1,12 +1,17 @@
 // Gets a guide ready for an update pull request. It sets `last_checked` to today, adds you to `credits`
-// if you give your name, and prints the link that opens a pull request with the update template.
+// if you give your name, copies in any pictures you give it, and prints the link that opens a pull
+// request with the update template.
 //
 //   npm run update-guide -- blink
 //   npm run update-guide -- blink --name "Your Name" --for "updating it for Arduino IDE 2" --github you
+//   npm run update-guide -- blink --image ~/Desktop/wiring.jpg --alt "the LED wired to pin 13"
 //
 // It only touches the front matter of that one guide, and it never adds the same person twice.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+// Pictures go in a folder named after the guide (src/content/docs/guides/blink/), made smaller if they're
+// big, and it prints the Markdown line for each one. After the pull request is merged, the image upload
+// workflow moves them to the Hack Club CDN and swaps in the CDN link.
+import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { basename, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
@@ -22,6 +27,8 @@ Flags:
   --name <name>        your name, to add you to the guide's credits
   --for <what>         what you did, like "fixing the wiring steps" (needed with --name)
   --github <user>      your GitHub username, for the link on your name
+  --image <file>       a picture to add (png, jpg, gif, webp or svg). Repeat it for more than one
+  --alt <text>         what the picture shows, for people who can't see it. One per --image, in order
   --help               show this
 
 Without --name, it only sets last_checked to today.`;
@@ -32,6 +39,8 @@ const { values, positionals } = parseArgs({
     name: { type: 'string' },
     for: { type: 'string' },
     github: { type: 'string' },
+    image: { type: 'string', multiple: true },
+    alt: { type: 'string', multiple: true },
     help: { type: 'boolean' },
   },
 });
@@ -92,12 +101,62 @@ if (values.name) {
   }
 }
 
+// Pictures: checked first, so a bad file stops the script before anything is written.
+const MAX_MB = 8; // the build's picture check fails above this, and the CDN refuses very big files
+const images = (values.image ?? []).map((src, i) => {
+  const from = src.replace(/^~(?=\/|$)/, process.env.HOME ?? '~');
+  if (!existsSync(from)) {
+    console.error(`Can't find the picture ${src}.`);
+    process.exit(1);
+  }
+  const ext = extname(from).toLowerCase();
+  if (!/^\.(png|jpe?g|gif|webp|svg)$/.test(ext)) {
+    console.error(`${basename(from)} isn't a png, jpg, gif, webp or svg. Save it as one of those first.`);
+    process.exit(1);
+  }
+  // A short, safe file name: "My Photo (1).JPG" becomes "my-photo-1.jpg".
+  const name = basename(from, extname(from)).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || `picture-${i + 1}`;
+  return { from, ext: ext === '.jpeg' ? '.jpg' : ext, name, alt: values.alt?.[i]?.trim() ?? '' };
+});
+const added = [];
+if (images.length) {
+  const dir = join(guidesDir, slug);
+  mkdirSync(dir, { recursive: true });
+  // sharp is already a dependency (the share pictures use it). It makes a big photo smaller; a gif or an
+  // svg is copied as it is, so animations and drawings keep working.
+  const sharp = (await import('sharp')).default;
+  for (const img of images) {
+    let target = join(dir, `${img.name}${img.ext}`);
+    for (let n = 2; existsSync(target); n++) target = join(dir, `${img.name}-${n}${img.ext}`);
+    if (img.ext === '.gif' || img.ext === '.svg') copyFileSync(img.from, target);
+    else {
+      const pic = sharp(img.from, { failOn: 'none' }).rotate().resize({ width: 1600, withoutEnlargement: true });
+      if (img.ext === '.png') await pic.png({ compressionLevel: 9, palette: true, quality: 90 }).toFile(target);
+      else if (img.ext === '.webp') await pic.webp({ quality: 82 }).toFile(target);
+      else await pic.jpeg({ quality: 82, mozjpeg: true }).toFile(target);
+    }
+    const mb = statSync(target).size / 2 ** 20;
+    if (mb > MAX_MB) {
+      console.error(`${basename(target)} is still ${mb.toFixed(1)} MB, over the ${MAX_MB} MB limit. Make it shorter or smaller (a gif can often be a short .mp4 clip) and try again.`);
+      process.exit(1);
+    }
+    added.push({ ...img, file: basename(target), mb });
+  }
+}
+
 writeFileSync(file, text.replace(m[1], () => lines.join('\n')));
 
 console.log(`Updated src/content/docs/guides/${slug}.md`);
 console.log(`  last_checked is ${today}`);
 if (credited) console.log(`  ${values.name} is in credits, for ${values.for}`);
 else if (values.name) console.log(`  ${values.name} was already in credits`);
+if (added.length) {
+  console.log(`  ${added.length === 1 ? '1 picture' : `${added.length} pictures`} added to src/content/docs/guides/${slug}/`);
+  console.log(`
+Paste each line where the picture goes in the guide:`);
+  for (const a of added) console.log(`  ![${a.alt || 'WHAT THE PICTURE SHOWS'}](./${slug}/${a.file})`);
+  if (added.some((a) => !a.alt)) console.log(`  (put what each picture shows in place of the capitals, for people who can't see it)`);
+}
 console.log(`
 Next:
   1. Make your change and check it with npm run dev at http://localhost:4321/guides/${slug}/
