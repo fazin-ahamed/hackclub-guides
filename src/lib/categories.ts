@@ -49,10 +49,12 @@ export const topicCategories: Record<string, CategorySet> = {
   Web: {
     rules: [
       ['Websites and CSS', /\b(css|html|websites?|layouts?|landing|portfolio|responsive|styl(e|es|ing)|navbar|webpages?|flexbox|tailwind|bootstrap|fonts?|scrapbook|blog|parallax)\b/i],
+      // Guides built with a front-end framework, ahead of the wider development rule that also names them.
+      ['React and frameworks', /\b(react|vue|svelte|next\.?js|angular|solid\.?js|astro|frameworks?)\b/i],
       ['Web extensions and development', /\b(extensions?|chrome|firefox|browser|bookmarklets?|userscripts?|add-?ons?|apis?|backend|servers?|node|express|databases?|firebase|deploy\w*|websockets?|json|javascript|js|git|github|web ?components?|react|vue|svelte|next\.?js|frameworks?|hono|gin|flask|django|serverless|netlify|vercel|webhooks?|graphql|typescript|npm|sites?|hosting)\b/i],
       ['Games and graphics', /\b(games?|p5|p5\.js|canvas|paint|draw\w*|animat\w*|3d|art|snake|pong|breakout|music|sound|audio|simulation|fractals?)\b/i],
     ],
-    order: ['Websites and CSS', 'Web extensions and development', 'Games and graphics'],
+    order: ['Websites and CSS', 'React and frameworks', 'Web extensions and development', 'Games and graphics'],
     rest: 'Web apps and tools',
     categoriesOnly: true,
   },
