@@ -1,14 +1,18 @@
 # Guide review flags
 
-A running list of guides flagged for review. Add each flagged guide under the matching heading, with a checkbox to tick once the guide is fixed.
+A running list of guides flagged for review. Add each flagged guide under the matching heading, with a checkbox to tick once the guide is fixed. Add a new heading when a note needs a flag that isn't listed below, and add subnotes under an item for extra details or exact wording.
 
-Flags: `bad` · `needs work` · `rewrite` · `outdated` · `delete`
+Flags: `bad` · `needs work` · `rewrite` · `outdated` · `delete` · add more when needed (like `merges`)
 
 ## Bad
 
 _No guides flagged yet._
 
 ## Needs work
+
+_No guides flagged yet._
+
+## Merges
 
 ### Assembling your Sprig (HW rev. 1.0) + (HW rev. 1.1)
 
