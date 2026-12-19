@@ -3,8 +3,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import svelte from '@astrojs/svelte';
 import { readdirSync, readFileSync } from 'node:fs';
-import { sortTopics } from './src/lib/topics.ts';
-import { setFor } from './src/lib/categories.ts';
+import { topicSections } from './src/lib/sections.ts';
 
 // The sidebar is built from each page's front matter, so a new guide shows up under its
 // topic (and a new program under its status) without editing this file.
@@ -34,128 +33,44 @@ const iconAttrs = (p) =>
 const ysws = front('ysws');
 const programOf = Object.fromEntries(ysws.map((p) => [p.slug.replace('ysws/', ''), p]));
 const guides = front('guides');
-// Easiest first inside a topic, so the first guide under each topic is the one to start with.
-const levels = ['beginner', 'intermediate', 'advanced'];
-/** @param {Page} g */
-const levelRank = (g) => (levels.includes(g.level ?? '') ? levels.indexOf(g.level ?? '') : levels.length);
-// A big topic (Web has over a hundred guides) is split into sub-groups by the guide's main language,
-// so no single list runs on. A small topic stays one flat list. A big language with more than 15 guides is split again into categories.
-const SPLIT_AT = 12; // a topic with more guides than this gets language sub-groups
-const MIN_LANGUAGE = 4; // a language with fewer guides than this goes under "Other"
+// Topics and their sections (languages or categories) come from src/lib/sections.ts, which the home page's
+// filters and each guide's breadcrumb use too, so a guide sits in the same place everywhere.
 /** @param {string} [raw] */
 const languageList = (raw = '') => raw.replace(/^\[|\]$/g, '').split(',').map((l) => l.trim().replace(/^['"]|['"]$/g, '')).filter(Boolean);
-/** @param {string} l */
-const normaliseLanguage = (l) => (/^(js|javascript)$/i.test(l) ? 'JavaScript' : /^(ts|typescript)$/i.test(l) ? 'TypeScript' : l);
-// The main language is the first one that is not HTML or CSS, since most web guides list HTML first.
-/** @param {Page} g */
-const mainLanguage = (g) => {
-  const langs = languageList(g.languages).map(normaliseLanguage);
-  const main = langs.find((l) => !/^(html|css)$/i.test(l));
-  return main ?? (langs.length ? 'HTML & CSS' : 'Other');
-};
-/** @param {Page} g */
+/** @param {{ slug: string, ysws?: string }} g */
 const guideItem = (g) => ({ slug: g.slug, attrs: g.ysws && programOf[g.ysws] ? { ...iconAttrs(programOf[g.ysws]), 'data-program': g.ysws, title: `A ${programOf[g.ysws].title} guide` } : {} });
-// Inside a big group, guides are sorted into categories by words in the title, then the description.
-// Each topic has its own set, since "Frameworks" means nothing under Hardware and "Games" says nothing under Games.
-// `rules` are tested top to bottom and the first match wins, so the narrower rules come first.
-// `order` is how the categories show: where to start, then kinds of project from the most common to the most
-// specialised, then a program's own cards, and "More" (the guides no rule matched) always last.
-const CATEGORY_AT = 15; // a group with more guides than this is split into categories
-const MIN_CATEGORY = 3; // a category with fewer guides than this folds into "More"
-// The category rules live in src/lib/categories.ts, shared with the home page's category filter.
-// A category with more guides than SHOW_MORE_AT shows its first few and a red link to the rest on the home page.
+// A section with more guides than SHOW_MORE_AT shows its first few and a red link to the rest on the home page.
 const SHOW_MORE_AT = 9;
 const SHOW_FIRST = 8;
-/** @param {string} topic @param {string} label @param {number} count */
-const showMoreItem = (topic, label, count) => ({
-  // Lowercase the first word only when it is a normal word, so "PCB design" and "CSS" keep their capitals.
-  label: `More ${label.replace(/^[A-Z](?![A-Z])/, (c) => c.toLowerCase())} guides (${count}) →`,
-  link: `/?topic=${encodeURIComponent(topic)}&category=${encodeURIComponent(label)}#guides`,
+/** @param {string} topic @param {string} section @param {string} label */
+const sectionLink = (topic, section, label) => ({
+  label,
+  link: `/?topic=${encodeURIComponent(topic)}&section=${encodeURIComponent(section)}#guides`,
   attrs: { class: 'show-more' },
 });
-/** @param {Page[]} list @param {string} topic @returns {any[]} */
-const byCategory = (list, topic) => {
-  const { rules, order, rest: restLabel = 'More', restFirst = false } = setFor(topic);
-  /** @type {Map<string, Page[]>} */
-  const buckets = new Map(order.map((label) => [label, []]));
-  /** @type {Page[]} */
-  const more = [];
-  for (const g of list) {
-    // The title decides first; the description only when no rule matches the title
-    // ("Build a USB Hub" is a PCB, even if its description mentions a keyboard).
-    const hit = rules.find(([, re]) => re.test(g.title)) ?? rules.find(([, re]) => re.test(g.description ?? ''));
-    (hit ? buckets.get(hit[0]) : more)?.push(g);
-  }
-  // A category of one or two guides is an extra click for nothing: those guides go under "More".
-  const named = order.filter((label) => (buckets.get(label)?.length ?? 0) >= MIN_CATEGORY);
-  // Splitting only helps when it leaves at least two real categories.
-  if (named.length < 2) return list.map(guideItem);
-  const rest = list.filter((g) => !named.some((label) => buckets.get(label)?.includes(g)));
-  const groups = named.map((label) => {
-    const items = (buckets.get(label) ?? []).map(guideItem);
-    // A long category shows its first guides, then a red link that opens the home page filtered to the rest.
-    const shown = items.length > SHOW_MORE_AT ? [...items.slice(0, SHOW_FIRST), showMoreItem(topic, label, items.length - SHOW_FIRST)] : items;
-    return { label, collapsed: true, items: shown };
-  });
-  // Guides that match no category: "More" by default; a topic can name its own (Hardware's are the projects to build).
-  if (rest.length) {
-    const restItems = rest.map(guideItem);
-    const restGroup = { label: restLabel, collapsed: true, items: restItems.length > SHOW_MORE_AT ? [...restItems.slice(0, SHOW_FIRST), { label: `More guides in ${topic} (${restItems.length - SHOW_FIRST}) →`, link: `/?topic=${encodeURIComponent(topic)}#guides`, attrs: { class: 'show-more' } }] : restItems };
-    if (restFirst) groups.unshift(restGroup);
-    else groups.push(restGroup);
-  }
-  return groups;
+/** @param {{ label: string, kind: string, pages: { slug: string, ysws?: string }[] }} s @param {string} topic */
+const sectionGroup = (s, topic) => {
+  const items = s.pages.map(guideItem);
+  // The same language can sit under several topics (JavaScript under Web and Games, Python under Terminal and Games),
+  // so a language section carries its topic as a small grey tag (styled in src/styles/hackclub.css). Flat on
+  // purpose: a language already is the section, so its guides sit directly under it (no third level).
+  if (s.kind === 'language') return { label: s.label, badge: { text: topic, variant: /** @type {const} */ ('default'), class: 'topic-tag' }, collapsed: true, items };
+  // A long category shows its first guides, then a red link that opens the home page filtered to the rest.
+  // Lowercase the first word only when it is a normal word, so "PCB design" and "CSS" keep their capitals.
+  const rest = items.length - SHOW_FIRST;
+  const more = s.kind === 'rest' ? `More guides in ${topic} (${rest}) →` : `More ${s.label.replace(/^[A-Z](?![A-Z])/, (c) => c.toLowerCase())} guides (${rest}) →`;
+  return { label: s.label, collapsed: true, items: items.length > SHOW_MORE_AT ? [...items.slice(0, SHOW_FIRST), sectionLink(topic, s.label, more)] : items };
 };
-/** @param {Page[]} xs @param {string} topic @returns {any[]} */
-const itemsOrCategories = (xs, topic) => (xs.length > CATEGORY_AT ? byCategory(xs, topic) : xs.map(guideItem));
 
-// Language sub-groups, biggest first (ties A to Z), and "Other" always last.
-// The same language can sit under several topics (JavaScript under Web and Games, Python under Terminal and Games,
-// C++ under Hardware), so each sub-group carries its topic as a small grey tag (styled in src/styles/hackclub.css).
-/** @param {Page[]} list @param {string} topic @returns {any[]} */
-const groupByLanguage = (list, topic) => {
-  /** @type {Record<string, Page[]>} */
-  const byLang = Object.create(null); // no inherited keys, so a language named "constructor" is safe
-  for (const g of list) (byLang[mainLanguage(g)] ??= []).push(g);
-  const big = Object.keys(byLang).filter((l) => l !== 'Other' && byLang[l].length >= MIN_LANGUAGE).sort((a, b) => byLang[b].length - byLang[a].length || a.localeCompare(b));
-  // No language is big enough: a lone "Other" sub-group would only add a click, so split by category instead.
-  if (!big.length) return itemsOrCategories(list, topic);
-  // The rest keeps the level-then-title order that the list came in, so "Other" also starts with the easiest guide.
-  const rest = list.filter((g) => !big.includes(mainLanguage(g)));
-  const badge = { text: topic, variant: /** @type {const} */ ('default'), class: 'topic-tag' };
-  // Flat on purpose: a language already is the sub-group, so its guides sit directly under it (no third level).
-  const groups = big.map((label) => ({ label, badge, collapsed: true, items: byLang[label].map(guideItem) }));
-  if (rest.length) groups.push({ label: 'Other', badge, collapsed: true, items: rest.map(guideItem) });
-  return groups;
-};
+const { topics: sectioned, github } = topicSections(guides.map((g) => ({ ...g, languages: languageList(g.languages) })));
+const githubItems = github.map(guideItem);
 // Topics in the same order as the tabs on the home page (src/lib/topics.ts), folded until you open one.
-// The topic of the page you're on opens by itself. Guides you read here come before links to other
-// sites, then easiest first.
-// GitHub has its own sidebar section (below), so these guides are left out of their topics.
-const GITHUB = new Set([
-  'guides/guide-to-web-dev-04-git-and-github',
-  'guides/a-guide-to-git-commits',
-  'guides/making-your-first-commit',
-  'guides/learn-to-make-pull-requests',
-  'guides/codespaces',
-  'guides/write-a-readme',
-]);
-const githubItems = guides
-  .filter((g) => GITHUB.has(g.slug))
-  .sort((a, b) => levelRank(a) - levelRank(b) || byName(a, b))
-  .map(guideItem);
-
-const topicGroups = sortTopics([...new Set(guides.map((g) => g.topic))]).map((topic) => {
-  const inTopic = guides
-    .filter((g) => g.topic === topic && !GITHUB.has(g.slug))
-    .sort((a, b) => (a.type === 'link' ? 1 : 0) - (b.type === 'link' ? 1 : 0) || levelRank(a) - levelRank(b) || byName(a, b));
-  return {
-    label: topic,
-    collapsed: true,
-    // Hardware is split by what the guide is about (projects, PCB design, ...), not by language.
-    items: inTopic.length > SPLIT_AT ? (setFor(topic).categoriesOnly ? itemsOrCategories(inTopic, topic) : groupByLanguage(inTopic, topic)) : inTopic.map(guideItem),
-  };
-});
+// The topic of the page you're on opens by itself.
+const topicGroups = sectioned.map((t) => ({
+  label: t.topic,
+  collapsed: true,
+  items: t.kind === 'flat' ? t.pages.map(guideItem) : t.sections.map((s) => sectionGroup(s, t.topic)),
+}));
 const sortedPrograms = ysws.sort((a, b) => (a.status === 'running' ? 0 : 1) - (b.status === 'running' ? 0 : 1) || byName(a, b));
 /** @param {any} p */
 const programItem = (p) => ({

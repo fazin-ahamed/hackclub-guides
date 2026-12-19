@@ -1,5 +1,5 @@
-// The categories inside a big topic group. The sidebar (astro.config.mjs) uses them for its sections, and the
-// home page uses categoryOf() for its "category" filter, so both always agree on which guide is where.
+// The categories inside a big topic group. src/lib/sections.ts uses them to build the sections that the sidebar,
+// the home page's section pills and each guide's breadcrumb all share, so they always agree on which guide is where.
 //
 // `rules` are tested top to bottom and the first match wins, so the narrower rules come first.
 // `order` is how the categories show: where to start, then kinds of project from the most common to the most
