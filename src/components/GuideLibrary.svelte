@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { GuideCard, Program } from '../lib/guides';
+  import type { GuideCard, Program, SectionList } from '../lib/guides';
   import Dropdown from './Dropdown.svelte';
   import { colorFor, sortTopics } from '../lib/topics';
   // Kubai line icons (https://icons.kubai.design, MIT). They move when their row or card is hovered.
@@ -26,7 +26,8 @@
     base = '/',
     fixedYsws = '',
     programs = [],
-  }: { guides: GuideCard[]; base?: string; fixedYsws?: string; programs?: Program[] } = $props();
+    topicSections = {},
+  }: { guides: GuideCard[]; base?: string; fixedYsws?: string; programs?: Program[]; topicSections?: Record<string, SectionList> } = $props();
 
   // A phone shows a shorter search hint, so it isn't cut off.
   let narrow = $state(false);
@@ -96,8 +97,12 @@
   let level = $state('');
   let length = $state('');
   let ysws = $state(fixedYsws);
-  // A category inside the topic you're in (the sidebar's sections, like "Web extensions and development").
-  let category = $state('');
+  // A section inside the topic you're in, the same sub-groups as the sidebar: a language like "Python" under
+  // Terminal, or a category like "PCB design" under Hardware (src/lib/sections.ts).
+  let section = $state('');
+  const sectionList = $derived(topic ? topicSections[topic] : undefined);
+  // When a topic's sections are its languages, the section chips do the Language dropdown's job, so it hides.
+  const byLanguage = $derived(sectionList?.kind === 'language');
   let sort = $state('az');
   // On phones the filters fold away behind one button, so the guides show sooner.
   let filtersOpen = $state(false);
@@ -107,7 +112,7 @@
   // A language only applies within the topic it was picked in: when the topic changes (or the link named one
   // that has no guides here) the language is cleared, so the list never shows nothing behind a stale choice.
   $effect(() => {
-    if (language && !languageOptions.some((o) => o.value === language)) language = '';
+    if (language && (byLanguage || !languageOptions.some((o) => o.value === language))) language = '';
   });
   const activeFilters = $derived([level, length, language].filter(Boolean).length);
 
@@ -117,8 +122,14 @@
     q = p.get('q') ?? '';
     const askedTopic = p.get('topic') ?? '';
     topic = topics.find((t) => t.toLowerCase() === askedTopic.toLowerCase()) ?? '';
-    language = p.get('lang') ?? '';
-    category = p.get('category') ?? '';
+    // "category" is the old name for a section, kept so older links still work. In a topic split by
+    // language, a language link (lang=Python) picks that language's section.
+    const askedSection = p.get('section') ?? p.get('category') ?? '';
+    const askedLang = p.get('lang') ?? '';
+    const list = topic ? topicSections[topic] : undefined;
+    const known = (label: string) => !!list?.items.some((i) => i.label === label);
+    section = known(askedSection) ? askedSection : list?.kind === 'language' && known(askedLang) ? askedLang : '';
+    language = list?.kind === 'language' ? '' : askedLang;
     // Only a known value counts, so a mistyped link never leaves a row with nothing chosen.
     const askedLevel = (p.get('level') ?? '').toLowerCase();
     level = levels.includes(askedLevel) ? askedLevel : '';
@@ -137,7 +148,7 @@
     if (q) p.set('q', q);
     if (topic) p.set('topic', topic);
     if (language) p.set('lang', language);
-    if (category && topic) p.set('category', category);
+    if (section && topic) p.set('section', section);
     if (level) p.set('level', level);
     if (length) p.set('time', length);
     if (ysws && !fixedYsws) p.set('ysws', ysws);
@@ -147,13 +158,13 @@
     window.dispatchEvent(new Event('guides:urlchange'));
   });
 
-  // A category only means something inside its topic, so it goes when the topic does.
+  // A section only means something inside its topic, so it goes when the topic changes.
   $effect(() => {
-    if (!topic && category) category = '';
+    if (section && !sectionList?.items.some((i) => i.label === section)) section = '';
   });
 
   const filtering = $derived(
-    !!(q.trim() || topic || category || language || level || length || (ysws && !fixedYsws) || sort !== 'az'),
+    !!(q.trim() || topic || section || language || level || length || (ysws && !fixedYsws) || sort !== 'az'),
   );
 
   // Typed words match the way the header search matches them (src/overrides/Search.astro), so its
@@ -172,7 +183,7 @@
       (g) =>
         (!query.length || matches(g, query)) &&
         (!topic || g.topics.includes(topic)) &&
-        (!category || (topic && g.categories[topic] === category)) &&
+        (!section || (g.sectionTopic === topic && g.section === section)) &&
         (!language || g.language === language) &&
         (!level || g.difficulty === level) &&
         (!length || lengths[length].fits(g.minutes)) &&
@@ -209,7 +220,7 @@
   const reset = () => {
     q = '';
     topic = '';
-    category = '';
+    section = '';
     language = '';
     level = '';
     length = '';
@@ -220,7 +231,7 @@
   const PAGE = 24;
   let limit = $state(PAGE);
   $effect(() => {
-    void [q, topic, language, level, length, ysws, sort];
+    void [q, topic, section, language, level, length, ysws, sort];
     limit = PAGE;
   });
   const visible = $derived(shown.slice(0, limit));
@@ -299,7 +310,6 @@
       <h2 id="all-guides">
         {#if filtering}{shown.length === 1 ? '1 guide found' : `${shown.length} guides found`}{:else if fixedYsws}{shown.length === 1 ? '1 guide' : `${shown.length} guides`}{:else}All guides{/if}
       </h2>
-      {#if category}<span class="category-chip">{category}</span>{/if}
       {#if filtering}<button type="button" class="reset" onclick={reset}>Clear filters</button>{/if}
       <button type="button" class="filters-toggle" aria-expanded={filtersOpen} aria-controls="guide-filters" onclick={() => (filtersOpen = !filtersOpen)}>
         Filters{#if activeFilters}<span class="nf">{activeFilters}</span>{/if}
@@ -318,13 +328,25 @@
       </div>
     {/if}
 
+    {#if !fixedYsws && sectionList}
+      <!-- The topic's sections, the same sub-groups the sidebar shows under it. -->
+      <div class="sections" role="group" aria-label={byLanguage ? `Language in ${topic}` : `Section of ${topic}`} style="--c: {colorFor(topic)}">
+        <button type="button" class:on={!section} aria-pressed={!section} onclick={() => (section = '')}>All {topic}</button>
+        {#each sectionList.items as s (s.label)}
+          <button type="button" class:on={section === s.label} aria-pressed={section === s.label} onclick={() => (section = section === s.label ? '' : s.label)}>
+            {s.label} <span class="n">{s.count}</span>
+          </button>
+        {/each}
+      </div>
+    {/if}
+
     <div class="toolbar" class:open={filtersOpen} id="guide-filters">
       {#if !fixedYsws}
         <div class="field program-pick" class:set={!!ysws}>
           <Dropdown bind:value={ysws} options={programOptions} label="Program" />
         </div>
       {/if}
-      {#if languageOptions.length > 1}
+      {#if languageOptions.length > 1 && !byLanguage}
         <div class="field"><Dropdown bind:value={language} options={languageOptions} label="Language" /></div>
       {/if}
       <div class="field"><Dropdown bind:value={level} options={levelOptions} label="Level" /></div>
@@ -473,6 +495,17 @@
   .ti { display: inline-grid; color: color-mix(in srgb, var(--c) 80%, var(--g-ink)); }
   .ti :global(svg) { display: block; }
   .n { font-size: 0.8rem; font-weight: 600; color: var(--g-muted); }
+  /* A topic's sections, as a row of pills under the tabs. They wrap rather than scroll, so every one shows. */
+  .sections { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.85rem; }
+  .sections button {
+    display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.8rem; border-radius: 999px;
+    border: 1px solid var(--g-rule); background: none; color: var(--g-muted); font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer;
+    transition: color var(--m-fast, 120ms) ease, border-color var(--m-fast, 120ms) ease, background var(--m-fast, 120ms) ease;
+  }
+  .sections button:hover { color: var(--g-ink); border-color: var(--g-ink); }
+  .sections button.on { color: var(--g-ink); border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+  .sections button.on .n { color: var(--g-ink); }
+  .sections button:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
 
   .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1rem 0 0.5rem; }
   .field { display: flex; min-width: 0; max-width: 100%; }
@@ -555,8 +588,6 @@
     h2 { font-size: 1.35rem; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .card .pic, .title, .starter .pic, .picked, .tabs button, .tabs::after { transition: none; }
+    .card .pic, .title, .starter .pic, .picked, .tabs button, .tabs::after, .sections button { transition: none; }
   }
-  /* The category the home page is filtered to, next to the result count. */
-  .category-chip { font-size: 0.85rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 999px; background: var(--g-fill); color: var(--hc-red); }
 </style>
