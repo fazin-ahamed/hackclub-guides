@@ -1,52 +1,159 @@
 ---
-// Light and dark as one round button, in place of Starlight's three-way dropdown (which drew a wide pill
-// with a second arrow beside the other header icons). It shows the theme you're in; pressing it switches
-// to the other one, and the new theme spreads out in a circle from the button (src/scripts/theme-transition.ts).
-// Until you press it, the site follows your system's setting.
+// The theme menu, in place of Starlight's plain dropdown (which drew a wide pill with a second arrow beside
+// the other header icons). Closed, it is one round button showing the theme you're in. Open, it unfolds into
+// a small styled menu: Light, Dark and System, each with its icon, a tick on your choice and a highlight
+// that slides between rows, the same as the search results. Picking one spreads the new theme out in a
+// circle from the button (src/scripts/theme-transition.ts). Arrows move, Enter picks, Escape closes.
 import Icon from '../components/Icon.astro';
 ---
 
-<theme-toggle class="tt">
-  <button type="button" data-tt aria-label="Switch to the light theme" title="Switch to the light theme">
-    <span class="face moon" aria-hidden="true"><Icon name="moon" size={18} strokeWidth={2} /></span>
-    <span class="face sun" aria-hidden="true"><Icon name="sun" size={18} strokeWidth={2} /></span>
+<theme-menu class="tm" data-open="false">
+  <button type="button" class="trigger" data-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Theme" title="Theme">
+    <span class="face" data-face="light" aria-hidden="true"><Icon name="sun" size={18} strokeWidth={2} /></span>
+    <span class="face" data-face="dark" aria-hidden="true"><Icon name="moon" size={18} strokeWidth={2} /></span>
+    <span class="face" data-face="auto" aria-hidden="true"><Icon name="system" size={18} strokeWidth={2} /></span>
   </button>
-</theme-toggle>
+  <div class="menu" role="menu" aria-label="Theme" data-menu>
+    <span class="glow" aria-hidden="true" data-glow></span>
+    <button type="button" role="menuitemradio" class="item" data-choice="light" aria-checked="false">
+      <Icon name="sun" size={17} strokeWidth={2} /><span>Light</span><span class="tick" aria-hidden="true"><Icon name="check" size={15} strokeWidth={2.4} /></span>
+    </button>
+    <button type="button" role="menuitemradio" class="item" data-choice="dark" aria-checked="false">
+      <Icon name="moon" size={17} strokeWidth={2} /><span>Dark</span><span class="tick" aria-hidden="true"><Icon name="check" size={15} strokeWidth={2.4} /></span>
+    </button>
+    <button type="button" role="menuitemradio" class="item" data-choice="auto" aria-checked="false">
+      <Icon name="system" size={17} strokeWidth={2} /><span>System</span><span class="tick" aria-hidden="true"><Icon name="check" size={15} strokeWidth={2.4} /></span>
+    </button>
+  </div>
+</theme-menu>
 
 <script>
-  import { currentTheme, switchTheme } from '../scripts/theme-transition';
+  import { currentChoice, currentTheme, setTheme, type Choice } from '../scripts/theme-transition';
 
-  class ThemeToggle extends HTMLElement {
+  class ThemeMenu extends HTMLElement {
     connectedCallback() {
-      const button = this.querySelector<HTMLButtonElement>('[data-tt]')!;
-      const label = () => {
-        const text = currentTheme() === 'dark' ? 'Switch to the light theme' : 'Switch to the dark theme';
-        button.setAttribute('aria-label', text);
-        button.title = text;
+      const trigger = this.querySelector<HTMLButtonElement>('[data-trigger]')!;
+      const menu = this.querySelector<HTMLElement>('[data-menu]')!;
+      const glow = this.querySelector<HTMLElement>('[data-glow]')!;
+      const items = [...this.querySelectorAll<HTMLButtonElement>('[data-choice]')];
+      const names: Record<Choice, string> = { light: 'Light', dark: 'Dark', auto: 'System' };
+
+      // The button shows the theme you chose (the laptop for System); the menu ticks it.
+      const sync = () => {
+        const choice = currentChoice();
+        this.dataset.choice = choice;
+        this.dataset.theme = currentTheme();
+        for (const it of items) it.setAttribute('aria-checked', String(it.dataset.choice === choice));
+        trigger.setAttribute('aria-label', `Theme: ${names[choice]}`);
+        trigger.title = `Theme: ${names[choice]}`;
       };
-      label();
-      button.addEventListener('click', () => switchTheme(currentTheme() === 'dark' ? 'light' : 'dark', button));
-      window.addEventListener('guides:theme', label);
-      new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      // The highlight slides to a row instead of jumping.
+      const light = (it: HTMLElement) => {
+        glow.style.opacity = '1';
+        glow.style.translate = `0 ${it.offsetTop}px`;
+        glow.style.height = `${it.offsetHeight}px`;
+      };
+      const open = (focus: 'checked' | 'none' = 'checked') => {
+        // Open upwards when there isn't room below (the theme menu also sits at the foot of the phone menu).
+        this.dataset.up = String(trigger.getBoundingClientRect().bottom + 190 > innerHeight);
+        this.dataset.open = 'true';
+        trigger.setAttribute('aria-expanded', 'true');
+        const on = items.find((it) => it.getAttribute('aria-checked') === 'true') ?? items[0];
+        requestAnimationFrame(() => { light(on); if (focus === 'checked') on.focus(); });
+      };
+      const close = (refocus = true) => {
+        if (this.dataset.open !== 'true') return;
+        this.dataset.open = 'false';
+        trigger.setAttribute('aria-expanded', 'false');
+        glow.style.opacity = '0';
+        if (refocus) trigger.focus();
+      };
+
+      sync();
+      trigger.addEventListener('click', () => (this.dataset.open === 'true' ? close() : open('none')));
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); }
+      });
+      for (const it of items) {
+        it.addEventListener('pointermove', () => light(it));
+        it.addEventListener('focus', () => light(it));
+        it.addEventListener('click', () => {
+          setTheme(it.dataset.choice as Choice, trigger);
+          sync();
+          setTimeout(() => close(), 140);
+        });
+      }
+      menu.addEventListener('keydown', (e) => {
+        const i = items.indexOf(document.activeElement as HTMLButtonElement);
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus();
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          close();
+        } else if (e.key === 'Tab') {
+          close(false);
+        }
+      });
+      document.addEventListener('pointerdown', (e) => { if (!this.contains(e.target as Node)) close(false); });
+      window.addEventListener('guides:theme', sync);
+      new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     }
   }
-  customElements.define('theme-toggle', ThemeToggle);
+  customElements.define('theme-menu', ThemeMenu);
 </script>
 
 <style>
-  .tt { display: inline-flex; }
-  button {
+  .tm { position: relative; display: inline-flex; }
+  .trigger {
     position: relative; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0;
-    border: 0; border-radius: 999px; background: none; color: var(--g-muted); cursor: pointer;
-    transition: background-color var(--m-fast) var(--m-fluid), color var(--m-fast) var(--m-fluid), scale var(--m-base) var(--m-spring);
+    border: 1px solid transparent; border-radius: 999px; background: none; color: var(--g-muted); cursor: pointer;
+    transition: background-color var(--m-fast) var(--m-fluid), color var(--m-fast) var(--m-fluid), border-color var(--m-fast) var(--m-fluid), scale var(--m-base) var(--m-spring);
   }
-  button:hover { background: var(--g-fill); color: var(--g-ink); }
-  button:active { scale: 0.9; }
-  button:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
-  /* The two faces sit on top of each other; the one for the other theme is turned away and shrunk. */
+  .trigger:hover, [data-open='true'] .trigger { background: var(--g-fill); color: var(--g-ink); }
+  [data-open='true'] .trigger { border-color: var(--g-rule); }
+  .trigger:active { scale: 0.9; }
+  .trigger:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
+  /* The faces sit on top of each other; the ones you didn't choose are turned away and shrunk. */
   .face { grid-area: 1 / 1; display: grid; place-items: center; transition: rotate var(--m-morph) var(--m-spring), scale var(--m-morph) var(--m-spring), opacity var(--m-base) var(--m-fluid); }
   .face :global(svg) { width: 1.15rem; height: 1.15rem; }
-  :global(:root[data-theme='dark']) .sun,
-  :global(:root[data-theme='light']) .moon { opacity: 0; rotate: -90deg; scale: 0.4; }
-  @media (prefers-reduced-motion: reduce) { .face, button { transition: none; } }
+  .tm:not([data-choice='light']) [data-face='light'],
+  .tm:not([data-choice='dark']) [data-face='dark'],
+  .tm:not([data-choice='auto']) [data-face='auto'] { opacity: 0; rotate: -90deg; scale: 0.4; }
+
+  /* The menu unfolds out of the button's corner with a soft spring, like the other menus. */
+  .menu {
+    position: absolute; z-index: 40; top: calc(100% + 0.45rem); right: 0; min-width: 10.5rem; padding: 0.35rem;
+    display: grid; gap: 0.1rem;
+    border: 1px solid var(--g-rule); border-radius: 1rem; background: var(--g-paper);
+    box-shadow: 0 22px 50px -20px color-mix(in srgb, #000 50%, transparent), 0 4px 12px -6px color-mix(in srgb, #000 20%, transparent);
+    transform-origin: top right;
+    opacity: 0; scale: 0.92; translate: 0 -6px; clip-path: inset(0 0 100% 30% round 1rem); visibility: hidden;
+    transition: opacity var(--m-base) var(--m-fluid), scale var(--m-morph) var(--m-spring-soft), translate var(--m-morph) var(--m-spring-soft),
+      clip-path var(--m-morph) var(--m-spring-soft), visibility 0s linear var(--m-morph);
+  }
+  [data-up='true'] .menu { top: auto; bottom: calc(100% + 0.45rem); transform-origin: bottom right; translate: 0 6px; clip-path: inset(100% 0 0 30% round 1rem); }
+  [data-open='true'] .menu { opacity: 1; scale: 1; translate: 0; clip-path: inset(0 0 0 0 round 1rem); visibility: visible; transition-delay: 0s; }
+  .glow {
+    position: absolute; inset-inline: 0.35rem; top: 0; height: 2.25rem; border-radius: 0.65rem; opacity: 0; pointer-events: none; background: var(--g-fill);
+    transition: translate var(--m-morph) var(--m-spring-soft), height var(--m-morph) var(--m-spring-soft), opacity var(--m-fast) var(--m-fluid);
+  }
+  .item {
+    position: relative; display: flex; align-items: center; gap: 0.6rem; width: 100%; height: 2.25rem; padding: 0 0.65rem;
+    border: 0; border-radius: 0.65rem; background: none; font: inherit; font-size: 0.875rem; font-weight: 600; color: var(--g-soft);
+    text-align: start; cursor: pointer;
+    opacity: 0; translate: 0 4px; transition: opacity var(--m-base) var(--m-fluid), translate var(--m-slow) var(--m-fluid), color var(--m-fast) var(--m-fluid);
+  }
+  [data-open='true'] .item { opacity: 1; translate: 0; }
+  [data-open='true'] .item:nth-of-type(2) { transition-delay: 30ms; }
+  [data-open='true'] .item:nth-of-type(3) { transition-delay: 60ms; }
+  .item:hover, .item:focus-visible { color: var(--g-ink); outline: none; }
+  .item :global(svg) { flex: none; width: 1.05rem; height: 1.05rem; color: var(--g-muted); transition: color var(--m-fast) var(--m-fluid), rotate var(--m-slow) var(--m-spring); }
+  .item:hover :global(svg:first-child) { rotate: -12deg; }
+  .item[aria-checked='true'] { color: var(--g-red-text, var(--hc-red)); }
+  .item[aria-checked='true'] > :global(svg:first-child) { color: currentColor; }
+  .tick { margin-inline-start: auto; display: grid; opacity: 0; scale: 0.5; transition: opacity var(--m-base) var(--m-fluid), scale var(--m-slow) var(--m-spring); }
+  .tick :global(svg) { width: 0.95rem; height: 0.95rem; color: currentColor; }
+  .item[aria-checked='true'] .tick { opacity: 1; scale: 1; }
+  @media (prefers-reduced-motion: reduce) { .face, .trigger, .menu, .glow, .item, .tick { transition: none; } }
 </style>
