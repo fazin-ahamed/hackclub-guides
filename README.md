@@ -18,6 +18,8 @@ Add a Markdown file to `src/content/docs/guides/`. The fields at the top are che
 
 Images go next to the guide. After merge, `scripts/upload-images.mjs` moves them to cdn.hackclub.com (it needs the `CDN_API_KEY` secret, never committed).
 
+For changes to the site code, navigation, program pages or API, see the [Website guide](src/content/docs/website.md). Guide-writing instructions are in [Write a guide](src/content/docs/write/index.md), and the public endpoint contract is documented in [JSON API](src/content/docs/api.md).
+
 ## Guides moved from the old sites
 
 Every guide from [workshops.hackclub.com](https://workshops.hackclub.com), [jams.hackclub.com](https://jams.hackclub.com) (jams, batches and its guide list) and [guides.hackclub.com](https://guides.hackclub.com) lives here now. `scripts/import-guides.mjs` moved them:

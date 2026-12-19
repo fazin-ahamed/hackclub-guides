@@ -2,6 +2,7 @@
 // Served at /api/guides.json.
 import type { APIRoute } from 'astro';
 import { getGuides } from '../../lib/guides';
+import { apiJson } from '../../lib/api';
 
 export const prerender = true;
 
@@ -30,11 +31,10 @@ export const GET: APIRoute = async ({ site }) => {
       program: g.yswsName ?? null,
       tags: g.tags,
       lastChecked: g.lastChecked ?? null,
+      unverified: g.unverified,
       outdated: g.outdated,
       thumbnail: absolute(g.thumbnail),
     })),
   };
-  return new Response(JSON.stringify(body, null, 2), {
-    headers: { 'Content-Type': 'application/json; charset=utf-8' },
-  });
+  return apiJson(body);
 };
