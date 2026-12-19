@@ -170,9 +170,10 @@ const programs = [
   ...(endedPrograms.length ? [{ label: 'Ended', collapsed: true, items: endedPrograms }] : []),
 ];
 
-// No domain yet: set SITE_URL in the hosting provider (Vercel or GitHub Pages).
+// The live site is guides.dino.icu (on Nest). Canonical links, og:url and the share pictures' addresses
+// are built from this, so a build without SITE_URL set (like the GitHub Action) still points at the live site.
 // When HQ points guides.hackclub.com here, only this line changes.
-const site = process.env.SITE_URL ?? 'https://hackclub-guides.vercel.app';
+const site = process.env.SITE_URL ?? 'https://guides.dino.icu';
 
 export default defineConfig({
   site,
