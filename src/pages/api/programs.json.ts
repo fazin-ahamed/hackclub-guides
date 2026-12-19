@@ -2,6 +2,7 @@
 // Served at /api/programs.json.
 import type { APIRoute } from 'astro';
 import { getPrograms } from '../../lib/guides';
+import { apiJson } from '../../lib/api';
 
 export const prerender = true;
 
@@ -19,7 +20,5 @@ export const GET: APIRoute = async ({ site }) => {
       site: p.site ?? null,
     })),
   };
-  return new Response(JSON.stringify(body, null, 2), {
-    headers: { 'Content-Type': 'application/json; charset=utf-8' },
-  });
+  return apiJson(body);
 };

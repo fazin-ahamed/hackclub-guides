@@ -3,6 +3,7 @@
 import type { APIRoute } from 'astro';
 import { getGuides } from '../../lib/guides';
 import { sortTopics } from '../../lib/topics';
+import { apiJson } from '../../lib/api';
 
 export const prerender = true;
 
@@ -12,7 +13,5 @@ export const GET: APIRoute = async () => {
     name,
     guides: guides.filter((g) => g.topics.includes(name)).length,
   }));
-  return new Response(JSON.stringify({ count: topics.length, topics }, null, 2), {
-    headers: { 'Content-Type': 'application/json; charset=utf-8' },
-  });
+  return apiJson({ count: topics.length, topics });
 };

@@ -8,6 +8,7 @@ export type Program = {
   site?: string;
   icon?: string;
   logo?: string;
+  art?: string;
   color: string;
   background?: string;
   submit?: string;
@@ -29,6 +30,7 @@ export function toProgram(d: CollectionEntry<'docs'>, guides = 0): Program {
     site: p?.site,
     icon: p?.icon,
     logo: p?.logo,
+    art: p?.art,
     color: p?.color ?? plateFor(d.id),
     background: p?.background,
     submit: p?.submit,
@@ -68,6 +70,7 @@ export type GuideCard = {
   time?: string;
   minutes: number;
   lastChecked?: string;
+  unverified: boolean;
   outdated: boolean;
   thumbnail?: string;
   cover: string; // the thumbnail, or a drawn picture for the guide's topic when it has none
@@ -163,7 +166,8 @@ export async function getGuides(): Promise<GuideCard[]> {
       time: d.data.time,
       minutes: toMinutes(d.data.time),
       lastChecked: d.data.last_checked?.toISOString().slice(0, 10),
-      outdated: d.data.last_checked ? Date.now() - d.data.last_checked.getTime() > YEAR : true,
+      unverified: !d.data.last_checked,
+      outdated: d.data.last_checked ? Date.now() - d.data.last_checked.getTime() > YEAR : false,
       // A ./relative thumbnail only works after the upload script swaps in its CDN link.
       thumbnail: isPicture(d.data.thumbnail) ? d.data.thumbnail : undefined,
       cover: coverOf(d.id, isPicture(d.data.thumbnail) ? d.data.thumbnail : undefined),
