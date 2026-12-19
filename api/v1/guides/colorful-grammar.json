@@ -1,0 +1,41 @@
+{
+  "slug": "guides/colorful-grammar",
+  "title": "Color the Screen with Your Words",
+  "description": "Let your words color the screen as you type!",
+  "type": "jam",
+  "url": "https://hackclub-guides.vercel.app/guides/colorful-grammar/",
+  "external": null,
+  "authors": [
+    {
+      "name": "sahitid",
+      "github": "sahitid"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JS",
+    "JavaScript",
+    "CSS",
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30-45 minutes",
+  "minutes": 30,
+  "ysws": null,
+  "program": null,
+  "source": "https://jams.hackclub.com/jam/colorful-grammar",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe8-d7af-7777-8545-c217eb390683/0demo.png",
+  "cover": "https://cdn.hackclub.com/01a28fe8-d7af-7777-8545-c217eb390683/0demo.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

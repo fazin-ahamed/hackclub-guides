@@ -1,0 +1,45 @@
+{
+  "slug": "guides/fallen-cad-build-the-shell",
+  "title": "Tamagotchi CAD: Build the shell",
+  "description": "I made the back portion with 3D-printed standoffs and added large fillets to round the edges. I made the top part and added some tolerance between the top of the plate and the bottom of the ",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/fallen-cad-build-the-shell/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "CAD"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "15 minutes",
+  "minutes": 15,
+  "ysws": "fallen",
+  "program": {
+    "slug": "fallen",
+    "name": "Fallen",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/fallen/",
+    "site": "https://fallen.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/fallen/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/fallen/logo.webp",
+    "art": "The icon is the program's own site icon.",
+    "color": "#E98C21"
+  },
+  "source": "https://github.com/hackclub/fallen/blob/main/platform/app/frontend/guides/tamagotchi-cad/build-the-shell.mdx",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/fallen-cad-build-the-shell.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "writing",
+  "name": "Writing",
+  "description": "",
+  "url": "https://hackclub-guides.vercel.app/?topic=Writing",
+  "guideCount": 2,
+  "guideSlugs": [
+    "guides/project-ysws-guide-writing",
+    "guides/trek-journaling"
+  ]
+}

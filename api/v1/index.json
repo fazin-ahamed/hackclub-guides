@@ -1,0 +1,21 @@
+{
+  "apiVersion": "1.0.0",
+  "description": "Static, read-only catalog API for Hack Club Guides.",
+  "openapi": "https://hackclub-guides.vercel.app/api/v1/openapi.json",
+  "endpoints": {
+    "catalog": "https://hackclub-guides.vercel.app/api/v1/catalog.json",
+    "guides": "https://hackclub-guides.vercel.app/api/v1/guides.json",
+    "guide": "https://hackclub-guides.vercel.app/api/v1/guides/{slug}.json",
+    "programs": "https://hackclub-guides.vercel.app/api/v1/programs.json",
+    "program": "https://hackclub-guides.vercel.app/api/v1/programs/{slug}.json",
+    "topics": "https://hackclub-guides.vercel.app/api/v1/topics.json",
+    "topic": "https://hackclub-guides.vercel.app/api/v1/topics/{slug}.json",
+    "searchIndex": "https://hackclub-guides.vercel.app/api/v1/search-index.json",
+    "stats": "https://hackclub-guides.vercel.app/api/v1/stats.json"
+  },
+  "legacy": {
+    "guides": "https://hackclub-guides.vercel.app/api/guides.json",
+    "programs": "https://hackclub-guides.vercel.app/api/programs.json",
+    "topics": "https://hackclub-guides.vercel.app/api/topics.json"
+  }
+}

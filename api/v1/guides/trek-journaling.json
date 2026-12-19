@@ -1,0 +1,47 @@
+{
+  "slug": "guides/trek-journaling",
+  "title": "Keep a Useful Project Journal",
+  "description": "Trek's advice for documenting build decisions, progress and lessons learned.",
+  "type": "link",
+  "url": "https://hackclub-guides.vercel.app/guides/trek-journaling/",
+  "external": "https://github.com/hackclub/trek-ysws/blob/main/docs/design/how-to-journal.md",
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Writing",
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": null,
+  "time": null,
+  "minutes": null,
+  "ysws": "trek",
+  "program": {
+    "slug": "trek",
+    "name": "Trek",
+    "status": "upcoming",
+    "url": "https://hackclub-guides.vercel.app/ysws/trek/",
+    "site": "https://ysws-sigma.vercel.app/",
+    "icon": "https://raw.githubusercontent.com/hackclub/trek-ysws/main/images/logo.png",
+    "logo": "https://raw.githubusercontent.com/hackclub/trek-ysws/main/images/logo.png",
+    "art": "The icon and logo link to Trek's image asset in its official repository.",
+    "color": "#338eda"
+  },
+  "source": "https://github.com/hackclub/trek-ysws/blob/main/docs/design/how-to-journal.md",
+  "license": "none",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/trek-journaling.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

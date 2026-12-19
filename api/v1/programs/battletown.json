@@ -1,0 +1,16 @@
+{
+  "slug": "battletown",
+  "name": "Battletown",
+  "description": "Make projects, fight bosses and get loot.",
+  "status": "running",
+  "url": "https://hackclub-guides.vercel.app/ysws/battletown/",
+  "site": "https://battletown.hackclub.com",
+  "icon": "https://hackclub-guides.vercel.app/programs/battletown/icon.png",
+  "logo": "https://hackclub-guides.vercel.app/programs/battletown/logo-api.webp",
+  "art": "The icon is the program's own site icon.",
+  "color": "#FF4697",
+  "submit": null,
+  "help": null,
+  "guideCount": 0,
+  "guideSlugs": []
+}

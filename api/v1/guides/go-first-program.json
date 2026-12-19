@@ -1,0 +1,48 @@
+{
+  "slug": "guides/go-first-program",
+  "title": "Run your first Go program",
+  "description": "Create a Go module, write a Hello World program, and run or build it.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/go-first-program/",
+  "external": null,
+  "authors": [
+    {
+      "name": "BananaJeans",
+      "github": "BananaJeanss"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Terminal"
+  ],
+  "languages": [
+    "Go"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": "go-ship",
+  "program": {
+    "slug": "go-ship",
+    "name": "Go Ship!",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/go-ship/",
+    "site": "https://goship.hackclub.com",
+    "icon": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/favicon.ico",
+    "logo": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/GoShip.webp",
+    "art": "Icon and logo from the Go Ship repository, github.com/hackclub/go-ship (MIT).",
+    "color": "#00ADD8"
+  },
+  "source": "https://github.com/hackclub/go-ship/blob/main/public/guides/yourfirstgo.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/go-first-program.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

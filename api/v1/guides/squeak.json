@@ -1,0 +1,47 @@
+{
+  "slug": "guides/squeak",
+  "title": "Squeak",
+  "description": "Make a Custom Mouse!",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/squeak/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Aarav J",
+      "github": "aaravjhamb"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware",
+    "CAD"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "2-3 hours",
+  "minutes": 120,
+  "ysws": "forge",
+  "program": {
+    "slug": "forge",
+    "name": "Forge",
+    "status": "running",
+    "url": "https://hackclub-guides.vercel.app/ysws/forge/",
+    "site": "https://forge.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/forge/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/forge/logo.webp",
+    "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+    "color": "#f6efe6"
+  },
+  "source": "https://github.com/hackclub/forge/blob/main/guides/squeak/guide.md",
+  "license": "none",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/squeak.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

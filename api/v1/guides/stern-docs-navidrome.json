@@ -1,0 +1,36 @@
+{
+  "slug": "guides/stern-docs-navidrome",
+  "title": "Navidrome",
+  "description": "Run Navidrome to stream your music library from your own server.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/stern-docs-navidrome/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Tools"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/stern-docs/blob/main/content/cloudfall/guides/navidrome.md",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/stern-docs-navidrome.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "guides/synth",
+  "title": "Synth",
+  "description": "Let’s make a synth pad with Tone.js",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/synth/",
+  "external": null,
+  "authors": [
+    {
+      "name": "polytroper",
+      "github": "polytroper"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/synth/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28ff1-f3ab-7ce7-a366-51de53aada8c/0demo-6.png",
+  "cover": "https://cdn.hackclub.com/01a28ff1-f3ab-7ce7-a366-51de53aada8c/0demo-6.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "apis",
+  "name": "APIs",
+  "description": "",
+  "url": "https://hackclub-guides.vercel.app/?topic=APIs",
+  "guideCount": 2,
+  "guideSlugs": [
+    "guides/toolsmith-javascript-mcp",
+    "guides/toolsmith-python-mcp"
+  ]
+}

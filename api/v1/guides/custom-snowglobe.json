@@ -1,0 +1,40 @@
+{
+  "slug": "guides/custom-snowglobe",
+  "title": "Making a Custom Digital Snowglobe",
+  "description": "This Jam leads participants through a journey of creating their very own custom digital snowglobe that can even react to device motion!",
+  "type": "jam",
+  "url": "https://hackclub-guides.vercel.app/guides/custom-snowglobe/",
+  "external": null,
+  "authors": [
+    {
+      "name": "VelocityDesign"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "JS",
+    "JavaScript",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "60 minutes",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://jams.hackclub.com/jam/custom-snowglobe",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe9-61fb-7bb4-b545-a4118981e052/0snowglobe.gif",
+  "cover": "https://cdn.hackclub.com/01a28fe9-61fb-7bb4-b545-a4118981e052/0snowglobe.gif",
+  "slides": "https://www.figma.com/file/irzmIKLAgp2DC0Op6LL46d/Snowglobe?type=design&mode=design&t=D4GxfdgxV0G6w8MC-1",
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

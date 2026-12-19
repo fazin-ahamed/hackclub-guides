@@ -1,0 +1,43 @@
+{
+  "slug": "guides/rust-text-game",
+  "title": "Text Adventure Game in Rust",
+  "description": "Make a text adventure game while writing your first Rust program!",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/rust-text-game/",
+  "external": null,
+  "authors": [
+    {
+      "name": "panos",
+      "github": "panos"
+    },
+    {
+      "name": "cfanoulis",
+      "github": "cfanoulis"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "Rust",
+    "Bash"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1-2 hours",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/rust_text_game/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/rust-text-game.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

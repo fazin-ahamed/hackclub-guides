@@ -1,0 +1,39 @@
+{
+  "slug": "guides/building-social-media-apps",
+  "title": "Building Your Own Social Media w/ 🔥 Firebase 🏰",
+  "description": "At the end of this workshop, you'll create your very own social media app that handles users and posts.",
+  "type": "jam",
+  "url": "https://hackclub-guides.vercel.app/guides/building-social-media-apps/",
+  "external": null,
+  "authors": [
+    {
+      "name": "InternetRamen"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML & JS",
+    "JavaScript",
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": null,
+  "program": null,
+  "source": "https://jams.hackclub.com/jam/building-social-media-apps",
+  "license": null,
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe8-5564-741f-8b6f-21eb51df2b93/0000slide_16_9_-_3__1__50.webp",
+  "cover": "https://cdn.hackclub.com/01a28fe8-5564-741f-8b6f-21eb51df2b93/0000slide_16_9_-_3__1__50.webp",
+  "slides": "https://www.figma.com/proto/erQf158AHyOtwmEqWUyI1p/Building-your-own-social-media-app?type=design&node-id=2-4&t=UixZlCs2fBTa1TgT-1&scaling=contain&page-id=2%3A2&mode=design",
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

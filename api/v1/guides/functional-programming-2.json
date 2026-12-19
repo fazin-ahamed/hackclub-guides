@@ -1,0 +1,38 @@
+{
+  "slug": "guides/functional-programming-2",
+  "title": "Functional Programming with JS (Part 2)",
+  "description": "Understand Currying in Functional Programming with Ramda!",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/functional-programming-2/",
+  "external": null,
+  "authors": [
+    {
+      "name": "bajpai244",
+      "github": "bajpai244"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "25 minutes",
+  "minutes": 25,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/functional_programming_2/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/functional-programming-2.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

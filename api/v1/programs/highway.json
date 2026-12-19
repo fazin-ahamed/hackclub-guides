@@ -1,0 +1,30 @@
+{
+  "slug": "highway",
+  "name": "Highway",
+  "description": "Hardware projects of every size, from blinking LEDs to robots. It ended in 2025.",
+  "status": "ended",
+  "url": "https://hackclub-guides.vercel.app/ysws/highway/",
+  "site": "https://highway.hackclub.com",
+  "icon": "https://hackclub-guides.vercel.app/programs/highway/icon.png",
+  "logo": "https://hackclub-guides.vercel.app/programs/highway/logo.webp",
+  "art": "The logo and icon are from Highway's own open source site, github.com/hackclub/highway (MIT).",
+  "color": "#2e2a54",
+  "submit": null,
+  "help": {
+    "channel": "highway",
+    "url": "https://hackclub.slack.com/archives/C08Q1H6D79B"
+  },
+  "guideCount": 10,
+  "guideSlugs": [
+    "guides/custom-keycaps",
+    "guides/decorative-cad",
+    "guides/double-row-keyboards",
+    "guides/easyeda-2-kicad-guide",
+    "guides/jlcpcb-cost-optimizing",
+    "guides/jukebox",
+    "guides/keyboard",
+    "guides/markdown-files",
+    "guides/the-anicept-vex-my-adventures-with-a-corexy-3d-printer",
+    "guides/the-checklist-for-making-mass-produced-pcbs"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "shipfinity",
+  "name": "Shipfinity",
+  "description": "Design a useful Gridfinity bin and have it printed.",
+  "status": "running",
+  "url": "https://hackclub-guides.vercel.app/ysws/shipfinity/",
+  "site": "https://shipfinity.hackclub.dev",
+  "icon": "https://shipfinity.hackclub.dev/bin3.png",
+  "logo": null,
+  "art": "The icon is the Gridfinity bin image used on Shipfinity's official site.",
+  "color": "#818cf8",
+  "submit": null,
+  "help": null,
+  "guideCount": 2,
+  "guideSlugs": [
+    "guides/shipfinity-freecad",
+    "guides/shipfinity-onshape"
+  ]
+}

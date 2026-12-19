@@ -1,0 +1,39 @@
+{
+  "slug": "guides/remote-viewing-raspi",
+  "title": "Remote Viewing",
+  "description": "Set up remote viewing with VNC on Pi",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/remote-viewing-raspi/",
+  "external": null,
+  "authors": [
+    {
+      "name": "1061999",
+      "github": "1061999"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware",
+    "Terminal"
+  ],
+  "languages": [
+    "Bash"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/remote_viewing_raspi/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/remote-viewing-raspi.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

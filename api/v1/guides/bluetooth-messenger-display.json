@@ -1,0 +1,53 @@
+{
+  "slug": "guides/bluetooth-messenger-display",
+  "title": "Bluetooth Messenger Display",
+  "description": "Build a small display that shows messages sent from your phone over Bluetooth.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/bluetooth-messenger-display/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Clay Nicholson",
+      "github": "claynicholson"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Stasis",
+      "for": "the program it was first written for (ended)",
+      "url": "https://github.com/hackclub/stasis"
+    }
+  ],
+  "topics": [
+    "Hardware",
+    "CAD"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "stasis",
+  "program": {
+    "slug": "stasis",
+    "name": "Stasis",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/stasis/",
+    "site": "https://stasis.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/stasis/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/stasis/logo.webp",
+    "art": "The logo and icon are from Stasis's own site repo, github.com/hackclub/stasis.",
+    "color": "#D8D2C3"
+  },
+  "source": "https://github.com/hackclub/stasis/blob/main/app/starter-projects/content/bluetooth.mdx",
+  "license": "none",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/bluetooth-messenger-display.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

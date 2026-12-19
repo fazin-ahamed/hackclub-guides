@@ -1,0 +1,45 @@
+{
+  "slug": "guides/software-setup",
+  "title": "Software setup",
+  "description": "Get your computer ready to build, install GitHub Desktop, VS Code, and connect Hackatime, all from scratch.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/software-setup/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Macondo"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Terminal"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "macondo",
+  "program": {
+    "slug": "macondo",
+    "name": "Macondo",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/macondo/",
+    "site": "https://macondo.hackclub.com",
+    "icon": null,
+    "logo": "https://hackclub-guides.vercel.app/programs/macondo/logo.webp",
+    "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events).",
+    "color": "#3a5a40"
+  },
+  "source": "https://macondo.hackclub.com/docs/environment",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/software-setup.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

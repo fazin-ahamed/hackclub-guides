@@ -1,0 +1,18 @@
+{
+  "slug": "horizons",
+  "name": "Horizons",
+  "description": "Hack Club's flagship hackathons for high schoolers around the world. It has closed.",
+  "status": "ended",
+  "url": "https://hackclub-guides.vercel.app/ysws/horizons/",
+  "site": "https://horizons.hackclub.com",
+  "icon": "https://hackclub-guides.vercel.app/programs/horizons/icon.png",
+  "logo": "https://hackclub-guides.vercel.app/programs/horizons/logo.png",
+  "art": "The icon is the program's own site icon.",
+  "color": "#3a5bd9",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/horizons-faq"
+  ]
+}

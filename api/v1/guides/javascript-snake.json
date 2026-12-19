@@ -1,0 +1,41 @@
+{
+  "slug": "guides/javascript-snake",
+  "title": "JavaScript Snake",
+  "description": "A snake game made with HTML, CSS, and JavaScript!",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/javascript-snake/",
+  "external": null,
+  "authors": [
+    {
+      "name": "GurshanBrar",
+      "github": "GurshanBrar"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games",
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/javascript_snake/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fec-4841-72c5-83f1-9bb71dcbc668/0javascript_snake_cover.png",
+  "cover": "https://cdn.hackclub.com/01a28fec-4841-72c5-83f1-9bb71dcbc668/0javascript_snake_cover.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

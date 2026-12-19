@@ -1,0 +1,39 @@
+{
+  "slug": "guides/craps-simulator",
+  "title": "Craps Simulator",
+  "description": "Enter a parallel universe where gambling is legal and make a gambling simulator in C#",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/craps-simulator/",
+  "external": null,
+  "authors": [
+    {
+      "name": "JakeGerber",
+      "github": "JakeGerber"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Terminal",
+    "Games"
+  ],
+  "languages": [
+    "C#"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/craps_simulator/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe9-4820-7a19-971c-990f2284687c/0screenshot__1441_.png",
+  "cover": "https://cdn.hackclub.com/01a28fe9-4820-7a19-971c-990f2284687c/0screenshot__1441_.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "guides/cubed-shipping-submitting",
+  "title": "Cubed: Shipping & submitting",
+  "description": "How to ship your Cubed project properly and submit it for review.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/cubed-shipping-submitting/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "cubed",
+  "program": {
+    "slug": "cubed",
+    "name": "Cubed",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/cubed/",
+    "site": "https://cubed.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/cubed/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/cubed/logo.png",
+    "art": "The icon is the program's own site icon.",
+    "color": "#26a269"
+  },
+  "source": "https://github.com/hackclub/cubed/blob/main/frontend/src/content/docs/shipping.md",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/cubed-shipping-submitting.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

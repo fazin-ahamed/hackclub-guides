@@ -1,0 +1,16 @@
+{
+  "slug": "snowglobe",
+  "name": "Snowglobe",
+  "description": "Code for 50 hours and go to the largest all-girls hackathon in San Francisco. It ended on 22 November 2026.",
+  "status": "ended",
+  "url": "https://hackclub-guides.vercel.app/ysws/snowglobe/",
+  "site": "https://snowglobe.hackclub.com",
+  "icon": "https://hackclub-guides.vercel.app/programs/snowglobe/icon.png",
+  "logo": "https://hackclub-guides.vercel.app/programs/snowglobe/logo-api.webp",
+  "art": "The icon is the program's own site icon.",
+  "color": "#ec3750",
+  "submit": null,
+  "help": null,
+  "guideCount": 0,
+  "guideSlugs": []
+}

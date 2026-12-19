@@ -1,0 +1,38 @@
+{
+  "slug": "guides/python-data-viz",
+  "title": "Python Data Viz",
+  "description": "Use python to create basic graphs and visualizations with real data",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/python-data-viz/",
+  "external": null,
+  "authors": [
+    {
+      "name": "maddieWillett-boop",
+      "github": "maddieWillett-boop"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Terminal"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/python_data_viz/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fef-6677-7230-9019-2a53a379bd33/0image_from_ios.jpg",
+  "cover": "https://cdn.hackclub.com/01a28fef-6677-7230-9019-2a53a379bd33/0image_from_ios.jpg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

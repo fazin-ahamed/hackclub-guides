@@ -1,0 +1,18 @@
+{
+  "slug": "playground",
+  "name": "Playground",
+  "description": "Build a virtual desktop pet in Godot.",
+  "status": "ended",
+  "url": "https://hackclub-guides.vercel.app/ysws/playground/",
+  "site": "https://playground.hackclub.com",
+  "icon": "https://playground.hackclub.com/icon.png",
+  "logo": "https://raw.githubusercontent.com/hackclub/playground/main/app/assets/images/landing/logo.png",
+  "art": "The icon and logo link to image assets in Playground's official site and repository.",
+  "color": "#338eda",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/playground-godot-pet"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "guides/uno",
+  "title": "Arduino Uno Rev3 Reference",
+  "description": "Reference specs for the Arduino Uno Rev3, with links to the separate Uno R4 boards.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/uno/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Athulbless",
+      "github": "Athulbless"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [
+    "Arduino Uno Rev3",
+    "Reference"
+  ],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/uno/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/uno.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

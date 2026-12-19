@@ -1,0 +1,39 @@
+{
+  "slug": "guides/rock-paper-scissors",
+  "title": "Rock Paper Scissors",
+  "description": "Make a simple rock paper scissors game using Python",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/rock-paper-scissors/",
+  "external": null,
+  "authors": [
+    {
+      "name": "JackTDC",
+      "github": "JackTDC"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games",
+    "Terminal"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/rock_paper_scissors/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28ff0-70c9-7795-ac4a-c13abcb4645a/0rockpaperscissors.png",
+  "cover": "https://cdn.hackclub.com/01a28ff0-70c9-7795-ac4a-c13abcb4645a/0rockpaperscissors.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

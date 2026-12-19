@@ -1,0 +1,18 @@
+{
+  "slug": "mini-midi-magic",
+  "name": "Mini MIDI Magic",
+  "description": "Design a MIDI instrument with a custom circuit, case, and firmware. The program has ended.",
+  "status": "ended",
+  "url": "https://hackclub-guides.vercel.app/ysws/mini-midi-magic/",
+  "site": "https://midi.hackclub.com/",
+  "icon": "https://raw.githubusercontent.com/hackclub/mini-midi-magic/main/site/public/favicon.png",
+  "logo": "https://raw.githubusercontent.com/hackclub/mini-midi-magic/main/assets/readme/controller.png",
+  "art": "The icon and logo are from the Mini MIDI Magic repository.",
+  "color": "#1f2d3d",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/midi-keyboard"
+  ]
+}

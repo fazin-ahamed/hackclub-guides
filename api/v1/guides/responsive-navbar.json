@@ -1,0 +1,40 @@
+{
+  "slug": "guides/responsive-navbar",
+  "title": "Rebar",
+  "description": "Build a fully responsive navbar for your websites.",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/responsive-navbar/",
+  "external": null,
+  "authors": [
+    {
+      "name": "faisalsayed10",
+      "github": "faisalsayed10"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "CSS",
+    "HTML",
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/responsive_navbar/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28ff0-436f-7987-b58c-1e6eda9f3752/0image.png",
+  "cover": "https://cdn.hackclub.com/01a28ff0-436f-7987-b58c-1e6eda9f3752/0image.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

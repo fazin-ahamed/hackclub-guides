@@ -1,0 +1,39 @@
+{
+  "slug": "guides/collaborative-sketch",
+  "title": "Sketch Together",
+  "description": "Real-time collaborative drawing pad using p5.js",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/collaborative-sketch/",
+  "external": null,
+  "authors": [
+    {
+      "name": "jkwok91",
+      "github": "jkwok91"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/collaborative_sketch/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe8-cc89-790d-8fdf-46aadd6238c2/0demo.png",
+  "cover": "https://cdn.hackclub.com/01a28fe8-cc89-790d-8fdf-46aadd6238c2/0demo.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

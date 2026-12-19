@@ -1,0 +1,45 @@
+{
+  "slug": "guides/design-a-case",
+  "title": "Design a case",
+  "description": "Design a case",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/design-a-case/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Fabricate"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "CAD"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": "fabricate",
+  "program": {
+    "slug": "fabricate",
+    "name": "Fabricate",
+    "status": "running",
+    "url": "https://hackclub-guides.vercel.app/ysws/fabricate/",
+    "site": "https://fabricate.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/fabricate/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/fabricate/logo.webp",
+    "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events). The icon is the program's own site icon.",
+    "color": "#1f2d3d"
+  },
+  "source": "https://fabricate.hackclub.com/docs/guides-case",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/design-a-case.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

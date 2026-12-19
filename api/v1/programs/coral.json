@@ -1,0 +1,16 @@
+{
+  "slug": "coral",
+  "name": "Coral",
+  "description": "Make projects, earn shells and camp out on a beach in Australia.",
+  "status": "running",
+  "url": "https://hackclub-guides.vercel.app/ysws/coral/",
+  "site": "https://coral.hackclub.com",
+  "icon": "https://hackclub-guides.vercel.app/programs/coral/icon.png",
+  "logo": "https://hackclub-guides.vercel.app/programs/coral/logo.webp",
+  "art": "The icon is the program's own site icon.",
+  "color": "#F9F1E6",
+  "submit": null,
+  "help": null,
+  "guideCount": 0,
+  "guideSlugs": []
+}

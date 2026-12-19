@@ -1,0 +1,16 @@
+{
+  "slug": "voyage",
+  "name": "Voyage",
+  "description": "Explore Treasure Island with friends, join campaigns and win prizes.",
+  "status": "running",
+  "url": "https://hackclub-guides.vercel.app/ysws/voyage/",
+  "site": "https://voyage.hackclub.com",
+  "icon": "https://hackclub-guides.vercel.app/programs/voyage/icon.png",
+  "logo": "https://hackclub-guides.vercel.app/programs/voyage/logo.webp",
+  "art": "The icon is the program's own site icon.",
+  "color": "#6FBE55",
+  "submit": null,
+  "help": null,
+  "guideCount": 0,
+  "guideSlugs": []
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "guides/stardance-virality-bonus",
+  "title": "Stardance: Virality Bonus",
+  "description": "A critical part of the hacker spirit is actually shipping your project. Now there's a bonus for how well you ship it to the wider world!",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/stardance-virality-bonus/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Clubs"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": "stardance",
+  "program": {
+    "slug": "stardance",
+    "name": "Stardance",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/stardance/",
+    "site": "https://stardance.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/stardance/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/stardance/logo.webp",
+    "art": "The logo and star are from Stardance's own open source site, github.com/hackclub/stardance.",
+    "color": "#120b26"
+  },
+  "source": "https://github.com/hackclub/stardance/blob/main/app/views/guides/topics/virality_bonus.md",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/stardance-virality-bonus.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

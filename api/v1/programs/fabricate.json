@@ -1,0 +1,18 @@
+{
+  "slug": "fabricate",
+  "name": "Fabricate",
+  "description": "Design a hardware project and we will pay for it.",
+  "status": "running",
+  "url": "https://hackclub-guides.vercel.app/ysws/fabricate/",
+  "site": "https://fabricate.hackclub.com",
+  "icon": "https://hackclub-guides.vercel.app/programs/fabricate/icon.png",
+  "logo": "https://hackclub-guides.vercel.app/programs/fabricate/logo.webp",
+  "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events). The icon is the program's own site icon.",
+  "color": "#1f2d3d",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/design-a-case"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "guides/mad-libs",
+  "title": "Mad Libs",
+  "description": "Make a Mad Libs program in C#!",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/mad-libs/",
+  "external": null,
+  "authors": [
+    {
+      "name": "JakeGerber",
+      "github": "JakeGerber"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "C#"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/mad_libs/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fec-6a96-720d-843b-75042991a217/0screenshot__1420_.png",
+  "cover": "https://cdn.hackclub.com/01a28fec-6a96-720d-843b-75042991a217/0screenshot__1420_.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

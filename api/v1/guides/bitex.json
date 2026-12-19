@@ -1,0 +1,40 @@
+{
+  "slug": "guides/bitex",
+  "title": "BitEx",
+  "description": "Build a simple chrome extension which tracks Bitcoin prices.",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/bitex/",
+  "external": null,
+  "authors": [
+    {
+      "name": "faisalsayed10",
+      "github": "faisalsayed10"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "CSS",
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/bitex/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe8-0e99-7361-bff0-324835f07370/0image.png",
+  "cover": "https://cdn.hackclub.com/01a28fe8-0e99-7361-bff0-324835f07370/0image.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,60 @@
+{
+  "slug": "guides/sprig-getting-started",
+  "title": "Let's make our first game in Sprig!",
+  "description": "All Sprig games take place on a grid of tiles.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/sprig-getting-started/",
+  "external": null,
+  "authors": [
+    {
+      "name": "leomcelroy",
+      "github": "leomcelroy"
+    },
+    {
+      "name": "Kognise",
+      "github": "kognise"
+    },
+    {
+      "name": "Lucas",
+      "github": "LucasHT22"
+    },
+    {
+      "name": "jeninh",
+      "github": "jeninh"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "sprig",
+  "program": {
+    "slug": "sprig",
+    "name": "Sprig",
+    "status": "running",
+    "url": "https://hackclub-guides.vercel.app/ysws/sprig/",
+    "site": "https://sprig.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/sprig/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/sprig/logo.webp",
+    "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+    "color": "#0a0a16"
+  },
+  "source": "https://github.com/hackclub/sprig/blob/main/docs/GETTING_STARTED.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/sprig-getting-started.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

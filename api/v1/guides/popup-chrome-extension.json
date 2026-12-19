@@ -1,0 +1,39 @@
+{
+  "slug": "guides/popup-chrome-extension",
+  "title": "Build a Chrome extension!",
+  "description": "Hack your way to productivity by building your own bookmarking Chrome extension",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/popup-chrome-extension/",
+  "external": null,
+  "authors": [
+    {
+      "name": "shreyfirst",
+      "github": "shreyfirst"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/popup_chrome_extension/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-18",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fee-a7dd-797d-b365-1b6ebd79d5e4/0image.png",
+  "cover": "https://cdn.hackclub.com/01a28fee-a7dd-797d-b365-1b6ebd79d5e4/0image.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

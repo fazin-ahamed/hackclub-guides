@@ -1,0 +1,45 @@
+{
+  "slug": "guides/build-a-rhythm-game-in-godot",
+  "title": "Build a rhythm game in Godot",
+  "description": "Make a conductor that keeps notes in time with the music, then build a rhythm game around it in Godot.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/build-a-rhythm-game-in-godot/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Jolly"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "2-3 hours",
+  "minutes": 120,
+  "ysws": "shredder",
+  "program": {
+    "slug": "shredder",
+    "name": "Shredder",
+    "status": "running",
+    "url": "https://hackclub-guides.vercel.app/ysws/shredder/",
+    "site": "https://shredder.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/shredder/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/shredder/logo-api.webp",
+    "art": "The icon is the program's own site icon.",
+    "color": "#DD1440"
+  },
+  "source": "https://shredder.hackclub.com/guides/godot/conductor",
+  "license": "none",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/build-a-rhythm-game-in-godot.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "syscall",
+  "name": "Syscall",
+  "description": "Your first step into systems programming.",
+  "status": "running",
+  "url": "https://hackclub-guides.vercel.app/ysws/syscall/",
+  "site": "https://syscall.hackclub.com",
+  "icon": "https://hackclub-guides.vercel.app/programs/syscall/icon.png",
+  "logo": null,
+  "art": "The program has no icon on its site, so this one is a plain letter.",
+  "color": "#4a5568",
+  "submit": null,
+  "help": null,
+  "guideCount": 0,
+  "guideSlugs": []
+}

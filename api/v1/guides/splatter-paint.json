@@ -1,0 +1,41 @@
+{
+  "slug": "guides/splatter-paint",
+  "title": "Splatter Paint in Your Browser",
+  "description": "Crazy colorful splatter paint in your browser with Paper.js",
+  "type": "jam",
+  "url": "https://hackclub-guides.vercel.app/guides/splatter-paint/",
+  "external": null,
+  "authors": [
+    {
+      "name": "sahitid",
+      "github": "sahitid"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "JS",
+    "CSS",
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30-45 minutes",
+  "minutes": 30,
+  "ysws": null,
+  "program": null,
+  "source": "https://jams.hackclub.com/jam/splatter-paint",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28ff1-5243-764b-9668-cd79d0fd5dd3/1final-demo.png",
+  "cover": "https://cdn.hackclub.com/01a28ff1-5243-764b-9668-cd79d0fd5dd3/1final-demo.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

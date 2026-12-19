@@ -1,0 +1,45 @@
+{
+  "slug": "guides/the-multiplayer-card",
+  "title": "The Multiplayer card",
+  "description": "Make something two (or more!) people can use together, at the same time. A game, a shared whiteboard, a chat, a co-op puzzle… anything where what I do shows...",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/the-multiplayer-card/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Crescent"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "3-5 hours",
+  "minutes": 180,
+  "ysws": "crescent",
+  "program": {
+    "slug": "crescent",
+    "name": "Crescent",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/crescent/",
+    "site": "https://crescent.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/crescent/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/crescent/logo-api.webp",
+    "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events).",
+    "color": "#2b1d4f"
+  },
+  "source": "https://crescent.hackclub.com/guides/multiplayer",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/the-multiplayer-card.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

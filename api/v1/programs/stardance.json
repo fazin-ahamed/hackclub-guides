@@ -1,0 +1,27 @@
+{
+  "slug": "stardance",
+  "name": "Stardance",
+  "description": "Hack Club's big summer STEM event, made with NASA, AMD and GitHub. It ended on 31 October 2026.",
+  "status": "ended",
+  "url": "https://hackclub-guides.vercel.app/ysws/stardance/",
+  "site": "https://stardance.hackclub.com",
+  "icon": "https://hackclub-guides.vercel.app/programs/stardance/icon.png",
+  "logo": "https://hackclub-guides.vercel.app/programs/stardance/logo.webp",
+  "art": "The logo and star are from Stardance's own open source site, github.com/hackclub/stardance.",
+  "color": "#120b26",
+  "submit": null,
+  "help": {
+    "channel": "stardance-help",
+    "url": "https://hackclub.slack.com/archives/C0AP0NMSP3P"
+  },
+  "guideCount": 7,
+  "guideSlugs": [
+    "guides/stardance-hardware-becoming-a-super-hardware-builder",
+    "guides/stardance-hardware-hardware",
+    "guides/stardance-hardware-project-tiers",
+    "guides/stardance-hardware-starting-your-hardware-project",
+    "guides/stardance-ive-set-up-my-account-now-what",
+    "guides/stardance-software-in-stardance-101",
+    "guides/stardance-virality-bonus"
+  ]
+}

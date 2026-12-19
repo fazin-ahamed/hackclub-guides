@@ -1,0 +1,39 @@
+{
+  "slug": "guides/pacman-game",
+  "title": "Pac-Man Game",
+  "description": "Simple Pac-Man Game using Python",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/pacman-game/",
+  "external": null,
+  "authors": [
+    {
+      "name": "YashKalbande",
+      "github": "YashKalbande"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games",
+    "Terminal"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/pacman_game/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/pacman-game.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

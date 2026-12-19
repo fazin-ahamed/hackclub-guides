@@ -1,0 +1,40 @@
+{
+  "slug": "guides/chart-js",
+  "title": "Charts with Chart.js",
+  "description": "Use a JavaScript library to make cool charts!",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/chart-js/",
+  "external": null,
+  "authors": [
+    {
+      "name": "wollygfx",
+      "github": "wollygfx"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/chart_js/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe8-57cc-7938-9ec3-993fbf14a335/0screen_recording_2020-12-11_at_10.42.35_pm.gif",
+  "cover": "https://cdn.hackclub.com/01a28fe8-57cc-7938-9ec3-993fbf14a335/0screen_recording_2020-12-11_at_10.42.35_pm.gif",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

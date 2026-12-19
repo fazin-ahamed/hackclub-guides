@@ -1,0 +1,38 @@
+{
+  "slug": "guides/react-hooks",
+  "title": "React Hooks API",
+  "description": "An introduction to the new React Hooks API",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/react-hooks/",
+  "external": null,
+  "authors": [
+    {
+      "name": "shmishtopher",
+      "github": "shmishtopher"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/react_hooks/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/react-hooks.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

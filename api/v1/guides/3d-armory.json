@@ -1,0 +1,37 @@
+{
+  "slug": "guides/3d-armory",
+  "title": "Forge of Legends: Crafting Weapons, Shields, and Armor in TinkerCAD",
+  "description": "In this Jam, you'll be creating an awesome sword (or other item) in TinkerCAD. You will learn valuable skills around not only how to 3D model the sword example but also generally the ways designers think of their objects. Building something tangible while learning important concepts - two birds with one stone!",
+  "type": "batch",
+  "url": "https://hackclub-guides.vercel.app/guides/3d-armory/",
+  "external": null,
+  "authors": [
+    {
+      "name": "thesuperRL"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "CAD"
+  ],
+  "languages": [
+    "CAD"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1-2 hours",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://jams.hackclub.com/batch/3d-armory",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe6-959e-7a3d-90ae-15aae36dfce2/0000image__4___1__50.webp",
+  "cover": "https://cdn.hackclub.com/01a28fe6-959e-7a3d-90ae-15aae36dfce2/0000image__4___1__50.webp",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "guides/jolts-guides-flight-controller-10-routing",
+  "title": "Flight Controller: Routing and ground pours",
+  "description": "Route the flight controller traces and add ground pours for a clean, quiet board.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/jolts-guides-flight-controller-10-routing/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware",
+    "CAD"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "advanced",
+  "time": "3 hours",
+  "minutes": 180,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/jolts/blob/main/content/guides/flight-controller/10-routing.mdx",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/jolts-guides-flight-controller-10-routing.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

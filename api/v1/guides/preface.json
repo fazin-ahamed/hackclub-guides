@@ -1,0 +1,35 @@
+{
+  "slug": "guides/preface",
+  "title": "Preface",
+  "description": "Read this before beginning any of the workshops",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/preface/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club staff"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "10 minutes",
+  "minutes": 10,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/preface/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/preface.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "macondo",
+  "name": "Macondo",
+  "description": "Macondo has ended. Its guides are kept for reference.",
+  "status": "ended",
+  "url": "https://hackclub-guides.vercel.app/ysws/macondo/",
+  "site": "https://macondo.hackclub.com",
+  "icon": null,
+  "logo": "https://hackclub-guides.vercel.app/programs/macondo/logo.webp",
+  "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events).",
+  "color": "#3a5a40",
+  "submit": null,
+  "help": null,
+  "guideCount": 3,
+  "guideSlugs": [
+    "guides/get-your-own-domain",
+    "guides/learn-how-to-use-an-api",
+    "guides/software-setup"
+  ]
+}

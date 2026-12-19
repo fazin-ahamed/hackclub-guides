@@ -1,0 +1,49 @@
+{
+  "slug": "guides/tty-opentui",
+  "title": "Making your first TUI with opentui",
+  "description": "A todo app in your terminal using react, bun and opentui",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/tty-opentui/",
+  "external": null,
+  "authors": [
+    {
+      "name": "cloudglides",
+      "github": "cloudglides"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Terminal",
+    "Web"
+  ],
+  "languages": [
+    "Bash"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": "tty",
+  "program": {
+    "slug": "tty",
+    "name": "TTY",
+    "status": "running",
+    "url": "https://hackclub-guides.vercel.app/ysws/tty/",
+    "site": "https://tty.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/tty/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/tty/logo.webp",
+    "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+    "color": "#ec3750"
+  },
+  "source": "https://github.com/hackclub/tty/blob/main/guides/opentui.mdx",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/tty-opentui.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

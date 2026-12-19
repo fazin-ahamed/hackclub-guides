@@ -1,0 +1,36 @@
+{
+  "slug": "guides/slash-z-guide-2-scheduled-meetings",
+  "title": "2. Scheduled Meetings",
+  "description": "Install the Slash-Z Google Calendar add-on and schedule Zoom meetings for your club.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/slash-z-guide-2-scheduled-meetings/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Clubs"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "15 minutes",
+  "minutes": 15,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/slash-z-guide/blob/main/guide/2_scheduled_meetings.md",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/slash-z-guide-2-scheduled-meetings.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

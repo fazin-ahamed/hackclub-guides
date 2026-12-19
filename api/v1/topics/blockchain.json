@@ -1,0 +1,10 @@
+{
+  "slug": "blockchain",
+  "name": "Blockchain",
+  "description": "Write smart contracts and make your own tokens.",
+  "url": "https://hackclub-guides.vercel.app/?topic=Blockchain",
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/erc-20-token"
+  ]
+}

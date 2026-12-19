@@ -1,0 +1,38 @@
+{
+  "slug": "guides/python-turtle",
+  "title": "Python Turtle",
+  "description": "Draw shapes & patterns using Python’s Turtle library",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/python-turtle/",
+  "external": null,
+  "authors": [
+    {
+      "name": "YashKalbande",
+      "github": "YashKalbande"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Terminal"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/python_turtle/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/python-turtle.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,52 @@
+{
+  "slug": "guides/tty-start",
+  "title": "tty: Start here",
+  "description": "Start here for tty: pick a terminal project, track your hours and ship your first app.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/tty-start/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Hack Club",
+      "for": "original guide and MIT copyright holder (2026)",
+      "url": "https://github.com/hackclub/tty"
+    }
+  ],
+  "topics": [
+    "Terminal"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1-3 days",
+  "minutes": 60,
+  "ysws": "tty",
+  "program": {
+    "slug": "tty",
+    "name": "TTY",
+    "status": "running",
+    "url": "https://hackclub-guides.vercel.app/ysws/tty/",
+    "site": "https://tty.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/tty/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/tty/logo.webp",
+    "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+    "color": "#ec3750"
+  },
+  "source": "https://github.com/hackclub/tty/blob/main/guides/start.mdx",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/tty-start.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

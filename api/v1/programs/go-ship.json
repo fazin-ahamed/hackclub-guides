@@ -1,0 +1,22 @@
+{
+  "slug": "go-ship",
+  "name": "Go Ship!",
+  "description": "Build a project in Go and earn prizes, including a Gopher plushie.",
+  "status": "ended",
+  "url": "https://hackclub-guides.vercel.app/ysws/go-ship/",
+  "site": "https://goship.hackclub.com",
+  "icon": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/favicon.ico",
+  "logo": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/GoShip.webp",
+  "art": "Icon and logo from the Go Ship repository, github.com/hackclub/go-ship (MIT).",
+  "color": "#00ADD8",
+  "submit": null,
+  "help": null,
+  "guideCount": 5,
+  "guideSlugs": [
+    "guides/go-first-program",
+    "guides/go-gin",
+    "guides/go-setup",
+    "guides/go-slack-bot",
+    "guides/go-taskfile"
+  ]
+}

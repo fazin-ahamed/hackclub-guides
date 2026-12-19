@@ -1,0 +1,38 @@
+{
+  "slug": "guides/oscillart",
+  "title": "Oscillart: Create Sine Wave Music and Art",
+  "description": "Build your own Javascript web app! You'll use the Javascript Web-Audio API to play music, the Javascript Canvas to draw sine waves, the MediaRecorder API to record videos of your artwork. Plus, you'll add in sliders and inputs that allow users to customize their artwork and music.",
+  "type": "batch",
+  "url": "https://hackclub-guides.vercel.app/guides/oscillart/",
+  "external": null,
+  "authors": [
+    {
+      "name": "celesteroselli",
+      "github": "celesteroselli"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "5 hours",
+  "minutes": 300,
+  "ysws": null,
+  "program": null,
+  "source": "https://jams.hackclub.com/batch/oscillart",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/019d2aa3-7ee7-73e0-9120-3612498d8ee4/2026_03_26_0i5_Kleki%20(1).png",
+  "cover": "https://cdn.hackclub.com/019d2aa3-7ee7-73e0-9120-3612498d8ee4/2026_03_26_0i5_Kleki%20(1).png",
+  "slides": null,
+  "video": "https://cdn.hackclub.com/019d2aa3-e91b-7db5-93c7-faf676655e41/DEMO.mov",
+  "buildNext": [],
+  "finish": true
+}

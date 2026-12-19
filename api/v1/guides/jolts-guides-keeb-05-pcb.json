@@ -1,0 +1,37 @@
+{
+  "slug": "guides/jolts-guides-keeb-05-pcb",
+  "title": "Mechanical Keyboard: PCB layout",
+  "description": "Lay out the keyboard switches and route the key matrix traces on your PCB.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/jolts-guides-keeb-05-pcb/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware",
+    "CAD"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "advanced",
+  "time": "3 hours",
+  "minutes": 180,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/jolts/blob/main/content/guides/keeb/05-pcb.mdx",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/jolts-guides-keeb-05-pcb.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

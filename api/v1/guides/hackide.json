@@ -1,0 +1,40 @@
+{
+  "slug": "guides/hackide",
+  "title": "Hack IDE",
+  "description": "Make an IDE with HTML, Javascript and CSS!",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/hackide/",
+  "external": null,
+  "authors": [
+    {
+      "name": "bajpai244",
+      "github": "bajpai244"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/hackide/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/hackide.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

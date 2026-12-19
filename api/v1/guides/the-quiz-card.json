@@ -1,0 +1,45 @@
+{
+  "slug": "guides/the-quiz-card",
+  "title": "The Quiz card",
+  "description": "Make a quiz, a trivia game or a guessing game. If it asks somebody something and checks their answer, it counts!",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/the-quiz-card/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Crescent"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "crescent",
+  "program": {
+    "slug": "crescent",
+    "name": "Crescent",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/crescent/",
+    "site": "https://crescent.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/crescent/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/crescent/logo-api.webp",
+    "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events).",
+    "color": "#2b1d4f"
+  },
+  "source": "https://crescent.hackclub.com/guides/quiz",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/the-quiz-card.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,60 @@
+{
+  "slug": "guides/typescript-with-hono",
+  "title": "Build an API in TypeScript with Hono",
+  "description": "Build an API with Hono, a lightweight framework (easily deployed to Workers).",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/typescript-with-hono/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Sahil Deshmukh",
+      "github": "sadeshmukh"
+    },
+    {
+      "name": "Jolly",
+      "github": "jollyroger182"
+    }
+  ],
+  "credits": [
+    {
+      "name": "RaspAPI",
+      "for": "the program it was first written for (ended)",
+      "url": "https://github.com/hackclub/raspapi"
+    }
+  ],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "TypeScript",
+    "SQL",
+    "Bash"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "raspapi",
+  "program": {
+    "slug": "raspapi",
+    "name": "RaspAPI",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/raspapi/",
+    "site": "https://raspapi.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/raspapi/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/raspapi/logo.png",
+    "art": "The icon is the program's own site icon.",
+    "color": "#3d0516"
+  },
+  "source": "https://github.com/hackclub/raspapi/blob/main/src/content/guides/building/ts-hono.md",
+  "license": "none",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/typescript-with-hono.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

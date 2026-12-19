@@ -1,0 +1,47 @@
+{
+  "slug": "guides/fallen-firmware-make-it-react",
+  "title": "Tamagotchi firmware: Make it react",
+  "description": "Stats decay over time using [`millis()`](https://docs.arduino.cc/language-reference/en/functions/time/millis/) instead of [`delay()`](https://docs.arduino.cc/language-reference/en/functions/",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/fallen-firmware-make-it-react/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [
+    "Arduino"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "fallen",
+  "program": {
+    "slug": "fallen",
+    "name": "Fallen",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/fallen/",
+    "site": "https://fallen.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/fallen/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/fallen/logo.webp",
+    "art": "The icon is the program's own site icon.",
+    "color": "#E98C21"
+  },
+  "source": "https://github.com/hackclub/fallen/blob/main/platform/app/frontend/guides/tamagotchi-firmware/make-it-react.mdx",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/fallen-firmware-make-it-react.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

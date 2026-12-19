@@ -1,0 +1,39 @@
+{
+  "slug": "guides/stopwatch",
+  "title": "Stopwatch",
+  "description": "Build a simple stopwatch with HTML, CSS, & JavaScript",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/stopwatch/",
+  "external": null,
+  "authors": [
+    {
+      "name": "faisalsayed10",
+      "github": "faisalsayed10"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/stopwatch/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/019e030c-274a-7d90-b0f6-7f7bcde68e32/unknown__1___1_.png",
+  "cover": "https://cdn.hackclub.com/019e030c-274a-7d90-b0f6-7f7bcde68e32/unknown__1___1_.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

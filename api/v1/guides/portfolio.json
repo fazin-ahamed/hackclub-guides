@@ -1,0 +1,39 @@
+{
+  "slug": "guides/portfolio",
+  "title": "Portfolio",
+  "description": "Build your first website",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/portfolio/",
+  "external": null,
+  "authors": [
+    {
+      "name": "jonleung",
+      "github": "jonleung"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/portfolio/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/portfolio.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

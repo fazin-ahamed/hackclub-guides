@@ -1,0 +1,45 @@
+{
+  "slug": "guides/basic-music-theory-for-game-makers",
+  "title": "Basic music theory for game makers",
+  "description": "The basic music theory you need before you make the music for a rhythm game.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/basic-music-theory-for-game-makers/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Kibb"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": "shredder",
+  "program": {
+    "slug": "shredder",
+    "name": "Shredder",
+    "status": "running",
+    "url": "https://hackclub-guides.vercel.app/ysws/shredder/",
+    "site": "https://shredder.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/shredder/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/shredder/logo-api.webp",
+    "art": "The icon is the program's own site icon.",
+    "color": "#DD1440"
+  },
+  "source": "https://shredder.hackclub.com/guides/music/theory",
+  "license": "none",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/basic-music-theory-for-game-makers.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

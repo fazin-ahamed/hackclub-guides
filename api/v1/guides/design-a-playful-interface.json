@@ -1,0 +1,60 @@
+{
+  "slug": "guides/design-a-playful-interface",
+  "title": "Design a Playful Interface",
+  "description": "Give an interface a clear visual hierarchy, consistent controls and accessible feedback.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/design-a-playful-interface/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [
+    {
+      "name": "The Hack Foundation",
+      "for": "Adapted from Save Point's MIT-licensed design system",
+      "url": "https://github.com/hackclub/savepoint/blob/main/design/system/README.md"
+    }
+  ],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "CSS"
+  ],
+  "tags": [
+    "UI",
+    "visual design",
+    "accessibility",
+    "responsive design"
+  ],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "savepoint",
+  "program": {
+    "slug": "savepoint",
+    "name": "Save Point",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/savepoint/",
+    "site": "https://savepoint.hackclub.com",
+    "icon": "https://raw.githubusercontent.com/hackclub/savepoint/main/design/system/assets/Logos/save-point-logo-square.svg",
+    "logo": "https://raw.githubusercontent.com/hackclub/savepoint/main/design/system/assets/Logos/save-point-logo.png",
+    "art": "Official Save Point icon and wordmark from github.com/hackclub/savepoint.",
+    "color": "#ffffff"
+  },
+  "source": "https://github.com/hackclub/savepoint/blob/main/design/system/README.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/design-a-playful-interface.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

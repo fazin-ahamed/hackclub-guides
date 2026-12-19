@@ -1,0 +1,40 @@
+{
+  "slug": "guides/pomodoro-app",
+  "title": "Pomodoro App",
+  "description": "I'm sure you've used a timer before, whether for work or just for fun!",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/pomodoro-app/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/pomodoro_app/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/pomodoro-app.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "guides/fallen-cad-cut-the-holes",
+  "title": "Tamagotchi CAD: Cut the holes",
+  "description": "I added a hole for the battery and a hole for the USB-C. Generally, there may be issues printing this, but for this small amount of bridging there shouldn't be any issues!",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/fallen-cad-cut-the-holes/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "CAD"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "15 minutes",
+  "minutes": 15,
+  "ysws": "fallen",
+  "program": {
+    "slug": "fallen",
+    "name": "Fallen",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/fallen/",
+    "site": "https://fallen.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/fallen/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/fallen/logo.webp",
+    "art": "The icon is the program's own site icon.",
+    "color": "#E98C21"
+  },
+  "source": "https://github.com/hackclub/fallen/blob/main/platform/app/frontend/guides/tamagotchi-cad/cut-the-holes.mdx",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/fallen-cad-cut-the-holes.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

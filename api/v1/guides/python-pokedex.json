@@ -1,0 +1,38 @@
+{
+  "slug": "guides/python-pokedex",
+  "title": "Pokedex with Python",
+  "description": "Create a Pokemon Simulator with Python",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/python-pokedex/",
+  "external": null,
+  "authors": [
+    {
+      "name": "ryanchou-dev",
+      "github": "ryanchou-dev"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Terminal"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/python_pokedex/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://images.unsplash.com/photo-1605979257913-1704eb7b6246?ixid=MnwxMjA3fDB8MHxzZWFyY2h8Mnx8cG9rZW1vbnxlbnwwfHwwfHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+  "cover": "https://images.unsplash.com/photo-1605979257913-1704eb7b6246?ixid=MnwxMjA3fDB8MHxzZWFyY2h8Mnx8cG9rZW1vbnxlbnwwfHwwfHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

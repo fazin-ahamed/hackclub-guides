@@ -1,0 +1,37 @@
+{
+  "slug": "guides/sprig",
+  "title": "Make Your First 2D Game with Sprig",
+  "description": "Get started making your very first game with the Sprig game engine, using JavaScript! Sprig is a great tool for both beginners and advanced programmers, and if you make a game, you can get a free DIY handheld console! Follow this four-part series in order, and you'll get to make your very own puzzle game.",
+  "type": "batch",
+  "url": "https://hackclub-guides.vercel.app/guides/sprig/",
+  "external": null,
+  "authors": [
+    {
+      "name": "recursiveforte",
+      "github": "recursiveforte"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games",
+    "Web"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "5 hours",
+  "minutes": 300,
+  "ysws": null,
+  "program": null,
+  "source": "https://jams.hackclub.com/batch/sprig",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28ff1-a1d4-721a-b93c-35ed18b5918b/00003__1_-2.webp",
+  "cover": "https://cdn.hackclub.com/01a28ff1-a1d4-721a-b93c-35ed18b5918b/00003__1_-2.webp",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "pixl",
+  "name": "Pixl",
+  "description": "Build software and hardware projects in Pixl's open world and earn pixels and prizes.",
+  "status": "running",
+  "url": "https://hackclub-guides.vercel.app/ysws/pixl/",
+  "site": "https://pixl.hackclub.com",
+  "icon": "https://raw.githubusercontent.com/hackclub/pixl/main/apps/game/icon.svg",
+  "logo": "https://raw.githubusercontent.com/hackclub/pixl/main/apps/pixl-dashboard/public/pixl-logo.png",
+  "art": "The icon and wordmark link to the official Pixl repository.",
+  "color": "#F5EED2",
+  "submit": null,
+  "help": {
+    "channel": "pixl",
+    "url": "https://hackclub.slack.com/archives/C0B5P4N0WHH"
+  },
+  "guideCount": 9,
+  "guideSlugs": [
+    "guides/pixl-130-first-site",
+    "guides/pixl-250-html",
+    "guides/pixl-260-slack",
+    "guides/pixl-270-roblox",
+    "guides/pixl-280-react-native",
+    "guides/pixl-290-pixel-art",
+    "guides/pixl-300-hackatime",
+    "guides/pixl-building",
+    "guides/pixl-getting-unstuck"
+  ]
+}

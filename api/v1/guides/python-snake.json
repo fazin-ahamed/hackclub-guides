@@ -1,0 +1,39 @@
+{
+  "slug": "guides/python-snake",
+  "title": "Snake Game",
+  "description": "The classic snake game recreated in Python",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/python-snake/",
+  "external": null,
+  "authors": [
+    {
+      "name": "kyryloren",
+      "github": "kyryloren"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games",
+    "Terminal"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/python_snake/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fef-9125-76e5-b256-bd6000e9e262/0snake.png",
+  "cover": "https://cdn.hackclub.com/01a28fef-9125-76e5-b256-bd6000e9e262/0snake.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

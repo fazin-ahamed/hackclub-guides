@@ -1,0 +1,37 @@
+{
+  "slug": "guides/jolts-guides-flight-controller-05-sensors",
+  "title": "Flight Controller: Sensors and microSD",
+  "description": "Wire up the IMU, barometer and microSD logging on your flight controller.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/jolts-guides-flight-controller-05-sensors/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware",
+    "CAD"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/jolts/blob/main/content/guides/flight-controller/05-sensors.mdx",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/jolts-guides-flight-controller-05-sensors.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

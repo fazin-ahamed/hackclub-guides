@@ -1,0 +1,49 @@
+{
+  "slug": "guides/go-setup",
+  "title": "Set up Go",
+  "description": "Install Go and verify your toolchain on macOS, Windows or Linux.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/go-setup/",
+  "external": null,
+  "authors": [
+    {
+      "name": "BananaJeans",
+      "github": "BananaJeanss"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Tools"
+  ],
+  "languages": [
+    "Go",
+    "Bash"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "15 minutes",
+  "minutes": 15,
+  "ysws": "go-ship",
+  "program": {
+    "slug": "go-ship",
+    "name": "Go Ship!",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/go-ship/",
+    "site": "https://goship.hackclub.com",
+    "icon": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/favicon.ico",
+    "logo": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/GoShip.webp",
+    "art": "Icon and logo from the Go Ship repository, github.com/hackclub/go-ship (MIT).",
+    "color": "#00ADD8"
+  },
+  "source": "https://github.com/hackclub/go-ship/blob/main/public/guides/gosetup.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/go-setup.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

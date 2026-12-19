@@ -1,0 +1,39 @@
+{
+  "slug": "guides/cli-app-with-nodejs",
+  "title": "CLI App",
+  "description": "Craft your own CLI App using Node.js",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/cli-app-with-nodejs/",
+  "external": null,
+  "authors": [
+    {
+      "name": "aaryanporwal",
+      "github": "aaryanporwal"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Terminal"
+  ],
+  "languages": [
+    "JavaScript",
+    "Bash"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/cli_app_with_nodejs/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe8-9e56-757e-8e25-86ffdbd40902/0image.png",
+  "cover": "https://cdn.hackclub.com/01a28fe8-9e56-757e-8e25-86ffdbd40902/0image.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "guides/fallen-cad-tips",
+  "title": "Tamagotchi CAD: Tips",
+  "description": "I recommend **not** following the above 1:1; this was my process, and it will differ greatly from yours!",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/fallen-cad-tips/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "CAD"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": "fallen",
+  "program": {
+    "slug": "fallen",
+    "name": "Fallen",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/fallen/",
+    "site": "https://fallen.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/fallen/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/fallen/logo.webp",
+    "art": "The icon is the program's own site icon.",
+    "color": "#E98C21"
+  },
+  "source": "https://github.com/hackclub/fallen/blob/main/platform/app/frontend/guides/tamagotchi-cad/tips.mdx",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/fallen-cad-tips.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

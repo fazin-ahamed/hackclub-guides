@@ -1,0 +1,42 @@
+{
+  "slug": "guides/hardware-codex-troubleshooting",
+  "title": "Troubleshooting 101",
+  "description": "You're going to run into a LOT of issues while working on your project!",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/hardware-codex-troubleshooting/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Alex Ren",
+      "github": "qcoral"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Hardware Codex",
+      "for": "Hack Club hardware docs, the source of this guide",
+      "url": "https://github.com/qcoral/hardware-docs"
+    }
+  ],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/qcoral/hardware-docs/blob/main/site/src/content/docs/building/troubleshooting.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/hardware-codex-troubleshooting.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

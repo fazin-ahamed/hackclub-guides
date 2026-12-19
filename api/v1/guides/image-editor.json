@@ -1,0 +1,40 @@
+{
+  "slug": "guides/image-editor",
+  "title": "Image Editor",
+  "description": "Make your own image editor",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/image-editor/",
+  "external": null,
+  "authors": [
+    {
+      "name": "wollygfx",
+      "github": "wollygfx"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "JavaScript",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/image_editor/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fec-4612-7d2e-afea-a90e122d0bea/0image.png",
+  "cover": "https://cdn.hackclub.com/01a28fec-4612-7d2e-afea-a90e122d0bea/0image.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

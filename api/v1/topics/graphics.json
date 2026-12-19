@@ -1,0 +1,10 @@
+{
+  "slug": "graphics",
+  "name": "Graphics",
+  "description": "Draw with code: shaders, fractals and art made from math.",
+  "url": "https://hackclub-guides.vercel.app/?topic=Graphics",
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/glsl-shaders"
+  ]
+}

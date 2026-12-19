@@ -1,0 +1,39 @@
+{
+  "slug": "guides/contact-form-serverless",
+  "title": "Serverless Contact Form",
+  "description": "Make a website “contact me” form using Netlify serverless functions",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/contact-form-serverless/",
+  "external": null,
+  "authors": [
+    {
+      "name": "shreyfirst",
+      "github": "shreyfirst"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/contact_form_serverless/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe9-2355-778c-af05-fe49b6c0a056/0image.png",
+  "cover": "https://cdn.hackclub.com/01a28fe9-2355-778c-af05-fe49b6c0a056/0image.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

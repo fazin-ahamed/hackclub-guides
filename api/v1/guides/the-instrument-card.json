@@ -1,0 +1,45 @@
+{
+  "slug": "guides/the-instrument-card",
+  "title": "The Instrument card",
+  "description": "Make an instrument! Anything that makes music when you play it: a synth, a guitar, a harp, a drum machine… Hardware and software both count.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/the-instrument-card/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Crescent"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "crescent",
+  "program": {
+    "slug": "crescent",
+    "name": "Crescent",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/crescent/",
+    "site": "https://crescent.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/crescent/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/crescent/logo-api.webp",
+    "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events).",
+    "color": "#2b1d4f"
+  },
+  "source": "https://crescent.hackclub.com/guides/instrument",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/the-instrument-card.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

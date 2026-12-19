@@ -1,0 +1,45 @@
+{
+  "slug": "guides/horizons-faq",
+  "title": "Horizons: FAQ",
+  "description": "Horizons Nexus (the event in San Francisco) is on June 19-21st! All other events run throughout June, July and August, and can be seen by visiting the [events page](https://horizons.hackclub",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/horizons-faq/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Clubs"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "horizons",
+  "program": {
+    "slug": "horizons",
+    "name": "Horizons",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/horizons/",
+    "site": "https://horizons.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/horizons/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/horizons/logo.png",
+    "art": "The icon is the program's own site icon.",
+    "color": "#3a5bd9"
+  },
+  "source": "https://github.com/hackclub/horizons/blob/main/frontend/static/content/faq.md",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/horizons-faq.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

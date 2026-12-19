@@ -1,0 +1,39 @@
+{
+  "slug": "guides/running-a-sprig-workshop",
+  "title": "Running a Sprig Workshop",
+  "description": "Spice up your club meetings or hackathon with Sprig.",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/running-a-sprig-workshop/",
+  "external": null,
+  "authors": [
+    {
+      "name": "leomcelroy",
+      "github": "leomcelroy"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Clubs",
+    "Games"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/sprig/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://user-images.githubusercontent.com/27078897/192053140-3bf9cc19-0aa4-4cdb-9845-e4fdf04f2286.jpg",
+  "cover": "https://user-images.githubusercontent.com/27078897/192053140-3bf9cc19-0aa4-4cdb-9845-e4fdf04f2286.jpg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "guides/godot-platformer",
+  "title": "Build a Godot Platformer Game (Jumpstart)",
+  "description": "Create a platformer game using Godot, beginner-friendly",
+  "type": "jam",
+  "url": "https://hackclub-guides.vercel.app/guides/godot-platformer/",
+  "external": null,
+  "authors": [
+    {
+      "name": "themagicfrog",
+      "github": "themagicfrog"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "100 minutes",
+  "minutes": 100,
+  "ysws": null,
+  "program": null,
+  "source": "https://jams.hackclub.com/jam/godot-platformer",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/019d2a83-a7c4-7bfd-a973-828dde0cbf11/Screenshot%202025-08-14%20at%209.16.19%E2%80%AFPM%20(1).png",
+  "cover": "https://cdn.hackclub.com/019d2a83-a7c4-7bfd-a973-828dde0cbf11/Screenshot%202025-08-14%20at%209.16.19%E2%80%AFPM%20(1).png",
+  "slides": "https://www.figma.com/deck/j0xld5JL1PLVmndZPV6YSi",
+  "video": "https://www.youtube.com/embed/G7iZHazD4wo",
+  "buildNext": [],
+  "finish": true
+}

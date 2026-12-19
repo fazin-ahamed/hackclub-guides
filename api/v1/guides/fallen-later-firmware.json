@@ -1,0 +1,45 @@
+{
+  "slug": "guides/fallen-later-firmware",
+  "title": "Tamagotchi later: Firmware",
+  "description": "Firmware is the code that brings your Tamagotchi to life. You write it in the Arduino IDE and upload it to the XIAO over USB-C.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/fallen-later-firmware/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "15 minutes",
+  "minutes": 15,
+  "ysws": "fallen",
+  "program": {
+    "slug": "fallen",
+    "name": "Fallen",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/fallen/",
+    "site": "https://fallen.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/fallen/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/fallen/logo.webp",
+    "art": "The icon is the program's own site icon.",
+    "color": "#E98C21"
+  },
+  "source": "https://github.com/hackclub/fallen/blob/main/platform/app/frontend/guides/tamagotchi/later/firmware.mdx",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/fallen-later-firmware.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

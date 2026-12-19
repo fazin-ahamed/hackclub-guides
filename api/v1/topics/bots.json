@@ -1,0 +1,14 @@
+{
+  "slug": "bots",
+  "name": "Bots",
+  "description": "Bots for Slack, Discord and anywhere else people chat.",
+  "url": "https://hackclub-guides.vercel.app/?topic=Bots",
+  "guideCount": 5,
+  "guideSlugs": [
+    "guides/go-slack-bot",
+    "guides/pixl-260-slack",
+    "guides/pyramid-discord-bot",
+    "guides/the-bot-card",
+    "guides/the-chatterbox-card"
+  ]
+}

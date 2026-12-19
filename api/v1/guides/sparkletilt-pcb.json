@@ -1,0 +1,38 @@
+{
+  "slug": "guides/sparkletilt-pcb",
+  "title": "SparkleTilt: Design a Digital Level PCB",
+  "description": "Ever wondered how your phone knows when you tilt it? What makes an Arduino tick? With this jam, you'll level up your circuit skills by building your own Arduino-compatible level PCB! You can use it to measure angles, decorate your room, or do anything you can with an Arduino!",
+  "type": "batch",
+  "url": "https://hackclub-guides.vercel.app/guides/sparkletilt-pcb/",
+  "external": null,
+  "authors": [
+    {
+      "name": "karmanyaahm",
+      "github": "karmanyaahm"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [
+    "C"
+  ],
+  "tags": [],
+  "difficulty": "advanced",
+  "time": "8 hours",
+  "minutes": 480,
+  "ysws": null,
+  "program": null,
+  "source": "https://jams.hackclub.com/batch/sparkletilt-pcb",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28ff1-286f-7452-8bd0-b2313faef398/00001__1__50_50.webp",
+  "cover": "https://cdn.hackclub.com/01a28ff1-286f-7452-8bd0-b2313faef398/00001__1__50_50.webp",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

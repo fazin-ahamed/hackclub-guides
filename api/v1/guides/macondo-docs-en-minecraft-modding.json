@@ -1,0 +1,36 @@
+{
+  "slug": "guides/macondo-docs-en-minecraft-modding",
+  "title": "Make a Minecraft Mod, Get Free Minecraft",
+  "description": "Build your first Minecraft mod in Java, step by step, and set up the Forge development environment.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/macondo-docs-en-minecraft-modding/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "4 hours",
+  "minutes": 240,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/macondo/blob/main/content/docs/en/minecraft-modding.md",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/macondo-docs-en-minecraft-modding.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

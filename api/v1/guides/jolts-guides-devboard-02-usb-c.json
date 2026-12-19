@@ -1,0 +1,37 @@
+{
+  "slug": "guides/jolts-guides-devboard-02-usb-c",
+  "title": "RP2040 Devboard: USB-C",
+  "description": "Wire up a USB-C connector for power and data on your RP2040 devboard schematic.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/jolts-guides-devboard-02-usb-c/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware",
+    "CAD"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/jolts/blob/main/content/guides/devboard/02-usb-c.mdx",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/jolts-guides-devboard-02-usb-c.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "guides/dungeon-crawler",
+  "title": "Dungeon Crawler Overworld",
+  "description": "Create your dungeon crawler overworld with Python!",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/dungeon-crawler/",
+  "external": null,
+  "authors": [
+    {
+      "name": "JakeGerber",
+      "github": "JakeGerber"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Terminal"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/dungeon_crawler/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fea-5e31-7169-8a5f-412b4e0bb5a0/0screenshot__1430_.png",
+  "cover": "https://cdn.hackclub.com/01a28fea-5e31-7169-8a5f-412b4e0bb5a0/0screenshot__1430_.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

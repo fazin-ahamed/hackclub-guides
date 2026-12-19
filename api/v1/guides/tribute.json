@@ -1,0 +1,36 @@
+{
+  "slug": "guides/tribute",
+  "title": "Tribute",
+  "description": "A short guide to creating webpages",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/tribute/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": null,
+  "program": null,
+  "source": "https://tribute.athena.hackclub.com/",
+  "license": "none",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a29052-69a3-7dd5-a800-ae043ba9feb5/rescue",
+  "cover": "https://cdn.hackclub.com/01a29052-69a3-7dd5-a800-ae043ba9feb5/rescue",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

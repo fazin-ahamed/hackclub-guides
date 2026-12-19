@@ -1,0 +1,54 @@
+{
+  "slug": "guides/ngrok-selfhosted",
+  "title": "Put your API online with ngrok",
+  "description": "Connect your selfhosted API to the internet with Ngrok.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/ngrok-selfhosted/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Sahil Deshmukh",
+      "github": "sadeshmukh"
+    }
+  ],
+  "credits": [
+    {
+      "name": "RaspAPI",
+      "for": "the program it was first written for (ended)",
+      "url": "https://github.com/hackclub/raspapi"
+    }
+  ],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "Bash"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": "raspapi",
+  "program": {
+    "slug": "raspapi",
+    "name": "RaspAPI",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/raspapi/",
+    "site": "https://raspapi.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/raspapi/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/raspapi/logo.png",
+    "art": "The icon is the program's own site icon.",
+    "color": "#3d0516"
+  },
+  "source": "https://github.com/hackclub/raspapi/blob/main/src/content/guides/hosting/ngrok.md",
+  "license": "none",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/ngrok-selfhosted.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

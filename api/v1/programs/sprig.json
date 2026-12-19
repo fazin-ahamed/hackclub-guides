@@ -1,0 +1,18 @@
+{
+  "slug": "sprig",
+  "name": "Sprig",
+  "description": "Build a JavaScript game and play it on your own Sprig console.",
+  "status": "running",
+  "url": "https://hackclub-guides.vercel.app/ysws/sprig/",
+  "site": "https://sprig.hackclub.com",
+  "icon": "https://hackclub-guides.vercel.app/programs/sprig/icon.png",
+  "logo": "https://hackclub-guides.vercel.app/programs/sprig/logo.webp",
+  "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+  "color": "#0a0a16",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/sprig-getting-started"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "guides/immich",
+  "title": "Host your own photo library with Immich",
+  "description": "Here is a quick, no-choices path to install Immich and take it for a test drive.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/immich/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Ad-archer",
+      "github": "AD-Archer"
+    }
+  ],
+  "credits": [
+    {
+      "name": "CloudFALL",
+      "for": "the program it was first written for (ended)",
+      "url": "https://github.com/hackclub/stern-docs"
+    }
+  ],
+  "topics": [
+    "Terminal"
+  ],
+  "languages": [
+    "Bash"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": "cloudfall",
+  "program": {
+    "slug": "cloudfall",
+    "name": "CloudFALL",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/cloudfall/",
+    "site": "https://cloudfall.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/cloudfall/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/cloudfall/logo.webp",
+    "art": "The icon is the program's own site icon.",
+    "color": "#ec3750"
+  },
+  "source": "https://github.com/hackclub/stern-docs/blob/main/content/cloudfall/guides/immich.md",
+  "license": "none",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/immich.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

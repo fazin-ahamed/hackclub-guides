@@ -1,0 +1,38 @@
+{
+  "slug": "guides/quotes-generator",
+  "title": "Quotes Generator",
+  "description": "Build a random quotes generator with ReactJS",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/quotes-generator/",
+  "external": null,
+  "authors": [
+    {
+      "name": "faisalsayed10",
+      "github": "faisalsayed10"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/quotes_generator/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fef-c1cf-7db5-aed3-e27e874c3911/0quotes-generator.png",
+  "cover": "https://cdn.hackclub.com/01a28fef-c1cf-7db5-aed3-e27e874c3911/0quotes-generator.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,61 @@
+{
+  "count": 14,
+  "topics": [
+    {
+      "name": "Web",
+      "guides": 149
+    },
+    {
+      "name": "Games",
+      "guides": 69
+    },
+    {
+      "name": "Hardware",
+      "guides": 159
+    },
+    {
+      "name": "CAD",
+      "guides": 68
+    },
+    {
+      "name": "Bots",
+      "guides": 5
+    },
+    {
+      "name": "Terminal",
+      "guides": 55
+    },
+    {
+      "name": "AI",
+      "guides": 11
+    },
+    {
+      "name": "Clubs",
+      "guides": 17
+    },
+    {
+      "name": "Tools",
+      "guides": 27
+    },
+    {
+      "name": "Graphics",
+      "guides": 1
+    },
+    {
+      "name": "Blockchain",
+      "guides": 1
+    },
+    {
+      "name": "APIs",
+      "guides": 2
+    },
+    {
+      "name": "Robotics",
+      "guides": 3
+    },
+    {
+      "name": "Writing",
+      "guides": 2
+    }
+  ]
+}

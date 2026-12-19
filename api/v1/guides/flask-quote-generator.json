@@ -1,0 +1,41 @@
+{
+  "slug": "guides/flask-quote-generator",
+  "title": "KanyeRest Quote Generator",
+  "description": "Make a quote generator with Flask",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/flask-quote-generator/",
+  "external": null,
+  "authors": [
+    {
+      "name": "s1ntaxe770r",
+      "github": "s1ntaxe770r"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Terminal",
+    "Web"
+  ],
+  "languages": [
+    "Python",
+    "HTML",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/flask_quote_generator/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fea-fd2f-7951-8c84-2d4a24a42b72/0screen_shot_2020-12-07_at_5.26.13_pm.png",
+  "cover": "https://cdn.hackclub.com/01a28fea-fd2f-7951-8c84-2d4a24a42b72/0screen_shot_2020-12-07_at_5.26.13_pm.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

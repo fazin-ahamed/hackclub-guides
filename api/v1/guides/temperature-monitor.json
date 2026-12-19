@@ -1,0 +1,38 @@
+{
+  "slug": "guides/temperature-monitor",
+  "title": "Temperature Monitor",
+  "description": "Build a temperature monitor with Arduino",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/temperature-monitor/",
+  "external": null,
+  "authors": [
+    {
+      "name": "AthulBless",
+      "github": "AthulBless"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [
+    "C++"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/temperature_monitor/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/temperature-monitor.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

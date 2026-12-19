@@ -1,0 +1,36 @@
+{
+  "slug": "guides/stern-docs-jellyfin",
+  "title": "Jellyfin",
+  "description": "Run Jellyfin, an open-source media server, to stream your own movies and music.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/stern-docs-jellyfin/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Tools"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/stern-docs/blob/main/content/cloudfall/guides/jellyfin.md",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/stern-docs-jellyfin.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "mipmap",
+  "name": "Mipmap",
+  "description": "Make a game without an engine and earn prizes down your tech tree.",
+  "status": "running",
+  "url": "https://hackclub-guides.vercel.app/ysws/mipmap/",
+  "site": "https://mipmap.hackclub.com",
+  "icon": "https://hackclub-guides.vercel.app/programs/mipmap/icon.png",
+  "logo": "https://hackclub-guides.vercel.app/programs/mipmap/logo-api.webp",
+  "art": "The program has no icon on its site, so this one is a plain letter.",
+  "color": "#b08a5e",
+  "submit": null,
+  "help": null,
+  "guideCount": 0,
+  "guideSlugs": []
+}

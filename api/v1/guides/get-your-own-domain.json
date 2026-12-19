@@ -1,0 +1,45 @@
+{
+  "slug": "guides/get-your-own-domain",
+  "title": "Get your own domain",
+  "description": "Claim a free hackclub subdomain for your project by opening one pull request to the hackclub/dns repo. No prior GitHub experience needed.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/get-your-own-domain/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Macondo"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": "macondo",
+  "program": {
+    "slug": "macondo",
+    "name": "Macondo",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/macondo/",
+    "site": "https://macondo.hackclub.com",
+    "icon": null,
+    "logo": "https://hackclub-guides.vercel.app/programs/macondo/logo.webp",
+    "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events).",
+    "color": "#3a5a40"
+  },
+  "source": "https://macondo.hackclub.com/docs/pull-request-guide",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/get-your-own-domain.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

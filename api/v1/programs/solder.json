@@ -1,0 +1,21 @@
+{
+  "slug": "solder",
+  "name": "Solder",
+  "description": "Design your first circuit board and build it with a free kit. It ended on 19 October 2026.",
+  "status": "ended",
+  "url": "https://hackclub-guides.vercel.app/ysws/solder/",
+  "site": "https://solder.hackclub.com",
+  "icon": "https://hackclub-guides.vercel.app/programs/solder/icon.png",
+  "logo": null,
+  "art": "The icon is the program's own site icon.",
+  "color": "#c05621",
+  "submit": null,
+  "help": null,
+  "guideCount": 4,
+  "guideSlugs": [
+    "guides/easyeda-tutorial",
+    "guides/kicad-tutorial",
+    "guides/ordering-your-pcb",
+    "guides/pcb-art"
+  ]
+}

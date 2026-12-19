@@ -1,0 +1,36 @@
+{
+  "slug": "guides/blink",
+  "title": "Blink",
+  "description": "Blink an LED with Arduino",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/blink/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Athulbless",
+      "github": "Athulbless"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/blink/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/blink.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

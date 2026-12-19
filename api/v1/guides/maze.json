@@ -1,0 +1,37 @@
+{
+  "slug": "guides/maze",
+  "title": "Maze",
+  "description": "A \"Scary Maze Game\" clone",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/maze/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club staff"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/maze/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fec-7304-702c-839e-9a854e2bda81/0demo.gif",
+  "cover": "https://cdn.hackclub.com/01a28fec-7304-702c-839e-9a854e2bda81/0demo.gif",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

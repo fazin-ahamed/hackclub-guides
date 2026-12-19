@@ -1,0 +1,23 @@
+{
+  "slug": "cubed",
+  "name": "Cubed",
+  "description": "Ship a science project and get science gear. It ended on 20 November 2026.",
+  "status": "ended",
+  "url": "https://hackclub-guides.vercel.app/ysws/cubed/",
+  "site": "https://cubed.hackclub.com",
+  "icon": "https://hackclub-guides.vercel.app/programs/cubed/icon.png",
+  "logo": "https://hackclub-guides.vercel.app/programs/cubed/logo.png",
+  "art": "The icon is the program's own site icon.",
+  "color": "#26a269",
+  "submit": null,
+  "help": null,
+  "guideCount": 6,
+  "guideSlugs": [
+    "guides/cubed-faq",
+    "guides/cubed-getting-started",
+    "guides/cubed-rules",
+    "guides/cubed-shipping-submitting",
+    "guides/cubed-the-shop",
+    "guides/cubed-what-counts-as-a-science-project"
+  ]
+}

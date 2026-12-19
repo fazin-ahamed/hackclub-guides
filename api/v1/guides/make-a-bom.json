@@ -1,0 +1,56 @@
+{
+  "slug": "guides/make-a-bom",
+  "title": "Make a BOM",
+  "description": "How to make a Bill of Materials",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/make-a-bom/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Sam Liu",
+      "github": "samdev-7"
+    },
+    {
+      "name": "Shaurya Tamang",
+      "github": "GoTouchGra55"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Blueprint",
+      "for": "the program it was first written for (ended)",
+      "url": "https://github.com/hackclub/blueprint"
+    }
+  ],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": "blueprint",
+  "program": {
+    "slug": "blueprint",
+    "name": "Blueprint",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/blueprint/",
+    "site": "https://blueprint.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/blueprint/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/blueprint/logo.webp",
+    "art": "The logo and icon are from Blueprint's public site repo, github.com/hackclub/blueprint.",
+    "color": "#338eda"
+  },
+  "source": "https://github.com/hackclub/blueprint/blob/main/docs/resources/bom.md",
+  "license": "none",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/make-a-bom.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

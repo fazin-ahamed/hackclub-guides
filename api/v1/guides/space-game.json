@@ -1,0 +1,38 @@
+{
+  "slug": "guides/space-game",
+  "title": "Space Bar Games",
+  "description": "Make two games where you press the space bar as fast as possible!",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/space-game/",
+  "external": null,
+  "authors": [
+    {
+      "name": "JakeGerber",
+      "github": "JakeGerber"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/space_game/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28ff1-109f-74ba-8623-0c3eeceaab5c/0screenshot__1446_.png",
+  "cover": "https://cdn.hackclub.com/01a28ff1-109f-74ba-8623-0c3eeceaab5c/0screenshot__1446_.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

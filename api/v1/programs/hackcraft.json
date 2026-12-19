@@ -1,0 +1,18 @@
+{
+  "slug": "hackcraft",
+  "name": "Hackcraft",
+  "description": "Create a Minecraft mod and earn a free copy of the game and server hosting.",
+  "status": "running",
+  "url": "https://hackclub-guides.vercel.app/ysws/hackcraft/",
+  "site": "https://hackcraft.hackclub.com",
+  "icon": "https://hackclub-guides.vercel.app/programs/hackcraft/icon.png",
+  "logo": "https://hackclub-guides.vercel.app/programs/hackcraft/logo.webp",
+  "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+  "color": "#1e1f22",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/change-minecraft-with-mixins"
+  ]
+}

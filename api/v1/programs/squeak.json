@@ -1,0 +1,18 @@
+{
+  "slug": "squeak",
+  "name": "Squeak",
+  "description": "Design a mouse case around Bambu's mouse kit.",
+  "status": "ended",
+  "url": "https://hackclub-guides.vercel.app/ysws/squeak/",
+  "site": "https://squeak.hackclub.com",
+  "icon": "https://squeak.hackclub.com/dore.png",
+  "logo": null,
+  "art": "The icon is the favicon used by Squeak's official site.",
+  "color": "#33d6a6",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/squeak-onshape-mouse"
+  ]
+}

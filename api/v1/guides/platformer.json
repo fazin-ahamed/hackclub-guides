@@ -1,0 +1,39 @@
+{
+  "slug": "guides/platformer",
+  "title": "Platformer",
+  "description": "Simple side-scrolling platformer game",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/platformer/",
+  "external": null,
+  "authors": [
+    {
+      "name": "jkwok91",
+      "github": "jkwok91"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "2-3 hours",
+  "minutes": 120,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/platformer/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/019e0326-aff8-7fc2-ac7e-f39f0d740786/unknown-8__1_.png",
+  "cover": "https://cdn.hackclub.com/019e0326-aff8-7fc2-ac7e-f39f0d740786/unknown-8__1_.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

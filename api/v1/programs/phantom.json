@@ -1,0 +1,20 @@
+{
+  "slug": "phantom",
+  "name": "Phantom",
+  "description": "An escape room hackathon for teens in Philadelphia, from 12 to 14 February 2027. Build for 50 hours to earn an invite.",
+  "status": "running",
+  "url": "https://hackclub-guides.vercel.app/ysws/phantom/",
+  "site": "https://phantom.hackclub.com",
+  "icon": "https://hackclub-guides.vercel.app/programs/phantom/icon.png",
+  "logo": "https://hackclub-guides.vercel.app/programs/phantom/logo.webp",
+  "art": "Name and details from phantom.hackclub.com. Its guides are adapted from the Phantom repo, github.com/purestellenium/phantom (MIT). The icon is the program's own site icon.",
+  "color": "#1f2d3d",
+  "submit": null,
+  "help": null,
+  "guideCount": 3,
+  "guideSlugs": [
+    "guides/a-guide-to-git-commits",
+    "guides/make-a-game-in-gamemaker",
+    "guides/write-a-readme"
+  ]
+}

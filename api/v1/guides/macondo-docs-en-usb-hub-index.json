@@ -1,0 +1,37 @@
+{
+  "slug": "guides/macondo-docs-en-usb-hub-index",
+  "title": "USB Hub",
+  "description": "Design your first custom USB hub PCB from scratch in EasyEDA, no electronics background needed. Start here to learn the EasyEDA editors before you build.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/macondo-docs-en-usb-hub-index/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware",
+    "CAD"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "6 hours total",
+  "minutes": 360,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/macondo/blob/main/content/docs/en/usb-hub/index.md",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/macondo-docs-en-usb-hub-index.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

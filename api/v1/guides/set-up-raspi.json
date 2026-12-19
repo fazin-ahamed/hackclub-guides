@@ -1,0 +1,37 @@
+{
+  "slug": "guides/set-up-raspi",
+  "title": "Set Up a Pi",
+  "description": "Installing Raspberry Pi OS on your dessert of choice",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/set-up-raspi/",
+  "external": null,
+  "authors": [
+    {
+      "name": "1061999",
+      "github": "1061999"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware",
+    "Web"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/set_up_raspi/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-18",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/set-up-raspi.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

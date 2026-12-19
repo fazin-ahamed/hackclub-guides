@@ -1,0 +1,55 @@
+{
+  "slug": "guides/spotify-display-a-tutorial",
+  "title": "Spotify Display - A Tutorial",
+  "description": "Build an ESP32 screen that shows what you are playing on Spotify, from CAD to code.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/spotify-display-a-tutorial/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Alex Park",
+      "github": "alx-alexpark"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Stasis",
+      "for": "the program it was first written for (ended)",
+      "url": "https://github.com/hackclub/stasis"
+    }
+  ],
+  "topics": [
+    "Hardware",
+    "CAD"
+  ],
+  "languages": [
+    "C++"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "2-3 hours",
+  "minutes": 120,
+  "ysws": "stasis",
+  "program": {
+    "slug": "stasis",
+    "name": "Stasis",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/stasis/",
+    "site": "https://stasis.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/stasis/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/stasis/logo.webp",
+    "art": "The logo and icon are from Stasis's own site repo, github.com/hackclub/stasis.",
+    "color": "#D8D2C3"
+  },
+  "source": "https://github.com/hackclub/stasis/blob/main/app/starter-projects/content/spotify-display.mdx",
+  "license": "none",
+  "lastChecked": "2026-12-18",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/spotify-display-a-tutorial.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

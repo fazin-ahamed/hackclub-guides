@@ -1,0 +1,39 @@
+{
+  "slug": "guides/pixel-art-pad",
+  "title": "Pixel Art Pad",
+  "description": "Build a pixel art pad using HTML and Java",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/pixel-art-pad/",
+  "external": null,
+  "authors": [
+    {
+      "name": "hackyguru",
+      "github": "hackyguru"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "Java",
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/pixel_art_pad/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fee-6a7a-7b83-bd34-48a31be03a13/0pixelpad.png",
+  "cover": "https://cdn.hackclub.com/01a28fee-6a7a-7b83-bd34-48a31be03a13/0pixelpad.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

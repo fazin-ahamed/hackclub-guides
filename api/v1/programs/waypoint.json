@@ -1,0 +1,20 @@
+{
+  "slug": "waypoint",
+  "name": "Waypoint",
+  "description": "Learn ROS 2 and design a custom robot.",
+  "status": "ended",
+  "url": "https://hackclub-guides.vercel.app/ysws/waypoint/",
+  "site": "https://waypoint.hackclub.com",
+  "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+  "logo": null,
+  "art": "Waypoint's star icon from its official site.",
+  "color": "#a633d6",
+  "submit": null,
+  "help": null,
+  "guideCount": 3,
+  "guideSlugs": [
+    "guides/ros2-fundamentals",
+    "guides/ros2-workspace-setup",
+    "guides/ubuntu-setup-for-ros"
+  ]
+}

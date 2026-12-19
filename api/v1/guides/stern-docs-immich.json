@@ -1,0 +1,36 @@
+{
+  "slug": "guides/stern-docs-immich",
+  "title": "Immich",
+  "description": "Install Immich, a self-hosted photo library, and take it for a test drive.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/stern-docs-immich/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Tools"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/stern-docs/blob/main/content/cloudfall/guides/immich.md",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/stern-docs-immich.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

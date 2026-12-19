@@ -1,0 +1,38 @@
+{
+  "slug": "guides/battleship",
+  "title": "Battleship",
+  "description": "Create a Battleship guessing game with C#!",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/battleship/",
+  "external": null,
+  "authors": [
+    {
+      "name": "JakeGerber",
+      "github": "JakeGerber"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "C#"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/battleship/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe8-09aa-7b91-b9f2-9222e9a150a9/0screenshot__1442_.png",
+  "cover": "https://cdn.hackclub.com/01a28fe8-09aa-7b91-b9f2-9222e9a150a9/0screenshot__1442_.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

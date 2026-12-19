@@ -1,0 +1,18 @@
+{
+  "slug": "folktale",
+  "name": "Folktale",
+  "description": "Learn Python, make a game and get free stickers.",
+  "status": "running",
+  "url": "https://hackclub-guides.vercel.app/ysws/folktale/",
+  "site": "https://folktale.hackclub.com",
+  "icon": "https://hackclub-guides.vercel.app/programs/folktale/icon.png",
+  "logo": "https://hackclub-guides.vercel.app/programs/folktale/logo.webp",
+  "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+  "color": "#2b1e3f",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/making-a-text-adventure-game"
+  ]
+}

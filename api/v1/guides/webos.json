@@ -1,0 +1,39 @@
+{
+  "slug": "guides/webos",
+  "title": "Create Your Personal Web-based Operating System",
+  "description": "What if instead of directing random strangers on the internet to your boring personal website, you could direct them to an entire OS - where through exploring, they get to know you?",
+  "type": "batch",
+  "url": "https://hackclub-guides.vercel.app/guides/webos/",
+  "external": null,
+  "authors": [
+    {
+      "name": "SerenityUX"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "JavaScript",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "8-10 hours",
+  "minutes": 480,
+  "ysws": null,
+  "program": null,
+  "source": "https://jams.hackclub.com/batch/webOS",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/019d2a8c-64cf-7623-bb67-25fb4ebb4fa8/2026_03_26_0hg_Kleki%20(1).png",
+  "cover": "https://cdn.hackclub.com/019d2a8c-64cf-7623-bb67-25fb4ebb4fa8/2026_03_26_0hg_Kleki%20(1).png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "toolsmith",
+  "name": "Toolsmith",
+  "description": "Build an MCP tool with JavaScript or Python.",
+  "status": "ended",
+  "url": "https://hackclub-guides.vercel.app/ysws/toolsmith/",
+  "site": "https://toolsmith.hackclub.com/",
+  "icon": null,
+  "logo": null,
+  "art": "The official Toolsmith repo uses an inline mark and has no separate icon or logo image.",
+  "color": "#10b981",
+  "submit": null,
+  "help": null,
+  "guideCount": 2,
+  "guideSlugs": [
+    "guides/toolsmith-javascript-mcp",
+    "guides/toolsmith-python-mcp"
+  ]
+}

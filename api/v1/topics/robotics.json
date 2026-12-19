@@ -1,0 +1,12 @@
+{
+  "slug": "robotics",
+  "name": "Robotics",
+  "description": "",
+  "url": "https://hackclub-guides.vercel.app/?topic=Robotics",
+  "guideCount": 3,
+  "guideSlugs": [
+    "guides/ros2-fundamentals",
+    "guides/ros2-workspace-setup",
+    "guides/ubuntu-setup-for-ros"
+  ]
+}

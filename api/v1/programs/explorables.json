@@ -1,0 +1,16 @@
+{
+  "slug": "explorables",
+  "name": "Explorables Challenge",
+  "description": "Make an explorable explanation and win prizes, with a hackathon in San Francisco for the top 50.",
+  "status": "running",
+  "url": "https://hackclub-guides.vercel.app/ysws/explorables/",
+  "site": "https://explorables.hackclub.com",
+  "icon": "https://hackclub-guides.vercel.app/programs/explorables/icon.png",
+  "logo": "https://hackclub-guides.vercel.app/programs/explorables/logo.webp",
+  "art": "The icon is the program's own site icon.",
+  "color": "#1f1976",
+  "submit": null,
+  "help": null,
+  "guideCount": 0,
+  "guideSlugs": []
+}

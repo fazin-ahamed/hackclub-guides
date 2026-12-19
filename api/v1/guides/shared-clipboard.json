@@ -1,0 +1,39 @@
+{
+  "slug": "guides/shared-clipboard",
+  "title": "Shared Clipboard",
+  "description": "Sync clipboards across devices using Go",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/shared-clipboard/",
+  "external": null,
+  "authors": [
+    {
+      "name": "quackduck",
+      "github": "quackduck"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Terminal"
+  ],
+  "languages": [
+    "Go",
+    "Bash"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour 15 minutes",
+  "minutes": 75,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/shared_clipboard/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28ff0-b708-7b4d-a0e4-1143bbc7c02f/0image.png",
+  "cover": "https://cdn.hackclub.com/01a28ff0-b708-7b4d-a0e4-1143bbc7c02f/0image.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

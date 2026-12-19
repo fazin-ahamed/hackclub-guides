@@ -1,0 +1,36 @@
+{
+  "slug": "guides/project-ysws-guide-writing",
+  "title": "How to Write a Guide",
+  "description": "Project-YSWS's article on planning and writing a useful guide.",
+  "type": "link",
+  "url": "https://hackclub-guides.vercel.app/guides/project-ysws-guide-writing/",
+  "external": "https://github.com/hackclub/Project-YSWS/blob/master/src/content/overview/guide.md",
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Writing"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": null,
+  "time": null,
+  "minutes": null,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/Project-YSWS/blob/master/src/content/overview/guide.md",
+  "license": "none",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/project-ysws-guide-writing.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

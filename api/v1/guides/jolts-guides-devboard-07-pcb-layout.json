@@ -1,0 +1,37 @@
+{
+  "slug": "guides/jolts-guides-devboard-07-pcb-layout",
+  "title": "RP2040 Devboard: PCB layout & routing",
+  "description": "Place parts on the board and route the traces for your RP2040 devboard PCB.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/jolts-guides-devboard-07-pcb-layout/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware",
+    "CAD"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "advanced",
+  "time": "3 hours",
+  "minutes": 180,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/jolts/blob/main/content/guides/devboard/07-pcb-layout.mdx",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/jolts-guides-devboard-07-pcb-layout.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

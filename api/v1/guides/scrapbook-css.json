@@ -1,0 +1,38 @@
+{
+  "slug": "guides/scrapbook-css",
+  "title": "Amazing Scrapbook CSS",
+  "description": "Customize your Scrapbook through simple CSS",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/scrapbook-css/",
+  "external": null,
+  "authors": [
+    {
+      "name": "sampoder",
+      "github": "sampoder"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/scrapbook_css/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/scrapbook-css.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

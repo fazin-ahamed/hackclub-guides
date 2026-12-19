@@ -1,0 +1,60 @@
+{
+  "slug": "guides/make-a-web-app-load-faster",
+  "title": "Make a Web App Load Faster",
+  "description": "Measure the files a page loads, then trim the ones that slow it down.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/make-a-web-app-load-faster/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Hack Club",
+      "for": "Adapted from Shrink's writing and size-reduction guides under MIT",
+      "url": "https://github.com/hackclub/shrink/blob/main/app/%28guides%29/app/guides/content/shrinking.md"
+    }
+  ],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "tags": [
+    "performance",
+    "bundle size",
+    "optimization"
+  ],
+  "difficulty": "intermediate",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": "shrink",
+  "program": {
+    "slug": "shrink",
+    "name": "Shrink",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/shrink/",
+    "site": "https://shrink.hackclub.dev",
+    "icon": "https://raw.githubusercontent.com/hackclub/shrink/main/app/icon.png",
+    "logo": "https://raw.githubusercontent.com/hackclub/shrink/main/public/design/shrink-logo.svg",
+    "art": "Official Shrink icon and wordmark from github.com/hackclub/shrink.",
+    "color": "#ffffff"
+  },
+  "source": "https://github.com/hackclub/shrink/blob/main/app/%28guides%29/app/guides/content/shrinking.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/make-a-web-app-load-faster.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

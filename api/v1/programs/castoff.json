@@ -1,0 +1,16 @@
+{
+  "slug": "castoff",
+  "name": "Castoff",
+  "description": "Build a beginner rhythm game and publish it on itch.io.",
+  "status": "running",
+  "url": "https://hackclub-guides.vercel.app/ysws/castoff/",
+  "site": "https://castoff.hackclub.com",
+  "icon": "https://hackclub-guides.vercel.app/programs/castoff/icon.png",
+  "logo": "https://hackclub-guides.vercel.app/programs/castoff/logo.webp",
+  "art": "The program has no icon on its site, so this one is a plain letter.",
+  "color": "#2b6cb0",
+  "submit": null,
+  "help": null,
+  "guideCount": 0,
+  "guideSlugs": []
+}

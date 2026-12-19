@@ -1,0 +1,42 @@
+{
+  "slug": "guides/hangman",
+  "title": "ASCII Hangman",
+  "description": "Make a simple hangman game using Java",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/hangman/",
+  "external": null,
+  "authors": [
+    {
+      "name": "rpalakkal",
+      "github": "rpalakkal"
+    },
+    {
+      "name": "LYZ2003",
+      "github": "LYZ2003"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/hangman/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28feb-c757-729d-abbf-8c0d55adef6a/0screen_shot_2020-11-18_at_5.48.30_pm.png",
+  "cover": "https://cdn.hackclub.com/01a28feb-c757-729d-abbf-8c0d55adef6a/0screen_shot_2020-11-18_at_5.48.30_pm.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

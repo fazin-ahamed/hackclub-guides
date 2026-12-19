@@ -1,0 +1,46 @@
+{
+  "slug": "guides/riceathon-part-3-en-us",
+  "title": "Ricing your desktop",
+  "description": "Customize fonts, the Waybar status bar and other looks on a Linux desktop.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/riceathon-part-3-en-us/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Terminal"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": "riceathon",
+  "program": {
+    "slug": "riceathon",
+    "name": "Riceathon",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/riceathon/",
+    "site": "https://riceathon.hackclub.com",
+    "icon": "https://riceathon.hackclub.com/favicon.ico",
+    "logo": null,
+    "art": "The icon is Riceathon's official site favicon; program details are from its site and repository.",
+    "color": "#338eda"
+  },
+  "source": "https://github.com/hackclub/riceathon/blob/main/docs/better-guide/part-3/en-US.md",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/riceathon-part-3-en-us.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

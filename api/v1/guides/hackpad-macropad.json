@@ -1,0 +1,50 @@
+{
+  "slug": "guides/hackpad-macropad",
+  "title": "How to Make Your Own Macropad",
+  "description": "Design a three-key macropad in KiCad, model its case and set up its firmware.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/hackpad-macropad/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware",
+    "CAD"
+  ],
+  "languages": [
+    "KiCad",
+    "Fusion 360"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "5-8 hours",
+  "minutes": 300,
+  "ysws": "hackpad",
+  "program": {
+    "slug": "hackpad",
+    "name": "Hackpad",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/hackpad/",
+    "site": "https://hackpad.hackclub.com",
+    "icon": "https://hackpad.hackclub.com/favicon.ico",
+    "logo": null,
+    "art": "The icon is Hackpad's official site favicon; program details are from its site and repository.",
+    "color": "#ec3750"
+  },
+  "source": "https://github.com/hackclub/hackpad/blob/main/website/src/pages/hackpad/SimpleTutorial.mdx",
+  "license": "MIT",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/hackpad-macropad.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

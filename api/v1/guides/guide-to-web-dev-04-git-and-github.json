@@ -1,0 +1,37 @@
+{
+  "slug": "guides/guide-to-web-dev-04-git-and-github",
+  "title": "Git & GitHub",
+  "description": "Set up Git, commit a project, push it to GitHub and use branches to try things safely.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/guide-to-web-dev-04-git-and-github/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Tools",
+    "Web"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/guide-to-web-dev/blob/main/guide/04-git-and-github.md",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/guide-to-web-dev-04-git-and-github.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

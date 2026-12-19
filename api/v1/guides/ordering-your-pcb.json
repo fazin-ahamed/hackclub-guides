@@ -1,0 +1,57 @@
+{
+  "slug": "guides/ordering-your-pcb",
+  "title": "Ordering your PCB",
+  "description": "Once your design is done, it's time to actually get it manufactured!",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/ordering-your-pcb/",
+  "external": null,
+  "authors": [
+    {
+      "name": "acon",
+      "github": "acornitum"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Solder",
+      "for": "Hack Club's PCB program, the source of this guide",
+      "url": "https://github.com/hackclub/solder"
+    },
+    {
+      "name": "Solder",
+      "for": "the program it was first written for (ended)",
+      "url": "https://github.com/hackclub/solder"
+    }
+  ],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": "solder",
+  "program": {
+    "slug": "solder",
+    "name": "Solder",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/solder/",
+    "site": "https://solder.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/solder/icon.png",
+    "logo": null,
+    "art": "The icon is the program's own site icon.",
+    "color": "#c05621"
+  },
+  "source": "https://github.com/hackclub/solder/blob/main/src/pages/ordering-your-pcb.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/ordering-your-pcb.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

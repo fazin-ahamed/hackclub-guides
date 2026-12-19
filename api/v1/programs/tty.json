@@ -1,0 +1,22 @@
+{
+  "slug": "tty",
+  "name": "TTY",
+  "description": "Ship terminal apps and earn prizes in Hack Club's terminal app program.",
+  "status": "running",
+  "url": "https://hackclub-guides.vercel.app/ysws/tty/",
+  "site": "https://tty.hackclub.com",
+  "icon": "https://hackclub-guides.vercel.app/programs/tty/icon.png",
+  "logo": "https://hackclub-guides.vercel.app/programs/tty/logo.webp",
+  "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+  "color": "#ec3750",
+  "submit": null,
+  "help": null,
+  "guideCount": 5,
+  "guideSlugs": [
+    "guides/tty-bubbletea",
+    "guides/tty-ideas",
+    "guides/tty-kovid",
+    "guides/tty-opentui",
+    "guides/tty-start"
+  ]
+}

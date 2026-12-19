@@ -1,0 +1,40 @@
+{
+  "slug": "guides/konami-code",
+  "title": "Konami Code",
+  "description": "Add a fun Easter Egg to your website with JavaScript",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/konami-code/",
+  "external": null,
+  "authors": [
+    {
+      "name": "faisalsayed10",
+      "github": "faisalsayed10"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/konami_code/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/019e075e-86bb-71fc-bd6e-85f997816140/unknown__2___1_.png",
+  "cover": "https://cdn.hackclub.com/019e075e-86bb-71fc-bd6e-85f997816140/unknown__2___1_.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

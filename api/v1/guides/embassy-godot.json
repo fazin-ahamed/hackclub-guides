@@ -1,0 +1,54 @@
+{
+  "slug": "guides/embassy-godot",
+  "title": "A platformer in Godot",
+  "description": "Build a small platformer with Godot 4.3 or newer, then export it to the web.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/embassy-godot/",
+  "external": null,
+  "authors": [
+    {
+      "name": "cloudglides",
+      "github": "cloudglides"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Horizons guides",
+      "for": "where these guides were first written",
+      "url": "https://github.com/vivithequeen/horizons-guides"
+    }
+  ],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "GDScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "4-6 hours",
+  "minutes": 240,
+  "ysws": "embassy",
+  "program": {
+    "slug": "embassy",
+    "name": "Embassy",
+    "status": "running",
+    "url": "https://hackclub-guides.vercel.app/ysws/embassy/",
+    "site": "https://embassy.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/embassy/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/embassy/logo.webp",
+    "art": "The icon is the program's own site icon.",
+    "color": "#000000"
+  },
+  "source": "https://github.com/hackclub/embassy/blob/main/content/guides/godot.md",
+  "license": "MIT",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/embassy-godot.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

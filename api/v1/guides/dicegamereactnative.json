@@ -1,0 +1,39 @@
+{
+  "slug": "guides/dicegamereactnative",
+  "title": "Dice Game",
+  "description": "Learn react-native by making a cool Dice game.",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/dicegamereactnative/",
+  "external": null,
+  "authors": [
+    {
+      "name": "bajpai244",
+      "github": "bajpai244"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games",
+    "Web"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/dicegamereactnative/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/dicegamereactnative.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

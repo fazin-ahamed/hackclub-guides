@@ -1,0 +1,39 @@
+{
+  "slug": "guides/website-mockup-generator",
+  "title": "Website Mockup Generator",
+  "description": "Build a website mockup generator with HTML, CSS, and JS",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/website-mockup-generator/",
+  "external": null,
+  "authors": [
+    {
+      "name": "hackyguru",
+      "github": "hackyguru"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/website_mockup_generator/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28ff3-5d30-799f-8da3-b97e1c516f2e/0screen_shot_2021-01-19_at_9.58.49_pm.png",
+  "cover": "https://cdn.hackclub.com/01a28ff3-5d30-799f-8da3-b97e1c516f2e/0screen_shot_2021-01-19_at_9.58.49_pm.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

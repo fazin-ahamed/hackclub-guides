@@ -1,0 +1,36 @@
+{
+  "slug": "guides/macondo-docs-en-usb-hub-ordering",
+  "title": "USB Hub: Ordering",
+  "description": "Run the DRC, then order your USB hub as an assembled PCBA from JLCPCB with the right color, finish, quantity, and BOM settings.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/macondo-docs-en-usb-hub-ordering/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/macondo/blob/main/content/docs/en/usb-hub/ordering.md",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/macondo-docs-en-usb-hub-ordering.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

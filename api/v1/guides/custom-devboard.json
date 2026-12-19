@@ -1,0 +1,49 @@
+{
+  "slug": "guides/custom-devboard",
+  "title": "Custom Devboard",
+  "description": "A guide on how to make your own RP2040 Devboard",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/custom-devboard/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Kai Pereira"
+    },
+    {
+      "name": "Aarav J",
+      "github": "aaravjhamb"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "4+ hours",
+  "minutes": 240,
+  "ysws": "forge",
+  "program": {
+    "slug": "forge",
+    "name": "Forge",
+    "status": "running",
+    "url": "https://hackclub-guides.vercel.app/ysws/forge/",
+    "site": "https://forge.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/forge/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/forge/logo.webp",
+    "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+    "color": "#f6efe6"
+  },
+  "source": "https://github.com/hackclub/forge/blob/main/guides/devboard/guide.md",
+  "license": "none",
+  "lastChecked": "2026-12-18",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/custom-devboard.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,48 @@
+{
+  "slug": "guides/cupid-first-game",
+  "title": "Make your first game",
+  "description": "For your first game, you're going to build **Coin Chase** in LÖVE.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/cupid-first-game/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Karo Roghzai",
+      "github": "Mostlime12195"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "Lua"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "4+ hours",
+  "minutes": 240,
+  "ysws": "cupid",
+  "program": {
+    "slug": "cupid",
+    "name": "Cupid",
+    "status": "running",
+    "url": "https://hackclub-guides.vercel.app/ysws/cupid/",
+    "site": "https://cupid.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/cupid/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/cupid/logo.webp",
+    "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+    "color": "#1d1a24"
+  },
+  "source": "https://github.com/hackclub/cupid/blob/main/web/guides/first-game/guide.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/cupid-first-game.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "guides/pico-8",
+  "title": "Pico-8",
+  "description": "Learn game development through the Pico-8 fantasy console",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/pico-8/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Jetmate",
+      "github": "Jetmate"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "Lua"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/pico_8/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/pico-8.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

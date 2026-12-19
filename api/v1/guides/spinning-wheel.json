@@ -1,0 +1,40 @@
+{
+  "slug": "guides/spinning-wheel",
+  "title": "Spin The Wheel",
+  "description": "Build a random picker spinning wheel using HTML, CSS, and JavaScript",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/spinning-wheel/",
+  "external": null,
+  "authors": [
+    {
+      "name": "HariOm987",
+      "github": "HariOm987"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/spinning_wheel/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28ff1-5013-772f-8ce9-b8cf363b3fec/0image.png",
+  "cover": "https://cdn.hackclub.com/01a28ff1-5013-772f-8ce9-b8cf363b3fec/0image.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

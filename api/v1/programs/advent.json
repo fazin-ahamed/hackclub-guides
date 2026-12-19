@@ -1,0 +1,16 @@
+{
+  "slug": "advent",
+  "name": "Advent",
+  "description": "A new mission and guide every day from 15 to 25 December.",
+  "status": "running",
+  "url": "https://hackclub-guides.vercel.app/ysws/advent/",
+  "site": "https://advent.hackclub.com",
+  "icon": "https://hackclub-guides.vercel.app/programs/advent/icon.png",
+  "logo": "https://hackclub-guides.vercel.app/programs/advent/logo.webp",
+  "art": "The icon is the program's own site icon.",
+  "color": "#ec3750",
+  "submit": null,
+  "help": null,
+  "guideCount": 0,
+  "guideSlugs": []
+}

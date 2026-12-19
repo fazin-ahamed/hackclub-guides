@@ -1,0 +1,36 @@
+{
+  "slug": "guides/create-your-own-efidget",
+  "title": "Create Your Own eFidget",
+  "description": "Learn how to make a custom controller pad/eFidget (and your first PCB)",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/create-your-own-efidget/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "4+ hours",
+  "minutes": 240,
+  "ysws": null,
+  "program": null,
+  "source": "https://pathfinder.hackclub.com/",
+  "license": "none",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a29051-33b8-7dac-a613-9d6b3e7912df/rescue",
+  "cover": "https://cdn.hackclub.com/01a29051-33b8-7dac-a613-9d6b3e7912df/rescue",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

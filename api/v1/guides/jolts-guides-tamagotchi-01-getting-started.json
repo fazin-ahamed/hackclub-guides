@@ -1,0 +1,38 @@
+{
+  "slug": "guides/jolts-guides-tamagotchi-01-getting-started",
+  "title": "Tamagotchi: Getting started",
+  "description": "Set up your tools and project for building a handheld Tamagotchi-style game.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/jolts-guides-tamagotchi-01-getting-started/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware",
+    "Games",
+    "CAD"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/jolts/blob/main/content/guides/tamagotchi/01-getting-started.mdx",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/jolts-guides-tamagotchi-01-getting-started.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

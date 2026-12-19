@@ -1,0 +1,45 @@
+{
+  "slug": "guides/the-shader-card",
+  "title": "The Shader card",
+  "description": "Make an image or audio shader: a program that runs per pixel or per sample and computes what you see or hear, rather than drawing it from assets.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/the-shader-card/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Crescent"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "2-4 hours",
+  "minutes": 120,
+  "ysws": "crescent",
+  "program": {
+    "slug": "crescent",
+    "name": "Crescent",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/crescent/",
+    "site": "https://crescent.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/crescent/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/crescent/logo-api.webp",
+    "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events).",
+    "color": "#2b1d4f"
+  },
+  "source": "https://crescent.hackclub.com/guides/shader",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/the-shader-card.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

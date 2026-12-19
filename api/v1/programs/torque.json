@@ -1,0 +1,16 @@
+{
+  "slug": "torque",
+  "name": "Torque",
+  "description": "Build a project with motors, get it funded and earn tools in the shop.",
+  "status": "running",
+  "url": "https://hackclub-guides.vercel.app/ysws/torque/",
+  "site": "https://torque.hackclub.com",
+  "icon": "https://hackclub-guides.vercel.app/programs/torque/icon.png",
+  "logo": "https://hackclub-guides.vercel.app/programs/torque/logo.png",
+  "art": "The icon is the program's own site icon.",
+  "color": "#535965",
+  "submit": null,
+  "help": null,
+  "guideCount": 0,
+  "guideSlugs": []
+}

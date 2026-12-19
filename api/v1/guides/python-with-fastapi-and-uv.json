@@ -1,0 +1,56 @@
+{
+  "slug": "guides/python-with-fastapi-and-uv",
+  "title": "Build an API in Python with FastAPI",
+  "description": "Build a simple API using FastAPI and uv in Python.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/python-with-fastapi-and-uv/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Sahil Deshmukh",
+      "github": "sadeshmukh"
+    }
+  ],
+  "credits": [
+    {
+      "name": "RaspAPI",
+      "for": "the program it was first written for (ended)",
+      "url": "https://github.com/hackclub/raspapi"
+    }
+  ],
+  "topics": [
+    "Terminal",
+    "Web"
+  ],
+  "languages": [
+    "Python",
+    "Bash"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": "raspapi",
+  "program": {
+    "slug": "raspapi",
+    "name": "RaspAPI",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/raspapi/",
+    "site": "https://raspapi.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/raspapi/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/raspapi/logo.png",
+    "art": "The icon is the program's own site icon.",
+    "color": "#3d0516"
+  },
+  "source": "https://github.com/hackclub/raspapi/blob/main/src/content/guides/building/python-fastapi.md",
+  "license": "none",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/python-with-fastapi-and-uv.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

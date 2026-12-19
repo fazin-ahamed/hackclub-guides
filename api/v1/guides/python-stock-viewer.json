@@ -1,0 +1,39 @@
+{
+  "slug": "guides/python-stock-viewer",
+  "title": "Stock Visualizer in Python",
+  "description": "Make a stock visualizer in Python and learn how to use web requests",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/python-stock-viewer/",
+  "external": null,
+  "authors": [
+    {
+      "name": "sohamb117",
+      "github": "sohamb117"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Terminal",
+    "Web"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/python_stock_viewer/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fef-a6a7-716f-a816-a86acd14ce65/0545f63e3d1003e629450f6017d83582d.jpg",
+  "cover": "https://cdn.hackclub.com/01a28fef-a6a7-716f-a816-a86acd14ce65/0545f63e3d1003e629450f6017d83582d.jpg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

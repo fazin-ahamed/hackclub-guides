@@ -1,0 +1,39 @@
+{
+  "slug": "guides/coffin-dance-arduino",
+  "title": "Meme Songs with Arduino",
+  "description": "Building an online Arduino application that plays the Coffin Dance",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/coffin-dance-arduino/",
+  "external": null,
+  "authors": [
+    {
+      "name": "rohan-bansal",
+      "github": "rohan-bansal"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [
+    "C",
+    "Go"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/coffin_dance_arduino/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe8-adeb-74b6-9172-af5be9e78e90/0thumbnail.png",
+  "cover": "https://cdn.hackclub.com/01a28fe8-adeb-74b6-9172-af5be9e78e90/0thumbnail.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

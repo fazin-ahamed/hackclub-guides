@@ -1,0 +1,45 @@
+{
+  "slug": "guides/stasis-split-keyboard",
+  "title": "Stasis: Wireless split",
+  "description": "Made by @koeg",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/stasis-split-keyboard/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "stasis",
+  "program": {
+    "slug": "stasis",
+    "name": "Stasis",
+    "status": "ended",
+    "url": "https://hackclub-guides.vercel.app/ysws/stasis/",
+    "site": "https://stasis.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/stasis/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/stasis/logo.webp",
+    "art": "The logo and icon are from Stasis's own site repo, github.com/hackclub/stasis.",
+    "color": "#D8D2C3"
+  },
+  "source": "https://github.com/hackclub/stasis/blob/main/app/starter-projects/content/split-keyboard.mdx",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/stasis-split-keyboard.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "guides/dice-rolling",
+  "title": "Dice Rolling",
+  "description": "Create a dice rolling simulator with Python and turtle!",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/dice-rolling/",
+  "external": null,
+  "authors": [
+    {
+      "name": "JakeGerber",
+      "github": "JakeGerber"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Terminal"
+  ],
+  "languages": [
+    "Python",
+    "Go"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/dice_rolling/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe9-97fc-7c28-8f72-c3db4e9ab140/0screenshot__1424_.png",
+  "cover": "https://cdn.hackclub.com/01a28fe9-97fc-7c28-8f72-c3db4e9ab140/0screenshot__1424_.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

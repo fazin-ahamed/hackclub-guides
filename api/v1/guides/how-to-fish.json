@@ -1,0 +1,46 @@
+{
+  "slug": "guides/how-to-fish",
+  "title": "How to fish",
+  "description": "Learn the fish shell's scripting language by building a small command line tool.",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/how-to-fish/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Terminal"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": "bashed",
+  "program": {
+    "slug": "bashed",
+    "name": "Bashed",
+    "status": "running",
+    "url": "https://hackclub-guides.vercel.app/ysws/bashed/",
+    "site": "https://bashed.hackclub.com",
+    "icon": "https://hackclub-guides.vercel.app/programs/bashed/icon.png",
+    "logo": "https://hackclub-guides.vercel.app/programs/bashed/logo-api.webp",
+    "art": "The icon is the program's own site icon.",
+    "color": "#2b2e38"
+  },
+  "source": "https://bashed.hackclub.com/guides/how-to-fish",
+  "license": "none",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/how-to-fish.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

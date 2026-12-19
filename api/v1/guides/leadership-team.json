@@ -1,0 +1,35 @@
+{
+  "slug": "guides/leadership-team",
+  "title": "Leadership Team",
+  "description": "How to form a team to lead your club",
+  "type": "workshop",
+  "url": "https://hackclub-guides.vercel.app/guides/leadership-team/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club staff"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Clubs"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "15 minutes",
+  "minutes": 15,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/leadership_team/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/leadership-team.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

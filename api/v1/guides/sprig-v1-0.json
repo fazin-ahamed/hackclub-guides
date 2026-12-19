@@ -1,0 +1,36 @@
+{
+  "slug": "guides/sprig-v1-0",
+  "title": "Assembling your Sprig (HW rev. 1.0)",
+  "description": "Assemble a Sprig handheld console from its PCB, buttons, screen and plastic layers (hardware rev. 1.0).",
+  "type": "guide",
+  "url": "https://hackclub-guides.vercel.app/guides/sprig-v1-0/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/sprig/blob/main/docs/assembly/v1.0.md",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://hackclub-guides.vercel.app/covers/sprig-v1-0.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}
