@@ -1,0 +1,413 @@
+---
+// The site's one search, in the header. It used to be two: Starlight's box here (Ctrl K, full text in a
+// pop-up) and a second box at the top of the sidebar ("/", guide names). Now this bar does both jobs:
+// typing lists the guides and programs whose name, topic, language or tags match (instantly, best match
+// first), then the guides that mention the words inside their text (Pagefind, the same index the old
+// pop-up used). With nothing typed it offers the quickest ways in: beginner guides and each topic.
+// The bar grows into one card as it opens, the highlighted row slides between results, and on a phone
+// the search icon opens out into the whole bar.
+// Ctrl K (Cmd K on a Mac) or "/" from anywhere puts you in it, arrows move, Enter opens, Escape clears and closes.
+import { getGuides, getPrograms } from '../lib/guides';
+import { colorFor, sortTopics } from '../lib/topics';
+import Icon from '../components/Icon.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const guides = await getGuides();
+const programs = await getPrograms();
+const topics = sortTopics([...new Set(guides.flatMap((g) => g.topics))]);
+const data = {
+  base,
+  guides: guides.map((g) => ({
+    t: g.title,
+    d: g.description,
+    u: g.href ?? `${base}/${g.slug}/`,
+    x: g.href ? 1 : 0,
+    tp: g.topics,
+    m: [...g.languages, ...g.tags],
+    p: g.yswsName ?? '',
+    c: colorFor(g.topics[0] ?? ''),
+  })),
+  programs: programs
+    .filter((p) => p.guides > 0 || p.status !== 'ended')
+    .map((p) => ({ n: p.name, u: `${base}/ysws/${p.slug}/`, i: p.icon ?? '', c: p.color, s: p.status })),
+  topics: topics.map((t) => ({ n: t, c: colorFor(t), k: guides.filter((g) => g.topics.includes(t)).length })),
+};
+---
+
+<site-find class="find" data-state="closed">
+  <div class="shell" data-shell>
+    <div class="bar">
+      <button type="button" class="opener" data-opener aria-label="Search guides">
+        <Icon name="search" size={18} strokeWidth={2} />
+      </button>
+      <input
+        type="search"
+        placeholder="Search guides"
+        aria-label="Search guides"
+        aria-keyshortcuts="Control+K /"
+        aria-controls="find-panel"
+        aria-expanded="false"
+        aria-autocomplete="list"
+        role="combobox"
+        autocomplete="off"
+        spellcheck="false"
+        data-input
+      />
+      <span class="keys" aria-hidden="true" data-keys><kbd data-mod>Ctrl</kbd><kbd>K</kbd></span>
+      <button type="button" class="close" data-close aria-label="Close search">
+        <Icon name="close" size={18} strokeWidth={2} />
+      </button>
+    </div>
+    <div class="panel" id="find-panel" data-panel>
+      <div class="inner">
+      <div class="scroll" data-scroll>
+        <span class="glow" aria-hidden="true" data-glow></span>
+        <div role="listbox" aria-label="Search results" data-list></div>
+      </div>
+      <p class="foot" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> move</span>
+        <span><kbd>↵</kbd> open</span>
+        <span><kbd>esc</kbd> close</span>
+      </p>
+      </div>
+    </div>
+  </div>
+  <div class="scrim" data-scrim aria-hidden="true"></div>
+</site-find>
+
+<script is:inline type="application/json" id="find-data" set:html={JSON.stringify(data)} />
+
+<script>
+  type Guide = { t: string; d: string; u: string; x: number; tp: string[]; m: string[]; p: string; c: string };
+  type Prog = { n: string; u: string; i: string; c: string; s: 'running' | 'ended' | 'upcoming' };
+  type Topic = { n: string; c: string; k: number };
+  type Row = { href: string; ext?: boolean; html: string; kind: string };
+
+  // Plain lower case for matching: no accents, odd spaces turned into plain ones.
+  const fold = (s: string) => s.normalize('NFKD').replace(/\p{M}/gu, '').replace(/[\s\u00a0]+/g, ' ').toLowerCase().trim();
+  const wordsOf = (s: string) => fold(s).split(/[^\p{L}\p{N}+#]+/u).filter(Boolean);
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const status = { running: 'Running now', upcoming: 'Coming soon', ended: 'Ended' } as const;
+
+  class SiteFind extends HTMLElement {
+    connectedCallback() {
+      const raw = JSON.parse(document.getElementById('find-data')!.textContent!) as { base: string; guides: Guide[]; programs: Prog[]; topics: Topic[] };
+      const input = this.querySelector<HTMLInputElement>('[data-input]')!;
+      const list = this.querySelector<HTMLElement>('[data-list]')!;
+      const scroll = this.querySelector<HTMLElement>('[data-scroll]')!;
+      const glow = this.querySelector<HTMLElement>('[data-glow]')!;
+      if (/(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+        this.querySelector('[data-mod]')!.textContent = '⌘';
+        input.setAttribute('aria-keyshortcuts', 'Meta+K /');
+      }
+
+      // Every guide read once: the words of its title, of its topics, languages, tags and program, and of its description.
+      const guides = raw.guides.map((g) => ({
+        g,
+        title: wordsOf(g.t),
+        meta: wordsOf([...g.tp, ...g.m, g.p].join(' ')),
+        desc: wordsOf(g.d),
+      }));
+      const programs = raw.programs.map((p) => ({ p, words: wordsOf(p.n) }));
+
+      // How well one typed word matches a guide, lower is better, or -1 for none. A word only matches the start
+      // of a word ("ai" finds AI, not "Mail"). A word in the title first, then a topic, language, tag or program,
+      // then the description.
+      const rank = (x: (typeof guides)[number], w: string) => {
+        if (x.title.includes(w)) return 0;
+        if (x.title.some((t) => t.startsWith(w))) return 1;
+        if (x.meta.includes(w)) return 2;
+        if (x.meta.some((t) => t.startsWith(w))) return 3;
+        if (x.desc.includes(w)) return 5;
+        if (x.desc.some((t) => t.startsWith(w))) return 6;
+        return -1;
+      };
+
+      const dot = (c: string) => `<span class="dot" style="--c:${esc(c)}"></span>`;
+      const guideRow = (g: Guide, kind = 'guide'): Row => ({
+        href: g.u,
+        ext: !!g.x,
+        kind,
+        html: `${dot(g.c)}<span class="txt"><span class="name">${esc(g.t)}</span><span class="where">${esc([g.tp[0], g.p].filter(Boolean).join(' · '))}</span></span>${g.x ? '<span class="tag">Other site</span>' : ''}`,
+      });
+      const progRow = (p: Prog): Row => ({
+        href: p.u,
+        kind: 'program',
+        html: `${p.i ? `<span class="ic" style="--plate:${esc(p.c)}"><img src="${esc(p.i)}" alt="" /></span>` : dot(p.c)}<span class="txt"><span class="name">${esc(p.n)}</span><span class="where">YSWS program · ${status[p.s]}</span></span>`,
+      });
+
+      let rows: Row[] = [];
+      let active = 0;
+      let seq = 0;
+
+      const section = (label: string, items: Row[], extra = '') =>
+        items.length ? `<p class="label">${label}</p>${items.map((r) => `<a role="option" class="row${extra}" data-kind="${r.kind}" href="${esc(r.href)}"${r.ext ? ' rel="noopener"' : ''}>${r.html}</a>`).join('')}` : '';
+
+      // Move the highlight to a row. It slides there instead of jumping (see .glow below).
+      const mark = (i: number, follow = true) => {
+        const links = [...list.querySelectorAll<HTMLAnchorElement>('a.row')];
+        if (!links.length) { glow.style.opacity = '0'; input.removeAttribute('aria-activedescendant'); return; }
+        active = Math.max(0, Math.min(i, links.length - 1));
+        links.forEach((a, n) => { a.id = `find-row-${n}`; a.toggleAttribute('data-active', n === active); a.setAttribute('aria-selected', String(n === active)); });
+        const a = links[active];
+        input.setAttribute('aria-activedescendant', a.id);
+        glow.style.opacity = '1';
+        // The rows are measured from the list, which sits inside the scroll box's padding; the glow is placed
+        // from the scroll box itself, so the list's own offset is added.
+        glow.style.translate = `0 ${list.offsetTop + a.offsetTop}px`;
+        glow.style.height = `${a.offsetHeight}px`;
+        if (follow) a.scrollIntoView({ block: 'nearest' });
+      };
+
+      const paint = (html: string) => {
+        list.innerHTML = html;
+        // New rows rise in one after another.
+        list.querySelectorAll<HTMLElement>('.row, .chips').forEach((el, n) => el.style.setProperty('--i', String(n)));
+        requestAnimationFrame(() => mark(0, false));
+      };
+
+      // Nothing typed yet: the quickest ways in.
+      const idle = () => {
+        const chips = raw.topics.map((t) => `<a class="chip" href="${raw.base}/?topic=${encodeURIComponent(t.n)}#guides" style="--c:${esc(t.c)}">${esc(t.n)} <span>${t.k}</span></a>`).join('');
+        const start = [
+          { href: `${raw.base}/?level=beginner`, kind: 'start', html: `${dot('var(--hc-red)')}<span class="txt"><span class="name">Beginner guides</span><span class="where">Never built anything? Start here</span></span>` },
+          { href: `${raw.base}/#guides`, kind: 'start', html: `${dot('var(--g-muted)')}<span class="txt"><span class="name">All ${raw.guides.length} guides</span><span class="where">Filter by topic, program, level and time</span></span>` },
+        ];
+        paint(`${section('Start here', start)}<p class="label">Topics</p><div class="chips">${chips}</div>`);
+      };
+
+      // Full-text matches from Pagefind, the index Starlight builds for every page. Loaded on first use.
+      let pagefind: Promise<any> | null = null;
+      const loadPagefind = () => {
+        const url = `${raw.base}/pagefind/pagefind.js`;
+        pagefind ??= import(/* @vite-ignore */ url).then(async (pf) => { await pf.options?.({ excerptLength: 14 }); return pf; }).catch(() => null);
+        return pagefind;
+      };
+
+      const show = async (q: string) => {
+        const mine = ++seq;
+        const query = wordsOf(q);
+        if (!query.length) return idle();
+        const hits = guides
+          .map((x) => ({ x, r: query.map((w) => rank(x, w)) }))
+          .filter((h) => h.r.every((r) => r >= 0))
+          .map((h) => ({ g: h.x.g, s: h.r.reduce((a, b) => a + b, 0) }))
+          .sort((a, b) => a.s - b.s || a.g.t.localeCompare(b.g.t));
+        const progs = programs.filter((x) => query.every((w) => x.words.some((t) => t.startsWith(w)))).slice(0, 3).map((x) => progRow(x.p));
+        const top = hits.slice(0, 7).map((h) => guideRow(h.g));
+        const more = hits.length > top.length ? `<a class="more" href="${raw.base}/?q=${encodeURIComponent(q)}#guides">See all ${hits.length} matching guides</a>` : '';
+        const base = section(hits.length === 1 ? '1 guide' : `${hits.length} guides`, top) + more + section('Programs', progs);
+        paint(base + `<p class="label wait" data-wait>Inside guides<span class="dots"><i></i><i></i><i></i></span></p>`);
+
+        // Then the guides that mention the words in their text, minus ones already listed.
+        const pf = await loadPagefind();
+        if (mine !== seq) return;
+        const found = pf ? await pf.debouncedSearch(q, {}, 120) : null;
+        if (mine !== seq || found === null) { if (mine === seq && !pf) list.querySelector('[data-wait]')?.remove(); return; }
+        const listed = new Set(top.map((r) => new URL(r.href, location.href).pathname.replace(/\/$/, '')));
+        const data = await Promise.all(found.results.slice(0, 8).map((r: any) => r.data()));
+        if (mine !== seq) return;
+        const inText = data
+          .filter((d: any) => !listed.has(new URL(d.url, location.href).pathname.replace(/\/$/, '')))
+          .slice(0, 5)
+          .map((d: any) => ({
+            href: d.url,
+            kind: 'text',
+            // Pagefind's excerpt is our own page text with the matched words in <mark>, already escaped.
+            html: `<span class="ring"></span><span class="txt"><span class="name">${esc(d.meta?.title ?? d.url)}</span><span class="where quote">${d.excerpt}</span></span>`,
+          }));
+        const keep = list.querySelector<HTMLAnchorElement>('a.row[data-active]')?.getAttribute('href');
+        const empty = !top.length && !progs.length && !inText.length;
+        paint(empty ? `<p class="none">No guides match “${esc(q)}”. Try fewer words or another spelling.</p>` : base + section('Inside guides', inText, ' deep'));
+        const again = [...list.querySelectorAll<HTMLAnchorElement>('a.row')].findIndex((a) => a.getAttribute('href') === keep);
+        requestAnimationFrame(() => mark(Math.max(0, again), false));
+      };
+
+      const open = () => {
+        if (this.dataset.state === 'open') return;
+        this.dataset.state = 'open';
+        input.setAttribute('aria-expanded', 'true');
+        document.documentElement.toggleAttribute('data-find-open', true);
+        loadPagefind();
+        show(input.value);
+      };
+      const close = () => {
+        if (this.dataset.state !== 'open') return;
+        this.dataset.state = 'closed';
+        input.setAttribute('aria-expanded', 'false');
+        document.documentElement.toggleAttribute('data-find-open', false);
+        input.blur();
+      };
+
+      input.addEventListener('focus', open);
+      input.addEventListener('input', () => { open(); show(input.value); });
+      this.querySelector('[data-opener]')!.addEventListener('click', () => { open(); input.focus(); });
+      this.querySelector('[data-close]')!.addEventListener('click', () => { input.value = ''; close(); });
+      this.querySelector('[data-scrim]')!.addEventListener('click', close);
+      document.addEventListener('pointerdown', (e) => { if (!this.contains(e.target as Node)) close(); });
+      list.addEventListener('pointermove', (e) => {
+        const a = (e.target as Element).closest('a.row');
+        if (!a) return;
+        const i = [...list.querySelectorAll('a.row')].indexOf(a);
+        if (i !== active) mark(i, false);
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          mark(active + (e.key === 'ArrowDown' ? 1 : -1));
+        } else if (e.key === 'Enter') {
+          const a = list.querySelector<HTMLAnchorElement>('a.row[data-active]') ?? list.querySelector<HTMLAnchorElement>('a.row');
+          if (a) { e.preventDefault(); a.click(); }
+        } else if (e.key === 'Escape') {
+          // One press clears the box and closes the panel.
+          e.preventDefault();
+          input.value = '';
+          close();
+          show('');
+        }
+      });
+
+      // Ctrl K or Cmd K anywhere, and "/" when you aren't typing somewhere else, jump into the bar.
+      window.addEventListener('keydown', (e) => {
+        const t = e.target as HTMLElement;
+        const typing = /INPUT|TEXTAREA|SELECT/.test(t.tagName) || t.isContentEditable;
+        if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing)) {
+          e.preventDefault();
+          if (document.activeElement === input && (e.metaKey || e.ctrlKey)) return close();
+          open();
+          input.focus();
+          input.select();
+        }
+      });
+
+      // Keep the highlight on its row while the panel grows.
+      new ResizeObserver(() => mark(active, false)).observe(scroll);
+    }
+  }
+  customElements.define('site-find', SiteFind);
+</script>
+
+<style>
+  /* Closed: a quiet pill. Open: the pill becomes the top of one card and the results grow out under it. */
+  .find { position: relative; display: block; flex: 1; max-width: 26rem; height: 2.5rem; z-index: 30; }
+  .shell {
+    position: absolute; inset: 0 0 auto 0; display: flex; flex-direction: column;
+    border: 1px solid var(--g-rule); border-radius: 1.25rem; background: var(--g-fill-soft, var(--g-fill));
+    overflow: hidden;
+    transition: inset var(--m-morph) var(--m-spring-soft), border-radius var(--m-morph) var(--m-spring-soft),
+      background-color var(--m-base) var(--m-fluid), box-shadow var(--m-morph) var(--m-fluid), border-color var(--m-base) var(--m-fluid);
+  }
+  .find:not([data-state='open']) .shell:hover { border-color: color-mix(in srgb, var(--g-ink) 22%, transparent); }
+  [data-state='open'] .shell {
+    inset: -0.375rem -1.25rem auto -1.25rem;
+    border-radius: 1.1rem;
+    background: var(--g-paper);
+    border-color: var(--g-rule);
+    box-shadow: 0 28px 70px -24px color-mix(in srgb, #000 55%, transparent), 0 6px 18px -8px color-mix(in srgb, #000 25%, transparent);
+  }
+  .bar { display: flex; align-items: center; gap: 0.5rem; height: 2.5rem; padding-inline: 0.85rem 0.45rem; flex: none; transition: height var(--m-morph) var(--m-spring-soft); }
+  [data-state='open'] .bar { height: 3.25rem; }
+  .opener { display: grid; place-items: center; flex: none; padding: 0; border: 0; background: none; color: var(--g-muted); cursor: text; }
+  .opener :global(svg) { width: 1.1rem; height: 1.1rem; transition: color var(--m-base) var(--m-fluid), scale var(--m-morph) var(--m-spring); }
+  [data-state='open'] .opener :global(svg) { color: var(--hc-red); scale: 1.08; }
+  input {
+    flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; outline: none;
+    font: inherit; font-size: 0.925rem; color: var(--g-ink);
+  }
+  input::placeholder { color: var(--g-muted); }
+  input::-webkit-search-cancel-button { display: none; }
+  .keys { display: flex; gap: 0.2rem; transition: opacity var(--m-base) var(--m-fluid); }
+  [data-state='open'] .keys { opacity: 0; pointer-events: none; }
+  kbd {
+    display: inline-grid; place-items: center; min-width: 1.35rem; height: 1.35rem; padding-inline: 0.3rem;
+    font-family: var(--hc-font-mono); font-size: 0.7rem; border-radius: 0.35rem; background: var(--g-fill); color: var(--g-muted);
+  }
+  .close { display: none; place-items: center; flex: none; width: 2rem; height: 2rem; padding: 0; border: 0; border-radius: 0.6rem; background: none; color: var(--g-muted); cursor: pointer; }
+  .close:hover { background: var(--g-fill); color: var(--g-ink); }
+
+  /* The results grow from nothing to their height. */
+  .panel {
+    display: grid; grid-template-rows: 0fr; opacity: 0;
+    transition: grid-template-rows var(--m-morph) var(--m-spring-soft), opacity var(--m-base) var(--m-fluid);
+  }
+  [data-state='open'] .panel { grid-template-rows: 1fr; opacity: 1; }
+  .inner { min-height: 0; overflow: hidden; }
+  .scroll { position: relative; max-height: min(30rem, 68vh); overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid var(--g-rule); padding: 0.4rem; scrollbar-width: thin; }
+  .foot { display: flex; gap: 1rem; margin: 0; padding: 0.55rem 0.9rem; border-top: 1px solid var(--g-rule); font-size: 0.75rem; color: var(--g-muted); }
+  .foot kbd { min-width: 1.2rem; height: 1.2rem; margin-inline-end: 0.15rem; font-size: 0.65rem; }
+
+  /* The highlight is one shape that slides and stretches from row to row. */
+  .glow {
+    position: absolute; inset-inline: 0.4rem; top: 0; height: 2.5rem; border-radius: 0.75rem; opacity: 0; pointer-events: none;
+    background: var(--g-fill);
+    transition: translate var(--m-morph) var(--m-spring-soft), height var(--m-morph) var(--m-spring-soft), opacity var(--m-fast) var(--m-fluid);
+  }
+  [role='listbox'] { position: relative; }
+  .scroll :global(.label) { display: flex; align-items: center; gap: 0.4rem; margin: 0.55rem 0.6rem 0.3rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--g-muted); }
+  .scroll :global(.label:first-child) { margin-top: 0.3rem; }
+  .scroll :global(a.row) {
+    display: flex; align-items: center; gap: 0.7rem; min-height: 2.5rem; padding: 0.4rem 0.6rem; border-radius: 0.75rem;
+    color: var(--g-soft); text-decoration: none;
+    animation: f-in var(--m-slow) var(--m-fluid) both; animation-delay: calc(min(var(--i, 0), 12) * 18ms);
+  }
+  .scroll :global(a.row[data-active]) { color: var(--g-ink); }
+  .scroll :global(a.row[data-active] .dot) { scale: 1.35; }
+  .scroll :global(.txt) { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.3; }
+  .scroll :global(.name) { font-size: 0.9rem; font-weight: 600; color: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .scroll :global(.where) { font-size: 0.75rem; color: var(--g-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .scroll :global(.where.quote) { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .scroll :global(.where mark) { background: none; color: var(--g-red-text, var(--hc-red)); font-weight: 600; }
+  .scroll :global(.dot) { flex: none; width: 0.55rem; height: 0.55rem; margin-inline: 0.3rem 0.1rem; border-radius: 50%; background: var(--c); transition: scale var(--m-morph) var(--m-spring); }
+  /* Matches inside a guide's text get a hollow dot, so they line up with the guides above but read as quotes. */
+  .scroll :global(.ring) { flex: none; align-self: flex-start; width: 0.55rem; height: 0.55rem; margin: 0.35rem 0.1rem 0 0.3rem; border-radius: 50%; border: 1.5px solid var(--g-muted); box-sizing: border-box; transition: scale var(--m-morph) var(--m-spring), border-color var(--m-base) var(--m-fluid); }
+  .scroll :global(a.row[data-active] .ring) { scale: 1.35; border-color: var(--hc-red); }
+  .scroll :global(.ic) { flex: none; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 0.45rem; background: var(--plate); overflow: hidden; }
+  .scroll :global(.ic img) { width: 100%; height: 100%; object-fit: cover; }
+  .scroll :global(.tag) { flex: none; font-size: 0.7rem; font-weight: 600; color: var(--g-muted); border: 1px solid var(--g-rule); border-radius: 999px; padding: 0.05rem 0.45rem; }
+  .scroll :global(a.more) { display: block; margin: 0.1rem 0.6rem 0.2rem 2.05rem; font-size: 0.8rem; font-weight: 700; color: var(--g-red-text, var(--hc-red)); text-decoration: none; }
+  .scroll :global(a.more:hover) { text-decoration: underline; text-underline-offset: 0.2em; }
+  .scroll :global(.none) { margin: 0.9rem 0.6rem; font-size: 0.875rem; color: var(--g-muted); }
+  .scroll :global(.chips) { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0.1rem 0.5rem 0.5rem; animation: f-in var(--m-slow) var(--m-fluid) both; animation-delay: calc(min(var(--i, 0), 12) * 18ms); }
+  .scroll :global(a.chip) {
+    display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.7rem; border-radius: 999px; border: 1px solid var(--g-rule);
+    font-size: 0.8rem; font-weight: 600; color: var(--g-ink); text-decoration: none;
+    transition: border-color var(--m-fast) var(--m-fluid), background-color var(--m-fast) var(--m-fluid), translate var(--m-base) var(--m-spring);
+  }
+  .scroll :global(a.chip span) { color: var(--g-muted); font-weight: 500; }
+  .scroll :global(a.chip:hover) { border-color: var(--c); background: color-mix(in srgb, var(--c) 10%, transparent); translate: 0 -1px; }
+  .scroll :global(.dots) { display: inline-flex; gap: 0.2rem; }
+  .scroll :global(.dots i) { width: 0.25rem; height: 0.25rem; border-radius: 50%; background: currentColor; animation: f-pulse 900ms var(--m-fluid) infinite; }
+  .scroll :global(.dots i:nth-child(2)) { animation-delay: 150ms; }
+  .scroll :global(.dots i:nth-child(3)) { animation-delay: 300ms; }
+  @keyframes f-in { from { opacity: 0; translate: 0 6px; filter: blur(3px); } }
+  @keyframes f-pulse { 50% { opacity: 0.25; scale: 0.7; } }
+
+  /* While it's open the page behind dims a little, so the results read as the one thing in front. */
+  .scrim { display: none; }
+  [data-state='open'] .scrim { display: block; position: fixed; inset: 0; z-index: -1; background: color-mix(in srgb, #000 12%, transparent); animation: f-fade var(--m-base) var(--m-fluid) both; }
+  /* On a phone the open bar covers the header, so Starlight's menu button steps aside until it closes. */
+  :global(:root[data-find-open] .sl-menu-button) { visibility: hidden !important; pointer-events: none !important; }
+
+  /* Phones: just the icon in the header, which opens out across the whole header. */
+  @media (max-width: 49.99rem) {
+    .find { flex: none; width: 2.5rem; max-width: none; }
+    .shell { inset: 0 0 auto auto; width: 2.5rem; border-radius: 1.25rem; }
+    .find:not([data-state='open']) .opener { cursor: pointer; color: var(--g-ink); margin-inline: auto; }
+    .find:not([data-state='open']) :is(input, .keys) { display: none; }
+    .find:not([data-state='open']) .bar { padding: 0; justify-content: center; }
+    [data-state='open'] .shell {
+      position: fixed; inset: 0.5rem 0.5rem auto 0.5rem; width: auto;
+    }
+    [data-state='open'] .keys { display: none; }
+    [data-state='open'] .close { display: grid; }
+    .foot { display: none; }
+    .scroll { max-height: calc(100dvh - 6rem); }
+    [data-state='open'] .scrim { background: color-mix(in srgb, #000 35%, transparent); }
+  }
+  @keyframes f-fade { from { opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shell, .bar, .panel, .glow, .scroll :global(a.row), .scroll :global(.chips) { transition: none; animation: none; }
+  }
+</style>

@@ -4,7 +4,7 @@
 // in the build, so add an icon to this list before using it.
 import {
   ArrowRight, ArrowUp, ArrowUpRight, Braces, Check, ChevronDown, CircleCheck, Clock, ClockAlert, ExternalLink, FlagTriangleRight, Gauge,
-  Hourglass, Keyboard, Link, Live, MessageCircleQuestion, Pencil, Play, RotateCcw, Sidebar,
+  Hourglass, Keyboard, Link, Live, Laptop, MessageCircleQuestion, Moon, Pencil, Play, RotateCcw, Search, Sidebar, Sun, X,
 } from 'kubai-icons/line';
 import { Award, Certificate, Clapperboard, GitBranch, Globe, HandHeart, PartyPopper, Presentation, Users } from 'kubai-icons';
 import type { KubaiIconData } from 'kubai-icons';
@@ -33,6 +33,12 @@ export const line = {
   play: Play,
   'rotate-ccw': RotateCcw,
   sidebar: Sidebar,
+  // The header: the one search bar, and the light, dark and system menu
+  search: Search,
+  close: X,
+  sun: Sun,
+  moon: Moon,
+  system: Laptop,
 } satisfies Record<string, KubaiIconData>;
 
 export const layered = {
