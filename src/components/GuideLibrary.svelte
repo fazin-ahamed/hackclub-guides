@@ -512,6 +512,11 @@
   .sections button.on { color: var(--g-ink); border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
   .sections button.on .n { color: var(--g-ink); }
   .sections button:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
+  /* On a phone the pills scroll sideways in one line, so the guides aren't pushed far down. */
+  @media (max-width: 50rem) {
+    .sections { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -0.25rem; padding: 0 0.25rem 0.15rem; }
+    .sections button { flex: none; }
+  }
 
   .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1rem 0 0.5rem; }
   .field { display: flex; min-width: 0; max-width: 100%; }
