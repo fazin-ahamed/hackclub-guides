@@ -10,7 +10,25 @@ _No guides flagged yet._
 
 ## Needs work
 
-_No guides flagged yet._
+### Amazing Scrapbook CSS
+
+- [ ] [Amazing Scrapbook CSS](https://github.com/fazin-ahamed/hackclub-guides/blob/main/src/content/docs/guides/scrapbook-css.md)
+
+> Amazing scarp book css just needs some review and editing
+
+### Archive YouTube videos with Tube Archivist
+
+- [ ] [Archive YouTube videos with Tube Archivist](https://github.com/fazin-ahamed/hackclub-guides/blob/main/src/content/docs/guides/tube-archivist.md)
+
+> Archive you tube videos with tube archivist needs to be ported over from the repo onto the website and formated how the normal guides are formated
+
+## Topics
+
+### Automating your Slack Profile Picture
+
+- [ ] [Automating your Slack Profile Picture](https://github.com/fazin-ahamed/hackclub-guides/blob/main/src/content/docs/guides/slack-pfp.md)
+
+> Automating your slack profile picture shouldn't be in the web section
 
 ## Merges
 
