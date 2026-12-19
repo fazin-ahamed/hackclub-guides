@@ -17,7 +17,7 @@
 //      POST /api/v4/upload_from_url.
 //   4. Each reference is rewritten to the returned https://cdn.hackclub.com/<id>/<filename> URL.
 //   5. .cdn-manifest.json maps a file's sha256 (or a source URL) to its CDN URL, so nothing is uploaded twice.
-//      A "gone:<url>" entry marks a source that answered 404 or 410, so it isn't asked again.
+//      A "gone:<url>" entry marks a source that answered 404 or 410 with no other copy found, so it isn't asked again.
 //   6. External images go through a queue that is gentle with each source site (see below).
 //      Tune it with CDN_CONCURRENCY, CDN_HOST_GAP_MS, CDN_MAX_TRIES and CDN_TIME_BUDGET_MIN.
 
@@ -209,7 +209,8 @@ for (const [n, chunk] of batches.entries()) {
 // answer "429 Too Many Requests" when asked too fast. So the queue keeps at most one request per
 // source site in flight, waits a gap between requests to the same site, widens that gap when a site
 // says 429, and puts the image back in the queue with a growing, jittered delay. Images whose source
-// answers 404 or 410 are gone for good: they're noted in the manifest and reported, not retried.
+// answers 404 or 410 are tried again from the old rescue address and the Internet Archive; only when
+// neither has a copy is the image noted as gone in the manifest and reported, and not asked for again.
 const CONCURRENCY = Number(process.env.CDN_CONCURRENCY ?? 4);      // requests in flight, all sites together
 const BASE_GAP = Number(process.env.CDN_HOST_GAP_MS ?? 1500);       // wait between requests to one site
 const MAX_GAP = 60_000;
@@ -219,12 +220,26 @@ const started = Date.now();
 const gone = [];     // source answered 404/410
 const deferred = []; // still rate-limited when the tries or the time ran out; the next run picks them up
 
-const hostOf = (u) => { try { return new URL(sourceUrl(u)).host; } catch { return "?"; } };
+const hostOf = (u) => { try { return new URL(u).host; } catch { return "?"; } };
 const hosts = new Map(); // host -> { gap, nextAt, busy }
 const hostState = (h) => hosts.get(h) ?? hosts.set(h, { gap: BASE_GAP, nextAt: 0, busy: false }).get(h);
 const jitter = (ms) => Math.round(ms * (0.75 + Math.random() * 0.5));
 const transient = (msg) => /Failed to download: (429|5\d\d)|timed? ?out|ECONNRESET|socket hang up/i.test(msg);
 const missing = (msg) => /Failed to download: (404|410)/.test(msg);
+
+// When the original is gone, two other copies are often still around: the old rescue address keeps a
+// cached copy of some pictures, and the Internet Archive has many more. Try those before giving up.
+async function fallbacksFor(u) {
+  const out = [];
+  const src = sourceUrl(u);
+  if (src !== u) out.push(u);
+  try {
+    const res = await fetch(`https://archive.org/wayback/available?url=${encodeURIComponent(src)}`, { signal: AbortSignal.timeout(20_000) });
+    const snap = (await res.json())?.archived_snapshots?.closest;
+    if (snap?.available && snap.timestamp) out.push(`https://web.archive.org/web/${snap.timestamp}id_/${src}`);
+  } catch { /* the archive is slow or down: no copy from it this run */ }
+  return out;
+}
 
 const queue = [];
 for (const u of remote.keys()) {
@@ -236,18 +251,25 @@ let saved = 0;
 const saveSoon = async () => { if (++saved % 20 === 0) await writeFile(MANIFEST, JSON.stringify(manifest, null, 2) + "\n"); };
 
 async function copyOne(job) {
-  const h = hostOf(job.u), hs = hostState(h);
+  job.src ??= sourceUrl(job.u);
+  const h = hostOf(job.src), hs = hostState(h);
   hs.busy = true;
   try {
-    const res = await call("POST", "/upload_from_url", JSON.stringify({ url: sourceUrl(job.u) }), { "Content-Type": "application/json" });
+    const res = await call("POST", "/upload_from_url", JSON.stringify({ url: job.src }), { "Content-Type": "application/json" });
     if (!res) return;
     const { status, data } = res;
     const msg = `${data.code ?? ""} ${data.message ?? ""}`;
     if (data.url) {
       urlFor.set(job.u, data.url); manifest[job.u] = data.url;
       hs.gap = Math.max(BASE_GAP, Math.round(hs.gap * 0.8)); // ease back toward the normal pace
-      console.log(`  copied ${job.u} -> ${data.url}`);
+      console.log(`  copied ${job.u} -> ${data.url}${job.src !== sourceUrl(job.u) ? ` (from ${job.src})` : ""}`);
       await saveSoon();
+    } else if (missing(msg) && (job.fallbacks ??= await fallbacksFor(job.u)).length) {
+      job.src = job.fallbacks.shift();
+      job.tries = 0;
+      job.readyAt = 0;
+      console.warn(`  gone at ${h}, trying another copy: ${job.src}`);
+      queue.push(job);
     } else if (missing(msg)) {
       manifest[`gone:${job.u}`] = new Date().toISOString().slice(0, 10);
       gone.push(job.u);
@@ -283,7 +305,7 @@ while (queue.length || running.size) {
   // Start whatever is ready: its own delay is over, its site isn't busy, and the site's gap has passed.
   let startedOne = false;
   for (let i = 0; i < queue.length && running.size < CONCURRENCY; i++) {
-    const job = queue[i], hs = hostState(hostOf(job.u));
+    const job = queue[i], hs = hostState(hostOf(job.src ?? sourceUrl(job.u)));
     if (job.readyAt > now || hs.busy || hs.nextAt > now) continue;
     queue.splice(i--, 1);
     const p = copyOne(job).finally(() => running.delete(p));
@@ -322,7 +344,7 @@ const report = [
   "### Guide images",
   `- Moved to the CDN this run: ${todo.filter(([abs]) => urlFor.has(abs)).length + saved}`,
   `- Left for the next run (source still rate-limited or out of time): ${deferred.length}`,
-  `- Gone at the source (404 or 410, not retried): ${gone.length}`,
+  `- Gone everywhere (404 or 410, no other copy found): ${gone.length}`,
   `- Failed: ${failures.length}`,
 ];
 if (deferred.length) report.push("", "<details><summary>Left for the next run</summary>", "", ...deferred.map((u) => `- ${u}`), "", "</details>");
