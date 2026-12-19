@@ -11,6 +11,7 @@
     "check": "astro check",
     "new-guide": "node scripts/new-guide.mjs",
     "update-guide": "node scripts/update-guide.mjs",
+    "check-pictures": "node scripts/check-pictures.mjs",
     "upload-images": "node scripts/upload-images.mjs",
     "icons": "node scripts/kubai-masks.mjs"
   },
