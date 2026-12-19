@@ -285,6 +285,8 @@ export default defineConfig({
         './src/styles/hackclub.css',
         './src/styles/motion.css',
       ],
+      // Adds each page's share picture (og:image) to its head.
+      routeMiddleware: './src/route-data.ts',
       components: {
         Header: './src/overrides/Header.astro',
         Search: './src/overrides/Search.astro',
