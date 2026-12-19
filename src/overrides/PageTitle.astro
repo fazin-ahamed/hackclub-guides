@@ -35,7 +35,12 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 const slug = entry.id.replace(/^guides\//, '');
 const reportUrl = `https://github.com/fazin-ahamed/hackclub-guides/issues/new?template=guide-update.yml&title=${encodeURIComponent(`Update ${slug}: `)}&guide=${encodeURIComponent(pageUrl)}`;
 const level = d.difficulty ? d.difficulty[0].toUpperCase() + d.difficulty.slice(1) : '';
-const topic = d.topics[0];
+// The guide as the library and sidebar see it: its topic, its section there and its languages, spelled the
+// same way the filters spell them (so "JS" and "JavaScript" show once, as JavaScript).
+const card = isGuide ? (await getGuides()).find((g) => g.slug === entry.id) : undefined;
+const topic = card?.sectionTopic || d.topics[0];
+const section = card?.section;
+const languages = card?.languages ?? d.languages;
 // The home intro: how many guides there are and the first few topics, so the line stays true.
 const all = isHome ? await getGuides() : [];
 const topicNames = isHome ? sortTopics([...new Set(all.flatMap((g) => g.topics))]) : [];
@@ -50,7 +55,7 @@ const stats: Stat[] = isGuide
   ? ([
       level && { icon: 'level', label: 'Level', value: level, pips: levelPips[d.difficulty ?? ''] },
       d.time && { icon: 'clock', label: 'Time', value: d.time },
-      d.languages.length > 0 && { icon: 'code', label: d.languages.length > 1 ? 'Languages' : 'Language', value: d.languages.slice(0, 3).join(', ') },
+      languages.length > 0 && { icon: 'code', label: languages.length > 1 ? 'Languages' : 'Language', value: languages.slice(0, 3).join(', ') },
     ].filter(Boolean) as Stat[])
   : [];
 ---
@@ -69,7 +74,8 @@ const stats: Stat[] = isGuide
       <Breadcrumb
         items={[
           { label: 'Guides', href: '/' },
-          ...(topic ? [{ label: topic, href: `/?topic=${encodeURIComponent(topic)}` }] : []),
+          ...(topic ? [{ label: topic, href: `/?topic=${encodeURIComponent(topic)}#guides` }] : []),
+          ...(topic && section ? [{ label: section, href: `/?topic=${encodeURIComponent(topic)}&section=${encodeURIComponent(section)}#guides` }] : []),
           ...(program ? [{ label: program.name, href: `/ysws/${program.slug}/` }] : []),
         ] as Crumb[]}
       />
