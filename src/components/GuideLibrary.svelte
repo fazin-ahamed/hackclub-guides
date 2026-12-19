@@ -40,7 +40,9 @@
   });
 
   const uniq = (xs: (string | undefined)[]) => [...new Set(xs.filter(Boolean) as string[])].sort();
-  const topics = sortTopics(uniq(guides.flatMap((g) => g.topics)));
+  // The same topics as the sidebar: every topic that is some guide's main topic. A topic that is only ever
+  // second (like APIs) is still searchable, but gets no tab of its own, just as it has no sidebar group.
+  const topics = sortTopics(uniq(guides.map((g) => g.sectionTopic)));
   const yswsSlugs = uniq(guides.map((g) => g.ysws));
   const programName = (slug: string) => guides.find((g) => g.ysws === slug)?.yswsName ?? slug;
   // The program filter: running programs first, then coming soon, then ended. A program with no guides
@@ -469,6 +471,10 @@
 
   /* Topic tabs: an underline under the one you're on, in the topic's color */
   .tabs { display: flex; gap: 0.25rem; margin-top: 1rem; border-bottom: 1px solid var(--g-rule); overflow-x: auto; scrollbar-width: none; }
+  /* On wide screens every topic shows, on two lines if it has to, so none hides off the edge like it did. */
+  @media (min-width: 50rem) {
+    .tabs { flex-wrap: wrap; overflow: visible; }
+  }
   .tabs button {
     --c: var(--g-ink);
     display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.55rem 0.7rem 0.65rem; margin-bottom: -1px; flex: none;
