@@ -11,6 +11,8 @@ import { embed } from '../lib/embeds';
 const { entry, editUrl } = Astro.locals.starlightRoute;
 const d = entry.data;
 const isGuide = entry.id.startsWith('guides/') && d.type !== 'link';
+// The "Write a guide" pages get a wider left margin (their tables and steps sit against the sidebar otherwise).
+const isWrite = entry.id === 'write' || entry.id.startsWith('write/');
 const authors = authorsOf(d);
 const program = isGuide && d.ysws ? (await getPrograms()).find((p) => p.slug === d.ysws) : undefined;
 const repo = 'https://github.com/fazin-ahamed/hackclub-guides';
@@ -65,7 +67,7 @@ const levelName = (l?: string) => (l ? l[0].toUpperCase() + l.slice(1) : '');
     </section>
   )
 }
-<Default><Fragment set:html={body} /></Default>
+<div class:list={["page-body", isWrite && "write-page"]}><Default><Fragment set:html={body} /></Default></div>
 {
   isGuide && (
     <section class="credits not-content" aria-labelledby="credits-title" data-pagefind-ignore>
@@ -289,4 +291,7 @@ const levelName = (l?: string) => (l ? l[0].toUpperCase() + l.slice(1) : '');
     .next .m { align-self: start; }
     .next .pic .blank img.big { width: 2.25rem; height: 2.25rem; }
   }
+  /* Write a guide pages: room between the sidebar and the text, so tables and steps don't touch it */
+  .write-page { padding-inline-start: 2.5rem; }
+  @media (max-width: 40rem) { .write-page { padding-inline-start: 1rem; } }
 </style>

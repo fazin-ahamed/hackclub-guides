@@ -191,7 +191,7 @@ const data = {
         const hits = guides
           .map((x) => ({ x, r: query.map((w) => rank(x, w)) }))
           .filter((h) => h.r.every((r) => r >= 0))
-          .map((h) => ({ g: h.x.g, s: h.r.reduce((a, b) => a + b, 0) }))
+          .map((h) => ({ g: h.x.g, s: h.r.reduce<number>((a, b) => a + b, 0) }))
           .sort((a, b) => a.s - b.s || a.g.t.localeCompare(b.g.t));
         const progs = programs.filter((x) => query.every((w) => x.words.some((t) => t.startsWith(w)))).slice(0, 3).map((x) => progRow(x.p));
         const top = hits.slice(0, 7).map((h) => guideRow(h.g));

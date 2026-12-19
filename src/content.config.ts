@@ -38,6 +38,7 @@ export const guideFields = z.object({
       status: z.enum(['running', 'ended', 'upcoming']),
       site: z.string().url().optional(),
       color: z.string().optional(), // background behind the logo, like the program's own site
+      background: z.string().optional(), // the program's own background picture: /programs/<slug>/background.<ext>
       icon: z.string().optional(), // small square picture for the sidebar and guide pages: /programs/<slug>/icon.png
       logo: z.string().optional(), // the program's wordmark for cards: /programs/<slug>/logo.webp
       art: z.string().optional(), // who made the logo, shown on the program page
