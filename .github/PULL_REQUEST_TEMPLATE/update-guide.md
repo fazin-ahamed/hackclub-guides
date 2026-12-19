@@ -24,6 +24,19 @@ Full steps: https://guides.dino.icu/docs/write/update/
 
 <!-- One or two lines. What was wrong or out of date, and how you know. A link to the release notes or an error message helps. -->
 
+## Pictures
+
+<!--
+Adding or changing a picture? Either way works:
+- In your browser: drag the picture into this box. GitHub uploads it and writes a line like
+  ![image](https://github.com/user-attachments/assets/...) here. Copy that line into the guide where the picture goes,
+  and put what it shows inside the [ ]. Leave it here too, so reviewers can see it.
+- On your computer: npm run update-guide -- <guide> --image <file> --alt "what it shows"
+  copies it next to the guide, makes it smaller and prints the line to paste.
+Keep each picture under 8 MB. The build checks every picture in your change.
+No pictures? Delete this section.
+-->
+
 ## How I checked it
 
 <!-- What you did to make sure it works now, like "followed steps 3 to 6 on a fresh project with Node 24". -->
@@ -33,5 +46,5 @@ Full steps: https://guides.dino.icu/docs/write/update/
 - [ ] The guide renders with `npm run dev` (open it at `http://localhost:4321/guides/<file-name>/`)
 - [ ] `last_checked` is today's date (`npm run update-guide -- <file-name>` sets it for you)
 - [ ] I added myself to `credits` with what I did, like `- { name: "Your Name", for: "updating it for Arduino IDE 2", url: "https://github.com/you" }`, and left the original `authors` and `source` as they were
-- [ ] New or changed pictures have alt text that says what they show
+- [ ] New or changed pictures have alt text that says what they show, and each is under 8 MB
 - [ ] This pull request changes one guide

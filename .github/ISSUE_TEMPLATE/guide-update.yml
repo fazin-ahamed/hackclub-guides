@@ -39,6 +39,11 @@ body:
     attributes:
       label: How to fix it
       description: If you know what it should say now, write it here.
+  - type: textarea
+    id: pictures
+    attributes:
+      label: Pictures
+      description: Drag screenshots or photos into this box, like what you see now, or what it should look like. GitHub uploads them for you.
   - type: checkboxes
     id: pr
     attributes:
