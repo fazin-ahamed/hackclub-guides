@@ -33,6 +33,8 @@ const apply = (choice: Choice) => {
   window.dispatchEvent(new CustomEvent('guides:theme', { detail: choice }));
 };
 
+let switches = 0;
+
 export function setTheme(choice: Choice, from?: Element) {
   const next = resolve(choice);
   // Same colours (say, picking System while the system is dark and the site is dark): just save the choice.
@@ -50,9 +52,11 @@ export function setTheme(choice: Choice, from?: Element) {
   root.style.setProperty('--theme-y', `${y}px`);
   root.style.setProperty('--theme-r', `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`);
   root.dataset.themeSwitching = '';
+  const mine = ++switches;
   const t = document.startViewTransition(() => apply(choice));
-  // finished also settles when the browser skips the transition, so the flag always comes off.
-  const done = () => delete root.dataset.themeSwitching;
+  // finished also settles when the browser skips the transition, so the flag always comes off, but only
+  // once the latest switch is over: a quick second press keeps its reveal.
+  const done = () => { if (mine === switches) delete root.dataset.themeSwitching; };
   t.finished.then(done, done);
 }
 

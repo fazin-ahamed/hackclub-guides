@@ -6,7 +6,7 @@
 // pop-up used). With nothing typed it offers the quickest ways in: beginner guides and each topic.
 // The bar grows into one card as it opens, the highlighted row slides between results, and on a phone
 // the search icon opens out into the whole bar.
-// Ctrl K (Cmd K on a Mac) or "/" from anywhere puts you in it, arrows move, Enter opens, Escape closes.
+// Ctrl K (Cmd K on a Mac) or "/" from anywhere puts you in it, arrows move, Enter opens, Escape clears and closes.
 import { getGuides, getPrograms } from '../lib/guides';
 import { colorFor, sortTopics } from '../lib/topics';
 import Icon from '../components/Icon.astro';
@@ -152,7 +152,9 @@ const data = {
         const a = links[active];
         input.setAttribute('aria-activedescendant', a.id);
         glow.style.opacity = '1';
-        glow.style.translate = `0 ${a.offsetTop}px`;
+        // The rows are measured from the list, which sits inside the scroll box's padding; the glow is placed
+        // from the scroll box itself, so the list's own offset is added.
+        glow.style.translate = `0 ${list.offsetTop + a.offsetTop}px`;
         glow.style.height = `${a.offsetHeight}px`;
         if (follow) a.scrollIntoView({ block: 'nearest' });
       };
@@ -258,8 +260,11 @@ const data = {
           const a = list.querySelector<HTMLAnchorElement>('a.row[data-active]') ?? list.querySelector<HTMLAnchorElement>('a.row');
           if (a) { e.preventDefault(); a.click(); }
         } else if (e.key === 'Escape') {
+          // One press clears the box and closes the panel.
           e.preventDefault();
-          if (input.value) { input.value = ''; show(''); } else close();
+          input.value = '';
+          close();
+          show('');
         }
       });
 

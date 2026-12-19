@@ -208,12 +208,12 @@ export default defineConfig({
           content:
             "try{if(localStorage.getItem('guides:sidebar')==='hidden')document.documentElement.dataset.sidebar='hidden'}catch(e){}",
         },
-        // Coming back from a guide, its picture flies back into its card (src/styles/motion.css): the card
-        // takes the cover's name before the page first paints. A page with a cover of its own skips this.
+        // Coming back from a guide, its picture flies back into the card you clicked (src/styles/motion.css):
+        // that card takes the cover's name before the page first paints. A page with a cover of its own skips this.
         {
           tag: 'script',
           content:
-            "addEventListener('pagereveal',function(e){try{var n=window.navigation;if(!e.viewTransition||!n||!n.activation||!n.activation.from||document.querySelector('.banner .cover'))return;var t=function(u){return new URL(u,location.href).pathname.replace(/\\/$/,'')};var p=t(n.activation.from.url);var a=[].slice.call(document.querySelectorAll('a.card,a.starter')).find(function(x){return t(x.href)===p});var i=a&&a.querySelector('.pic');if(!i)return;i.style.viewTransitionName='guide-cover';var c=function(){i.style.viewTransitionName=''};e.viewTransition.finished.then(c,c)}catch(x){}})",
+            "addEventListener('pagereveal',function(e){try{var n=window.navigation;if(!e.viewTransition||!n||!n.activation||!n.activation.from||document.querySelector('.banner .cover'))return;var t=function(u){return new URL(u,location.href).pathname.replace(/\\/$/,'')};var p=t(n.activation.from.url);var m=[].slice.call(document.querySelectorAll('a.card,a.starter')).filter(function(x){return t(x.href)===p});var k=0;try{var c=JSON.parse(sessionStorage.getItem('guides:card')||'{}');if(c.to===p&&t(c.from)===t(location.href)&&m[c.n])k=c.n}catch(z){}var a=m[k];var i=a&&a.querySelector('.pic');if(!i)return;i.style.viewTransitionName='guide-cover';var c=function(){i.style.viewTransitionName=''};e.viewTransition.finished.then(c,c)}catch(x){}})",
         },
       ],
       editLink: { baseUrl: 'https://github.com/fazin-ahamed/hackclub-guides/edit/main/' },

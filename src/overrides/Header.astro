@@ -52,11 +52,20 @@ const { hasSidebar } = Astro.locals.starlightRoute;
   // guide's cover has, so the browser animates one into the other. Going back is handled in astro.config.mjs,
   // since the page you return to has to name its card before it first paints.
   const pathOf = (u: string) => new URL(u, location.href).pathname.replace(/\/$/, '');
+  // A beginner guide can show twice on the home page (Start here and its topic row), so remember which
+  // card was clicked rather than taking the first one with that link.
+  let clicked: HTMLAnchorElement | null = null;
+  document.addEventListener('click', (e) => { clicked = (e.target as Element).closest?.<HTMLAnchorElement>('a.card, a.starter') ?? null; }, true);
   window.addEventListener('pageswap', (e: Event) => {
     const { viewTransition, activation } = e as Event & { viewTransition?: ViewTransition; activation?: { entry?: { url: string } } };
     if (!viewTransition || !activation?.entry?.url) return;
     const to = pathOf(activation.entry.url);
-    const card = [...document.querySelectorAll<HTMLAnchorElement>('a.card, a.starter')].find((a) => pathOf(a.href) === to);
+    const same = [...document.querySelectorAll<HTMLAnchorElement>('a.card, a.starter')].filter((a) => pathOf(a.href) === to);
+    const card = clicked && same.includes(clicked) ? clicked : same[0];
+    // The page you come back to flies the picture back into this same card (astro.config.mjs).
+    try {
+      if (card) sessionStorage.setItem('guides:card', JSON.stringify({ from: location.pathname, to, n: same.indexOf(card) }));
+    } catch {}
     const pic = card?.querySelector<HTMLElement>('.pic');
     if (!pic) return;
     // On a guide page its own cover already has the name; only one picture can carry it.

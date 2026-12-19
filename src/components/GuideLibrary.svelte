@@ -133,14 +133,21 @@
     !!(q.trim() || topic || language || level || length || (ysws && !fixedYsws) || sort !== 'az'),
   );
 
+  // Typed words match the way the header search matches them (src/overrides/Search.astro), so its
+  // "See all N matching guides" link lands on the same N: every word has to start a word somewhere in the
+  // guide's title, description, topics, languages, tags or program, in any order.
+  const fold = (t: string) => t.normalize('NFKD').replace(/\p{M}/gu, '').replace(/[\s\u00a0]+/g, ' ').toLowerCase().trim();
+  const wordsOf = (t: string) => fold(t).split(/[^\p{L}\p{N}+#]+/u).filter(Boolean);
+  const wordsByGuide = new Map(
+    guides.map((g) => [g, wordsOf([g.title, g.description, ...g.topics, ...g.languages, ...g.tags, g.yswsName ?? ''].join(' '))]),
+  );
+  const matches = (g: GuideCard, query: string[]) => query.every((w) => wordsByGuide.get(g)!.some((x) => x.startsWith(w)));
+
   const shown = $derived.by(() => {
-    const needle = q.trim().toLowerCase();
+    const query = wordsOf(q);
     const list = guides.filter(
       (g) =>
-        (!needle ||
-          `${g.title} ${g.description} ${g.topics.join(' ')} ${g.languages.join(' ')} ${g.yswsName ?? ''}`
-            .toLowerCase()
-            .includes(needle)) &&
+        (!query.length || matches(g, query)) &&
         (!topic || g.topics.includes(topic)) &&
         (!language || g.languages.includes(language)) &&
         (!level || g.difficulty === level) &&

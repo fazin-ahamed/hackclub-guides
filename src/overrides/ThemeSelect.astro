@@ -83,14 +83,15 @@ import Icon from '../components/Icon.astro';
           setTimeout(() => close(), 140);
         });
       }
+      // Escape closes the menu wherever focus is: on the button after a click, or on a row.
+      this.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && this.dataset.open === 'true') { e.preventDefault(); close(); }
+      });
       menu.addEventListener('keydown', (e) => {
         const i = items.indexOf(document.activeElement as HTMLButtonElement);
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
           e.preventDefault();
           items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus();
-        } else if (e.key === 'Escape') {
-          e.preventDefault();
-          close();
         } else if (e.key === 'Tab') {
           close(false);
         }
@@ -117,9 +118,13 @@ import Icon from '../components/Icon.astro';
   /* The faces sit on top of each other; the ones you didn't choose are turned away and shrunk. */
   .face { grid-area: 1 / 1; display: grid; place-items: center; transition: rotate var(--m-morph) var(--m-spring), scale var(--m-morph) var(--m-spring), opacity var(--m-base) var(--m-fluid); }
   .face :global(svg) { width: 1.15rem; height: 1.15rem; }
-  .tm:not([data-choice='light']) [data-face='light'],
-  .tm:not([data-choice='dark']) [data-face='dark'],
-  .tm:not([data-choice='auto']) [data-face='auto'] { opacity: 0; rotate: -90deg; scale: 0.4; }
+  .tm[data-choice]:not([data-choice='light']) [data-face='light'],
+  .tm[data-choice]:not([data-choice='dark']) [data-face='dark'],
+  .tm[data-choice]:not([data-choice='auto']) [data-face='auto'],
+  /* Before the script runs (or without scripts), the button shows the theme the page is in. */
+  .tm:not([data-choice]) [data-face='auto'],
+  :global(:root[data-theme='dark']) .tm:not([data-choice]) [data-face='light'],
+  :global(:root[data-theme='light']) .tm:not([data-choice]) [data-face='dark'] { opacity: 0; rotate: -90deg; scale: 0.4; }
 
   /* The menu unfolds out of the button's corner with a soft spring, like the other menus. */
   .menu {
