@@ -456,22 +456,6 @@ starlight-toc ul ul a[aria-current='true']::before {
 ) > * { display: none; }
 .sl-menu-button .open-menu { --ki: url('/icons/kubai/menu.svg'); }
 .sl-menu-button .close-menu { --ki: url('/icons/kubai/x.svg'); }
-/* The phone menu toggle is a plain icon now, not a round button. It keeps a 44px tap target, a hover tint
-   and a visible focus ring. :root is in the selector so it beats Starlight's own light-theme button colours. */
-:root .sl-menu-button {
-  width: 2.75rem; height: 2.75rem; padding: 0; margin: 0;
-  display: grid; place-items: center;
-  border: 0; border-radius: 0.75rem; background: none; box-shadow: none;
-  color: var(--g-ink); cursor: pointer;
-  transition: background-color 160ms ease-out, scale 160ms ease-out;
-}
-:root .sl-menu-button:hover { background-color: var(--g-fill); }
-:root .sl-menu-button:active { scale: 0.94; }
-:root .sl-menu-button:has(~ :popover-open) { background: none; box-shadow: none; }
-:root .sl-menu-button:has(~ :popover-open):hover { background-color: var(--g-fill); }
-:root .sl-menu-button:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
-:root .sl-menu-button svg { width: 1.5rem; height: 1.5rem; }
-@media (prefers-reduced-motion: reduce) { :root .sl-menu-button { transition: none; } }
 summary > svg.caret { --ki: url('/icons/kubai/chevron-right.svg'); }
 .pagination-links a[rel='prev'] > svg { --ki: url('/icons/kubai/arrow-left.svg'); }
 .pagination-links a[rel='next'] > svg { --ki: url('/icons/kubai/arrow-right.svg'); }
