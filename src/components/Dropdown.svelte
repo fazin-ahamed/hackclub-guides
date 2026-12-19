@@ -129,13 +129,14 @@
     box-sizing: border-box; display: flex; align-items: center; gap: 0.5rem; width: 100%; height: 2.5rem; max-width: 100%;
     padding: 0 0.85rem 0 1rem; border: 1.5px solid var(--g-rule-strong); border-radius: 999px;
     background: var(--g-paper); color: var(--g-ink); font: inherit; font-size: 0.875rem; font-weight: 600; text-align: left; cursor: pointer;
-    transition: border-color 0.12s ease, background-color 0.12s ease;
+    transition: border-color 0.12s ease, background-color 0.12s ease, scale var(--m-base, 200ms) var(--m-spring, ease);
   }
+  .btn:active { scale: 0.97; }
   .btn:hover { border-color: var(--g-muted); background: var(--g-fill); }
   .btn[aria-expanded='true'] { border-color: var(--g-ink); }
   .btn:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
   .cur { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .btn :global(svg) { flex: none; color: var(--g-muted); transition: transform 0.15s ease; }
+  .btn :global(svg) { flex: none; color: var(--g-muted); transition: transform var(--m-slow, 260ms) var(--m-spring, ease); }
   .btn[aria-expanded='true'] :global(svg) { transform: rotate(180deg); color: var(--g-ink); }
   :global(.field.set) .btn { border-color: var(--g-ink); }
 
@@ -146,6 +147,18 @@
     box-shadow: 0 10px 28px rgb(0 0 0 / 0.14);
   }
   .list:focus { outline: none; }
+  /* The menu unfolds out of its button: it starts as a sliver at the button's edge and grows to full size
+     with a soft spring, its rows fading up after it. */
+  @media (prefers-reduced-motion: no-preference) {
+    .list { transform-origin: top left; animation: dd-open var(--m-morph, 300ms) var(--m-spring-soft, ease) both; }
+    .list li { animation: dd-row var(--m-slow, 260ms) var(--m-fluid, ease) both; animation-delay: calc(min(sibling-index(), 10) * 14ms); }
+  }
+  @keyframes dd-open {
+    from { opacity: 0; clip-path: inset(0 0 92% 0 round 1rem); scale: 0.96; translate: 0 -6px; }
+    60% { opacity: 1; }
+    to { clip-path: inset(0 0 0 0 round 1rem); }
+  }
+  @keyframes dd-row { from { opacity: 0; translate: 0 4px; } }
   .list li {
     display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.5rem 0.7rem; border-radius: 0.6rem;
     font-size: 0.9rem; font-weight: 600; line-height: 1.25; color: var(--g-ink); white-space: nowrap; cursor: pointer;

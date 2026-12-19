@@ -274,7 +274,7 @@
     </div>
 
     {#if !fixedYsws && tabs.length > 1}
-      <div class="tabs" role="group" aria-label="Topic">
+      <div class="tabs" role="group" aria-label="Topic" style="--tab-c: {topic ? colorFor(topic) : 'var(--g-ink)'}">
         <button type="button" class:on={!topic} aria-pressed={!topic} onclick={() => (topic = '')}>All <span class="n">{guides.length}</span></button>
         {#each tabs as t (t.topic)}
           {@const Topic = iconFor(t.topic)}
@@ -420,6 +420,19 @@
   .tabs button:hover { color: var(--g-ink); }
   .tabs button.on { color: var(--g-ink); border-bottom-color: var(--c); }
   .tabs button:focus-visible { outline: 2px solid var(--hc-red); outline-offset: -2px; border-radius: 0.4rem; }
+  /* Where the browser can anchor one element to another, the underline is a single bar that slides and
+     stretches from the old tab to the new one, changing colour on the way. */
+  @supports (anchor-name: --tab-on) {
+    .tabs { position: relative; }
+    .tabs button.on { border-bottom-color: transparent; anchor-name: --tab-on; }
+    .tabs::after {
+      content: ''; position: absolute; position-anchor: --tab-on; pointer-events: none;
+      left: anchor(left); right: anchor(right); top: calc(anchor(bottom) - 3px); height: 3px; border-radius: 3px 3px 0 0;
+      background: var(--tab-c, var(--g-ink));
+      transition: left var(--m-morph) var(--m-spring-soft), right var(--m-morph) var(--m-spring-soft), top var(--m-morph) var(--m-spring-soft),
+        background-color var(--m-slow) var(--m-fluid);
+    }
+  }
   /* Each topic's icon, in the topic's color (darkened a little so it reads on white and on dark) */
   .ti { display: inline-grid; color: color-mix(in srgb, var(--c) 80%, var(--g-ink)); }
   .ti :global(svg) { display: block; }
@@ -506,6 +519,6 @@
     h2 { font-size: 1.35rem; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .card .pic, .title, .starter .pic, .picked, .tabs button { transition: none; }
+    .card .pic, .title, .starter .pic, .picked, .tabs button, .tabs::after { transition: none; }
   }
 </style>

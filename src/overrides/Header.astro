@@ -46,6 +46,30 @@ const { hasSidebar } = Astro.locals.starlightRoute;
     }
     sync();
   });
+
+  // A guide's picture flies from the card you clicked into the top of the guide (the morph itself is in
+  // src/styles/motion.css). Just before the page changes, the clicked card's picture takes the name the
+  // guide's cover has, so the browser animates one into the other. Going back is handled in astro.config.mjs,
+  // since the page you return to has to name its card before it first paints.
+  const pathOf = (u: string) => new URL(u, location.href).pathname.replace(/\/$/, '');
+  window.addEventListener('pageswap', (e: Event) => {
+    const { viewTransition, activation } = e as Event & { viewTransition?: ViewTransition; activation?: { entry?: { url: string } } };
+    if (!viewTransition || !activation?.entry?.url) return;
+    const to = pathOf(activation.entry.url);
+    const card = [...document.querySelectorAll<HTMLAnchorElement>('a.card, a.starter')].find((a) => pathOf(a.href) === to);
+    const pic = card?.querySelector<HTMLElement>('.pic');
+    if (!pic) return;
+    // On a guide page its own cover already has the name; only one picture can carry it.
+    const own = document.querySelector<HTMLElement>('.banner .cover');
+    if (own) own.style.viewTransitionName = 'none';
+    pic.style.viewTransitionName = 'guide-cover';
+    // finished also settles when a transition is skipped, so the names always come off.
+    const clear = () => {
+      pic.style.viewTransitionName = '';
+      if (own) own.style.viewTransitionName = '';
+    };
+    viewTransition.finished.then(clear, clear);
+  });
 </script>
 
 <style>

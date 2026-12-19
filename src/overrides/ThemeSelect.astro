@@ -1,0 +1,52 @@
+---
+// Light and dark as one round button, in place of Starlight's three-way dropdown (which drew a wide pill
+// with a second arrow beside the other header icons). It shows the theme you're in; pressing it switches
+// to the other one, and the new theme spreads out in a circle from the button (src/scripts/theme-transition.ts).
+// Until you press it, the site follows your system's setting.
+import Icon from '../components/Icon.astro';
+---
+
+<theme-toggle class="tt">
+  <button type="button" data-tt aria-label="Switch to the light theme" title="Switch to the light theme">
+    <span class="face moon" aria-hidden="true"><Icon name="moon" size={18} strokeWidth={2} /></span>
+    <span class="face sun" aria-hidden="true"><Icon name="sun" size={18} strokeWidth={2} /></span>
+  </button>
+</theme-toggle>
+
+<script>
+  import { currentTheme, switchTheme } from '../scripts/theme-transition';
+
+  class ThemeToggle extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector<HTMLButtonElement>('[data-tt]')!;
+      const label = () => {
+        const text = currentTheme() === 'dark' ? 'Switch to the light theme' : 'Switch to the dark theme';
+        button.setAttribute('aria-label', text);
+        button.title = text;
+      };
+      label();
+      button.addEventListener('click', () => switchTheme(currentTheme() === 'dark' ? 'light' : 'dark', button));
+      window.addEventListener('guides:theme', label);
+      new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    }
+  }
+  customElements.define('theme-toggle', ThemeToggle);
+</script>
+
+<style>
+  .tt { display: inline-flex; }
+  button {
+    position: relative; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0;
+    border: 0; border-radius: 999px; background: none; color: var(--g-muted); cursor: pointer;
+    transition: background-color var(--m-fast) var(--m-fluid), color var(--m-fast) var(--m-fluid), scale var(--m-base) var(--m-spring);
+  }
+  button:hover { background: var(--g-fill); color: var(--g-ink); }
+  button:active { scale: 0.9; }
+  button:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
+  /* The two faces sit on top of each other; the one for the other theme is turned away and shrunk. */
+  .face { grid-area: 1 / 1; display: grid; place-items: center; transition: rotate var(--m-morph) var(--m-spring), scale var(--m-morph) var(--m-spring), opacity var(--m-base) var(--m-fluid); }
+  .face :global(svg) { width: 1.15rem; height: 1.15rem; }
+  :global(:root[data-theme='dark']) .sun,
+  :global(:root[data-theme='light']) .moon { opacity: 0; rotate: -90deg; scale: 0.4; }
+  @media (prefers-reduced-motion: reduce) { .face, button { transition: none; } }
+</style>

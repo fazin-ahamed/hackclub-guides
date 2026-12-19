@@ -121,27 +121,15 @@ h1#_top {
 
 /* Header */
 header.header { border-bottom: 1px solid var(--g-rule); background: var(--g-canvas); }
-site-search button[data-open-modal] {
-  height: 2.375rem;
-  border: 1.5px solid var(--g-rule-strong);
-  border-radius: 999px;
-  background: var(--g-paper);
-  color: var(--g-muted);
-  padding-inline: 1rem;
-}
-site-search button[data-open-modal]:hover { color: var(--g-ink); border-color: var(--g-muted); }
-site-search button[data-open-modal] kbd { background: var(--g-fill); border: 0; border-radius: 999px; padding-inline: 0.5rem; }
-site-search dialog { border: 0; border-radius: var(--hc-radius-card); }
+/* The one search bar is src/overrides/Search.astro; the theme switch is src/overrides/ThemeSelect.astro. */
+header.header .right-group { gap: 0.25rem; align-items: center; }
 
 /* Pages with a sidebar: the brand sits in the sidebar, so the header only holds search and links. */
 @media (min-width: 50rem) {
   [data-has-sidebar] header.header .title-wrapper { display: none; }
   [data-has-sidebar] header.header { inset-inline: var(--sl-sidebar-width) 0; width: auto; padding-inline-start: 1.5rem; }
   [data-has-sidebar] header.header .header { display: flex; justify-content: space-between; }
-  [data-has-sidebar] header.header .header > div:has(site-search) { flex: 0 1 24rem; }
-  [data-has-sidebar] header.header site-search { display: block; width: 100%; }
-  [data-has-sidebar] header.header site-search button[data-open-modal] { width: 100%; max-width: none; justify-content: flex-start; }
-  [data-has-sidebar] header.header site-search button[data-open-modal] kbd { margin-inline-start: auto; }
+  [data-has-sidebar] header.header .header > div:has(site-find) { flex: 0 1 26rem; }
   [data-has-sidebar] .sidebar-pane { inset-block-start: 0; border-inline-end: 1px solid var(--g-rule); }
 }
 
@@ -442,8 +430,6 @@ starlight-toc ul ul a[aria-current='true']::before {
    public/icons/kubai/; here each one is a mask over the icon's box, so it keeps Starlight's size, place,
    rotation and text colour. Our own icons come from src/components/Icon.astro instead. */
 :is(
-  site-search button[data-open-modal] > svg,
-  .sl-theme-icon-dark, .sl-theme-icon-light, .sl-theme-icon-auto, starlight-theme-select svg.caret,
   .sl-menu-button svg, summary > svg.caret, .pagination-links a > svg, footer .meta a[href*='/edit/'] > svg,
   .sl-anchor-icon > svg, .starlight-aside__icon
 ) {
@@ -452,16 +438,9 @@ starlight-toc ul ul a[aria-current='true']::before {
   mask: var(--ki) center / contain no-repeat;
 }
 :is(
-  site-search button[data-open-modal] > svg,
-  .sl-theme-icon-dark, .sl-theme-icon-light, .sl-theme-icon-auto, starlight-theme-select svg.caret,
   .sl-menu-button svg, summary > svg.caret, .pagination-links a > svg, footer .meta a[href*='/edit/'] > svg,
   .sl-anchor-icon > svg, .starlight-aside__icon
 ) > * { display: none; }
-site-search button[data-open-modal] > svg { --ki: url('/icons/kubai/search.svg'); }
-.sl-theme-icon-dark { --ki: url('/icons/kubai/moon.svg'); }
-.sl-theme-icon-light { --ki: url('/icons/kubai/sun.svg'); }
-.sl-theme-icon-auto { --ki: url('/icons/kubai/laptop.svg'); }
-starlight-theme-select svg.caret { --ki: url('/icons/kubai/chevron-down.svg'); }
 .sl-menu-button .open-menu { --ki: url('/icons/kubai/menu.svg'); }
 .sl-menu-button .close-menu { --ki: url('/icons/kubai/x.svg'); }
 summary > svg.caret { --ki: url('/icons/kubai/chevron-right.svg'); }

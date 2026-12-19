@@ -208,6 +208,13 @@ export default defineConfig({
           content:
             "try{if(localStorage.getItem('guides:sidebar')==='hidden')document.documentElement.dataset.sidebar='hidden'}catch(e){}",
         },
+        // Coming back from a guide, its picture flies back into its card (src/styles/motion.css): the card
+        // takes the cover's name before the page first paints. A page with a cover of its own skips this.
+        {
+          tag: 'script',
+          content:
+            "addEventListener('pagereveal',function(e){try{var n=window.navigation;if(!e.viewTransition||!n||!n.activation||!n.activation.from||document.querySelector('.banner .cover'))return;var t=function(u){return new URL(u,location.href).pathname.replace(/\\/$/,'')};var p=t(n.activation.from.url);var a=[].slice.call(document.querySelectorAll('a.card,a.starter')).find(function(x){return t(x.href)===p});var i=a&&a.querySelector('.pic');if(!i)return;i.style.viewTransitionName='guide-cover';var c=function(){i.style.viewTransitionName=''};e.viewTransition.finished.then(c,c)}catch(x){}})",
+        },
       ],
       editLink: { baseUrl: 'https://github.com/fazin-ahamed/hackclub-guides/edit/main/' },
       lastUpdated: true,
@@ -219,20 +226,16 @@ export default defineConfig({
       ],
       components: {
         Header: './src/overrides/Header.astro',
+        Search: './src/overrides/Search.astro',
+        ThemeSelect: './src/overrides/ThemeSelect.astro',
         Sidebar: './src/overrides/Sidebar.astro',
         PageTitle: './src/overrides/PageTitle.astro',
         SiteTitle: './src/overrides/SiteTitle.astro',
         MarkdownContent: './src/overrides/MarkdownContent.astro',
       },
-      // Browse first (everything, then by topic, then by program), and writing a guide last.
+      // Topics first, then GitHub and the programs, and writing a guide last. The logo goes home, and the one
+      // search bar in the header offers beginner guides and every topic, so the sidebar doesn't repeat them.
       sidebar: [
-        {
-          label: 'Start here',
-          items: [
-            { label: 'All guides', link: '/' },
-            { label: 'Beginner guides', link: '/?level=beginner' },
-          ],
-        },
         { label: 'Topics', items: topicGroups },
         { label: 'GitHub', collapsed: true, items: githubItems },
         { label: 'YSWS programs', collapsed: true, items: programs },
