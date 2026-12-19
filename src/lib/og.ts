@@ -46,7 +46,8 @@ async function title(t: string) {
 export async function ogImage({ id, title: t, topic, label }: { id: string; title: string; topic: string; label: string }) {
   const look = lookFor(topic);
   const cover = coverSvg(id, topic).replace('<svg ', '<svg x="0" y="0" ');
-  // The background: the topic's deep colour, a soft dot pattern, and the cover as a rounded card on the right.
+  // The background: the topic's deep colour, a soft dot pattern, and the cover as a large rounded card that
+  // runs off the bottom right corner, its top edge tucked just under the end of the title.
   const bg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${look.deep}"/><stop offset="1" stop-color="#17171d"/></linearGradient>
@@ -55,18 +56,17 @@ export async function ogImage({ id, title: t, topic, label }: { id: string; titl
 </defs>
 <rect width="${W}" height="${H}" fill="url(#bg)"/>
 <rect width="${W}" height="${H}" fill="url(#dots)"/>
-<g transform="translate(748 162) scale(0.53) rotate(4 400 225)">
+<g transform="translate(664 276) scale(0.76) rotate(4 400 225)">
 <rect x="14" y="22" width="800" height="450" rx="44" fill="#000" opacity="0.28"/>
 <g clip-path="url(#card)">${cover}</g>
 </g>
-<rect x="${PAD}" y="${PAD}" width="10" height="${H - PAD * 2}" rx="5" fill="${look.bg}"/>
 </svg>`;
   const pill = await text(`<span foreground="#ffffff" letter_spacing="2048">${esc(label.toUpperCase())}</span>`, 'Phantom Sans 0.8 Bold 22', BOLD, 600);
   const head = await title(t);
   const site = await text('<span foreground="#ffffff">Hack Club Guides</span>', 'Phantom Sans 0.8 Medium 28', MEDIUM, 500);
   const flag = await sharp(await readFile(FLAG)).resize({ height: 52 }).png().toBuffer({ resolveWithObject: true });
 
-  const x = PAD + 40;
+  const x = PAD;
   const pillBox = await sharp({ create: { width: pill.width + 36, height: pill.height + 18, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
     .composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${pill.width + 36}" height="${pill.height + 18}"><rect width="100%" height="100%" rx="${(pill.height + 18) / 2}" fill="${look.bg}"/></svg>`) }, { input: pill.data, left: 18, top: 9 }])
     .png()
