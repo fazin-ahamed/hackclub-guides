@@ -235,6 +235,7 @@ export default defineConfig({
     '/guides/twisted-docs-flightcontroller': '/guides/flight-controller',
     '/guides/twisted-docs-split-keyboard': '/guides/split-keyboard',
     '/guides/embassy-flask': '/guides/make-a-web-app-with-flask',
+    '/guides/pixl-120-first-project': '/guides/pixl-130-first-site',
     '/guides/embassy-readme': '/guides/write-a-readme',
     '/guides/embassy-website': '/guides/pixl-130-first-site',
     '/guides/portfolio': '/guides/personal-website',
