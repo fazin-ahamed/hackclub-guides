@@ -10,7 +10,11 @@ _No guides flagged yet._
 
 ## Needs work
 
-- [ ] [Assembling your Sprig (HW rev. 1.0)](https://github.com/fazin-ahamed/hackclub-guides/blob/main/src/content/docs/guides/sprig-v1-0.md) + [Assembling your Sprig (HW rev. 1.1)](https://github.com/fazin-ahamed/hackclub-guides/blob/main/src/content/docs/guides/sprig-v1-1.md) — merge v1.1 into v1.0 as the main guide; they cover the same topic and are redundant.
+### Assembling your Sprig (HW rev. 1.0) + (HW rev. 1.1)
+
+- [ ] [Assembling your Sprig (HW rev. 1.0)](https://github.com/fazin-ahamed/hackclub-guides/blob/main/src/content/docs/guides/sprig-v1-0.md) · [Assembling your Sprig (HW rev. 1.1)](https://github.com/fazin-ahamed/hackclub-guides/blob/main/src/content/docs/guides/sprig-v1-1.md)
+
+> Assembling your sprig (HW rev 1.0) should be the main guide with Assembling your sprig (HW rev 1.1) merged with it like they both on the same topic and are kinda redundant to have both
 
 ## Rewrite
 
