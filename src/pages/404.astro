@@ -58,7 +58,10 @@ const guideJson = JSON.stringify(guides).replace(/</g, '\\u003c');
   type Guide = { t: string; s: string };
   const guides: Guide[] = JSON.parse(document.getElementById('guide-list')?.textContent ?? '[]');
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-  const asked = decodeURIComponent(location.pathname.replace(/\/$/, '').split('/').pop() ?? '');
+  const rawAsked = location.pathname.replace(/\/$/, '').split('/').pop() ?? '';
+  // A malformed escape such as %E0%A4%A must not stop the page's script; show the raw text instead.
+  let asked = rawAsked;
+  try { asked = decodeURIComponent(rawAsked); } catch { /* keep the raw text */ }
   const cleaned = asked.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
   const askedEl = document.querySelector<HTMLElement>('[data-asked]');
