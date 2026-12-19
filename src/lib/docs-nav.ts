@@ -17,6 +17,7 @@ export const docsNav: { label: string; items: { label: string; href: string }[] 
       { label: 'Pictures, videos and files', href: '/docs/write/media/' },
       { label: 'Writing style', href: '/docs/write/style/' },
       { label: 'Checklist before a pull request', href: '/docs/write/checklist/' },
+      { label: 'Update a guide', href: '/docs/write/update/' },
     ],
   },
   {
