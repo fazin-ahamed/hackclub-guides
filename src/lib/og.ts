@@ -1,7 +1,8 @@
 // The picture a chat app or social site shows when someone shares a page: 1200 x 630, the page's
 // title in Phantom Sans on its topic's colour, the guide's drawn cover beside it, and Hack Club's flag.
 // The title is set with the site's own font file (not a system font), so every build looks the same.
-import { readFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import sharp from 'sharp';
 import { coverSvg, lookFor } from './covers';
@@ -18,6 +19,32 @@ const FONTS = path.join(process.cwd(), 'node_modules/@hackclub/css-base/dist/fon
 const BOLD = path.join(FONTS, 'phantom-sans-700.woff2');
 const MEDIUM = path.join(FONTS, 'phantom-sans-500.woff2');
 const FLAG = path.join(process.cwd(), 'src/assets/flag-standalone.svg');
+const CACHE = path.join(process.cwd(), 'node_modules/.cache/og-thumbnails');
+
+// A guide's own picture, cropped to the card (800 x 450) and kept as a data address for the SVG.
+// Downloads are cached between builds. If the picture can't be read, the card falls back to the drawing.
+async function thumbnailCard(url?: string) {
+  if (!url || !/^(https:\/\/|\/[^/])/.test(url)) return null;
+  const key = path.join(CACHE, createHash('sha1').update(url).digest('hex') + '.png');
+  try {
+    return `data:image/png;base64,${(await readFile(key)).toString('base64')}`;
+  } catch { /* not cached yet */ }
+  try {
+    const input = url.startsWith('/')
+      ? await readFile(path.join(process.cwd(), 'public', url))
+      : Buffer.from(await (await fetch(url, { signal: AbortSignal.timeout(20_000) }).then((r) => {
+          if (!r.ok) throw new Error(`${r.status}`);
+          return r;
+        })).arrayBuffer());
+    const png = await sharp(input, { animated: false }).resize(800, 450, { fit: 'cover', position: 'attention' }).png().toBuffer();
+    await mkdir(CACHE, { recursive: true });
+    await writeFile(key, png);
+    return `data:image/png;base64,${png.toString('base64')}`;
+  } catch (e) {
+    console.warn(`  share picture: couldn't read the thumbnail ${url} (${(e as Error).message}), using the drawing`);
+    return null;
+  }
+}
 
 // Where a page's picture lives, and the small label above its title.
 export const ogSlug = (id: string) => id.replace(/\/index$/, '') || 'index';
@@ -43,10 +70,14 @@ async function title(t: string) {
   return text(`<span foreground="#ffffff">${esc(t.slice(0, 90))}...</span>`, 'Phantom Sans 0.8 Bold 40', BOLD, TEXT_W);
 }
 
-export async function ogImage({ id, title: t, topic, label }: { id: string; title: string; topic: string; label: string }) {
+export async function ogImage({ id, title: t, topic, label, thumbnail }: { id: string; title: string; topic: string; label: string; thumbnail?: string }) {
   const look = lookFor(topic);
-  const cover = coverSvg(id, topic).replace('<svg ', '<svg x="0" y="0" ');
-  // The background: the topic's deep colour, a soft dot pattern, and the cover as a large rounded card that
+  // The card shows the guide's own thumbnail; a guide without one gets its drawn cover.
+  const thumb = await thumbnailCard(thumbnail);
+  const cover = thumb
+    ? `<image href="${thumb}" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>`
+    : coverSvg(id, topic).replace('<svg ', '<svg x="0" y="0" ');
+  // The background: the topic's deep colour, a soft dot pattern, and the picture as a large rounded card that
   // runs off the bottom right corner, its top edge tucked just under the end of the title.
   const bg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
 <defs>
