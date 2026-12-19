@@ -29,9 +29,11 @@ const checked = d.last_checked;
 // The stale notice shows only when there is a checked date and it is more than 12 months old.
 const stale = checked ? Date.now() - checked.getTime() > 365 * 24 * 60 * 60 * 1000 : false;
 const fmt = (x: Date) => x.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-// A prefilled GitHub issue for a problem with this guide, with the guide's address in the body.
+// The "guide update" issue form (.github/ISSUE_TEMPLATE/guide-update.yml), with the title in the update
+// format and the guide's address already filled in.
 const pageUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
-const reportUrl = `https://github.com/fazin-ahamed/hackclub-guides/issues/new?title=${encodeURIComponent(`Problem in: ${d.title}`)}&body=${encodeURIComponent(pageUrl)}`;
+const slug = entry.id.replace(/^guides\//, '');
+const reportUrl = `https://github.com/fazin-ahamed/hackclub-guides/issues/new?template=guide-update.yml&title=${encodeURIComponent(`Update ${slug}: `)}&guide=${encodeURIComponent(pageUrl)}`;
 const level = d.difficulty ? d.difficulty[0].toUpperCase() + d.difficulty.slice(1) : '';
 const topic = d.topics[0];
 // The home intro: how many guides there are and the first few topics, so the line stays true.
@@ -100,7 +102,7 @@ const stats: Stat[] = isGuide
           </li>
         </ul>
         {editUrl && (
-          <a class="edit" href={editUrl.href}>
+          <a class="edit" href={editUrl.href} title="Fix or update this guide on GitHub. See /docs/write/update/ for the format.">
             <Icon name="pencil" size={16} />
             Edit
           </a>
