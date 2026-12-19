@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { GuideCard, Program, SectionList } from '../lib/guides';
   import Dropdown from './Dropdown.svelte';
+  import Facet, { type FacetOption } from './Facet.svelte';
   import { colorFor, sortTopics } from '../lib/topics';
   // Kubai line icons (https://icons.kubai.design, MIT). They move when their row or card is hovered.
   import {
@@ -66,22 +67,6 @@
     long: { label: 'Longer', fits: (m) => m > 180 && m < 9999 },
   };
 
-  // The options for the four dropdowns, in the order they show.
-  const programOptions = $derived([
-    { value: '', label: 'All programs' },
-    ...programGroups.flatMap((grp) => grp.items.map((p) => ({ value: p.slug, label: `${p.name} (${counted(p.slug)})`, group: grp.label }))),
-  ]);
-  const levelOptions = [{ value: '', label: 'Any level' }, ...levels.map((l) => ({ value: l, label: levelName(l) }))];
-  const lengthOptions = [{ value: '', label: 'Any length' }, ...Object.entries(lengths).map(([k, v]) => ({ value: k, label: v.label }))];
-  // The languages of the topic you're in (or of every guide), with how many guides use each. A language with
-  // one guide is left out: a filter for it would show a single card.
-  const languageOptions = $derived.by(() => {
-    const counts = new Map<string, number>();
-    // Each guide counts under its main language, the same one the sidebar files it under.
-    for (const g of guides) if ((!topic || g.topics.includes(topic)) && g.language) counts.set(g.language, (counts.get(g.language) ?? 0) + 1);
-    const langs = [...counts].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-    return [{ value: '', label: 'Any language' }, ...langs.map(([l, n]) => ({ value: l, label: `${l} (${n})` }))];
-  });
   const sortOptions = [
     { value: 'az', label: 'A to Z' },
     { value: 'easy', label: 'Easiest first' },
@@ -114,9 +99,8 @@
   // A language only applies within the topic it was picked in: when the topic changes (or the link named one
   // that has no guides here) the language is cleared, so the list never shows nothing behind a stale choice.
   $effect(() => {
-    if (language && (byLanguage || !languageOptions.some((o) => o.value === language))) language = '';
+    if (language && byLanguage) language = '';
   });
-  const activeFilters = $derived([level, length, language].filter(Boolean).length);
 
   // Filters live in the URL, so a filtered list can be shared as a link.
   $effect(() => {
@@ -179,18 +163,21 @@
   );
   const matches = (g: GuideCard, query: string[]) => query.every((w) => wordsByGuide.get(g)!.some((x) => x.startsWith(w)));
 
+  type Key = 'topic' | 'section' | 'language' | 'level' | 'length' | 'ysws';
+  const query = $derived(wordsOf(q));
+  // Whether a guide passes every filter except the ones in `skip`. The list uses no skip; each group in the
+  // filter panel skips its own filter, so its numbers say how many guides each choice would show.
+  const passes = (g: GuideCard, skip: Key[] = []) =>
+    (!query.length || matches(g, query)) &&
+    (skip.includes('topic') || !topic || g.topics.includes(topic)) &&
+    (skip.includes('section') || !section || (g.sectionTopic === topic && g.section === section)) &&
+    (skip.includes('language') || !language || g.language === language) &&
+    (skip.includes('level') || !level || g.difficulty === level) &&
+    (skip.includes('length') || !length || lengths[length].fits(g.minutes)) &&
+    (skip.includes('ysws') || !ysws || g.ysws === ysws);
+
   const shown = $derived.by(() => {
-    const query = wordsOf(q);
-    const list = guides.filter(
-      (g) =>
-        (!query.length || matches(g, query)) &&
-        (!topic || g.topics.includes(topic)) &&
-        (!section || (g.sectionTopic === topic && g.section === section)) &&
-        (!language || g.language === language) &&
-        (!level || g.difficulty === level) &&
-        (!length || lengths[length].fits(g.minutes)) &&
-        (!ysws || g.ysws === ysws),
-    );
+    const list = guides.filter((g) => passes(g));
     const order: Record<string, (a: GuideCard, b: GuideCard) => number> = {
       az: (a, b) => a.title.localeCompare(b.title),
       new: (a, b) => (b.lastChecked ?? '').localeCompare(a.lastChecked ?? ''),
@@ -200,13 +187,61 @@
     return [...list].sort(order[sort] ?? order.az);
   });
 
+  // The filter panel. Each group lists its choices with live counts, so it stays useful however many topics,
+  // languages or programs there are (src/components/Facet.svelte keeps each group short).
+  const without = (skip: Key[]) => guides.filter((g) => passes(g, skip));
+  const topicBase = $derived(without(['topic', 'section']));
+  const topicFacet = $derived<FacetOption[]>(
+    topics.map((t) => ({
+      value: t,
+      label: t,
+      color: colorFor(t),
+      count: topicBase.filter((g) => g.topics.includes(t)).length,
+      // The topic's sections, the same sub-groups the sidebar shows under it.
+      children: topicSections[t]?.items.map((i) => ({
+        value: i.label,
+        label: i.label,
+        count: topicBase.filter((g) => g.sectionTopic === t && g.section === i.label).length,
+      })),
+    })),
+  );
+  const languageBase = $derived(without(['language']));
+  const languageFacet = $derived.by<FacetOption[]>(() => {
+    const counts = new Map<string, number>();
+    // Each guide counts under its main language, the same one the sidebar files it under.
+    for (const g of languageBase) if (g.language) counts.set(g.language, (counts.get(g.language) ?? 0) + 1);
+    return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([l, n]) => ({ value: l, label: l, count: n }));
+  });
+  const levelBase = $derived(without(['level']));
+  const levelFacet = $derived<FacetOption[]>(levels.map((l) => ({ value: l, label: levelName(l), count: levelBase.filter((g) => g.difficulty === l).length })));
+  const lengthBase = $derived(without(['length']));
+  const lengthFacet = $derived<FacetOption[]>(
+    Object.entries(lengths).map(([k, v]) => ({ value: k, label: v.label, count: lengthBase.filter((g) => v.fits(g.minutes)).length })),
+  );
+  const programBase = $derived(without(['ysws']));
+  const programFacet = $derived<FacetOption[]>(
+    programGroups.flatMap((grp) => grp.items.map((p) => ({ value: p.slug, label: p.name, group: grp.label, count: programBase.filter((g) => g.ysws === p.slug).length }))),
+  );
+
+  // What's filtered, as chips above the list. Each one takes its filter off.
+  const chips = $derived(
+    [
+      topic && { key: 'topic', label: topic, clear: () => { topic = ''; section = ''; } },
+      section && { key: 'section', label: section, clear: () => (section = '') },
+      language && { key: 'language', label: language, clear: () => (language = '') },
+      level && { key: 'level', label: levelName(level), clear: () => (level = '') },
+      length && { key: 'length', label: lengths[length].label, clear: () => (length = '') },
+      ysws && !fixedYsws && { key: 'ysws', label: programName(ysws), clear: () => (ysws = '') },
+    ].filter(Boolean) as { key: string; label: string; clear: () => void }[],
+  );
+  const activeFilters = $derived(chips.length);
+
   // The home page, before anything is filtered: three beginner guides to start with,
   // the YSWS programs, then every guide as one list with topic tabs on top.
   const starters = [...guides]
     .filter((g) => g.difficulty === 'beginner' && !g.href)
     .sort((a, b) => Number(!!b.thumbnail) - Number(!!a.thumbnail) || a.minutes - b.minutes)
     .slice(0, 3);
-  const tabs = topics.map((t) => ({ topic: t, color: colorFor(t), count: guides.filter((g) => g.topics.includes(t)).length }));
   // The home page shows each topic as its own row: a few guides, and a link to the whole topic.
   const PER_TOPIC = 6;
   const sections = topics.map((t) => ({
@@ -318,43 +353,36 @@
       </button>
     </div>
 
-    {#if !fixedYsws && tabs.length > 1}
-      <div class="tabs" role="group" aria-label="Topic" style="--tab-c: {topic ? colorFor(topic) : 'var(--g-ink)'}">
-        <button type="button" class:on={!topic} aria-pressed={!topic} onclick={() => (topic = '')}>All <span class="n">{guides.length}</span></button>
-        {#each tabs as t (t.topic)}
-          {@const Topic = iconFor(t.topic)}
-          <button type="button" class:on={topic === t.topic} aria-pressed={topic === t.topic} style="--c: {t.color}" onclick={() => (topic = topic === t.topic ? '' : t.topic)}>
-            <span class="ti" aria-hidden="true"><Topic size={17} strokeWidth={2} trigger="parent" /></span>{t.topic} <span class="n">{t.count}</span>
-          </button>
-        {/each}
-      </div>
-    {/if}
+    <div class="layout">
+      <aside class="panel" class:open={filtersOpen} id="guide-filters" aria-label="Filter guides">
+        {#if !fixedYsws}
+          <Facet title="Topic" options={topicFacet} bind:value={topic} bind:child={section} allLabel="All topics" allCount={topicBase.length} limit={8} />
+        {/if}
+        {#if languageFacet.length > 1 && !byLanguage}
+          <Facet title="Language" options={languageFacet} bind:value={language} allLabel="Any language" allCount={languageBase.length} />
+        {/if}
+        <Facet title="Level" options={levelFacet} bind:value={level} allLabel="Any level" allCount={levelBase.length} />
+        <Facet title="Time" options={lengthFacet} bind:value={length} allLabel="Any length" allCount={lengthBase.length} />
+        {#if !fixedYsws && programFacet.length}
+          <Facet title="Program" options={programFacet} bind:value={ysws} allLabel="All programs" allCount={programBase.length} limit={5} />
+        {/if}
+        <!-- On a narrow screen the panel opens above the list, so this closes it and goes to the guides. -->
+        <button type="button" class="panel-done" onclick={() => { filtersOpen = false; document.getElementById('all-guides')?.scrollIntoView({ block: 'start' }); }}>
+          Show {shown.length === 1 ? '1 guide' : `${shown.length} guides`}
+        </button>
+      </aside>
 
-    {#if !fixedYsws && sectionList}
-      <!-- The topic's sections, the same sub-groups the sidebar shows under it. -->
-      <div class="sections" role="group" aria-label={byLanguage ? `Language in ${topic}` : `Section of ${topic}`} style="--c: {colorFor(topic)}">
-        <button type="button" class:on={!section} aria-pressed={!section} onclick={() => (section = '')}>All {topic}</button>
-        {#each sectionList.items as s (s.label)}
-          <button type="button" class:on={section === s.label} aria-pressed={section === s.label} onclick={() => (section = section === s.label ? '' : s.label)}>
-            {s.label} <span class="n">{s.count}</span>
-          </button>
-        {/each}
-      </div>
-    {/if}
-
-    <div class="toolbar" class:open={filtersOpen} id="guide-filters">
-      {#if !fixedYsws}
-        <div class="field program-pick" class:set={!!ysws}>
-          <Dropdown bind:value={ysws} options={programOptions} label="Program" />
+      <div class="results">
+        <div class="results-bar">
+          {#if chips.length}
+            <ul class="chips" aria-label="Filters in use">
+              {#each chips as c (c.key)}
+                <li><button type="button" onclick={c.clear} aria-label="Remove {c.label}">{c.label}<span aria-hidden="true">×</span></button></li>
+              {/each}
+            </ul>
+          {/if}
+          <div class="field sort"><Dropdown bind:value={sort} options={sortOptions} label="Sort" /></div>
         </div>
-      {/if}
-      {#if languageOptions.length > 1 && !byLanguage}
-        <div class="field"><Dropdown bind:value={language} options={languageOptions} label="Language" /></div>
-      {/if}
-      <div class="field"><Dropdown bind:value={level} options={levelOptions} label="Level" /></div>
-      <div class="field"><Dropdown bind:value={length} options={lengthOptions} label="Time" /></div>
-      <div class="field"><Dropdown bind:value={sort} options={sortOptions} label="Sort" /></div>
-    </div>
 
     {#if picked}
       {@const st = statusOf[picked.status] ?? statusOf.ended}
@@ -398,6 +426,8 @@
         <p><a href="{base}contribute/">Write the first one</a> or <button class="reset" onclick={reset}>clear the filters</button>.</p>
       </div>
     {/if}
+      </div>
+    </div>
   </section>
 </div>
 
@@ -469,60 +499,43 @@
   .all-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1rem; }
   .reset { font: inherit; font-size: 0.9rem; font-weight: 600; border: 0; padding: 0; background: none; color: var(--g-red-text); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 
-  /* Topic tabs: an underline under the one you're on, in the topic's color */
-  .tabs { display: flex; gap: 0.25rem; margin-top: 1rem; border-bottom: 1px solid var(--g-rule); overflow-x: auto; scrollbar-width: none; }
-  /* On wide screens every topic shows, on two lines if it has to, so none hides off the edge like it did. */
-  @media (min-width: 50rem) {
-    .tabs { flex-wrap: wrap; overflow: visible; }
-  }
-  .tabs button {
-    --c: var(--g-ink);
-    display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.55rem 0.7rem 0.65rem; margin-bottom: -1px; flex: none;
-    border: 0; border-bottom: 3px solid transparent; background: none; font: inherit; font-size: 0.95rem; font-weight: 600;
-    color: var(--g-muted); cursor: pointer; transition: color 0.12s ease, border-color 0.12s ease;
-  }
-  .tabs button:hover { color: var(--g-ink); }
-  .tabs button.on { color: var(--g-ink); border-bottom-color: var(--c); }
-  .tabs button:focus-visible { outline: 2px solid var(--hc-red); outline-offset: -2px; border-radius: 0.4rem; }
-  /* Where the browser can anchor one element to another, the underline is a single bar that slides and
-     stretches from the old tab to the new one, changing colour on the way. */
-  @supports (anchor-name: --tab-on) {
-    .tabs { position: relative; }
-    .tabs button.on { border-bottom-color: transparent; anchor-name: --tab-on; }
-    .tabs::after {
-      content: ''; position: absolute; position-anchor: --tab-on; pointer-events: none;
-      left: anchor(left); right: anchor(right); top: calc(anchor(bottom) - 3px); height: 3px; border-radius: 3px 3px 0 0;
-      background: var(--tab-c, var(--g-ink));
-      transition: left var(--m-morph) var(--m-spring-soft), right var(--m-morph) var(--m-spring-soft), top var(--m-morph) var(--m-spring-soft),
-        background-color var(--m-slow) var(--m-fluid);
-    }
-  }
-  /* Each topic's icon, in the topic's color (darkened a little so it reads on white and on dark) */
-  .ti { display: inline-grid; color: color-mix(in srgb, var(--c) 80%, var(--g-ink)); }
-  .ti :global(svg) { display: block; }
   .n { font-size: 0.8rem; font-weight: 600; color: var(--g-muted); }
-  /* A topic's sections, as a row of pills under the tabs. They wrap rather than scroll, so every one shows. */
-  .sections { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.85rem; }
-  .sections button {
-    display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.8rem; border-radius: 999px;
-    border: 1px solid var(--g-rule); background: none; color: var(--g-muted); font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer;
-    transition: color var(--m-fast, 120ms) ease, border-color var(--m-fast, 120ms) ease, background var(--m-fast, 120ms) ease;
+  /* The filter panel sits beside the list on wide screens, like a second sidebar, and stays in view while
+     the list scrolls. Narrower, it folds behind the Filters button above the list. */
+  .layout { margin-top: 1rem; }
+  .panel { display: none; padding: 0.9rem 1rem; border: 1px solid var(--g-rule); border-radius: var(--hc-radius-lg, 1rem); margin-bottom: 1.25rem; }
+  .panel.open { display: block; }
+  @media (min-width: 72rem) {
+    .layout { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); gap: 2rem; align-items: start; }
+    .panel {
+      display: block; position: sticky; top: calc(var(--sl-nav-height, 4rem) + 1rem); margin: 0; padding: 0; border: 0;
+      max-height: calc(100vh - var(--sl-nav-height, 4rem) - 2rem); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+    }
+    .filters-toggle { display: none !important; }
   }
-  .sections button:hover { color: var(--g-ink); border-color: var(--g-ink); }
-  .sections button.on { color: var(--g-ink); border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
-  .sections button.on .n { color: var(--g-ink); }
-  .sections button:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
-  /* On a phone the pills scroll sideways in one line, so the guides aren't pushed far down. */
-  @media (max-width: 50rem) {
-    .sections { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -0.25rem; padding: 0 0.25rem 0.15rem; }
-    .sections button { flex: none; }
+  .panel-done {
+    display: block; width: 100%; margin-top: 0.75rem; padding: 0.7rem 1rem; border: 0; border-radius: 999px; cursor: pointer;
+    background: var(--hc-red); color: #fff; font: inherit; font-size: 0.95rem; font-weight: 700;
   }
-
-  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1rem 0 0.5rem; }
+  .panel-done:focus-visible { outline: 2px solid var(--g-ink); outline-offset: 2px; }
+  @media (min-width: 72rem) {
+    .panel-done { display: none; }
+  }
+  .results-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 1rem; }
+  .results-bar .sort { margin-left: auto; }
+  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; }
+  .chips li { margin: 0; }
+  .chips button {
+    display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.5rem 0.3rem 0.75rem; border-radius: 999px; border: 1px solid var(--g-rule-strong);
+    background: var(--g-fill); font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--g-ink); cursor: pointer;
+  }
+  .chips button span { font-size: 1.05rem; line-height: 1; color: var(--g-muted); }
+  .chips button:hover { border-color: var(--g-ink); }
+  .chips button:hover span { color: var(--g-red-text); }
+  .chips button:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
   .field { display: flex; min-width: 0; max-width: 100%; }
   .field.set :global(.btn) { border-color: var(--g-ink); font-weight: 700; }
   .filters-toggle:hover { border-color: var(--g-muted); }
-  .toolbar .field { flex: 0 1 auto; }
   .reset:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
 
   /* The list is a grid of cards, like the starters: the picture on top, then the title, one line about
@@ -576,20 +589,13 @@
   .empty a { color: var(--g-red-text); font-weight: 600; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  .filters-toggle { display: none; }
-  @media (max-width: 62rem) {
+  /* Below 72rem the filter panel folds behind this button (the wide-screen rule above hides it). */
+  .filters-toggle {
+    display: block; margin-left: auto; height: 2.5rem; box-sizing: border-box; padding: 0 1rem; border-radius: 999px;
+    border: 1.5px solid var(--g-rule-strong); background: none; font: inherit; font-size: 0.875rem; font-weight: 600; color: var(--g-ink); cursor: pointer;
   }
+  .filters-toggle[aria-expanded='true'] { border-color: var(--hc-red); color: var(--g-red-text); }
   @media (max-width: 40rem) {
-    .filters-toggle {
-      display: block; margin-left: auto; height: 2.5rem; box-sizing: border-box; padding: 0 1rem; border-radius: 999px;
-      border: 1.5px solid var(--g-rule-strong); background: none; font: inherit; font-size: 0.875rem; font-weight: 600; color: var(--g-ink); cursor: pointer;
-    }
-    .filters-toggle[aria-expanded='true'] { border-color: var(--hc-red); color: var(--g-red-text); }
-    /* The program dropdown stays out on a phone; the other filters fold behind the Filters button */
-    .toolbar:not(.open) > :not(.program-pick) { display: none; }
-    .toolbar:not(.open) .program-pick { flex: 1 1 100%; }
-    .toolbar .field { flex: 1 1 45%; }
-    .toolbar .program-pick { flex: 1 1 100%; }
     .search input { font-size: 1rem; }
     /* The three starters slide sideways on a phone, so the page stays short */
     .starters { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--sl-content-pad-x); gap: 1rem; margin-inline: calc(-1 * var(--sl-content-pad-x)); padding: 0 var(--sl-content-pad-x) 0.5rem; }
@@ -599,6 +605,6 @@
     h2 { font-size: 1.35rem; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .card .pic, .title, .starter .pic, .picked, .tabs button, .tabs::after, .sections button { transition: none; }
+    .card .pic, .title, .starter .pic, .picked { transition: none; }
   }
 </style>
