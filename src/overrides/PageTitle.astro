@@ -17,6 +17,8 @@ const d = entry.data;
 const isGuide = entry.id.startsWith('guides/');
 const isHome = entry.id === '' || entry.id === 'index';
 const isProgram = entry.id.startsWith('ysws/');
+// The 404, /orpheus and /heidi pages draw their own heading (src/components/StandalonePage.astro sets this).
+const ownsTitle = (Astro.locals as unknown as { ownsTitle?: boolean }).ownsTitle === true;
 const programs = isGuide || isProgram ? await getPrograms() : [];
 const program = programs.find((p) => (isProgram ? `ysws/${p.slug}` === entry.id : p.slug === d.ysws));
 const authors = authorsOf(d);
@@ -52,12 +54,12 @@ const stats: Stat[] = isGuide
 ---
 
 {
-  isHome ? (
+  ownsTitle ? null : isHome ? (
     <div class="hero not-content">
       <h1 id="_top">Hack Club Guides</h1>
       <p class="lede">
         Build real things, one step at a time. {all.length} guides{someTopics.length > 0 && ` on ${someTopics.join(', ')}${topicNames.length > 3 ? ' and more' : ''}`},
-        written by Hack Clubbers for Hack Clubbers. Made something worth teaching? <a href="/write/">Write a guide</a>.
+        written by Hack Clubbers for Hack Clubbers. Made something worth teaching? <a href="/docs/write/">Write a guide</a>.
       </p>
     </div>
   ) : isGuide ? (
@@ -182,7 +184,7 @@ const stats: Stat[] = isGuide
       </div>
       {program.guides === 0 && (
         <p class="no-guides">
-          {program.name} has no guides yet. Make one with <code>npm run new-guide</code>, or read the <a href="/write/">Write a guide</a> pages.
+          {program.name} has no guides yet. Make one with <code>npm run new-guide</code>, or read the <a href="/docs/write/">Write a guide</a> pages.
         </p>
       )}
       {d.program?.art && <p class="art">{d.program.art}</p>}

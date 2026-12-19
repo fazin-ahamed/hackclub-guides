@@ -10,7 +10,10 @@ import { embed } from '../lib/embeds';
 
 const { entry, editUrl } = Astro.locals.starlightRoute;
 const d = entry.data;
-const isGuide = entry.id.startsWith('guides/') && d.type !== 'link';
+// The 404 page (src/pages/404.astro) can be served with a guide's entry, so it is recognised by its title
+// and never gets a guide's credits, edit history, "You built it!" card or next steps.
+const notFound = Astro.locals.starlightRoute.title === 'Page not found' || d.title === 'Page not found';
+const isGuide = entry.id.startsWith('guides/') && d.type !== 'link' && !notFound;
 // The "Write a guide" pages get a wider left margin (their tables and steps sit against the sidebar otherwise).
 const isWrite = entry.id === 'write' || entry.id.startsWith('write/');
 const authors = authorsOf(d);
@@ -291,7 +294,33 @@ const levelName = (l?: string) => (l ? l[0].toUpperCase() + l.slice(1) : '');
     .next .m { align-self: start; }
     .next .pic .blank img.big { width: 2.25rem; height: 2.25rem; }
   }
+  /* Boxes in the text (tables, code, notes) sit a little in from the text edge. */
+  .page-body :global(.sl-markdown-content > table), .page-body :global(.sl-markdown-content > pre), .page-body :global(.sl-markdown-content > .expressive-code), .page-body :global(.sl-markdown-content > aside), .page-body :global(.sl-markdown-content > blockquote), .page-body :global(.sl-markdown-content > figure), .page-body :global(.sl-markdown-content > details), .page-body :global(.sl-markdown-content > .embed) { margin-inline-start: 0.75rem; }
+  /* Tables in the text: a card with a shaded header row and a rule between rows, so they read as tables. */
+  /* Scrolls sideways on a narrow screen, as Starlight tables do; the card corners clip the scroll. */
+  .page-body :global(.sl-markdown-content > table) { display: block; overflow-x: auto; width: calc(100% - 0.75rem); margin-inline-start: 0.75rem; margin-block: 1.25rem; border-collapse: separate; border-spacing: 0; font-size: 0.95rem; line-height: 1.5; border: 1px solid var(--g-rule); border-radius: 0.75rem; }
+  .page-body :global(.sl-markdown-content > table th) { background: var(--g-fill); color: var(--g-ink); font-weight: 700; text-align: start; }
+  .page-body :global(.sl-markdown-content > table th), .page-body :global(.sl-markdown-content > table td) { padding: 0.6rem 0.9rem; vertical-align: top; border-bottom: 1px solid var(--g-rule); border-inline-start: 0; border-inline-end: 0; }
+  .page-body :global(.sl-markdown-content > table tr:last-child > *) { border-bottom: 0; }
+  .page-body :global(.sl-markdown-content > table td), .page-body :global(.sl-markdown-content > table th) { min-width: 6rem; }
+  .page-body :global(.sl-markdown-content > table code) { white-space: normal; overflow-wrap: anywhere; }
+  @media (max-width: 40rem) { .page-body :global(.sl-markdown-content > table) { font-size: 0.875rem; } }
   /* Write a guide pages: room between the sidebar and the text, so tables and steps don't touch it */
   .write-page { padding-inline-start: 2.5rem; }
   @media (max-width: 40rem) { .write-page { padding-inline-start: 1rem; } }
 </style>
+
+<script>
+  // Links to the JSON API open in a new tab, so the page you are reading stays put. One listener for the
+  // whole document: scripts on a page are not re-run after each navigation.
+  if (!(window as Window & { __apiLinks?: boolean }).__apiLinks) {
+    (window as Window & { __apiLinks?: boolean }).__apiLinks = true;
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element).closest?.<HTMLAnchorElement>('.page-body a[href^="/api/"]');
+      if (!a) return;
+      e.preventDefault();
+      window.open(a.href, '_blank', 'noopener');
+    });
+  }
+</script>

@@ -4,6 +4,7 @@ import starlight from '@astrojs/starlight';
 import svelte from '@astrojs/svelte';
 import { readdirSync, readFileSync } from 'node:fs';
 import { sortTopics } from './src/lib/topics.ts';
+import { setFor } from './src/lib/categories.ts';
 
 // The sidebar is built from each page's front matter, so a new guide shows up under its
 // topic (and a new program under its status) without editing this file.
@@ -61,51 +62,20 @@ const guideItem = (g) => ({ slug: g.slug, attrs: g.ysws && programOf[g.ysws] ? {
 // specialised, then a program's own cards, and "More" (the guides no rule matched) always last.
 const CATEGORY_AT = 15; // a group with more guides than this is split into categories
 const MIN_CATEGORY = 3; // a category with fewer guides than this folds into "More"
-/** @typedef {{ rules: [string, RegExp][], order: string[] }} CategorySet */
-// The Crescent YSWS gives each challenge its own guide, "The Arcade card", "The SSH card" and so on.
-/** @type {[string, RegExp]} */
-const crescentCards = ['Crescent cards', /^the [\w -]+ card\b/i];
-/** @type {CategorySet} */
-const softwareCategories = {
-  rules: [
-    crescentCards,
-    ['Learn the basics', /\b(basics?|intro|introduction|getting started|starting|learn|functional programming|first)\b/i],
-    ['Apps and tools', /\b(app|todo|to-do|notes?|dashboard|weather|calculator|calendar|pomodoro|stopwatch|clock|timer|password|editor|ide|notepad|search|shortener|form|quotes?|generator|mockup|typing|journal|navbar|menu|website|site|login)\b/i],
-    ['Games and graphics', /\b(games?|p5|p5\.js|canvas|paint|draw|fractals?|patterns?|particles?|simulation|3d|animat\w*|snow ?globe|art|visuali[sz]\w*|thunder\w*|lofi|paper\.js|geometric|sketch|splatter|trees?|wheels?|pad)\b/i],
-    ['Music and sound', /\b(music|audio|sound|tone|synth|piano|speech|voice|drum|oscill\w*)\b/i],
-    ['Hacks and easter eggs', /\b(extensions?|chrome|konami|easter|rickroll|hack\w*|kahoot|bitcoin|bank|slack)\b/i],
-    ['Frameworks', /\b(react|next\.?js|vue|mean\.?js|styled|hooks?|components?|svelte|leaflet)\b/i],
-    ['Real-time and backend', /\b(firebase|chat|websockets?|sockets?|apis?|serverless|netlify|node|servers?|real-?time|collaborat\w*|database|json)\b/i],
-  ],
-  order: ['Learn the basics', 'Apps and tools', 'Games and graphics', 'Music and sound', 'Real-time and backend', 'Frameworks', 'Hacks and easter eggs', 'Crescent cards'],
-};
-/** @type {Record<string, CategorySet>} */
-const topicCategories = {
-  Games: {
-    rules: [
-      crescentCards,
-      ['Sprig', /\bsprig\b/i],
-      ['Minecraft', /\bminecraft\b/i],
-      ['Music and sound', /\b(music|sound|rhythm|midi|jukebox|audio)\b/i],
-      ['Learn the basics', /\b(basics?|intro|introduction|getting started|first|beginner\S*)\b/i],
-      ['Game engines', /(\b(godot|gamemaker|pico-8|kaboom|unity|love2d|twine|micro:bit|engine)\b|LÖVE)/i],
-      ['Classic games', /\b(snake|pac-?man|breakout|tic tac toe|rock paper|hangman|battleship|flappy|platformer|maze|memory|whack\w*|dodg\w*|soccer|clicker|dice|craps|adventure|mad libs)\b/i],
-    ],
-    order: ['Learn the basics', 'Classic games', 'Game engines', 'Sprig', 'Minecraft', 'Music and sound', 'Crescent cards'],
-  },
-  Hardware: {
-    rules: [
-      ['Keyboards and macropads', /\b(keyboards?|macropad|hackpad|qmk|midi)\b/i],
-      ['Ordering PCBs', /\b(order\w*|jlcpcb|mass.produc\w*|manufactur\w*)\b/i],
-      ['PCB design', /\b(pcbs?|kicad|easyeda|footprint|drc|devboard|rp2040|flight controller|lora|usb hub|555)\b/i],
-      ['Raspberry Pi and Arduino', /\b(pi|raspberry|raspbian|arduino|uno|esp32|leds?)\b/i],
-    ],
-    order: ['Raspberry Pi and Arduino', 'PCB design', 'Keyboards and macropads', 'Ordering PCBs'],
-  },
-};
+// The category rules live in src/lib/categories.ts, shared with the home page's category filter.
+// A category with more guides than SHOW_MORE_AT shows its first few and a red link to the rest on the home page.
+const SHOW_MORE_AT = 9;
+const SHOW_FIRST = 8;
+/** @param {string} topic @param {string} label @param {number} count */
+const showMoreItem = (topic, label, count) => ({
+  // Lowercase the first word only when it is a normal word, so "PCB design" and "CSS" keep their capitals.
+  label: `More ${label.replace(/^[A-Z](?![A-Z])/, (c) => c.toLowerCase())} guides (${count}) →`,
+  link: `/?topic=${encodeURIComponent(topic)}&category=${encodeURIComponent(label)}#guides`,
+  attrs: { class: 'show-more' },
+});
 /** @param {Page[]} list @param {string} topic @returns {any[]} */
 const byCategory = (list, topic) => {
-  const { rules, order } = topicCategories[topic] ?? softwareCategories;
+  const { rules, order, rest: restLabel = 'More', restFirst = false } = setFor(topic);
   /** @type {Map<string, Page[]>} */
   const buckets = new Map(order.map((label) => [label, []]));
   /** @type {Page[]} */
@@ -121,8 +91,19 @@ const byCategory = (list, topic) => {
   // Splitting only helps when it leaves at least two real categories.
   if (named.length < 2) return list.map(guideItem);
   const rest = list.filter((g) => !named.some((label) => buckets.get(label)?.includes(g)));
-  const groups = named.map((label) => ({ label, collapsed: true, items: (buckets.get(label) ?? []).map(guideItem) }));
-  if (rest.length) groups.push({ label: 'More', collapsed: true, items: rest.map(guideItem) });
+  const groups = named.map((label) => {
+    const items = (buckets.get(label) ?? []).map(guideItem);
+    // A long category shows its first guides, then a red link that opens the home page filtered to the rest.
+    const shown = items.length > SHOW_MORE_AT ? [...items.slice(0, SHOW_FIRST), showMoreItem(topic, label, items.length - SHOW_FIRST)] : items;
+    return { label, collapsed: true, items: shown };
+  });
+  // Guides that match no category: "More" by default; a topic can name its own (Hardware's are the projects to build).
+  if (rest.length) {
+    const restItems = rest.map(guideItem);
+    const restGroup = { label: restLabel, collapsed: true, items: restItems.length > SHOW_MORE_AT ? [...restItems.slice(0, SHOW_FIRST), { label: `More guides in ${topic} (${restItems.length - SHOW_FIRST}) →`, link: `/?topic=${encodeURIComponent(topic)}#guides`, attrs: { class: 'show-more' } }] : restItems };
+    if (restFirst) groups.unshift(restGroup);
+    else groups.push(restGroup);
+  }
   return groups;
 };
 /** @param {Page[]} xs @param {string} topic @returns {any[]} */
@@ -142,8 +123,9 @@ const groupByLanguage = (list, topic) => {
   // The rest keeps the level-then-title order that the list came in, so "Other" also starts with the easiest guide.
   const rest = list.filter((g) => !big.includes(mainLanguage(g)));
   const badge = { text: topic, variant: /** @type {const} */ ('default'), class: 'topic-tag' };
-  const groups = big.map((label) => ({ label, badge, collapsed: true, items: itemsOrCategories(byLang[label], topic) }));
-  if (rest.length) groups.push({ label: 'Other', badge, collapsed: true, items: itemsOrCategories(rest, topic) });
+  // Flat on purpose: a language already is the sub-group, so its guides sit directly under it (no third level).
+  const groups = big.map((label) => ({ label, badge, collapsed: true, items: byLang[label].map(guideItem) }));
+  if (rest.length) groups.push({ label: 'Other', badge, collapsed: true, items: rest.map(guideItem) });
   return groups;
 };
 // Topics in the same order as the tabs on the home page (src/lib/topics.ts), folded until you open one.
@@ -170,7 +152,8 @@ const topicGroups = sortTopics([...new Set(guides.map((g) => g.topic))]).map((to
   return {
     label: topic,
     collapsed: true,
-    items: inTopic.length > SPLIT_AT ? groupByLanguage(inTopic, topic) : inTopic.map(guideItem),
+    // Hardware is split by what the guide is about (projects, PCB design, ...), not by language.
+    items: inTopic.length > SPLIT_AT ? (setFor(topic).categoriesOnly ? itemsOrCategories(inTopic, topic) : groupByLanguage(inTopic, topic)) : inTopic.map(guideItem),
   };
 });
 const sortedPrograms = ysws.sort((a, b) => (a.status === 'running' ? 0 : 1) - (b.status === 'running' ? 0 : 1) || byName(a, b));
@@ -195,7 +178,7 @@ export default defineConfig({
   site,
   // Keep old guide URLs working after duplicate and retired pages move to their current homes.
   redirects: {
-    '/contribute': '/write/',
+    '/contribute': '/docs/write/',
     '/guides/twisted-docs-midi': '/guides/midi-keyboard',
     '/guides/maze': '/guides/pico-8-maze',
     '/guides/stern-docs-immich': '/guides/immich',
@@ -296,6 +279,7 @@ export default defineConfig({
         Header: './src/overrides/Header.astro',
         Search: './src/overrides/Search.astro',
         ThemeSelect: './src/overrides/ThemeSelect.astro',
+        SocialIcons: './src/overrides/SocialIcons.astro',
         Sidebar: './src/overrides/Sidebar.astro',
         PageTitle: './src/overrides/PageTitle.astro',
         SiteTitle: './src/overrides/SiteTitle.astro',
@@ -307,14 +291,8 @@ export default defineConfig({
         { label: 'Topics', items: topicGroups },
         { label: 'GitHub', collapsed: true, items: githubItems },
         { label: 'YSWS programs', collapsed: true, items: programs },
-        {
-          label: 'Help out',
-          items: [
-            { label: 'Write a guide', link: '/write/' },
-            { label: 'Website guide', slug: 'website' },
-            { label: 'JSON API', slug: 'api' },
-          ],
-        },
+        // A button to the docs for guides (src/content/docs/docs/), which have their own sidebar.
+        { label: 'Docs for guides', link: '/docs/', attrs: { class: 'docs-button' } },
       ],
     }),
     svelte(),

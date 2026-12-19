@@ -5,18 +5,18 @@
 // Each topic shows its first few guides (the sidebar puts the best place to start first) and a
 // "Show all" link that opens the full list on the home page.
 import Default from '@astrojs/starlight/components/Sidebar.astro';
-import type { StarlightRouteData } from '@astrojs/starlight/route-data';
 import SiteTitle from './SiteTitle.astro';
+import type { StarlightRouteData } from '@astrojs/starlight/route-data';
 import { getGuides } from '../lib/guides';
-import { writeNav } from '../lib/write-nav';
+import { docsNav } from '../lib/docs-nav';
 
-// The "Write a guide" pages (src/content/docs/write) get their own sidebar, with no guide search.
-// Starlight draws whatever is in locals.starlightRoute.sidebar, so swap it for that page.
+// The docs for guides (src/content/docs/docs/) get their own sidebar, so the guide library's sidebar stays about guides.
+// Starlight draws whatever is in locals.starlightRoute.sidebar, so swap it for these pages.
 const path = Astro.url.pathname.replace(/\/$/, '');
-const onWrite = path === '/write' || path.startsWith('/write/');
-if (onWrite) {
+const onDocs = path === '/docs' || path.startsWith('/docs/');
+if (onDocs) {
   type Entry = StarlightRouteData['sidebar'][number];
-  Astro.locals.starlightRoute.sidebar = writeNav.map(
+  Astro.locals.starlightRoute.sidebar = docsNav.map(
     (group): Entry => ({
       type: 'group',
       label: group.label,
@@ -38,6 +38,14 @@ if (onWrite) {
 
 // How many guides each topic has: the same count the home page's topic tabs show.
 const guides = await getGuides();
+const langCounts: Record<string, Record<string, number>> = {};
+for (const g of guides) {
+  if (!g.language) continue;
+  for (const t of g.topics) {
+    const byLang = (langCounts[t] ??= {});
+    byLang[g.language] = (byLang[g.language] ?? 0) + 1;
+  }
+}
 const topicCounts = Object.fromEntries(
   [...new Set(guides.flatMap((g) => g.topics))].map((t) => [t, guides.filter((g) => g.topics.includes(t)).length]),
 );
@@ -47,13 +55,13 @@ const topicCounts = Object.fromEntries(
 
 <div data-sidebar-list><Default /></div>
 
-<script is:inline type="application/json" id="sidebar-data" set:html={JSON.stringify({ topicCounts })} />
+<script is:inline type="application/json" id="sidebar-data" set:html={JSON.stringify({ topicCounts, langCounts })} />
 
 <script>
   // define:vars would make this script inline, and an inline script is not compiled: the TypeScript below
   // would be a syntax error in the browser and the whole sidebar script would stop. So the
   // data comes from the JSON above instead.
-  const { topicCounts } = JSON.parse(document.getElementById('sidebar-data')!.textContent!) as { topicCounts: Record<string, number> };
+  const { topicCounts, langCounts } = JSON.parse(document.getElementById('sidebar-data')!.textContent!) as { topicCounts: Record<string, number>; langCounts: Record<string, Record<string, number>> };
   // Starlight matches the current page by path only, so a filtered link such as
   // "Beginner guides" (/?level=beginner&sort=short) never lights up. Match path + query here.
   const markCurrent = () => {
@@ -90,19 +98,23 @@ const topicCounts = Object.fromEntries(
   // A group's own name, without the grey topic tag beside a sub-group ("C++", not "C++ Hardware").
   const nameOf = (d: Element) => d.querySelector(':scope > summary .group-label > .large')?.textContent?.trim() ?? '';
 
-  // Keep each list short: the first few guides, the page you're on, and a link to the rest.
+  // Keep each list short: the first few guides, the page you're on, and a link to the rest. Only a list of
+  // guides is shortened: a list of categories inside a topic shows in full, so its link never hides anything.
   const SHORT = 5;
   for (const group of document.querySelectorAll<HTMLDetailsElement>('[data-sidebar-list] details')) {
     const items = [...group.querySelectorAll<HTMLLIElement>(':scope > ul > li')];
     // Only lists of guides: not the group of topics, and not the list of programs.
     if (items.length <= SHORT + 1 || items.some((li) => li.querySelector('details') || !li.querySelector('a[href*="/guides/"]'))) continue;
-    // The link opens the topic on the home page, also from inside a sub-group ("Hardware > Other > PCB design"
-    // opens the Hardware guides), since the home page filters by topic, not by sidebar sub-group.
     const chain = groupsAround(group);
     const topicGroup = chain[1] ?? chain[0];
     const topic = nameOf(topicGroup);
-    // The home page's count for this topic (every guide that carries it), so the number matches the tab.
-    const count = topicCounts[topic] ?? topicGroup.querySelectorAll('a[href*="/guides/"]').length;
+    // A language sub-group (its label carries the topic tag) links to that language within the topic, and
+    // counts only its own guides. A flat list inside a topic counts the topic's guides, which is all of them.
+    const language = group !== topicGroup && group.querySelector(':scope > summary .topic-tag') ? nameOf(group) : '';
+    // "Other" is what is left over, not a language: it has no link of its own, so it shows in full.
+    if (language === 'Other') continue;
+    // Anything nested deeper than a language (a category) keeps its guides visible and gets no link.
+    if (group !== topicGroup && !language && chain.length > 2) continue;
     items.forEach((li, i) => {
       if (i < SHORT || li.querySelector('[aria-current="page"]')) return;
       li.hidden = true;
@@ -111,8 +123,10 @@ const topicCounts = Object.fromEntries(
     const more = document.createElement('li');
     more.className = 'show-all';
     const a = document.createElement('a');
-    a.href = `/?topic=${encodeURIComponent(topic)}#guides`;
-    a.textContent = `Show all ${count} ${topic} guides`;
+    // The number the home page shows for the same link, so the two always agree.
+    const count = language ? (langCounts[topic]?.[language] ?? items.length) : (topicCounts[topic] ?? items.length);
+    a.href = language ? `/?topic=${encodeURIComponent(topic)}&lang=${encodeURIComponent(language)}#guides` : `/?topic=${encodeURIComponent(topic)}#guides`;
+    a.textContent = language ? `Show all ${count} ${language} guides` : `Show all ${count} ${topic} guides`;
     more.append(a);
     group.querySelector(':scope > ul')!.append(more);
   }

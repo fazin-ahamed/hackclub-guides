@@ -1,0 +1,184 @@
+---
+// The 404 page. Starlight injects its own plain /404 route; a page here takes its place, and
+// StandalonePage keeps the site's header, search and theme around it, centred in the content area.
+// The "0" is an easter egg: five quick clicks (handled in src/scripts/eggs.ts).
+// Client-side extras, all from real site content:
+//   - "Did you mean": the path the visitor typed is matched against the guide slugs (closest spelling).
+//   - A random guide from the library, shown as a "lost guide" card.
+//   - A terminal line that repeats the path that was asked for.
+// Orpheus and Heidi peeking over the number is written but switched off (PEEKS) until there is artwork.
+import StandalonePage from '../components/StandalonePage.astro';
+import { getGuides } from '../lib/guides';
+
+const PEEKS = false;
+
+const guides = (await getGuides()).map((g) => ({
+  t: g.title,
+  s: g.slug.replace(/^guides\//, ''),
+}));
+// Escape "<" so a title can never close the script tag early.
+const guideJson = JSON.stringify(guides).replace(/</g, '\\u003c');
+---
+
+<StandalonePage title="Page not found">
+  <h1 id="_top">
+    <span class="code" aria-hidden="true">
+      {PEEKS && <img class="peek peek-heidi" src="/404/heidi.svg" alt="" />}
+      <span class="digit">4</span><span class="digit zero" data-zero>0</span><span class="digit">4</span>
+      {PEEKS && <img class="peek peek-orpheus" src="/404/orpheus.svg" alt="" />}
+    </span>
+    <span class="sr-only">404. </span>
+    <span class="line">Sorry, you can't find Heidi or Orpheus here.</span>
+  </h1>
+
+  <p class="term" aria-live="polite"><span class="prompt">$</span> open <span class="asked" data-asked>this page</span></p>
+  <p class="lede">No guide lives here. Every guide is still where you left it.</p>
+
+  <div class="maybe" data-maybe hidden>
+    <p class="maybe-label">Did you mean</p>
+    <a class="maybe-link" data-maybe-link href="/">Guides</a>
+  </div>
+
+  <ul class="actions">
+    <li><a class="pill main" href="/">Back to the guides</a></li>
+    <li><a class="pill" href="/orpheus/">Find Orpheus</a></li>
+    <li><a class="pill" href="/heidi/">Find Heidi</a></li>
+  </ul>
+
+  <aside class="lost" data-lost hidden>
+    <p class="lost-label">A lost guide, found instead</p>
+    <a class="lost-link" data-lost-link href="/">Guides</a>
+  </aside>
+</StandalonePage>
+
+<script type="application/json" id="guide-list" set:html={guideJson}></script>
+
+<script>
+  // The list is built into the page; the path is only known in the browser.
+  type Guide = { t: string; s: string };
+  const guides: Guide[] = JSON.parse(document.getElementById('guide-list')?.textContent ?? '[]');
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const asked = decodeURIComponent(location.pathname.replace(/\/$/, '').split('/').pop() ?? '');
+  const cleaned = asked.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  const askedEl = document.querySelector<HTMLElement>('[data-asked]');
+  if (askedEl && asked) askedEl.textContent = `/${asked}`;
+
+  // Plain edit distance, enough for a few typos.
+  function distance(a: string, b: string): number {
+    const row = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      let prev = row[0];
+      row[0] = i;
+      for (let j = 1; j <= b.length; j++) {
+        const tmp = row[j];
+        row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+        prev = tmp;
+      }
+    }
+    return row[b.length];
+  }
+
+  if (cleaned && guides.length) {
+    let best: Guide | undefined;
+    let bestScore = Infinity;
+    // Compare with the whole slug and with each word in it, so "snak" finds "javascript-snake".
+    for (const g of guides) {
+      const words = [g.s, ...g.s.split('-')];
+      const d = Math.min(...words.map((w) => distance(cleaned, w)));
+      // A typed start of a word also counts ("snak" starts "snake").
+      if (cleaned.length >= 3 && words.some((w) => w.startsWith(cleaned))) { if (bestScore > 0) { best = g; bestScore = 0; } continue; }
+      if (d < bestScore) {
+        best = g;
+        bestScore = d;
+      }
+    }
+    // Short paths only match a near-exact spelling, so "nope" does not suggest "note".
+    const limit = cleaned.length >= 7 ? 2 : cleaned.length >= 5 ? 1 : 0;
+    const maybe = document.querySelector<HTMLElement>('[data-maybe]');
+    const link = document.querySelector<HTMLAnchorElement>('[data-maybe-link]');
+    if (best && bestScore <= limit && maybe && link) {
+      link.textContent = best.t;
+      link.href = `${base}/guides/${best.s}/`;
+      maybe.hidden = false;
+    }
+  }
+
+  // A random real guide, so the page changes on each visit.
+  const lost = document.querySelector<HTMLElement>('[data-lost]');
+  const lostLink = document.querySelector<HTMLAnchorElement>('[data-lost-link]');
+  if (lost && lostLink && guides.length) {
+    const g = guides[Math.floor(Math.random() * guides.length)];
+    lostLink.textContent = g.t;
+    lostLink.href = `${base}/guides/${g.s}/`;
+    lost.hidden = false;
+  }
+</script>
+
+<style>
+  h1 { display: flex; flex-direction: column; align-items: center; gap: clamp(0.75rem, 2.5vh, 1.5rem); }
+  .code {
+    position: relative;
+    display: block;
+    font-size: clamp(7rem, 34vw, 16rem);
+    font-weight: 700;
+    line-height: 0.78;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+  }
+  /* Each digit lifts, tilts and turns red on hover. */
+  .digit {
+    display: inline-block;
+    transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1), color 200ms ease, opacity 200ms ease;
+    cursor: default;
+  }
+  .digit:nth-child(1):hover { transform: translateY(-0.07em) rotate(-6deg); color: var(--hc-red); }
+  .digit:nth-child(3):hover { transform: translateY(-0.07em) rotate(6deg); color: var(--hc-red); }
+  /* The red zero rolls gently, and holds still when hovered. */
+  .zero { color: var(--hc-red); animation: roll 6s ease-in-out infinite; }
+  .zero:hover { animation-play-state: paused; }
+  @keyframes roll {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-0.04em) rotate(-3deg); }
+  }
+  /* One full turn when the egg is found (class added by eggs.ts). */
+  .zero:global(.spin) { animation: spin-zero 520ms cubic-bezier(0.77, 0, 0.175, 1); }
+  @keyframes spin-zero { to { transform: rotate(360deg); } }
+
+  .peek { position: absolute; width: 0.42em; height: auto; pointer-events: none; }
+  .peek-heidi { left: 0.1em; top: -0.32em; }
+  .peek-orpheus { right: 0.1em; top: -0.32em; }
+
+  .line { font-size: clamp(1.375rem, 4.2vw, 2.25rem); font-weight: 600; letter-spacing: -0.015em; line-height: 1.12; }
+
+  .term {
+    margin: 0.25rem 0 0;
+    font-family: var(--sl-font-mono, ui-monospace, monospace);
+    font-size: 0.95rem;
+    opacity: 0.75;
+  }
+  .prompt { color: var(--hc-red); margin-right: 0.35rem; }
+  .asked { color: var(--hc-red); }
+
+  .maybe, .lost { margin: 0; text-align: center; }
+  .maybe-label, .lost-label { margin: 0 0 0.25rem; font-size: 0.85rem; opacity: 0.7; }
+  .maybe-link, .lost-link {
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .maybe-link:hover, .lost-link:hover { color: var(--hc-red); }
+  .lost { margin-top: 2.5rem; max-width: 36rem; }
+
+  [hidden] { display: none !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .zero, .zero:global(.spin) { animation: none; }
+    .digit, .line { transition: none; }
+    .digit:hover { transform: none; }
+  }
+</style>
