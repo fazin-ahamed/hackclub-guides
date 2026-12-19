@@ -1,0 +1,35 @@
+---
+// /hackclub: a short facts card. Counts are read from the guides themselves at build time; the two
+// sentences come from src/content/docs/guides/orpheus.md (mascot) and slack-pfp.md (the Slack link).
+import StandalonePage from '../components/StandalonePage.astro';
+import { getGuides, getPrograms } from '../lib/guides';
+
+const guides = await getGuides();
+const programs = await getPrograms();
+const facts: [string, string][] = [
+  [String(guides.length), 'guides on this site'],
+  [String(programs.length), 'YSWS programs listed'],
+];
+---
+
+<StandalonePage title="Hack Club" description="A few facts about Hack Club, taken from the guides.">
+  <h1 id="_top">Hack Club, in short.</h1>
+  <dl class="facts">
+    {facts.map(([n, label]) => (<div><dt>{n}</dt><dd>{label}</dd></div>))}
+  </dl>
+  <p class="lede">
+    Hack Club's mascot is Orpheus, a dinosaur. The community lives in the
+    <a href="https://hackclub.com/slack" rel="noopener noreferrer" target="_blank">Hack Club Slack</a>.
+  </p>
+  <ul class="actions">
+    <li><a class="pill main" href="/">Back to the guides</a></li>
+    <li><a class="pill" href="/orpheus/">Meet Orpheus</a></li>
+  </ul>
+</StandalonePage>
+
+<style>
+  .facts { display: flex; justify-content: center; gap: clamp(1.5rem, 6vw, 3.5rem); margin: 2rem 0 0; }
+  .facts div { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+  .facts dt { margin: 0; font-size: clamp(3rem, 12vw, 5rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em; color: var(--hc-red); font-variant-numeric: tabular-nums; }
+  .facts dd { margin: 0; max-width: 10rem; color: var(--g-soft); text-wrap: balance; }
+</style>

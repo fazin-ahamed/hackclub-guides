@@ -291,6 +291,10 @@ const data = {
 <style>
   /* Closed: a quiet pill. Open: the pill becomes the top of one card and the results grow out under it. */
   .find { position: relative; display: block; flex: 1; max-width: 26rem; height: 2.5rem; z-index: 30; }
+  /* Wide screens: the bar sits in the middle of the header, and it is wider than the old corner pill. */
+  @media (min-width: 50rem) {
+    .find { position: absolute; left: 50%; top: 0; bottom: 0; margin: auto 0; translate: -50% 0; flex: none; max-width: none; width: min(40rem, calc(100% - 22rem)); }
+  }
   .shell {
     position: absolute; inset: 0 0 auto 0; display: flex; flex-direction: column;
     border: 1px solid var(--g-rule); border-radius: 1.25rem; background: var(--g-fill-soft, var(--g-fill));

@@ -70,6 +70,15 @@
   ]);
   const levelOptions = [{ value: '', label: 'Any level' }, ...levels.map((l) => ({ value: l, label: levelName(l) }))];
   const lengthOptions = [{ value: '', label: 'Any length' }, ...Object.entries(lengths).map(([k, v]) => ({ value: k, label: v.label }))];
+  // The languages of the topic you're in (or of every guide), with how many guides use each. A language with
+  // one guide is left out: a filter for it would show a single card.
+  const languageOptions = $derived.by(() => {
+    const counts = new Map<string, number>();
+    // Each guide counts under its main language, the same one the sidebar files it under.
+    for (const g of guides) if ((!topic || g.topics.includes(topic)) && g.language) counts.set(g.language, (counts.get(g.language) ?? 0) + 1);
+    const langs = [...counts].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    return [{ value: '', label: 'Any language' }, ...langs.map(([l, n]) => ({ value: l, label: `${l} (${n})` }))];
+  });
   const sortOptions = [
     { value: 'az', label: 'A to Z' },
     { value: 'easy', label: 'Easiest first' },
@@ -87,12 +96,19 @@
   let level = $state('');
   let length = $state('');
   let ysws = $state(fixedYsws);
+  // A category inside the topic you're in (the sidebar's sections, like "Web extensions and development").
+  let category = $state('');
   let sort = $state('az');
   // On phones the filters fold away behind one button, so the guides show sooner.
   let filtersOpen = $state(false);
   const picked = $derived(fixedYsws ? undefined : programs.find((p) => p.slug === ysws));
   // How many folded filters are set, shown on the phone's Filters button so one isn't forgotten.
   // The program dropdown stays in view, so it isn't counted.
+  // A language only applies within the topic it was picked in: when the topic changes (or the link named one
+  // that has no guides here) the language is cleared, so the list never shows nothing behind a stale choice.
+  $effect(() => {
+    if (language && !languageOptions.some((o) => o.value === language)) language = '';
+  });
   const activeFilters = $derived([level, length, language].filter(Boolean).length);
 
   // Filters live in the URL, so a filtered list can be shared as a link.
@@ -102,6 +118,7 @@
     const askedTopic = p.get('topic') ?? '';
     topic = topics.find((t) => t.toLowerCase() === askedTopic.toLowerCase()) ?? '';
     language = p.get('lang') ?? '';
+    category = p.get('category') ?? '';
     // Only a known value counts, so a mistyped link never leaves a row with nothing chosen.
     const askedLevel = (p.get('level') ?? '').toLowerCase();
     level = levels.includes(askedLevel) ? askedLevel : '';
@@ -120,6 +137,7 @@
     if (q) p.set('q', q);
     if (topic) p.set('topic', topic);
     if (language) p.set('lang', language);
+    if (category && topic) p.set('category', category);
     if (level) p.set('level', level);
     if (length) p.set('time', length);
     if (ysws && !fixedYsws) p.set('ysws', ysws);
@@ -129,8 +147,13 @@
     window.dispatchEvent(new Event('guides:urlchange'));
   });
 
+  // A category only means something inside its topic, so it goes when the topic does.
+  $effect(() => {
+    if (!topic && category) category = '';
+  });
+
   const filtering = $derived(
-    !!(q.trim() || topic || language || level || length || (ysws && !fixedYsws) || sort !== 'az'),
+    !!(q.trim() || topic || category || language || level || length || (ysws && !fixedYsws) || sort !== 'az'),
   );
 
   // Typed words match the way the header search matches them (src/overrides/Search.astro), so its
@@ -149,7 +172,8 @@
       (g) =>
         (!query.length || matches(g, query)) &&
         (!topic || g.topics.includes(topic)) &&
-        (!language || g.languages.includes(language)) &&
+        (!category || (topic && g.categories[topic] === category)) &&
+        (!language || g.language === language) &&
         (!level || g.difficulty === level) &&
         (!length || lengths[length].fits(g.minutes)) &&
         (!ysws || g.ysws === ysws),
@@ -185,6 +209,7 @@
   const reset = () => {
     q = '';
     topic = '';
+    category = '';
     language = '';
     level = '';
     length = '';
@@ -274,6 +299,7 @@
       <h2 id="all-guides">
         {#if filtering}{shown.length === 1 ? '1 guide found' : `${shown.length} guides found`}{:else if fixedYsws}{shown.length === 1 ? '1 guide' : `${shown.length} guides`}{:else}All guides{/if}
       </h2>
+      {#if category}<span class="category-chip">{category}</span>{/if}
       {#if filtering}<button type="button" class="reset" onclick={reset}>Clear filters</button>{/if}
       <button type="button" class="filters-toggle" aria-expanded={filtersOpen} aria-controls="guide-filters" onclick={() => (filtersOpen = !filtersOpen)}>
         Filters{#if activeFilters}<span class="nf">{activeFilters}</span>{/if}
@@ -297,6 +323,9 @@
         <div class="field program-pick" class:set={!!ysws}>
           <Dropdown bind:value={ysws} options={programOptions} label="Program" />
         </div>
+      {/if}
+      {#if languageOptions.length > 1}
+        <div class="field"><Dropdown bind:value={language} options={languageOptions} label="Language" /></div>
       {/if}
       <div class="field"><Dropdown bind:value={level} options={levelOptions} label="Level" /></div>
       <div class="field"><Dropdown bind:value={length} options={lengthOptions} label="Time" /></div>
@@ -528,4 +557,6 @@
   @media (prefers-reduced-motion: reduce) {
     .card .pic, .title, .starter .pic, .picked, .tabs button, .tabs::after { transition: none; }
   }
+  /* The category the home page is filtered to, next to the result count. */
+  .category-chip { font-size: 0.85rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 999px; background: var(--g-fill); color: var(--hc-red); }
 </style>

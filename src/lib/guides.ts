@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { categoryOf } from './categories';
 
 export type Program = {
   slug: string;
@@ -64,7 +65,11 @@ export type GuideCard = {
   yswsName?: string;
   program?: Pick<Program, 'slug' | 'name' | 'icon' | 'logo' | 'color'>;
   topics: string[];
+  // The category of this guide inside each of its topics (the sidebar sections), for the home page filter.
+  categories: Record<string, string>;
   languages: string[];
+  // The one language the sidebar and the Language filter file a guide under: the first that is not HTML or CSS.
+  language: string;
   tags: string[];
   difficulty?: string;
   time?: string;
@@ -99,11 +104,24 @@ export function toMinutes(time?: string) {
   return Number.isNaN(n) ? 9999 : n * 60; // a bare number means hours
 }
 
+// Common spellings of one language are one language: "js" and "javascript" are JavaScript, for the filter and the sidebar.
+const languageName = (l: string) => {
+  const t = l.trim();
+  if (/^(js|javascript)$/i.test(t)) return 'JavaScript';
+  if (/^(ts|typescript)$/i.test(t)) return 'TypeScript';
+  return t;
+};
+// Most web guides list HTML and CSS first, so the main language is the first one that is neither.
+const primaryLanguage = (langs: string[]) => langs.find((l) => !/^(html|css)$/i.test(l)) ?? (langs.length ? 'HTML & CSS' : '');
 const isWebUrl = (u?: string) => !!u && /^https?:\/\//.test(u);
 // A picture is a web address, or a file in public/ written as /path (like the sample pictures).
 const isPicture = (u?: string) => isWebUrl(u) || (!!u && /^\/[^/]/.test(u));
 
 const badgeOf = (p?: Program) => (p ? { slug: p.slug, name: p.name, icon: p.icon, logo: p.logo, color: p.color } : undefined);
+
+/** Each topic a guide is in, with the category it falls under there (topics with no matching rule are left out). */
+const categoriesOf = (topics: string[], title: string, description: string): Record<string, string> =>
+  Object.fromEntries(topics.flatMap((t) => { const c = categoryOf(t, title, description); return c ? [[t, c]] : []; }));
 
 export async function getGuides(): Promise<GuideCard[]> {
   const docs = await getCollection('docs');
@@ -160,7 +178,9 @@ export async function getGuides(): Promise<GuideCard[]> {
       yswsName: d.data.ysws ? programs.get(d.data.ysws)?.name ?? d.data.ysws : undefined,
       program: badgeOf(programs.get(d.data.ysws ?? '')),
       topics: tidyTopic(d.data.topics),
-      languages: tidyLanguage(d.data.languages),
+      categories: categoriesOf(tidyTopic(d.data.topics), d.data.title, d.data.description ?? ''),
+      languages: tidyLanguage(d.data.languages.map(languageName)),
+      language: primaryLanguage(tidyLanguage(d.data.languages.map(languageName))),
       tags: [...new Set(d.data.tags.map((t) => t.trim()).filter(Boolean))],
       difficulty: d.data.difficulty,
       time: d.data.time,

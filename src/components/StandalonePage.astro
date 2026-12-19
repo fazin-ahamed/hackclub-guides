@@ -1,0 +1,80 @@
+---
+// A plain, centred page inside the site's frame (header, search, theme) that draws its own heading:
+// the 404 and the /orpheus and /heidi pages. PageTitle.astro leaves these pages' title to them.
+// Styles reach the slotted markup through :global, under .standalone.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description } = Astro.props;
+// Tells src/overrides/PageTitle.astro to leave the heading to this page.
+(Astro.locals as unknown as { ownsTitle?: boolean }).ownsTitle = true;
+---
+
+<StarlightPage frontmatter={{ title, description, template: 'splash', pagefind: false }}>
+  <div class="standalone not-content">
+    <slot />
+  </div>
+</StarlightPage>
+
+<style>
+  /* Starlight reserves a left gutter for the sidebar, which these pages don't have: centre them on the whole width. */
+  :global(.main-frame:has(.standalone)) { padding-inline-start: 0; }
+  /* The empty title panel Starlight keeps above the content. */
+  :global(.content-panel:has(> .sl-container:empty)) { display: none; }
+
+  .standalone {
+    width: 100%;
+    min-width: 0;
+    max-width: 40rem;
+    margin: 0 auto;
+    /* Centred both ways in the space under the header. */
+    min-height: calc(100dvh - var(--sl-nav-height, 4rem) - 10rem);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 7rem 0 1rem; box-sizing: border-box;
+    text-align: center;
+    color: var(--g-ink);
+  }
+  .standalone :global(h1) {
+    margin: 0;
+    font-family: var(--hc-font-sans);
+    font-weight: 700;
+    font-size: clamp(2.25rem, 8vw, 4.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: var(--g-ink);
+  }
+  .standalone :global(.lede) {
+    margin: 1rem 0 0;
+    max-width: 34rem;
+    text-wrap: balance;
+    font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+    line-height: 1.45;
+    color: var(--g-soft);
+  }
+  .standalone :global(.lede a) { color: var(--g-red-text); font-weight: 600; text-underline-offset: 0.2em; }
+
+  /* Pill links, as on hackclub.com: ink for the main way out, an outline for the rest. */
+  .standalone :global(.actions) { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+  .standalone :global(.actions li) { margin: 0; }
+  .standalone :global(.pill) {
+    display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.35rem;
+    font: inherit; font-weight: 600; font-size: 1.0625rem; line-height: 1; text-decoration: none; cursor: pointer;
+    color: var(--g-ink); background: transparent; border: 1.5px solid var(--g-rule-strong); border-radius: var(--hc-radius-pill);
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), border-color 160ms ease-out;
+  }
+  .standalone :global(.pill.main) { color: var(--g-canvas); background: var(--g-ink); border-color: var(--g-ink); }
+  .standalone :global(.pill:active) { transform: scale(0.97); }
+  .standalone :global(:is(a, button):focus-visible) { outline: 2px solid var(--hc-red); outline-offset: 3px; }
+  @media (hover: hover) {
+    .standalone :global(.pill:not(.main):hover) { border-color: var(--g-muted); }
+    .standalone :global(:is(.pill.main):hover) { filter: brightness(1.1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .standalone :global(.pill) { transition: none; }
+    .standalone :global(.pill:active) { transform: none; }
+  }
+</style>
