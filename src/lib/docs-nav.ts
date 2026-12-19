@@ -23,7 +23,18 @@ export const docsNav: { label: string; items: { label: string; href: string }[] 
     label: 'Reference',
     items: [
       { label: 'Website', href: '/docs/website/' },
-      { label: 'JSON API', href: '/docs/api/' },
+    ],
+  },
+  {
+    label: 'Guides API',
+    items: [
+      { label: 'Start here', href: '/docs/api/' },
+      { label: 'What you can get', href: '/docs/api/endpoints/' },
+      { label: 'What a guide looks like', href: '/docs/api/guides/' },
+      { label: 'Programs, topics and search', href: '/docs/api/programs-and-topics/' },
+      { label: 'Examples you can copy', href: '/docs/api/examples/' },
+      { label: 'Tips and troubleshooting', href: '/docs/api/tips/' },
+      { label: 'Versions, OpenAPI and licences', href: '/docs/api/versions/' },
     ],
   },
   {

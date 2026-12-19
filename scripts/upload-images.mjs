@@ -17,12 +17,15 @@
 //      POST /api/v4/upload_from_url.
 //   4. Each reference is rewritten to the returned https://cdn.hackclub.com/<id>/<filename> URL.
 //   5. .cdn-manifest.json maps a file's sha256 (or a source URL) to its CDN URL, so nothing is uploaded twice.
+//      A "gone:<url>" entry marks a source that answered 404 or 410 with no other copy found, so it isn't asked again.
+//   6. External images go through a queue that is gentle with each source site (see below).
+//      Tune it with CDN_CONCURRENCY, CDN_HOST_GAP_MS, CDN_MAX_TRIES and CDN_TIME_BUDGET_MIN.
 
 import { readFile, writeFile, readdir, stat, unlink } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import path from "node:path";
 
-const API = "https://cdn.hackclub.com/api/v4";
+const API = process.env.CDN_API_URL ?? "https://cdn.hackclub.com/api/v4";
 const ROOT = process.cwd();
 const CONTENT_DIR = path.join(ROOT, process.env.CONTENT_DIR ?? "src/content");
 const MANIFEST = path.join(ROOT, ".cdn-manifest.json");
@@ -67,13 +70,24 @@ function sourceUrl(u) {
   return m ? decodeURIComponent(m[1]) : u;
 }
 
-async function api(method, route, body, headers = {}, tries = 4) {
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Calls the CDN's own API. When the CDN itself is busy (429 or 5xx) it waits as long as the
+// Retry-After header asks, or backs off 2, 4, 8, 16, 32 seconds with some jitter, then tries again.
+async function api(method, route, body, headers = {}, tries = 5) {
   for (let i = 0; ; i++) {
-    const res = await fetch(API + route, { method, headers: { ...auth, ...headers }, body });
+    let res;
+    try {
+      res = await fetch(API + route, { method, headers: { ...auth, ...headers }, body, signal: AbortSignal.timeout(120_000) });
+    } catch (e) {
+      if (i < tries) { await sleep(2 ** (i + 1) * 1000); continue; }
+      return { status: 0, data: { code: "network", message: `request failed: ${e.message} (timed out?)` } };
+    }
     if ((res.status === 429 || res.status >= 500) && i < tries) {
-      const wait = 2 ** i * 1000;
-      console.warn(`  ${res.status} from CDN, retrying in ${wait / 1000}s`);
-      await new Promise((r) => setTimeout(r, wait));
+      const after = Number(res.headers.get("retry-after"));
+      const wait = after > 0 ? after * 1000 : Math.round(2 ** (i + 1) * 1000 * (0.75 + Math.random() * 0.5));
+      console.warn(`  ${res.status} from CDN, retrying in ${Math.round(wait / 1000)}s`);
+      await sleep(wait);
       continue;
     }
     const data = await res.json().catch(() => ({}));
@@ -125,7 +139,7 @@ if (DRY) {
   process.exit(0);
 }
 
-const pending = [...local.values()].filter((i) => !manifest[i.hash]).length + [...remote.keys()].filter((u) => !manifest[u]).length;
+const pending = [...local.values()].filter((i) => !manifest[i.hash]).length + [...remote.keys()].filter((u) => !manifest[u] && !manifest[`gone:${u}`]).length;
 if (!KEY) {
   if (!pending) { console.log("Nothing new to upload."); }
   else {
@@ -190,16 +204,117 @@ for (const [n, chunk] of batches.entries()) {
   if (status !== 201 && !(data.uploads ?? []).length) failures.push(`batch ${n + 1}: status ${status} ${data.message ?? ""}`);
 }
 
-// Copy external images
+// Copy external images through a queue.
+// The CDN fetches each image from its source site, and some sites (old Vercel deployments, for one)
+// answer "429 Too Many Requests" when asked too fast. So the queue keeps at most one request per
+// source site in flight, waits a gap between requests to the same site, widens that gap when a site
+// says 429, and puts the image back in the queue with a growing, jittered delay. Images whose source
+// answers 404 or 410 are tried again from the old rescue address and the Internet Archive; only when
+// neither has a copy is the image noted as gone in the manifest and reported, and not asked for again.
+const CONCURRENCY = Number(process.env.CDN_CONCURRENCY ?? 4);      // requests in flight, all sites together
+const BASE_GAP = Number(process.env.CDN_HOST_GAP_MS ?? 1500);       // wait between requests to one site
+const MAX_GAP = 60_000;
+const MAX_TRIES = Number(process.env.CDN_MAX_TRIES ?? 6);
+const BUDGET_MS = Number(process.env.CDN_TIME_BUDGET_MIN ?? 40) * 60_000; // stop starting new work after this
+const started = Date.now();
+const gone = [];     // source answered 404/410
+const deferred = []; // still rate-limited when the tries or the time ran out; the next run picks them up
+
+const hostOf = (u) => { try { return new URL(u).host; } catch { return "?"; } };
+const hosts = new Map(); // host -> { gap, nextAt, busy }
+const hostState = (h) => hosts.get(h) ?? hosts.set(h, { gap: BASE_GAP, nextAt: 0, busy: false }).get(h);
+const jitter = (ms) => Math.round(ms * (0.75 + Math.random() * 0.5));
+const transient = (msg) => /Failed to download: (429|5\d\d)|timed? ?out|ECONNRESET|socket hang up/i.test(msg);
+const missing = (msg) => /Failed to download: (404|410)/.test(msg);
+
+// When the original is gone, two other copies are often still around: the old rescue address keeps a
+// cached copy of some pictures, and the Internet Archive has many more. Try those before giving up.
+async function fallbacksFor(u) {
+  const out = [];
+  const src = sourceUrl(u);
+  if (src !== u) out.push(u);
+  try {
+    const res = await fetch(`https://archive.org/wayback/available?url=${encodeURIComponent(src)}`, { signal: AbortSignal.timeout(20_000) });
+    const snap = (await res.json())?.archived_snapshots?.closest;
+    if (snap?.available && snap.timestamp) out.push(`https://web.archive.org/web/${snap.timestamp}id_/${src}`);
+  } catch { /* the archive is slow or down: no copy from it this run */ }
+  return out;
+}
+
+const queue = [];
 for (const u of remote.keys()) {
   if (manifest[u]) { urlFor.set(u, manifest[u]); continue; }
-  if (stopped) continue;
-  const res = await call("POST", "/upload_from_url", JSON.stringify({ url: sourceUrl(u) }), { "Content-Type": "application/json" });
-  if (!res) continue;
-  const { status, data } = res;
-  if (data.url) { urlFor.set(u, data.url); manifest[u] = data.url; console.log(`  copied ${u} -> ${data.url}`); }
-  else failures.push(`${u}: ${status} ${data.code ?? ""} ${data.message ?? ""}`);
+  if (manifest[`gone:${u}`]) { gone.push(u); continue; }
+  queue.push({ u, tries: 0, readyAt: 0 });
 }
+let saved = 0;
+const saveSoon = async () => { if (++saved % 20 === 0) await writeFile(MANIFEST, JSON.stringify(manifest, null, 2) + "\n"); };
+
+async function copyOne(job) {
+  job.src ??= sourceUrl(job.u);
+  const h = hostOf(job.src), hs = hostState(h);
+  hs.busy = true;
+  try {
+    const res = await call("POST", "/upload_from_url", JSON.stringify({ url: job.src }), { "Content-Type": "application/json" });
+    if (!res) return;
+    const { status, data } = res;
+    const msg = `${data.code ?? ""} ${data.message ?? ""}`;
+    if (data.url) {
+      urlFor.set(job.u, data.url); manifest[job.u] = data.url;
+      hs.gap = Math.max(BASE_GAP, Math.round(hs.gap * 0.8)); // ease back toward the normal pace
+      console.log(`  copied ${job.u} -> ${data.url}${job.src !== sourceUrl(job.u) ? ` (from ${job.src})` : ""}`);
+      await saveSoon();
+    } else if (missing(msg) && (job.fallbacks ??= await fallbacksFor(job.u)).length) {
+      job.src = job.fallbacks.shift();
+      job.tries = 0;
+      job.readyAt = 0;
+      console.warn(`  gone at ${h}, trying another copy: ${job.src}`);
+      queue.push(job);
+    } else if (missing(msg)) {
+      manifest[`gone:${job.u}`] = new Date().toISOString().slice(0, 10);
+      gone.push(job.u);
+      console.warn(`  gone at the source: ${job.u}`);
+    } else if (transient(msg) && ++job.tries < MAX_TRIES) {
+      if (/429/.test(msg)) hs.gap = Math.min(MAX_GAP, hs.gap * 2); // slow down for this site
+      const wait = jitter(Math.min(5 * 60_000, 5000 * 2 ** job.tries));
+      job.readyAt = Date.now() + wait;
+      console.warn(`  ${h} busy (${msg.trim()}), try ${job.tries + 1} of ${MAX_TRIES} in ${Math.round(wait / 1000)}s`);
+      queue.push(job);
+    } else if (transient(msg)) {
+      deferred.push(job.u);
+      console.warn(`  still busy after ${MAX_TRIES} tries, left for the next run: ${job.u}`);
+    } else {
+      failures.push(`${job.u}: ${status} ${msg.trim()}`);
+    }
+  } finally {
+    hs.busy = false;
+    hs.nextAt = Date.now() + jitter(hs.gap);
+  }
+}
+
+const running = new Set();
+while (queue.length || running.size) {
+  if (stopped) break;
+  const now = Date.now();
+  if (now - started > BUDGET_MS) {
+    deferred.push(...queue.map((j) => j.u));
+    queue.length = 0;
+    console.warn(`  time budget used up, ${deferred.length} image(s) left for the next run`);
+    break;
+  }
+  // Start whatever is ready: its own delay is over, its site isn't busy, and the site's gap has passed.
+  let startedOne = false;
+  for (let i = 0; i < queue.length && running.size < CONCURRENCY; i++) {
+    const job = queue[i], hs = hostState(hostOf(job.src ?? sourceUrl(job.u)));
+    if (job.readyAt > now || hs.busy || hs.nextAt > now) continue;
+    queue.splice(i--, 1);
+    const p = copyOne(job).finally(() => running.delete(p));
+    running.add(p);
+    startedOne = true;
+  }
+  if (!startedOne) await (running.size ? Promise.race([...running, sleep(250)]) : sleep(250));
+}
+await Promise.all(running);
 
 // Rewrite references, file by file
 const edits = new Map(); // file -> [[raw, newRaw]]
@@ -224,6 +339,22 @@ if (!KEEP_LOCAL)
   for (const abs of local.keys())
     if (urlFor.has(abs) && !abs.startsWith(PUBLIC_DIR)) await unlink(abs).catch(() => {});
 
+// A short report for the GitHub Actions run page (and the log).
+const report = [
+  "### Guide images",
+  `- Moved to the CDN this run: ${todo.filter(([abs]) => urlFor.has(abs)).length + saved}`,
+  `- Left for the next run (source still rate-limited or out of time): ${deferred.length}`,
+  `- Gone everywhere (404 or 410, no other copy found): ${gone.length}`,
+  `- Failed: ${failures.length}`,
+];
+if (deferred.length) report.push("", "<details><summary>Left for the next run</summary>", "", ...deferred.map((u) => `- ${u}`), "", "</details>");
+if (gone.length) report.push("", "<details><summary>Gone at the source</summary>", "", ...gone.map((u) => `- ${u}`), "", "</details>");
+if (failures.length) report.push("", "<details><summary>Failed</summary>", "", ...failures.map((f) => `- ${f}`), "", "</details>");
+if (process.env.GITHUB_STEP_SUMMARY) await writeFile(process.env.GITHUB_STEP_SUMMARY, report.join("\n") + "\n", { flag: "a" });
+console.log(`\n${deferred.length} left for the next run, ${gone.length} gone at the source, ${failures.length} failed.`);
+
+// Only real failures make the job red. Rate-limited images are picked up by the next run,
+// and images that no longer exist at their source can't be copied by anyone.
 if (failures.length) {
   console.error(`\n${failures.length} image(s) failed:\n  ` + failures.join("\n  "));
   process.exit(1);

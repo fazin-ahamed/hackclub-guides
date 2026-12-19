@@ -32,6 +32,7 @@
     "kubai-icons": "^0.28.0",
     "kubai-icons-svelte": "^0.28.0",
     "pdfjs-dist": "^5.7.284",
+    "sharp": "^0.35.6",
     "svelte": "^5.61.1",
     "three": "^0.187.0"
   },
