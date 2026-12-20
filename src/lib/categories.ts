@@ -11,6 +11,7 @@ export type CategorySet = {
   rest?: string;
   restFirst?: boolean;
   categoriesOnly?: boolean;
+  minCategory?: number;
 };
 
 // The Crescent YSWS gives each challenge its own guide, "The Arcade card", "The SSH card" and so on.
@@ -36,13 +37,16 @@ export const topicCategories: Record<string, CategorySet> = {
     rules: [
       crescentCards,
       ['Sprig', /\bsprig\b/i],
+      ['Visual novels', /\b(visual novels?|storyboard|storytelling|renpy|ren'py)\b/i],
       ['Minecraft', /\bminecraft\b/i],
       ['Music and sound', /\b(music|sound|rhythm|midi|jukebox|audio)\b/i],
       ['Learn the basics', /\b(basics?|intro|introduction|getting started|first|beginner\S*)\b/i],
       ['Game engines', /(\b(godot|gamemaker|pico-8|kaboom|unity|love2d|twine|micro:bit|engine)\b|LÖVE)/i],
       ['Classic games', /\b(snake|pac-?man|breakout|tic tac toe|rock paper|hangman|battleship|flappy|platformer|maze|memory|whack\w*|dodg\w*|soccer|clicker|dice|craps|adventure|mad libs)\b/i],
     ],
-    order: ['Learn the basics', 'Classic games', 'Game engines', 'Sprig', 'Minecraft', 'Music and sound', 'Crescent cards'],
+    order: ['Learn the basics', 'Classic games', 'Game engines', 'Sprig', 'Visual novels', 'Minecraft', 'Music and sound', 'Crescent cards'],
+    categoriesOnly: true,
+    minCategory: 2,
   },
   // Web is split into the two things people look for: plain websites and CSS, and web extensions and the
   // development tools behind bigger web projects. Everything else (games, small apps) is "Web apps and games".
@@ -63,11 +67,11 @@ export const topicCategories: Record<string, CategorySet> = {
   Hardware: {
     rules: [
       ['Keyboards and macropads', /\b(keyboards?|macropad|hackpad|qmk|midi)\b/i],
-      ['Ordering PCBs', /\b(order\w*|jlcpcb|mass.produc\w*|manufactur\w*)\b/i],
+      ['Hardware resources', /\b(order\w*|jlcpcb|mass.produc\w*|manufactur\w*|sourcing|bill of materials|bom|schematic best practices|hardware resources)\b/i],
       ['PCB design', /\b(pcbs?|kicad|easyeda|footprint|drc|devboard|rp2040|flight controller|lora|usb hub|555)\b/i],
       ['Raspberry Pi and Arduino', /\b(pi|raspberry|raspbian|arduino|uno|esp32|leds?)\b/i],
     ],
-    order: ['Raspberry Pi and Arduino', 'PCB design', 'Keyboards and macropads', 'Ordering PCBs'],
+    order: ['Raspberry Pi and Arduino', 'PCB design', 'Keyboards and macropads', 'Hardware resources'],
     // Hardware's guides are mostly things to build, so that section comes first and is named for it.
     rest: 'Hardware projects',
     restFirst: true,

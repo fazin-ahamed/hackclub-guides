@@ -4,6 +4,9 @@
 /** @type {Record<string, string>} */
 export const redirects = {
   '/contribute': '/docs/write/',
+  ...Object.fromEntries(
+    ['faq', 'ps-a-note', 'project-funding', 'travel-stipends', 'submit-ideas', 'submit-ship-it'].map((n) => [`/guides/fallen-${n}`, '/ysws/fallen/']),
+  ),
   '/guides/stardance-software-in-stardance-101': '/ysws/stardance/',
   ...Object.fromEntries(
     ['bad-ui', 'bot', 'chatterbox', 'demoscene', 'emulator', 'fractal', 'gift', 'growth', 'homepage', 'instrument', 'journal', 'language', 'lightweight', 'low-level', 'quiz', 'retro', 'rhythm', 'shader', 'snowfall', 'ssh', 'toolbox', 'userscript', 'visualizer', 'wallpaper', 'weird-storage'].map((n) => [`/guides/the-${n}-card`, '/ysws/crescent/']),
@@ -54,21 +57,6 @@ export const redirects = {
   '/guides/jolts-guides-split-keyboard-02-schematic': '/guides/split-keyboard',
   '/guides/jolts-guides-split-keyboard-03-footprints': '/guides/split-keyboard',
   '/guides/jolts-guides-split-keyboard-index': '/guides/split-keyboard',
-  '/guides/jolts-guides-keeb-01-planning': '/guides/mechanical-keyboard',
-  '/guides/jolts-guides-keeb-index': '/guides/mechanical-keyboard',
-  '/guides/jolts-guides-keeb-05-pcb': '/guides/mechanical-keyboard',
-  '/guides/jolts-guides-keeb-06-case': '/guides/mechanical-keyboard',
-  '/guides/jolts-guides-keeb-04-footprints': '/guides/mechanical-keyboard',
-  '/guides/jolts-guides-keeb-03-schematic': '/guides/mechanical-keyboard',
-  '/guides/jolts-guides-keeb-02-kicad-setup': '/guides/mechanical-keyboard',
-  '/guides/jolts-guides-tamagotchi-07-enclosure': '/guides/tamagotchi',
-  '/guides/jolts-guides-tamagotchi-05-routing': '/guides/tamagotchi',
-  '/guides/jolts-guides-tamagotchi-06-order-your-board': '/guides/tamagotchi',
-  '/guides/jolts-guides-tamagotchi-index': '/guides/tamagotchi',
-  '/guides/jolts-guides-tamagotchi-04-footprint-fixes': '/guides/tamagotchi',
-  '/guides/jolts-guides-tamagotchi-02-schematic': '/guides/tamagotchi',
-  '/guides/jolts-guides-tamagotchi-03-pcb-layout': '/guides/tamagotchi',
-  '/guides/jolts-guides-tamagotchi-01-getting-started': '/guides/tamagotchi',
   '/guides/twisted-docs-flightcontroller': '/guides/flight-controller',
   '/guides/twisted-docs-split-keyboard': '/guides/split-keyboard',
   '/guides/embassy-flask': '/guides/make-a-web-app-with-flask',
