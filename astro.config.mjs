@@ -97,9 +97,13 @@ export default defineConfig({
     '/contribute': '/docs/write/',
     '/guides/stardance-software-in-stardance-101': '/ysws/stardance/',
     ...Object.fromEntries(
-      ['bad-ui', 'bot', 'chatterbox', 'demoscene', 'emulator', 'fractal', 'gift', 'homepage', 'instrument', 'language', 'lightweight', 'low-level', 'quiz', 'retro', 'rhythm', 'shader', 'snowfall', 'ssh', 'toolbox', 'visualizer'].map((n) => [`/guides/the-${n}-card`, '/ysws/crescent/']),
+      ['bad-ui', 'bot', 'chatterbox', 'demoscene', 'emulator', 'fractal', 'gift', 'growth', 'homepage', 'instrument', 'journal', 'language', 'lightweight', 'low-level', 'quiz', 'retro', 'rhythm', 'shader', 'snowfall', 'ssh', 'toolbox', 'userscript', 'visualizer', 'wallpaper', 'weird-storage'].map((n) => [`/guides/the-${n}-card`, '/ysws/crescent/']),
     ),
     '/guides/hosting': '/guides/guide-to-web-dev-05-deploying-a-site',
+    ...Object.fromEntries(
+      ['faq', 'getting-started', 'rules', 'shipping-submitting', 'the-shop', 'what-counts-as-a-science-project'].map((n) => [`/guides/cubed-${n}`, '/ysws/cubed/']),
+    ),
+    '/guides/orpheus': '/orpheus/',
     '/guides/pixl-250-html': '/guides/guide-to-web-dev-01-html-basics',
     '/guides/flask-quote-generator': '/guides/quotes-generator',
     '/guides/twisted-docs-midi': '/guides/midi-keyboard',
