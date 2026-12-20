@@ -1,0 +1,12 @@
+---
+import { Aside } from '@astrojs/starlight/components';
+---
+<!-- <ShipIt /> renders nothing; <ShipIt> ... </ShipIt> renders a "ship it" note -->
+
+{
+  Astro.slots.has('default') && (
+    <Aside type="note" title="Ship it">
+      <slot />
+    </Aside>
+  )
+}

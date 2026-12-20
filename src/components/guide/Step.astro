@@ -1,0 +1,36 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+<!-- One step in a guide: <Step title="..."> ... </Step> -->
+
+<section class="guide-step">
+  <h3 class="guide-step-title">{title}</h3>
+  <div class="guide-step-body">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .guide-step {
+    margin: 1.5rem 0;
+    padding: 0.1rem 0 0.1rem 1rem;
+    border-left: 3px solid var(--hc-red);
+  }
+
+  .guide-step-title {
+    margin: 0 0 0.5rem;
+    font-size: 1.15rem;
+  }
+
+  .guide-step-body > :first-child {
+    margin-top: 0;
+  }
+
+  .guide-step-body > :last-child {
+    margin-bottom: 0;
+  }
+</style>

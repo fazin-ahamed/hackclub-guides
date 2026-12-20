@@ -90,6 +90,35 @@ export function openApiDocument(site?: URL) {
           responses: { '200': json('Program'), '404': notFound },
         },
       },
+      '/api/v1/programs/status/{status}.json': {
+        get: {
+          operationId: 'listProgramsByStatus',
+          tags: ['Programs'],
+          summary: 'List programs by status',
+          parameters: [
+            { name: 'status', in: 'path', required: true, description: 'running, upcoming or ended.', schema: { type: 'string', enum: ['running', 'upcoming', 'ended'] } },
+          ],
+          responses: { '200': json('ProgramList'), '404': notFound },
+        },
+      },
+      '/api/v1/guides/by-program/{slug}.json': {
+        get: {
+          operationId: 'listGuidesByProgram',
+          tags: ['Guides'],
+          summary: 'List full guide records for one program',
+          parameters: listParameters('Program'),
+          responses: { '200': json('GuideList'), '404': notFound },
+        },
+      },
+      '/api/v1/guides/by-topic/{slug}.json': {
+        get: {
+          operationId: 'listGuidesByTopic',
+          tags: ['Guides'],
+          summary: 'List full guide records for one topic',
+          parameters: listParameters('Topic'),
+          responses: { '200': json('GuideList'), '404': notFound },
+        },
+      },
       '/api/v1/topics.json': {
         get: {
           operationId: 'listTopics',

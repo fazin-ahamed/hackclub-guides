@@ -1,0 +1,25 @@
+---
+interface Props {
+  href: string;
+  title: string;
+}
+
+const { href, title } = Astro.props;
+---
+<!-- <ExternalGuide href="..." title="..."> optional note </ExternalGuide> -->
+
+<p class="external-guide">
+  <a href={href} target="_blank" rel="noopener noreferrer">{title}</a>
+  {Astro.slots.has('default') && <span class="external-guide-note"><slot /></span>}
+</p>
+
+<style>
+  .external-guide {
+    margin: 0.4rem 0;
+  }
+
+  .external-guide-note {
+    display: block;
+    opacity: 0.8;
+  }
+</style>
