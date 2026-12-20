@@ -34,6 +34,7 @@ Adding or changing a picture? Either way works:
 - On your computer: npm run update-guide -- <guide> --image <file> --alt "what it shows"
   copies it next to the guide, makes it smaller and prints the line to paste.
 Keep each picture under 8 MB. The build checks every picture in your change.
+After merge, both kinds move to the Hack Club CDN by themselves.
 No pictures? Delete this section.
 -->
 

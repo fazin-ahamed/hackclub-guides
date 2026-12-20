@@ -16,7 +16,7 @@ npm run build    # static site in dist/
 
 Add a Markdown file to `src/content/docs/guides/`. The fields at the top are checked when the site builds, so a missing field shows up as an error on your pull request. See [Write a guide](src/content/docs/write/index.md).
 
-Images go next to the guide. After merge, `scripts/upload-images.mjs` moves them to cdn.hackclub.com (it needs the `CDN_API_KEY` secret, never committed).
+Images go next to the guide, or are dragged into the pull request and pasted as the `github.com/user-attachments` link GitHub gives. After merge, `scripts/upload-images.mjs` (run by `.github/workflows/cdn-images.yml`) moves both kinds to cdn.hackclub.com and rewrites the links. It needs the `CDN_API_KEY` secret, never committed.
 
 For changes to the site code, navigation, program pages or API, see the [Website guide](src/content/docs/website.md). Guide-writing instructions are in [Write a guide](src/content/docs/write/index.md), and the public endpoint contract is documented in [JSON API](src/content/docs/docs/api/index.md).
 

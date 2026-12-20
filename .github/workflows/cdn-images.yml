@@ -1,4 +1,5 @@
-# Moves images from merged guides to the Hack Club CDN.
+# Moves images from merged guides to the Hack Club CDN: files next to a guide, and pictures pasted as
+# GitHub attachment links (github.com/user-attachments/assets/...), so contributors never run anything.
 # Runs after merge (not on PRs), because GitHub doesn't give secrets to PRs from forks.
 # Setup: Settings > Secrets and variables > Actions > New repository secret, name CDN_API_KEY.
 # Some source sites rate-limit the CDN's downloads. The script queues those images and backs off,
