@@ -8,7 +8,9 @@ It's live at [guides.dino.icu](https://guides.dino.icu).
 
 ## Where the guides came from
 
-Every guide from [workshops.hackclub.com](https://workshops.hackclub.com), [jams.hackclub.com](https://jams.hackclub.com) and [guides.hackclub.com](https://guides.hackclub.com) is here now. Each one keeps its authors and a link to where it first lived, and workshop text stays [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), like in the original repo.
+Every guide from [workshops.hackclub.com](https://workshops.hackclub.com), [jams.hackclub.com](https://jams.hackclub.com) and [guides.hackclub.com](https://guides.hackclub.com) is here now. But those three sites weren't the whole picture. Lots of guides only lived on the pages and repos of individual YSWS programs, so we scraped those too and brought them into the same library.
+
+Each guide keeps its authors and a link to where it first lived, and workshop text stays [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), like in the original repo.
 
 Some topics and levels were guessed from titles and descriptions, so a few are probably wrong. If you spot one, fix it. That's a good first pull request.
 
