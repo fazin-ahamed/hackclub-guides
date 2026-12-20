@@ -15,6 +15,7 @@ export const redirects = {
   '/guides/orpheus': '/orpheus/',
   '/guides/pixl-250-html': '/guides/guide-to-web-dev-01-html-basics',
   '/guides/flask-quote-generator': '/guides/quotes-generator',
+  '/guides/embassy-more-resources': '/guides/learning-resources',
   '/guides/twisted-docs-midi': '/guides/midi-keyboard',
   '/guides/maze': '/guides/pico-8-maze',
   '/guides/stern-docs-immich': '/guides/immich',
