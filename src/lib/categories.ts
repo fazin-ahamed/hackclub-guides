@@ -73,6 +73,20 @@ export const topicCategories: Record<string, CategorySet> = {
     restFirst: true,
     categoriesOnly: true,
   },
+  // CAD guides are mostly PCB projects drawn in KiCad, plus the cases and keyboards built around them, so it
+  // is split the way Hardware is. The first rule that matches the title wins.
+  CAD: {
+    rules: [
+      ['Keyboards and macropads', /\b(keyboards?|macropad|hackpad|qmk)\b/i],
+      ['CAD tools', /\b(onshape|freecad|tinkercad|fusion|decorative cad|in cad)\b/i],
+      ['3D printing', /\b(3d[- ]?print\w*|printers?|corexy|hinges?|keycaps?)\b/i],
+      ['Cases and enclosures', /\b(cases?|enclosures?|shell|holes|design tips)\b/i],
+      ['PCB design', /\b(pcbs?|kicad|schematics?|footprints?|routing|drc|devboard|flight controller|rp2040|usb hub|silkscreen|soldering|fabrication|tamagotchi|squeak|spotify|bluetooth)\b/i],
+    ],
+    order: ['PCB design', 'Cases and enclosures', 'Keyboards and macropads', '3D printing', 'CAD tools'],
+    rest: 'More CAD',
+    categoriesOnly: true,
+  },
 };
 
 export const setFor = (topic: string): CategorySet => topicCategories[topic] ?? softwareCategories;

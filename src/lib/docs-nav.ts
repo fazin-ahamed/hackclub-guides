@@ -39,8 +39,4 @@ export const docsNav: { label: string; items: { label: string; href: string }[] 
       { label: 'Versions, OpenAPI and licences', href: '/docs/api/versions/' },
     ],
   },
-  {
-    label: 'Finish',
-    items: [{ label: 'Back to the guides', href: '/' }],
-  },
 ];

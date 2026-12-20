@@ -49,7 +49,10 @@ const someTopics = topicNames.slice(0, 3).map((t) => t.toLowerCase());
 const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumbnail : undefined;
 // A guide with no picture gets a drawn one in its topic's colour (src/pages/covers/[slug].svg.ts).
 const coverSrc = isGuide ? coverOf(entry.id, cover) : undefined;
-const levelPips = { beginner: 0, intermediate: 1, advanced: 2 } as Record<string, number>;
+// Some guides' summary only repeats the title ("Making 3D Worlds in HTML" twice); a phone hides that line.
+const plain = (s?: string) => (s ?? '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const sameAsTitle = !!d.description && plain(d.description) === plain(d.title);
+const levelPips ={ beginner: 0, intermediate: 1, advanced: 2 } as Record<string, number>;
 type Stat = { icon: 'level' | 'clock' | 'code'; label: string; value: string; pips?: number };
 const stats: Stat[] = isGuide
   ? ([
@@ -80,7 +83,7 @@ const stats: Stat[] = isGuide
         ] as Crumb[]}
       />
       <h1 id="_top">{d.title}</h1>
-      {d.description && <p class="lede">{d.description}</p>}
+      {d.description && <p class:list={['lede', { same: sameAsTitle }]}>{d.description}</p>}
       <div class="byline guide-by" data-pagefind-ignore>
         <span class="faces">
           {authors.map((a) =>
@@ -181,7 +184,13 @@ const stats: Stat[] = isGuide
             <Icon name={statusIcon[program.status]} size={17} strokeWidth={2.2} />
             {statusText[program.status]}
           </li>
-          {program.guides > 0 && <li>{program.guides} {program.guides === 1 ? 'guide' : 'guides'}</li>}
+          {program.guides > 0 && (
+            <li>
+              <a class="count" href={`/?ysws=${encodeURIComponent(program.slug)}#all-guides`}>
+                {program.guides} {program.guides === 1 ? 'guide' : 'guides'}
+              </a>
+            </li>
+          )}
         </ul>
         {program.site && (
           <a class="edit" href={program.site}>
@@ -328,6 +337,9 @@ const stats: Stat[] = isGuide
      quiet finish flag; coming soon an hourglass. The guide count follows in the same plain line. */
   .program-head .facts li { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.95rem; font-weight: 600; color: var(--g-soft); }
   .program-head .facts li + li::before { content: '·'; margin: 0 0.15em 0 0.55em; color: var(--g-muted); }
+  /* The guide count opens the program's guides; it reads as plain text until hovered. */
+  .facts .count { color: inherit; text-decoration: none; }
+  .facts .count:hover { color: var(--g-red-text); text-decoration: underline; text-underline-offset: 0.2em; }
   .facts .status { color: var(--g-ink); font-weight: 700; }
   .facts .status :global(svg) { flex: none; width: 1.1rem; height: 1.1rem; }
   .facts .status.running :global(svg) { color: var(--hc-red); }
@@ -359,5 +371,17 @@ const stats: Stat[] = isGuide
     .stats .ic :global(svg) { width: 1.05rem; height: 1.05rem; }
     .stats .v { font-size: 0.92rem; }
     .go { margin-top: 1.1rem; padding-bottom: 1.25rem; }
+    /* A phone has no room for the card to rest on the picture: it sits just under it instead, and a guide
+       with no "last checked" line doesn't keep an empty gap for one. */
+    .stats { margin: 0.75rem 0 0; box-shadow: none; }
+    .go:empty { display: none; }
+    /* Some guides' one-line summary is just the title again; on a phone that line goes. */
+    .guide-head .lede.same { display: none; }
+    .guide-head h1#_top { font-size: clamp(2rem, 9vw, 2.5rem); }
+    .byline .edit.report { min-height: 2.75rem; }
+    /* Program page: the count of guides opens them, and the site button is thumb-sized */
+    .program-head .facts a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--g-red-text); text-decoration: underline; text-underline-offset: 0.2em; }
+    .program-head .edit { min-height: 2.75rem; box-sizing: border-box; }
+    .program-head .byline { flex-wrap: wrap; align-items: center; padding-block: 0.5rem; }
   }
 </style>

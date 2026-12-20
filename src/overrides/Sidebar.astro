@@ -52,7 +52,8 @@ const topicCounts = Object.fromEntries(
 
 <div class="panel-brand"><SiteTitle /></div>
 
-<div data-sidebar-list><Default /></div>
+<div data-sidebar-list data-docs={onDocs ? '' : undefined}><Default /></div>
+{onDocs && <a class="docs-back" href="/">Back to the guides</a>}
 
 <script is:inline type="application/json" id="sidebar-data" set:html={JSON.stringify({ topicCounts, langCounts })} />
 
@@ -67,7 +68,7 @@ const topicCounts = Object.fromEntries(
     // Compare without a trailing slash, since Astro serves /guides/x and /guides/x/ alike.
     const norm = (path: string) => path.replace(/(.)\/+(?=\?|$)/, '$1');
     const here = norm(location.pathname + location.search);
-    const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-sidebar-list] a[href]')];
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-sidebar-list] a[href]:not([data-grid])')];
     const match = (a: HTMLAnchorElement, path: string) => { const u = new URL(a.href); return u.origin === location.origin && norm(u.pathname + u.search) === path; };
     // Exact path + query first; otherwise fall back to the plain path (e.g. "All guides" for any other filter).
     // A filter on top of a sidebar filter ("Beginner guides" plus a topic) still lights up the most specific
@@ -96,6 +97,43 @@ const topicCounts = Object.fromEntries(
   };
   // A group's own name, without the grey topic tag beside a sub-group ("C++", not "C++ Hardware").
   const nameOf = (d: Element) => d.querySelector(':scope > summary .group-label > .large')?.textContent?.trim() ?? '';
+
+  // A small grid icon beside each topic and section, shown only while it is open. It opens that topic or
+  // section as a page of guide tiles on the home page, so the sidebar itself stays a menu.
+  const GRID = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>';
+  for (const group of document.querySelectorAll<HTMLDetailsElement>('[data-sidebar-list] details')) {
+    const chain = groupsAround(group);
+    // Only groups inside "Topics": the topic itself (second in the chain) or one section inside it (third).
+    if (chain.length < 2 || chain.length > 3 || nameOf(chain[0]) !== 'Topics') continue;
+    const topic = nameOf(chain[1]);
+    const section = chain.length === 3 ? nameOf(group) : '';
+    const summary = group.querySelector(':scope > summary');
+    if (!summary || summary.querySelector('[data-grid]')) continue;
+    const a = document.createElement('a');
+    a.dataset.grid = '';
+    a.className = 'grid-link';
+    a.href = `/?topic=${encodeURIComponent(topic)}${section ? `&section=${encodeURIComponent(section)}` : ''}#guides`;
+    const name = section || topic;
+    a.title = `See all ${name} guides as tiles`;
+    a.setAttribute('aria-label', a.title);
+    a.innerHTML = GRID;
+    summary.querySelector('.group-label')?.after(a);
+  }
+
+  // In the phone menu, opening a topic folds the one that was open, so the menu stays one screen or so long
+  // instead of growing with every topic you look in. Wider screens keep as many open as you like.
+  const phoneMenu = matchMedia('(max-width: 49.99rem)');
+  document.querySelector('[data-sidebar-list]')?.addEventListener('toggle', (e) => {
+    const opened = e.target as HTMLDetailsElement;
+    if (!phoneMenu.matches || !(opened instanceof HTMLDetailsElement) || !opened.open) return;
+    const chain = groupsAround(opened);
+    // Only topics (and sections inside one), never the top sections such as "Topics" itself.
+    if (chain.length < 2) return;
+    const list = opened.parentElement?.parentElement;
+    list?.querySelectorAll<HTMLDetailsElement>(':scope > li > details[open]').forEach((d) => {
+      if (d !== opened) d.open = false;
+    });
+  }, true);
 
   // Keep each list short: the first few guides, the page you're on, and a link to the rest. Only a list of
   // guides is shortened: a list of categories inside a topic shows in full, so its link never hides anything.
@@ -140,7 +178,22 @@ const topicCounts = Object.fromEntries(
   }
   /* "Show all" under each topic: quieter than a guide, with an arrow that moves on hover */
   [data-sidebar-list] :global(li.show-all a) { display: flex; align-items: center; gap: 0.35rem; padding-inline: var(--nav-pad, 0.625rem); font-size: 0.8125rem; font-weight: 700; color: var(--g-red-text, var(--hc-red)); text-decoration: none; }
-  [data-sidebar-list] :global(li.show-all a::after) { content: '\2192'; transition: translate var(--m-base, 200ms) var(--m-ease, ease); }
+  /* The arrow is decoration: the empty text after the slash keeps screen readers from reading it out. */
+  [data-sidebar-list] :global(li.show-all a::after) { content: '\2192' / ''; transition: translate var(--m-base, 200ms) var(--m-ease, ease); }
   [data-sidebar-list] :global(li.show-all a:hover) { background: var(--g-fill); }
   [data-sidebar-list] :global(li.show-all a:hover::after) { translate: 3px 0; }
+  /* The grid icon: small and quiet, beside the name, and only there while its group is open. */
+  [data-sidebar-list] :global(a.grid-link) { display: inline-grid; place-items: center; flex: none; box-sizing: border-box; width: 1.6rem; height: 1.6rem; min-height: 0; padding: 0; line-height: 0; margin-inline: 0.15rem auto; border-radius: 0.45rem; color: var(--g-muted); transition: color 0.12s ease, background-color 0.12s ease, scale var(--m-base, 200ms) var(--m-spring, ease), box-shadow 0.15s ease; }
+  [data-sidebar-list] :global(a.grid-link:hover) { color: #fff; background: var(--hc-red); scale: 1.12; box-shadow: 0 3px 8px rgb(236 55 80 / 0.35); }
+  [data-sidebar-list] :global(a.grid-link:active) { scale: 0.95; }
+  @media (prefers-reduced-motion: reduce) { [data-sidebar-list] :global(a.grid-link:hover) { scale: none; } }
+  [data-sidebar-list] :global(a.grid-link:focus-visible) { outline: 2px solid var(--hc-red); outline-offset: 1px; }
+  [data-sidebar-list] :global(details:not([open]) > summary > a.grid-link) { display: none; }
+  /* In the phone menu the icon is a 44px target with room on both sides, so a thumb meant for the row's
+     toggle doesn't open the tiles instead. The icon itself stays small. */
+  @media (max-width: 49.99rem) {
+    [data-sidebar-list] :global(a.grid-link) { width: 2.75rem; height: 2.75rem; margin-block: -0.5rem; margin-inline: 0.5rem auto; border-radius: 0.7rem; background: var(--g-fill); }
+    [data-sidebar-list] :global(a.grid-link:active) { background: var(--hc-red); color: #fff; }
+    [data-sidebar-list] :global(li.show-all a) { min-height: 2.75rem; font-size: 0.9375rem; }
+  }
 </style>

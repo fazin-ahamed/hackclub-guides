@@ -408,6 +408,23 @@ const data = {
     .foot { display: none; }
     .scroll { max-height: calc(100dvh - 6rem); }
     [data-state='open'] .scrim { background: color-mix(in srgb, #000 35%, transparent); }
+    /* Thumb-sized: the search button, the close button, each result, each topic and the "See all" link.
+       The box's text is 16px, so iOS doesn't zoom the page when it gets focus. */
+    .find, .shell { width: 2.75rem; }
+    .find, .bar { height: 2.75rem; }
+    [data-state='open'] .bar { height: 3.25rem; }
+    input { font-size: 16px; }
+    .close { width: 2.75rem; height: 2.75rem; }
+    .find, .opener, .close, .scroll :global(a) { -webkit-tap-highlight-color: transparent; }
+    .find:not([data-state='open']) .shell:active { background: var(--g-fill); scale: 0.94; }
+    /* Closed, the whole circle is the button, not just the icon in it */
+    .find:not([data-state='open']) .opener { width: 2.75rem; height: 2.75rem; }
+    .scroll :global(a.row) { min-height: 2.75rem; }
+    .scroll :global(a.row:active) { background: var(--g-fill); }
+    .scroll :global(a.more) { display: flex; align-items: center; min-height: 2.75rem; margin-block: 0; }
+    .scroll :global(a.chip) { min-height: 2.75rem; padding-inline: 0.9rem; font-size: 0.875rem; }
+    .scroll :global(.chips) { gap: 0.5rem; }
+    .scroll :global(a.chip:active) { background: color-mix(in srgb, var(--c) 14%, transparent); }
   }
   @keyframes f-fade { from { opacity: 0; } }
 
