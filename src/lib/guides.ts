@@ -1,4 +1,8 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { redirectedGuides } from './redirects.mjs';
+
+// A guide whose address redirects to another page (src/lib/redirects.mjs) is not listed anywhere.
+const listed = (d: { id: string }) => d.id.startsWith('guides/') && !redirectedGuides.has(d.id);
 import { GITHUB_SECTION, languageName, sectionIndex, topicSections } from './sections';
 
 export type Program = {
@@ -42,7 +46,7 @@ export function toProgram(d: CollectionEntry<'docs'>, guides = 0): Program {
 
 export async function getPrograms(): Promise<Program[]> {
   const docs = await getCollection('docs');
-  const count = (slug: string) => docs.filter((d) => d.id.startsWith('guides/') && d.data.ysws === slug).length;
+  const count = (slug: string) => docs.filter((d) => listed(d) && d.data.ysws === slug).length;
   return docs
     .filter((d) => d.id.startsWith('ysws/'))
     .map((d) => toProgram(d, count(d.id.replace('ysws/', ''))))
@@ -131,7 +135,7 @@ export async function getGuides(): Promise<GuideCard[]> {
   const programs = new Map(
     docs.filter((d) => d.id.startsWith('ysws/')).map((d) => [d.id.replace('ysws/', ''), toProgram(d)]),
   );
-  const guides = docs.filter((d) => d.id.startsWith('guides/'));
+  const guides = docs.filter(listed);
 
   // Rules every guide must follow. Breaking one fails the build with a list of what to fix.
   const problems: string[] = [];
@@ -207,7 +211,7 @@ export type SectionList = { kind: 'language' | 'category'; items: { label: strin
 
 /** Each split topic's sections in sidebar order, with how many guides each has, for the home page's section filter. */
 export async function getSections(): Promise<Record<string, SectionList>> {
-  const docs = (await getCollection('docs')).filter((d) => d.id.startsWith('guides/'));
+  const docs = (await getCollection('docs')).filter(listed);
   const { topics, github } = topicSections(docs.map(sectionPage));
   const out: Record<string, SectionList> = {};
   for (const t of topics) {
