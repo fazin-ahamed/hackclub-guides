@@ -7,7 +7,7 @@
 import Default from '@astrojs/starlight/components/Sidebar.astro';
 import SiteTitle from './SiteTitle.astro';
 import type { StarlightRouteData } from '@astrojs/starlight/route-data';
-import { getGuides } from '../lib/guides';
+import { getGuides, getSections } from '../lib/guides';
 import { docsNav } from '../lib/docs-nav';
 
 // The docs for guides (src/content/docs/docs/) get their own sidebar, so the guide library's sidebar stays about guides.
@@ -38,14 +38,13 @@ if (onDocs) {
 
 // How many guides each topic has: the same count the home page's topic tabs show.
 const guides = await getGuides();
-const langCounts: Record<string, Record<string, number>> = {};
-for (const g of guides) {
-  if (!g.language) continue;
-  for (const t of g.topics) {
-    const byLang = (langCounts[t] ??= {});
-    byLang[g.language] = (byLang[g.language] ?? 0) + 1;
-  }
-}
+// A language section's count is the one the home page's section pill shows (src/lib/sections.ts).
+const sections = await getSections();
+const langCounts: Record<string, Record<string, number>> = Object.fromEntries(
+  Object.entries(sections)
+    .filter(([, s]) => s.kind === 'language')
+    .map(([t, s]) => [t, Object.fromEntries(s.items.map((i) => [i.label, i.count]))]),
+);
 const topicCounts = Object.fromEntries(
   [...new Set(guides.flatMap((g) => g.topics))].map((t) => [t, guides.filter((g) => g.topics.includes(t)).length]),
 );
@@ -125,7 +124,7 @@ const topicCounts = Object.fromEntries(
     const a = document.createElement('a');
     // The number the home page shows for the same link, so the two always agree.
     const count = language ? (langCounts[topic]?.[language] ?? items.length) : (topicCounts[topic] ?? items.length);
-    a.href = language ? `/?topic=${encodeURIComponent(topic)}&lang=${encodeURIComponent(language)}#guides` : `/?topic=${encodeURIComponent(topic)}#guides`;
+    a.href = language ? `/?topic=${encodeURIComponent(topic)}&section=${encodeURIComponent(language)}#guides` : `/?topic=${encodeURIComponent(topic)}#guides`;
     a.textContent = language ? `Show all ${count} ${language} guides` : `Show all ${count} ${topic} guides`;
     more.append(a);
     group.querySelector(':scope > ul')!.append(more);

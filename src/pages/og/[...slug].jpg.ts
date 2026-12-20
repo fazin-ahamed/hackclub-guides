@@ -8,7 +8,13 @@ export const getStaticPaths: GetStaticPaths = async () => {
   const docs = await getCollection('docs');
   return docs.map((d) => ({
     params: { slug: ogSlug(d.id) },
-    props: { id: d.id, title: d.data.title, topic: d.id.startsWith('guides/') ? (d.data.topics?.[0] ?? '') : '', label: ogLabel(d.id, d.data.topics) },
+    props: {
+      id: d.id,
+      title: d.data.title,
+      topic: d.id.startsWith('guides/') ? (d.data.topics?.[0] ?? '') : '',
+      label: ogLabel(d.id, d.data.topics),
+      thumbnail: d.id.startsWith('guides/') ? d.data.thumbnail : undefined,
+    },
   }));
 };
 

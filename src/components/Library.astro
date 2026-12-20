@@ -2,12 +2,14 @@
 // Server side: load every guide, then hand the list to the Svelte filter island.
 // On the home page it also passes the YSWS programs, for their cards.
 import GuideLibrary from './GuideLibrary.svelte';
-import { getGuides, getPrograms } from '../lib/guides';
+import { getGuides, getPrograms, getSections } from '../lib/guides';
 
 const { ysws = '' } = Astro.props;
 const all = await getGuides();
 const guides = ysws ? all.filter((g) => g.ysws === ysws) : all;
 const programs = ysws ? [] : await getPrograms();
+// The sidebar's sections for each big topic, shown as a row of pills once a topic is picked.
+const topicSections = ysws ? {} : await getSections();
 ---
 
-<GuideLibrary client:load guides={guides} fixedYsws={ysws} programs={programs} base="/" />
+<GuideLibrary client:load guides={guides} fixedYsws={ysws} programs={programs} topicSections={topicSections} base="/" />

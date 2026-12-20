@@ -1,4 +1,5 @@
-<!-- Thanks for helping! Say what you changed, then tick the boxes. Not adding a program or editing an old guide? Delete those boxes. -->
+<!-- Thanks for helping! Say what you changed, then tick the boxes. Not adding a program or editing an old guide? Delete those boxes.
+Updating a guide that's already here? Use the update template instead: add ?template=update-guide.md to this page's address, or see https://guides.dino.icu/docs/write/update/ -->
 
 ## What this changes
 

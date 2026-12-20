@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { categoryOf } from './categories';
+import { GITHUB_SECTION, languageName, sectionIndex, topicSections } from './sections';
 
 export type Program = {
   slug: string;
@@ -65,8 +65,10 @@ export type GuideCard = {
   yswsName?: string;
   program?: Pick<Program, 'slug' | 'name' | 'icon' | 'logo' | 'color'>;
   topics: string[];
-  // The category of this guide inside each of its topics (the sidebar sections), for the home page filter.
-  categories: Record<string, string>;
+  // Where the sidebar files the guide (src/lib/sections.ts): its main topic, and the section inside it,
+  // like "Python" under Terminal or "PCB design" under Hardware. A guide in a small, unsplit topic has no section.
+  sectionTopic: string;
+  section?: string;
   languages: string[];
   // The one language the sidebar and the Language filter file a guide under: the first that is not HTML or CSS.
   language: string;
@@ -104,13 +106,6 @@ export function toMinutes(time?: string) {
   return Number.isNaN(n) ? 9999 : n * 60; // a bare number means hours
 }
 
-// Common spellings of one language are one language: "js" and "javascript" are JavaScript, for the filter and the sidebar.
-const languageName = (l: string) => {
-  const t = l.trim();
-  if (/^(js|javascript)$/i.test(t)) return 'JavaScript';
-  if (/^(ts|typescript)$/i.test(t)) return 'TypeScript';
-  return t;
-};
 // Most web guides list HTML and CSS first, so the main language is the first one that is neither.
 const primaryLanguage = (langs: string[]) => langs.find((l) => !/^(html|css)$/i.test(l)) ?? (langs.length ? 'HTML & CSS' : '');
 const isWebUrl = (u?: string) => !!u && /^https?:\/\//.test(u);
@@ -119,9 +114,17 @@ const isPicture = (u?: string) => isWebUrl(u) || (!!u && /^\/[^/]/.test(u));
 
 const badgeOf = (p?: Program) => (p ? { slug: p.slug, name: p.name, icon: p.icon, logo: p.logo, color: p.color } : undefined);
 
-/** Each topic a guide is in, with the category it falls under there (topics with no matching rule are left out). */
-const categoriesOf = (topics: string[], title: string, description: string): Record<string, string> =>
-  Object.fromEntries(topics.flatMap((t) => { const c = categoryOf(t, title, description); return c ? [[t, c]] : []; }));
+// The same fields the sidebar reads, so src/lib/sections.ts files every guide in the same place for both.
+type Doc = CollectionEntry<'docs'>;
+const sectionPage = (d: Doc) => ({
+  slug: d.id,
+  title: d.data.title,
+  description: d.data.description,
+  topic: d.data.topics[0] ?? 'More',
+  languages: d.data.languages,
+  level: d.data.difficulty,
+  type: d.data.type,
+});
 
 export async function getGuides(): Promise<GuideCard[]> {
   const docs = await getCollection('docs');
@@ -167,6 +170,7 @@ export async function getGuides(): Promise<GuideCard[]> {
   const tidyTopic = tidier();
   const tidyLanguage = tidier();
 
+  const where = sectionIndex(guides.map(sectionPage));
   return guides
     .map((d) => ({
       slug: d.id,
@@ -178,7 +182,8 @@ export async function getGuides(): Promise<GuideCard[]> {
       yswsName: d.data.ysws ? programs.get(d.data.ysws)?.name ?? d.data.ysws : undefined,
       program: badgeOf(programs.get(d.data.ysws ?? '')),
       topics: tidyTopic(d.data.topics),
-      categories: categoriesOf(tidyTopic(d.data.topics), d.data.title, d.data.description ?? ''),
+      sectionTopic: where.get(d.id)?.topic ?? tidyTopic(d.data.topics)[0] ?? '',
+      section: where.get(d.id)?.section,
       languages: tidyLanguage(d.data.languages.map(languageName)),
       language: primaryLanguage(tidyLanguage(d.data.languages.map(languageName))),
       tags: [...new Set(d.data.tags.map((t) => t.trim()).filter(Boolean))],
@@ -197,6 +202,23 @@ export async function getGuides(): Promise<GuideCard[]> {
 }
 
 const levelRank = { beginner: 0, intermediate: 1, advanced: 2 } as const;
+
+export type SectionList = { kind: 'language' | 'category'; items: { label: string; count: number }[] };
+
+/** Each split topic's sections in sidebar order, with how many guides each has, for the home page's section filter. */
+export async function getSections(): Promise<Record<string, SectionList>> {
+  const docs = (await getCollection('docs')).filter((d) => d.id.startsWith('guides/'));
+  const { topics, github } = topicSections(docs.map(sectionPage));
+  const out: Record<string, SectionList> = {};
+  for (const t of topics) {
+    const items = t.sections.map((s) => ({ label: s.label, count: s.pages.length }));
+    // Git and GitHub guides have their own sidebar group; on the home page they are a section of their topic.
+    const gh = github.filter((g) => g.topic === t.topic).length;
+    if (gh) items.push({ label: GITHUB_SECTION, count: gh });
+    if (items.length > 1 && t.kind !== 'flat') out[t.topic] = { kind: t.kind, items };
+  }
+  return out;
+}
 
 // Up to three guides to try after this one. The guide's own `next` list comes first; the rest are
 // picked from guides that share its topic or program, the same level or one step harder first.
