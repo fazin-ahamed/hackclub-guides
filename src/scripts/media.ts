@@ -357,7 +357,10 @@ function setUpModels(root: HTMLElement) {
 // KiCanvas (https://kicanvas.org) is a third-party script, so it loads only when the button is pressed. It reads
 // the file from its address, so a file on another site has to allow that (raw GitHub files do).
 let kicanvas: Promise<void> | undefined;
+const KICANVAS_SCRIPT = 'https://kicanvas.org/kicanvas/kicanvas.js';
 function loadKicanvas(script: string) {
+  // The only script this ever loads is KiCanvas itself, whatever the page's markup says.
+  if (script !== KICANVAS_SCRIPT) return Promise.reject(new Error('Unexpected viewer address'));
   kicanvas ??= new Promise<void>((resolve, reject) => {
     const el = document.createElement('script');
     el.type = 'module';
