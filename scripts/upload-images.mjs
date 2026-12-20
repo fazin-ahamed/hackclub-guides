@@ -13,7 +13,11 @@
 // What it does:
 //   1. Scans src/content/**/*.md(x) for images: ![alt](path), <img src="path">, and `thumbnail:` in frontmatter.
 //   2. Local images (relative to the guide file) are uploaded in batches of up to 40 (POST /api/v4/uploads).
-//   3. With --remote, external images (and old cdn.hackclub.com/rescue?url=... links) are copied with
+//   3. Pictures dragged into a GitHub issue or pull request (github.com/user-attachments/assets/...,
+//      github.com/<owner>/<repo>/assets/... and user-images.githubusercontent.com links) are always moved,
+//      with or without --remote: the script downloads each one from GitHub and uploads it like a local file.
+//      So a contributor can paste the link GitHub gives them, and after merge it ends up on the CDN.
+//   3b. With --remote, external images (and old cdn.hackclub.com/rescue?url=... links) are copied with
 //      POST /api/v4/upload_from_url.
 //   4. Each reference is rewritten to the returned https://cdn.hackclub.com/<id>/<filename> URL.
 //   5. .cdn-manifest.json maps a file's sha256 (or a source URL) to its CDN URL, so nothing is uploaded twice.
@@ -41,6 +45,11 @@ const KEY = process.env.CDN_API_KEY;
 const auth = { Authorization: `Bearer ${KEY}` };
 const isCdn = (u) => /^https:\/\/cdn\.hackclub\.com\/(?!rescue)/.test(u);
 const isRemote = (u) => /^https?:\/\//.test(u);
+// A picture someone dragged into a GitHub issue or pull request. GitHub hosts it, and the link answers
+// with a redirect to a short-lived signed address, so we download it ourselves instead of asking the CDN to.
+const isAttachment = (u) =>
+  /^https:\/\/(github\.com\/(user-attachments\/assets|[\w.-]+\/[\w.-]+\/assets)\/|user-images\.githubusercontent\.com\/)/i.test(u);
+const EXT_FOR_TYPE = { "image/png": "png", "image/jpeg": "jpg", "image/gif": "gif", "image/webp": "webp", "image/avif": "avif", "image/svg+xml": "svg" };
 
 async function walk(dir) {
   const out = [];
@@ -104,12 +113,16 @@ const files = await walk(CONTENT_DIR);
 // Collect work
 const local = new Map(); // abs path -> { hash, name, refs: [{file, raw, url}] }
 const remote = new Map(); // url -> refs
+const attached = new Map(); // GitHub attachment url -> refs
 for (const file of files) {
   const text = await readFile(file, "utf8");
   for (const ref of findImages(text)) {
     const u = ref.url;
     if (isCdn(u)) continue;
-    if (isRemote(u)) {
+    if (isAttachment(u)) {
+      if (!attached.has(u)) attached.set(u, []);
+      attached.get(u).push({ file, ...ref });
+    } else if (isRemote(u)) {
       if (!REMOTE && !u.includes("cdn.hackclub.com/rescue")) continue;
       if (!remote.has(u)) remote.set(u, []);
       remote.get(u).push({ file, ...ref });
@@ -130,16 +143,19 @@ for (const file of files) {
   }
 }
 
-console.log(`${files.length} guide files, ${local.size} local images, ${remote.size} external images to move`);
+console.log(`${files.length} guide files, ${local.size} local images, ${attached.size} GitHub attachments, ${remote.size} external images to move`);
 
 if (DRY) {
   for (const [abs, info] of local)
     console.log(`  local  ${path.relative(ROOT, abs)} (${info.size} B)${manifest[info.hash] ? " already on CDN" : ""}`);
+  for (const u of attached.keys()) console.log(`  github ${u}${manifest[u] ? " already on CDN" : manifest[`gone:${u}`] ? " gone" : ""}`);
   for (const u of remote.keys()) console.log(`  remote ${u}${manifest[u] ? " already on CDN" : ""}`);
   process.exit(0);
 }
 
-const pending = [...local.values()].filter((i) => !manifest[i.hash]).length + [...remote.keys()].filter((u) => !manifest[u] && !manifest[`gone:${u}`]).length;
+const pending = [...local.values()].filter((i) => !manifest[i.hash]).length
+  + [...attached.keys()].filter((u) => !manifest[u] && !manifest[`gone:${u}`]).length
+  + [...remote.keys()].filter((u) => !manifest[u] && !manifest[`gone:${u}`]).length;
 if (!KEY) {
   if (!pending) { console.log("Nothing new to upload."); }
   else {
@@ -159,11 +175,46 @@ if (me.status === 200) {
   process.exit(1);
 }
 
-// Upload local images in batches of 40
-const urlFor = new Map(); // abs path or remote url -> cdn url
+const failures = [];
+const gone = [];     // source answered 404/410 (or, for GitHub attachments, 404)
+
+// Download GitHub attachments, so they go up with the local files below. Each one is keyed by its link,
+// and named after the id in the link plus the extension its content type says.
+for (const [u, refs] of attached) {
+  if (manifest[u] || manifest[`gone:${u}`]) {
+    if (manifest[`gone:${u}`]) gone.push(u);
+    local.set(u, { hash: null, src: u, name: "", refs });
+    continue;
+  }
+  let res;
+  try { res = await fetch(u, { redirect: "follow", signal: AbortSignal.timeout(60_000) }); }
+  catch (e) { failures.push(`${u}: download failed (${e.message}), the next run tries again`); continue; }
+  if (res.status === 404 || res.status === 410) {
+    manifest[`gone:${u}`] = new Date().toISOString().slice(0, 10);
+    gone.push(u);
+    console.warn(`  gone on GitHub: ${u}`);
+    continue;
+  }
+  const type = (res.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
+  if (!res.ok || !EXT_FOR_TYPE[type]) {
+    // A video or a file that isn't a picture stays where it is; GitHub keeps serving it.
+    console.warn(`  left on GitHub (${res.status} ${type || "no type"}): ${u}`);
+    continue;
+  }
+  const buf = Buffer.from(await res.arrayBuffer());
+  const id = u.split(/[?#]/)[0].split("/").filter(Boolean).pop().replace(/\.[a-z0-9]+$/i, "");
+  const hash = createHash("sha256").update(buf).digest("hex");
+  local.set(u, { hash, src: u, buf, name: `${id}.${EXT_FOR_TYPE[type]}`, size: buf.length, refs });
+  console.log(`  downloaded ${u} (${type}, ${buf.length} B)`);
+}
+
+// Upload local images (and the downloaded attachments) in batches of 40
+const urlFor = new Map(); // abs path, attachment url or remote url -> cdn url
 const todo = [];
 for (const [abs, info] of local) {
-  if (manifest[info.hash]) urlFor.set(abs, manifest[info.hash]);
+  if (info.src && manifest[info.src]) urlFor.set(abs, manifest[info.src]);
+  else if (info.src && !info.hash) continue; // gone
+  else if (manifest[info.hash]) { urlFor.set(abs, manifest[info.hash]); if (info.src) manifest[info.src] = manifest[info.hash]; }
   else todo.push([abs, info]);
 }
 // The CDN answers with file names, so two files with the same name never share a batch:
@@ -174,7 +225,6 @@ for (const item of todo) {
   if (!b) batches.push((b = []));
   b.push(item);
 }
-const failures = [];
 // If the CDN refuses (quota full) or the network drops, stop calling it but keep going below,
 // so links and the manifest are still saved for everything that did upload.
 let stopped = null;
@@ -185,7 +235,7 @@ const call = async (...a) => {
 for (const [n, chunk] of batches.entries()) {
   if (stopped) break;
   const form = new FormData();
-  for (const [abs, info] of chunk) form.append("files[]", new Blob([await readFile(abs)]), info.name);
+  for (const [abs, info] of chunk) form.append("files[]", new Blob([info.buf ?? await readFile(abs)]), info.name);
   const res = await call("POST", "/uploads", form);
   if (!res) break;
   const { status, data } = res;
@@ -198,7 +248,11 @@ for (const [n, chunk] of batches.entries()) {
   for (const name of [...byName.keys()]) if (byName.get(name).length > 1) byName.delete(name);
   for (const [abs, info] of chunk) {
     const up = byName.get(info.name)?.[0];
-    if (up) { urlFor.set(abs, up.url); manifest[info.hash] = up.url; console.log(`  uploaded ${info.name} -> ${up.url}`); }
+    if (up) {
+      urlFor.set(abs, up.url); manifest[info.hash] = up.url;
+      if (info.src) manifest[info.src] = up.url;
+      console.log(`  uploaded ${info.name} -> ${up.url}`);
+    }
   }
   for (const f of data.failed ?? []) failures.push(`${f.filename}: ${f.reason}`);
   if (status !== 201 && !(data.uploads ?? []).length) failures.push(`batch ${n + 1}: status ${status} ${data.message ?? ""}`);
@@ -217,7 +271,6 @@ const MAX_GAP = 60_000;
 const MAX_TRIES = Number(process.env.CDN_MAX_TRIES ?? 6);
 const BUDGET_MS = Number(process.env.CDN_TIME_BUDGET_MIN ?? 40) * 60_000; // stop starting new work after this
 const started = Date.now();
-const gone = [];     // source answered 404/410
 const deferred = []; // still rate-limited when the tries or the time ran out; the next run picks them up
 
 const hostOf = (u) => { try { return new URL(u).host; } catch { return "?"; } };
@@ -337,7 +390,7 @@ await writeFile(MANIFEST, JSON.stringify(manifest, null, 2) + "\n");
 const PUBLIC_DIR = path.join(ROOT, "public") + path.sep;
 if (!KEEP_LOCAL)
   for (const abs of local.keys())
-    if (urlFor.has(abs) && !abs.startsWith(PUBLIC_DIR)) await unlink(abs).catch(() => {});
+    if (urlFor.has(abs) && !isAttachment(abs) && !abs.startsWith(PUBLIC_DIR)) await unlink(abs).catch(() => {});
 
 // A short report for the GitHub Actions run page (and the log).
 const report = [

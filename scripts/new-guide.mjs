@@ -443,7 +443,9 @@ ${
     ? `  1. Check the link and the description in that file. The card on the site opens the link.`
     : `  1. Write your guide in that file. Each section has a note saying what goes in it;
      delete the notes and any section you don't need.
-  2. Put pictures next to the file and add them like ![what the picture shows](./picture.png).`
+  2. Put pictures next to the file and add them like ![what the picture shows](./picture.png),
+     or drag them into your pull request and paste the link GitHub gives you.
+     After merge, both move to the Hack Club CDN by themselves.`
 }
   ${isLink ? 2 : 3}. Run npm run dev and open http://localhost:4321/guides/${slug}/ to see it.
   ${isLink ? 3 : 4}. Open a pull request and tick its checklist. The build checks the front matter again.

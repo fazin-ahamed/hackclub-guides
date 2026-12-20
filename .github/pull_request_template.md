@@ -5,6 +5,18 @@ Updating a guide that's already here? Use the update template instead: add ?temp
 
 <!-- One or two lines: the guide you added or changed, and why. -->
 
+## Pictures
+
+<!--
+Adding pictures? Either way works, and both move to the Hack Club CDN by themselves after merge:
+- In your browser: drag the picture into this box. GitHub uploads it and writes a line like
+  ![image](https://github.com/user-attachments/assets/...) here. Copy that line into the guide where the picture goes,
+  and put what it shows inside the [ ]. Leave it here too, so reviewers can see it.
+- On your computer: put the picture next to the guide, like src/content/docs/guides/<guide>/board.png,
+  and link it as ![what it shows](./<guide>/board.png).
+Keep each picture under 8 MB. No pictures? Delete this section.
+-->
+
 ## Checklist
 
 - [ ] The guide renders with `npm run dev` (open it at `http://localhost:4321/guides/<file-name>/`)
