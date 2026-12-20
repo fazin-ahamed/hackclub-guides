@@ -783,6 +783,10 @@ a.show-more { color: var(--hc-red); font-weight: 600; }
   /* The menu button in the header, at thumb size, giving a little when pressed */
   :root { --sl-menu-button-size: 2.75rem; }
   .sl-menu-button { -webkit-tap-highlight-color: transparent; transition: scale var(--m-base, 200ms) var(--m-spring, ease); }
+  /* Starlight pads the button by 0.5rem for a 1rem icon in a 2rem circle. At 2.75rem that left the icon
+     in the top-left corner, so centre it in the circle and size it to match the search button's icon. */
+  .sl-menu-button { display: grid; place-items: center; padding: 0; box-sizing: border-box; }
+  .sl-menu-button svg { width: 1.25rem; height: 1.25rem; }
   .sl-menu-button:active { scale: 0.92; }
 }
 
