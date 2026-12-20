@@ -150,6 +150,8 @@ header.header .right-group { gap: 0.25rem; align-items: center; }
 :root:has(.hero) .content-panel + .content-panel { border-top: 0; }
 :root:not([data-has-sidebar]) .content-panel + .content-panel,
 :root:has(.hero) .content-panel + .content-panel { padding-top: 0; }
+/* A plain page (the docs, a program page) has only a title above its text, so the divider Starlight draws between them is just a stray line. A guide keeps it under its cover and info card. */
+.content-panel:not(:has(.guide-head, .hero)) + .content-panel { border-top: 0; }
 
 /* Sidebar
    Three kinds of row, told apart by type rather than by boxes:
@@ -168,8 +170,8 @@ nav.sidebar {
   --nav-topic: 0.925rem; /* topics */
 }
 @media (max-width: 49.99rem) {
-  /* The phone menu: bigger text and taller rows for thumbs */
-  nav.sidebar { --nav-row: 2.5rem; --nav-text: 1rem; --nav-topic: 1.0625rem; --nav-step: 1rem; }
+  /* The phone menu: bigger text and taller rows for thumbs (44px, the size a fingertip needs) */
+  nav.sidebar { --nav-row: 2.75rem; --nav-text: 1rem; --nav-topic: 1.0625rem; --nav-step: 1rem; }
 }
 .sidebar-pane { background: var(--g-canvas); scrollbar-width: thin; scrollbar-color: var(--g-rule-strong) transparent; }
 /* The "Docs for guides" button at the foot of the sidebar: a red outline pill, opening the docs' own sidebar. */
@@ -179,6 +181,12 @@ nav.sidebar ul a.docs-button {
   color: var(--hc-red); font-weight: 600; text-decoration: none;
 }
 nav.sidebar ul a.docs-button:hover { background: var(--hc-red); color: var(--g-canvas); }
+/* "Back to the guides" at the foot of the docs sidebar: the same red outline pill, in place of a group of one link. */
+nav.sidebar a.docs-back {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; margin: 1.5rem 0 0; padding: 0.6rem 1rem;
+  border: 1.5px solid var(--hc-red); border-radius: var(--hc-radius-pill); color: var(--hc-red); font-weight: 600; text-decoration: none;
+}
+nav.sidebar a.docs-back:hover { background: var(--hc-red); color: var(--g-canvas); }
 /* A slim rounded thumb with no arrows, instead of the system's grey bar with its arrow at the top. */
 .sidebar-pane::-webkit-scrollbar { width: 8px; }
 .sidebar-pane::-webkit-scrollbar-track { background: transparent; }
@@ -299,14 +307,16 @@ nav.sidebar ul ul li { border-inline-start: 0; margin-inline-start: 0; padding-i
 /* A section's own list (the topics, the programs) sits flush under its heading, with no line. */
 nav.sidebar ul.top-level > li > details > ul { margin: 0.125rem 0 0; padding: 0; }
 /* Every list inside a group steps in by one --nav-step... */
-nav.sidebar ul ul ul {
+nav.sidebar ul ul ul,
+nav.sidebar [data-docs] ul.top-level > li > details > ul {
   position: relative;
   margin: 0.125rem 0 0.25rem;
   padding: 0 0 0 var(--nav-step);
 }
 /* ...with a guide line right under the first letter of its parent's name, from just below the parent's row
    to the middle of its own last row, so it never trails past the last child. */
-nav.sidebar ul ul ul::before {
+nav.sidebar ul ul ul::before,
+nav.sidebar [data-docs] ul.top-level > li > details > ul::before {
   content: '';
   position: absolute;
   inset-inline-start: calc(var(--nav-pad) - 0.5px);
@@ -319,8 +329,10 @@ nav.sidebar ul ul ul::before {
 /* The branch that leads to the page you're on is drawn a little stronger, so you can trace where you are. */
 nav.sidebar details:has(a[aria-current='page']) > ul::before { background: var(--g-guide-strong); }
 /* The page you're on gets a short red mark on its line. */
-nav.sidebar ul ul ul > li:has(> a[aria-current='page']) { position: relative; }
-nav.sidebar ul ul ul > li:has(> a[aria-current='page'])::before {
+nav.sidebar ul ul ul > li:has(> a[aria-current='page']),
+nav.sidebar [data-docs] ul.top-level > li > details > ul > li:has(> a[aria-current='page']) { position: relative; }
+nav.sidebar ul ul ul > li:has(> a[aria-current='page'])::before,
+nav.sidebar [data-docs] ul.top-level > li > details > ul > li:has(> a[aria-current='page'])::before {
   content: '';
   position: absolute;
   inset-inline-start: calc(var(--nav-pad) - var(--nav-step) - 1px);
@@ -482,17 +494,16 @@ footer .meta a[href*='/edit/'] > svg { --ki: url('/icons/kubai/pencil.svg'); }
 }
 .sl-markdown-content .jam-comment > :first-child { margin-top: 0; }
 .sl-markdown-content .jam-comment-by { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--g-muted); }
-/* Folded hints and answers: a quiet box you open when you're stuck. Not the library's filter groups
-   (src/components/Facet.svelte), which sit in a .not-content block and style themselves. */
-.sl-markdown-content details:not(nav details, .not-content details) {
+/* Folded hints and answers: a quiet box you open when you're stuck */
+.sl-markdown-content details:not(nav details) {
   margin-block: 1.25rem; padding: 0.15rem 1rem; border-radius: 0.85rem; border: 1.5px solid var(--g-rule-strong);
   background: var(--sl-color-bg);
 }
-.sl-markdown-content details:not(nav details, .not-content details) > summary {
+.sl-markdown-content details:not(nav details) > summary {
   cursor: pointer; padding-block: 0.6rem; font-weight: 700; color: var(--g-ink); list-style-position: inside;
 }
-.sl-markdown-content details:not(nav details, .not-content details)[open] { border-color: color-mix(in srgb, var(--hc-red) 40%, var(--g-rule-strong)); padding-bottom: 0.75rem; }
-.sl-markdown-content details:not(nav details, .not-content details) > summary:hover { color: var(--g-red-text); }
+.sl-markdown-content details:not(nav details)[open] { border-color: color-mix(in srgb, var(--hc-red) 40%, var(--g-rule-strong)); padding-bottom: 0.75rem; }
+.sl-markdown-content details:not(nav details) > summary:hover { color: var(--g-red-text); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
@@ -534,6 +545,19 @@ footer .meta a[href*='/edit/'] > svg { --ki: url('/icons/kubai/pencil.svg'); }
 /* Shared frame for videos and slides */
 .sl-markdown-content .embed-frame { position: relative; overflow: hidden; border-radius: 0.75rem; background: #17171d; box-shadow: 0 0 0 1px var(--g-rule); }
 .sl-markdown-content .embed-frame > :is(iframe, video, .play-video) { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; margin: 0; }
+/* A jam's slides above the guide (src/overrides/MarkdownContent.astro) sit outside the text, so they need the
+   same frame: full width, 16:9, rounded, no border. Its "Open in Figma" link is a button. */
+.slides-embed figure.embed { margin: 0 0 0.85rem; }
+.slides-embed .embed-frame { position: relative; overflow: hidden; border-radius: 0.75rem; background: #17171d; box-shadow: 0 0 0 1px var(--g-rule); }
+.slides-embed .embed-frame > iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; margin: 0; }
+.slides-embed figcaption { margin-top: 0.6rem; }
+.slides-embed figcaption a {
+  display: inline-flex; align-items: center; min-height: 2.75rem; box-sizing: border-box; padding: 0 1.1rem; border-radius: 999px;
+  border: 1.5px solid var(--g-rule-strong); color: var(--g-ink); font-weight: 600; font-size: 0.95rem; text-decoration: none;
+  transition: border-color 0.15s ease, scale var(--m-base, 200ms) var(--m-spring, ease);
+}
+.slides-embed figcaption a:hover { border-color: var(--g-ink); }
+.slides-embed figcaption a:active { scale: 0.97; }
 
 /* YouTube / Vimeo: a picture with a play button until it's pressed */
 .sl-markdown-content .play-video { position: relative; padding: 0; cursor: pointer; background: #17171d; color: #fff; }
@@ -659,6 +683,15 @@ h2[id], h3[id] { scroll-margin-top: 5rem; }
 .sl-markdown-content li:not(:where(.not-content *)) + li { margin-top: 0.35rem; }
 .sl-markdown-content ul:not(:where(.not-content *)) > li::marker { color: var(--hc-red); }
 .sl-markdown-content ol:not(:where(.not-content *)) > li::marker { color: var(--g-red-text); font-weight: 700; }
+/* A task list (- [ ] step): a real box you can tick, no bullet beside it. src/scripts/checklist.ts turns the boxes on. */
+.sl-markdown-content li.task-list-item { list-style: none; margin-inline-start: -1.25rem; padding-block: 0.15rem; }
+.sl-markdown-content li.task-list-item::marker { content: none; }
+.sl-markdown-content li.task-list-item > input[type=checkbox] {
+  width: 1.15rem; height: 1.15rem; margin: 0 0.6rem 0 0; vertical-align: -0.2em; accent-color: var(--hc-red); cursor: pointer;
+}
+.sl-markdown-content li.task-list-item > input[type=checkbox]:disabled { cursor: default; opacity: 0.6; }
+.sl-markdown-content li.task-list-item:has(> input[type=checkbox]:not(:disabled)) { cursor: pointer; }
+.sl-markdown-content li.task-list-item.done { color: var(--g-muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
 
 /* Inline code: a soft chip with a hairline, readable in both themes */
 .sl-markdown-content code:not(:where(.expressive-code *, .not-content *)) {
@@ -726,5 +759,86 @@ h2[id], h3[id] { scroll-margin-top: 5rem; }
   @keyframes toast-out { to { opacity: 0; } }
 }
 
+/* A bottom sheet is open on a phone (src/lib/sheet.ts): the page behind it holds still. */
+:root[data-sheet-open] { overflow: hidden; }
+
 /* Sidebar: the link at the end of a long category, opens the home page filtered to the rest. */
 a.show-more { color: var(--hc-red); font-weight: 600; }
+
+/* ---------- Phones ----------
+   Everything below only applies on a phone-sized screen, so the desktop layout stays as it is. */
+@media (max-width: 49.99rem) {
+  /* The phone menu: section names a size up, rows at thumb size (44px), no grey flash on tap */
+  nav.sidebar ul.top-level > li > details > summary { min-height: 2.75rem; }
+  nav.sidebar ul.top-level > li > details > summary .large { font-size: 0.8125rem; }
+  nav.sidebar :is(a, summary) { -webkit-tap-highlight-color: transparent; }
+  nav.sidebar :is(ul a, summary):active { background: var(--g-fill); color: var(--g-ink); }
+  nav.sidebar ul a.docs-button, nav.sidebar a.docs-back { min-height: 2.75rem; }
+  /* GitHub and Slack at the foot of the menu: 44px each, with a gap between them */
+  nav.sidebar a[rel~='me'] { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 2.75rem; min-height: 2.75rem; margin: 0; padding: 0; }
+  nav.sidebar a[rel~='me'] + a[rel~='me'] { margin-inline-start: 0.25rem; }
+  nav.sidebar a[rel~='me']:active { background: var(--g-fill); }
+  /* The logo in the header is a 44px tall link too */
+  header.header a.site-title { min-height: 2.75rem; }
+  /* The menu button in the header, at thumb size, giving a little when pressed */
+  :root { --sl-menu-button-size: 2.75rem; }
+  .sl-menu-button { -webkit-tap-highlight-color: transparent; transition: scale var(--m-base, 200ms) var(--m-spring, ease); }
+  .sl-menu-button:active { scale: 0.92; }
+}
+
+@media (max-width: 40rem) {
+  :is(a, button, summary, label, [role='option']) { -webkit-tap-highlight-color: transparent; }
+
+  /* "On this page" under the header: the whole bar opens it, and each heading in its list is a 44px row */
+  mobile-starlight-toc summary { cursor: pointer; }
+  mobile-starlight-toc summary:active .toggle { background: var(--g-fill); }
+  mobile-starlight-toc .dropdown { padding-bottom: env(safe-area-inset-bottom); }
+  mobile-starlight-toc .dropdown a { display: flex; align-items: center; min-height: 2.75rem; box-sizing: border-box; font-size: 0.9375rem; }
+  mobile-starlight-toc .dropdown a:active { background: var(--g-fill); }
+  /* Starlight already keeps a heading clear of the header and this bar when you jump to it; the extra
+     margin the desktop needs would leave it far down the screen. */
+  h2[id], h3[id] { scroll-margin-top: 0.75rem; }
+  /* A page whose "On this page" would only list "Overview" (a program page) skips the bar and its space. */
+  mobile-starlight-toc:has(.dropdown > ul > li:only-child > a:only-child) { display: none; }
+  :root:has(mobile-starlight-toc .dropdown > ul > li:only-child > a:only-child) { --sl-mobile-toc-height: 0rem; }
+
+  /* A task list: each step is a 44px row you tap anywhere on to tick (src/scripts/checklist.ts), with a bigger box */
+  .sl-markdown-content li.task-list-item { min-height: 2.75rem; box-sizing: border-box; padding-block: 0.55rem; border-radius: 0.6rem; }
+  .sl-markdown-content li.task-list-item + li.task-list-item { margin-top: 0; }
+  .sl-markdown-content li.task-list-item > input[type=checkbox] { width: 1.35rem; height: 1.35rem; vertical-align: -0.3em; }
+  .sl-markdown-content li.task-list-item:has(> input[type=checkbox]:not(:disabled)):active { background: var(--g-fill); }
+
+  /* The # beside a heading: the icon stays small, the area that takes the tap is 44px */
+  .sl-markdown-content .sl-anchor-link { position: relative; }
+  .sl-markdown-content .sl-anchor-link::after { content: ''; position: absolute; inset: 50% auto auto 50%; width: 2.75rem; height: 2.75rem; translate: -50% -50%; }
+
+  /* Code blocks: a copy button a finger can hit */
+  .expressive-code .copy button { width: 2.75rem !important; height: 2.75rem !important; }
+  /* "Edit page" and the other links in the page footer */
+  footer .meta a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .pagination-links a:active, .sl-link-card:active { background: var(--g-fill); }
+
+  /* A table or code block wider than the screen fades at the edge it can scroll towards
+     (src/overrides/MarkdownContent.astro marks which edges have more). */
+  .sl-markdown-content [data-more='end'] { mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); }
+  .sl-markdown-content [data-more='start'] { mask-image: linear-gradient(to right, transparent, #000 2.5rem); }
+  .sl-markdown-content [data-more='both'] { mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent); }
+
+  /* Back to the top of a long page (src/scripts/phone.ts): bottom right, clear of the home bar and notch */
+  .to-top {
+    position: fixed; z-index: 30; right: max(1rem, env(safe-area-inset-right)); bottom: calc(1rem + env(safe-area-inset-bottom));
+    display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 1px solid var(--g-rule-strong); border-radius: 999px;
+    background: var(--g-paper); color: var(--g-ink); box-shadow: 0 8px 24px rgb(0 0 0 / 0.28); cursor: pointer;
+    opacity: 0; translate: 0 0.75rem; pointer-events: none;
+    transition: opacity var(--m-base, 200ms) ease-out, translate var(--m-base, 200ms) ease-out, scale var(--m-base, 200ms) var(--m-spring, ease);
+  }
+  .to-top.on { opacity: 1; translate: none; pointer-events: auto; }
+  .to-top:active { scale: 0.92; }
+  .to-top:focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
+  .to-top svg { width: 1.25rem; height: 1.25rem; }
+  /* While a sheet or the menu is open it steps out of the way */
+  :root:is([data-sheet-open], [data-find-open]) .to-top, body:has(#starlight__sidebar:popover-open) .to-top { opacity: 0; pointer-events: none; }
+}
+.to-top { display: none; }
+@media (max-width: 40rem) { .to-top { display: grid; } }
+@media (prefers-reduced-motion: reduce) { .to-top { translate: none; } }

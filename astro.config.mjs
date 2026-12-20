@@ -95,6 +95,13 @@ export default defineConfig({
   // Keep old guide URLs working after duplicate and retired pages move to their current homes.
   redirects: {
     '/contribute': '/docs/write/',
+    '/guides/stardance-software-in-stardance-101': '/ysws/stardance/',
+    ...Object.fromEntries(
+      ['bad-ui', 'bot', 'chatterbox', 'demoscene', 'emulator', 'fractal', 'gift', 'homepage', 'instrument', 'language', 'lightweight', 'low-level', 'quiz', 'retro', 'rhythm', 'shader', 'snowfall', 'ssh', 'toolbox', 'visualizer'].map((n) => [`/guides/the-${n}-card`, '/ysws/crescent/']),
+    ),
+    '/guides/hosting': '/guides/guide-to-web-dev-05-deploying-a-site',
+    '/guides/pixl-250-html': '/guides/guide-to-web-dev-01-html-basics',
+    '/guides/flask-quote-generator': '/guides/quotes-generator',
     '/guides/twisted-docs-midi': '/guides/midi-keyboard',
     '/guides/maze': '/guides/pico-8-maze',
     '/guides/stern-docs-immich': '/guides/immich',

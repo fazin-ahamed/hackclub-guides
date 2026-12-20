@@ -8,7 +8,7 @@
 //   - A terminal line that repeats the path that was asked for.
 // Orpheus and Heidi peeking over the number is written but switched off (PEEKS) until there is artwork.
 import StandalonePage from '../components/StandalonePage.astro';
-import { getGuides } from '../lib/guides';
+import { getGuides, getPrograms } from '../lib/guides';
 
 const PEEKS = false;
 
@@ -16,8 +16,10 @@ const guides = (await getGuides()).map((g) => ({
   t: g.title,
   s: g.slug.replace(/^guides\//, ''),
 }));
+// A mistyped program page (/ysws/twistd) is matched against the programs instead of the guides.
+const programs = (await getPrograms()).map((p) => ({ t: p.name, s: p.slug }));
 // Escape "<" so a title can never close the script tag early.
-const guideJson = JSON.stringify(guides).replace(/</g, '\\u003c');
+const guideJson = JSON.stringify({ guides, programs }).replace(/</g, '\\u003c');
 ---
 
 <StandalonePage title="Page not found">
@@ -41,8 +43,8 @@ const guideJson = JSON.stringify(guides).replace(/</g, '\\u003c');
 
   <ul class="actions">
     <li><a class="pill main" href="/">Back to the guides</a></li>
-    <li><a class="pill" href="/orpheus/">Find Orpheus</a></li>
-    <li><a class="pill" href="/heidi/">Find Heidi</a></li>
+    <li><a class="pill" href="/orpheus/">Meet Orpheus, Hack Club's dinosaur</a></li>
+    <li><a class="pill" href="/heidi/">Meet Heidi the raccoon</a></li>
   </ul>
 
   <aside class="lost" data-lost hidden>
@@ -56,9 +58,19 @@ const guideJson = JSON.stringify(guides).replace(/</g, '\\u003c');
 <script>
   // The list is built into the page; the path is only known in the browser.
   type Guide = { t: string; s: string };
-  const guides: Guide[] = JSON.parse(document.getElementById('guide-list')?.textContent ?? '[]');
+  const { guides, programs }: { guides: Guide[]; programs: Guide[] } = JSON.parse(document.getElementById('guide-list')?.textContent ?? '{"guides":[],"programs":[]}');
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-  const rawAsked = location.pathname.replace(/\/$/, '').split('/').pop() ?? '';
+  const parts = location.pathname.split('/').filter(Boolean);
+  const rawAsked = parts[parts.length - 1] ?? '';
+  // /ysws/<name> looks among the programs; anything else among the guides. A bare section such as /ysws/ or
+  // /guides/ has no page of its own and no close spelling worth offering ("ysws" only ever matched a guide
+  // that has the word in its address), so it gets no suggestion.
+  const inPrograms = parts[0] === 'ysws' && parts.length > 1;
+  const bareSection = parts.length === 1 && ['ysws', 'guides', 'docs'].includes(parts[0].toLowerCase());
+  const pool = inPrograms ? programs : guides;
+  const hrefOf = (g: Guide) => `${base}/${inPrograms ? 'ysws' : 'guides'}/${g.s}/`;
+  // A title that ends in an emoji keeps it on the same line as the word before it.
+  const keepTogether = (t: string) => t.replace(/\s+(\p{Extended_Pictographic}[\p{Extended_Pictographic}\uFE0F\u200D]*)\s*$/u, '\u00a0$1');
   // A malformed escape such as %E0%A4%A must not stop the page's script; show the raw text instead.
   let asked = rawAsked;
   try { asked = decodeURIComponent(rawAsked); } catch { /* keep the raw text */ }
@@ -82,11 +94,11 @@ const guideJson = JSON.stringify(guides).replace(/</g, '\\u003c');
     return row[b.length];
   }
 
-  if (cleaned && guides.length) {
+  if (cleaned && pool.length && !bareSection) {
     let best: Guide | undefined;
     let bestScore = Infinity;
     // Compare with the whole slug and with each word in it, so "snak" finds "javascript-snake".
-    for (const g of guides) {
+    for (const g of pool) {
       const words = [g.s, ...g.s.split('-')];
       const d = Math.min(...words.map((w) => distance(cleaned, w)));
       // A typed start of a word also counts ("snak" starts "snake").
@@ -101,8 +113,8 @@ const guideJson = JSON.stringify(guides).replace(/</g, '\\u003c');
     const maybe = document.querySelector<HTMLElement>('[data-maybe]');
     const link = document.querySelector<HTMLAnchorElement>('[data-maybe-link]');
     if (best && bestScore <= limit && maybe && link) {
-      link.textContent = best.t;
-      link.href = `${base}/guides/${best.s}/`;
+      link.textContent = keepTogether(best.t);
+      link.href = hrefOf(best);
       maybe.hidden = false;
     }
   }
@@ -112,7 +124,7 @@ const guideJson = JSON.stringify(guides).replace(/</g, '\\u003c');
   const lostLink = document.querySelector<HTMLAnchorElement>('[data-lost-link]');
   if (lost && lostLink && guides.length) {
     const g = guides[Math.floor(Math.random() * guides.length)];
-    lostLink.textContent = g.t;
+    lostLink.textContent = keepTogether(g.t);
     lostLink.href = `${base}/guides/${g.s}/`;
     lost.hidden = false;
   }
@@ -176,6 +188,13 @@ const guideJson = JSON.stringify(guides).replace(/</g, '\\u003c');
   }
   .maybe-link:hover, .lost-link:hover { color: var(--hc-red); }
   .lost { margin-top: 2.5rem; max-width: 36rem; }
+  .maybe-link, .lost-link { text-wrap: balance; }
+  /* Phones: the ways out stack as full-width buttons, the main one first */
+  @media (max-width: 40rem) {
+    .actions { flex-direction: column; align-items: stretch; width: 100%; }
+    .actions :global(.pill) { justify-content: center; width: 100%; box-sizing: border-box; min-height: 3rem; text-align: center; line-height: 1.25; }
+    .maybe-link, .lost-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  }
 
   [hidden] { display: none !important; }
 

@@ -6,7 +6,7 @@ import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 import { authorsOf, getPrograms, whatNext } from '../lib/guides';
 import Icon from '../components/Icon.astro';
 import PrevNext from '../components/PrevNext.astro';
-import { embed } from '../lib/embeds';
+import { embed, embedFor } from '../lib/embeds';
 
 const { entry, editUrl } = Astro.locals.starlightRoute;
 const d = entry.data;
@@ -28,6 +28,8 @@ const youtubeId = (u?: string) => u?.match(/(?:youtu\.be\/|youtube\.com\/(?:embe
 const yt = isGuide ? youtubeId(d.video) : undefined;
 const videoFile = isGuide && d.video && !yt && /\.(mp4|webm|mov)$/i.test(d.video.split('?')[0]) ? d.video : undefined;
 const slidesHost = isGuide && d.slides ? host(d.slides) : undefined;
+// Slides from Figma or Google Slides play right here; other links stay a plain link.
+const slidesEmbed = isGuide && d.slides ? await embedFor(d.slides) : undefined;
 // A running program with a submit page gets its own button at the end; ended programs don't.
 const submit = program?.status === 'running' ? program.submit : undefined;
 const next = isGuide ? await whatNext(entry.id, d.build_next) : [];
@@ -55,6 +57,7 @@ const levelName = (l?: string) => (l ? l[0].toUpperCase() + l.slice(1) : '');
           <video src={videoFile} controls preload="none" playsinline />
         </div>
       )}
+      {slidesEmbed && <div class="slides-embed" set:html={slidesEmbed} />}
       <p class="media-line" data-pagefind-ignore>
         <Icon kind="layered" name={yt || videoFile ? 'clapperboard' : 'presentation'} size={22} />
         <span>
@@ -308,6 +311,30 @@ const levelName = (l?: string) => (l ? l[0].toUpperCase() + l.slice(1) : '');
   /* Write a guide pages: room between the sidebar and the text, so tables and steps don't touch it */
   .write-page { padding-inline-start: 2.5rem; }
   @media (max-width: 40rem) { .write-page { padding-inline-start: 1rem; } }
+
+  /* Phones: the boxes line up with the text on both sides, as there is no sidebar to keep clear of, and a
+     "Write a guide" page uses the whole width too. */
+  @media (max-width: 40rem) {
+    .page-body :global(.sl-markdown-content > :is(table, pre, .expressive-code, aside, blockquote, figure, details, .embed)) { margin-inline-start: 0; }
+    .page-body :global(.sl-markdown-content > table) { width: 100%; }
+    .write-page { padding-inline-start: 0; }
+    /* The notes folded at the top of a guide (src/scripts/phone.ts): one quiet line until it is opened */
+    .page-body :global(details.notes-fold) { margin-block: 0 1.5rem; padding: 0 0.9rem; }
+    .page-body :global(details.notes-fold > summary) { display: flex; align-items: center; gap: 0.5rem; min-height: 3rem; padding-block: 0.55rem; font-weight: 700; line-height: 1.3; }
+    .page-body :global(.nf-text) { display: flex; flex-direction: column; min-width: 0; }
+    .page-body :global(.nf-titles) { font-size: 0.85rem; font-weight: 500; color: var(--g-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .page-body :global(details.notes-fold > aside) { margin-block: 0.25rem 0.75rem; }
+    /* The slides and their line: the button to open them takes the full width, easy to hit */
+    .media { margin-bottom: 1.5rem; }
+    .media :global(.slides-embed figcaption a) { display: flex; justify-content: center; width: 100%; }
+    .media-line { align-items: flex-start; font-size: 0.9rem; }
+    /* The ending's buttons stack, full width */
+    .finish { padding: 1.25rem; }
+    .actions { flex-direction: column; width: 100%; }
+    .btn { justify-content: center; height: 2.875rem; }
+    .btn:active { scale: 0.97; }
+    .next a:active .t { color: var(--g-red-text); }
+  }
 </style>
 
 <script>
