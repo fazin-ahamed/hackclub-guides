@@ -6,7 +6,7 @@ import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 import { authorsOf, getPrograms, whatNext } from '../lib/guides';
 import Icon from '../components/Icon.astro';
 import PrevNext from '../components/PrevNext.astro';
-import { embed } from '../lib/embeds';
+import { embed, embedFor } from '../lib/embeds';
 
 const { entry, editUrl } = Astro.locals.starlightRoute;
 const d = entry.data;
@@ -28,6 +28,8 @@ const youtubeId = (u?: string) => u?.match(/(?:youtu\.be\/|youtube\.com\/(?:embe
 const yt = isGuide ? youtubeId(d.video) : undefined;
 const videoFile = isGuide && d.video && !yt && /\.(mp4|webm|mov)$/i.test(d.video.split('?')[0]) ? d.video : undefined;
 const slidesHost = isGuide && d.slides ? host(d.slides) : undefined;
+// Slides from Figma or Google Slides play right here; other links stay a plain link.
+const slidesEmbed = isGuide && d.slides ? await embedFor(d.slides) : undefined;
 // A running program with a submit page gets its own button at the end; ended programs don't.
 const submit = program?.status === 'running' ? program.submit : undefined;
 const next = isGuide ? await whatNext(entry.id, d.build_next) : [];
@@ -55,6 +57,7 @@ const levelName = (l?: string) => (l ? l[0].toUpperCase() + l.slice(1) : '');
           <video src={videoFile} controls preload="none" playsinline />
         </div>
       )}
+      {slidesEmbed && <div class="slides-embed" set:html={slidesEmbed} />}
       <p class="media-line" data-pagefind-ignore>
         <Icon kind="layered" name={yt || videoFile ? 'clapperboard' : 'presentation'} size={22} />
         <span>

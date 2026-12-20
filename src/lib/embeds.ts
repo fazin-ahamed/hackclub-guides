@@ -192,6 +192,13 @@ export async function embedFor(raw: string): Promise<string | undefined> {
       iframe(`https://docs.google.com/presentation/d/${gs[1]}/embed?start=false&loop=false`, 'Slides'),
       link('Open the slides'),
     );
+  // Figma: prototypes and design files open in Figma's own embed, so the reader never leaves the guide.
+  if (host === 'figma.com' && /^\/(proto|file|design)\//.test(u.pathname))
+    return figure(
+      'slides',
+      iframe(`https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(u.href)}`, 'Figma slides'),
+      link('Open in Figma'),
+    );
   // 3D models: a model you can turn, drawn by src/scripts/media.ts, with the download under it.
   const model = MODEL.exec(lower);
   if (model)
