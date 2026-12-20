@@ -3,12 +3,7 @@ import { PROGRAM_STATUSES, apiJson, getApiProgramsByStatus } from '../../../../.
 
 export const prerender = true;
 
+// Only the three known statuses get a file. Every other address is the host's 404 page.
 export const getStaticPaths: GetStaticPaths = () => PROGRAM_STATUSES.map((status) => ({ params: { status } }));
 
-export const GET: APIRoute = async ({ params, site }) => {
-  const status = params.status ?? '';
-  if (!(PROGRAM_STATUSES as readonly string[]).includes(status)) {
-    return apiJson({ error: 'Unknown program status' }, { status: 404 });
-  }
-  return apiJson(await getApiProgramsByStatus(status, site));
-};
+export const GET: APIRoute = async ({ params, site }) => apiJson(await getApiProgramsByStatus(params.status ?? '', site));
