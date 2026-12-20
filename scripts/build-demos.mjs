@@ -17,7 +17,7 @@ for (const name of ['clicker-game', 'tier-list']) {
 }
 
 // Plain HTML projects: copy as they are
-for (const name of ['colorful-grammar']) {
+for (const name of ['colorful-grammar', 'geometric-pattern', 'particle-physics', 'pomodoro-app', 'that-was-easy']) {
   const out = join(demos, name)
   console.log(`Copying ${name}`)
   rmSync(out, { recursive: true, force: true })
