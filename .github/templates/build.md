@@ -14,8 +14,10 @@
 
 ## What you'll build
 
-<!-- Two or three sentences: what the reader has at the end, and why it's worth the time.
-     Then a picture or short clip of the finished project, with alt text, like:
+<!-- Open with the thing that made you want to build it: a small problem, a question or a
+     surprise. "My plants kept dying, so I made a sensor that texts me" beats "This guide
+     covers moisture sensing". Then say what the reader has at the end, in a sentence or two.
+     Add a picture or short clip of the finished project, with alt text, like:
      ![the finished weather station showing 21 °C on a small screen](./finished.png) -->
 
 ## What you need
@@ -38,6 +40,11 @@
 
 <!-- How the reader checks it works, and what to try when it doesn't. List the two or three
      mistakes people make most often, in plain words. -->
+
+## What this doesn't cover
+
+<!-- Optional, and worth it. Say plainly what the guide leaves out or what only works on one
+     setup: "This works on Windows. On Mac the port name is different." Honest beats complete. -->
 
 ## What's next
 

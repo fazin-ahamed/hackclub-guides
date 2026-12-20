@@ -11,8 +11,9 @@
 
 ## What it is
 
-<!-- Two or three sentences: what the thing is, and who needs to know about it.
-     Start with the answer, like: "Git saves snapshots of your project, so you can go back in time." -->
+<!-- Start with the question the reader walked in with, then answer it in two or three
+     sentences, like: "What is a commit? Git saves a snapshot of your project, so you can go
+     back in time." Say who needs to know this. -->
 
 ## Why it matters
 
@@ -27,6 +28,10 @@
 ### The first idea
 
 ### The next idea
+
+## What this doesn't cover
+
+<!-- Optional. Say what you left out on purpose, and where to look for it. -->
 
 ## Words to know
 
