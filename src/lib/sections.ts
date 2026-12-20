@@ -25,6 +25,7 @@ export const GITHUB_GUIDES = new Set([
   'guides/learn-to-make-pull-requests',
   'guides/codespaces',
   'guides/write-a-readme',
+  'guides/stardance-github-repository',
 ]);
 
 export type SectionPage = {
@@ -62,7 +63,7 @@ const byName = (a: SectionPage, b: SectionPage) => a.title.localeCompare(b.title
 // Inside a big list, guides are sorted into categories by words in the title, then the description.
 // null means splitting doesn't help (fewer than two real categories), so the list stays flat.
 function byCategory<P extends SectionPage>(list: P[], topic: string): Section<P>[] | null {
-  const { rules, order, rest: restLabel = 'More', restFirst = false } = setFor(topic);
+  const { rules, order, rest: restLabel = 'More', restFirst = false, minCategory = MIN_CATEGORY } = setFor(topic);
   const buckets = new Map<string, P[]>(order.map((label) => [label, []]));
   for (const g of list) {
     // The title decides first; the description only when no rule matches the title
@@ -71,7 +72,7 @@ function byCategory<P extends SectionPage>(list: P[], topic: string): Section<P>
     if (hit) buckets.get(hit[0])?.push(g);
   }
   // A category of one or two guides is an extra click for nothing: those guides join the rest.
-  const named = order.filter((label) => (buckets.get(label)?.length ?? 0) >= MIN_CATEGORY);
+  const named = order.filter((label) => (buckets.get(label)?.length ?? 0) >= minCategory);
   if (named.length < 2) return null;
   const sections: Section<P>[] = named.map((label) => ({ label, kind: 'category', pages: buckets.get(label) ?? [] }));
   const rest = list.filter((g) => !named.some((label) => buckets.get(label)?.includes(g)));
