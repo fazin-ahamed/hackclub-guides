@@ -268,7 +268,7 @@ export function openApiDocument(site?: URL) {
             outdated: { type: 'boolean', description: 'True when a known check date is more than one year old.' },
             thumbnail: { type: ['string', 'null'], format: 'uri-reference' },
             cover: { type: 'string', format: 'uri-reference' },
-            slides: { type: ['string', 'null'], format: 'uri' },
+            slides: { type: ['string', 'null'], format: 'uri', description: 'A slide deck link. Google Slides, Figma, Canva, Pitch, Slides.com, OneDrive embed links and PowerPoint files at a web address play in the page; other links show as an "Open the slides" link.' },
             video: { type: ['string', 'null'], format: 'uri' },
             buildNext: { type: 'array', items: { type: 'string' }, description: 'Guide IDs to build next.' },
             finish: { type: 'boolean', description: 'Whether the page presents a finished-build prompt.' },

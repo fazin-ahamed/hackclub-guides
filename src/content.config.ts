@@ -24,7 +24,7 @@ export const guideFields = z.object({
   thumbnail: z.string().optional(), // CDN URL (a local ./cover.png only shows after the upload script runs)
   url: z.string().url().optional(), // for type: link
   license: z.string().optional(), // the original's licence when it isn't this repo's, like "CC BY-SA 4.0"
-  slides: z.string().url().optional(), // a jam's slide deck (Figma), shown above the guide
+  slides: z.string().url().optional(), // a slide deck, shown above the guide: Google Slides, Figma, Canva, Pitch, Slides.com, OneDrive embed or a PowerPoint file at a web address play in the page; any other link is an "Open the slides" link
   video: z.string().url().optional(), // a walkthrough video, shown above the guide
   imported: z.boolean().optional(), // made by scripts/import-guides.mjs, which may rewrite it
   // Set to false on guides that are not a build (reference, tips, process, links): hides the "You built it!" card.

@@ -1,4 +1,4 @@
-// Pictures, clips, videos, PDFs and 3D models inside a guide.
+// Pictures, clips, videos, PDFs, 3D models and KiCad drawings inside a guide.
 // The markup comes from src/lib/embeds.ts; this file makes it work in the browser.
 // Heavy parts (pdf.js, three.js) only load when that kind of embed scrolls into view.
 
@@ -217,7 +217,7 @@ function setUpPdfs(root: HTMLElement) {
   });
 }
 
-/* ---------- 3D models (STL, GLB/GLTF, OBJ, 3MF): turn them with a finger or the mouse ---------- */
+/* ---------- 3D models (STL, GLB/GLTF, OBJ, 3MF, FBX, Collada, PLY): turn them with a finger or the mouse ---------- */
 
 // Loads one model file as a group, in the viewer's upright orientation. STL and 3MF are Z-up (3D printing
 // tools), so they are turned to stand up; GLB/GLTF and OBJ are already Y-up.
@@ -243,6 +243,29 @@ async function loadModel(THREE: typeof import('three'), url: string) {
     const obj = new OBJLoader().parse(new TextDecoder().decode(bytes));
     obj.traverse((o) => { if ((o as any).isMesh && !(o as any).material?.map) (o as any).material = paint; });
     group.add(obj);
+  } else if (ext === 'ply') {
+    const { PLYLoader } = await import('three/examples/jsm/loaders/PLYLoader.js');
+    const geo = new PLYLoader().parse(bytes);
+    const colored = !!geo.getAttribute('color');
+    // A PLY with no faces is a cloud of points (a scan), so it is drawn as dots.
+    if (geo.index) {
+      geo.computeVertexNormals();
+      const mat = colored ? new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6 }) : paint;
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.rotation.x = -Math.PI / 2;
+      group.add(mesh);
+    } else {
+      const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.01, vertexColors: colored, color: colored ? 0xffffff : 0xec3750 }));
+      pts.rotation.x = -Math.PI / 2;
+      group.add(pts);
+    }
+  } else if (ext === 'fbx') {
+    const { FBXLoader } = await import('three/examples/jsm/loaders/FBXLoader.js');
+    group.add(new FBXLoader().parse(bytes, ''));
+  } else if (ext === 'dae') {
+    const { ColladaLoader } = await import('three/examples/jsm/loaders/ColladaLoader.js');
+    const dae = new ColladaLoader().parse(new TextDecoder().decode(bytes), '');
+    if (dae) group.add(dae.scene);
   } else {
     const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
     const gltf = await new GLTFLoader().parseAsync(bytes, '');
@@ -329,10 +352,57 @@ function setUpModels(root: HTMLElement) {
   });
 }
 
+/* ---------- KiCad schematics and boards: KiCanvas draws them once the reader asks ---------- */
+
+// KiCanvas (https://kicanvas.org) is a third-party script, so it loads only when the button is pressed. It reads
+// the file from its address, so a file on another site has to allow that (raw GitHub files do).
+let kicanvas: Promise<void> | undefined;
+const KICANVAS_SCRIPT = 'https://kicanvas.org/kicanvas/kicanvas.js';
+function loadKicanvas(script: string) {
+  // The only script this ever loads is KiCanvas itself, whatever the page's markup says.
+  if (script !== KICANVAS_SCRIPT) return Promise.reject(new Error('Unexpected viewer address'));
+  kicanvas ??= new Promise<void>((resolve, reject) => {
+    const el = document.createElement('script');
+    el.type = 'module';
+    el.src = script;
+    el.onload = () => resolve();
+    el.onerror = () => reject(new Error('KiCanvas did not load'));
+    document.head.append(el);
+  });
+  return kicanvas;
+}
+
+function setUpKicad(root: HTMLElement) {
+  root.querySelectorAll<HTMLElement>('[data-kicanvas]').forEach((fig) => {
+    const stage = fig.querySelector<HTMLElement>('[data-kicad-stage]')!;
+    const btn = stage.querySelector<HTMLButtonElement>('.kicad-show')!;
+    const note = stage.querySelector<HTMLElement>('small')!;
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      btn.textContent = 'Loading…';
+      try {
+        await loadKicanvas(fig.dataset.kicanvasScript!);
+        await customElements.whenDefined('kicanvas-embed');
+        const viewer = document.createElement('kicanvas-embed');
+        viewer.setAttribute('src', fig.dataset.kicanvas!);
+        viewer.setAttribute('controls', 'basic');
+        viewer.setAttribute('controlslist', 'nodownload');
+        stage.replaceChildren(viewer);
+        stage.classList.add('ready');
+      } catch {
+        btn.hidden = true;
+        note.textContent = 'This file can’t be shown here. Download it below and open it in KiCad.';
+        stage.classList.add('failed');
+      }
+    });
+  });
+}
+
 export function setUpMedia(root: HTMLElement) {
   setUpViewer(root);
   setUpClips(root);
   setUpVideos(root);
   setUpPdfs(root);
   setUpModels(root);
+  setUpKicad(root);
 }

@@ -1,47 +1,52 @@
 # Hack Club Guides
 
-One library for every Hack Club guide, workshop, jam and YSWS guide, sortable by skill level, topic, language and program.
+Say you want to make something and you have no idea where to start. Hack Club has hundreds of guides for exactly that, but they used to live on three different sites, plus a pile of GitHub repos. So you'd search one, miss the good one on another, and give up.
 
-Built with [Astro](https://astro.build), [Starlight](https://starlight.astro.build) and [Svelte](https://svelte.dev), styled with Hack Club's colors and fonts from the [`@hackclub/tokens` and `@hackclub/css-base`](https://github.com/hackclub/theme) packages. (`@hackclub/theme` itself can't be installed from npm right now, because its dependencies were never published.) The plan behind it is in [docs/PLAN.md](docs/PLAN.md).
+This is the fix: one library for every Hack Club guide, workshop, jam and YSWS guide. You can sort it by skill level, topic, language and program, so you can ask for "a beginner Python guide that takes under an hour" and actually get one.
+
+It's live at [guides.dino.icu](https://guides.dino.icu).
+
+## Where the guides came from
+
+Every guide from [workshops.hackclub.com](https://workshops.hackclub.com), [jams.hackclub.com](https://jams.hackclub.com) and [guides.hackclub.com](https://guides.hackclub.com) is here now. But those three sites weren't the whole picture. Lots of guides only lived on the pages and repos of individual YSWS programs, so we scraped those too and brought them into the same library.
+
+Each guide keeps its authors and a link to where it first lived, and workshop text stays [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), like in the original repo.
+
+Some topics and levels were guessed from titles and descriptions, so a few are probably wrong. If you spot one, fix it. That's a good first pull request.
 
 ## Run it
 
 ```sh
-npm install
-npm run dev      # http://localhost:4321
-npm run build    # static site in dist/
+git clone https://github.com/fazin-ahamed/hackclub-guides.git
+cd hackclub-guides
+npm ci
+npm run dev
 ```
 
-## Add a guide
+Open `http://localhost:4321`. Before a pull request, run `npm run check` and `npm run build`, because GitHub runs the same build and it's nicer to find out on your own computer.
 
-Add a Markdown file to `src/content/docs/guides/`. The fields at the top are checked when the site builds, so a missing field shows up as an error on your pull request. See [Write a guide](src/content/docs/write/index.md).
+## Write a guide
 
-Images go next to the guide, or are dragged into the pull request and pasted as the `github.com/user-attachments` link GitHub gives. After merge, `scripts/upload-images.mjs` (run by `.github/workflows/cdn-images.yml`) moves both kinds to cdn.hackclub.com and rewrites the links. It needs the `CDN_API_KEY` secret, never committed.
-
-For changes to the site code, navigation, program pages or API, see the [Website guide](src/content/docs/website.md). Guide-writing instructions are in [Write a guide](src/content/docs/write/index.md), and the public endpoint contract is documented in [JSON API](src/content/docs/docs/api/index.md).
-
-## Guides moved from the old sites
-
-Every guide from [workshops.hackclub.com](https://workshops.hackclub.com), [jams.hackclub.com](https://jams.hackclub.com) (jams, batches and its guide list) and [guides.hackclub.com](https://guides.hackclub.com) lives here now. `scripts/import-guides.mjs` moved them:
+A guide is one Markdown file in `src/content/docs/guides/`. The quickest way to start is:
 
 ```sh
-# clones of hackclub/hackclub (workshops/ only), hackclub/jams, plus guides.hackclub.com/api/guides saved as guides-api.json
-node scripts/import-guides.mjs ../hcg-sources
+npm run new-guide
 ```
 
-- A guide that was on more than one site is kept once; the log lists each duplicate it dropped.
-- Every moved guide keeps its authors and a link to where it first lived. Workshop text is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (code MIT), as in hackclub/hackclub, and those pages say so in their credits.
-- Moved guides carry `imported: true`. Running the script again rewrites only those, so edit a moved guide by removing that line first.
-- Topics and levels were guessed from each guide's title and description. Fix any that look wrong.
-- Cover pictures that no longer load were left out (the topic icon shows instead). Translations were not moved yet.
+It asks a few questions and writes the file for you. The fields at the top are checked when the site builds, so a missing one shows up as an error on your pull request and not as a broken page.
 
-## Where things are
+One tip: keep it small. If you can't say what the reader ends up with in one sentence, it's probably two guides.
 
-- `src/content/docs/guides/` guides
-- `src/content/docs/ysws/` one page per YSWS program
-- `src/content.config.ts` the fields a guide can have
-- `src/components/GuideLibrary.svelte` the search, filter and sort bar
-- `src/overrides/` Starlight's sidebar (with the `/` filter), page title (with level, time and program), and the credits, video and slides (`MarkdownContent.astro`)
-- `src/styles/hackclub.css` Starlight mapped onto Hack Club's tokens
-- `src/components/Icon.astro` and `src/lib/icons.ts` the icons, from [Kubai Icons](https://icons.kubai.design) (MIT). Line icons for buttons and arrows, the full-colour ones for the credits. Add an icon to `src/lib/icons.ts` before using it.
-- `public/icons/kubai/` the Kubai icons that replace Starlight's own (search, theme, menu, arrows). `npm run icons` writes them.
+## Docs
+
+The docs live in this repo too, in `src/content/docs/docs/`:
+
+- [Write a guide](src/content/docs/docs/write/index.md) for templates, fields, pictures, style and the checklist
+- [Website](src/content/docs/docs/website.md) for how the site is built and how to change it
+- [JSON API](src/content/docs/docs/api/index.md) for getting the guides as data, free and with no key
+
+Every page on the site also has a plain Markdown copy (add `.md` to its address), and [`/llms.txt`](https://guides.dino.icu/llms.txt) maps the whole site for programs that read it.
+
+## Built with
+
+[Astro](https://astro.build), [Starlight](https://starlight.astro.build) and [Svelte](https://svelte.dev), styled with Hack Club's colors and fonts from [`@hackclub/tokens` and `@hackclub/css-base`](https://github.com/hackclub/theme). The icons are [Kubai Icons](https://icons.kubai.design) (MIT). The old plan for the project is in [docs/PLAN.md](docs/PLAN.md).
