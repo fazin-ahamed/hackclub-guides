@@ -5,6 +5,7 @@ import svelte from '@astrojs/svelte';
 import { readdirSync, readFileSync } from 'node:fs';
 import { topicSections } from './src/lib/sections.ts';
 import { redirects, redirectedGuides } from './src/lib/redirects.mjs';
+import { githubAlerts } from './src/lib/github-alerts.mjs';
 
 // The sidebar is built from each page's front matter, so a new guide shows up under its
 // topic (and a new program under its status) without editing this file.
@@ -97,6 +98,7 @@ export default defineConfig({
   // Keep old guide URLs working after duplicate and retired pages move to their current homes (src/lib/redirects.mjs).
   redirects,
   integrations: [
+    githubAlerts,
     starlight({
       title: 'Hack Club Guides',
       description: 'Every Hack Club guide, workshop, jam and YSWS guide in one place.',
