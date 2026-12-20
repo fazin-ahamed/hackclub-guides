@@ -1,0 +1,11 @@
+---
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const fallback = slug.replace(/-/g, ' ');
+---
+<!-- <ConceptLink slug="i2c">I2C</ConceptLink>: concept pages don't exist yet, so this shows the text without a link -->
+
+<span class="concept-link">{Astro.slots.has('default') ? <slot /> : fallback}</span>

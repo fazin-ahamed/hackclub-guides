@@ -13,6 +13,7 @@ export const docsNav: { label: string; items: { label: string; href: string }[] 
       { label: 'Start from a template', href: '/docs/write/templates/' },
       { label: 'A complete example', href: '/docs/write/example/' },
       { label: 'Front matter (the fields)', href: '/docs/write/front-matter/' },
+      { label: 'Difficulty and time', href: '/docs/write/difficulty-and-time/' },
       { label: 'Format the text', href: '/docs/write/formatting/' },
       { label: 'Pictures, videos and files', href: '/docs/write/media/' },
       { label: 'Writing style', href: '/docs/write/style/' },
