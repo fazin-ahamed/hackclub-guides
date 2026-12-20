@@ -16,8 +16,24 @@ const H = 630;
 const PAD = 72;
 const TEXT_W = 620;
 const FONTS = path.join(process.cwd(), 'node_modules/@hackclub/css-base/dist/fonts');
-const BOLD = path.join(FONTS, 'phantom-sans-700.woff2');
-const MEDIUM = path.join(FONTS, 'phantom-sans-500.woff2');
+// Phantom Sans only ships as .woff2, and the font library inside sharp's prebuilt package can't read .woff2
+// on every system: on GitHub's Ubuntu builder it quietly fell back to a plain font, while a Fedora PC
+// rendered it fine. So each font is unpacked to a plain .ttf once (with wawoff2) and cached.
+const FONT_CACHE = path.join(process.cwd(), 'node_modules/.cache/og-fonts');
+async function ttf(name: string) {
+  const out = path.join(FONT_CACHE, `${name}.ttf`);
+  try {
+    await readFile(out);
+    return out;
+  } catch { /* not unpacked yet */ }
+  const { default: wawoff2 } = await import('wawoff2');
+  const font = await wawoff2.decompress(await readFile(path.join(FONTS, `${name}.woff2`)));
+  await mkdir(FONT_CACHE, { recursive: true });
+  await writeFile(out, font);
+  return out;
+}
+const BOLD = ttf('phantom-sans-700');
+const MEDIUM = ttf('phantom-sans-500');
 const FLAG = path.join(process.cwd(), 'src/assets/flag-standalone.svg');
 const CACHE = path.join(process.cwd(), 'node_modules/.cache/og-thumbnails');
 
@@ -54,7 +70,8 @@ export const ogLabel = (id: string, topics?: string[]) =>
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // Text as a transparent PNG, wrapped to a width. Returns the picture and its size.
-async function text(markup: string, font: string, fontfile: string, width: number) {
+async function text(markup: string, font: string, fontfilePromise: Promise<string>, width: number) {
+  const fontfile = await fontfilePromise;
   const { data, info } = await sharp({ text: { text: markup, font, fontfile, width, rgba: true, wrap: 'word', spacing: 0 } })
     .png()
     .toBuffer({ resolveWithObject: true });
