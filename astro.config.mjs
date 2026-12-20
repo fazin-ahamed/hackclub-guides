@@ -4,6 +4,7 @@ import starlight from '@astrojs/starlight';
 import svelte from '@astrojs/svelte';
 import { readdirSync, readFileSync } from 'node:fs';
 import { topicSections } from './src/lib/sections.ts';
+import { redirects, redirectedGuides } from './src/lib/redirects.mjs';
 
 // The sidebar is built from each page's front matter, so a new guide shows up under its
 // topic (and a new program under its status) without editing this file.
@@ -32,7 +33,8 @@ const iconAttrs = (p) =>
 
 const ysws = front('ysws');
 const programOf = Object.fromEntries(ysws.map((p) => [p.slug.replace('ysws/', ''), p]));
-const guides = front('guides');
+// A guide whose address redirects elsewhere is left out, so its sidebar link never opens a different guide.
+const guides = front('guides').filter((g) => !redirectedGuides.has(g.slug));
 // Topics and their sections (languages or categories) come from src/lib/sections.ts, which the home page's
 // filters and each guide's breadcrumb use too, so a guide sits in the same place everywhere.
 /** @param {string} [raw] */
@@ -92,92 +94,8 @@ const site = process.env.SITE_URL ?? 'https://guides.dino.icu';
 
 export default defineConfig({
   site,
-  // Keep old guide URLs working after duplicate and retired pages move to their current homes.
-  redirects: {
-    '/contribute': '/docs/write/',
-    '/guides/stardance-software-in-stardance-101': '/ysws/stardance/',
-    ...Object.fromEntries(
-      ['bad-ui', 'bot', 'chatterbox', 'demoscene', 'emulator', 'fractal', 'gift', 'growth', 'homepage', 'instrument', 'journal', 'language', 'lightweight', 'low-level', 'quiz', 'retro', 'rhythm', 'shader', 'snowfall', 'ssh', 'toolbox', 'userscript', 'visualizer', 'wallpaper', 'weird-storage'].map((n) => [`/guides/the-${n}-card`, '/ysws/crescent/']),
-    ),
-    '/guides/hosting': '/guides/guide-to-web-dev-05-deploying-a-site',
-    ...Object.fromEntries(
-      ['faq', 'getting-started', 'rules', 'shipping-submitting', 'the-shop', 'what-counts-as-a-science-project'].map((n) => [`/guides/cubed-${n}`, '/ysws/cubed/']),
-    ),
-    '/guides/orpheus': '/orpheus/',
-    '/guides/pixl-250-html': '/guides/guide-to-web-dev-01-html-basics',
-    '/guides/flask-quote-generator': '/guides/quotes-generator',
-    '/guides/twisted-docs-midi': '/guides/midi-keyboard',
-    '/guides/maze': '/guides/pico-8-maze',
-    '/guides/stern-docs-immich': '/guides/immich',
-    '/guides/stern-docs-jellyfin': '/guides/jellyfin',
-    '/guides/stern-docs-minecraft-server': '/guides/minecraft-server',
-    '/guides/stern-docs-navidrome': '/guides/navidrome',
-    '/guides/stern-docs-pi-hole': '/guides/pi-hole',
-    '/guides/stern-docs-tubearchivist': '/guides/tube-archivist',
-    '/guides/sprig-getting-started-workshop': '/guides/sprig-getting-started',
-    '/guides/macondo-docs-en-minecraft-modding': '/guides/minecraft-modding',
-    '/guides/jolts-guides-devboard-02-usb-c': '/guides/custom-devboard',
-    '/guides/jolts-guides-devboard-03-crystal': '/guides/custom-devboard',
-    '/guides/jolts-guides-devboard-09-fabrication': '/guides/custom-devboard',
-    '/guides/jolts-guides-devboard-index': '/guides/custom-devboard',
-    '/guides/jolts-guides-devboard-05-io-headers': '/guides/custom-devboard',
-    '/guides/jolts-guides-devboard-06-footprints': '/guides/custom-devboard',
-    '/guides/jolts-guides-devboard-10-hand-soldering': '/guides/custom-devboard',
-    '/guides/jolts-guides-devboard-04-flash': '/guides/custom-devboard',
-    '/guides/jolts-guides-devboard-08-silkscreen': '/guides/custom-devboard',
-    '/guides/jolts-guides-devboard-07-pcb-layout': '/guides/custom-devboard',
-    '/guides/jolts-guides-devboard-01-schematic': '/guides/custom-devboard',
-    '/guides/jolts-guides-flight-controller-01-planning': '/guides/flight-controller',
-    '/guides/jolts-guides-flight-controller-09-pcb-layout': '/guides/flight-controller',
-    '/guides/jolts-guides-flight-controller-10-routing': '/guides/flight-controller',
-    '/guides/jolts-guides-flight-controller-04-regulators': '/guides/flight-controller',
-    '/guides/jolts-guides-flight-controller-03-usb-charger': '/guides/flight-controller',
-    '/guides/jolts-guides-flight-controller-13-firmware': '/guides/flight-controller',
-    '/guides/jolts-guides-flight-controller-05-sensors': '/guides/flight-controller',
-    '/guides/jolts-guides-flight-controller-12-fabrication': '/guides/flight-controller',
-    '/guides/jolts-guides-flight-controller-07-mcu-schematic': '/guides/flight-controller',
-    '/guides/jolts-guides-flight-controller-11-finishing': '/guides/flight-controller',
-    '/guides/jolts-guides-flight-controller-02-lcsc-script': '/guides/flight-controller',
-    '/guides/jolts-guides-flight-controller-08-footprints': '/guides/flight-controller',
-    '/guides/jolts-guides-flight-controller-06-stm32cubemx': '/guides/flight-controller',
-    '/guides/jolts-guides-split-keyboard-01-libraries': '/guides/split-keyboard',
-    '/guides/jolts-guides-split-keyboard-02-schematic': '/guides/split-keyboard',
-    '/guides/jolts-guides-split-keyboard-03-footprints': '/guides/split-keyboard',
-    '/guides/jolts-guides-split-keyboard-index': '/guides/split-keyboard',
-    '/guides/jolts-guides-keeb-01-planning': '/guides/mechanical-keyboard',
-    '/guides/jolts-guides-keeb-index': '/guides/mechanical-keyboard',
-    '/guides/jolts-guides-keeb-05-pcb': '/guides/mechanical-keyboard',
-    '/guides/jolts-guides-keeb-06-case': '/guides/mechanical-keyboard',
-    '/guides/jolts-guides-keeb-04-footprints': '/guides/mechanical-keyboard',
-    '/guides/jolts-guides-keeb-03-schematic': '/guides/mechanical-keyboard',
-    '/guides/jolts-guides-keeb-02-kicad-setup': '/guides/mechanical-keyboard',
-    '/guides/jolts-guides-tamagotchi-07-enclosure': '/guides/tamagotchi',
-    '/guides/jolts-guides-tamagotchi-05-routing': '/guides/tamagotchi',
-    '/guides/jolts-guides-tamagotchi-06-order-your-board': '/guides/tamagotchi',
-    '/guides/jolts-guides-tamagotchi-index': '/guides/tamagotchi',
-    '/guides/jolts-guides-tamagotchi-04-footprint-fixes': '/guides/tamagotchi',
-    '/guides/jolts-guides-tamagotchi-02-schematic': '/guides/tamagotchi',
-    '/guides/jolts-guides-tamagotchi-03-pcb-layout': '/guides/tamagotchi',
-    '/guides/jolts-guides-tamagotchi-01-getting-started': '/guides/tamagotchi',
-    '/guides/twisted-docs-flightcontroller': '/guides/flight-controller',
-    '/guides/twisted-docs-split-keyboard': '/guides/split-keyboard',
-    '/guides/embassy-flask': '/guides/make-a-web-app-with-flask',
-    '/guides/pixl-120-first-project': '/guides/pixl-130-first-site',
-    '/guides/story-game': '/guides/making-a-text-adventure-game',
-    '/guides/voxel-animation': '/guides/3d-models-with-zdog',
-    '/guides/wizard-orpheus': '/guides/ai-docs-using-with-vercel-ai-sdk',
-    '/guides/fetch-a-hack-clubber': '/guides/learn-how-to-use-an-api',
-    '/guides/discord-message-bot': '/guides/pyramid-discord-bot',
-    '/guides/discord-bot-with-rust': '/guides/pyramid-discord-bot',
-    '/guides/slack-pfp': '/guides/go-slack-bot',
-    '/guides/json-db': '/guides/python-with-fastapi-and-uv',
-    '/guides/web-chat': '/guides/kuizzy',
-    '/guides/embassy-readme': '/guides/write-a-readme',
-    '/guides/embassy-website': '/guides/pixl-130-first-site',
-    '/guides/portfolio': '/guides/personal-website',
-    '/guides/git-and-github': '/guides/guide-to-web-dev-04-git-and-github',
-    '/guides/github-pages': '/guides/guide-to-web-dev-05-deploying-a-site',
-  },
+  // Keep old guide URLs working after duplicate and retired pages move to their current homes (src/lib/redirects.mjs).
+  redirects,
   integrations: [
     starlight({
       title: 'Hack Club Guides',
