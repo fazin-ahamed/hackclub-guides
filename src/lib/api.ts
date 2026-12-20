@@ -318,3 +318,27 @@ export function getApiProgram(slug: string, site?: SiteUrl) {
 export function getApiTopic(slug: string, site?: SiteUrl) {
   return getApiCatalog(site).then((catalog) => catalog.topics.find((topic) => topic.slug === slug));
 }
+
+export const PROGRAM_STATUSES = ['running', 'upcoming', 'ended'] as const;
+
+export async function getApiProgramsByStatus(status: string, site?: SiteUrl) {
+  const { apiVersion, generatedAt, programs } = await getApiCatalog(site);
+  const matching = programs.filter((program) => program.status === status);
+  return { apiVersion, generatedAt, count: matching.length, programs: matching };
+}
+
+export async function getApiGuidesByProgram(slug: string, site?: SiteUrl) {
+  const { apiVersion, generatedAt, programs, guides } = await getApiCatalog(site);
+  const program = programs.find((item) => item.slug === slug);
+  if (!program) return undefined;
+  const list = guides.filter((guide) => program.guideSlugs.includes(guide.slug));
+  return { apiVersion, generatedAt, count: list.length, guides: list };
+}
+
+export async function getApiGuidesByTopic(slug: string, site?: SiteUrl) {
+  const { apiVersion, generatedAt, topics, guides } = await getApiCatalog(site);
+  const topic = topics.find((item) => item.slug === slug);
+  if (!topic) return undefined;
+  const list = guides.filter((guide) => topic.guideSlugs.includes(guide.slug));
+  return { apiVersion, generatedAt, count: list.length, guides: list };
+}
