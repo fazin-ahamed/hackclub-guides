@@ -20,6 +20,7 @@ Keep each picture under 8 MB. No pictures? Delete this section.
 ## Checklist
 
 - [ ] The guide renders with `npm run dev` (open it at `http://localhost:4321/guides/<file-name>/`)
+- [ ] The guide is a plain Markdown `.md` file, with no `import` lines or components
 - [ ] The front matter is complete: `title`, `description`, `authors`, `topics`, `difficulty`, `time` and `last_checked` (a link guide also has `type: link` and `url`)
 - [ ] Every picture and clip has alt text that says what it shows
 - [ ] Topics are from the list (Web, Games, Hardware, CAD, Bots, Terminal, AI, Clubs) with the main one first, and languages are spelled like other guides (JavaScript, Python, C++)
