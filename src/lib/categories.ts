@@ -82,12 +82,15 @@ export const topicCategories: Record<string, CategorySet> = {
       ['Graphics and art', /\b(turtle|shapes?|draw\w*|art|shaders?|snowman|christmas)\b/i],
       ['Learn to code', /\b(basics?|intro\w*|first|learn|getting started)\b/i],
     ],
-    order: ['Learn to code', 'Apps and automation', 'Graphics and art', 'Data and charts', 'Security and ciphers'],
-    rest: 'Apps and automation',
+    order: ['Learn to code', 'Programs to build', 'Graphics and art', 'Data and charts', 'Security and ciphers'],
+    rest: 'Programs to build',
   },
   Terminal: {
-    rules: [['Linux', /\b(linux|ricing|rice|ubuntu|wsl|packages?|desktop)\b/i]],
-    order: ['Start here', 'Linux', 'Terminal apps'],
+    rules: [
+      ['Shell scripting', /\b(bash|fish|zsh|shell scripts?|scripting)\b/i],
+      ['Linux', /\b(linux|ricing|rice|ubuntu|packages?|desktop)\b/i],
+    ],
+    order: ['Start here', 'Shell scripting', 'Linux', 'Terminal apps'],
     rest: 'Terminal apps',
   },
   // Shown as "Tools and resources" (topicLabel in src/lib/topics.ts); guides still use topics: [Tools].
