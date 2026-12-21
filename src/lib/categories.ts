@@ -15,7 +15,7 @@ export type CategorySet = {
   minCategory?: number;
 };
 
-// Topics with no set of their own (Bots, AI, Clubs) use this.
+// Topics with no set of their own (Bots) use this.
 export const defaultCategories: CategorySet = {
   rules: [['Start here', /\b(basics?|intro|introduction|getting started|start here|first)\b/i]],
   order: ['Start here'],
@@ -92,6 +92,16 @@ export const topicCategories: Record<string, CategorySet> = {
     ],
     order: ['Start here', 'Shell scripting', 'Linux', 'Terminal apps'],
     rest: 'Terminal apps',
+  },
+  AI: {
+    rules: [['Machine learning', /\b(machine learning|train\w*|recogni\w*|teachable|neural|classif\w*|predict\w*)\b/i]],
+    order: ['Use AI in your apps', 'Machine learning'],
+    rest: 'Use AI in your apps',
+  },
+  Clubs: {
+    rules: [['Start a club', /\b(first meeting|second meeting|sponsor|venue|sign-?ups?|leadership|start\w* a club)\b/i]],
+    order: ['Start a club', 'Meetings and events'],
+    rest: 'Meetings and events',
   },
   // Shown as "Tools and resources" (topicLabel in src/lib/topics.ts); guides still use topics: [Tools].
   Tools: {

@@ -120,7 +120,6 @@ export const redirects = {
   '/guides/fallen-later-firmware': '/guides/fallen-firmware-set-up-the-arduino-ide',
   '/guides/fallen-later-design-a-case': '/guides/fallen-cad-sketch-the-case',
   '/guides/squeak-onshape-mouse': '/guides/squeak',
-  '/guides/tty-start': '/ysws/tty/',
 };
 
 /** Guide slugs like "guides/portfolio" whose address redirects to another page. */
