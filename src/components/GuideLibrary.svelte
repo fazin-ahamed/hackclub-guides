@@ -276,8 +276,14 @@
         (!ysws || g.ysws === ysws),
     );
     const order: Record<string, (a: GuideCard, b: GuideCard) => number> = {
-      // Inside one section a series keeps its order (1, 2, 3), then the rest A to Z.
-      az: (a, b) => (section ? (a.order ?? Infinity) - (b.order ?? Infinity) || 0 : 0) || a.title.localeCompare(b.title),
+      // Inside one section, the same order as the sidebar (byPlace in src/lib/sections.ts): a series by its
+      // order (1, 2, 3), then guides you read here before links, then easiest first, then A to Z.
+      az: (a, b) =>
+        (section
+          ? (a.order ?? Infinity) - (b.order ?? Infinity) || 0 ||
+            Number(!!a.href) - Number(!!b.href) ||
+            rank(a) - rank(b)
+          : 0) || a.title.localeCompare(b.title),
       new: (a, b) => (b.lastChecked ?? '').localeCompare(a.lastChecked ?? ''),
       short: (a, b) => a.minutes - b.minutes,
       easy: (a, b) => rank(a) - rank(b),
