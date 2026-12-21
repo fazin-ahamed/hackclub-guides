@@ -15,7 +15,12 @@ export const guideFields = z.object({
   credits: z.array(z.object({ name: z.string(), for: z.string(), url: z.string().url().optional() })).default([]),
   source: z.string().url().optional(), // where the guide first lived, like a workshops.hackclub.com page
   ysws: z.string().optional(), // slug of a page in src/content/docs/ysws
-  topics: z.array(z.string()).default([]),
+  topics: z.array(z.string()).default([]), // the first is the guide's main topic, where the sidebar files it
+  // The subcategory inside its main topic, like "Raspberry Pi" under Hardware (the list is in src/lib/categories.ts).
+  // Left out, the site picks one from the title.
+  category: z.string().optional(),
+  // Its place in a series inside that subcategory: 1, 2, 3... Guides with an order come first, in that order.
+  order: z.number().optional(),
   languages: z.array(z.string()).default([]),
   tags: z.array(z.string()).default([]), // extra words a guide is found by, like ["version control", "pcb"]; shown as chips
   difficulty: z.enum(['beginner', 'intermediate', 'advanced']).optional(),

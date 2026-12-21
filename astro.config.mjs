@@ -10,7 +10,7 @@ import { githubAlerts } from './src/lib/github-alerts.mjs';
 
 // The sidebar is built from each page's front matter, so a new guide shows up under its
 // topic (and a new program under its status) without editing this file.
-/** @typedef {{ slug: string, title: string, topic: string, description?: string, languages?: string, level?: string, status?: string, icon?: string, color?: string, ysws?: string, type?: string }} Page */
+/** @typedef {{ slug: string, title: string, topic: string, description?: string, languages?: string, level?: string, status?: string, icon?: string, color?: string, ysws?: string, type?: string, category?: string, order?: number }} Page */
 /** @param {string} dir @returns {Page[]} */
 const front = (dir) =>
   readdirSync(new URL(`./src/content/docs/${dir}/`, import.meta.url))
@@ -21,7 +21,7 @@ const front = (dir) =>
       const head = text.replace(/\r\n?/g, '\n').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
       /** @param {string} k */
       const field = (k) => head.match(new RegExp(`^\\s*${k}:\\s*(.+)$`, 'm'))?.[1].trim().replace(/^['"]|['"]$/g, '');
-      return { slug: `${dir}/${f.replace(/\.mdx?$/, '')}`, title: field('title') ?? f, topic: field('topics')?.replace(/^\[|\].*$/g, '').split(',')[0].replace(/^-\s*/, '').trim().replace(/^["']|["']$/g, '') || 'More', languages: field('languages'), description: field('description'), level: field('difficulty'), status: field('status'), icon: field('icon'), color: field('color'), ysws: field('ysws'), type: field('type') };
+      return { slug: `${dir}/${f.replace(/\.mdx?$/, '')}`, title: field('title') ?? f, topic: field('topics')?.replace(/^\[|\].*$/g, '').split(',')[0].replace(/^-\s*/, '').trim().replace(/^["']|["']$/g, '') || 'More', languages: field('languages'), description: field('description'), level: field('difficulty'), status: field('status'), icon: field('icon'), color: field('color'), ysws: field('ysws'), type: field('type'), category: field('category'), order: field('order') ? Number(field('order')) : undefined };
     });
 /** @param {Page} a @param {Page} b */
 const byName = (a, b) => a.title.localeCompare(b.title);
@@ -37,7 +37,7 @@ const ysws = front('ysws');
 const programOf = Object.fromEntries(ysws.map((p) => [p.slug.replace('ysws/', ''), p]));
 // A guide whose address redirects elsewhere is left out, so its sidebar link never opens a different guide.
 const guides = front('guides').filter((g) => !redirectedGuides.has(g.slug));
-// Topics and their sections (languages or categories) come from src/lib/sections.ts, which the home page's
+// Topics and their subcategories come from src/lib/sections.ts, which the home page's
 // filters and each guide's breadcrumb use too, so a guide sits in the same place everywhere.
 /** @param {string} [raw] */
 const languageList = (raw = '') => raw.replace(/^\[|\]$/g, '').split(',').map((l) => l.trim().replace(/^['"]|['"]$/g, '')).filter(Boolean);
@@ -60,7 +60,7 @@ const sectionGroup = (s, topic) => {
   // purpose: a language already is the section, so its guides sit directly under it (no third level).
   if (s.kind === 'language') return { label: s.label, badge: { text: topic, variant: /** @type {const} */ ('default'), class: 'topic-tag' }, collapsed: true, items };
   // A long category shows its first guides, then a red link that opens the home page filtered to the rest.
-  // Lowercase the first word only when it is a normal word, so "PCB design" and "CSS" keep their capitals.
+  // Lowercase the first word only when it is a normal word, so "USB hub" and "CSS" keep their capitals.
   const rest = items.length - SHOW_FIRST;
   const more = s.kind === 'rest' ? `More guides in ${topic} (${rest}) →` : `More ${s.label.replace(/^[A-Z](?![A-Z])/, (c) => c.toLowerCase())} guides (${rest}) →`;
   return { label: s.label, collapsed: true, items: items.length > SHOW_MORE_AT ? [...items.slice(0, SHOW_FIRST), sectionLink(topic, s.label, more)] : items };

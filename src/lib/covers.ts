@@ -3,7 +3,7 @@
 // Kubai icon on a white disc. Served as /covers/<guide>.svg (src/pages/covers/[slug].svg.ts) and
 // drawn into each page's share picture (src/lib/og.ts).
 import { toSvg, type KubaiIconData } from 'kubai-icons';
-import { BookOpen, Bot, Cpu, Cube, Gamepad, Globe, Sparkles, SquareTerminal, Users } from 'kubai-icons/line';
+import { BookOpen, Bot, CircuitBoard, Code, Cpu, Cube, Gamepad, Globe, Sparkles, SquareTerminal, Toolbox, Users } from 'kubai-icons/line';
 
 // Hack Club's palette, per topic: the plate, a deeper shade for the gradient and an accent for one shape.
 const look: Record<string, { bg: string; deep: string; accent: string; icon: KubaiIconData }> = {
@@ -15,6 +15,9 @@ const look: Record<string, { bg: string; deep: string; accent: string; icon: Kub
   terminal: { bg: '#21b58b', deep: '#148a68', accent: '#17171d', icon: SquareTerminal },
   ai: { bg: '#e8b10b', deep: '#c48f00', accent: '#ff8c37', icon: Sparkles },
   clubs: { bg: '#3c4858', deep: '#273240', accent: '#ec3750', icon: Users },
+  software: { bg: '#e2475f', deep: '#b93049', accent: '#338eda', icon: Code },
+  pcb: { bg: '#2c8c5a', deep: '#1c6a42', accent: '#f1c40f', icon: CircuitBoard },
+  tools: { bg: '#8492a6', deep: '#5f6b7c', accent: '#338eda', icon: Toolbox },
 };
 const fallback = { bg: '#8492a6', deep: '#5f6b7c', accent: '#ec3750', icon: BookOpen };
 // Pages that aren't a guide (home, programs, docs) use Hack Club red.

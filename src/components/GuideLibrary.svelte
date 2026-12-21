@@ -6,13 +6,14 @@
   import { colorFor, sortTopics, topicLabel } from '../lib/topics';
   // Kubai line icons (https://icons.kubai.design, MIT). They move when their row or card is hovered.
   import {
-    ArrowRight, ArrowUpRight, BookOpen, Bot, ChevronDown, Cpu, Cube, FlagTriangleRight, Gamepad, Globe,
-    Hourglass, Live, Search, Sparkles, SquareTerminal, Users,
+    ArrowRight, ArrowUpRight, BookOpen, Bot, ChevronDown, CircuitBoard, Code, Cpu, Cube, FlagTriangleRight, Gamepad, Globe,
+    Hourglass, Live, Search, Sparkles, SquareTerminal, Toolbox, Users,
   } from 'kubai-icons-svelte/line';
 
   // One icon per topic, for the tabs and for guides that have no picture yet. A topic not listed here gets the book.
   const topicIcons: Record<string, typeof Globe> = {
     web: Globe, games: Gamepad, hardware: Cpu, cad: Cube, bots: Bot, terminal: SquareTerminal, ai: Sparkles, clubs: Users,
+    software: Code, pcb: CircuitBoard, tools: Toolbox,
   };
   // Only a topic the list names gets its icon; a plain lookup would also take inherited keys such as "constructor".
   const iconFor = (t: string) => (Object.prototype.hasOwnProperty.call(topicIcons, t.toLowerCase()) ? topicIcons[t.toLowerCase()] : BookOpen);
@@ -84,7 +85,7 @@
     { value: '', label: 'All programs' },
     ...programGroups.flatMap((grp) => grp.items.map((p) => ({ value: p.slug, label: `${p.name} (${counted(p.slug)})`, group: grp.label }))),
   ]);
-  // The sections of the picked topic (a language, or a category like "PCB design"), as a dropdown.
+  // The subcategories of the picked topic (like "Raspberry Pi"), as a dropdown.
   const sectionOptions = $derived(
     sectionList ? [{ value: '', label: `All ${topicLabel(topic)}` }, ...sectionList.items.map((i) => ({ value: i.label, label: `${i.label} (${i.count})` }))] : [],
   );
@@ -116,8 +117,8 @@
   let level = $state('');
   let length = $state('');
   let ysws = $state(fixedYsws);
-  // A section inside the topic you're in, the same sub-groups as the sidebar: a language like "Python" under
-  // Terminal, or a category like "PCB design" under Hardware (src/lib/sections.ts).
+  // A section inside the topic you're in, the same subcategories as the sidebar, like "Raspberry Pi" under
+  // Hardware (src/lib/sections.ts).
   let section = $state('');
   const sectionList = $derived(topic ? topicSections[topic] : undefined);
   // When a topic's sections are its languages, the section chips do the Language dropdown's job, so it hides.
@@ -275,7 +276,8 @@
         (!ysws || g.ysws === ysws),
     );
     const order: Record<string, (a: GuideCard, b: GuideCard) => number> = {
-      az: (a, b) => a.title.localeCompare(b.title),
+      // Inside one section a series keeps its order (1, 2, 3), then the rest A to Z.
+      az: (a, b) => (section ? (a.order ?? Infinity) - (b.order ?? Infinity) || 0 : 0) || a.title.localeCompare(b.title),
       new: (a, b) => (b.lastChecked ?? '').localeCompare(a.lastChecked ?? ''),
       short: (a, b) => a.minutes - b.minutes,
       easy: (a, b) => rank(a) - rank(b),
@@ -289,11 +291,7 @@
     .filter((g) => g.difficulty === 'beginner' && !g.href)
     .sort((a, b) => Number(!!b.thumbnail) - Number(!!a.thumbnail) || a.minutes - b.minutes)
     .slice(0, 3);
-  // Small topics stay in the sidebar, but get no tab of their own here.
-  const hiddenTabs = ['Writing', 'Graphics', 'Blockchain', 'Robotics'];
-  const tabs = topics
-    .filter((t) => !hiddenTabs.includes(t))
-    .map((t) => ({ topic: t, color: colorFor(t), count: guides.filter((g) => g.topics.includes(t)).length }));
+  const tabs = topics.map((t) => ({ topic: t, color: colorFor(t), count: guides.filter((g) => g.topics.includes(t)).length }));
   // The topic tabs stay on one line. Arrows scroll them, and each shows only when there is more to scroll to.
   let tabsEl = $state<HTMLElement>();
   let canBack = $state(false);

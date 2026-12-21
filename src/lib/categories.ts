@@ -1,115 +1,110 @@
-// The categories inside a big topic group. src/lib/sections.ts uses them to build the sections that the sidebar,
-// the home page's section pills and each guide's breadcrumb all share, so they always agree on which guide is where.
+// The subcategories inside each topic. src/lib/sections.ts uses them to build the sections that the sidebar,
+// the home page's section menu and each guide's breadcrumb all share, so they always agree on which guide is where.
 //
-// `rules` are tested top to bottom and the first match wins, so the narrower rules come first.
-// `order` is how the categories show: where to start, then kinds of project from the most common to the most
-// specialised, then a program's own cards, and "More" (the guides no rule matched) always last.
+// Most guides name their subcategory with `category:` in their front matter. The rules here place the rest
+// (and any new guide that leaves it out) from words in the title, then the description. They are tested top to
+// bottom and the first match wins, so the narrower rules come first.
+// `order` is how the subcategories show: where to start, then kinds of project from the most common to the most
+// specialised, and the guides no rule matched (`rest`) last.
 
 export type CategorySet = {
   rules: [string, RegExp][];
   order: string[];
   rest?: string;
   restFirst?: boolean;
-  categoriesOnly?: boolean;
   minCategory?: number;
 };
 
-// The Crescent YSWS gives each challenge its own guide, "The Arcade card", "The SSH card" and so on.
-const crescentCards: [string, RegExp] = ['Crescent cards', /^the [\w -]+ card\b/i];
-
-export const softwareCategories: CategorySet = {
-  rules: [
-    crescentCards,
-    ['Learn the basics', /\b(basics?|intro|introduction|getting started|starting|learn|functional programming|first)\b/i],
-    ['Apps and tools', /\b(app|todo|to-do|notes?|dashboard|weather|calculator|calendar|pomodoro|stopwatch|clock|timer|password|editor|ide|notepad|search|shortener|form|quotes?|generator|mockup|typing|journal|navbar|menu|website|site|login)\b/i],
-    ['Games and graphics', /\b(games?|p5|p5\.js|canvas|paint|draw|fractals?|patterns?|particles?|simulation|3d|animat\w*|snow ?globe|art|visuali[sz]\w*|thunder\w*|lofi|paper\.js|geometric|sketch|splatter|trees?|wheels?|pad)\b/i],
-    ['Music and sound', /\b(music|audio|sound|tone|synth|piano|speech|voice|drum|oscill\w*)\b/i],
-    ['Hacks and easter eggs', /\b(extensions?|chrome|konami|easter|rickroll|hack\w*|kahoot|bitcoin|bank|slack)\b/i],
-    ['Frameworks', /\b(react|next\.?js|vue|mean\.?js|styled|hooks?|components?|svelte|leaflet)\b/i],
-    ['Real-time and backend', /\b(firebase|chat|websockets?|sockets?|apis?|serverless|netlify|node|servers?|real-?time|collaborat\w*|database|json)\b/i],
-  ],
-  order: ['Learn the basics', 'Apps and tools', 'Games and graphics', 'Music and sound', 'Real-time and backend', 'Frameworks', 'Hacks and easter eggs', 'Crescent cards'],
+// Topics with no set of their own (Bots, AI, Clubs) use this.
+export const defaultCategories: CategorySet = {
+  rules: [['Start here', /\b(basics?|intro|introduction|getting started|start here|first)\b/i]],
+  order: ['Start here'],
 };
 
-// Each topic has its own set, since "Frameworks" means nothing under Hardware and "Games" says nothing under Games.
 export const topicCategories: Record<string, CategorySet> = {
-  Games: {
-    rules: [
-      crescentCards,
-      ['Sprig', /\bsprig\b/i],
-      ['Visual novels', /\b(visual novels?|storyboard|storytelling|renpy|ren'py)\b/i],
-      ['Minecraft', /\bminecraft\b/i],
-      ['Music and sound', /\b(music|sound|rhythm|midi|jukebox|audio)\b/i],
-      ['Learn the basics', /\b(basics?|intro|introduction|getting started|first|beginner\S*)\b/i],
-      ['Game engines', /(\b(godot|gamemaker|pico-8|kaboom|unity|love2d|twine|micro:bit|engine)\b|LÖVE)/i],
-      ['Classic games', /\b(snake|pac-?man|breakout|tic tac toe|rock paper|hangman|battleship|flappy|platformer|maze|memory|whack\w*|dodg\w*|soccer|clicker|dice|craps|adventure|mad libs)\b/i],
-    ],
-    order: ['Learn the basics', 'Classic games', 'Game engines', 'Sprig', 'Visual novels', 'Minecraft', 'Music and sound', 'Crescent cards'],
-    categoriesOnly: true,
-    minCategory: 1,
-  },
-  // Web is split into the two things people look for: plain websites and CSS, and web extensions and the
-  // development tools behind bigger web projects. Everything else (games, small apps) is "Web apps and games".
   Web: {
     rules: [
-      // Servers, hosting and APIs are a useful group even when a guide does not mention a specific host.
-      ['Servers and APIs', /\b(apis?|self-?host\w*|hosting|host (your|on)|tunnels?|ngrok|navidrome|nest|standalone server|docker|containers?|volumes?|hardlinks?|torrents?|usenet|media server)\b/i],
-      ['Websites and CSS', /\b(css|html|websites?|layouts?|landing|portfolio|responsive|styl(e|es|ing)|navbar|webpages?|flexbox|tailwind|bootstrap|fonts?|scrapbook|blog|parallax)\b/i],
-      // Guides built with a front-end framework, ahead of the wider development rule that also names them.
-      ['React and frameworks', /\b(react|vue|svelte|next\.?js|angular|solid\.?js|astro|frameworks?)\b/i],
-      ['Web extensions and development', /\b(extensions?|chrome|firefox|browser|bookmarklets?|userscripts?|add-?ons?|apis?|backend|servers?|node|express|databases?|firebase|deploy\w*|websockets?|json|javascript|js|git|github|web ?components?|react|vue|svelte|next\.?js|frameworks?|hono|gin|flask|django|serverless|netlify|vercel|webhooks?|graphql|typescript|npm|sites?|hosting)\b/i],
-      ['Games and graphics', /\b(games?|p5|p5\.js|canvas|paint|draw\w*|animat\w*|3d|art|snake|pong|breakout|music|sound|audio|simulation|fractals?)\b/i],
+      ['Servers and self-hosting', /\b(self-?host\w*|host (your|on)|tunnels?|ngrok|nest|docker|containers?|compose|jellyfin|immich|navidrome|pi-hole|media server|minecraft server|domain)\b/i],
+      ['Browser extensions', /\b(extensions?|userscripts?|bookmarklets?|add-?ons?)\b/i],
+      ['APIs and backends', /\b(apis?|backend|express|databases?|firebase|websockets?|flask|django|fastapi|hono|gin|serverless|webhooks?|graphql|sql|scrap\w*)\b/i],
+      ['Frameworks', /\b(react|vue|svelte|next\.?js|angular|astro|web components?)\b/i],
+      ['Music and sound', /\b(music|audio|sound|tunes?|synth|drum|speech|speak)\b/i],
+      ['Graphics and animation', /\b(canvas|p5|three\.?js|3d|vr|ar|animat\w*|art|paint\w*|draw\w*|fractals?|particles?|patterns?|snow ?globe|sketch)\b/i],
+      ['Websites and CSS', /\b(css|html|websites?|site|layouts?|landing|portfolio|blog|responsive|navbar|flexbox|tailwind|fonts?|parallax|scrapbook)\b/i],
     ],
-    order: ['Websites and CSS', 'Servers and APIs', 'React and frameworks', 'Web extensions and development', 'Games and graphics'],
-    rest: 'Web apps and tools',
-    categoriesOnly: true,
-    minCategory: 1,
+    order: ['Start here', 'Websites and CSS', 'Web apps', 'Frameworks', 'APIs and backends', 'Servers and self-hosting', 'Browser extensions', 'Graphics and animation', 'Music and sound'],
+    rest: 'Web apps',
+  },
+  Games: {
+    rules: [
+      ['Sprig', /\bsprig\b/i],
+      ['Visual novels', /\b(visual novels?|storyboard|storytelling|renpy|ren'py|twine|dialogue)\b/i],
+      ['Minecraft', /\bminecraft\b/i],
+      ['Game resources', /\b(assets?|sprites?|pixel art|resources|music theory)\b/i],
+      ['Music and sound', /\b(music|sound|rhythm|midi|jukebox|audio)\b/i],
+      ['Game engines', /(\b(godot|gamemaker|pico-8|unity|roblox|micro:bit|engine)\b|LÖVE)/i],
+      ['Classic games', /\b(snake|pac-?man|breakout|tic tac toe|rock paper|hangman|battleship|flappy|platformer|maze|memory|dodg\w*|clicker|dice|adventure)\b/i],
+    ],
+    order: ['Start here', 'Classic games', 'Games in the terminal', 'Game engines', 'Sprig', 'Visual novels', 'Minecraft', 'Music and sound', 'Game resources'],
+    rest: 'More games',
+    minCategory: 2,
   },
   Hardware: {
     rules: [
-      ['PCB design', /\b(pcbs?|kicad|easyeda|footprint|drc|devboard|rp2040|flight controller|lora|usb hub|555)\b/i],
-      ['Keyboards and macropads', /\b(keyboards?|macropad|hackpad|qmk|midi)\b/i],
-      ['Raspberry Pi and Arduino', /\b(pi|raspberry|raspbian|arduino|uno|esp32|leds?)\b/i],
+      ['Tamagotchi', /\btamagotchi\b/i],
+      ['USB hub', /\busb hub\b/i],
+      ['Keyboards and macropads', /\b(keyboards?|macropad|hackpad|qmk|midi|mouse)\b/i],
+      ['Robotics', /\b(robots?|robotics|ros ?2?|teleop|imu|gyro)\b/i],
+      ['Raspberry Pi', /\b(raspberry|raspi|pi)\b/i],
+      ['Arduino and microcontrollers', /\b(arduino|uno|esp32|led|microcontrollers?|blink)\b/i],
     ],
-    order: ['Raspberry Pi and Arduino', 'PCB design', 'Keyboards and macropads'],
-    // Hardware's guides are mostly things to build, so that section comes first and is named for it.
-    rest: 'Hardware projects',
-    restFirst: true,
-    categoriesOnly: true,
-    minCategory: 1,
+    order: ['Start here', 'Arduino and microcontrollers', 'Raspberry Pi', 'Keyboards and macropads', 'Tamagotchi', 'USB hub', 'Robotics', 'Projects'],
+    rest: 'Projects',
   },
-  // General resources live under Tools. Hardware design references are separated from software setup;
-  // guides that fit neither category remain under the "Other" section.
-  Tools: {
-    rules: [
-      ['Software', /\b(software setup|set up go|install go|ubuntu|linux|asset librar\w*|sprites|backgrounds)\b/i],
-      ['Hardware', /\b(hardware|pcbs?|parts|sourcing|ordering|bill of materials|\bbom\b|schematic|design tips|project journal|journaling|mass.produc\w*|checklist)\b/i],
-    ],
-    order: ['Software', 'Hardware'],
-    rest: 'Other',
-    categoriesOnly: true,
-    minCategory: 1,
+  PCB: {
+    rules: [['Learn PCB design', /\b(tutorial|kicad|easyeda|footprints?|symbols?|drc|schematics?|basics?|intro\w*)\b/i]],
+    order: ['Learn PCB design', 'Boards to build'],
+    rest: 'Boards to build',
   },
-  // CAD guides are mostly PCB projects drawn in KiCad, plus the cases and keyboards built around them, so it
-  // is split the way Hardware is. The first rule that matches the title wins.
   CAD: {
     rules: [
-      ['Keyboards and macropads', /\b(keyboards?|macropad|hackpad|qmk)\b/i],
-      ['CAD tools', /\b(onshape|freecad|tinkercad|fusion|decorative cad|in cad)\b/i],
-      ['3D printing', /\b(3d[- ]?print\w*|printers?|corexy|hinges?|keycaps?)\b/i],
-      ['Cases and enclosures', /\b(cases?|enclosures?|shell|holes|design tips)\b/i],
-      ['PCB design', /\b(pcbs?|kicad|schematics?|footprints?|routing|drc|devboard|flight controller|rp2040|usb hub|silkscreen|soldering|fabrication|tamagotchi|squeak|spotify|bluetooth)\b/i],
+      ['3D printing', /\b(3d[- ]?print\w*|printers?|corexy|hinges?)\b/i],
+      ['Cases and enclosures', /\b(cases?|enclosures?|shell|holes)\b/i],
+      ['Learn CAD', /\b(onshape|freecad|tinkercad|fusion|basics?|intro\w*)\b/i],
     ],
-    order: ['PCB design', 'Cases and enclosures', 'Keyboards and macropads', '3D printing', 'CAD tools'],
-    rest: 'More CAD',
-    categoriesOnly: true,
+    order: ['Learn CAD', 'Cases and enclosures', 'Things to design', '3D printing'],
+    rest: 'Things to design',
+  },
+  Software: {
+    rules: [
+      ['Security and ciphers', /\b(password|hash\w*|cipher|crypt\w*|security)\b/i],
+      ['Data and charts', /\b(data|charts?|graphs?|visuali[sz]\w*|stocks?|fibonacci)\b/i],
+      ['Graphics and art', /\b(turtle|shapes?|draw\w*|art|shaders?|snowman|christmas)\b/i],
+      ['Learn to code', /\b(basics?|intro\w*|first|learn|getting started)\b/i],
+    ],
+    order: ['Learn to code', 'Apps and automation', 'Graphics and art', 'Data and charts', 'Security and ciphers'],
+    rest: 'Apps and automation',
+  },
+  Terminal: {
+    rules: [['Linux', /\b(linux|ricing|rice|ubuntu|wsl|packages?|desktop)\b/i]],
+    order: ['Start here', 'Linux', 'Terminal apps'],
+    rest: 'Terminal apps',
+  },
+  // Shown as "Tools and resources" (topicLabel in src/lib/topics.ts); guides still use topics: [Tools].
+  Tools: {
+    rules: [
+      ['Hardware', /\b(pcbs?|kicad|jlcpcb|bom|schematics?|sourcing|parts|hardware|soldering|design tips)\b/i],
+      ['Software', /\b(git|github|readme|markdown|code|hackatime|devlog|software|setup|set up|ide)\b/i],
+    ],
+    order: ['Software', 'Hardware', 'Other'],
+    rest: 'Other',
   },
 };
 
-export const setFor = (topic: string): CategorySet => topicCategories[topic] ?? softwareCategories;
+export const setFor = (topic: string): CategorySet => topicCategories[topic] ?? defaultCategories;
 
-// The category a guide belongs to inside a topic: its title decides first, then its description
-// ("Build a USB Hub" is a PCB, even if its description mentions a keyboard). undefined means no rule matched.
+// The subcategory the rules give a guide inside a topic: its title decides first, then its description.
+// undefined means no rule matched. A guide's own `category` wins over this (see sectionOf in src/lib/sections.ts).
 export function categoryOf(topic: string, title: string, description = ''): string | undefined {
   const { rules } = setFor(topic);
   const hit = rules.find(([, re]) => re.test(title)) ?? rules.find(([, re]) => re.test(description));
