@@ -6,7 +6,7 @@
 // its lower edge.
 // A YSWS program page: the program's logo on its own colour, what it is, whether it runs, and its site.
 import Default from '@astrojs/starlight/components/PageTitle.astro';
-import { sortTopics } from '../lib/topics';
+import { sortTopics, topicLabel } from '../lib/topics';
 import { getGuides, getPrograms, authorsOf, coverOf } from '../lib/guides';
 import flag from '../assets/flag-standalone.svg';
 import Icon from '../components/Icon.astro';
@@ -44,7 +44,7 @@ const languages = card?.languages ?? d.languages;
 // The home intro: how many guides there are and the first few topics, so the line stays true.
 const all = isHome ? await getGuides() : [];
 const topicNames = isHome ? sortTopics([...new Set(all.flatMap((g) => g.topics))]) : [];
-const someTopics = topicNames.slice(0, 3).map((t) => t.toLowerCase());
+const someTopics = topicNames.slice(0, 3).map((t) => topicLabel(t).toLowerCase());
 // A ./relative picture only works after the upload script swaps in its CDN link.
 const cover = d.thumbnail && /^(https?:\/\/|\/[^/])/.test(d.thumbnail) ? d.thumbnail : undefined;
 // A guide with no picture gets a drawn one in its topic's colour (src/pages/covers/[slug].svg.ts).
@@ -77,7 +77,7 @@ const stats: Stat[] = isGuide
       <Breadcrumb
         items={[
           { label: 'Guides', href: '/' },
-          ...(topic ? [{ label: topic, href: `/?topic=${encodeURIComponent(topic)}#guides` }] : []),
+          ...(topic ? [{ label: topicLabel(topic), href: `/?topic=${encodeURIComponent(topic)}#guides` }] : []),
           ...(topic && section ? [{ label: section, href: `/?topic=${encodeURIComponent(topic)}&section=${encodeURIComponent(section)}#guides` }] : []),
           ...(program ? [{ label: program.name, href: `/ysws/${program.slug}/` }] : []),
         ] as Crumb[]}

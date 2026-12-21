@@ -8,7 +8,7 @@
 // the search icon opens out into the whole bar.
 // Ctrl K (Cmd K on a Mac) or "/" from anywhere puts you in it, arrows move, Enter opens, Escape clears and closes.
 import { getGuides, getPrograms } from '../lib/guides';
-import { colorFor, sortTopics } from '../lib/topics';
+import { colorFor, sortTopics, topicLabel } from '../lib/topics';
 import Icon from '../components/Icon.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -23,6 +23,7 @@ const data = {
     u: g.href ?? `${base}/${g.slug}/`,
     x: g.href ? 1 : 0,
     tp: g.topics,
+    tl: g.topics.map(topicLabel),
     m: [...g.languages, ...g.tags],
     p: g.yswsName ?? '',
     c: colorFor(g.topics[0] ?? ''),
@@ -30,7 +31,7 @@ const data = {
   programs: programs
     .filter((p) => p.guides > 0 || p.status !== 'ended')
     .map((p) => ({ n: p.name, u: `${base}/ysws/${p.slug}/`, i: p.icon ?? '', c: p.color, s: p.status })),
-  topics: topics.map((t) => ({ n: t, c: colorFor(t), k: guides.filter((g) => g.topics.includes(t)).length })),
+  topics: topics.map((t) => ({ n: topicLabel(t), v: t, c: colorFor(t), k: guides.filter((g) => g.topics.includes(t)).length })),
 };
 ---
 
@@ -78,9 +79,9 @@ const data = {
 <script is:inline type="application/json" id="find-data" set:html={JSON.stringify(data)} />
 
 <script>
-  type Guide = { t: string; d: string; u: string; x: number; tp: string[]; m: string[]; p: string; c: string };
+  type Guide = { t: string; d: string; u: string; x: number; tp: string[]; tl: string[]; m: string[]; p: string; c: string };
   type Prog = { n: string; u: string; i: string; c: string; s: 'running' | 'ended' | 'upcoming' };
-  type Topic = { n: string; c: string; k: number };
+  type Topic = { n: string; v: string; c: string; k: number };
   type Row = { href: string; ext?: boolean; html: string; kind: string };
 
   // Plain lower case for matching: no accents, odd spaces turned into plain ones.
@@ -105,7 +106,7 @@ const data = {
       const guides = raw.guides.map((g) => ({
         g,
         title: wordsOf(g.t),
-        meta: wordsOf([...g.tp, ...g.m, g.p].join(' ')),
+        meta: wordsOf([...g.tp, ...g.tl, ...g.m, g.p].join(' ')),
         desc: wordsOf(g.d),
       }));
       const programs = raw.programs.map((p) => ({ p, words: wordsOf(p.n) }));
@@ -128,7 +129,7 @@ const data = {
         href: g.u,
         ext: !!g.x,
         kind,
-        html: `${dot(g.c)}<span class="txt"><span class="name">${esc(g.t)}</span><span class="where">${esc([g.tp[0], g.p].filter(Boolean).join(' · '))}</span></span>${g.x ? '<span class="tag">Other site</span>' : ''}`,
+        html: `${dot(g.c)}<span class="txt"><span class="name">${esc(g.t)}</span><span class="where">${esc([g.tl[0], g.p].filter(Boolean).join(' · '))}</span></span>${g.x ? '<span class="tag">Other site</span>' : ''}`,
       });
       const progRow = (p: Prog): Row => ({
         href: p.u,
@@ -168,7 +169,7 @@ const data = {
 
       // Nothing typed yet: the quickest ways in.
       const idle = () => {
-        const chips = raw.topics.map((t) => `<a class="chip" href="${raw.base}/?topic=${encodeURIComponent(t.n)}#guides" style="--c:${esc(t.c)}">${esc(t.n)} <span>${t.k}</span></a>`).join('');
+        const chips = raw.topics.map((t) => `<a class="chip" href="${raw.base}/?topic=${encodeURIComponent(t.v)}#guides" style="--c:${esc(t.c)}">${esc(t.n)} <span>${t.k}</span></a>`).join('');
         const start = [
           { href: `${raw.base}/?level=beginner`, kind: 'start', html: `${dot('var(--hc-red)')}<span class="txt"><span class="name">Beginner guides</span><span class="where">Never built anything? Start here</span></span>` },
           { href: `${raw.base}/#guides`, kind: 'start', html: `${dot('var(--g-muted)')}<span class="txt"><span class="name">All ${raw.guides.length} guides</span><span class="where">Filter by topic, program, level and time</span></span>` },

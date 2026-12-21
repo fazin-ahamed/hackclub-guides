@@ -46,14 +46,14 @@ export const topicCategories: Record<string, CategorySet> = {
     ],
     order: ['Learn the basics', 'Classic games', 'Game engines', 'Sprig', 'Visual novels', 'Minecraft', 'Music and sound', 'Crescent cards'],
     categoriesOnly: true,
-    minCategory: 2,
+    minCategory: 1,
   },
   // Web is split into the two things people look for: plain websites and CSS, and web extensions and the
   // development tools behind bigger web projects. Everything else (games, small apps) is "Web apps and games".
   Web: {
     rules: [
-      // Hosting a server or exposing one to the internet. Narrow on purpose: "API" alone would pull in every API tutorial.
-      ['Servers and APIs', /\b(self-?host\w*|hosting|host (your|on)|tunnels?|ngrok|navidrome|nest|standalone server|your API|API explorer|docker|containers?|volumes?|hardlinks?|torrents?|usenet|media server)\b/i],
+      // Servers, hosting and APIs are a useful group even when a guide does not mention a specific host.
+      ['Servers and APIs', /\b(apis?|self-?host\w*|hosting|host (your|on)|tunnels?|ngrok|navidrome|nest|standalone server|docker|containers?|volumes?|hardlinks?|torrents?|usenet|media server)\b/i],
       ['Websites and CSS', /\b(css|html|websites?|layouts?|landing|portfolio|responsive|styl(e|es|ing)|navbar|webpages?|flexbox|tailwind|bootstrap|fonts?|scrapbook|blog|parallax)\b/i],
       // Guides built with a front-end framework, ahead of the wider development rule that also names them.
       ['React and frameworks', /\b(react|vue|svelte|next\.?js|angular|solid\.?js|astro|frameworks?)\b/i],
@@ -63,19 +63,32 @@ export const topicCategories: Record<string, CategorySet> = {
     order: ['Websites and CSS', 'Servers and APIs', 'React and frameworks', 'Web extensions and development', 'Games and graphics'],
     rest: 'Web apps and tools',
     categoriesOnly: true,
+    minCategory: 1,
   },
   Hardware: {
     rules: [
-      ['Keyboards and macropads', /\b(keyboards?|macropad|hackpad|qmk|midi)\b/i],
-      ['Hardware resources', /\b(order\w*|jlcpcb|mass.produc\w*|manufactur\w*|sourcing|bill of materials|bom|schematic best practices|hardware resources)\b/i],
       ['PCB design', /\b(pcbs?|kicad|easyeda|footprint|drc|devboard|rp2040|flight controller|lora|usb hub|555)\b/i],
+      ['Keyboards and macropads', /\b(keyboards?|macropad|hackpad|qmk|midi)\b/i],
       ['Raspberry Pi and Arduino', /\b(pi|raspberry|raspbian|arduino|uno|esp32|leds?)\b/i],
     ],
-    order: ['Raspberry Pi and Arduino', 'PCB design', 'Keyboards and macropads', 'Hardware resources'],
+    order: ['Raspberry Pi and Arduino', 'PCB design', 'Keyboards and macropads'],
     // Hardware's guides are mostly things to build, so that section comes first and is named for it.
     rest: 'Hardware projects',
     restFirst: true,
     categoriesOnly: true,
+    minCategory: 1,
+  },
+  // General resources live under Tools. Hardware design references are separated from software setup;
+  // guides that fit neither category remain under the "Other" section.
+  Tools: {
+    rules: [
+      ['Software', /\b(software setup|set up go|install go|ubuntu|linux|asset librar\w*|sprites|backgrounds)\b/i],
+      ['Hardware', /\b(hardware|pcbs?|parts|sourcing|ordering|bill of materials|\bbom\b|schematic|design tips|project journal|journaling|mass.produc\w*|checklist)\b/i],
+    ],
+    order: ['Software', 'Hardware'],
+    rest: 'Other',
+    categoriesOnly: true,
+    minCategory: 1,
   },
   // CAD guides are mostly PCB projects drawn in KiCad, plus the cases and keyboards built around them, so it
   // is split the way Hardware is. The first rule that matches the title wins.

@@ -4,6 +4,7 @@ import starlight from '@astrojs/starlight';
 import svelte from '@astrojs/svelte';
 import { readdirSync, readFileSync } from 'node:fs';
 import { topicSections } from './src/lib/sections.ts';
+import { topicLabel } from './src/lib/topics.ts';
 import { redirects, redirectedGuides } from './src/lib/redirects.mjs';
 import { githubAlerts } from './src/lib/github-alerts.mjs';
 
@@ -70,7 +71,7 @@ const githubItems = github.map(guideItem);
 // Topics in the same order as the tabs on the home page (src/lib/topics.ts), folded until you open one.
 // The topic of the page you're on opens by itself.
 const topicGroups = sectioned.map((t) => ({
-  label: t.topic,
+  label: topicLabel(t.topic),
   collapsed: true,
   items: t.kind === 'flat' ? t.pages.map(guideItem) : t.sections.map((s) => sectionGroup(s, t.topic)),
 }));

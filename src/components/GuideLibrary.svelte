@@ -3,7 +3,7 @@
   import { tick, untrack } from 'svelte';
   import Dropdown from './Dropdown.svelte';
   import { lockScroll, PHONE } from '../lib/sheet';
-  import { colorFor, sortTopics } from '../lib/topics';
+  import { colorFor, sortTopics, topicLabel } from '../lib/topics';
   // Kubai line icons (https://icons.kubai.design, MIT). They move when their row or card is hovered.
   import {
     ArrowRight, ArrowUpRight, BookOpen, Bot, ChevronDown, Cpu, Cube, FlagTriangleRight, Gamepad, Globe,
@@ -86,7 +86,7 @@
   ]);
   // The sections of the picked topic (a language, or a category like "PCB design"), as a dropdown.
   const sectionOptions = $derived(
-    sectionList ? [{ value: '', label: `All ${topic}` }, ...sectionList.items.map((i) => ({ value: i.label, label: `${i.label} (${i.count})` }))] : [],
+    sectionList ? [{ value: '', label: `All ${topicLabel(topic)}` }, ...sectionList.items.map((i) => ({ value: i.label, label: `${i.label} (${i.count})` }))] : [],
   );
   const levelOptions = [{ value: '', label: 'Any level' }, ...levels.map((l) => ({ value: l, label: levelName(l) }))];
   const lengthOptions = [{ value: '', label: 'Any length' }, ...Object.entries(lengths).map(([k, v]) => ({ value: k, label: v.label }))];
@@ -435,7 +435,7 @@
         {#each tabs as t (t.topic)}
           {@const Topic = iconFor(t.topic)}
           <button type="button" class:on={topic === t.topic} aria-pressed={topic === t.topic} style="--c: {t.color}" onclick={() => pickTopic(topic === t.topic ? '' : t.topic)}>
-            <span class="ti" aria-hidden="true"><Topic size={17} strokeWidth={2} trigger="parent" /></span>{t.topic} <span class="n">{t.count}</span>
+            <span class="ti" aria-hidden="true"><Topic size={17} strokeWidth={2} trigger="parent" /></span>{topicLabel(t.topic)} <span class="n">{t.count}</span>
           </button>
         {/each}
       </div>
@@ -509,7 +509,7 @@
       {#each sections as s (s.topic)}
         <div class="topic-row" style="--c: {s.color}">
           <div class="topic-head">
-            <h3>{s.topic} <span class="n">{s.count}</span></h3>
+            <h3>{topicLabel(s.topic)} <span class="n">{s.count}</span></h3>
             <button type="button" class="see-all" onclick={() => (topic = s.topic)}>See all {s.count} <ArrowRight size={15} strokeWidth={2.2} trigger="parent" /></button>
           </div>
           <ul class="cards">

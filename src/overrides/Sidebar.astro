@@ -9,6 +9,7 @@ import SiteTitle from './SiteTitle.astro';
 import type { StarlightRouteData } from '@astrojs/starlight/route-data';
 import { getGuides, getSections } from '../lib/guides';
 import { docsNav } from '../lib/docs-nav';
+import { topicLabel } from '../lib/topics';
 
 // The docs for guides (src/content/docs/docs/) get their own sidebar, so the guide library's sidebar stays about guides.
 // Starlight draws whatever is in locals.starlightRoute.sidebar, so swap it for these pages.
@@ -48,6 +49,7 @@ const langCounts: Record<string, Record<string, number>> = Object.fromEntries(
 const topicCounts = Object.fromEntries(
   [...new Set(guides.flatMap((g) => g.topics))].map((t) => [t, guides.filter((g) => g.topics.includes(t)).length]),
 );
+const topicLabels = Object.fromEntries(Object.keys(topicCounts).map((topic) => [topic, topicLabel(topic)]));
 ---
 
 <div class="panel-brand"><SiteTitle /></div>
@@ -55,13 +57,13 @@ const topicCounts = Object.fromEntries(
 <div data-sidebar-list data-docs={onDocs ? '' : undefined}><Default /></div>
 {onDocs && <a class="docs-back" href="/">Back to the guides</a>}
 
-<script is:inline type="application/json" id="sidebar-data" set:html={JSON.stringify({ topicCounts, langCounts })} />
+<script is:inline type="application/json" id="sidebar-data" set:html={JSON.stringify({ topicCounts, topicLabels, langCounts })} />
 
 <script>
   // define:vars would make this script inline, and an inline script is not compiled: the TypeScript below
   // would be a syntax error in the browser and the whole sidebar script would stop. So the
   // data comes from the JSON above instead.
-  const { topicCounts, langCounts } = JSON.parse(document.getElementById('sidebar-data')!.textContent!) as { topicCounts: Record<string, number>; langCounts: Record<string, Record<string, number>> };
+  const { topicCounts, topicLabels, langCounts } = JSON.parse(document.getElementById('sidebar-data')!.textContent!) as { topicCounts: Record<string, number>; topicLabels: Record<string, string>; langCounts: Record<string, Record<string, number>> };
   // Starlight matches the current page by path only, so a filtered link such as
   // "Beginner guides" (/?level=beginner&sort=short) never lights up. Match path + query here.
   const markCurrent = () => {
@@ -85,6 +87,11 @@ const topicCounts = Object.fromEntries(
     links.forEach((a) => a.removeAttribute('aria-current'));
     current.setAttribute('aria-current', 'page');
   };
+  // A topic group's stored topic, found from its label (Starlight does not allow attributes on groups).
+  const topicOf = (d: Element) => {
+    const label = d.querySelector(':scope > summary .group-label > .large')?.textContent?.trim() ?? '';
+    return Object.keys(topicLabels).find((t) => topicLabels[t] === label) ?? label;
+  };
   markCurrent();
   window.addEventListener('guides:urlchange', markCurrent);
   window.addEventListener('popstate', markCurrent);
@@ -105,7 +112,7 @@ const topicCounts = Object.fromEntries(
     const chain = groupsAround(group);
     // Only groups inside "Topics": the topic itself (second in the chain) or one section inside it (third).
     if (chain.length < 2 || chain.length > 3 || nameOf(chain[0]) !== 'Topics') continue;
-    const topic = nameOf(chain[1]);
+    const topic = topicOf(chain[1]);
     const section = chain.length === 3 ? nameOf(group) : '';
     const summary = group.querySelector(':scope > summary');
     if (!summary || summary.querySelector('[data-grid]')) continue;
@@ -113,7 +120,7 @@ const topicCounts = Object.fromEntries(
     a.dataset.grid = '';
     a.className = 'grid-link';
     a.href = `/?topic=${encodeURIComponent(topic)}${section ? `&section=${encodeURIComponent(section)}` : ''}#guides`;
-    const name = section || topic;
+    const name = section || topicLabels[topic] || topic;
     a.title = `See all ${name} guides as tiles`;
     a.setAttribute('aria-label', a.title);
     a.innerHTML = GRID;
@@ -144,7 +151,7 @@ const topicCounts = Object.fromEntries(
     if (items.length <= SHORT + 1 || items.some((li) => li.querySelector('details') || !li.querySelector('a[href*="/guides/"]'))) continue;
     const chain = groupsAround(group);
     const topicGroup = chain[1] ?? chain[0];
-    const topic = nameOf(topicGroup);
+    const topic = topicOf(topicGroup);
     // A language sub-group (its label carries the topic tag) links to that language within the topic, and
     // counts only its own guides. A flat list inside a topic counts the topic's guides, which is all of them.
     const language = group !== topicGroup && group.querySelector(':scope > summary .topic-tag') ? nameOf(group) : '';
@@ -163,7 +170,7 @@ const topicCounts = Object.fromEntries(
     // The number the home page shows for the same link, so the two always agree.
     const count = language ? (langCounts[topic]?.[language] ?? items.length) : (topicCounts[topic] ?? items.length);
     a.href = language ? `/?topic=${encodeURIComponent(topic)}&section=${encodeURIComponent(language)}#guides` : `/?topic=${encodeURIComponent(topic)}#guides`;
-    a.textContent = language ? `Show all ${count} ${language} guides` : `Show all ${count} ${topic} guides`;
+    a.textContent = language ? `Show all ${count} ${language} guides` : `Show all ${count} ${topicLabels[topic] ?? topic} guides`;
     more.append(a);
     group.querySelector(':scope > ul')!.append(more);
   }
