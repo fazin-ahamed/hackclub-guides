@@ -3,10 +3,9 @@
 // (src/components/GuideLibrary.svelte) and the breadcrumb on each guide all use this one file, so a guide is
 // in the same place everywhere.
 //
-// A big topic (Web has over a hundred guides) is split into sections so no list runs on. A small topic stays
-// one flat list. Topics with categoriesOnly in src/lib/categories.ts (Web, Hardware) split by what the guide
-// is about; the others split by the guide's main language, and fall back to categories when no language is big
-// enough.
+// A big topic (Web has over a hundred guides) is split into sections so no list runs on. Topics with
+// categoriesOnly in src/lib/categories.ts always use their named guide categories; the others split by the
+// guide's main language once the list is big enough, and fall back to categories when no language is big enough.
 import { setFor } from './categories';
 import { sortTopics } from './topics';
 
@@ -63,7 +62,7 @@ const byName = (a: SectionPage, b: SectionPage) => a.title.localeCompare(b.title
 // Inside a big list, guides are sorted into categories by words in the title, then the description.
 // null means splitting doesn't help (fewer than two real categories), so the list stays flat.
 function byCategory<P extends SectionPage>(list: P[], topic: string): Section<P>[] | null {
-  const { rules, order, rest: restLabel = 'More', restFirst = false, minCategory = MIN_CATEGORY } = setFor(topic);
+  const { rules, order, rest: restLabel = 'More', restFirst = false, minCategory = MIN_CATEGORY, categoriesOnly = false } = setFor(topic);
   const buckets = new Map<string, P[]>(order.map((label) => [label, []]));
   for (const g of list) {
     // The title decides first; the description only when no rule matches the title
@@ -71,9 +70,10 @@ function byCategory<P extends SectionPage>(list: P[], topic: string): Section<P>
     const hit = rules.find(([, re]) => re.test(g.title)) ?? rules.find(([, re]) => re.test(g.description ?? ''));
     if (hit) buckets.get(hit[0])?.push(g);
   }
-  // A category of one or two guides is an extra click for nothing: those guides join the rest.
+  // Small categories join the rest unless the topic explicitly lowers its threshold to keep a required section.
   const named = order.filter((label) => (buckets.get(label)?.length ?? 0) >= minCategory);
-  if (named.length < 2) return null;
+  // A normal fallback needs two named groups; category-only topics can keep one named group beside the rest.
+  if (named.length < (categoriesOnly ? 1 : 2)) return null;
   const sections: Section<P>[] = named.map((label) => ({ label, kind: 'category', pages: buckets.get(label) ?? [] }));
   const rest = list.filter((g) => !named.some((label) => buckets.get(label)?.includes(g)));
   if (rest.length) {
@@ -116,11 +116,11 @@ export function topicSections<P extends SectionPage>(guides: P[]): { topics: Top
     const pages = guides
       .filter((g) => g.topic === topic && !GITHUB_GUIDES.has(g.slug))
       .sort((a, b) => (a.type === 'link' ? 1 : 0) - (b.type === 'link' ? 1 : 0) || levelRank(a) - levelRank(b) || byName(a, b));
-    if (pages.length <= SPLIT_AT) return { topic, pages, kind: 'flat', sections: [] };
     if (setFor(topic).categoriesOnly) {
-      const c = categoriesOrFlat(pages, topic);
+      const c = byCategory(pages, topic);
       return c ? { topic, pages, kind: 'category', sections: c } : { topic, pages, kind: 'flat', sections: [] };
     }
+    if (pages.length <= SPLIT_AT) return { topic, pages, kind: 'flat', sections: [] };
     const l = byLanguage(pages, topic);
     return l ? { topic, pages, ...l } : { topic, pages, kind: 'flat', sections: [] };
   });
