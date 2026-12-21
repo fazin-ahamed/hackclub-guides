@@ -191,7 +191,8 @@
     const list = topic ? topicSections[topic] : undefined;
     const known = (label: string) => !!list?.items.some((i) => i.label === label);
     section = known(askedSection) ? askedSection : '';
-    language = askedLang;
+    // Older links named a language as the section (section=Python). Such a link now picks that language.
+    language = askedLang || (askedSection && !known(askedSection) ? askedSection : '');
     // Only a known value counts, so a mistyped link never leaves a row with nothing chosen.
     const askedLevel = (p.get('level') ?? '').toLowerCase();
     level = levels.includes(askedLevel) ? askedLevel : '';
