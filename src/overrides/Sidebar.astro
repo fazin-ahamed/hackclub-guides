@@ -7,7 +7,7 @@
 import Default from '@astrojs/starlight/components/Sidebar.astro';
 import SiteTitle from './SiteTitle.astro';
 import type { StarlightRouteData } from '@astrojs/starlight/route-data';
-import { getGuides, getSections } from '../lib/guides';
+import { getGuides } from '../lib/guides';
 import { docsNav } from '../lib/docs-nav';
 import { topicLabel } from '../lib/topics';
 
@@ -40,13 +40,6 @@ if (onDocs) {
 
 // How many guides each topic has: the same count the home page's topic tabs show.
 const guides = await getGuides();
-// A language section's count is the one the home page's section pill shows (src/lib/sections.ts).
-const sections = await getSections();
-const langCounts: Record<string, Record<string, number>> = Object.fromEntries(
-  Object.entries(sections)
-    .filter(([, s]) => s.kind === 'language')
-    .map(([t, s]) => [t, Object.fromEntries(s.items.map((i) => [i.label, i.count]))]),
-);
 const topicCounts = Object.fromEntries(
   [...new Set(guides.flatMap((g) => g.topics))].map((t) => [t, guides.filter((g) => g.topics.includes(t)).length]),
 );
@@ -58,13 +51,13 @@ const topicLabels = Object.fromEntries(Object.keys(topicCounts).map((topic) => [
 <div data-sidebar-list data-docs={onDocs ? '' : undefined}><Default /></div>
 {onDocs && <a class="docs-back" href="/">Back to the guides</a>}
 
-<script is:inline type="application/json" id="sidebar-data" set:html={JSON.stringify({ topicCounts, topicLabels, langCounts })} />
+<script is:inline type="application/json" id="sidebar-data" set:html={JSON.stringify({ topicCounts, topicLabels })} />
 
 <script>
   // define:vars would make this script inline, and an inline script is not compiled: the TypeScript below
   // would be a syntax error in the browser and the whole sidebar script would stop. So the
   // data comes from the JSON above instead.
-  const { topicCounts, topicLabels, langCounts } = JSON.parse(document.getElementById('sidebar-data')!.textContent!) as { topicCounts: Record<string, number>; topicLabels: Record<string, string>; langCounts: Record<string, Record<string, number>> };
+  const { topicCounts, topicLabels } = JSON.parse(document.getElementById('sidebar-data')!.textContent!) as { topicCounts: Record<string, number>; topicLabels: Record<string, string> };
   // Starlight matches the current page by path only, so a filtered link such as
   // "Beginner guides" (/?level=beginner&sort=short) never lights up. Match path + query here.
   const markCurrent = () => {
@@ -153,13 +146,9 @@ const topicLabels = Object.fromEntries(Object.keys(topicCounts).map((topic) => [
     const chain = groupsAround(group);
     const topicGroup = chain[1] ?? chain[0];
     const topic = topicOf(topicGroup);
-    // A language sub-group (its label carries the topic tag) links to that language within the topic, and
-    // counts only its own guides. A flat list inside a topic counts the topic's guides, which is all of them.
-    const language = group !== topicGroup && group.querySelector(':scope > summary .topic-tag') ? nameOf(group) : '';
-    // "Other" is what is left over, not a language: it has no link of its own, so it shows in full.
-    if (language === 'Other') continue;
-    // Anything nested deeper than a language (a category) keeps its guides visible and gets no link.
-    if (group !== topicGroup && !language && chain.length > 2) continue;
+    // A flat list inside a topic counts the topic's guides, which is all of them. A subcategory inside a topic
+    // keeps its guides visible and gets no link (it has its own "More ... guides" link when it is long).
+    if (group !== topicGroup && chain.length > 2) continue;
     items.forEach((li, i) => {
       if (i < SHORT || li.querySelector('[aria-current="page"]')) return;
       li.hidden = true;
@@ -169,9 +158,9 @@ const topicLabels = Object.fromEntries(Object.keys(topicCounts).map((topic) => [
     more.className = 'show-all';
     const a = document.createElement('a');
     // The number the home page shows for the same link, so the two always agree.
-    const count = language ? (langCounts[topic]?.[language] ?? items.length) : (topicCounts[topic] ?? items.length);
-    a.href = language ? `/?topic=${encodeURIComponent(topic)}&section=${encodeURIComponent(language)}#guides` : `/?topic=${encodeURIComponent(topic)}#guides`;
-    a.textContent = language ? `Show all ${count} ${language} guides` : `Show all ${count} ${topicLabels[topic] ?? topic} guides`;
+    const count = topicCounts[topic] ?? items.length;
+    a.href = `/?topic=${encodeURIComponent(topic)}#guides`;
+    a.textContent = `Show all ${count} ${topicLabels[topic] ?? topic} guides`;
     more.append(a);
     group.querySelector(':scope > ul')!.append(more);
   }

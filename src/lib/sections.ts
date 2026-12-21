@@ -19,8 +19,6 @@ export const GITHUB_SECTION = 'Git and GitHub';
 export const GITHUB_GUIDES = new Set([
   'guides/guide-to-web-dev-04-git-and-github',
   'guides/a-guide-to-git-commits',
-  'guides/making-your-first-commit',
-  'guides/learn-to-make-pull-requests',
   'guides/write-a-readme',
   'guides/stardance-github-repository',
 ]);

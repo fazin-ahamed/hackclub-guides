@@ -235,20 +235,6 @@ nav.sidebar ul ul summary .large { font-size: var(--nav-topic); font-weight: 600
 nav.sidebar ul ul ul summary .large { font-size: var(--nav-text); color: var(--g-soft); }
 nav.sidebar ul ul ul summary:hover .large { color: var(--g-ink); }
 
-/* A sub-group's topic, as small grey text beside its name: "C++ Hardware", "JavaScript Web".
-   Starlight draws it as a badge; here it is plain text, so it reads as a note rather than a button. */
-nav.sidebar .sl-badge.topic-tag {
-  padding: 0;
-  border: 0;
-  background: none;
-  font-family: inherit;
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: inherit;
-  letter-spacing: 0.01em;
-  color: var(--g-label);
-  overflow-wrap: normal;
-}
 
 /* The page you're on: Hack Club red, and a short red mark on the guide line beside it */
 nav.sidebar a[aria-current='page'],

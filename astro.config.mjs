@@ -55,10 +55,6 @@ const sectionLink = (topic, section, label) => ({
 /** @param {{ label: string, kind: string, pages: { slug: string, ysws?: string }[] }} s @param {string} topic */
 const sectionGroup = (s, topic) => {
   const items = s.pages.map(guideItem);
-  // The same language can sit under several topics (JavaScript under Web and Games, Python under Terminal and Games),
-  // so a language section carries its topic as a small grey tag (styled in src/styles/hackclub.css). Flat on
-  // purpose: a language already is the section, so its guides sit directly under it (no third level).
-  if (s.kind === 'language') return { label: s.label, badge: { text: topic, variant: /** @type {const} */ ('default'), class: 'topic-tag' }, collapsed: true, items };
   // A long category shows its first guides, then a red link that opens the home page filtered to the rest.
   // Lowercase the first word only when it is a normal word, so "USB hub" and "CSS" keep their capitals.
   const rest = items.length - SHOW_FIRST;

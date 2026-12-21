@@ -212,7 +212,7 @@ export async function getGuides(): Promise<GuideCard[]> {
 
 const levelRank = { beginner: 0, intermediate: 1, advanced: 2 } as const;
 
-export type SectionList = { kind: 'language' | 'category'; items: { label: string; count: number }[] };
+export type SectionList = { kind: 'category'; items: { label: string; count: number }[] };
 
 /** Each split topic's sections in sidebar order, with how many guides each has, for the home page's section filter. */
 export async function getSections(): Promise<Record<string, SectionList>> {

@@ -121,8 +121,6 @@
   // Hardware (src/lib/sections.ts).
   let section = $state('');
   const sectionList = $derived(topic ? topicSections[topic] : undefined);
-  // When a topic's sections are its languages, the section chips do the Language dropdown's job, so it hides.
-  const byLanguage = $derived(sectionList?.kind === 'language');
   let sort = $state('az');
   // On phones the filters fold away behind one button, so the guides show sooner.
   let filtersOpen = $state(false);
@@ -130,7 +128,7 @@
   // A language only applies within the topic it was picked in: when the topic changes (or the link named one
   // that has no guides here) the language is cleared, so the list never shows nothing behind a stale choice.
   $effect(() => {
-    if (language && (byLanguage || !languageOptions.some((o) => o.value === language))) language = '';
+    if (language && !languageOptions.some((o) => o.value === language)) language = '';
   });
   // How many of the folded filters are set, shown on the phone's Filters button so one isn't forgotten.
   const activeFilters = $derived(
@@ -187,14 +185,13 @@
     q = p.get('q') ?? '';
     const askedTopic = p.get('topic') ?? '';
     topic = topics.find((t) => t.toLowerCase() === askedTopic.toLowerCase()) ?? '';
-    // "category" is the old name for a section, kept so older links still work. In a topic split by
-    // language, a language link (lang=Python) picks that language's section.
+    // "category" is the old name for a section, kept so older links still work.
     const askedSection = p.get('section') ?? p.get('category') ?? '';
     const askedLang = p.get('lang') ?? '';
     const list = topic ? topicSections[topic] : undefined;
     const known = (label: string) => !!list?.items.some((i) => i.label === label);
-    section = known(askedSection) ? askedSection : list?.kind === 'language' && known(askedLang) ? askedLang : '';
-    language = list?.kind === 'language' ? '' : askedLang;
+    section = known(askedSection) ? askedSection : '';
+    language = askedLang;
     // Only a known value counts, so a mistyped link never leaves a row with nothing chosen.
     const askedLevel = (p.get('level') ?? '').toLowerCase();
     level = levels.includes(askedLevel) ? askedLevel : '';
@@ -475,8 +472,8 @@
       {/if}
       {#if !fixedYsws && sectionList}
         <div class="field program-pick" class:set={!!section}>
-          {#if phone}<span class="fl">{byLanguage ? 'Language' : 'Section'}</span>{/if}
-          <Dropdown bind:value={section} options={sectionOptions} label={byLanguage ? 'Language' : 'Section'} />
+          {#if phone}<span class="fl">Section</span>{/if}
+          <Dropdown bind:value={section} options={sectionOptions} label="Section" />
         </div>
       {/if}
       {#if !fixedYsws}
@@ -485,7 +482,7 @@
           <Dropdown bind:value={ysws} options={programOptions} label="Program" />
         </div>
       {/if}
-      {#if languageOptions.length > 1 && !byLanguage}
+      {#if languageOptions.length > 1}
         <div class="field" class:set={phone && !!language}>{#if phone}<span class="fl">Language</span>{/if}<Dropdown bind:value={language} options={languageOptions} label="Language" /></div>
       {/if}
       <div class="field" class:set={phone && !!level}>{#if phone}<span class="fl">Level</span>{/if}<Dropdown bind:value={level} options={levelOptions} label="Level" /></div>
