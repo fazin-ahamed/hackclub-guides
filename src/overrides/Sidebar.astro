@@ -21,7 +21,8 @@ if (onDocs) {
     (group): Entry => ({
       type: 'group',
       label: group.label,
-      collapsed: false,
+      // Folded by default; only the group holding the current page stays open.
+      collapsed: !group.items.some((item) => item.href.replace(/\/$/, '') === path),
       badge: undefined,
       entries: group.items.map(
         (item): Entry => ({
