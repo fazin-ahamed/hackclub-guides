@@ -82,7 +82,7 @@ export const topicCategories: Record<string, CategorySet> = {
       ['Graphics and art', /\b(turtle|shapes?|draw\w*|art|shaders?|snowman|christmas)\b/i],
       ['Learn to code', /\b(basics?|intro\w*|first|learn|getting started)\b/i],
     ],
-    order: ['Learn to code', 'Programs to build', 'Graphics and art', 'Blot drawings', 'Data and charts', 'Security and ciphers'],
+    order: ['Learn to code', 'How computers work', 'Build a language or engine', 'Programs to build', 'Graphics and art', 'Blot drawings', 'Data and charts', 'Security and ciphers'],
     rest: 'Programs to build',
   },
   Terminal: {
