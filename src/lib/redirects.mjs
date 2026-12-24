@@ -15,7 +15,7 @@ export const redirects = {
   ),
   '/guides/stardance-software-in-stardance-101': '/ysws/stardance/',
   ...Object.fromEntries(
-    ['bad-ui', 'bot', 'chatterbox', 'demoscene', 'emulator', 'fractal', 'gift', 'growth', 'homepage', 'instrument', 'journal', 'language', 'lightweight', 'low-level', 'quiz', 'retro', 'rhythm', 'shader', 'snowfall', 'ssh', 'toolbox', 'userscript', 'visualizer', 'wallpaper', 'weird-storage'].map((n) => [`/guides/the-${n}-card`, '/ysws/crescent/']),
+    ['arcade', 'bad-ui', 'big-red-button', 'bot', 'chatterbox', 'demoscene', 'emulator', 'fractal', 'gift', 'growth', 'homepage', 'instrument', 'journal', 'language', 'lightweight', 'low-level', 'multiplayer', 'quiz', 'retro', 'rhythm', 'shader', 'snowfall', 'ssh', 'toolbox', 'userscript', 'visualizer', 'wallpaper', 'weird-storage'].map((n) => [`/guides/the-${n}-card`, '/ysws/crescent/']),
   ),
   '/guides/hosting': '/guides/guide-to-web-dev-05-deploying-a-site',
   ...Object.fromEntries(
@@ -96,6 +96,8 @@ export const redirects = {
   '/guides/stasis-travel': '/ysws/stasis/',
   '/guides/twisted-docs-index': '/guides/macondo-docs-en-usb-hub-index',
   '/guides/jolts-guides-keeb-index': '/guides/mechanical-keyboard',
+  '/guides/embassy-gamemaker': '/guides/make-a-game-in-gamemaker',
+  '/guides/embassy-godot': '/guides/godot-platformer',
 };
 
 /** Guide slugs like "guides/portfolio" whose address redirects to another page. */
