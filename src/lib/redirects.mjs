@@ -67,6 +67,7 @@ export const redirects = {
   '/guides/flask-quote-generator': '/guides/kanye-rest-quote-generator',
   '/guides/pixl-120-first-project': '/guides/pixl-130-first-site',
   '/guides/embassy-readme': '/guides/markdown-files',
+  '/guides/write-a-readme': '/guides/markdown-files',
   '/guides/tty-start': '/ysws/tty/',
   '/guides/horizons-faq': '/ysws/horizons/',
   '/guides/stardance-ive-set-up-my-account-now-what': '/ysws/stardance/',
