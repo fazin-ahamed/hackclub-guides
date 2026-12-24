@@ -70,9 +70,11 @@ export type GuideCard = {
   program?: Pick<Program, 'slug' | 'name' | 'icon' | 'logo' | 'color'>;
   topics: string[];
   // Where the sidebar files the guide (src/lib/sections.ts): its main topic, and the section inside it,
-  // like "Python" under Terminal or "PCB design" under Hardware. A guide in a small, unsplit topic has no section.
+  // like "Raspberry Pi" under Hardware. A guide in a small, unsplit topic has no section.
   sectionTopic: string;
   section?: string;
+  // Its place in a series inside its section (front matter `order`), so a filtered section lists the series in order.
+  order?: number;
   languages: string[];
   // The one language the sidebar and the Language filter file a guide under: the first that is not HTML or CSS.
   language: string;
@@ -128,6 +130,8 @@ const sectionPage = (d: Doc) => ({
   languages: d.data.languages,
   level: d.data.difficulty,
   type: d.data.type,
+  category: d.data.category,
+  order: d.data.order,
 });
 
 export async function getGuides(): Promise<GuideCard[]> {
@@ -188,6 +192,7 @@ export async function getGuides(): Promise<GuideCard[]> {
       topics: tidyTopic(d.data.topics),
       sectionTopic: where.get(d.id)?.topic ?? tidyTopic(d.data.topics)[0] ?? '',
       section: where.get(d.id)?.section,
+      order: d.data.order,
       languages: tidyLanguage(d.data.languages.map(languageName)),
       language: primaryLanguage(tidyLanguage(d.data.languages.map(languageName))),
       tags: [...new Set(d.data.tags.map((t) => t.trim()).filter(Boolean))],
@@ -207,7 +212,7 @@ export async function getGuides(): Promise<GuideCard[]> {
 
 const levelRank = { beginner: 0, intermediate: 1, advanced: 2 } as const;
 
-export type SectionList = { kind: 'language' | 'category'; items: { label: string; count: number }[] };
+export type SectionList = { kind: 'category'; items: { label: string; count: number }[] };
 
 /** Each split topic's sections in sidebar order, with how many guides each has, for the home page's section filter. */
 export async function getSections(): Promise<Record<string, SectionList>> {

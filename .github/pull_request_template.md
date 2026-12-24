@@ -25,7 +25,7 @@ Keep each picture under 8 MB. No pictures? Delete this section.
 - [ ] The guide does one thing, and you can say what the reader ends up with in one sentence
 - [ ] You read it out loud once, and it sounds like a person wrote it
 - [ ] Every picture and clip has alt text that says what it shows
-- [ ] Topics are from the list (Web, Games, Hardware, CAD, Bots, Terminal, AI, Clubs) with the main one first, and languages are spelled like other guides (JavaScript, Python, C++)
+- [ ] Topics are from the list (Web, Games, Hardware, Software, CAD, PCB, Bots, Terminal, AI, Clubs, Tools) with the main one first, and languages are spelled like other guides (JavaScript, Python, C++)
 - [ ] The template's notes (`<!-- ... -->`) and any empty sections are deleted
 - [ ] New YSWS program: its page is in `src/content/docs/ysws/`, and its icon and logo are in `public/programs/<program>/`
 - [ ] Edited an existing guide: `last_checked` is today's date

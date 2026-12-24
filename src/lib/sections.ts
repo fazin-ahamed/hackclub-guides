@@ -1,18 +1,17 @@
-// Where each guide sits: its topic, then the section inside that topic (a language like "Python", or a
-// category like "PCB design"). The sidebar (astro.config.mjs), the home page's filters
+// Where each guide sits: its topic, then the section inside that topic, a subcategory like "Raspberry Pi" or
+// "Servers and self-hosting". The sidebar (astro.config.mjs), the home page's filters
 // (src/components/GuideLibrary.svelte) and the breadcrumb on each guide all use this one file, so a guide is
 // in the same place everywhere.
 //
-// A big topic (Web has over a hundred guides) is split into sections so no list runs on. Topics with
-// categoriesOnly in src/lib/categories.ts always use their named guide categories; the others split by the
-// guide's main language once the list is big enough, and fall back to categories when no language is big enough.
+// A guide's `category` in its front matter puts it in that subcategory. A guide without one is placed by the
+// rules in src/lib/categories.ts, from words in its title and description. A small topic with only one
+// subcategory stays one flat list. Inside a subcategory, guides with an `order` come first, in that order (a
+// series reads 1, 2, 3), then the rest, easiest first.
 import { setFor } from './categories';
 import { sortTopics } from './topics';
 
-export const SPLIT_AT = 12; // a topic with more guides than this gets sections
-export const MIN_LANGUAGE = 4; // a language with fewer guides than this goes under "Other"
-export const CATEGORY_AT = 15; // a list with more guides than this is split into categories
-export const MIN_CATEGORY = 3; // a category with fewer guides than this folds into the rest
+export const SPLIT_AT = 8; // a topic with more guides than this gets sections
+export const MIN_CATEGORY = 3; // a subcategory the rules found with fewer guides than this folds into the rest
 
 // Git and GitHub guides are their own group in the sidebar and their own section on the home page,
 // so they are left out of their topic's other sections.
@@ -20,10 +19,7 @@ export const GITHUB_SECTION = 'Git and GitHub';
 export const GITHUB_GUIDES = new Set([
   'guides/guide-to-web-dev-04-git-and-github',
   'guides/a-guide-to-git-commits',
-  'guides/making-your-first-commit',
-  'guides/learn-to-make-pull-requests',
-  'guides/codespaces',
-  'guides/write-a-readme',
+  'guides/markdown-files',
   'guides/stardance-github-repository',
 ]);
 
@@ -37,10 +33,14 @@ export type SectionPage = {
   languages: string[];
   level?: string;
   type?: string;
+  /** The subcategory named in the front matter, if any. */
+  category?: string;
+  /** Its place in a series inside its subcategory, if any. */
+  order?: number;
 };
 
-export type Section<P> = { label: string; kind: 'language' | 'category' | 'rest'; pages: P[] };
-export type TopicSections<P> = { topic: string; pages: P[]; kind: 'flat' | 'language' | 'category'; sections: Section<P>[] };
+export type Section<P> = { label: string; kind: 'category' | 'rest'; pages: P[] };
+export type TopicSections<P> = { topic: string; pages: P[]; kind: 'flat' | 'category'; sections: Section<P>[] };
 
 // "js" and "javascript" are one language, so are "ts" and "typescript".
 export const languageName = (l: string) => {
@@ -58,71 +58,56 @@ export const mainLanguage = (languages: string[]) => {
 const levels = ['beginner', 'intermediate', 'advanced'];
 const levelRank = (g: SectionPage) => (levels.includes(g.level ?? '') ? levels.indexOf(g.level ?? '') : levels.length);
 const byName = (a: SectionPage, b: SectionPage) => a.title.localeCompare(b.title);
+// A series first, in its order; then guides you read here before links to other sites; then easiest first.
+const ordered = (n?: number) => (typeof n === 'number' && Number.isFinite(n) ? n : Infinity);
+export const byPlace = (a: SectionPage, b: SectionPage) =>
+  ordered(a.order) - ordered(b.order) || (a.type === 'link' ? 1 : 0) - (b.type === 'link' ? 1 : 0) || levelRank(a) - levelRank(b) || byName(a, b);
 
-// Inside a big list, guides are sorted into categories by words in the title, then the description.
-// null means splitting doesn't help (fewer than two real categories), so the list stays flat.
-function byCategory<P extends SectionPage>(list: P[], topic: string): Section<P>[] | null {
-  const { rules, order, rest: restLabel = 'More', restFirst = false, minCategory = MIN_CATEGORY, categoriesOnly = false } = setFor(topic);
-  const buckets = new Map<string, P[]>(order.map((label) => [label, []]));
-  for (const g of list) {
-    // The title decides first; the description only when no rule matches the title
-    // ("Build a USB Hub" is a PCB, even if its description mentions a keyboard).
-    const hit = rules.find(([, re]) => re.test(g.title)) ?? rules.find(([, re]) => re.test(g.description ?? ''));
-    if (hit) buckets.get(hit[0])?.push(g);
-  }
-  // Small categories join the rest unless the topic explicitly lowers its threshold to keep a required section.
-  const named = order.filter((label) => (buckets.get(label)?.length ?? 0) >= minCategory);
-  // A normal fallback needs two named groups; category-only topics can keep one named group beside the rest.
-  if (named.length < (categoriesOnly ? 1 : 2)) return null;
-  const sections: Section<P>[] = named.map((label) => ({ label, kind: 'category', pages: buckets.get(label) ?? [] }));
-  const rest = list.filter((g) => !named.some((label) => buckets.get(label)?.includes(g)));
-  if (rest.length) {
-    const restSection: Section<P> = { label: restLabel, kind: 'rest', pages: rest };
-    if (restFirst) sections.unshift(restSection);
-    else sections.push(restSection);
-  }
-  return sections;
+/** The subcategory a guide sits in inside its topic: its own `category`, or the first rule that matches. */
+export function sectionOf(g: SectionPage, topic = g.topic): string | undefined {
+  if (g.category?.trim()) return g.category.trim();
+  const { rules } = setFor(topic);
+  // The title decides first; the description only when no rule matches the title
+  // ("Build a USB Hub" is a PCB, even if its description mentions a keyboard).
+  return (rules.find(([, re]) => re.test(g.title)) ?? rules.find(([, re]) => re.test(g.description ?? '')))?.[0];
 }
 
-const categoriesOrFlat = <P extends SectionPage>(list: P[], topic: string): TopicSections<P>['sections'] | null =>
-  list.length > CATEGORY_AT ? byCategory(list, topic) : null;
-
-// Language sections, biggest first (ties A to Z), and "Other" always last.
-function byLanguage<P extends SectionPage>(list: P[], topic: string): { kind: 'language' | 'category'; sections: Section<P>[] } | null {
-  const groups = new Map<string, P[]>();
+// Guides sorted into subcategories. null means splitting doesn't help (fewer than two), so the list stays flat.
+function byCategory<P extends SectionPage>(list: P[], topic: string): Section<P>[] | null {
+  const { order, rest: restLabel = 'More', restFirst = false, minCategory = MIN_CATEGORY } = setFor(topic);
+  const buckets = new Map<string, P[]>();
+  const chosen = new Set<string>(); // subcategories a guide named itself, which always show
   for (const g of list) {
-    const l = mainLanguage(g.languages);
-    groups.set(l, [...(groups.get(l) ?? []), g]);
+    const label = sectionOf(g, topic);
+    // A guide that names the rest group ("Projects", "Other") simply joins it.
+    if (!label || label === restLabel) continue;
+    if (g.category?.trim()) chosen.add(label);
+    buckets.set(label, [...(buckets.get(label) ?? []), g]);
   }
-  const big = [...groups.keys()]
-    .filter((l) => l !== 'Other' && (groups.get(l)?.length ?? 0) >= MIN_LANGUAGE)
-    .sort((a, b) => (groups.get(b)?.length ?? 0) - (groups.get(a)?.length ?? 0) || a.localeCompare(b));
-  // No language is big enough: a lone "Other" would only add a click, so split by category instead.
-  if (!big.length) {
-    const c = categoriesOrFlat(list, topic);
-    return c ? { kind: 'category', sections: c } : null;
-  }
-  const sections: Section<P>[] = big.map((label) => ({ label, kind: 'language', pages: groups.get(label) ?? [] }));
-  const rest = list.filter((g) => !big.includes(mainLanguage(g.languages)));
-  if (rest.length) sections.push({ label: 'Other', kind: 'language', pages: rest });
-  return { kind: 'language', sections };
+  // A subcategory the rules found with only one or two guides is an extra click for nothing: those guides join the rest.
+  const keep = (label: string) => chosen.has(label) || (buckets.get(label)?.length ?? 0) >= minCategory;
+  const named = [...buckets.keys()].filter(keep);
+  const rest = list.filter((g) => !named.includes(sectionOf(g, topic) ?? '')).sort(byPlace);
+  // The set's order first (the rest group sits where the order puts it, or first or last), then any other
+  // subcategory a guide named, A to Z.
+  const listed = order.includes(restLabel) ? order : restFirst ? [restLabel, ...order] : [...order, restLabel];
+  const labels = [...listed, ...named.filter((l) => !listed.includes(l)).sort()];
+  const sections = labels.flatMap((label): Section<P>[] =>
+    label === restLabel
+      ? rest.length ? [{ label, kind: 'rest', pages: rest }] : []
+      : named.includes(label) ? [{ label, kind: 'category', pages: (buckets.get(label) ?? []).sort(byPlace) }] : [],
+  );
+  return sections.length < 2 ? null : sections;
 }
 
 /** Every topic, in the same order as the home page's tabs, with its sections. Git and GitHub guides come back on their own. */
 export function topicSections<P extends SectionPage>(guides: P[]): { topics: TopicSections<P>[]; github: P[] } {
   const github = guides.filter((g) => GITHUB_GUIDES.has(g.slug)).sort((a, b) => levelRank(a) - levelRank(b) || byName(a, b));
   const topics = sortTopics([...new Set(guides.map((g) => g.topic))]).map((topic): TopicSections<P> => {
-    // Guides you read here come before links to other sites, then easiest first.
-    const pages = guides
-      .filter((g) => g.topic === topic && !GITHUB_GUIDES.has(g.slug))
-      .sort((a, b) => (a.type === 'link' ? 1 : 0) - (b.type === 'link' ? 1 : 0) || levelRank(a) - levelRank(b) || byName(a, b));
-    if (setFor(topic).categoriesOnly) {
-      const c = byCategory(pages, topic);
-      return c ? { topic, pages, kind: 'category', sections: c } : { topic, pages, kind: 'flat', sections: [] };
-    }
-    if (pages.length <= SPLIT_AT) return { topic, pages, kind: 'flat', sections: [] };
-    const l = byLanguage(pages, topic);
-    return l ? { topic, pages, ...l } : { topic, pages, kind: 'flat', sections: [] };
+    const pages = guides.filter((g) => g.topic === topic && !GITHUB_GUIDES.has(g.slug)).sort(byPlace);
+    if (pages.length <= SPLIT_AT && !pages.some((g) => g.category?.trim())) return { topic, pages, kind: 'flat', sections: [] };
+    const c = byCategory(pages, topic);
+    return c ? { topic, pages, kind: 'category', sections: c } : { topic, pages, kind: 'flat', sections: [] };
   });
   return { topics, github };
 }
