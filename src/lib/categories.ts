@@ -63,7 +63,7 @@ export const topicCategories: Record<string, CategorySet> = {
   },
   PCB: {
     rules: [['Learn PCB design', /\b(tutorial|kicad|easyeda|footprints?|symbols?|drc|schematics?|basics?|intro\w*)\b/i]],
-    order: ['Learn PCB design', 'Boards to build'],
+    order: ['Learn PCB design', 'Parts to design with', 'Boards to build'],
     rest: 'Boards to build',
   },
   CAD: {
