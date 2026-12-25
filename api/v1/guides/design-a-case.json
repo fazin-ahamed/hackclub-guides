@@ -1,0 +1,45 @@
+{
+  "slug": "guides/design-a-case",
+  "title": "Design a case",
+  "description": "Design a 3D-printable case around your PCB, from importing the board to the final shell.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/design-a-case/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Fabricate"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "CAD"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": "fabricate",
+  "program": {
+    "slug": "fabricate",
+    "name": "Fabricate",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/fabricate/",
+    "site": "https://fabricate.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/fabricate/icon.png",
+    "logo": "https://guides.dino.icu/programs/fabricate/logo.webp",
+    "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events). The icon is the program's own site icon.",
+    "color": "#1f2d3d"
+  },
+  "source": "https://fabricate.hackclub.com/docs/guides-case",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/design-a-case.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

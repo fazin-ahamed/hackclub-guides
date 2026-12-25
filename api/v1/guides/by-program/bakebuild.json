@@ -1,0 +1,52 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 1,
+  "guides": [
+    {
+      "slug": "guides/bakebuild",
+      "title": "BakeBuild",
+      "description": "Model a cookie, get it printed for you, and receive a cookie grant.",
+      "type": "jam",
+      "url": "https://guides.dino.icu/guides/bakebuild/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Kaympe20"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "CAD"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1-2 hours",
+      "minutes": 60,
+      "ysws": "bakebuild",
+      "program": {
+        "slug": "bakebuild",
+        "name": "BakeBuild",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/bakebuild/",
+        "site": "https://bakebuild.hackclub.com/",
+        "icon": null,
+        "logo": null,
+        "art": null,
+        "color": "#2F2B63"
+      },
+      "source": "https://jams.hackclub.com/jam/bakebuild",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fe8-06d1-77cd-82bd-804fe686c3dd/0slide1.jpg",
+      "cover": "https://cdn.hackclub.com/01a28fe8-06d1-77cd-82bd-804fe686c3dd/0slide1.jpg",
+      "slides": "https://pwcps-my.sharepoint.com/:p:/g/personal/caufieke27_pwcs-edu_org/Eb48dNb9N6FHoj95PwX8UQUBIeBCbS1FI1i_lgegCg6G2A?e=ebhK2E",
+      "video": "https://youtu.be/-7EXgKwnPW8",
+      "buildNext": [],
+      "finish": true
+    }
+  ]
+}

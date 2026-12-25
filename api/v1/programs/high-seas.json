@@ -1,0 +1,19 @@
+{
+  "slug": "high-seas",
+  "name": "High Seas",
+  "description": "Build personal projects, earn doubloons for your hours and spend them on prizes. It ended in January 2025.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/high-seas/",
+  "site": "https://highseas.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/high-seas/icon.png",
+  "logo": "https://guides.dino.icu/programs/high-seas/logo.webp",
+  "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+  "color": "#48a5ec",
+  "submit": null,
+  "help": {
+    "channel": "high-seas",
+    "url": "https://hackclub.slack.com/archives/C07PZMBUNDS"
+  },
+  "guideCount": 0,
+  "guideSlugs": []
+}

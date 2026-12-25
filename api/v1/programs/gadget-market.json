@@ -1,0 +1,19 @@
+{
+  "slug": "gadget-market",
+  "name": "Gadget Market",
+  "description": "Design a hardware gadget, build it with a grant and trade copies with other teenagers.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/gadget-market/",
+  "site": "https://gadget.hackclub.com",
+  "icon": null,
+  "logo": "https://guides.dino.icu/programs/gadget-market/logo.webp",
+  "art": "The logo is from the program's listing on hackclub.com/programs.",
+  "color": "#ffa34d",
+  "submit": null,
+  "help": {
+    "channel": "gadget-market",
+    "url": "https://hackclub.slack.com/archives/C0AJQ0HBC12"
+  },
+  "guideCount": 0,
+  "guideSlugs": []
+}

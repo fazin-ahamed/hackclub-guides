@@ -1,0 +1,45 @@
+{
+  "slug": "guides/catch-fraud-with-machine-learning",
+  "title": "Predict project hours with machine learning",
+  "description": "Train a regression model that predicts hours_spent for each project from train.csv.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/catch-fraud-with-machine-learning/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Haggle"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "AI"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": "haggle",
+  "program": {
+    "slug": "haggle",
+    "name": "Haggle",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/haggle/",
+    "site": "https://haggle.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/haggle/icon.png",
+    "logo": null,
+    "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events).",
+    "color": "#6b2d2d"
+  },
+  "source": "https://haggle.hackclub.com",
+  "license": null,
+  "lastChecked": "2026-12-18",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/catch-fraud-with-machine-learning.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

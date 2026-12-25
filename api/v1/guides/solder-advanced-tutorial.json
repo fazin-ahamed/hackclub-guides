@@ -1,0 +1,36 @@
+{
+  "slug": "guides/solder-advanced-tutorial",
+  "title": "Two-sided boards and copper pours",
+  "description": "Route on both sides of a PCB and fill the empty copper.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/solder-advanced-tutorial/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "PCB",
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": null,
+  "program": null,
+  "source": "https://solder.hackclub.com/advanced-tutorial",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/solder-advanced-tutorial.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

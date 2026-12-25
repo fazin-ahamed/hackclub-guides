@@ -1,0 +1,46 @@
+{
+  "slug": "guides/set-up-git-and-push-your-first-project",
+  "title": "Set up Git and push your first project",
+  "description": "Install Git, make your first commit and push a project to GitHub.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/set-up-git-and-push-your-first-project/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Utkarsh Chandel",
+      "github": "utkarshimo"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Tools"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "20 minutes",
+  "minutes": 20,
+  "ysws": "alchemize",
+  "program": {
+    "slug": "alchemize",
+    "name": "Alchemize",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/alchemize/",
+    "site": "https://alchemize.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/alchemize/icon.png",
+    "logo": "https://guides.dino.icu/programs/alchemize/logo.webp",
+    "art": "The logo and potion icon are from the program's own site.",
+    "color": "#3d4e54"
+  },
+  "source": "https://github.com/hackclub/Alchemize/blob/main/src/routes/docs/markdown/getting-started/Setting%20Up%20Git.md",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/set-up-git-and-push-your-first-project.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

@@ -1,0 +1,3535 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 83,
+  "guides": [
+    {
+      "slug": "guides/hangman",
+      "title": "ASCII Hangman",
+      "description": "Make a simple hangman game using Java",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/hangman/",
+      "external": null,
+      "authors": [
+        {
+          "name": "rpalakkal",
+          "github": "rpalakkal"
+        },
+        {
+          "name": "LYZ2003",
+          "github": "LYZ2003"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "Java"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/hangman/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28feb-c757-729d-abbf-8c0d55adef6a/0screen_shot_2020-11-18_at_5.48.30_pm.png",
+      "cover": "https://cdn.hackclub.com/01a28feb-c757-729d-abbf-8c0d55adef6a/0screen_shot_2020-11-18_at_5.48.30_pm.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/asset-libraries-sprites-backgrounds-etc",
+      "title": "Asset Libraries (Sprites, Backgrounds, etc.)",
+      "description": "Find sprites and backgrounds for your visual novel with these asset libraries.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/asset-libraries-sprites-backgrounds-etc/",
+      "external": null,
+      "authors": [
+        {
+          "name": "kat",
+          "github": "ikealoverkat"
+        },
+        {
+          "name": "kaylee",
+          "github": "kaylz-d"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games",
+        "AI"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "storyboard",
+      "program": {
+        "slug": "storyboard",
+        "name": "Storyboard",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/storyboard/",
+        "site": "https://storyboard.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/storyboard/icon.png",
+        "logo": "https://guides.dino.icu/programs/storyboard/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#302865"
+      },
+      "source": "https://github.com/hackclub/storyboard/blob/v3/src/lib/docs/assets.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/asset-libraries-sprites-backgrounds-etc.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/atari-breakout",
+      "title": "Atari Breakout",
+      "description": "Build the classic Atari Breakout game using p5.js",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/atari-breakout/",
+      "external": null,
+      "authors": [
+        {
+          "name": "shayanhalder",
+          "github": "shayanhalder"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games",
+        "Web"
+      ],
+      "languages": [
+        "JavaScript",
+        "HTML"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/atari_breakout/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fe7-e862-72bd-acee-417cb1a40dc4/0atari_breakout_workshop_cover_image.png",
+      "cover": "https://cdn.hackclub.com/01a28fe7-e862-72bd-acee-417cb1a40dc4/0atari_breakout_workshop_cover_image.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/basic-music-theory-for-game-makers",
+      "title": "Basic music theory for game makers",
+      "description": "The basic music theory you need before you make the music for a rhythm game.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/basic-music-theory-for-game-makers/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Kibb"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "shredder",
+      "program": {
+        "slug": "shredder",
+        "name": "Shredder",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/shredder/",
+        "site": "https://shredder.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/shredder/icon.png",
+        "logo": "https://guides.dino.icu/programs/shredder/logo-api.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#DD1440"
+      },
+      "source": "https://shredder.hackclub.com/guides/music/theory",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/basic-music-theory-for-game-makers.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/battleship",
+      "title": "Battleship",
+      "description": "Create a Battleship guessing game with C#!",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/battleship/",
+      "external": null,
+      "authors": [
+        {
+          "name": "JakeGerber",
+          "github": "JakeGerber"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "C#"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/battleship/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fe8-09aa-7b91-b9f2-9222e9a150a9/0screenshot__1442_.png",
+      "cover": "https://cdn.hackclub.com/01a28fe8-09aa-7b91-b9f2-9222e9a150a9/0screenshot__1442_.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/shredder-beepbox-guide",
+      "title": "BeepBox guide",
+      "description": "Use BeepBox to set up a song, edit patterns and notes, choose instruments, and listen.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/shredder-beepbox-guide/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Kibb"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games",
+        "Tools"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "shredder",
+      "program": {
+        "slug": "shredder",
+        "name": "Shredder",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/shredder/",
+        "site": "https://shredder.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/shredder/icon.png",
+        "logo": "https://guides.dino.icu/programs/shredder/logo-api.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#DD1440"
+      },
+      "source": "https://shredder.hackclub.com/guides/music/beepbox",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/shredder-beepbox-guide.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/playground-godot-pet",
+      "title": "Build a Desktop Pet in Godot",
+      "description": "Make a little pet that lives on your desktop: a Godot game with no window frame and no background that walks around your screen and can be dragged.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/playground-godot-pet/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "Godot"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "3 hours",
+      "minutes": 180,
+      "ysws": "playground",
+      "program": {
+        "slug": "playground",
+        "name": "Playground",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/playground/",
+        "site": "https://playground.hackclub.com",
+        "icon": "https://playground.hackclub.com/icon.png",
+        "logo": "https://raw.githubusercontent.com/hackclub/playground/main/app/assets/images/landing/logo.png",
+        "art": "The icon and logo link to image assets in Playground's official site and repository.",
+        "color": "#338eda"
+      },
+      "source": "https://playground.hackclub.com/guide",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/playground-godot-pet.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/kaboom-game",
+      "title": "Build a game (with explosions!)",
+      "description": "In this Jam, you'll be designing and creating a fun platformer-style game and sharing it with your friends.",
+      "type": "jam",
+      "url": "https://guides.dino.icu/guides/kaboom-game/",
+      "external": null,
+      "authors": [
+        {
+          "name": "ajs256",
+          "github": "ajs256"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games",
+        "Web"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": null,
+      "program": null,
+      "source": "https://jams.hackclub.com/jam/kaboom-game",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a29d47-f458-753b-959e-7a2d8e2aeb2f/0kaboom.gif",
+      "cover": "https://cdn.hackclub.com/01a29d47-f458-753b-959e-7a2d8e2aeb2f/0kaboom.gif",
+      "slides": "https://www.figma.com/proto/fUIpjYIAnybmQXUOr8rEPn/KaboomJam?type=design&node-id=1-2&t=phUMnwxbFt7UStva-1&scaling=contain&page-id=0%3A1&mode=design",
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/snowglobe-renpy-visual-novel",
+      "title": "Build a Ren'Py visual novel",
+      "description": "Write a branching text adventure in Ren'Py, back it up on GitHub and publish it on itch.io.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/snowglobe-renpy-visual-novel/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "Python",
+        "Ren'Py"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "2 to 3 hours",
+      "minutes": 120,
+      "ysws": "snowglobe",
+      "program": {
+        "slug": "snowglobe",
+        "name": "Snowglobe",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/snowglobe/",
+        "site": "https://snowglobe.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/snowglobe/icon.png",
+        "logo": "https://guides.dino.icu/programs/snowglobe/logo-api.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#ec3750"
+      },
+      "source": "https://snowglobe.hackclub.com/renpy-text-adventure",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/snowglobe-renpy-visual-novel.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/build-a-rhythm-game-in-godot",
+      "title": "Build a rhythm game in Godot",
+      "description": "Make a conductor that keeps notes in time with the music, then build a rhythm game around it in Godot.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/build-a-rhythm-game-in-godot/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Jolly"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "2-3 hours",
+      "minutes": 120,
+      "ysws": "shredder",
+      "program": {
+        "slug": "shredder",
+        "name": "Shredder",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/shredder/",
+        "site": "https://shredder.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/shredder/icon.png",
+        "logo": "https://guides.dino.icu/programs/shredder/logo-api.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#DD1440"
+      },
+      "source": "https://shredder.hackclub.com/guides/godot/conductor",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/build-a-rhythm-game-in-godot.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/love2d-runner-game",
+      "title": "Build a runner game in LÖVE with Lua",
+      "description": "Make an endless runner with jumping, obstacles, collisions and a score.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/love2d-runner-game/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Ivie"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "Lua"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1-2 hours",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/hackmas-day-10/blob/main/README.md",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/love2d-runner-game.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/pico-8-space-shooter",
+      "title": "Build a space shooter in PICO-8",
+      "description": "Make a small arcade shooter in PICO-8 with movement, bullets, enemies, collisions and a score.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/pico-8-space-shooter/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Gus Ruben",
+          "github": "gusruben"
+        },
+        {
+          "name": "genr234",
+          "github": "genr234"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "Lua"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/downscale/blob/main/src/routes/guide/+page.svx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/pico-8-space-shooter.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/sprig-first-game",
+      "title": "Build your first Sprig game!",
+      "description": "Get started with Sprig and build a game!",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/sprig-first-game/",
+      "external": null,
+      "authors": [
+        {
+          "name": "jianmin-chen",
+          "github": "jianmin-chen"
+        },
+        {
+          "name": "leomcelroy",
+          "github": "leomcelroy"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/sprig_first_game/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a29d4a-1311-7701-ac8f-66127fe51346/0image.png",
+      "cover": "https://cdn.hackclub.com/01a29d4a-1311-7701-ac8f-66127fe51346/0image.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/change-minecraft-with-mixins",
+      "title": "Change Minecraft with Mixins",
+      "description": "Use Mixins to change how Minecraft itself works, without editing the game.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/change-minecraft-with-mixins/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": "hackcraft",
+      "program": {
+        "slug": "hackcraft",
+        "name": "Hackcraft",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/hackcraft/",
+        "site": "https://hackcraft.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/hackcraft/icon.png",
+        "logo": "https://guides.dino.icu/programs/hackcraft/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#1e1f22"
+      },
+      "source": "https://hackcraft.hackclub.com/guide/mixin",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/change-minecraft-with-mixins.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/clicker-game",
+      "title": "Clicker Game",
+      "description": "Build your own clicker game using React!",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/clicker-game/",
+      "external": null,
+      "authors": [
+        {
+          "name": "jasonappah",
+          "github": "jasonappah"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games",
+        "Web"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/clicker_game/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fe8-ab01-78d0-ae9b-abaf1079a3ff/0screen_shot_2020-12-26_at_12.20.26_am.png",
+      "cover": "https://cdn.hackclub.com/01a28fe8-ab01-78d0-ae9b-abaf1079a3ff/0screen_shot_2020-12-26_at_12.20.26_am.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/circuitpython-pet-game",
+      "title": "Code a pet game with CircuitPython displayio",
+      "description": "Draw sprites, move a cat and dodge fireballs in a small Python game that runs on your computer.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/circuitpython-pet-game/",
+      "external": null,
+      "authors": [
+        {
+          "name": "acon"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games",
+        "Hardware"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1-2 hours",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/hackapet/blob/main/site/src/pages/CodeGuide.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/circuitpython-pet-game.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/story-game",
+      "title": "Crafting a Build Your Own Adventure Game!",
+      "description": "Whether you have programmed your whole life or this is your very first project, there is plenty of fun to be had with creating a Choose Your Own Adventure Game (CYOA)! This build incorporates music, interactive elements, and the ability to control all stylistic features! The most important part is to use your imagination since there is no limit to what YOU can create!",
+      "type": "jam",
+      "url": "https://guides.dino.icu/guides/story-game/",
+      "external": null,
+      "authors": [
+        {
+          "name": "necode2",
+          "github": "necode2"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games",
+        "Terminal"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "2-3 hours",
+      "minutes": 120,
+      "ysws": null,
+      "program": null,
+      "source": "https://jams.hackclub.com/jam/story-game",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fe5-d5ed-7dcc-a6b1-bfecf67eaf28/story-game.webp",
+      "cover": "https://cdn.hackclub.com/01a28fe5-d5ed-7dcc-a6b1-bfecf67eaf28/story-game.webp",
+      "slides": null,
+      "video": "https://cdn.hackclub.com/rescue?url=https://cloud-9mn1z1s9z-hack-club-bot.vercel.app/0coose_your_own_adventure_game.mp4",
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/craps-simulator",
+      "title": "Craps Simulator",
+      "description": "Enter a parallel universe where gambling is legal and make a gambling simulator in C#",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/craps-simulator/",
+      "external": null,
+      "authors": [
+        {
+          "name": "JakeGerber",
+          "github": "JakeGerber"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "C#"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/craps_simulator/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fe9-4820-7a19-971c-990f2284687c/0screenshot__1441_.png",
+      "cover": "https://cdn.hackclub.com/01a28fe9-4820-7a19-971c-990f2284687c/0screenshot__1441_.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/unreal-engine-2d-game",
+      "title": "Create a 2D game in Unreal Engine",
+      "description": "Set up sprites, a playable character and animation for a 2D game in Unreal Engine.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/unreal-engine-2d-game/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Utkarsh Chandel",
+          "github": "utkarshimo"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "alchemize",
+      "program": {
+        "slug": "alchemize",
+        "name": "Alchemize",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/alchemize/",
+        "site": "https://alchemize.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/alchemize/icon.png",
+        "logo": "https://guides.dino.icu/programs/alchemize/logo.webp",
+        "art": "The logo and potion icon are from the program's own site.",
+        "color": "#3d4e54"
+      },
+      "source": "https://github.com/hackclub/Alchemize/blob/main/src/routes/docs/markdown/Software/UnrealEngine/CreatingA2DGameWithUnrealEngine/Guide.md",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/unreal-engine-2d-game.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/react-christmas-clicker",
+      "title": "Create a Christmas clicker game with React",
+      "description": "Build a small clicker game with Next.js, TypeScript and React hooks.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/react-christmas-clicker/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Sahana"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Web",
+        "Games"
+      ],
+      "languages": [
+        "TypeScript",
+        "CSS"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1-2 hours",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/hackmas-day-1/blob/main/README.md",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/react-christmas-clicker.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/playground-second-window",
+      "title": "Desktop pet: give it a second window",
+      "description": "Add a separate transparent window to a Godot desktop pet project.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/playground-second-window/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "GDScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "playground",
+      "program": {
+        "slug": "playground",
+        "name": "Playground",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/playground/",
+        "site": "https://playground.hackclub.com",
+        "icon": "https://playground.hackclub.com/icon.png",
+        "logo": "https://raw.githubusercontent.com/hackclub/playground/main/app/assets/images/landing/logo.png",
+        "art": "The icon and logo link to image assets in Playground's official site and repository.",
+        "color": "#338eda"
+      },
+      "source": "https://github.com/hackclub/playground/blob/main/app/assets/images/blocks/second-window/guide.md",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/playground-second-window.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/playground-particles",
+      "title": "Desktop pet: make it burst into hearts",
+      "description": "Add a one-shot particle burst to a Godot 2D project.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/playground-particles/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "GDScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "playground",
+      "program": {
+        "slug": "playground",
+        "name": "Playground",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/playground/",
+        "site": "https://playground.hackclub.com",
+        "icon": "https://playground.hackclub.com/icon.png",
+        "logo": "https://raw.githubusercontent.com/hackclub/playground/main/app/assets/images/landing/logo.png",
+        "art": "The icon and logo link to image assets in Playground's official site and repository.",
+        "color": "#338eda"
+      },
+      "source": "https://github.com/hackclub/playground/blob/main/app/assets/images/blocks/particles/guide.md",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/playground-particles.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/playground-throw",
+      "title": "Desktop pet: throw the pet",
+      "description": "Measure mouse velocity and use it to throw a Godot desktop pet.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/playground-throw/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "GDScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "playground",
+      "program": {
+        "slug": "playground",
+        "name": "Playground",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/playground/",
+        "site": "https://playground.hackclub.com",
+        "icon": "https://playground.hackclub.com/icon.png",
+        "logo": "https://raw.githubusercontent.com/hackclub/playground/main/app/assets/images/landing/logo.png",
+        "art": "The icon and logo link to image assets in Playground's official site and repository.",
+        "color": "#338eda"
+      },
+      "source": "https://github.com/hackclub/playground/blob/main/app/assets/images/blocks/throw/guide.md",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/playground-throw.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/dialogue-tree",
+      "title": "Dialogue Tree",
+      "description": "Create your own dialogue tree system with C#!",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/dialogue-tree/",
+      "external": null,
+      "authors": [
+        {
+          "name": "JakeGerber",
+          "github": "JakeGerber"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "C#"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/dialogue_tree/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fe9-90b9-7a96-9f57-aef307c7777c/0screenshot__1426_.png",
+      "cover": "https://cdn.hackclub.com/01a28fe9-90b9-7a96-9f57-aef307c7777c/0screenshot__1426_.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/dicegamereactnative",
+      "title": "Dice Game",
+      "description": "Learn react-native by making a cool Dice game.",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/dicegamereactnative/",
+      "external": null,
+      "authors": [
+        {
+          "name": "bajpai244",
+          "github": "bajpai244"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/dicegamereactnative/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/dicegamereactnative.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/dice-rolling",
+      "title": "Dice Rolling",
+      "description": "Create a dice rolling simulator with Python and turtle!",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/dice-rolling/",
+      "external": null,
+      "authors": [
+        {
+          "name": "JakeGerber",
+          "github": "JakeGerber"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "Python",
+        "Go"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/dice_rolling/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fe9-97fc-7c28-8f72-c3db4e9ab140/0screenshot__1424_.png",
+      "cover": "https://cdn.hackclub.com/01a28fe9-97fc-7c28-8f72-c3db4e9ab140/0screenshot__1424_.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/dodge",
+      "title": "Dodge",
+      "description": "Bullet-dodging game using p5.js",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/dodge/",
+      "external": null,
+      "authors": [
+        {
+          "name": "MaxWofford",
+          "github": "MaxWofford"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games",
+        "Web"
+      ],
+      "languages": [
+        "JavaScript",
+        "HTML"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/dodge/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/019e0322-96ba-7067-b5fc-8b46ad37d2c0/unknown-7__1_.png",
+      "cover": "https://cdn.hackclub.com/019e0322-96ba-7067-b5fc-8b46ad37d2c0/unknown-7__1_.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/dungeon-crawler",
+      "title": "Dungeon Crawler Overworld",
+      "description": "Create your dungeon crawler overworld with Python!",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/dungeon-crawler/",
+      "external": null,
+      "authors": [
+        {
+          "name": "JakeGerber",
+          "github": "JakeGerber"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/dungeon_crawler/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fea-5e31-7169-8a5f-412b4e0bb5a0/0screenshot__1430_.png",
+      "cover": "https://cdn.hackclub.com/01a28fea-5e31-7169-8a5f-412b4e0bb5a0/0screenshot__1430_.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/find-bigfoot",
+      "title": "Find Bigfoot",
+      "description": "Simple game to find Bigfoot using HTML, CSS and JS",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/find-bigfoot/",
+      "external": null,
+      "authors": [
+        {
+          "name": "ad510",
+          "github": "ad510"
+        },
+        {
+          "name": "qmogh",
+          "github": "qmogh"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games",
+        "Web"
+      ],
+      "languages": [
+        "HTML",
+        "JavaScript",
+        "CSS"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/find_bigfoot/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fea-a4d2-7064-832e-32c9708f007a/0demo.png",
+      "cover": "https://cdn.hackclub.com/01a28fea-a4d2-7064-832e-32c9708f007a/0demo.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/unreal-engine-getting-started",
+      "title": "Getting started with Unreal Engine",
+      "description": "Install Unreal Engine 5, create a project and learn the editor, Blueprints and input.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/unreal-engine-getting-started/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Utkarsh Chandel",
+          "github": "utkarshimo"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "alchemize",
+      "program": {
+        "slug": "alchemize",
+        "name": "Alchemize",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/alchemize/",
+        "site": "https://alchemize.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/alchemize/icon.png",
+        "logo": "https://guides.dino.icu/programs/alchemize/logo.webp",
+        "art": "The logo and potion icon are from the program's own site.",
+        "color": "#3d4e54"
+      },
+      "source": "https://github.com/hackclub/Alchemize/blob/main/src/routes/docs/markdown/Software/UnrealEngine/GettingStartedWithUnrealEngine/GettingStarted.md",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/unreal-engine-getting-started.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/playground-godot-pet-extras",
+      "title": "Godot desktop pet extras",
+      "description": "Small features to add to a Godot desktop pet, from clicks and timers to speech bubbles and saving.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/playground-godot-pet-extras/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "GDScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "playground",
+      "program": {
+        "slug": "playground",
+        "name": "Playground",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/playground/",
+        "site": "https://playground.hackclub.com",
+        "icon": "https://playground.hackclub.com/icon.png",
+        "logo": "https://raw.githubusercontent.com/hackclub/playground/main/app/assets/images/landing/logo.png",
+        "art": "The icon and logo link to image assets in Playground's official site and repository.",
+        "color": "#338eda"
+      },
+      "source": "https://github.com/hackclub/playground",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/playground-godot-pet-extras.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/javascript-snake",
+      "title": "JavaScript Snake",
+      "description": "A snake game made with HTML, CSS, and JavaScript!",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/javascript-snake/",
+      "external": null,
+      "authors": [
+        {
+          "name": "GurshanBrar",
+          "github": "GurshanBrar"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/javascript_snake/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fec-4841-72c5-83f1-9bb71dcbc668/0javascript_snake_cover.png",
+      "cover": "https://cdn.hackclub.com/01a28fec-4841-72c5-83f1-9bb71dcbc668/0javascript_snake_cover.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/jukebox",
+      "title": "Jukebox",
+      "description": "How one maker built a real version of the Minecraft jukebox.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/jukebox/",
+      "external": null,
+      "authors": [
+        {
+          "name": "danieliscrazy"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Highway",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/highway"
+        }
+      ],
+      "topics": [
+        "Hardware",
+        "Games"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "4-6 hours",
+      "minutes": 240,
+      "ysws": "highway",
+      "program": {
+        "slug": "highway",
+        "name": "Highway",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/highway/",
+        "site": "https://highway.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/highway/icon.png",
+        "logo": "https://guides.dino.icu/programs/highway/logo.webp",
+        "art": "The logo and icon are from Highway's own open source site, github.com/hackclub/highway (MIT).",
+        "color": "#2e2a54"
+      },
+      "source": "https://github.com/hackclub/highway/blob/main/app/views/guides/jukebox.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/jukebox.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/godot-platformer",
+      "title": "Jumpstart: Build a Godot Platformer",
+      "description": "Create a platformer game using Godot, beginner-friendly",
+      "type": "jam",
+      "url": "https://guides.dino.icu/guides/godot-platformer/",
+      "external": null,
+      "authors": [
+        {
+          "name": "themagicfrog",
+          "github": "themagicfrog"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "GDScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "100 minutes",
+      "minutes": 100,
+      "ysws": null,
+      "program": null,
+      "source": "https://jams.hackclub.com/jam/godot-platformer",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/019d2a83-a7c4-7bfd-a973-828dde0cbf11/Screenshot%202025-08-14%20at%209.16.19%E2%80%AFPM%20(1).png",
+      "cover": "https://cdn.hackclub.com/019d2a83-a7c4-7bfd-a973-828dde0cbf11/Screenshot%202025-08-14%20at%209.16.19%E2%80%AFPM%20(1).png",
+      "slides": "https://www.figma.com/deck/j0xld5JL1PLVmndZPV6YSi",
+      "video": "https://www.youtube.com/embed/G7iZHazD4wo",
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/learning-resources",
+      "title": "Learning resources",
+      "description": "Free places to keep learning, grouped by topic: web, games, graphics, hardware, CAD and 3D printing, Python and the terminal, servers, APIs, AI, and shipping your project.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/learning-resources/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [
+        {
+          "name": "cloudglides",
+          "for": "Embassy's resources page, which started this list (MIT)",
+          "url": "https://github.com/hackclub/embassy/blob/main/content/guides/more-resources.md"
+        }
+      ],
+      "topics": [
+        "Tools",
+        "Web",
+        "Games",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "10 minutes",
+      "minutes": 10,
+      "ysws": null,
+      "program": null,
+      "source": null,
+      "license": null,
+      "lastChecked": "2026-12-20",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/learning-resources.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/sprig-getting-started",
+      "title": "Let's make our first game in Sprig!",
+      "description": "All Sprig games take place on a grid of tiles.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/sprig-getting-started/",
+      "external": null,
+      "authors": [
+        {
+          "name": "leomcelroy",
+          "github": "leomcelroy"
+        },
+        {
+          "name": "Kognise",
+          "github": "kognise"
+        },
+        {
+          "name": "Lucas",
+          "github": "LucasHT22"
+        },
+        {
+          "name": "jeninh",
+          "github": "jeninh"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "sprig",
+      "program": {
+        "slug": "sprig",
+        "name": "Sprig",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/sprig/",
+        "site": "https://sprig.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/sprig/icon.png",
+        "logo": "https://guides.dino.icu/programs/sprig/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#0a0a16"
+      },
+      "source": "https://github.com/hackclub/sprig/blob/main/docs/GETTING_STARTED.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/sprig-getting-started.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/mad-libs",
+      "title": "Mad Libs",
+      "description": "Make a Mad Libs program in C#!",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/mad-libs/",
+      "external": null,
+      "authors": [
+        {
+          "name": "JakeGerber",
+          "github": "JakeGerber"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "C#"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/mad_libs/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fec-6a96-720d-843b-75042991a217/0screenshot__1420_.png",
+      "cover": "https://cdn.hackclub.com/01a28fec-6a96-720d-843b-75042991a217/0screenshot__1420_.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/make-a-game-in-gamemaker",
+      "title": "Make a game in GameMaker",
+      "description": "Build a top-down game with sprites, objects and rooms in GameMaker.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/make-a-game-in-gamemaker/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "GML"
+      ],
+      "tags": [
+        "gamemaker"
+      ],
+      "difficulty": "beginner",
+      "time": "2-3 hours",
+      "minutes": 120,
+      "ysws": "phantom",
+      "program": {
+        "slug": "phantom",
+        "name": "Phantom",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/phantom/",
+        "site": "https://phantom.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/phantom/icon.png",
+        "logo": "https://guides.dino.icu/programs/phantom/logo.webp",
+        "art": "Name and details from phantom.hackclub.com. Its guides are adapted from the Phantom repo, github.com/purestellenium/phantom (MIT). The icon is the program's own site icon.",
+        "color": "#1f2d3d"
+      },
+      "source": "https://github.com/purestellenium/phantom",
+      "license": "MIT",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/make-a-game-in-gamemaker.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/p5js-ghost-game",
+      "title": "Make a Ghost Catching Game with p5.js",
+      "description": "Draw a creature, make it move and turn it into a timed clicking game.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/p5js-ghost-game/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": null,
+      "program": null,
+      "source": "https://ghostship.hackclub.com/tutorial/",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/p5js-ghost-game.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/one-key-gambling-game",
+      "title": "Make a one key gambling game",
+      "description": "Build a random number game controlled by a single key with HTML, CSS and JavaScript.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/one-key-gambling-game/",
+      "external": null,
+      "authors": [
+        {
+          "name": "maxstellar"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Web",
+        "Games"
+      ],
+      "languages": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/onekey/blob/main/src/lib/guides/gambling.md",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/one-key-gambling-game.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/gamemaker-platformer-heidi-jump",
+      "title": "Make a platformer in GameMaker: Heidi Jump",
+      "description": "Build your first platformer in GameMaker, with movement, gravity, collisions, spikes and a goal flag.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/gamemaker-platformer-heidi-jump/",
+      "external": null,
+      "authors": [
+        {
+          "name": "rishabh",
+          "github": "shaubby"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "GML"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/campfire-overdrive/blob/main/platformer/index.html",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/gamemaker-platformer-heidi-jump.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/pixl-270-roblox",
+      "title": "Make a Roblox game in Luau",
+      "description": "Make your first Roblox game with Roblox Studio, step by step.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/pixl-270-roblox/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Pixl",
+          "for": "original guide and MIT copyright holder (2026)",
+          "url": "https://github.com/hackclub/pixl"
+        }
+      ],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "Luau"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": "pixl",
+      "program": {
+        "slug": "pixl",
+        "name": "Pixl",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/pixl/",
+        "site": "https://pixl.hackclub.com",
+        "icon": "https://raw.githubusercontent.com/hackclub/pixl/main/apps/game/icon.svg",
+        "logo": "https://raw.githubusercontent.com/hackclub/pixl/main/apps/pixl-dashboard/public/pixl-logo.png",
+        "art": "The icon and wordmark link to the official Pixl repository.",
+        "color": "#F5EED2"
+      },
+      "source": "https://github.com/hackclub/pixl/blob/main/docs/270-roblox.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/pixl-270-roblox.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/stardance-make-a-warioware-game",
+      "title": "Make a WarioWare Game",
+      "description": "Build a Godot game that tests how fast a player is across a string of mini-games.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/stardance-make-a-warioware-game/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "GDScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "5 hours",
+      "minutes": 300,
+      "ysws": "stardance",
+      "program": {
+        "slug": "stardance",
+        "name": "Stardance",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/stardance/",
+        "site": "https://stardance.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/stardance/icon.png",
+        "logo": "https://guides.dino.icu/programs/stardance/logo.webp",
+        "art": "The logo and star are from Stardance's own open source site, github.com/hackclub/stardance.",
+        "color": "#120b26"
+      },
+      "source": "https://stardance.hackclub.com/missions/wario-ware/guide",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/stardance-make-a-warioware-game.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/wizard-orpheus",
+      "title": "Make an AI Game in 40 Lines",
+      "description": "In this workshop, you will make your own AI Game in 40 lines of code using Wizard Orpheus! Wizard Orpheus is a JavaScript library that makes it easy peasy to build AI apps in JavaScript with minimal prior knowledge!",
+      "type": "jam",
+      "url": "https://guides.dino.icu/guides/wizard-orpheus/",
+      "external": null,
+      "authors": [
+        {
+          "name": "zachlatta",
+          "github": "zachlatta"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games",
+        "AI",
+        "Web"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "60 minutes",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://jams.hackclub.com/jam/wizard-orpheus",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28ff3-6f00-7ec6-95d1-b518310d3989/00rugmerchant__1_.png",
+      "cover": "https://cdn.hackclub.com/01a28ff3-6f00-7ec6-95d1-b518310d3989/00rugmerchant__1_.png",
+      "slides": "https://www.figma.com/proto/NbF4B2LzkN1GSYEEuSFkpp/AI-Orpheus?page-id=0%3A1&type=design&node-id=1-2&viewport=411%2C392%2C0.3&t=lAQeAkJIJzYIFPzn-1&scaling=scale-down-width&mode=design",
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/sprig",
+      "title": "Make Your First 2D Game with Sprig",
+      "description": "Learn Sprig and JavaScript by building a Sokoban puzzle, then expanding it into a maze game with your own mechanics.",
+      "type": "batch",
+      "url": "https://guides.dino.icu/guides/sprig/",
+      "external": null,
+      "authors": [
+        {
+          "name": "recursiveforte",
+          "github": "recursiveforte"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "5 hours",
+      "minutes": 300,
+      "ysws": null,
+      "program": null,
+      "source": "https://jams.hackclub.com/batch/sprig",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28ff1-a1d4-721a-b93c-35ed18b5918b/00003__1_-2.webp",
+      "cover": "https://cdn.hackclub.com/01a28ff1-a1d4-721a-b93c-35ed18b5918b/00003__1_-2.webp",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/cupid-first-game",
+      "title": "Make your first game in LÖVE",
+      "description": "Build Coin Chase in LÖVE with Lua, learning movement, collisions, animation, sound, and saving.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/cupid-first-game/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Karo Roghzai",
+          "github": "Mostlime12195"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "Lua"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "4+ hours",
+      "minutes": 240,
+      "ysws": "cupid",
+      "program": {
+        "slug": "cupid",
+        "name": "Cupid",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/cupid/",
+        "site": "https://cupid.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/cupid/icon.png",
+        "logo": "https://guides.dino.icu/programs/cupid/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#1d1a24"
+      },
+      "source": "https://github.com/hackclub/cupid/blob/main/web/guides/first-game/guide.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/cupid-first-game.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/making-a-text-adventure-game",
+      "title": "Making a Text Adventure Game",
+      "description": "Learn the Python you need, then plan and write a text adventure game in Python, one room at a time.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/making-a-text-adventure-game/",
+      "external": null,
+      "authors": [
+        {
+          "name": "breynard",
+          "github": "breynard0"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": "folktale",
+      "program": {
+        "slug": "folktale",
+        "name": "Folktale",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/folktale/",
+        "site": "https://folktale.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/folktale/icon.png",
+        "logo": "https://guides.dino.icu/programs/folktale/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#2b1e3f"
+      },
+      "source": "https://github.com/hackclub/folktale/blob/main/guide/5-gamedev.md",
+      "license": "none",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/making-a-text-adventure-game.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/kaboom",
+      "title": "Making games with KABOOM!",
+      "description": "Learn how to use the Javascript-based game development framework by making a Platformer game",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/kaboom/",
+      "external": null,
+      "authors": [
+        {
+          "name": "sampoder",
+          "github": "sampoder"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/kaboom/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a29d47-f043-72d4-965d-0995ac411005/0kaboom___maker_week-2.png",
+      "cover": "https://cdn.hackclub.com/01a29d47-f043-72d4-965d-0995ac411005/0kaboom___maker_week-2.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/map-notes-to-a-song-with-godot-s-midi-plugin",
+      "title": "Map notes to a song with Godot's MIDI plugin",
+      "description": "Use a MIDI file and the Godot MIDI plugin to place a rhythm game's notes on the beat.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/map-notes-to-a-song-with-godot-s-midi-plugin/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Selena"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "2-3 hours",
+      "minutes": 120,
+      "ysws": "shredder",
+      "program": {
+        "slug": "shredder",
+        "name": "Shredder",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/shredder/",
+        "site": "https://shredder.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/shredder/icon.png",
+        "logo": "https://guides.dino.icu/programs/shredder/logo-api.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#DD1440"
+      },
+      "source": "https://shredder.hackclub.com/guides/godot/midi-plugin",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/map-notes-to-a-song-with-godot-s-midi-plugin.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/sprig-maze-game-mechanics",
+      "title": "Maze Game: adding gameplay mechanics",
+      "description": "Add keys and locks, traps, portals, two players and moving obstacles to a Sprig maze game.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/sprig-maze-game-mechanics/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour 30 minutes",
+      "minutes": 90,
+      "ysws": "sprig",
+      "program": {
+        "slug": "sprig",
+        "name": "Sprig",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/sprig/",
+        "site": "https://sprig.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/sprig/icon.png",
+        "logo": "https://guides.dino.icu/programs/sprig/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#0a0a16"
+      },
+      "source": "https://github.com/hackclub/sprig/blob/main/games/maze_game_starter-1.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/sprig-maze-game-mechanics.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/sprig-maze-game-characters-enemies-maps",
+      "title": "Maze Game: Characters, Enemies and Maps.",
+      "description": "Build a tile-based maze game by creating sprites and maps, adding movement, walls, goals, and level changes.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/sprig-maze-game-characters-enemies-maps/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour 30 minutes",
+      "minutes": 90,
+      "ysws": "sprig",
+      "program": {
+        "slug": "sprig",
+        "name": "Sprig",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/sprig/",
+        "site": "https://sprig.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/sprig/icon.png",
+        "logo": "https://guides.dino.icu/programs/sprig/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#0a0a16"
+      },
+      "source": "https://github.com/hackclub/sprig/blob/main/games/maze_game_starter-0.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/sprig-maze-game-characters-enemies-maps.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/memory-game",
+      "title": "Memory Game",
+      "description": "Create your own memory game using JavaScript",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/memory-game/",
+      "external": null,
+      "authors": [
+        {
+          "name": "giridhar7632",
+          "github": "giridhar7632"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games",
+        "Web"
+      ],
+      "languages": [
+        "JavaScript",
+        "HTML"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/memory_game/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/019e0335-b171-7622-9cc4-209aaadda0f3/unknown-9.png",
+      "cover": "https://cdn.hackclub.com/019e0335-b171-7622-9cc4-209aaadda0f3/unknown-9.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/micro-bit-flappy-bird",
+      "title": "micro:bit Flappy Bird",
+      "description": "Create a basic Flappy Bird Game using BBC micro:bit",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/micro-bit-flappy-bird/",
+      "external": null,
+      "authors": [
+        {
+          "name": "giridhar7632",
+          "github": "giridhar7632"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/micro_bit_flappy_bird/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fec-b057-7c3d-a4aa-e00dfa45a22b/0final_output.gif",
+      "cover": "https://cdn.hackclub.com/01a28fec-b057-7c3d-a4aa-e00dfa45a22b/0final_output.gif",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/minecraft-modding",
+      "title": "Minecraft Mod",
+      "description": "Make your first Minecraft mod using Forge and IntelliJ IDEA",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/minecraft-modding/",
+      "external": null,
+      "authors": [
+        {
+          "name": "KaiDevrim",
+          "github": "KaiDevrim"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "Java"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "4-5 hours",
+      "minutes": 240,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/minecraft_modding/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fec-b53a-76a7-8cee-5592068a9af1/image.png",
+      "cover": "https://cdn.hackclub.com/01a28fec-b53a-76a7-8cee-5592068a9af1/image.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/minecraft-shaders-1-getting-oriented",
+      "title": "Minecraft shaders 1: getting oriented",
+      "description": "Learn what fragment and vertex shaders do before writing a Minecraft shader pack.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/minecraft-shaders-1-getting-oriented/",
+      "external": null,
+      "authors": [
+        {
+          "name": "ascpixi"
+        },
+        {
+          "name": "Echo"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "GLSL"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "20 minutes",
+      "minutes": 20,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/lumen/blob/main/src/content/docs/guides/01-getting-oriented.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/minecraft-shaders-1-getting-oriented.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/minecraft-shaders-2-hello-world",
+      "title": "Minecraft shaders 2: hello, world",
+      "description": "Set up a shader pack template, run it in Minecraft and invert the colours.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/minecraft-shaders-2-hello-world/",
+      "external": null,
+      "authors": [
+        {
+          "name": "ascpixi"
+        },
+        {
+          "name": "Echo"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "GLSL"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/lumen/blob/main/src/content/docs/guides/02-hello-world.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/minecraft-shaders-2-hello-world.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/minecraft-shaders-3-passes",
+      "title": "Minecraft shaders 3: passes",
+      "description": "See how shader passes, uniforms, textures, light levels and render targets fit together.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/minecraft-shaders-3-passes/",
+      "external": null,
+      "authors": [
+        {
+          "name": "ascpixi"
+        },
+        {
+          "name": "Echo"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "GLSL"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/lumen/blob/main/src/content/docs/guides/03-passes.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/minecraft-shaders-3-passes.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/minecraft-shaders-4-lighting",
+      "title": "Minecraft shaders 4: lighting",
+      "description": "Add normals, sunlight, a sky light colour and gamma correction.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/minecraft-shaders-4-lighting/",
+      "external": null,
+      "authors": [
+        {
+          "name": "ascpixi"
+        },
+        {
+          "name": "Echo"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "GLSL"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/lumen/blob/main/src/content/docs/guides/04-making-it-fancy.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/minecraft-shaders-4-lighting.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/minecraft-shaders-5-shadows",
+      "title": "Minecraft shaders 5: shadows",
+      "description": "Cast sharp, distorted and coloured shadows using a shadow map.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/minecraft-shaders-5-shadows/",
+      "external": null,
+      "authors": [
+        {
+          "name": "ascpixi"
+        },
+        {
+          "name": "Echo"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "GLSL"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1-2 hours",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/lumen/blob/main/src/content/docs/guides/05-shadows.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/minecraft-shaders-5-shadows.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/minecraft-shaders-6-fog",
+      "title": "Minecraft shaders 6: fog",
+      "description": "Add distance fog to finish your first shader pack.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/minecraft-shaders-6-fog/",
+      "external": null,
+      "authors": [
+        {
+          "name": "ascpixi"
+        },
+        {
+          "name": "Echo"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "GLSL"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/lumen/blob/main/src/content/docs/guides/06-fog.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/minecraft-shaders-6-fog.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/orpheus-run",
+      "title": "Orpheus Run",
+      "description": "Create an endless running game with just HTML, CSS and some JavaScript!",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/orpheus-run/",
+      "external": null,
+      "authors": [
+        {
+          "name": "faisalsayed10",
+          "github": "faisalsayed10"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games",
+        "Web"
+      ],
+      "languages": [
+        "JavaScript",
+        "CSS",
+        "HTML"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/orpheus_run/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fed-7572-7a04-b50f-e2fd758c32cb/0image.png",
+      "cover": "https://cdn.hackclub.com/01a28fed-7572-7a04-b50f-e2fd758c32cb/0image.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/pacman-game",
+      "title": "Pac-Man Game",
+      "description": "Simple Pac-Man Game using Python",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/pacman-game/",
+      "external": null,
+      "authors": [
+        {
+          "name": "YashKalbande",
+          "github": "YashKalbande"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/pacman_game/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/pacman-game.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/pico-8",
+      "title": "Pico-8",
+      "description": "Learn game development through the Pico-8 fantasy console",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/pico-8/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Jetmate",
+          "github": "Jetmate"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "Lua"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/pico_8/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/pico-8.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/pico-8-maze",
+      "title": "PICO-8 Maze",
+      "description": "A \"scary maze\" game built on the PICO-8",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/pico-8-maze/",
+      "external": null,
+      "authors": [
+        {
+          "name": "jajoosam",
+          "github": "jajoosam"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "Lua"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/pico_8_maze/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/019e032e-4562-7e70-ac42-1b314388f49a/maze.png",
+      "cover": "https://cdn.hackclub.com/019e032e-4562-7e70-ac42-1b314388f49a/maze.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/pixl-290-pixel-art",
+      "title": "Pixel art guide",
+      "description": "Draw pixel art for games and projects with a small palette and simple tools.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/pixl-290-pixel-art/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Pixl",
+          "for": "original guide and MIT copyright holder (2026)",
+          "url": "https://github.com/hackclub/pixl"
+        }
+      ],
+      "topics": [
+        "Games"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "pixl",
+      "program": {
+        "slug": "pixl",
+        "name": "Pixl",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/pixl/",
+        "site": "https://pixl.hackclub.com",
+        "icon": "https://raw.githubusercontent.com/hackclub/pixl/main/apps/game/icon.svg",
+        "logo": "https://raw.githubusercontent.com/hackclub/pixl/main/apps/pixl-dashboard/public/pixl-logo.png",
+        "art": "The icon and wordmark link to the official Pixl repository.",
+        "color": "#F5EED2"
+      },
+      "source": "https://github.com/hackclub/pixl/blob/main/docs/290-pixel-art.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/pixl-290-pixel-art.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/platformer",
+      "title": "Platformer",
+      "description": "Simple side-scrolling platformer game",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/platformer/",
+      "external": null,
+      "authors": [
+        {
+          "name": "jkwok91",
+          "github": "jkwok91"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "JavaScript",
+        "HTML"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "2-3 hours",
+      "minutes": 120,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/platformer/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/019e0326-aff8-7fc2-ac7e-f39f0d740786/unknown-8__1_.png",
+      "cover": "https://cdn.hackclub.com/019e0326-aff8-7fc2-ac7e-f39f0d740786/unknown-8__1_.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/rock-paper-scissors",
+      "title": "Rock Paper Scissors",
+      "description": "Make a simple rock paper scissors game using Python",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/rock-paper-scissors/",
+      "external": null,
+      "authors": [
+        {
+          "name": "JackTDC",
+          "github": "JackTDC"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/rock_paper_scissors/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28ff0-70c9-7795-ac4a-c13abcb4645a/0rockpaperscissors.png",
+      "cover": "https://cdn.hackclub.com/01a28ff0-70c9-7795-ac4a-c13abcb4645a/0rockpaperscissors.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/minecraft-server",
+      "title": "Run your own Minecraft server",
+      "description": "Host your own Minecraft server with Paper and Docker Compose, and manage updates, backups, access, and plugins.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/minecraft-server/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Ad-archer",
+          "github": "AD-Archer"
+        }
+      ],
+      "credits": [
+        {
+          "name": "CloudFALL",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/stern-docs"
+        }
+      ],
+      "topics": [
+        "Web",
+        "Games"
+      ],
+      "languages": [
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "cloudfall",
+      "program": {
+        "slug": "cloudfall",
+        "name": "CloudFALL",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/cloudfall/",
+        "site": "https://cloudfall.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/cloudfall/icon.png",
+        "logo": "https://guides.dino.icu/programs/cloudfall/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#ec3750"
+      },
+      "source": "https://github.com/hackclub/stern-docs/blob/main/content/cloudfall/guides/minecraft-server.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/minecraft-server.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/running-a-sprig-workshop",
+      "title": "Running a Sprig Workshop",
+      "description": "Spice up your club meetings or hackathon with Sprig.",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/running-a-sprig-workshop/",
+      "external": null,
+      "authors": [
+        {
+          "name": "leomcelroy",
+          "github": "leomcelroy"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games",
+        "Clubs"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/sprig/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a294f2-945d-78a1-8bfb-ebffd539599b/192053140-3bf9cc19-0aa4-4cdb-9845-e4fdf04f2286.jpg",
+      "cover": "https://cdn.hackclub.com/01a294f2-945d-78a1-8bfb-ebffd539599b/192053140-3bf9cc19-0aa4-4cdb-9845-e4fdf04f2286.jpg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/save-hack-club-bank",
+      "title": "Save the Hack Club Bank!",
+      "description": "Badlo is back and this time the target is the Hack Club Bank. no money = no bounty! save the bank!",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/save-hack-club-bank/",
+      "external": null,
+      "authors": [
+        {
+          "name": "bajpai244",
+          "github": "bajpai244"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/save_hack_club_bank/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/save-hack-club-bank.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/hackcraft-first-mod",
+      "title": "Set up your first Minecraft mod",
+      "description": "Install IntelliJ, create a Fabric mod project, run it and commit it with Git.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/hackcraft-first-mod/",
+      "external": null,
+      "authors": [
+        {
+          "name": "cheyao"
+        },
+        {
+          "name": "ItsFelix5"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "Java"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "hackcraft",
+      "program": {
+        "slug": "hackcraft",
+        "name": "Hackcraft",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/hackcraft/",
+        "site": "https://hackcraft.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/hackcraft/icon.png",
+        "logo": "https://guides.dino.icu/programs/hackcraft/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#1e1f22"
+      },
+      "source": "https://hackcraft.hackclub.com/guide",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/hackcraft-first-mod.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/python-snake",
+      "title": "Snake Game",
+      "description": "The classic snake game recreated in Python",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/python-snake/",
+      "external": null,
+      "authors": [
+        {
+          "name": "kyryloren",
+          "github": "kyryloren"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/python_snake/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fef-9125-76e5-b256-bd6000e9e262/0snake.png",
+      "cover": "https://cdn.hackclub.com/01a28fef-9125-76e5-b256-bd6000e9e262/0snake.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/space-game",
+      "title": "Space Bar Games",
+      "description": "Make two games where you press the space bar as fast as possible!",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/space-game/",
+      "external": null,
+      "authors": [
+        {
+          "name": "JakeGerber",
+          "github": "JakeGerber"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/space_game/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28ff1-109f-74ba-8623-0c3eeceaab5c/0screenshot__1446_.png",
+      "cover": "https://cdn.hackclub.com/01a28ff1-109f-74ba-8623-0c3eeceaab5c/0screenshot__1446_.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/sprig-dodge",
+      "title": "Sprig Dodging Game",
+      "description": "Dodge falling obstacles. Learn how to make it using Sprig!",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/sprig-dodge/",
+      "external": null,
+      "authors": [
+        {
+          "name": "SamDev-7",
+          "github": "SamDev-7"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/sprig_dodge/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28ff1-63f5-75b6-ab62-9010e3a8e3d9/0image.png",
+      "cover": "https://cdn.hackclub.com/01a28ff1-63f5-75b6-ab62-9010e3a8e3d9/0image.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/sprig-sokoban-tutorial",
+      "title": "Sprig: build a Sokoban puzzle game",
+      "description": "Finish a half written box pushing puzzle game step by step in the Sprig editor.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/sprig-sokoban-tutorial/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "sprig",
+      "program": {
+        "slug": "sprig",
+        "name": "Sprig",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/sprig/",
+        "site": "https://sprig.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/sprig/icon.png",
+        "logo": "https://guides.dino.icu/programs/sprig/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#0a0a16"
+      },
+      "source": "https://github.com/hackclub/sprig/blob/main/games/getting_started-0.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/sprig-sokoban-tutorial.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/storyboard-quickstart-guide",
+      "title": "Storyboard Quickstart Guide",
+      "description": "Set up Ren'Py and GitHub, write branching dialogue, and export a visual novel to share.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/storyboard-quickstart-guide/",
+      "external": null,
+      "authors": [
+        {
+          "name": "kat",
+          "github": "ikealoverkat"
+        },
+        {
+          "name": "kaylee",
+          "github": "kaylz-d"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "storyboard",
+      "program": {
+        "slug": "storyboard",
+        "name": "Storyboard",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/storyboard/",
+        "site": "https://storyboard.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/storyboard/icon.png",
+        "logo": "https://guides.dino.icu/programs/storyboard/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#302865"
+      },
+      "source": "https://github.com/hackclub/storyboard/blob/v3/src/lib/docs/quickstart.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/storyboard-quickstart-guide.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/storytelling-101",
+      "title": "Storytelling 101",
+      "description": "Stuck on how to write your visual novel? Or maybe just looking for some guidance? Read this awesome guide by @yunfei covering storytelling from start to finish :)",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/storytelling-101/",
+      "external": null,
+      "authors": [
+        {
+          "name": "kat",
+          "github": "ikealoverkat"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "storyboard",
+      "program": {
+        "slug": "storyboard",
+        "name": "Storyboard",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/storyboard/",
+        "site": "https://storyboard.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/storyboard/icon.png",
+        "logo": "https://guides.dino.icu/programs/storyboard/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#302865"
+      },
+      "source": "https://github.com/hackclub/storyboard/blob/v3/src/lib/docs/storytelling.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/storytelling-101.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/rust-text-game",
+      "title": "Text Adventure Game in Rust",
+      "description": "Make a text adventure game while writing your first Rust program!",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/rust-text-game/",
+      "external": null,
+      "authors": [
+        {
+          "name": "panos",
+          "github": "panos"
+        },
+        {
+          "name": "cfanoulis",
+          "github": "cfanoulis"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "Rust",
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1-2 hours",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/rust_text_game/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/rust-text-game.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/sprig-toolkit-reference",
+      "title": "The Sprig toolkit",
+      "description": "Every function for building tile games in the Sprig editor, with examples.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/sprig-toolkit-reference/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "sprig",
+      "program": {
+        "slug": "sprig",
+        "name": "Sprig",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/sprig/",
+        "site": "https://sprig.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/sprig/icon.png",
+        "logo": "https://guides.dino.icu/programs/sprig/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#0a0a16"
+      },
+      "source": "https://github.com/hackclub/sprig/blob/main/docs/docs.md",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/sprig-toolkit-reference.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/tic-tac-toe",
+      "title": "Tic Tac Toe",
+      "description": "Make the Classic Tic Tac Toe Game in Python",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/tic-tac-toe/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Prithul0218",
+          "github": "Prithul0218"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/tic_tac_toe/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28ff2-1e6c-7995-bde5-3a8651f66296/0image.png",
+      "cover": "https://cdn.hackclub.com/01a28ff2-1e6c-7995-bde5-3a8651f66296/0image.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/twine",
+      "title": "Twine",
+      "description": "Build a text adventure game",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/twine/",
+      "external": null,
+      "authors": [
+        {
+          "name": "remixz",
+          "github": "remixz"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/twine/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/twine.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/whackamole",
+      "title": "Whackamole!",
+      "description": "Build a Whackamole game",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/whackamole/",
+      "external": null,
+      "authors": [
+        {
+          "name": "sohamb117",
+          "github": "sohamb117"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/whackamole/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a29d4e-2270-7a90-b390-224421d629a2/0whackamole_.png",
+      "cover": "https://cdn.hackclub.com/01a29d4e-2270-7a90-b390-224421d629a2/0whackamole_.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/sprig-upload",
+      "title": "Your Game, on Sprig ... in a Flash!",
+      "description": "Upload your finished Sprig game so it runs on your physical Sprig console.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/sprig-upload/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/sprig/blob/main/docs/UPLOAD.md",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/sprig-upload.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    }
+  ]
+}

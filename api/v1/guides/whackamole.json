@@ -1,0 +1,40 @@
+{
+  "slug": "guides/whackamole",
+  "title": "Whackamole!",
+  "description": "Build a Whackamole game",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/whackamole/",
+  "external": null,
+  "authors": [
+    {
+      "name": "sohamb117",
+      "github": "sohamb117"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/whackamole/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a29d4e-2270-7a90-b390-224421d629a2/0whackamole_.png",
+  "cover": "https://cdn.hackclub.com/01a29d4e-2270-7a90-b390-224421d629a2/0whackamole_.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

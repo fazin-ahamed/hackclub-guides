@@ -1,0 +1,35 @@
+{
+  "slug": "guides/club-explaining-hacking",
+  "title": "Explaining Hacking to Teachers",
+  "description": "Ways to answer teachers and admins who worry about the word hack.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/club-explaining-hacking/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Mingjie Jiang"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Clubs"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "5 minutes",
+  "minutes": 5,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/hackclub/blob/main/clubs/guides/explaining-hacking.md",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/club-explaining-hacking.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

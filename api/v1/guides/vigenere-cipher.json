@@ -1,0 +1,38 @@
+{
+  "slug": "guides/vigenere-cipher",
+  "title": "Vigenere Cipher",
+  "description": "Make a cryptographic cipher with python",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/vigenere-cipher/",
+  "external": null,
+  "authors": [
+    {
+      "name": "polytroper",
+      "github": "polytroper"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/vigenere_cipher/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/vigenere-cipher.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

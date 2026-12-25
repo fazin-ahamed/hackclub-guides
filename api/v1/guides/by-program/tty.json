@@ -1,0 +1,207 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 4,
+  "guides": [
+    {
+      "slug": "guides/tty-bubbletea",
+      "title": "Making your first TUI with Bubble Tea",
+      "description": "A todo app in your terminal using Go and Bubble Tea",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/tty-bubbletea/",
+      "external": null,
+      "authors": [
+        {
+          "name": "readsack",
+          "github": "readsack"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Terminal"
+      ],
+      "languages": [
+        "Go"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "tty",
+      "program": {
+        "slug": "tty",
+        "name": "TTY",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/tty/",
+        "site": "https://tty.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/tty/icon.png",
+        "logo": "https://guides.dino.icu/programs/tty/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#ec3750"
+      },
+      "source": "https://github.com/hackclub/tty/blob/main/guides/bubbletea.mdx",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/tty-bubbletea.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/tty-opentui",
+      "title": "Making your first TUI with opentui",
+      "description": "A todo app in your terminal using react, bun and opentui",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/tty-opentui/",
+      "external": null,
+      "authors": [
+        {
+          "name": "cloudglides",
+          "github": "cloudglides"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Terminal",
+        "Web"
+      ],
+      "languages": [
+        "TypeScript",
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "tty",
+      "program": {
+        "slug": "tty",
+        "name": "TTY",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/tty/",
+        "site": "https://tty.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/tty/icon.png",
+        "logo": "https://guides.dino.icu/programs/tty/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#ec3750"
+      },
+      "source": "https://github.com/hackclub/tty/blob/main/guides/opentui.mdx",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/tty-opentui.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/tty-kovid",
+      "title": "Notes from Kovid Goyal",
+      "description": "Reference notes on terminal design, with advice and project ideas from the author of kitty.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/tty-kovid/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Kovid Goyal"
+        },
+        {
+          "name": "cloudglides",
+          "github": "cloudglides"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Terminal"
+      ],
+      "languages": [],
+      "tags": [
+        "Advice",
+        "Project ideas",
+        "Reference"
+      ],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "tty",
+      "program": {
+        "slug": "tty",
+        "name": "TTY",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/tty/",
+        "site": "https://tty.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/tty/icon.png",
+        "logo": "https://guides.dino.icu/programs/tty/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#ec3750"
+      },
+      "source": "https://github.com/hackclub/tty/blob/main/guides/kovid.mdx",
+      "license": "MIT",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/tty-kovid.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/tty-ideas",
+      "title": "Terminal App Ideas",
+      "description": "A reference list of 30 terminal app project prompts, from a few hours to a bigger build.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/tty-ideas/",
+      "external": null,
+      "authors": [
+        {
+          "name": "cloudglides",
+          "github": "cloudglides"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Terminal"
+      ],
+      "languages": [],
+      "tags": [
+        "Project ideas",
+        "Reference"
+      ],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "tty",
+      "program": {
+        "slug": "tty",
+        "name": "TTY",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/tty/",
+        "site": "https://tty.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/tty/icon.png",
+        "logo": "https://guides.dino.icu/programs/tty/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#ec3750"
+      },
+      "source": "https://github.com/hackclub/tty/blob/main/guides/ideas.mdx",
+      "license": "MIT",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/tty-ideas.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

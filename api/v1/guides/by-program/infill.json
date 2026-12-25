@@ -1,0 +1,63 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 1,
+  "guides": [
+    {
+      "slug": "guides/plan-a-3d-printer",
+      "title": "Plan a custom 3D printer",
+      "description": "Set goals and map the major subsystems before you start the CAD model.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/plan-a-3d-printer/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Dari"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Infill",
+          "for": "the original design tips",
+          "url": "https://github.com/hackclub/infill/blob/main/website/src/content/docs/overview/DesigningTips.md"
+        },
+        {
+          "name": "Alex Ren",
+          "for": "MIT copyright and permission notice",
+          "url": "https://github.com/hackclub/infill/blob/main/LICENSE"
+        }
+      ],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "infill",
+      "program": {
+        "slug": "infill",
+        "name": "Infill",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/infill/",
+        "site": "https://infill.hackclub.com",
+        "icon": "https://infill.hackclub.com/favicon.svg",
+        "logo": null,
+        "art": "The official site uses the shared Hack Club favicon; no Infill-specific icon was present in its public assets.",
+        "color": "#338eda"
+      },
+      "source": "https://github.com/hackclub/infill/blob/main/website/src/content/docs/overview/DesigningTips.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/plan-a-3d-printer.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

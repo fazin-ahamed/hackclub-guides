@@ -1,0 +1,47 @@
+{
+  "slug": "guides/folktale-coding-in-python-basics",
+  "title": "Coding in Python Basics",
+  "description": "Learn Python basics with small examples of functions, variables, conditions, and loops.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/folktale-coding-in-python-basics/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "folktale",
+  "program": {
+    "slug": "folktale",
+    "name": "Folktale",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/folktale/",
+    "site": "https://folktale.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/folktale/icon.png",
+    "logo": "https://guides.dino.icu/programs/folktale/logo.webp",
+    "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+    "color": "#2b1e3f"
+  },
+  "source": "https://folktale.hackclub.com/guide/4",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/folktale-coding-in-python-basics.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

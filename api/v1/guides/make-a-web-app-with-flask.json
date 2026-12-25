@@ -1,0 +1,54 @@
+{
+  "slug": "guides/make-a-web-app-with-flask",
+  "title": "Build a web app with Flask",
+  "description": "Build a Python web app with Flask: routes, templates, static files, forms, a SQLite database, a small JSON API and a production deployment.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/make-a-web-app-with-flask/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Mustafa",
+      "for": "original Flask guide in Phantom's repo"
+    },
+    {
+      "name": "cloudglides",
+      "for": "form and deployment guidance adapted from the Embassy guide (MIT)",
+      "url": "https://github.com/cloudglides"
+    },
+    {
+      "name": "Hack Club Embassy",
+      "for": "additional Flask examples and review checklist (MIT)",
+      "url": "https://github.com/hackclub/embassy/blob/main/content/guides/flask.md"
+    }
+  ],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "Python",
+    "Flask"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "2-3 hours",
+  "minutes": 120,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/purestellenium/phantom",
+  "license": "MIT",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/make-a-web-app-with-flask.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

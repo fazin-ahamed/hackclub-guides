@@ -1,0 +1,52 @@
+{
+  "slug": "guides/pixl-300-hackatime",
+  "title": "Hackatime setup",
+  "description": "Set up Hackatime so your coding hours are tracked automatically while you build.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/pixl-300-hackatime/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Pixl",
+      "for": "original guide and MIT copyright holder (2026)",
+      "url": "https://github.com/hackclub/pixl"
+    }
+  ],
+  "topics": [
+    "Tools"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "20 minutes",
+  "minutes": 20,
+  "ysws": "pixl",
+  "program": {
+    "slug": "pixl",
+    "name": "Pixl",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/pixl/",
+    "site": "https://pixl.hackclub.com",
+    "icon": "https://raw.githubusercontent.com/hackclub/pixl/main/apps/game/icon.svg",
+    "logo": "https://raw.githubusercontent.com/hackclub/pixl/main/apps/pixl-dashboard/public/pixl-logo.png",
+    "art": "The icon and wordmark link to the official Pixl repository.",
+    "color": "#F5EED2"
+  },
+  "source": "https://github.com/hackclub/pixl/blob/main/docs/300-hackatime.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/pixl-300-hackatime.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "guides/change-minecraft-with-mixins",
+  "title": "Change Minecraft with Mixins",
+  "description": "Use Mixins to change how Minecraft itself works, without editing the game.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/change-minecraft-with-mixins/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": "hackcraft",
+  "program": {
+    "slug": "hackcraft",
+    "name": "Hackcraft",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/hackcraft/",
+    "site": "https://hackcraft.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/hackcraft/icon.png",
+    "logo": "https://guides.dino.icu/programs/hackcraft/logo.webp",
+    "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+    "color": "#1e1f22"
+  },
+  "source": "https://hackcraft.hackclub.com/guide/mixin",
+  "license": "none",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/change-minecraft-with-mixins.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

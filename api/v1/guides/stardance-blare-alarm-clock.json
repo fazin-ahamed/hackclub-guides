@@ -1,0 +1,57 @@
+{
+  "slug": "guides/stardance-blare-alarm-clock",
+  "title": "Build your own BLARE alarm clock",
+  "description": "Design and build a BLARE alarm clock: plan the parts, draw the PCB in KiCad, model the case in Onshape and write the ESP32-C3 firmware.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/stardance-blare-alarm-clock/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware",
+    "CAD"
+  ],
+  "languages": [
+    "C++"
+  ],
+  "tags": [
+    "esp32",
+    "xiao",
+    "kicad",
+    "onshape",
+    "alarm clock",
+    "pcb",
+    "cad",
+    "xiao esp32-c3"
+  ],
+  "difficulty": "intermediate",
+  "time": "6 hours",
+  "minutes": 360,
+  "ysws": "stardance",
+  "program": {
+    "slug": "stardance",
+    "name": "Stardance",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/stardance/",
+    "site": "https://stardance.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/stardance/icon.png",
+    "logo": "https://guides.dino.icu/programs/stardance/logo.webp",
+    "art": "The logo and star are from Stardance's own open source site, github.com/hackclub/stardance.",
+    "color": "#120b26"
+  },
+  "source": "https://blare.hackclub.com/docs/getting-started",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/stardance-blare-alarm-clock.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "guides/ar-with-echoar",
+  "title": "EchoAR Models",
+  "description": "Displaying EchoAR Models that you can see in Augmented Reality",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/ar-with-echoar/",
+  "external": null,
+  "authors": [
+    {
+      "name": "aaditgupta21",
+      "github": "aaditgupta21"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "JavaScript",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/ar_with_echoar/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a29d4e-44b2-71bb-8cfd-11b4ab9b626e/0unknown.png",
+  "cover": "https://cdn.hackclub.com/01a29d4e-44b2-71bb-8cfd-11b4ab9b626e/0unknown.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

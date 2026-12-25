@@ -1,0 +1,37 @@
+{
+  "slug": "guides/making-your-first-commit",
+  "title": "Make your first commit with Git and Hackatime",
+  "description": "Set up VS Code or Codespaces, track your time with Hackatime, and save your work to GitHub.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/making-your-first-commit/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Tools"
+  ],
+  "languages": [
+    "Shell"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://docs.google.com/presentation/d/1Bvlc6PLaPOWEu_K9H2rqyYPyxSbU_-iYkh6T2AW9Kf4/edit",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/making-your-first-commit.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

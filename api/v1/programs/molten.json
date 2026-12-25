@@ -1,0 +1,16 @@
+{
+  "slug": "molten",
+  "name": "Molten",
+  "description": "The coziest hackathon around, in Reykjavík in late March 2027.",
+  "status": "running",
+  "url": "https://guides.dino.icu/ysws/molten/",
+  "site": "https://molten.hackclub.com",
+  "icon": null,
+  "logo": null,
+  "art": null,
+  "color": "#9bd1ff",
+  "submit": null,
+  "help": null,
+  "guideCount": 0,
+  "guideSlugs": []
+}

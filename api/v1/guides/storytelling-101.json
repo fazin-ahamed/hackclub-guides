@@ -1,0 +1,46 @@
+{
+  "slug": "guides/storytelling-101",
+  "title": "Storytelling 101",
+  "description": "Stuck on how to write your visual novel? Or maybe just looking for some guidance? Read this awesome guide by @yunfei covering storytelling from start to finish :)",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/storytelling-101/",
+  "external": null,
+  "authors": [
+    {
+      "name": "kat",
+      "github": "ikealoverkat"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "storyboard",
+  "program": {
+    "slug": "storyboard",
+    "name": "Storyboard",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/storyboard/",
+    "site": "https://storyboard.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/storyboard/icon.png",
+    "logo": "https://guides.dino.icu/programs/storyboard/logo.webp",
+    "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+    "color": "#302865"
+  },
+  "source": "https://github.com/hackclub/storyboard/blob/v3/src/lib/docs/storytelling.md",
+  "license": "none",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/storytelling-101.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

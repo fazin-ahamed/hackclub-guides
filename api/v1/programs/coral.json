@@ -1,0 +1,21 @@
+{
+  "slug": "coral",
+  "name": "Coral",
+  "description": "Make projects, earn shells and camp out on a beach in Australia.",
+  "status": "running",
+  "url": "https://guides.dino.icu/ysws/coral/",
+  "site": "https://coral.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/coral/icon.png",
+  "logo": "https://guides.dino.icu/programs/coral/logo.webp",
+  "art": "The icon is the program's own site icon.",
+  "color": "#F9F1E6",
+  "submit": null,
+  "help": null,
+  "guideCount": 4,
+  "guideSlugs": [
+    "guides/coral-good-git-commits",
+    "guides/coral-how-to-present-different-project-types",
+    "guides/coral-starting-a-software-project",
+    "guides/coral-writing-a-readme"
+  ]
+}

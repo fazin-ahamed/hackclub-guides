@@ -1,0 +1,36 @@
+{
+  "slug": "guides/linux-on-a-stick",
+  "title": "Linux on a Stick",
+  "description": "Portable Linux system",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/linux-on-a-stick/",
+  "external": null,
+  "authors": [
+    {
+      "name": "retiform",
+      "github": "retiform"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Terminal"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/linux_on_a_stick/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/linux-on-a-stick.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

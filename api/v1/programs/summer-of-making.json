@@ -1,0 +1,19 @@
+{
+  "slug": "summer-of-making",
+  "name": "Summer of Making",
+  "description": "Ship open source coding projects, earn shells and spend them on prizes. It ended in 2025.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/summer-of-making/",
+  "site": "https://summer.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/summer-of-making/icon.png",
+  "logo": "https://guides.dino.icu/programs/summer-of-making/logo.webp",
+  "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+  "color": "#e0c5a8",
+  "submit": null,
+  "help": {
+    "channel": "summer-of-making",
+    "url": "https://hackclub.slack.com/archives/C015M4L9AHW"
+  },
+  "guideCount": 0,
+  "guideSlugs": []
+}

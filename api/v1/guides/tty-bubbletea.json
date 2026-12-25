@@ -1,0 +1,48 @@
+{
+  "slug": "guides/tty-bubbletea",
+  "title": "Making your first TUI with Bubble Tea",
+  "description": "A todo app in your terminal using Go and Bubble Tea",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/tty-bubbletea/",
+  "external": null,
+  "authors": [
+    {
+      "name": "readsack",
+      "github": "readsack"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Terminal"
+  ],
+  "languages": [
+    "Go"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "tty",
+  "program": {
+    "slug": "tty",
+    "name": "TTY",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/tty/",
+    "site": "https://tty.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/tty/icon.png",
+    "logo": "https://guides.dino.icu/programs/tty/logo.webp",
+    "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+    "color": "#ec3750"
+  },
+  "source": "https://github.com/hackclub/tty/blob/main/guides/bubbletea.mdx",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/tty-bubbletea.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

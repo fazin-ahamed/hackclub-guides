@@ -1,0 +1,47 @@
+{
+  "slug": "guides/sprig-toolkit-reference",
+  "title": "The Sprig toolkit",
+  "description": "Every function for building tile games in the Sprig editor, with examples.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/sprig-toolkit-reference/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": "sprig",
+  "program": {
+    "slug": "sprig",
+    "name": "Sprig",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/sprig/",
+    "site": "https://sprig.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/sprig/icon.png",
+    "logo": "https://guides.dino.icu/programs/sprig/logo.webp",
+    "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+    "color": "#0a0a16"
+  },
+  "source": "https://github.com/hackclub/sprig/blob/main/docs/docs.md",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/sprig-toolkit-reference.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

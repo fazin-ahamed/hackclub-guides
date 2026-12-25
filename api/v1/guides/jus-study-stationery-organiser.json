@@ -1,0 +1,48 @@
+{
+  "slug": "guides/jus-study-stationery-organiser",
+  "title": "Design a Stationery Organiser in CAD",
+  "description": "Jus'STUDY's CAD tutorial for a stationery organiser.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/jus-study-stationery-organiser/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "CAD"
+  ],
+  "languages": [
+    "CAD"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1.5 hours",
+  "minutes": 90,
+  "ysws": "jus-study",
+  "program": {
+    "slug": "jus-study",
+    "name": "Jus'STUDY",
+    "status": "upcoming",
+    "url": "https://guides.dino.icu/ysws/jus-study/",
+    "site": "https://jus-study.hackclub.com/",
+    "icon": "https://raw.githubusercontent.com/hackclub/YSWS-jus-study/master/client/public/favicon-32x32.png",
+    "logo": "https://raw.githubusercontent.com/hackclub/YSWS-jus-study/master/client/public/logo.webp",
+    "art": "The icon and logo link to assets in Jus'STUDY's official repository.",
+    "color": "#a633d6"
+  },
+  "source": "https://github.com/hackclub/YSWS-jus-study/blob/master/client/docs/hw/stationary-organiser.mdx",
+  "license": "none",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/jus-study-stationery-organiser.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

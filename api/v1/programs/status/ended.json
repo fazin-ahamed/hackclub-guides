@@ -1,0 +1,757 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 35,
+  "programs": [
+    {
+      "slug": "arcade",
+      "name": "Arcade",
+      "description": "Log the hours you spend on projects and trade the tickets for prizes. It ended in 2024.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/arcade/",
+      "site": "https://hackclub.com/arcade",
+      "icon": null,
+      "logo": "https://guides.dino.icu/programs/arcade/logo.webp",
+      "art": "The logo and background are from the program's listing on hackclub.com/programs.",
+      "color": "#faefd6",
+      "submit": null,
+      "help": null,
+      "guideCount": 0,
+      "guideSlugs": []
+    },
+    {
+      "slug": "blot",
+      "name": "Blot",
+      "description": "Write JavaScript that makes art and draw it with a pen plotter. It has ended.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/blot/",
+      "site": "https://blot.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+      "logo": null,
+      "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+      "color": "#383854",
+      "submit": null,
+      "help": {
+        "channel": "blot",
+        "url": "https://hackclub.slack.com/archives/C04GCH8A91D"
+      },
+      "guideCount": 11,
+      "guideSlugs": [
+        "guides/blot-10print",
+        "guides/blot-cellular-automata",
+        "guides/blot-cubic-disarray",
+        "guides/blot-draw-a-leaf",
+        "guides/blot-draw-a-tree",
+        "guides/blot-joy-division",
+        "guides/blot-landscape",
+        "guides/blot-raymarching",
+        "guides/blot-roots",
+        "guides/blot-square-disarray",
+        "guides/blot-triangle-mesh"
+      ]
+    },
+    {
+      "slug": "blueprint",
+      "name": "Blueprint",
+      "description": "Design a hardware project, like a macropad, and get it sent to you by Hack Club. It ended on 31 March 2026.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/blueprint/",
+      "site": "https://blueprint.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/blueprint/icon.png",
+      "logo": "https://guides.dino.icu/programs/blueprint/logo.webp",
+      "art": "The logo and icon are from Blueprint's public site repo, github.com/hackclub/blueprint.",
+      "color": "#338eda",
+      "submit": null,
+      "help": {
+        "channel": "blueprint",
+        "url": "https://hackclub.slack.com/archives/C083S537USC"
+      },
+      "guideCount": 1,
+      "guideSlugs": [
+        "guides/qmk-on-a-keyboard"
+      ]
+    },
+    {
+      "slug": "braize",
+      "name": "Braize",
+      "description": "Build something for the browser, like an extension or a browser engine. It ended in 2026.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/braize/",
+      "site": "https://braize.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/braize/icon.png",
+      "logo": null,
+      "art": "The icon is the favicon of the program's own site.",
+      "color": "#117a7a",
+      "submit": null,
+      "help": {
+        "channel": "braize",
+        "url": "https://hackclub.slack.com/archives/C0BF9UFNEDS"
+      },
+      "guideCount": 5,
+      "guideSlugs": [
+        "guides/braize-browser-buddy",
+        "guides/braize-browser-engine",
+        "guides/braize-browser-engine-dom-css",
+        "guides/braize-browser-engine-layout-paint",
+        "guides/braize-browser-extension"
+      ]
+    },
+    {
+      "slug": "cloudfall",
+      "name": "CloudFALL",
+      "description": "Build your own cloud instead of paying for one. It ended on 5 November 2026.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/cloudfall/",
+      "site": "https://cloudfall.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/cloudfall/icon.png",
+      "logo": "https://guides.dino.icu/programs/cloudfall/logo.webp",
+      "art": "The icon is the program's own site icon.",
+      "color": "#ec3750",
+      "submit": null,
+      "help": null,
+      "guideCount": 13,
+      "guideSlugs": [
+        "guides/cloudfall-self-hosting-basics",
+        "guides/dvd-and-blu-ray-ripping",
+        "guides/hardlinks-and-instant-moves-atomic-moves",
+        "guides/how-compose-works",
+        "guides/immich",
+        "guides/jellyfin",
+        "guides/minecraft-server",
+        "guides/navidrome",
+        "guides/persisting-container-data",
+        "guides/pi-hole",
+        "guides/self-hosting",
+        "guides/tube-archivist",
+        "guides/what-is-a-container"
+      ]
+    },
+    {
+      "slug": "crescent",
+      "name": "Crescent",
+      "description": "Four different challenges each week. Pick a card, then ship something!",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/crescent/",
+      "site": "https://crescent.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/crescent/icon.png",
+      "logo": "https://guides.dino.icu/programs/crescent/logo-api.webp",
+      "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events).",
+      "color": "#2b1d4f",
+      "submit": null,
+      "help": null,
+      "guideCount": 0,
+      "guideSlugs": []
+    },
+    {
+      "slug": "cubed",
+      "name": "Cubed",
+      "description": "Ship a science project and get science gear. It ended on 20 November 2026.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/cubed/",
+      "site": "https://cubed.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/cubed/icon.png",
+      "logo": "https://guides.dino.icu/programs/cubed/logo.png",
+      "art": "The icon is the program's own site icon.",
+      "color": "#26a269",
+      "submit": null,
+      "help": null,
+      "guideCount": 0,
+      "guideSlugs": []
+    },
+    {
+      "slug": "fallen",
+      "name": "Fallen",
+      "description": "Build a hardware project for free and present it in Shenzhen. It ended on 14 December 2026.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/fallen/",
+      "site": "https://fallen.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/fallen/icon.png",
+      "logo": "https://guides.dino.icu/programs/fallen/logo.webp",
+      "art": "The icon is the program's own site icon.",
+      "color": "#E98C21",
+      "submit": null,
+      "help": null,
+      "guideCount": 15,
+      "guideSlugs": [
+        "guides/fallen-cad-build-the-shell",
+        "guides/fallen-cad-cut-the-holes",
+        "guides/fallen-cad-sketch-the-case",
+        "guides/fallen-cad-tips",
+        "guides/fallen-firmware-draw-it-and-run-it",
+        "guides/fallen-firmware-make-it-react",
+        "guides/fallen-firmware-match-the-pins-to-your-schematic",
+        "guides/fallen-firmware-set-up-the-arduino-ide",
+        "guides/fallen-firmware-set-up-the-pet",
+        "guides/fallen-tamagotchi-customize-your-board",
+        "guides/fallen-tamagotchi-design-the-board",
+        "guides/fallen-tamagotchi-draw-the-schematic",
+        "guides/fallen-tamagotchi-how-to-make-your-own-tamagotchi-pet",
+        "guides/fallen-tamagotchi-setup",
+        "guides/fallen-tamagotchi-tutorial"
+      ]
+    },
+    {
+      "slug": "fallout",
+      "name": "Fallout",
+      "description": "Build 60 hours of hardware projects to qualify for a hackathon in Shenzhen. It ended in 2026.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/fallout/",
+      "site": "https://fallout.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/fallout/icon.png",
+      "logo": "https://guides.dino.icu/programs/fallout/logo.webp",
+      "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+      "color": "#39c9ff",
+      "submit": null,
+      "help": {
+        "channel": "fallout-help",
+        "url": "https://hackclub.slack.com/archives/C0ACJ290090"
+      },
+      "guideCount": 1,
+      "guideSlugs": [
+        "guides/led-circuit-with-a-button"
+      ]
+    },
+    {
+      "slug": "gadget-market",
+      "name": "Gadget Market",
+      "description": "Design a hardware gadget, build it with a grant and trade copies with other teenagers.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/gadget-market/",
+      "site": "https://gadget.hackclub.com",
+      "icon": null,
+      "logo": "https://guides.dino.icu/programs/gadget-market/logo.webp",
+      "art": "The logo is from the program's listing on hackclub.com/programs.",
+      "color": "#ffa34d",
+      "submit": null,
+      "help": {
+        "channel": "gadget-market",
+        "url": "https://hackclub.slack.com/archives/C0AJQ0HBC12"
+      },
+      "guideCount": 0,
+      "guideSlugs": []
+    },
+    {
+      "slug": "go-ship",
+      "name": "Go Ship!",
+      "description": "Build a project in Go and earn prizes, including a Gopher plushie.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/go-ship/",
+      "site": "https://goship.hackclub.com",
+      "icon": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/favicon.ico",
+      "logo": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/GoShip.webp",
+      "art": "Icon and logo from the Go Ship repository, github.com/hackclub/go-ship (MIT).",
+      "color": "#00ADD8",
+      "submit": null,
+      "help": null,
+      "guideCount": 5,
+      "guideSlugs": [
+        "guides/go-first-program",
+        "guides/go-gin",
+        "guides/go-setup",
+        "guides/go-slack-bot",
+        "guides/go-taskfile"
+      ]
+    },
+    {
+      "slug": "hackpad",
+      "name": "Hackpad",
+      "description": "Design and build a custom macropad, including its PCB, case and firmware.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/hackpad/",
+      "site": "https://hackpad.hackclub.com",
+      "icon": "https://hackpad.hackclub.com/favicon.ico",
+      "logo": null,
+      "art": "The icon is Hackpad's official site favicon; program details are from its site and repository.",
+      "color": "#ec3750",
+      "submit": null,
+      "help": null,
+      "guideCount": 3,
+      "guideSlugs": [
+        "guides/hackpad-adding-components",
+        "guides/hackpad-assembly",
+        "guides/hackpad-macropad"
+      ]
+    },
+    {
+      "slug": "hackxpansion",
+      "name": "Hackxpansion",
+      "description": "Design expansion cards for a handheld console and earn the console. It ended in 2026.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/hackxpansion/",
+      "site": "https://hackxpansion.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/hackxpansion/icon.png",
+      "logo": null,
+      "art": "The icon is from the program's own site.",
+      "color": "#62a0ea",
+      "submit": null,
+      "help": {
+        "channel": "hackxpansion",
+        "url": "https://hackclub.slack.com/archives/C0A9B4152BY"
+      },
+      "guideCount": 3,
+      "guideSlugs": [
+        "guides/hackxpansion-first-app",
+        "guides/hackxpansion-first-driver",
+        "guides/hackxpansion-first-module"
+      ]
+    },
+    {
+      "slug": "high-seas",
+      "name": "High Seas",
+      "description": "Build personal projects, earn doubloons for your hours and spend them on prizes. It ended in January 2025.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/high-seas/",
+      "site": "https://highseas.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/high-seas/icon.png",
+      "logo": "https://guides.dino.icu/programs/high-seas/logo.webp",
+      "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+      "color": "#48a5ec",
+      "submit": null,
+      "help": {
+        "channel": "high-seas",
+        "url": "https://hackclub.slack.com/archives/C07PZMBUNDS"
+      },
+      "guideCount": 0,
+      "guideSlugs": []
+    },
+    {
+      "slug": "highway",
+      "name": "Highway",
+      "description": "Hardware projects of every size, from blinking LEDs to robots. It ended in 2025.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/highway/",
+      "site": "https://highway.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/highway/icon.png",
+      "logo": "https://guides.dino.icu/programs/highway/logo.webp",
+      "art": "The logo and icon are from Highway's own open source site, github.com/hackclub/highway (MIT).",
+      "color": "#2e2a54",
+      "submit": null,
+      "help": {
+        "channel": "highway",
+        "url": "https://hackclub.slack.com/archives/C08Q1H6D79B"
+      },
+      "guideCount": 7,
+      "guideSlugs": [
+        "guides/custom-keycaps",
+        "guides/decorative-cad",
+        "guides/double-row-keyboards",
+        "guides/easyeda-2-kicad-guide",
+        "guides/jukebox",
+        "guides/keyboard",
+        "guides/the-anicept-vex-my-adventures-with-a-corexy-3d-printer"
+      ]
+    },
+    {
+      "slug": "horizons",
+      "name": "Horizons",
+      "description": "Hack Club's flagship hackathons for high schoolers around the world. It has closed.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/horizons/",
+      "site": "https://horizons.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/horizons/icon.png",
+      "logo": "https://guides.dino.icu/programs/horizons/logo.png",
+      "art": "The icon is the program's own site icon.",
+      "color": "#3a5bd9",
+      "submit": null,
+      "help": null,
+      "guideCount": 0,
+      "guideSlugs": []
+    },
+    {
+      "slug": "infill",
+      "name": "Infill",
+      "description": "Plan a custom 3D printer; Infill has ended, but its design notes remain useful.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/infill/",
+      "site": "https://infill.hackclub.com",
+      "icon": "https://infill.hackclub.com/favicon.svg",
+      "logo": null,
+      "art": "The official site uses the shared Hack Club favicon; no Infill-specific icon was present in its public assets.",
+      "color": "#338eda",
+      "submit": null,
+      "help": null,
+      "guideCount": 1,
+      "guideSlugs": [
+        "guides/plan-a-3d-printer"
+      ]
+    },
+    {
+      "slug": "macondo",
+      "name": "Macondo",
+      "description": "Macondo has ended. Its guides are kept for reference.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/macondo/",
+      "site": "https://macondo.hackclub.com",
+      "icon": null,
+      "logo": "https://guides.dino.icu/programs/macondo/logo.webp",
+      "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events).",
+      "color": "#3a5a40",
+      "submit": null,
+      "help": null,
+      "guideCount": 4,
+      "guideSlugs": [
+        "guides/get-your-own-domain",
+        "guides/learn-how-to-use-an-api",
+        "guides/macondo-personal-website",
+        "guides/software-setup"
+      ]
+    },
+    {
+      "slug": "mini-midi-magic",
+      "name": "Mini MIDI Magic",
+      "description": "Design a MIDI instrument with a custom circuit, case, and firmware. The program has ended.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/mini-midi-magic/",
+      "site": "https://midi.hackclub.com/",
+      "icon": "https://raw.githubusercontent.com/hackclub/mini-midi-magic/main/site/public/favicon.png",
+      "logo": "https://raw.githubusercontent.com/hackclub/mini-midi-magic/main/assets/readme/controller.png",
+      "art": "The icon and logo are from the Mini MIDI Magic repository.",
+      "color": "#1f2d3d",
+      "submit": null,
+      "help": null,
+      "guideCount": 1,
+      "guideSlugs": [
+        "guides/midi-keyboard"
+      ]
+    },
+    {
+      "slug": "onboard",
+      "name": "OnBoard",
+      "description": "Design a circuit board and get a grant of up to $100 to have it made. It has ended.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/onboard/",
+      "site": "https://hackclub.com/onboard",
+      "icon": "https://guides.dino.icu/programs/onboard/icon.png",
+      "logo": null,
+      "art": "The icon is from Hack Club's YSWS catalog, github.com/hackclub/YSWS-Catalog.",
+      "color": "#52131c",
+      "submit": null,
+      "help": {
+        "channel": "electronics",
+        "url": "https://hackclub.slack.com/archives/C056AMWSFKJ"
+      },
+      "guideCount": 5,
+      "guideSlugs": [
+        "guides/capacitive-touch-sensor",
+        "guides/jlcpcb-order-settings",
+        "guides/led-resistor-circuit",
+        "guides/timer-555-circuit",
+        "guides/usb-connector-wiring"
+      ]
+    },
+    {
+      "slug": "playground",
+      "name": "Playground",
+      "description": "Build a virtual desktop pet in Godot.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/playground/",
+      "site": "https://playground.hackclub.com",
+      "icon": "https://playground.hackclub.com/icon.png",
+      "logo": "https://raw.githubusercontent.com/hackclub/playground/main/app/assets/images/landing/logo.png",
+      "art": "The icon and logo link to image assets in Playground's official site and repository.",
+      "color": "#338eda",
+      "submit": null,
+      "help": null,
+      "guideCount": 5,
+      "guideSlugs": [
+        "guides/playground-godot-pet",
+        "guides/playground-godot-pet-extras",
+        "guides/playground-particles",
+        "guides/playground-second-window",
+        "guides/playground-throw"
+      ]
+    },
+    {
+      "slug": "raspapi",
+      "name": "RaspAPI",
+      "description": "Build an API and earn a Raspberry Pi Zero 2 W. It ended on 10 March 2025.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/raspapi/",
+      "site": "https://raspapi.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/raspapi/icon.png",
+      "logo": "https://guides.dino.icu/programs/raspapi/logo.png",
+      "art": "The icon is the program's own site icon.",
+      "color": "#3d0516",
+      "submit": null,
+      "help": null,
+      "guideCount": 8,
+      "guideSlugs": [
+        "guides/cloudflare-tunnels-selfhosted",
+        "guides/codespaces",
+        "guides/go-standard-library",
+        "guides/making-an-api-in-c-with-mongoose",
+        "guides/nest",
+        "guides/ngrok-selfhosted",
+        "guides/python-with-fastapi-and-uv",
+        "guides/typescript-with-hono"
+      ]
+    },
+    {
+      "slug": "resolution",
+      "name": "Resolution",
+      "description": "An eight week challenge to ship something every week. It has wrapped up.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/resolution/",
+      "site": "https://resolution.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/resolution/icon.png",
+      "logo": null,
+      "art": "The icon is from the program's own open source site, github.com/hackclub/resolution.",
+      "color": "#000005",
+      "submit": null,
+      "help": {
+        "channel": "resolution",
+        "url": "https://hackclub.slack.com/archives/C0A62ACLT8R"
+      },
+      "guideCount": 5,
+      "guideSlugs": [
+        "guides/rust-axum-web-service",
+        "guides/rust-egui-desktop-app",
+        "guides/rust-getting-started",
+        "guides/rust-programming-language",
+        "guides/rust-ratatui-tui"
+      ]
+    },
+    {
+      "slug": "riceathon",
+      "name": "Riceathon",
+      "description": "Customize a Linux desktop and learn to share your dotfiles.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/riceathon/",
+      "site": "https://riceathon.hackclub.com",
+      "icon": "https://riceathon.hackclub.com/favicon.ico",
+      "logo": null,
+      "art": "The icon is Riceathon's official site favicon; program details are from its site and repository.",
+      "color": "#338eda",
+      "submit": null,
+      "help": null,
+      "guideCount": 3,
+      "guideSlugs": [
+        "guides/riceathon-part-1-en-us",
+        "guides/riceathon-part-2-en-us",
+        "guides/riceathon-part-3-en-us"
+      ]
+    },
+    {
+      "slug": "savepoint",
+      "name": "Save Point",
+      "description": "Finish a game you left unfinished and earn prizes. Save Point has ended.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/savepoint/",
+      "site": "https://savepoint.hackclub.com",
+      "icon": "https://raw.githubusercontent.com/hackclub/savepoint/main/design/system/assets/Logos/save-point-logo-square.svg",
+      "logo": "https://raw.githubusercontent.com/hackclub/savepoint/main/design/system/assets/Logos/save-point-logo.png",
+      "art": "Official Save Point icon and wordmark from github.com/hackclub/savepoint.",
+      "color": "#ffffff",
+      "submit": null,
+      "help": null,
+      "guideCount": 1,
+      "guideSlugs": [
+        "guides/design-a-playful-interface"
+      ]
+    },
+    {
+      "slug": "shrink",
+      "name": "Shrink",
+      "description": "Build a compact web app. Shrink has ended.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/shrink/",
+      "site": "https://shrink.hackclub.dev",
+      "icon": "https://raw.githubusercontent.com/hackclub/shrink/main/app/icon.png",
+      "logo": "https://raw.githubusercontent.com/hackclub/shrink/main/public/design/shrink-logo.svg",
+      "art": "Official Shrink icon and wordmark from github.com/hackclub/shrink.",
+      "color": "#ffffff",
+      "submit": null,
+      "help": null,
+      "guideCount": 2,
+      "guideSlugs": [
+        "guides/make-a-web-app-load-faster",
+        "guides/shrink-setting-up-data-uri-app"
+      ]
+    },
+    {
+      "slug": "snowglobe",
+      "name": "Snowglobe",
+      "description": "Code for 50 hours and go to the largest all-girls hackathon in San Francisco. It ended on 22 November 2026.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/snowglobe/",
+      "site": "https://snowglobe.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/snowglobe/icon.png",
+      "logo": "https://guides.dino.icu/programs/snowglobe/logo-api.webp",
+      "art": "The icon is the program's own site icon.",
+      "color": "#ec3750",
+      "submit": null,
+      "help": null,
+      "guideCount": 3,
+      "guideSlugs": [
+        "guides/snowglobe-html-css-js",
+        "guides/snowglobe-react-web-design",
+        "guides/snowglobe-renpy-visual-novel"
+      ]
+    },
+    {
+      "slug": "solder",
+      "name": "Solder",
+      "description": "Design your first circuit board and build it with a free kit. It ended on 19 October 2026.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/solder/",
+      "site": "https://solder.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/solder/icon.png",
+      "logo": null,
+      "art": "The icon is the program's own site icon.",
+      "color": "#c05621",
+      "submit": null,
+      "help": null,
+      "guideCount": 3,
+      "guideSlugs": [
+        "guides/easyeda-tutorial",
+        "guides/kicad-tutorial",
+        "guides/pcb-art"
+      ]
+    },
+    {
+      "slug": "squeak",
+      "name": "Squeak",
+      "description": "Design a mouse case around Bambu's mouse kit.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/squeak/",
+      "site": "https://squeak.hackclub.com",
+      "icon": "https://squeak.hackclub.com/dore.png",
+      "logo": null,
+      "art": "The icon is the favicon used by Squeak's official site.",
+      "color": "#33d6a6",
+      "submit": null,
+      "help": null,
+      "guideCount": 0,
+      "guideSlugs": []
+    },
+    {
+      "slug": "stardance",
+      "name": "Stardance",
+      "description": "Hack Club's big summer STEM event, made with NASA, AMD and GitHub. It ended on 31 October 2026.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/stardance/",
+      "site": "https://stardance.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/stardance/icon.png",
+      "logo": "https://guides.dino.icu/programs/stardance/logo.webp",
+      "art": "The logo and star are from Stardance's own open source site, github.com/hackclub/stardance.",
+      "color": "#120b26",
+      "submit": null,
+      "help": {
+        "channel": "stardance-help",
+        "url": "https://hackclub.slack.com/archives/C0AP0NMSP3P"
+      },
+      "guideCount": 9,
+      "guideSlugs": [
+        "guides/stardance-blare-alarm-clock",
+        "guides/stardance-build-your-own-blog",
+        "guides/stardance-github-repository",
+        "guides/stardance-give-your-website-a-pulse",
+        "guides/stardance-good-git-commits",
+        "guides/stardance-great-readme",
+        "guides/stardance-make-a-slack-bot",
+        "guides/stardance-make-a-warioware-game",
+        "guides/stardance-personal-site"
+      ]
+    },
+    {
+      "slug": "stasis",
+      "name": "Stasis",
+      "description": "Hardware projects funded by Hack Club, and a hardware hackathon in Austin, Texas. It ended on 30 June 2026.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/stasis/",
+      "site": "https://stasis.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/stasis/icon.png",
+      "logo": "https://guides.dino.icu/programs/stasis/logo.webp",
+      "art": "The logo and icon are from Stasis's own site repo, github.com/hackclub/stasis.",
+      "color": "#D8D2C3",
+      "submit": null,
+      "help": null,
+      "guideCount": 4,
+      "guideSlugs": [
+        "guides/bluetooth-messenger-display",
+        "guides/spotify-display-a-tutorial",
+        "guides/stasis-hermes-i2c-sensor-board",
+        "guides/stasis-meshtastic-lora"
+      ]
+    },
+    {
+      "slug": "summer-of-making",
+      "name": "Summer of Making",
+      "description": "Ship open source coding projects, earn shells and spend them on prizes. It ended in 2025.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/summer-of-making/",
+      "site": "https://summer.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/summer-of-making/icon.png",
+      "logo": "https://guides.dino.icu/programs/summer-of-making/logo.webp",
+      "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+      "color": "#e0c5a8",
+      "submit": null,
+      "help": {
+        "channel": "summer-of-making",
+        "url": "https://hackclub.slack.com/archives/C015M4L9AHW"
+      },
+      "guideCount": 0,
+      "guideSlugs": []
+    },
+    {
+      "slug": "tagless",
+      "name": "Tagless",
+      "description": "Ship a website without writing HTML tags and get a luggage tag. It ended in 2026.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/tagless/",
+      "site": "https://tagless.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/tagless/icon.png",
+      "logo": "https://guides.dino.icu/programs/tagless/logo.webp",
+      "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+      "color": "#ffffff",
+      "submit": null,
+      "help": {
+        "channel": "tagless",
+        "url": "https://hackclub.slack.com/archives/C0B620CBDDW"
+      },
+      "guideCount": 3,
+      "guideSlugs": [
+        "guides/tagless-canvas-snake",
+        "guides/tagless-css-only-site",
+        "guides/tagless-react-canvas-counter"
+      ]
+    },
+    {
+      "slug": "the-carnival",
+      "name": "The Carnival",
+      "description": "Build an extension, plugin, or widget for your workflow. The event has ended.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/the-carnival/",
+      "site": "https://carnival.hackclub.com/",
+      "icon": "https://raw.githubusercontent.com/hackclub/the-carnival/main/public/favicon.png",
+      "logo": "https://raw.githubusercontent.com/hackclub/the-carnival/main/public/logo.png",
+      "art": "The icon and wordmark are from the program's website repository.",
+      "color": "#338eda",
+      "submit": null,
+      "help": null,
+      "guideCount": 1,
+      "guideSlugs": [
+        "guides/carnival-devlog"
+      ]
+    },
+    {
+      "slug": "toolsmith",
+      "name": "Toolsmith",
+      "description": "Build an MCP tool with JavaScript or Python.",
+      "status": "ended",
+      "url": "https://guides.dino.icu/ysws/toolsmith/",
+      "site": "https://toolsmith.hackclub.com/",
+      "icon": null,
+      "logo": null,
+      "art": "The official Toolsmith repo uses an inline mark and has no separate icon or logo image.",
+      "color": "#10b981",
+      "submit": null,
+      "help": null,
+      "guideCount": 2,
+      "guideSlugs": [
+        "guides/toolsmith-javascript-mcp",
+        "guides/toolsmith-python-mcp"
+      ]
+    }
+  ]
+}

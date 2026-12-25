@@ -1,0 +1,30 @@
+{
+  "slug": "cloudfall",
+  "name": "CloudFALL",
+  "description": "Build your own cloud instead of paying for one. It ended on 5 November 2026.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/cloudfall/",
+  "site": "https://cloudfall.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/cloudfall/icon.png",
+  "logo": "https://guides.dino.icu/programs/cloudfall/logo.webp",
+  "art": "The icon is the program's own site icon.",
+  "color": "#ec3750",
+  "submit": null,
+  "help": null,
+  "guideCount": 13,
+  "guideSlugs": [
+    "guides/cloudfall-self-hosting-basics",
+    "guides/dvd-and-blu-ray-ripping",
+    "guides/hardlinks-and-instant-moves-atomic-moves",
+    "guides/how-compose-works",
+    "guides/immich",
+    "guides/jellyfin",
+    "guides/minecraft-server",
+    "guides/navidrome",
+    "guides/persisting-container-data",
+    "guides/pi-hole",
+    "guides/self-hosting",
+    "guides/tube-archivist",
+    "guides/what-is-a-container"
+  ]
+}

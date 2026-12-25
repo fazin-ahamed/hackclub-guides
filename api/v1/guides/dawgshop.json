@@ -1,0 +1,51 @@
+{
+  "slug": "guides/dawgshop",
+  "title": "The Dawgshop",
+  "description": "Dynamically modify your page with jQuery, dawg",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/dawgshop/",
+  "external": null,
+  "authors": [
+    {
+      "name": "nguyenbrian",
+      "github": "nguyenbrian"
+    },
+    {
+      "name": "JevinSidhu",
+      "github": "JevinSidhu"
+    },
+    {
+      "name": "uditdesai",
+      "github": "uditdesai"
+    },
+    {
+      "name": "vaibhavyadaram",
+      "github": "vaibhavyadaram"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/dawgshop/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/dawgshop.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "guides/that-was-easy",
+  "title": "That Was Easy",
+  "description": "Website with clickable buttons that make sounds",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/that-was-easy/",
+  "external": null,
+  "authors": [
+    {
+      "name": "jkwok91",
+      "github": "jkwok91"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "JavaScript",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/that_was_easy/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/that-was-easy.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

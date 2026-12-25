@@ -1,0 +1,37 @@
+{
+  "slug": "guides/hacker-card",
+  "title": "Make your own PCB Hacker Card",
+  "description": "Let's build a business card -- but with a twist -- it can transmit a URL on tap and light up! You'll learn the basics of designing a PCB, and you can order the cards from a PCB maker.",
+  "type": "jam",
+  "url": "https://guides.dino.icu/guides/hacker-card/",
+  "external": null,
+  "authors": [
+    {
+      "name": "maggie-j-liu",
+      "github": "maggie-j-liu"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "PCB",
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://jams.hackclub.com/jam/hacker-card",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/019d2a9c-2b04-75a5-9dbe-dca14b0452d5/000hacker_card_jam_thumbnail__1__50.webp",
+  "cover": "https://cdn.hackclub.com/019d2a9c-2b04-75a5-9dbe-dca14b0452d5/000hacker_card_jam_thumbnail__1__50.webp",
+  "slides": "https://www.figma.com/proto/0ucrvtjExgBSEJ6WkTvegZ/hacker-card-jam?type=design&node-id=1-4&t=f8tg0SGZ0aMs0SFo-0&scaling=contain&page-id=0%3A1",
+  "video": "https://cdn.hackclub.com/019d2a9d-4afc-7eb9-9d6d-a6337d1795e0/Build%20a%20Circuit%20Board%20with%20Maggie.mp4",
+  "buildNext": [],
+  "finish": true
+}

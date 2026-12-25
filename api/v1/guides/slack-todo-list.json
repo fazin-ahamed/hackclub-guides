@@ -1,0 +1,38 @@
+{
+  "slug": "guides/slack-todo-list",
+  "title": "Slack Todo List",
+  "description": "Make a todo list Slack bot with Node.js and Bolt",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/slack-todo-list/",
+  "external": null,
+  "authors": [
+    {
+      "name": "khrj",
+      "github": "khrj"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Bots"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/slack_todo_list/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a29d4e-5b70-791f-a0ec-a5420ee5d546/0screenshot_2020-11-16_at_1.00.14_pm.png",
+  "cover": "https://cdn.hackclub.com/01a29d4e-5b70-791f-a0ec-a5420ee5d546/0screenshot_2020-11-16_at_1.00.14_pm.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "embassy",
+  "name": "Embassy",
+  "description": "Earn a custom Hack Club passport and ID to bring to events.",
+  "status": "running",
+  "url": "https://guides.dino.icu/ysws/embassy/",
+  "site": "https://embassy.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/embassy/icon.png",
+  "logo": "https://guides.dino.icu/programs/embassy/logo.webp",
+  "art": "The icon is the program's own site icon.",
+  "color": "#000000",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/embassy-git-and-github"
+  ]
+}

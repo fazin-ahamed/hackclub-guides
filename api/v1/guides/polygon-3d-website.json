@@ -1,0 +1,37 @@
+{
+  "slug": "guides/polygon-3d-website",
+  "title": "Make a 3D website with Three.js",
+  "description": "Set up Three.js and Vite, then build a 3D scene for the web from scratch.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/polygon-3d-website/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": null,
+  "program": null,
+  "source": "https://docs.google.com/document/d/15haQAF_CrDK76eX_rkcP0wP0LHIMHzZbkuA0DTaHdJk/edit",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/polygon-3d-website.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

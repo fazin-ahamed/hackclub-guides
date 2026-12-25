@@ -1,0 +1,39 @@
+{
+  "slug": "guides/scalable-snowman",
+  "title": "Scalable Snowman",
+  "description": "Create your own scalable snowman using Python Turtle!",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/scalable-snowman/",
+  "external": null,
+  "authors": [
+    {
+      "name": "JakeGerber",
+      "github": "JakeGerber"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "Python",
+    "Go"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/scalable_snowman/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28ff0-8f2f-7af2-8785-f6aa9d9d64f2/0image.png",
+  "cover": "https://cdn.hackclub.com/01a28ff0-8f2f-7af2-8785-f6aa9d9d64f2/0image.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "guides/club-marketing",
+  "title": "Marketing Your Club",
+  "description": "Pitch your club and get people to the meetings with fairs, announcements and posters.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/club-marketing/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Clubs"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "10 minutes",
+  "minutes": 10,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/hackclub/blob/main/clubs/guides/marketing-for-your-club-video.md",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/club-marketing.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

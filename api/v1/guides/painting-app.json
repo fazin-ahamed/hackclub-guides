@@ -1,0 +1,40 @@
+{
+  "slug": "guides/painting-app",
+  "title": "Painting App",
+  "description": "Create an MSPaint-style painting app on the web!",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/painting-app/",
+  "external": null,
+  "authors": [
+    {
+      "name": "wollygfx",
+      "github": "wollygfx"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "CSS",
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/painting_app/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fed-b827-743a-bd61-5b4bce6b923b/0screen_shot_2021-01-18_at_6.21.41_pm.png",
+  "cover": "https://cdn.hackclub.com/01a28fed-b827-743a-bd61-5b4bce6b923b/0screen_shot_2021-01-18_at_6.21.41_pm.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

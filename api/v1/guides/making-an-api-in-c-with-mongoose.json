@@ -1,0 +1,59 @@
+{
+  "slug": "guides/making-an-api-in-c-with-mongoose",
+  "title": "Build an API in C with Mongoose",
+  "description": "Build a simple API using the Mongoose library in C",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/making-an-api-in-c-with-mongoose/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Samhithpola",
+      "github": "SamhithPola2025"
+    },
+    {
+      "name": "Sahil Deshmukh",
+      "github": "sadeshmukh"
+    }
+  ],
+  "credits": [
+    {
+      "name": "RaspAPI",
+      "for": "the program it was first written for (ended)",
+      "url": "https://github.com/hackclub/raspapi"
+    }
+  ],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "C",
+    "Bash"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "raspapi",
+  "program": {
+    "slug": "raspapi",
+    "name": "RaspAPI",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/raspapi/",
+    "site": "https://raspapi.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/raspapi/icon.png",
+    "logo": "https://guides.dino.icu/programs/raspapi/logo.png",
+    "art": "The icon is the program's own site icon.",
+    "color": "#3d0516"
+  },
+  "source": "https://github.com/hackclub/raspapi/blob/main/src/content/guides/building/c-mongoose.md",
+  "license": "none",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/making-an-api-in-c-with-mongoose.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

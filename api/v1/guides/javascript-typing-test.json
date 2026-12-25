@@ -1,0 +1,40 @@
+{
+  "slug": "guides/javascript-typing-test",
+  "title": "JavaScript Typing Test",
+  "description": "A Typing Test website built with HTML, CSS, and JavaScript",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/javascript-typing-test/",
+  "external": null,
+  "authors": [
+    {
+      "name": "GurshanBrar",
+      "github": "GurshanBrar"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/javascript_typing_test/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/019e0318-622d-7769-92fd-4895761ee556/unknown-6__1_.png",
+  "cover": "https://cdn.hackclub.com/019e0318-622d-7769-92fd-4895761ee556/unknown-6__1_.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

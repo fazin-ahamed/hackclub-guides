@@ -1,0 +1,188 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 4,
+  "guides": [
+    {
+      "slug": "guides/basic-music-theory-for-game-makers",
+      "title": "Basic music theory for game makers",
+      "description": "The basic music theory you need before you make the music for a rhythm game.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/basic-music-theory-for-game-makers/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Kibb"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "shredder",
+      "program": {
+        "slug": "shredder",
+        "name": "Shredder",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/shredder/",
+        "site": "https://shredder.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/shredder/icon.png",
+        "logo": "https://guides.dino.icu/programs/shredder/logo-api.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#DD1440"
+      },
+      "source": "https://shredder.hackclub.com/guides/music/theory",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/basic-music-theory-for-game-makers.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/shredder-beepbox-guide",
+      "title": "BeepBox guide",
+      "description": "Use BeepBox to set up a song, edit patterns and notes, choose instruments, and listen.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/shredder-beepbox-guide/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Kibb"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games",
+        "Tools"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "shredder",
+      "program": {
+        "slug": "shredder",
+        "name": "Shredder",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/shredder/",
+        "site": "https://shredder.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/shredder/icon.png",
+        "logo": "https://guides.dino.icu/programs/shredder/logo-api.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#DD1440"
+      },
+      "source": "https://shredder.hackclub.com/guides/music/beepbox",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/shredder-beepbox-guide.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/build-a-rhythm-game-in-godot",
+      "title": "Build a rhythm game in Godot",
+      "description": "Make a conductor that keeps notes in time with the music, then build a rhythm game around it in Godot.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/build-a-rhythm-game-in-godot/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Jolly"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "2-3 hours",
+      "minutes": 120,
+      "ysws": "shredder",
+      "program": {
+        "slug": "shredder",
+        "name": "Shredder",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/shredder/",
+        "site": "https://shredder.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/shredder/icon.png",
+        "logo": "https://guides.dino.icu/programs/shredder/logo-api.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#DD1440"
+      },
+      "source": "https://shredder.hackclub.com/guides/godot/conductor",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/build-a-rhythm-game-in-godot.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/map-notes-to-a-song-with-godot-s-midi-plugin",
+      "title": "Map notes to a song with Godot's MIDI plugin",
+      "description": "Use a MIDI file and the Godot MIDI plugin to place a rhythm game's notes on the beat.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/map-notes-to-a-song-with-godot-s-midi-plugin/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Selena"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "2-3 hours",
+      "minutes": 120,
+      "ysws": "shredder",
+      "program": {
+        "slug": "shredder",
+        "name": "Shredder",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/shredder/",
+        "site": "https://shredder.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/shredder/icon.png",
+        "logo": "https://guides.dino.icu/programs/shredder/logo-api.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#DD1440"
+      },
+      "source": "https://shredder.hackclub.com/guides/godot/midi-plugin",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/map-notes-to-a-song-with-godot-s-midi-plugin.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    }
+  ]
+}

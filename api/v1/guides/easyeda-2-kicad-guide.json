@@ -1,0 +1,55 @@
+{
+  "slug": "guides/easyeda-2-kicad-guide",
+  "title": "Move an EasyEDA project to KiCad",
+  "description": "A lot of us probably went through the pain of using EasyEDA when starting pcb designing.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/easyeda-2-kicad-guide/",
+  "external": null,
+  "authors": [
+    {
+      "name": "spectralo",
+      "github": "espcaa"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Highway",
+      "for": "the program it was first written for (ended)",
+      "url": "https://github.com/hackclub/highway"
+    }
+  ],
+  "topics": [
+    "PCB",
+    "Hardware"
+  ],
+  "languages": [
+    "Bash"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": "highway",
+  "program": {
+    "slug": "highway",
+    "name": "Highway",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/highway/",
+    "site": "https://highway.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/highway/icon.png",
+    "logo": "https://guides.dino.icu/programs/highway/logo.webp",
+    "art": "The logo and icon are from Highway's own open source site, github.com/hackclub/highway (MIT).",
+    "color": "#2e2a54"
+  },
+  "source": "https://github.com/hackclub/highway/blob/main/app/views/guides/easyeda2kicad.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/easyeda-2-kicad-guide.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "guides/discord-bot-with-rust",
+  "title": "Discord poll bot in Rust",
+  "description": "Make a Discord polling bot in Rust using the Serenity library",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/discord-bot-with-rust/",
+  "external": null,
+  "authors": [
+    {
+      "name": "anirudhb",
+      "github": "anirudhb"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Bots"
+  ],
+  "languages": [
+    "Rust"
+  ],
+  "tags": [],
+  "difficulty": "advanced",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/discord_bot_with_rust/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe9-e06f-7622-b2c7-e8f1c71f8ba3/0poll-bot-example.gif",
+  "cover": "https://cdn.hackclub.com/01a28fe9-e06f-7622-b2c7-e8f1c71f8ba3/0poll-bot-example.gif",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

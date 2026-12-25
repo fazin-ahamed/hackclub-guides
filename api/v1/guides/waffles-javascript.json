@@ -1,0 +1,38 @@
+{
+  "slug": "guides/waffles-javascript",
+  "title": "Get started with JavaScript",
+  "description": "Make an HTML and CSS page react to clicks, typing and timers.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/waffles-javascript/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://waffles-guide.my.canva.site/",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/waffles-javascript.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

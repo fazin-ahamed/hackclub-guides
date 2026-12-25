@@ -1,0 +1,18 @@
+{
+  "slug": "jus-study",
+  "name": "Jus'STUDY",
+  "description": "Build projects that help you and others study.",
+  "status": "upcoming",
+  "url": "https://guides.dino.icu/ysws/jus-study/",
+  "site": "https://jus-study.hackclub.com/",
+  "icon": "https://raw.githubusercontent.com/hackclub/YSWS-jus-study/master/client/public/favicon-32x32.png",
+  "logo": "https://raw.githubusercontent.com/hackclub/YSWS-jus-study/master/client/public/logo.webp",
+  "art": "The icon and logo link to assets in Jus'STUDY's official repository.",
+  "color": "#a633d6",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/jus-study-stationery-organiser"
+  ]
+}

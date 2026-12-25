@@ -1,0 +1,18 @@
+{
+  "slug": "savepoint",
+  "name": "Save Point",
+  "description": "Finish a game you left unfinished and earn prizes. Save Point has ended.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/savepoint/",
+  "site": "https://savepoint.hackclub.com",
+  "icon": "https://raw.githubusercontent.com/hackclub/savepoint/main/design/system/assets/Logos/save-point-logo-square.svg",
+  "logo": "https://raw.githubusercontent.com/hackclub/savepoint/main/design/system/assets/Logos/save-point-logo.png",
+  "art": "Official Save Point icon and wordmark from github.com/hackclub/savepoint.",
+  "color": "#ffffff",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/design-a-playful-interface"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "guides/club-first-meeting-talk",
+  "title": "Opening Your First Meeting",
+  "description": "A starting talk and structure for a beginner friendly first club meeting.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/club-first-meeting-talk/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Lachlan Campbell"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Clubs"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "4 minutes",
+  "minutes": 4,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/hackclub/blob/main/clubs/guides/first-meeting.md",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/club-first-meeting-talk.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

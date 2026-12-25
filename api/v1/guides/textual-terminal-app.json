@@ -1,0 +1,37 @@
+{
+  "slug": "guides/textual-terminal-app",
+  "title": "Build a terminal app with Textual",
+  "description": "Make an advent calendar that runs in your terminal, style it and publish it to TestPyPI.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/textual-terminal-app/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Niko Yu"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Terminal"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/haxmas/blob/main/src/content/day-9.md",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/textual-terminal-app.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

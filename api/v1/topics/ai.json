@@ -1,0 +1,27 @@
+{
+  "slug": "ai",
+  "name": "AI",
+  "description": "Projects that learn, talk or see.",
+  "url": "https://guides.dino.icu/?topic=AI",
+  "guideCount": 18,
+  "guideSlugs": [
+    "guides/ai-docs-api-reference",
+    "guides/ai-docs-getting-started",
+    "guides/ai-docs-replicate",
+    "guides/ai-docs-using-with-vercel-ai-sdk",
+    "guides/ai-docs-web-search",
+    "guides/ai-travel",
+    "guides/artificial-intelligence",
+    "guides/asset-libraries-sprites-backgrounds-etc",
+    "guides/catch-fraud-with-machine-learning",
+    "guides/caught-slacking-with-machine-learning",
+    "guides/digit-recognition",
+    "guides/feature-extractor",
+    "guides/image-classifier-website",
+    "guides/teachable-machine",
+    "guides/toolsmith-javascript-mcp",
+    "guides/toolsmith-python-mcp",
+    "guides/web-ai-comic",
+    "guides/wizard-orpheus"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "guides/map-notes-to-a-song-with-godot-s-midi-plugin",
+  "title": "Map notes to a song with Godot's MIDI plugin",
+  "description": "Use a MIDI file and the Godot MIDI plugin to place a rhythm game's notes on the beat.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/map-notes-to-a-song-with-godot-s-midi-plugin/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Selena"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "2-3 hours",
+  "minutes": 120,
+  "ysws": "shredder",
+  "program": {
+    "slug": "shredder",
+    "name": "Shredder",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/shredder/",
+    "site": "https://shredder.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/shredder/icon.png",
+    "logo": "https://guides.dino.icu/programs/shredder/logo-api.webp",
+    "art": "The icon is the program's own site icon.",
+    "color": "#DD1440"
+  },
+  "source": "https://shredder.hackclub.com/guides/godot/midi-plugin",
+  "license": "none",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/map-notes-to-a-song-with-godot-s-midi-plugin.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

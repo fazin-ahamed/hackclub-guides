@@ -1,0 +1,40 @@
+{
+  "slug": "guides/dodge",
+  "title": "Dodge",
+  "description": "Bullet-dodging game using p5.js",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/dodge/",
+  "external": null,
+  "authors": [
+    {
+      "name": "MaxWofford",
+      "github": "MaxWofford"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games",
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/dodge/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/019e0322-96ba-7067-b5fc-8b46ad37d2c0/unknown-7__1_.png",
+  "cover": "https://cdn.hackclub.com/019e0322-96ba-7067-b5fc-8b46ad37d2c0/unknown-7__1_.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,617 @@
+{
+  "count": 68,
+  "programs": [
+    {
+      "slug": "advent",
+      "name": "Advent",
+      "description": "A new mission and guide every day from 15 to 25 December.",
+      "status": "running",
+      "guides": 0,
+      "url": "https://guides.dino.icu/ysws/advent/",
+      "site": "https://advent.hackclub.com"
+    },
+    {
+      "slug": "alchemize",
+      "name": "Alchemize",
+      "description": "Ship software or hardware projects, earn Aqua Regia and spend it in the shop.",
+      "status": "running",
+      "guides": 3,
+      "url": "https://guides.dino.icu/ysws/alchemize/",
+      "site": "https://alchemize.hackclub.com"
+    },
+    {
+      "slug": "bakebuild",
+      "name": "BakeBuild",
+      "description": "Create a CAD model of a cookie cutter and get a 3D printed version plus cookies.",
+      "status": "running",
+      "guides": 1,
+      "url": "https://guides.dino.icu/ysws/bakebuild/",
+      "site": "https://bakebuild.hackclub.com/"
+    },
+    {
+      "slug": "bashed",
+      "name": "Bashed",
+      "description": "Write shell scripts, beat challenges and earn loot.",
+      "status": "running",
+      "guides": 3,
+      "url": "https://guides.dino.icu/ysws/bashed/",
+      "site": "https://bashed.hackclub.com"
+    },
+    {
+      "slug": "battletown",
+      "name": "Battletown",
+      "description": "Make projects, fight bosses and get loot.",
+      "status": "running",
+      "guides": 1,
+      "url": "https://guides.dino.icu/ysws/battletown/",
+      "site": "https://battletown.hackclub.com"
+    },
+    {
+      "slug": "castoff",
+      "name": "Castoff",
+      "description": "Build a beginner rhythm game and publish it on itch.io.",
+      "status": "running",
+      "guides": 0,
+      "url": "https://guides.dino.icu/ysws/castoff/",
+      "site": "https://castoff.hackclub.com"
+    },
+    {
+      "slug": "coral",
+      "name": "Coral",
+      "description": "Make projects, earn shells and camp out on a beach in Australia.",
+      "status": "running",
+      "guides": 4,
+      "url": "https://guides.dino.icu/ysws/coral/",
+      "site": "https://coral.hackclub.com"
+    },
+    {
+      "slug": "cupid",
+      "name": "Cupid",
+      "description": "Build LÖVE games in a web editor and earn prizes.",
+      "status": "running",
+      "guides": 1,
+      "url": "https://guides.dino.icu/ysws/cupid/",
+      "site": "https://cupid.hackclub.com"
+    },
+    {
+      "slug": "embassy",
+      "name": "Embassy",
+      "description": "Earn a custom Hack Club passport and ID to bring to events.",
+      "status": "running",
+      "guides": 1,
+      "url": "https://guides.dino.icu/ysws/embassy/",
+      "site": "https://embassy.hackclub.com"
+    },
+    {
+      "slug": "explorables",
+      "name": "Explorables Challenge",
+      "description": "Make an explorable explanation and win prizes, with a hackathon in San Francisco for the top 50.",
+      "status": "running",
+      "guides": 1,
+      "url": "https://guides.dino.icu/ysws/explorables/",
+      "site": "https://explorables.hackclub.com"
+    },
+    {
+      "slug": "fabricate",
+      "name": "Fabricate",
+      "description": "Design a hardware project and we will pay for it.",
+      "status": "running",
+      "guides": 5,
+      "url": "https://guides.dino.icu/ysws/fabricate/",
+      "site": "https://fabricate.hackclub.com"
+    },
+    {
+      "slug": "folktale",
+      "name": "Folktale",
+      "description": "Learn Python, make a game and get free stickers.",
+      "status": "running",
+      "guides": 3,
+      "url": "https://guides.dino.icu/ysws/folktale/",
+      "site": "https://folktale.hackclub.com"
+    },
+    {
+      "slug": "forge",
+      "name": "Forge",
+      "description": "Design and build hardware projects, get funding and a ticket to Hackaday Supercon.",
+      "status": "running",
+      "guides": 8,
+      "url": "https://guides.dino.icu/ysws/forge/",
+      "site": "https://forge.hackclub.com"
+    },
+    {
+      "slug": "hackcraft",
+      "name": "Hackcraft",
+      "description": "Create a Minecraft mod and earn a free copy of the game and server hosting.",
+      "status": "running",
+      "guides": 2,
+      "url": "https://guides.dino.icu/ysws/hackcraft/",
+      "site": "https://hackcraft.hackclub.com"
+    },
+    {
+      "slug": "haggle",
+      "name": "Haggle",
+      "description": "Haggle runs from 18 November 2026 to 15 January 2027. Its guide shows how to catch fraud with machine learning.",
+      "status": "running",
+      "guides": 2,
+      "url": "https://guides.dino.icu/ysws/haggle/",
+      "site": "https://haggle.hackclub.com"
+    },
+    {
+      "slug": "half-life",
+      "name": "Half Life",
+      "description": "Ten weeks of designing and building hardware, with parts funding and a 3D printer at the end.",
+      "status": "running",
+      "guides": 7,
+      "url": "https://guides.dino.icu/ysws/half-life/",
+      "site": "https://halflife.hackclub.com"
+    },
+    {
+      "slug": "hideout",
+      "name": "Hideout",
+      "description": "Ship a software project, then spend a week finding bugs in other people's.",
+      "status": "running",
+      "guides": 0,
+      "url": "https://guides.dino.icu/ysws/hideout/",
+      "site": "https://hideout.hackclub.com"
+    },
+    {
+      "slug": "mipmap",
+      "name": "Mipmap",
+      "description": "Make a game without an engine and earn prizes down your tech tree.",
+      "status": "running",
+      "guides": 0,
+      "url": "https://guides.dino.icu/ysws/mipmap/",
+      "site": "https://mipmap.hackclub.com"
+    },
+    {
+      "slug": "molten",
+      "name": "Molten",
+      "description": "The coziest hackathon around, in Reykjavík in late March 2027.",
+      "status": "running",
+      "guides": 0,
+      "url": "https://guides.dino.icu/ysws/molten/",
+      "site": "https://molten.hackclub.com"
+    },
+    {
+      "slug": "phantom",
+      "name": "Phantom",
+      "description": "An escape room hackathon for teens in Philadelphia, from 12 to 14 February 2027. Build for 50 hours to earn an invite.",
+      "status": "running",
+      "guides": 2,
+      "url": "https://guides.dino.icu/ysws/phantom/",
+      "site": "https://phantom.hackclub.com"
+    },
+    {
+      "slug": "pixl",
+      "name": "Pixl",
+      "description": "Build software and hardware projects in Pixl's open world and earn pixels and prizes.",
+      "status": "running",
+      "guides": 8,
+      "url": "https://guides.dino.icu/ysws/pixl/",
+      "site": "https://pixl.hackclub.com"
+    },
+    {
+      "slug": "shipfinity",
+      "name": "Shipfinity",
+      "description": "Design a useful Gridfinity bin and have it printed.",
+      "status": "running",
+      "guides": 2,
+      "url": "https://guides.dino.icu/ysws/shipfinity/",
+      "site": "https://shipfinity.hackclub.dev"
+    },
+    {
+      "slug": "shredder",
+      "name": "Shredder",
+      "description": "Make rhythm games and play other people's.",
+      "status": "running",
+      "guides": 4,
+      "url": "https://guides.dino.icu/ysws/shredder/",
+      "site": "https://shredder.hackclub.com"
+    },
+    {
+      "slug": "sprig",
+      "name": "Sprig",
+      "description": "Build a JavaScript game and play it on your own Sprig console.",
+      "status": "running",
+      "guides": 6,
+      "url": "https://guides.dino.icu/ysws/sprig/",
+      "site": "https://sprig.hackclub.com"
+    },
+    {
+      "slug": "storyboard",
+      "name": "Storyboard",
+      "description": "Work on a visual novel and earn prizes.",
+      "status": "running",
+      "guides": 3,
+      "url": "https://guides.dino.icu/ysws/storyboard/",
+      "site": "https://storyboard.hackclub.com"
+    },
+    {
+      "slug": "syscall",
+      "name": "Syscall",
+      "description": "Your first step into systems programming.",
+      "status": "running",
+      "guides": 0,
+      "url": "https://guides.dino.icu/ysws/syscall/",
+      "site": "https://syscall.hackclub.com"
+    },
+    {
+      "slug": "torque",
+      "name": "Torque",
+      "description": "Build a project with motors, get it funded and earn tools in the shop.",
+      "status": "running",
+      "guides": 1,
+      "url": "https://guides.dino.icu/ysws/torque/",
+      "site": "https://torque.hackclub.com"
+    },
+    {
+      "slug": "tty",
+      "name": "TTY",
+      "description": "Ship terminal apps and earn prizes in Hack Club's terminal app program.",
+      "status": "running",
+      "guides": 4,
+      "url": "https://guides.dino.icu/ysws/tty/",
+      "site": "https://tty.hackclub.com"
+    },
+    {
+      "slug": "twisted",
+      "name": "Twisted",
+      "description": "Build projects, beat challenges and work through a roadmap to earn a PC.",
+      "status": "running",
+      "guides": 5,
+      "url": "https://guides.dino.icu/ysws/twisted/",
+      "site": "https://twisted.hackclub.com"
+    },
+    {
+      "slug": "voyage",
+      "name": "Voyage",
+      "description": "Explore Treasure Island with friends, join campaigns and win prizes.",
+      "status": "running",
+      "guides": 1,
+      "url": "https://guides.dino.icu/ysws/voyage/",
+      "site": "https://voyage.hackclub.com"
+    },
+    {
+      "slug": "arcade",
+      "name": "Arcade",
+      "description": "Log the hours you spend on projects and trade the tickets for prizes. It ended in 2024.",
+      "status": "ended",
+      "guides": 0,
+      "url": "https://guides.dino.icu/ysws/arcade/",
+      "site": "https://hackclub.com/arcade"
+    },
+    {
+      "slug": "blot",
+      "name": "Blot",
+      "description": "Write JavaScript that makes art and draw it with a pen plotter. It has ended.",
+      "status": "ended",
+      "guides": 11,
+      "url": "https://guides.dino.icu/ysws/blot/",
+      "site": "https://blot.hackclub.com"
+    },
+    {
+      "slug": "blueprint",
+      "name": "Blueprint",
+      "description": "Design a hardware project, like a macropad, and get it sent to you by Hack Club. It ended on 31 March 2026.",
+      "status": "ended",
+      "guides": 1,
+      "url": "https://guides.dino.icu/ysws/blueprint/",
+      "site": "https://blueprint.hackclub.com"
+    },
+    {
+      "slug": "braize",
+      "name": "Braize",
+      "description": "Build something for the browser, like an extension or a browser engine. It ended in 2026.",
+      "status": "ended",
+      "guides": 5,
+      "url": "https://guides.dino.icu/ysws/braize/",
+      "site": "https://braize.hackclub.com"
+    },
+    {
+      "slug": "cloudfall",
+      "name": "CloudFALL",
+      "description": "Build your own cloud instead of paying for one. It ended on 5 November 2026.",
+      "status": "ended",
+      "guides": 13,
+      "url": "https://guides.dino.icu/ysws/cloudfall/",
+      "site": "https://cloudfall.hackclub.com"
+    },
+    {
+      "slug": "crescent",
+      "name": "Crescent",
+      "description": "Four different challenges each week. Pick a card, then ship something!",
+      "status": "ended",
+      "guides": 0,
+      "url": "https://guides.dino.icu/ysws/crescent/",
+      "site": "https://crescent.hackclub.com"
+    },
+    {
+      "slug": "cubed",
+      "name": "Cubed",
+      "description": "Ship a science project and get science gear. It ended on 20 November 2026.",
+      "status": "ended",
+      "guides": 0,
+      "url": "https://guides.dino.icu/ysws/cubed/",
+      "site": "https://cubed.hackclub.com"
+    },
+    {
+      "slug": "fallen",
+      "name": "Fallen",
+      "description": "Build a hardware project for free and present it in Shenzhen. It ended on 14 December 2026.",
+      "status": "ended",
+      "guides": 15,
+      "url": "https://guides.dino.icu/ysws/fallen/",
+      "site": "https://fallen.hackclub.com"
+    },
+    {
+      "slug": "fallout",
+      "name": "Fallout",
+      "description": "Build 60 hours of hardware projects to qualify for a hackathon in Shenzhen. It ended in 2026.",
+      "status": "ended",
+      "guides": 1,
+      "url": "https://guides.dino.icu/ysws/fallout/",
+      "site": "https://fallout.hackclub.com"
+    },
+    {
+      "slug": "gadget-market",
+      "name": "Gadget Market",
+      "description": "Design a hardware gadget, build it with a grant and trade copies with other teenagers.",
+      "status": "ended",
+      "guides": 0,
+      "url": "https://guides.dino.icu/ysws/gadget-market/",
+      "site": "https://gadget.hackclub.com"
+    },
+    {
+      "slug": "go-ship",
+      "name": "Go Ship!",
+      "description": "Build a project in Go and earn prizes, including a Gopher plushie.",
+      "status": "ended",
+      "guides": 5,
+      "url": "https://guides.dino.icu/ysws/go-ship/",
+      "site": "https://goship.hackclub.com"
+    },
+    {
+      "slug": "hackpad",
+      "name": "Hackpad",
+      "description": "Design and build a custom macropad, including its PCB, case and firmware.",
+      "status": "ended",
+      "guides": 3,
+      "url": "https://guides.dino.icu/ysws/hackpad/",
+      "site": "https://hackpad.hackclub.com"
+    },
+    {
+      "slug": "hackxpansion",
+      "name": "Hackxpansion",
+      "description": "Design expansion cards for a handheld console and earn the console. It ended in 2026.",
+      "status": "ended",
+      "guides": 3,
+      "url": "https://guides.dino.icu/ysws/hackxpansion/",
+      "site": "https://hackxpansion.hackclub.com"
+    },
+    {
+      "slug": "high-seas",
+      "name": "High Seas",
+      "description": "Build personal projects, earn doubloons for your hours and spend them on prizes. It ended in January 2025.",
+      "status": "ended",
+      "guides": 0,
+      "url": "https://guides.dino.icu/ysws/high-seas/",
+      "site": "https://highseas.hackclub.com"
+    },
+    {
+      "slug": "highway",
+      "name": "Highway",
+      "description": "Hardware projects of every size, from blinking LEDs to robots. It ended in 2025.",
+      "status": "ended",
+      "guides": 7,
+      "url": "https://guides.dino.icu/ysws/highway/",
+      "site": "https://highway.hackclub.com"
+    },
+    {
+      "slug": "horizons",
+      "name": "Horizons",
+      "description": "Hack Club's flagship hackathons for high schoolers around the world. It has closed.",
+      "status": "ended",
+      "guides": 0,
+      "url": "https://guides.dino.icu/ysws/horizons/",
+      "site": "https://horizons.hackclub.com"
+    },
+    {
+      "slug": "infill",
+      "name": "Infill",
+      "description": "Plan a custom 3D printer; Infill has ended, but its design notes remain useful.",
+      "status": "ended",
+      "guides": 1,
+      "url": "https://guides.dino.icu/ysws/infill/",
+      "site": "https://infill.hackclub.com"
+    },
+    {
+      "slug": "jus-study",
+      "name": "Jus'STUDY",
+      "description": "Build projects that help you and others study.",
+      "status": "upcoming",
+      "guides": 1,
+      "url": "https://guides.dino.icu/ysws/jus-study/",
+      "site": "https://jus-study.hackclub.com/"
+    },
+    {
+      "slug": "macondo",
+      "name": "Macondo",
+      "description": "Macondo has ended. Its guides are kept for reference.",
+      "status": "ended",
+      "guides": 4,
+      "url": "https://guides.dino.icu/ysws/macondo/",
+      "site": "https://macondo.hackclub.com"
+    },
+    {
+      "slug": "mini-midi-magic",
+      "name": "Mini MIDI Magic",
+      "description": "Design a MIDI instrument with a custom circuit, case, and firmware. The program has ended.",
+      "status": "ended",
+      "guides": 1,
+      "url": "https://guides.dino.icu/ysws/mini-midi-magic/",
+      "site": "https://midi.hackclub.com/"
+    },
+    {
+      "slug": "onboard",
+      "name": "OnBoard",
+      "description": "Design a circuit board and get a grant of up to $100 to have it made. It has ended.",
+      "status": "ended",
+      "guides": 5,
+      "url": "https://guides.dino.icu/ysws/onboard/",
+      "site": "https://hackclub.com/onboard"
+    },
+    {
+      "slug": "playground",
+      "name": "Playground",
+      "description": "Build a virtual desktop pet in Godot.",
+      "status": "ended",
+      "guides": 5,
+      "url": "https://guides.dino.icu/ysws/playground/",
+      "site": "https://playground.hackclub.com"
+    },
+    {
+      "slug": "raspapi",
+      "name": "RaspAPI",
+      "description": "Build an API and earn a Raspberry Pi Zero 2 W. It ended on 10 March 2025.",
+      "status": "ended",
+      "guides": 8,
+      "url": "https://guides.dino.icu/ysws/raspapi/",
+      "site": "https://raspapi.hackclub.com"
+    },
+    {
+      "slug": "resolution",
+      "name": "Resolution",
+      "description": "An eight week challenge to ship something every week. It has wrapped up.",
+      "status": "ended",
+      "guides": 5,
+      "url": "https://guides.dino.icu/ysws/resolution/",
+      "site": "https://resolution.hackclub.com"
+    },
+    {
+      "slug": "riceathon",
+      "name": "Riceathon",
+      "description": "Customize a Linux desktop and learn to share your dotfiles.",
+      "status": "ended",
+      "guides": 3,
+      "url": "https://guides.dino.icu/ysws/riceathon/",
+      "site": "https://riceathon.hackclub.com"
+    },
+    {
+      "slug": "savepoint",
+      "name": "Save Point",
+      "description": "Finish a game you left unfinished and earn prizes. Save Point has ended.",
+      "status": "ended",
+      "guides": 1,
+      "url": "https://guides.dino.icu/ysws/savepoint/",
+      "site": "https://savepoint.hackclub.com"
+    },
+    {
+      "slug": "shrink",
+      "name": "Shrink",
+      "description": "Build a compact web app. Shrink has ended.",
+      "status": "ended",
+      "guides": 2,
+      "url": "https://guides.dino.icu/ysws/shrink/",
+      "site": "https://shrink.hackclub.dev"
+    },
+    {
+      "slug": "snowglobe",
+      "name": "Snowglobe",
+      "description": "Code for 50 hours and go to the largest all-girls hackathon in San Francisco. It ended on 22 November 2026.",
+      "status": "ended",
+      "guides": 3,
+      "url": "https://guides.dino.icu/ysws/snowglobe/",
+      "site": "https://snowglobe.hackclub.com"
+    },
+    {
+      "slug": "solder",
+      "name": "Solder",
+      "description": "Design your first circuit board and build it with a free kit. It ended on 19 October 2026.",
+      "status": "ended",
+      "guides": 3,
+      "url": "https://guides.dino.icu/ysws/solder/",
+      "site": "https://solder.hackclub.com"
+    },
+    {
+      "slug": "squeak",
+      "name": "Squeak",
+      "description": "Design a mouse case around Bambu's mouse kit.",
+      "status": "ended",
+      "guides": 0,
+      "url": "https://guides.dino.icu/ysws/squeak/",
+      "site": "https://squeak.hackclub.com"
+    },
+    {
+      "slug": "stardance",
+      "name": "Stardance",
+      "description": "Hack Club's big summer STEM event, made with NASA, AMD and GitHub. It ended on 31 October 2026.",
+      "status": "ended",
+      "guides": 9,
+      "url": "https://guides.dino.icu/ysws/stardance/",
+      "site": "https://stardance.hackclub.com"
+    },
+    {
+      "slug": "stasis",
+      "name": "Stasis",
+      "description": "Hardware projects funded by Hack Club, and a hardware hackathon in Austin, Texas. It ended on 30 June 2026.",
+      "status": "ended",
+      "guides": 4,
+      "url": "https://guides.dino.icu/ysws/stasis/",
+      "site": "https://stasis.hackclub.com"
+    },
+    {
+      "slug": "summer-of-making",
+      "name": "Summer of Making",
+      "description": "Ship open source coding projects, earn shells and spend them on prizes. It ended in 2025.",
+      "status": "ended",
+      "guides": 0,
+      "url": "https://guides.dino.icu/ysws/summer-of-making/",
+      "site": "https://summer.hackclub.com"
+    },
+    {
+      "slug": "tagless",
+      "name": "Tagless",
+      "description": "Ship a website without writing HTML tags and get a luggage tag. It ended in 2026.",
+      "status": "ended",
+      "guides": 3,
+      "url": "https://guides.dino.icu/ysws/tagless/",
+      "site": "https://tagless.hackclub.com"
+    },
+    {
+      "slug": "the-carnival",
+      "name": "The Carnival",
+      "description": "Build an extension, plugin, or widget for your workflow. The event has ended.",
+      "status": "ended",
+      "guides": 1,
+      "url": "https://guides.dino.icu/ysws/the-carnival/",
+      "site": "https://carnival.hackclub.com/"
+    },
+    {
+      "slug": "toolsmith",
+      "name": "Toolsmith",
+      "description": "Build an MCP tool with JavaScript or Python.",
+      "status": "ended",
+      "guides": 2,
+      "url": "https://guides.dino.icu/ysws/toolsmith/",
+      "site": "https://toolsmith.hackclub.com/"
+    },
+    {
+      "slug": "trek",
+      "name": "Trek",
+      "description": "Design and build a hardware project for land, water or air.",
+      "status": "upcoming",
+      "guides": 1,
+      "url": "https://guides.dino.icu/ysws/trek/",
+      "site": "https://ysws-sigma.vercel.app/"
+    },
+    {
+      "slug": "waypoint",
+      "name": "Waypoint",
+      "description": "Learn ROS 2 and design a custom robot.",
+      "status": "upcoming",
+      "guides": 14,
+      "url": "https://guides.dino.icu/ysws/waypoint/",
+      "site": "https://waypoint.hackclub.com"
+    }
+  ]
+}

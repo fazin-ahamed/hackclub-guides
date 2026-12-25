@@ -1,0 +1,20 @@
+{
+  "slug": "storyboard",
+  "name": "Storyboard",
+  "description": "Work on a visual novel and earn prizes.",
+  "status": "running",
+  "url": "https://guides.dino.icu/ysws/storyboard/",
+  "site": "https://storyboard.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/storyboard/icon.png",
+  "logo": "https://guides.dino.icu/programs/storyboard/logo.webp",
+  "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+  "color": "#302865",
+  "submit": null,
+  "help": null,
+  "guideCount": 3,
+  "guideSlugs": [
+    "guides/asset-libraries-sprites-backgrounds-etc",
+    "guides/storyboard-quickstart-guide",
+    "guides/storytelling-101"
+  ]
+}

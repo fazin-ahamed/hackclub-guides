@@ -1,0 +1,598 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 30,
+  "programs": [
+    {
+      "slug": "advent",
+      "name": "Advent",
+      "description": "A new mission and guide every day from 15 to 25 December.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/advent/",
+      "site": "https://advent.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/advent/icon.png",
+      "logo": "https://guides.dino.icu/programs/advent/logo.webp",
+      "art": "The icon is the program's own site icon.",
+      "color": "#ec3750",
+      "submit": null,
+      "help": null,
+      "guideCount": 0,
+      "guideSlugs": []
+    },
+    {
+      "slug": "alchemize",
+      "name": "Alchemize",
+      "description": "Ship software or hardware projects, earn Aqua Regia and spend it in the shop.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/alchemize/",
+      "site": "https://alchemize.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/alchemize/icon.png",
+      "logo": "https://guides.dino.icu/programs/alchemize/logo.webp",
+      "art": "The logo and potion icon are from the program's own site.",
+      "color": "#3d4e54",
+      "submit": "https://alchemize.hackclub.com",
+      "help": {
+        "channel": "alchemize-help",
+        "url": "https://hackclub.slack.com/archives/C0ASVK0HHEX"
+      },
+      "guideCount": 3,
+      "guideSlugs": [
+        "guides/set-up-git-and-push-your-first-project",
+        "guides/unreal-engine-2d-game",
+        "guides/unreal-engine-getting-started"
+      ]
+    },
+    {
+      "slug": "bakebuild",
+      "name": "BakeBuild",
+      "description": "Create a CAD model of a cookie cutter and get a 3D printed version plus cookies.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/bakebuild/",
+      "site": "https://bakebuild.hackclub.com/",
+      "icon": null,
+      "logo": null,
+      "art": null,
+      "color": "#2F2B63",
+      "submit": null,
+      "help": null,
+      "guideCount": 1,
+      "guideSlugs": [
+        "guides/bakebuild"
+      ]
+    },
+    {
+      "slug": "bashed",
+      "name": "Bashed",
+      "description": "Write shell scripts, beat challenges and earn loot.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/bashed/",
+      "site": "https://bashed.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/bashed/icon.png",
+      "logo": "https://guides.dino.icu/programs/bashed/logo-api.webp",
+      "art": "The icon is the program's own site icon.",
+      "color": "#2b2e38",
+      "submit": null,
+      "help": null,
+      "guideCount": 3,
+      "guideSlugs": [
+        "guides/bash-conditionals",
+        "guides/how-to-fish",
+        "guides/set-up-bash-on-windows-with-wsl"
+      ]
+    },
+    {
+      "slug": "battletown",
+      "name": "Battletown",
+      "description": "Make projects, fight bosses and get loot.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/battletown/",
+      "site": "https://battletown.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/battletown/icon.png",
+      "logo": "https://guides.dino.icu/programs/battletown/logo-api.webp",
+      "art": "The icon is the program's own site icon.",
+      "color": "#FF4697",
+      "submit": null,
+      "help": null,
+      "guideCount": 1,
+      "guideSlugs": [
+        "guides/battletown-github-desktop"
+      ]
+    },
+    {
+      "slug": "castoff",
+      "name": "Castoff",
+      "description": "Build a beginner rhythm game and publish it on itch.io.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/castoff/",
+      "site": "https://castoff.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/castoff/icon.png",
+      "logo": "https://guides.dino.icu/programs/castoff/logo.webp",
+      "art": "The program has no icon on its site, so this one is a plain letter.",
+      "color": "#2b6cb0",
+      "submit": null,
+      "help": null,
+      "guideCount": 0,
+      "guideSlugs": []
+    },
+    {
+      "slug": "coral",
+      "name": "Coral",
+      "description": "Make projects, earn shells and camp out on a beach in Australia.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/coral/",
+      "site": "https://coral.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/coral/icon.png",
+      "logo": "https://guides.dino.icu/programs/coral/logo.webp",
+      "art": "The icon is the program's own site icon.",
+      "color": "#F9F1E6",
+      "submit": null,
+      "help": null,
+      "guideCount": 4,
+      "guideSlugs": [
+        "guides/coral-good-git-commits",
+        "guides/coral-how-to-present-different-project-types",
+        "guides/coral-starting-a-software-project",
+        "guides/coral-writing-a-readme"
+      ]
+    },
+    {
+      "slug": "cupid",
+      "name": "Cupid",
+      "description": "Build LÖVE games in a web editor and earn prizes.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/cupid/",
+      "site": "https://cupid.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/cupid/icon.png",
+      "logo": "https://guides.dino.icu/programs/cupid/logo.webp",
+      "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+      "color": "#1d1a24",
+      "submit": null,
+      "help": null,
+      "guideCount": 1,
+      "guideSlugs": [
+        "guides/cupid-first-game"
+      ]
+    },
+    {
+      "slug": "embassy",
+      "name": "Embassy",
+      "description": "Earn a custom Hack Club passport and ID to bring to events.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/embassy/",
+      "site": "https://embassy.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/embassy/icon.png",
+      "logo": "https://guides.dino.icu/programs/embassy/logo.webp",
+      "art": "The icon is the program's own site icon.",
+      "color": "#000000",
+      "submit": null,
+      "help": null,
+      "guideCount": 1,
+      "guideSlugs": [
+        "guides/embassy-git-and-github"
+      ]
+    },
+    {
+      "slug": "explorables",
+      "name": "Explorables Challenge",
+      "description": "Make an explorable explanation and win prizes, with a hackathon in San Francisco for the top 50.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/explorables/",
+      "site": "https://explorables.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/explorables/icon.png",
+      "logo": "https://guides.dino.icu/programs/explorables/logo.webp",
+      "art": "The icon is the program's own site icon.",
+      "color": "#1f1976",
+      "submit": null,
+      "help": null,
+      "guideCount": 1,
+      "guideSlugs": [
+        "guides/explorables-build-your-first-explorable"
+      ]
+    },
+    {
+      "slug": "fabricate",
+      "name": "Fabricate",
+      "description": "Design a hardware project and we will pay for it.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/fabricate/",
+      "site": "https://fabricate.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/fabricate/icon.png",
+      "logo": "https://guides.dino.icu/programs/fabricate/logo.webp",
+      "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events). The icon is the program's own site icon.",
+      "color": "#1f2d3d",
+      "submit": null,
+      "help": null,
+      "guideCount": 5,
+      "guideSlugs": [
+        "guides/design-a-case",
+        "guides/fabricate-blare-firmware",
+        "guides/fabricate-devboard",
+        "guides/fabricate-midi-keypad",
+        "guides/keyboard-design-resources"
+      ]
+    },
+    {
+      "slug": "folktale",
+      "name": "Folktale",
+      "description": "Learn Python, make a game and get free stickers.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/folktale/",
+      "site": "https://folktale.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/folktale/icon.png",
+      "logo": "https://guides.dino.icu/programs/folktale/logo.webp",
+      "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+      "color": "#2b1e3f",
+      "submit": null,
+      "help": null,
+      "guideCount": 3,
+      "guideSlugs": [
+        "guides/folktale-coding-in-python-basics",
+        "guides/folktale-setting-up-spaces-and-python",
+        "guides/making-a-text-adventure-game"
+      ]
+    },
+    {
+      "slug": "forge",
+      "name": "Forge",
+      "description": "Design and build hardware projects, get funding and a ticket to Hackaday Supercon.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/forge/",
+      "site": "https://forge.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/forge/icon.png",
+      "logo": "https://guides.dino.icu/programs/forge/logo.webp",
+      "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+      "color": "#f6efe6",
+      "submit": null,
+      "help": null,
+      "guideCount": 8,
+      "guideSlugs": [
+        "guides/blinky-board-easyeda",
+        "guides/blinky-board-kicad",
+        "guides/custom-devboard",
+        "guides/flight-controller",
+        "guides/hackpad",
+        "guides/lora-puck",
+        "guides/split-keyboard",
+        "guides/squeak"
+      ]
+    },
+    {
+      "slug": "hackcraft",
+      "name": "Hackcraft",
+      "description": "Create a Minecraft mod and earn a free copy of the game and server hosting.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/hackcraft/",
+      "site": "https://hackcraft.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/hackcraft/icon.png",
+      "logo": "https://guides.dino.icu/programs/hackcraft/logo.webp",
+      "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+      "color": "#1e1f22",
+      "submit": null,
+      "help": null,
+      "guideCount": 2,
+      "guideSlugs": [
+        "guides/change-minecraft-with-mixins",
+        "guides/hackcraft-first-mod"
+      ]
+    },
+    {
+      "slug": "haggle",
+      "name": "Haggle",
+      "description": "Haggle runs from 18 November 2026 to 15 January 2027. Its guide shows how to catch fraud with machine learning.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/haggle/",
+      "site": "https://haggle.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/haggle/icon.png",
+      "logo": null,
+      "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events).",
+      "color": "#6b2d2d",
+      "submit": null,
+      "help": null,
+      "guideCount": 2,
+      "guideSlugs": [
+        "guides/catch-fraud-with-machine-learning",
+        "guides/caught-slacking-with-machine-learning"
+      ]
+    },
+    {
+      "slug": "half-life",
+      "name": "Half Life",
+      "description": "Ten weeks of designing and building hardware, with parts funding and a 3D printer at the end.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/half-life/",
+      "site": "https://halflife.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/half-life/icon.png",
+      "logo": "https://guides.dino.icu/programs/half-life/logo.webp",
+      "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+      "color": "#31222c",
+      "submit": "https://halflife.hackclub.com",
+      "help": {
+        "channel": "half-life-help",
+        "url": "https://hackclub.slack.com/archives/C0BSFN4U5E1"
+      },
+      "guideCount": 7,
+      "guideSlugs": [
+        "guides/led-filament-guide",
+        "guides/led-matrices-guide",
+        "guides/leds-guide",
+        "guides/neopixels-guide",
+        "guides/oled-screens-guide",
+        "guides/seven-segment-guide",
+        "guides/tft-screens-guide"
+      ]
+    },
+    {
+      "slug": "hideout",
+      "name": "Hideout",
+      "description": "Ship a software project, then spend a week finding bugs in other people's.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/hideout/",
+      "site": "https://hideout.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/hideout/icon.png",
+      "logo": null,
+      "art": "The icon is the program's own site icon.",
+      "color": "#3f6b3f",
+      "submit": null,
+      "help": null,
+      "guideCount": 0,
+      "guideSlugs": []
+    },
+    {
+      "slug": "mipmap",
+      "name": "Mipmap",
+      "description": "Make a game without an engine and earn prizes down your tech tree.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/mipmap/",
+      "site": "https://mipmap.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/mipmap/icon.svg",
+      "logo": "https://guides.dino.icu/programs/mipmap/logo-api.webp",
+      "art": "The icon is the Mipmap gear mark from its official repo, github.com/hackclub/mipmap (frontend/src/lib/assets/favicon.svg).",
+      "color": "#b08a5e",
+      "submit": null,
+      "help": null,
+      "guideCount": 0,
+      "guideSlugs": []
+    },
+    {
+      "slug": "molten",
+      "name": "Molten",
+      "description": "The coziest hackathon around, in Reykjavík in late March 2027.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/molten/",
+      "site": "https://molten.hackclub.com",
+      "icon": null,
+      "logo": null,
+      "art": null,
+      "color": "#9bd1ff",
+      "submit": null,
+      "help": null,
+      "guideCount": 0,
+      "guideSlugs": []
+    },
+    {
+      "slug": "phantom",
+      "name": "Phantom",
+      "description": "An escape room hackathon for teens in Philadelphia, from 12 to 14 February 2027. Build for 50 hours to earn an invite.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/phantom/",
+      "site": "https://phantom.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/phantom/icon.png",
+      "logo": "https://guides.dino.icu/programs/phantom/logo.webp",
+      "art": "Name and details from phantom.hackclub.com. Its guides are adapted from the Phantom repo, github.com/purestellenium/phantom (MIT). The icon is the program's own site icon.",
+      "color": "#1f2d3d",
+      "submit": null,
+      "help": null,
+      "guideCount": 2,
+      "guideSlugs": [
+        "guides/a-guide-to-git-commits",
+        "guides/make-a-game-in-gamemaker"
+      ]
+    },
+    {
+      "slug": "pixl",
+      "name": "Pixl",
+      "description": "Build software and hardware projects in Pixl's open world and earn pixels and prizes.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/pixl/",
+      "site": "https://pixl.hackclub.com",
+      "icon": "https://raw.githubusercontent.com/hackclub/pixl/main/apps/game/icon.svg",
+      "logo": "https://raw.githubusercontent.com/hackclub/pixl/main/apps/pixl-dashboard/public/pixl-logo.png",
+      "art": "The icon and wordmark link to the official Pixl repository.",
+      "color": "#F5EED2",
+      "submit": null,
+      "help": {
+        "channel": "pixl",
+        "url": "https://hackclub.slack.com/archives/C0B5P4N0WHH"
+      },
+      "guideCount": 8,
+      "guideSlugs": [
+        "guides/pixl-130-first-site",
+        "guides/pixl-260-slack",
+        "guides/pixl-270-roblox",
+        "guides/pixl-280-react-native",
+        "guides/pixl-290-pixel-art",
+        "guides/pixl-300-hackatime",
+        "guides/pixl-building",
+        "guides/pixl-getting-unstuck"
+      ]
+    },
+    {
+      "slug": "shipfinity",
+      "name": "Shipfinity",
+      "description": "Design a useful Gridfinity bin and have it printed.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/shipfinity/",
+      "site": "https://shipfinity.hackclub.dev",
+      "icon": "https://shipfinity.hackclub.dev/bin3.png",
+      "logo": null,
+      "art": "The icon is the Gridfinity bin image used on Shipfinity's official site.",
+      "color": "#818cf8",
+      "submit": null,
+      "help": null,
+      "guideCount": 2,
+      "guideSlugs": [
+        "guides/shipfinity-freecad",
+        "guides/shipfinity-onshape"
+      ]
+    },
+    {
+      "slug": "shredder",
+      "name": "Shredder",
+      "description": "Make rhythm games and play other people's.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/shredder/",
+      "site": "https://shredder.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/shredder/icon.png",
+      "logo": "https://guides.dino.icu/programs/shredder/logo-api.webp",
+      "art": "The icon is the program's own site icon.",
+      "color": "#DD1440",
+      "submit": null,
+      "help": null,
+      "guideCount": 4,
+      "guideSlugs": [
+        "guides/basic-music-theory-for-game-makers",
+        "guides/build-a-rhythm-game-in-godot",
+        "guides/map-notes-to-a-song-with-godot-s-midi-plugin",
+        "guides/shredder-beepbox-guide"
+      ]
+    },
+    {
+      "slug": "sprig",
+      "name": "Sprig",
+      "description": "Build a JavaScript game and play it on your own Sprig console.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/sprig/",
+      "site": "https://sprig.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/sprig/icon.png",
+      "logo": "https://guides.dino.icu/programs/sprig/logo.webp",
+      "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+      "color": "#0a0a16",
+      "submit": null,
+      "help": null,
+      "guideCount": 6,
+      "guideSlugs": [
+        "guides/sprig-getting-started",
+        "guides/sprig-how-to-grow-a-sprig",
+        "guides/sprig-maze-game-characters-enemies-maps",
+        "guides/sprig-maze-game-mechanics",
+        "guides/sprig-sokoban-tutorial",
+        "guides/sprig-toolkit-reference"
+      ]
+    },
+    {
+      "slug": "storyboard",
+      "name": "Storyboard",
+      "description": "Work on a visual novel and earn prizes.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/storyboard/",
+      "site": "https://storyboard.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/storyboard/icon.png",
+      "logo": "https://guides.dino.icu/programs/storyboard/logo.webp",
+      "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+      "color": "#302865",
+      "submit": null,
+      "help": null,
+      "guideCount": 3,
+      "guideSlugs": [
+        "guides/asset-libraries-sprites-backgrounds-etc",
+        "guides/storyboard-quickstart-guide",
+        "guides/storytelling-101"
+      ]
+    },
+    {
+      "slug": "syscall",
+      "name": "Syscall",
+      "description": "Your first step into systems programming.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/syscall/",
+      "site": "https://syscall.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/syscall/icon.png",
+      "logo": null,
+      "art": "The program has no icon on its site, so this one is a plain letter.",
+      "color": "#4a5568",
+      "submit": null,
+      "help": null,
+      "guideCount": 0,
+      "guideSlugs": []
+    },
+    {
+      "slug": "torque",
+      "name": "Torque",
+      "description": "Build a project with motors, get it funded and earn tools in the shop.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/torque/",
+      "site": "https://torque.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/torque/icon.png",
+      "logo": "https://guides.dino.icu/programs/torque/logo.png",
+      "art": "The icon is the program's own site icon.",
+      "color": "#535965",
+      "submit": null,
+      "help": null,
+      "guideCount": 1,
+      "guideSlugs": [
+        "guides/torque-what-makes-a-good-project"
+      ]
+    },
+    {
+      "slug": "tty",
+      "name": "TTY",
+      "description": "Ship terminal apps and earn prizes in Hack Club's terminal app program.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/tty/",
+      "site": "https://tty.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/tty/icon.png",
+      "logo": "https://guides.dino.icu/programs/tty/logo.webp",
+      "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+      "color": "#ec3750",
+      "submit": null,
+      "help": null,
+      "guideCount": 4,
+      "guideSlugs": [
+        "guides/tty-bubbletea",
+        "guides/tty-ideas",
+        "guides/tty-kovid",
+        "guides/tty-opentui"
+      ]
+    },
+    {
+      "slug": "twisted",
+      "name": "Twisted",
+      "description": "Build projects, beat challenges and work through a roadmap to earn a PC.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/twisted/",
+      "site": "https://twisted.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/twisted/icon.png",
+      "logo": "https://guides.dino.icu/programs/twisted/logo-api.webp",
+      "art": "The icon is the program's own site icon.",
+      "color": "#1B0D25",
+      "submit": null,
+      "help": null,
+      "guideCount": 5,
+      "guideSlugs": [
+        "guides/twisted-docs-blinky-assembly",
+        "guides/twisted-docs-bom",
+        "guides/twisted-docs-hackatime",
+        "guides/twisted-docs-nest-guide",
+        "guides/twisted-docs-split-keyboard"
+      ]
+    },
+    {
+      "slug": "voyage",
+      "name": "Voyage",
+      "description": "Explore Treasure Island with friends, join campaigns and win prizes.",
+      "status": "running",
+      "url": "https://guides.dino.icu/ysws/voyage/",
+      "site": "https://voyage.hackclub.com",
+      "icon": "https://guides.dino.icu/programs/voyage/icon.png",
+      "logo": "https://guides.dino.icu/programs/voyage/logo.webp",
+      "art": "The icon is the program's own site icon.",
+      "color": "#6FBE55",
+      "submit": null,
+      "help": null,
+      "guideCount": 1,
+      "guideSlugs": [
+        "guides/prepare-your-hardware-project-repository"
+      ]
+    }
+  ]
+}

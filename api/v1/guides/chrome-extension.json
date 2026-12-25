@@ -1,0 +1,40 @@
+{
+  "slug": "guides/chrome-extension",
+  "title": "Chrome Extension",
+  "description": "Chrome extension for an editable notepad",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/chrome-extension/",
+  "external": null,
+  "authors": [
+    {
+      "name": "shmishtopher",
+      "github": "shmishtopher"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/chrome_extension/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-18",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/chrome-extension.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

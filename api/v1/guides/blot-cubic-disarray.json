@@ -1,0 +1,50 @@
+{
+  "slug": "guides/blot-cubic-disarray",
+  "title": "Cubic Disarray",
+  "description": "Recreate Georg Nees' grid of squares that falls into disorder.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/blot-cubic-disarray/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Henry Bass",
+      "github": "henrybass"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [
+    "blot"
+  ],
+  "difficulty": "beginner",
+  "time": "20 minutes",
+  "minutes": 20,
+  "ysws": "blot",
+  "program": {
+    "slug": "blot",
+    "name": "Blot",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/blot/",
+    "site": "https://blot.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+    "logo": null,
+    "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+    "color": "#383854"
+  },
+  "source": "https://github.com/hackclub/blot/blob/main/guides/cubic_disarray.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/blot-cubic-disarray.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

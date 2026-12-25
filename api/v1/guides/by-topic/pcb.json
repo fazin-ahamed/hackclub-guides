@@ -1,0 +1,1655 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 35,
+  "guides": [
+    {
+      "slug": "guides/capacitive-touch-sensor",
+      "title": "Add a capacitive touch button to your PCB",
+      "description": "Use a copper pad and a touch chip to sense a finger.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/capacitive-touch-sensor/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "10 minutes",
+      "minutes": 10,
+      "ysws": "onboard",
+      "program": {
+        "slug": "onboard",
+        "name": "OnBoard",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/onboard/",
+        "site": "https://hackclub.com/onboard",
+        "icon": "https://guides.dino.icu/programs/onboard/icon.png",
+        "logo": null,
+        "art": "The icon is from Hack Club's YSWS catalog, github.com/hackclub/YSWS-Catalog.",
+        "color": "#52131c"
+      },
+      "source": "https://github.com/hackclub/OnBoard/blob/main/examples/ingredients/capacitive_touch.md",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/capacitive-touch-sensor.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/blinky-board-easyeda",
+      "title": "Blinky Board: design it in EasyEDA",
+      "description": "Design a 555 timer and CD4017 LED chaser board in EasyEDA; this circuit has no microcontroller.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/blinky-board-easyeda/",
+      "external": null,
+      "authors": [
+        {
+          "name": "CAN"
+        },
+        {
+          "name": "Aarav J",
+          "github": "aaravjhamb"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [
+        "555 timer"
+      ],
+      "difficulty": "beginner",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": "forge",
+      "program": {
+        "slug": "forge",
+        "name": "Forge",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/forge/",
+        "site": "https://forge.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/forge/icon.png",
+        "logo": "https://guides.dino.icu/programs/forge/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#f6efe6"
+      },
+      "source": "https://github.com/hackclub/forge/blob/main/guides/blinkyeda/guide.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://blueprint.hackclub.com/old-cdn/766c5aee15a8c57b1bd57467f3382fc68c0a627c_unnamed.gif",
+      "cover": "https://blueprint.hackclub.com/old-cdn/766c5aee15a8c57b1bd57467f3382fc68c0a627c_unnamed.gif",
+      "slides": null,
+      "video": null,
+      "buildNext": [
+        "guides/twisted-docs-blinky-assembly"
+      ],
+      "finish": true
+    },
+    {
+      "slug": "guides/blinky-board-kicad",
+      "title": "Blinky Board: design it in KiCad",
+      "description": "Design a 555 timer and CD4017 LED chaser board in KiCad; this circuit has no microcontroller.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/blinky-board-kicad/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Tanishq Goyal"
+        },
+        {
+          "name": "Aarav J",
+          "github": "aaravjhamb"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [
+        "555 timer"
+      ],
+      "difficulty": "beginner",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": "forge",
+      "program": {
+        "slug": "forge",
+        "name": "Forge",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/forge/",
+        "site": "https://forge.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/forge/icon.png",
+        "logo": "https://guides.dino.icu/programs/forge/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#f6efe6"
+      },
+      "source": "https://github.com/hackclub/forge/blob/main/guides/blinky/guide.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://blueprint.hackclub.com/old-cdn/766c5aee15a8c57b1bd57467f3382fc68c0a627c_unnamed.gif",
+      "cover": "https://blueprint.hackclub.com/old-cdn/766c5aee15a8c57b1bd57467f3382fc68c0a627c_unnamed.gif",
+      "slides": null,
+      "video": null,
+      "buildNext": [
+        "guides/twisted-docs-blinky-assembly"
+      ],
+      "finish": true
+    },
+    {
+      "slug": "guides/twisted-docs-blinky-assembly",
+      "title": "Blinky Board: solder it together",
+      "description": "Learn how to correctly assemble a Blinky Board, step by step.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/twisted-docs-blinky-assembly/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [
+        "555 timer"
+      ],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "twisted",
+      "program": {
+        "slug": "twisted",
+        "name": "Twisted",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/twisted/",
+        "site": "https://twisted.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/twisted/icon.png",
+        "logo": "https://guides.dino.icu/programs/twisted/logo-api.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#1B0D25"
+      },
+      "source": "https://github.com/hackclub/twisted-docs/blob/main/content/Hardware/Resources/blinky-assembly.md",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/twisted-docs-blinky-assembly.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/create-your-own-efidget",
+      "title": "Create Your Own eFidget",
+      "description": "Learn how to make a custom controller pad/eFidget (and your first PCB)",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/create-your-own-efidget/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [
+        "C++"
+      ],
+      "tags": [
+        "xiao rp2040"
+      ],
+      "difficulty": "intermediate",
+      "time": "4+ hours",
+      "minutes": 240,
+      "ysws": null,
+      "program": null,
+      "source": "https://pathfinder.hackclub.com/",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a29051-33b8-7dac-a613-9d6b3e7912df/rescue",
+      "cover": "https://cdn.hackclub.com/01a29051-33b8-7dac-a613-9d6b3e7912df/rescue",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/christmas-ornament-pcb",
+      "title": "Design a PCB ornament in EasyEDA",
+      "description": "Draw a round board outline, add multicolour silkscreen art and order your ornament.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/christmas-ornament-pcb/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Rudy"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1-2 hours",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/haxmas/blob/main/src/content/day-2.md",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/christmas-ornament-pcb.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/usb-led-dongle",
+      "title": "Design a USB LED Dongle",
+      "description": "Design a CH552 USB board in KiCad, give it a case and program it with Arduino.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/usb-led-dongle/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [
+        "C++"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "5 hours",
+      "minutes": 300,
+      "ysws": null,
+      "program": null,
+      "source": "https://dongle.hackclub.com/guide",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/usb-led-dongle.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/custom-devboard",
+      "title": "Design an RP2040 devboard",
+      "description": "A guide on how to make your own RP2040 Devboard",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/custom-devboard/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Kai Pereira"
+        },
+        {
+          "name": "Aarav J",
+          "github": "aaravjhamb"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [
+        "rp2040"
+      ],
+      "difficulty": "intermediate",
+      "time": "4+ hours",
+      "minutes": 240,
+      "ysws": "forge",
+      "program": {
+        "slug": "forge",
+        "name": "Forge",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/forge/",
+        "site": "https://forge.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/forge/icon.png",
+        "logo": "https://guides.dino.icu/programs/forge/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#f6efe6"
+      },
+      "source": "https://github.com/hackclub/forge/blob/main/guides/devboard/guide.md",
+      "license": "none",
+      "lastChecked": "2026-12-18",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/custom-devboard.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/fabricate-devboard",
+      "title": "Design an STM32 devboard",
+      "description": "Plan, wire and lay out your own STM32 development board in KiCad, from datasheet to production files.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/fabricate-devboard/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [
+        "KiCad"
+      ],
+      "tags": [],
+      "difficulty": "advanced",
+      "time": "6-12 hours",
+      "minutes": 360,
+      "ysws": "fabricate",
+      "program": {
+        "slug": "fabricate",
+        "name": "Fabricate",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/fabricate/",
+        "site": "https://fabricate.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/fabricate/icon.png",
+        "logo": "https://guides.dino.icu/programs/fabricate/logo.webp",
+        "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events). The icon is the program's own site icon.",
+        "color": "#1f2d3d"
+      },
+      "source": "https://fabricate.hackclub.com/docs/guides-devboard",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/fabricate-devboard.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/solder-getting-started",
+      "title": "Design your first PCB with Solder",
+      "description": "What a PCB is, what makes a good one and how soldering works.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/solder-getting-started/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": null,
+      "program": null,
+      "source": "https://solder.hackclub.com/start",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/solder-getting-started.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/hardware-codex-symbol-design",
+      "title": "Design your own KiCad footprint and symbol",
+      "description": "Who never encountered the eternal component that didn't have a footprint or symbol in KiCad?",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/hardware-codex-symbol-design/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Alex Ren",
+          "github": "qcoral"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Hardware Codex",
+          "for": "Hack Club hardware docs, the source of this guide",
+          "url": "https://github.com/qcoral/hardware-docs"
+        }
+      ],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/qcoral/hardware-docs/blob/main/site/src/content/docs/user-contrib-guides/symbol-design.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/hardware-codex-symbol-design.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/leds-guide",
+      "title": "Designing with 5mm LEDs",
+      "description": "Wire, drive, code and lay out circuit boards with ordinary and RGB LEDs.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/leds-guide/",
+      "external": null,
+      "authors": [
+        {
+          "name": "MeghanaM4"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [
+        "Arduino",
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "3 hours",
+      "minutes": 180,
+      "ysws": "half-life",
+      "program": {
+        "slug": "half-life",
+        "name": "Half Life",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/half-life/",
+        "site": "https://halflife.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/half-life/icon.png",
+        "logo": "https://guides.dino.icu/programs/half-life/logo.webp",
+        "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+        "color": "#31222c"
+      },
+      "source": "https://github.com/hackclub/halflife/blob/main/src/lib/starters/guides/leds.ts",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/leds-guide.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/seven-segment-guide",
+      "title": "Designing with 7-segment displays",
+      "description": "Show numbers with 7-segment displays and driver chips on your own board.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/seven-segment-guide/",
+      "external": null,
+      "authors": [
+        {
+          "name": "MeghanaM4"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [
+        "Arduino",
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "4 hours",
+      "minutes": 240,
+      "ysws": "half-life",
+      "program": {
+        "slug": "half-life",
+        "name": "Half Life",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/half-life/",
+        "site": "https://halflife.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/half-life/icon.png",
+        "logo": "https://guides.dino.icu/programs/half-life/logo.webp",
+        "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+        "color": "#31222c"
+      },
+      "source": "https://github.com/hackclub/halflife/blob/main/src/lib/starters/guides/segments.ts",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/seven-segment-guide.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/led-filament-guide",
+      "title": "Designing with LED filament",
+      "description": "Power and dim glowing LED filament for lamps, signs and clocks.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/led-filament-guide/",
+      "external": null,
+      "authors": [
+        {
+          "name": "MeghanaM4"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [
+        "Arduino",
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "5 hours",
+      "minutes": 300,
+      "ysws": "half-life",
+      "program": {
+        "slug": "half-life",
+        "name": "Half Life",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/half-life/",
+        "site": "https://halflife.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/half-life/icon.png",
+        "logo": "https://guides.dino.icu/programs/half-life/logo.webp",
+        "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+        "color": "#31222c"
+      },
+      "source": "https://github.com/hackclub/halflife/blob/main/src/lib/starters/guides/filament.ts",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/led-filament-guide.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/led-matrices-guide",
+      "title": "Designing with LED matrices",
+      "description": "Scroll text and draw pictures on LED matrices and drive them from a microcontroller.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/led-matrices-guide/",
+      "external": null,
+      "authors": [
+        {
+          "name": "MeghanaM4"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [
+        "Arduino",
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "5 hours",
+      "minutes": 300,
+      "ysws": "half-life",
+      "program": {
+        "slug": "half-life",
+        "name": "Half Life",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/half-life/",
+        "site": "https://halflife.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/half-life/icon.png",
+        "logo": "https://guides.dino.icu/programs/half-life/logo.webp",
+        "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+        "color": "#31222c"
+      },
+      "source": "https://github.com/hackclub/halflife/blob/main/src/lib/starters/guides/matrices.ts",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/led-matrices-guide.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/neopixels-guide",
+      "title": "Designing with NeoPixels",
+      "description": "Control rings and strips of addressable colour LEDs from a single pin.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/neopixels-guide/",
+      "external": null,
+      "authors": [
+        {
+          "name": "MeghanaM4"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [
+        "Arduino",
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "5 hours",
+      "minutes": 300,
+      "ysws": "half-life",
+      "program": {
+        "slug": "half-life",
+        "name": "Half Life",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/half-life/",
+        "site": "https://halflife.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/half-life/icon.png",
+        "logo": "https://guides.dino.icu/programs/half-life/logo.webp",
+        "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+        "color": "#31222c"
+      },
+      "source": "https://github.com/hackclub/halflife/blob/main/src/lib/starters/guides/neopixels.ts",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/neopixels-guide.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/oled-screens-guide",
+      "title": "Designing with OLED screens",
+      "description": "Add a small OLED screen to a board and draw text and menus on it.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/oled-screens-guide/",
+      "external": null,
+      "authors": [
+        {
+          "name": "MeghanaM4"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [
+        "Arduino",
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "5 hours",
+      "minutes": 300,
+      "ysws": "half-life",
+      "program": {
+        "slug": "half-life",
+        "name": "Half Life",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/half-life/",
+        "site": "https://halflife.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/half-life/icon.png",
+        "logo": "https://guides.dino.icu/programs/half-life/logo.webp",
+        "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+        "color": "#31222c"
+      },
+      "source": "https://github.com/hackclub/halflife/blob/main/src/lib/starters/guides/oled.ts",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/oled-screens-guide.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/tft-screens-guide",
+      "title": "Designing with TFT screens",
+      "description": "Drive a full colour TFT screen over SPI for graphics, graphs and games.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/tft-screens-guide/",
+      "external": null,
+      "authors": [
+        {
+          "name": "MeghanaM4"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [
+        "Arduino",
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "8 hours",
+      "minutes": 480,
+      "ysws": "half-life",
+      "program": {
+        "slug": "half-life",
+        "name": "Half Life",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/half-life/",
+        "site": "https://halflife.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/half-life/icon.png",
+        "logo": "https://guides.dino.icu/programs/half-life/logo.webp",
+        "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+        "color": "#31222c"
+      },
+      "source": "https://github.com/hackclub/halflife/blob/main/src/lib/starters/guides/tft.ts",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/tft-screens-guide.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/hackxpansion-first-module",
+      "title": "Designing your first module",
+      "description": "Design a simple expansion module in KiCad: schematic, footprints, PCB routing, ground fill, 3D export and ordering.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/hackxpansion-first-module/",
+      "external": null,
+      "authors": [
+        {
+          "name": "KOEGlike",
+          "github": "KOEGlike"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "3 hours",
+      "minutes": 180,
+      "ysws": "hackxpansion",
+      "program": {
+        "slug": "hackxpansion",
+        "name": "Hackxpansion",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/hackxpansion/",
+        "site": "https://hackxpansion.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/hackxpansion/icon.png",
+        "logo": null,
+        "art": "The icon is from the program's own site.",
+        "color": "#62a0ea"
+      },
+      "source": "https://github.com/hackclub/hackxpansion/blob/main/website/src/lib/content/docs/quickstart/first-card.md",
+      "license": "GPL-3.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/hackxpansion-first-module.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/easyeda-tutorial",
+      "title": "EasyEDA Tutorial",
+      "description": "EasyEDA is a free web based PCB design software, go start using it here!",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/easyeda-tutorial/",
+      "external": null,
+      "authors": [
+        {
+          "name": "acon",
+          "github": "acornitum"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Solder",
+          "for": "Hack Club's PCB program, the source of this guide",
+          "url": "https://github.com/hackclub/solder"
+        },
+        {
+          "name": "Solder",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/solder"
+        }
+      ],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "solder",
+      "program": {
+        "slug": "solder",
+        "name": "Solder",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/solder/",
+        "site": "https://solder.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/solder/icon.png",
+        "logo": null,
+        "art": "The icon is the program's own site icon.",
+        "color": "#c05621"
+      },
+      "source": "https://github.com/hackclub/solder/blob/main/src/pages/easyeda-tutorial.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/easyeda-tutorial.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/solder-parts",
+      "title": "Electronic parts for your first PCB",
+      "description": "What common parts such as resistors, capacitors and LEDs do.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/solder-parts/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "20 minutes",
+      "minutes": 20,
+      "ysws": null,
+      "program": null,
+      "source": "https://solder.hackclub.com/parts",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/solder-parts.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/hardware-codex-drc-errors",
+      "title": "Fixing DRC Errors",
+      "description": "When designing a PCB, it is inevitable that you will have some issues on your first try.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/hardware-codex-drc-errors/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Koji Ino",
+          "github": "Person20020"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Hardware Codex",
+          "for": "Hack Club hardware docs, the source of this guide",
+          "url": "https://github.com/qcoral/hardware-docs"
+        }
+      ],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/qcoral/hardware-docs/blob/main/site/src/content/docs/user-contrib-guides/drc-errors.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/hardware-codex-drc-errors.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/flight-controller",
+      "title": "Flight Controller",
+      "description": "A guide on how to make your own Flight Controller",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/flight-controller/",
+      "external": null,
+      "authors": [
+        {
+          "name": "NotARoomba"
+        },
+        {
+          "name": "Aarav J",
+          "github": "aaravjhamb"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [
+        "C",
+        "Python"
+      ],
+      "tags": [
+        "stm32"
+      ],
+      "difficulty": "advanced",
+      "time": "4+ hours",
+      "minutes": 240,
+      "ysws": "forge",
+      "program": {
+        "slug": "forge",
+        "name": "Forge",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/forge/",
+        "site": "https://forge.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/forge/icon.png",
+        "logo": "https://guides.dino.icu/programs/forge/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#f6efe6"
+      },
+      "source": "https://github.com/hackclub/forge/blob/main/guides/flightcontroller/guide.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/flight-controller.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/sleepover-first-pcb-heart",
+      "title": "How to Build Your First PCB: A Heart of LEDs",
+      "description": "Design a heart shaped LED board with a 555 timer in KiCad, from schematic to manufacturing files.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/sleepover-first-pcb-heart/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Afia Khanom Ava"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/sleepover/blob/main/public/pcb-tutorial/How%20to%20build%20your%20first%20PCB%2031ec530f0da8809b8a0acc2bc621650d.md",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/sleepover-first-pcb-heart.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/waypoint-import-kicad-libraries",
+      "title": "How to Import KiCad Libraries",
+      "description": "Add project-specific symbol and footprint libraries to a KiCad project.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/waypoint-import-kicad-libraries/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "waypoint",
+      "program": {
+        "slug": "waypoint",
+        "name": "Waypoint",
+        "status": "upcoming",
+        "url": "https://guides.dino.icu/ysws/waypoint/",
+        "site": "https://waypoint.hackclub.com",
+        "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+        "logo": null,
+        "art": "Waypoint's star icon from its official site.",
+        "color": "#a633d6"
+      },
+      "source": "https://github.com/hackclub/waypoint/blob/main/website/src/content/docs/reference/how-to-import-kicad-libraries.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/waypoint-import-kicad-libraries.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/kicad-tutorial",
+      "title": "KiCad Tutorial",
+      "description": "For this tutorial we are just going to make two button controlled LEDs.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/kicad-tutorial/",
+      "external": null,
+      "authors": [
+        {
+          "name": "cheyao",
+          "github": "cheyao"
+        },
+        {
+          "name": "acon",
+          "github": "acornitum"
+        },
+        {
+          "name": "Muhammad Irtaza",
+          "github": "Irtaza2009"
+        },
+        {
+          "name": "Kieran Klukas",
+          "github": "taciturnaxolotl"
+        },
+        {
+          "name": "Leo Wilkin",
+          "github": "leowilkin"
+        },
+        {
+          "name": "krunchiekrunch",
+          "github": "krunchiekrunch"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Solder",
+          "for": "Hack Club's PCB program, the source of this guide",
+          "url": "https://github.com/hackclub/solder"
+        },
+        {
+          "name": "Solder",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/solder"
+        }
+      ],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "solder",
+      "program": {
+        "slug": "solder",
+        "name": "Solder",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/solder/",
+        "site": "https://solder.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/solder/icon.png",
+        "logo": null,
+        "art": "The icon is the program's own site icon.",
+        "color": "#c05621"
+      },
+      "source": "https://github.com/hackclub/solder/blob/main/src/pages/tutorial.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/kicad-tutorial.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/lora-puck",
+      "title": "LoRa Puck",
+      "description": "Learn how basic RF boards work, and make your own",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/lora-puck/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Aarav J",
+          "github": "aaravjhamb"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [
+        "rp2040",
+        "lora"
+      ],
+      "difficulty": "advanced",
+      "time": "6-8 hours",
+      "minutes": 360,
+      "ysws": "forge",
+      "program": {
+        "slug": "forge",
+        "name": "Forge",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/forge/",
+        "site": "https://forge.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/forge/icon.png",
+        "logo": "https://guides.dino.icu/programs/forge/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#f6efe6"
+      },
+      "source": "https://github.com/hackclub/forge/blob/main/guides/lora/guide.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/lora-puck.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/stasis-meshtastic-lora",
+      "title": "Make a Meshtastic LoRa board",
+      "description": "Hello! In this guide, you will create a custom Meshtastic-enabled LORA board with a microcontroller, antenna, radio chip, and other things.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/stasis-meshtastic-lora/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [
+        "esp32-s3",
+        "meshtastic"
+      ],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "stasis",
+      "program": {
+        "slug": "stasis",
+        "name": "Stasis",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/stasis/",
+        "site": "https://stasis.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/stasis/icon.png",
+        "logo": "https://guides.dino.icu/programs/stasis/logo.webp",
+        "art": "The logo and icon are from Stasis's own site repo, github.com/hackclub/stasis.",
+        "color": "#D8D2C3"
+      },
+      "source": "https://github.com/hackclub/stasis/blob/main/app/starter-projects/content/meshtastic-lora.mdx",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/stasis-meshtastic-lora.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/components-in-a-cap",
+      "title": "Make Your Own Electronic Trash Out Of A Magical Hat",
+      "description": "Let's build a hacky electronics gizmo -- but with a twist -- you can only use three components that you draw out of a cap! You'll learn the basics of designing a PCB, and you can get the cards made for free, with Hack Club's OnBoard.",
+      "type": "jam",
+      "url": "https://guides.dino.icu/guides/components-in-a-cap/",
+      "external": null,
+      "authors": [
+        {
+          "name": "maxwofford",
+          "github": "maxwofford"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://jams.hackclub.com/jam/components-in-a-cap",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fe9-0903-72f4-a362-1958d8960333/00componentsinhat__1_.png",
+      "cover": "https://cdn.hackclub.com/01a28fe9-0903-72f4-a362-1958d8960333/00componentsinhat__1_.png",
+      "slides": "https://www.figma.com/proto/5kXADOfqHzoV6kaA9xNl1T/components-jam?page-id=154%3A341&type=design&node-id=154-343&viewport=-11%2C1340%2C0.07&t=2LfA5bNVMXiFqIyP-1&scaling=contain&mode=design",
+      "video": "https://www.youtube.com/embed/bumzyz2advg?si=oLItGZB1qI2EQN1m",
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/hacker-card",
+      "title": "Make your own PCB Hacker Card",
+      "description": "Let's build a business card -- but with a twist -- it can transmit a URL on tap and light up! You'll learn the basics of designing a PCB, and you can order the cards from a PCB maker.",
+      "type": "jam",
+      "url": "https://guides.dino.icu/guides/hacker-card/",
+      "external": null,
+      "authors": [
+        {
+          "name": "maggie-j-liu",
+          "github": "maggie-j-liu"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://jams.hackclub.com/jam/hacker-card",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/019d2a9c-2b04-75a5-9dbe-dca14b0452d5/000hacker_card_jam_thumbnail__1__50.webp",
+      "cover": "https://cdn.hackclub.com/019d2a9c-2b04-75a5-9dbe-dca14b0452d5/000hacker_card_jam_thumbnail__1__50.webp",
+      "slides": "https://www.figma.com/proto/0ucrvtjExgBSEJ6WkTvegZ/hacker-card-jam?type=design&node-id=1-4&t=f8tg0SGZ0aMs0SFo-0&scaling=contain&page-id=0%3A1",
+      "video": "https://cdn.hackclub.com/019d2a9d-4afc-7eb9-9d6d-a6337d1795e0/Build%20a%20Circuit%20Board%20with%20Maggie.mp4",
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/easyeda-2-kicad-guide",
+      "title": "Move an EasyEDA project to KiCad",
+      "description": "A lot of us probably went through the pain of using EasyEDA when starting pcb designing.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/easyeda-2-kicad-guide/",
+      "external": null,
+      "authors": [
+        {
+          "name": "spectralo",
+          "github": "espcaa"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Highway",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/highway"
+        }
+      ],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "highway",
+      "program": {
+        "slug": "highway",
+        "name": "Highway",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/highway/",
+        "site": "https://highway.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/highway/icon.png",
+        "logo": "https://guides.dino.icu/programs/highway/logo.webp",
+        "art": "The logo and icon are from Highway's own open source site, github.com/hackclub/highway (MIT).",
+        "color": "#2e2a54"
+      },
+      "source": "https://github.com/hackclub/highway/blob/main/app/views/guides/easyeda2kicad.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/easyeda-2-kicad-guide.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/pcb-art",
+      "title": "PCB Art",
+      "description": "Here's how to add art and polish to your PCB!",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/pcb-art/",
+      "external": null,
+      "authors": [
+        {
+          "name": "acon",
+          "github": "acornitum"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Solder",
+          "for": "Hack Club's PCB program, the source of this guide",
+          "url": "https://github.com/hackclub/solder"
+        },
+        {
+          "name": "Solder",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/solder"
+        }
+      ],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "solder",
+      "program": {
+        "slug": "solder",
+        "name": "Solder",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/solder/",
+        "site": "https://solder.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/solder/icon.png",
+        "logo": null,
+        "art": "The icon is the program's own site icon.",
+        "color": "#c05621"
+      },
+      "source": "https://github.com/hackclub/solder/blob/main/src/pages/art.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/pcb-art.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/sparkletilt-pcb",
+      "title": "SparkleTilt: Design a Digital Level PCB",
+      "description": "Ever wondered how your phone knows when you tilt it? What makes an Arduino tick? With this jam, you'll level up your circuit skills by building your own Arduino-compatible level PCB! You can use it to measure angles, decorate your room, or do anything you can with an Arduino!",
+      "type": "batch",
+      "url": "https://guides.dino.icu/guides/sparkletilt-pcb/",
+      "external": null,
+      "authors": [
+        {
+          "name": "karmanyaahm",
+          "github": "karmanyaahm"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [
+        "C"
+      ],
+      "tags": [
+        "atmega"
+      ],
+      "difficulty": "advanced",
+      "time": "8 hours",
+      "minutes": 480,
+      "ysws": null,
+      "program": null,
+      "source": "https://jams.hackclub.com/batch/sparkletilt-pcb",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28ff1-286f-7452-8bd0-b2313faef398/00001__1__50_50.webp",
+      "cover": "https://cdn.hackclub.com/01a28ff1-286f-7452-8bd0-b2313faef398/00001__1__50_50.webp",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/solder-advanced-tutorial",
+      "title": "Two-sided boards and copper pours",
+      "description": "Route on both sides of a PCB and fill the empty copper.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/solder-advanced-tutorial/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": null,
+      "program": null,
+      "source": "https://solder.hackclub.com/advanced-tutorial",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/solder-advanced-tutorial.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/usb-connector-wiring",
+      "title": "Wire a USB connector on your PCB",
+      "description": "What the USB pins do, and how to get power from a USB-C port.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/usb-connector-wiring/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "10 minutes",
+      "minutes": 10,
+      "ysws": "onboard",
+      "program": {
+        "slug": "onboard",
+        "name": "OnBoard",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/onboard/",
+        "site": "https://hackclub.com/onboard",
+        "icon": "https://guides.dino.icu/programs/onboard/icon.png",
+        "logo": null,
+        "art": "The icon is from Hack Club's YSWS catalog, github.com/hackclub/YSWS-Catalog.",
+        "color": "#52131c"
+      },
+      "source": "https://github.com/hackclub/OnBoard/blob/main/examples/ingredients/usb.md",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/usb-connector-wiring.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

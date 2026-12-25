@@ -1,0 +1,428 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 8,
+  "guides": [
+    {
+      "slug": "guides/blinky-board-easyeda",
+      "title": "Blinky Board: design it in EasyEDA",
+      "description": "Design a 555 timer and CD4017 LED chaser board in EasyEDA; this circuit has no microcontroller.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/blinky-board-easyeda/",
+      "external": null,
+      "authors": [
+        {
+          "name": "CAN"
+        },
+        {
+          "name": "Aarav J",
+          "github": "aaravjhamb"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [
+        "555 timer"
+      ],
+      "difficulty": "beginner",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": "forge",
+      "program": {
+        "slug": "forge",
+        "name": "Forge",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/forge/",
+        "site": "https://forge.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/forge/icon.png",
+        "logo": "https://guides.dino.icu/programs/forge/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#f6efe6"
+      },
+      "source": "https://github.com/hackclub/forge/blob/main/guides/blinkyeda/guide.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://blueprint.hackclub.com/old-cdn/766c5aee15a8c57b1bd57467f3382fc68c0a627c_unnamed.gif",
+      "cover": "https://blueprint.hackclub.com/old-cdn/766c5aee15a8c57b1bd57467f3382fc68c0a627c_unnamed.gif",
+      "slides": null,
+      "video": null,
+      "buildNext": [
+        "guides/twisted-docs-blinky-assembly"
+      ],
+      "finish": true
+    },
+    {
+      "slug": "guides/blinky-board-kicad",
+      "title": "Blinky Board: design it in KiCad",
+      "description": "Design a 555 timer and CD4017 LED chaser board in KiCad; this circuit has no microcontroller.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/blinky-board-kicad/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Tanishq Goyal"
+        },
+        {
+          "name": "Aarav J",
+          "github": "aaravjhamb"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [
+        "555 timer"
+      ],
+      "difficulty": "beginner",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": "forge",
+      "program": {
+        "slug": "forge",
+        "name": "Forge",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/forge/",
+        "site": "https://forge.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/forge/icon.png",
+        "logo": "https://guides.dino.icu/programs/forge/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#f6efe6"
+      },
+      "source": "https://github.com/hackclub/forge/blob/main/guides/blinky/guide.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://blueprint.hackclub.com/old-cdn/766c5aee15a8c57b1bd57467f3382fc68c0a627c_unnamed.gif",
+      "cover": "https://blueprint.hackclub.com/old-cdn/766c5aee15a8c57b1bd57467f3382fc68c0a627c_unnamed.gif",
+      "slides": null,
+      "video": null,
+      "buildNext": [
+        "guides/twisted-docs-blinky-assembly"
+      ],
+      "finish": true
+    },
+    {
+      "slug": "guides/squeak",
+      "title": "Design a mouse in Onshape",
+      "description": "Design the case of a custom mouse in Onshape, from the base sketch to the buttons, wheel cut-out and screw bosses.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/squeak/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Aarav J",
+          "github": "aaravjhamb"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Squeak",
+          "for": "the mouse kit and its design tutorial",
+          "url": "https://github.com/hackclub/squeak/blob/main/src/pages/Design.tsx"
+        }
+      ],
+      "topics": [
+        "CAD",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "2-3 hours",
+      "minutes": 120,
+      "ysws": "forge",
+      "program": {
+        "slug": "forge",
+        "name": "Forge",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/forge/",
+        "site": "https://forge.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/forge/icon.png",
+        "logo": "https://guides.dino.icu/programs/forge/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#f6efe6"
+      },
+      "source": "https://github.com/hackclub/forge/blob/main/guides/squeak/guide.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/squeak.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/custom-devboard",
+      "title": "Design an RP2040 devboard",
+      "description": "A guide on how to make your own RP2040 Devboard",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/custom-devboard/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Kai Pereira"
+        },
+        {
+          "name": "Aarav J",
+          "github": "aaravjhamb"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [
+        "rp2040"
+      ],
+      "difficulty": "intermediate",
+      "time": "4+ hours",
+      "minutes": 240,
+      "ysws": "forge",
+      "program": {
+        "slug": "forge",
+        "name": "Forge",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/forge/",
+        "site": "https://forge.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/forge/icon.png",
+        "logo": "https://guides.dino.icu/programs/forge/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#f6efe6"
+      },
+      "source": "https://github.com/hackclub/forge/blob/main/guides/devboard/guide.md",
+      "license": "none",
+      "lastChecked": "2026-12-18",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/custom-devboard.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/flight-controller",
+      "title": "Flight Controller",
+      "description": "A guide on how to make your own Flight Controller",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/flight-controller/",
+      "external": null,
+      "authors": [
+        {
+          "name": "NotARoomba"
+        },
+        {
+          "name": "Aarav J",
+          "github": "aaravjhamb"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [
+        "C",
+        "Python"
+      ],
+      "tags": [
+        "stm32"
+      ],
+      "difficulty": "advanced",
+      "time": "4+ hours",
+      "minutes": 240,
+      "ysws": "forge",
+      "program": {
+        "slug": "forge",
+        "name": "Forge",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/forge/",
+        "site": "https://forge.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/forge/icon.png",
+        "logo": "https://guides.dino.icu/programs/forge/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#f6efe6"
+      },
+      "source": "https://github.com/hackclub/forge/blob/main/guides/flightcontroller/guide.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/flight-controller.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/hackpad",
+      "title": "Hackpad",
+      "description": "Build a custom macropad — PCB, case, and firmware",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/hackpad/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Aarav J",
+          "github": "aaravjhamb"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [
+        "xiao rp2040",
+        "kmk"
+      ],
+      "difficulty": "beginner",
+      "time": "5-8 hours",
+      "minutes": 300,
+      "ysws": "forge",
+      "program": {
+        "slug": "forge",
+        "name": "Forge",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/forge/",
+        "site": "https://forge.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/forge/icon.png",
+        "logo": "https://guides.dino.icu/programs/forge/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#f6efe6"
+      },
+      "source": "https://github.com/hackclub/forge/blob/main/guides/hackpad/guide.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/hackpad.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/lora-puck",
+      "title": "LoRa Puck",
+      "description": "Learn how basic RF boards work, and make your own",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/lora-puck/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Aarav J",
+          "github": "aaravjhamb"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [
+        "rp2040",
+        "lora"
+      ],
+      "difficulty": "advanced",
+      "time": "6-8 hours",
+      "minutes": 360,
+      "ysws": "forge",
+      "program": {
+        "slug": "forge",
+        "name": "Forge",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/forge/",
+        "site": "https://forge.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/forge/icon.png",
+        "logo": "https://guides.dino.icu/programs/forge/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#f6efe6"
+      },
+      "source": "https://github.com/hackclub/forge/blob/main/guides/lora/guide.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/lora-puck.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/split-keyboard",
+      "title": "Split Keyboard",
+      "description": "Make your own split keyboard",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/split-keyboard/",
+      "external": null,
+      "authors": [
+        {
+          "name": "koeg"
+        },
+        {
+          "name": "Aarav J",
+          "github": "aaravjhamb"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [
+        "xiao nrf52840",
+        "zmk"
+      ],
+      "difficulty": "intermediate",
+      "time": "4-6 hours",
+      "minutes": 240,
+      "ysws": "forge",
+      "program": {
+        "slug": "forge",
+        "name": "Forge",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/forge/",
+        "site": "https://forge.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/forge/icon.png",
+        "logo": "https://guides.dino.icu/programs/forge/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#f6efe6"
+      },
+      "source": "https://github.com/hackclub/forge/blob/main/guides/split-keyboard/guide.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/split-keyboard.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    }
+  ]
+}

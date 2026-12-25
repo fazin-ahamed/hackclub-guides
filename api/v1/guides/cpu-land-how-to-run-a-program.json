@@ -1,0 +1,40 @@
+{
+  "slug": "guides/cpu-land-how-to-run-a-program",
+  "title": "Putting the You in CPU 3: How to Run a Program",
+  "description": "What the Linux kernel does when you ask it to execute a file.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/cpu-land-how-to-run-a-program/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Lexi Mattick"
+    },
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "C"
+  ],
+  "tags": [],
+  "difficulty": "advanced",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/putting-the-you-in-cpu/blob/main/src/content/chapters/3-how-to-run-a-program.mdx",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/cpu-land-how-to-run-a-program.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

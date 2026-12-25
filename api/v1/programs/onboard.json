@@ -1,0 +1,25 @@
+{
+  "slug": "onboard",
+  "name": "OnBoard",
+  "description": "Design a circuit board and get a grant of up to $100 to have it made. It has ended.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/onboard/",
+  "site": "https://hackclub.com/onboard",
+  "icon": "https://guides.dino.icu/programs/onboard/icon.png",
+  "logo": null,
+  "art": "The icon is from Hack Club's YSWS catalog, github.com/hackclub/YSWS-Catalog.",
+  "color": "#52131c",
+  "submit": null,
+  "help": {
+    "channel": "electronics",
+    "url": "https://hackclub.slack.com/archives/C056AMWSFKJ"
+  },
+  "guideCount": 5,
+  "guideSlugs": [
+    "guides/capacitive-touch-sensor",
+    "guides/jlcpcb-order-settings",
+    "guides/led-resistor-circuit",
+    "guides/timer-555-circuit",
+    "guides/usb-connector-wiring"
+  ]
+}

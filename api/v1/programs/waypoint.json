@@ -1,0 +1,31 @@
+{
+  "slug": "waypoint",
+  "name": "Waypoint",
+  "description": "Learn ROS 2 and design a custom robot.",
+  "status": "upcoming",
+  "url": "https://guides.dino.icu/ysws/waypoint/",
+  "site": "https://waypoint.hackclub.com",
+  "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+  "logo": null,
+  "art": "Waypoint's star icon from its official site.",
+  "color": "#a633d6",
+  "submit": null,
+  "help": null,
+  "guideCount": 14,
+  "guideSlugs": [
+    "guides/ros2-fundamentals",
+    "guides/ros2-workspace-setup",
+    "guides/ubuntu-setup-for-ros",
+    "guides/waypoint-add-teleop-and-autonomy",
+    "guides/waypoint-build-movement-nodes",
+    "guides/waypoint-designing-your-pcb",
+    "guides/waypoint-event-based-keyboard-teleop",
+    "guides/waypoint-gyro-bias-calibration",
+    "guides/waypoint-import-kicad-libraries",
+    "guides/waypoint-polish-ros2-package",
+    "guides/waypoint-publish-imu-data",
+    "guides/waypoint-ros2-message-types",
+    "guides/waypoint-ros2-messages-parameters-launch",
+    "guides/waypoint-ros2-robot-bringup"
+  ]
+}

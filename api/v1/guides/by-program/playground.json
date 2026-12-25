@@ -1,0 +1,242 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 5,
+  "guides": [
+    {
+      "slug": "guides/playground-godot-pet",
+      "title": "Build a Desktop Pet in Godot",
+      "description": "Make a little pet that lives on your desktop: a Godot game with no window frame and no background that walks around your screen and can be dragged.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/playground-godot-pet/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "Godot"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "3 hours",
+      "minutes": 180,
+      "ysws": "playground",
+      "program": {
+        "slug": "playground",
+        "name": "Playground",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/playground/",
+        "site": "https://playground.hackclub.com",
+        "icon": "https://playground.hackclub.com/icon.png",
+        "logo": "https://raw.githubusercontent.com/hackclub/playground/main/app/assets/images/landing/logo.png",
+        "art": "The icon and logo link to image assets in Playground's official site and repository.",
+        "color": "#338eda"
+      },
+      "source": "https://playground.hackclub.com/guide",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/playground-godot-pet.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/playground-second-window",
+      "title": "Desktop pet: give it a second window",
+      "description": "Add a separate transparent window to a Godot desktop pet project.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/playground-second-window/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "GDScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "playground",
+      "program": {
+        "slug": "playground",
+        "name": "Playground",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/playground/",
+        "site": "https://playground.hackclub.com",
+        "icon": "https://playground.hackclub.com/icon.png",
+        "logo": "https://raw.githubusercontent.com/hackclub/playground/main/app/assets/images/landing/logo.png",
+        "art": "The icon and logo link to image assets in Playground's official site and repository.",
+        "color": "#338eda"
+      },
+      "source": "https://github.com/hackclub/playground/blob/main/app/assets/images/blocks/second-window/guide.md",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/playground-second-window.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/playground-particles",
+      "title": "Desktop pet: make it burst into hearts",
+      "description": "Add a one-shot particle burst to a Godot 2D project.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/playground-particles/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "GDScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "playground",
+      "program": {
+        "slug": "playground",
+        "name": "Playground",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/playground/",
+        "site": "https://playground.hackclub.com",
+        "icon": "https://playground.hackclub.com/icon.png",
+        "logo": "https://raw.githubusercontent.com/hackclub/playground/main/app/assets/images/landing/logo.png",
+        "art": "The icon and logo link to image assets in Playground's official site and repository.",
+        "color": "#338eda"
+      },
+      "source": "https://github.com/hackclub/playground/blob/main/app/assets/images/blocks/particles/guide.md",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/playground-particles.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/playground-throw",
+      "title": "Desktop pet: throw the pet",
+      "description": "Measure mouse velocity and use it to throw a Godot desktop pet.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/playground-throw/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "GDScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "playground",
+      "program": {
+        "slug": "playground",
+        "name": "Playground",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/playground/",
+        "site": "https://playground.hackclub.com",
+        "icon": "https://playground.hackclub.com/icon.png",
+        "logo": "https://raw.githubusercontent.com/hackclub/playground/main/app/assets/images/landing/logo.png",
+        "art": "The icon and logo link to image assets in Playground's official site and repository.",
+        "color": "#338eda"
+      },
+      "source": "https://github.com/hackclub/playground/blob/main/app/assets/images/blocks/throw/guide.md",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/playground-throw.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/playground-godot-pet-extras",
+      "title": "Godot desktop pet extras",
+      "description": "Small features to add to a Godot desktop pet, from clicks and timers to speech bubbles and saving.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/playground-godot-pet-extras/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "GDScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "playground",
+      "program": {
+        "slug": "playground",
+        "name": "Playground",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/playground/",
+        "site": "https://playground.hackclub.com",
+        "icon": "https://playground.hackclub.com/icon.png",
+        "logo": "https://raw.githubusercontent.com/hackclub/playground/main/app/assets/images/landing/logo.png",
+        "art": "The icon and logo link to image assets in Playground's official site and repository.",
+        "color": "#338eda"
+      },
+      "source": "https://github.com/hackclub/playground",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/playground-godot-pet-extras.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

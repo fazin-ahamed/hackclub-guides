@@ -1,0 +1,40 @@
+{
+  "slug": "guides/minecraft-shaders-5-shadows",
+  "title": "Minecraft shaders 5: shadows",
+  "description": "Cast sharp, distorted and coloured shadows using a shadow map.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/minecraft-shaders-5-shadows/",
+  "external": null,
+  "authors": [
+    {
+      "name": "ascpixi"
+    },
+    {
+      "name": "Echo"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "GLSL"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1-2 hours",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/lumen/blob/main/src/content/docs/guides/05-shadows.mdx",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/minecraft-shaders-5-shadows.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

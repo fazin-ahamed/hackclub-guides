@@ -1,0 +1,47 @@
+{
+  "slug": "guides/waypoint-polish-ros2-package",
+  "title": "Polish your ROS 2 package",
+  "description": "Tidy package metadata, prove your assets install, add an RViz model and write a README that explains the robot.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/waypoint-polish-ros2-package/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "waypoint",
+  "program": {
+    "slug": "waypoint",
+    "name": "Waypoint",
+    "status": "upcoming",
+    "url": "https://guides.dino.icu/ysws/waypoint/",
+    "site": "https://waypoint.hackclub.com",
+    "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+    "logo": null,
+    "art": "Waypoint's star icon from its official site.",
+    "color": "#a633d6"
+  },
+  "source": "https://github.com/hackclub/waypoint/blob/main/website/src/content/docs/guides/ros2-package-guide/polish.md",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/waypoint-polish-ros2-package.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

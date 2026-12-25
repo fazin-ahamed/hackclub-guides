@@ -1,0 +1,20 @@
+{
+  "slug": "bashed",
+  "name": "Bashed",
+  "description": "Write shell scripts, beat challenges and earn loot.",
+  "status": "running",
+  "url": "https://guides.dino.icu/ysws/bashed/",
+  "site": "https://bashed.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/bashed/icon.png",
+  "logo": "https://guides.dino.icu/programs/bashed/logo-api.webp",
+  "art": "The icon is the program's own site icon.",
+  "color": "#2b2e38",
+  "submit": null,
+  "help": null,
+  "guideCount": 3,
+  "guideSlugs": [
+    "guides/bash-conditionals",
+    "guides/how-to-fish",
+    "guides/set-up-bash-on-windows-with-wsl"
+  ]
+}

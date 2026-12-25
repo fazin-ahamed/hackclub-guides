@@ -1,0 +1,25 @@
+{
+  "slug": "resolution",
+  "name": "Resolution",
+  "description": "An eight week challenge to ship something every week. It has wrapped up.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/resolution/",
+  "site": "https://resolution.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/resolution/icon.png",
+  "logo": null,
+  "art": "The icon is from the program's own open source site, github.com/hackclub/resolution.",
+  "color": "#000005",
+  "submit": null,
+  "help": {
+    "channel": "resolution",
+    "url": "https://hackclub.slack.com/archives/C0A62ACLT8R"
+  },
+  "guideCount": 5,
+  "guideSlugs": [
+    "guides/rust-axum-web-service",
+    "guides/rust-egui-desktop-app",
+    "guides/rust-getting-started",
+    "guides/rust-programming-language",
+    "guides/rust-ratatui-tui"
+  ]
+}

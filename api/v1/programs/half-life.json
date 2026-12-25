@@ -1,0 +1,27 @@
+{
+  "slug": "half-life",
+  "name": "Half Life",
+  "description": "Ten weeks of designing and building hardware, with parts funding and a 3D printer at the end.",
+  "status": "running",
+  "url": "https://guides.dino.icu/ysws/half-life/",
+  "site": "https://halflife.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/half-life/icon.png",
+  "logo": "https://guides.dino.icu/programs/half-life/logo.webp",
+  "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+  "color": "#31222c",
+  "submit": "https://halflife.hackclub.com",
+  "help": {
+    "channel": "half-life-help",
+    "url": "https://hackclub.slack.com/archives/C0BSFN4U5E1"
+  },
+  "guideCount": 7,
+  "guideSlugs": [
+    "guides/led-filament-guide",
+    "guides/led-matrices-guide",
+    "guides/leds-guide",
+    "guides/neopixels-guide",
+    "guides/oled-screens-guide",
+    "guides/seven-segment-guide",
+    "guides/tft-screens-guide"
+  ]
+}

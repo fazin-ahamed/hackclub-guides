@@ -1,0 +1,37 @@
+{
+  "slug": "guides/krita-plugin",
+  "title": "Write a Krita Plugin in Python",
+  "description": "Script Krita with Python, add actions and a window, then package it as a plugin.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/krita-plugin/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": null,
+  "program": null,
+  "source": "https://wrangler.hackclub.com/docs/krita/",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/krita-plugin.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

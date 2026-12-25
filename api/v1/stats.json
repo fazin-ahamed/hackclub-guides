@@ -1,0 +1,26 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "guideCount": 576,
+  "programCount": 68,
+  "topicCount": 11,
+  "linkCount": 0,
+  "unverifiedGuideCount": 495,
+  "outdatedGuideCount": 0,
+  "byType": {
+    "guide": 395,
+    "workshop": 152,
+    "jam": 22,
+    "batch": 7
+  },
+  "byDifficulty": {
+    "beginner": 392,
+    "intermediate": 147,
+    "advanced": 37
+  },
+  "byProgramStatus": {
+    "running": 30,
+    "ended": 35,
+    "upcoming": 3
+  }
+}

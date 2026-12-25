@@ -1,0 +1,153 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 3,
+  "guides": [
+    {
+      "slug": "guides/snowglobe-renpy-visual-novel",
+      "title": "Build a Ren'Py visual novel",
+      "description": "Write a branching text adventure in Ren'Py, back it up on GitHub and publish it on itch.io.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/snowglobe-renpy-visual-novel/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "Python",
+        "Ren'Py"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "2 to 3 hours",
+      "minutes": 120,
+      "ysws": "snowglobe",
+      "program": {
+        "slug": "snowglobe",
+        "name": "Snowglobe",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/snowglobe/",
+        "site": "https://snowglobe.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/snowglobe/icon.png",
+        "logo": "https://guides.dino.icu/programs/snowglobe/logo-api.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#ec3750"
+      },
+      "source": "https://snowglobe.hackclub.com/renpy-text-adventure",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/snowglobe-renpy-visual-novel.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/snowglobe-react-web-design",
+      "title": "Make a personal site in React that looks like yours",
+      "description": "Build a React personal site with your own colors, fonts, story, motion and sound.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/snowglobe-react-web-design/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Web"
+      ],
+      "languages": [
+        "JavaScript",
+        "React",
+        "CSS"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "3 to 4 hours",
+      "minutes": 180,
+      "ysws": "snowglobe",
+      "program": {
+        "slug": "snowglobe",
+        "name": "Snowglobe",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/snowglobe/",
+        "site": "https://snowglobe.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/snowglobe/icon.png",
+        "logo": "https://guides.dino.icu/programs/snowglobe/logo-api.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#ec3750"
+      },
+      "source": "https://snowglobe.hackclub.com/react-web-design",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/snowglobe-react-web-design.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/snowglobe-html-css-js",
+      "title": "Make a snowglobe with HTML, CSS and JavaScript",
+      "description": "Build a small winter page with a snowglobe that shakes and hands you a kind message.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/snowglobe-html-css-js/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Web"
+      ],
+      "languages": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "About an hour",
+      "minutes": 60,
+      "ysws": "snowglobe",
+      "program": {
+        "slug": "snowglobe",
+        "name": "Snowglobe",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/snowglobe/",
+        "site": "https://snowglobe.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/snowglobe/icon.png",
+        "logo": "https://guides.dino.icu/programs/snowglobe/logo-api.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#ec3750"
+      },
+      "source": "https://snowglobe.hackclub.com/html-css-js",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/snowglobe-html-css-js.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

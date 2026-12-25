@@ -1,0 +1,35 @@
+{
+  "slug": "guides/coral-starting-a-hardware-project",
+  "title": "Starting a hardware project",
+  "description": "Sketch a hardware idea, plan its parts, organize its files, and test the build in small steps.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/coral-starting-a-hardware-project/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://coral.hackclub.com/docs/building/starting-a-hardware-project",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/coral-starting-a-hardware-project.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

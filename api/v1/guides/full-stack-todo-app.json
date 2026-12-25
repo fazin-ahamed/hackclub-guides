@@ -1,0 +1,39 @@
+{
+  "slug": "guides/full-stack-todo-app",
+  "title": "Todo App",
+  "description": "Create a full-stack To-do App using React and Firebase",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/full-stack-todo-app/",
+  "external": null,
+  "authors": [
+    {
+      "name": "giridhar7632",
+      "github": "giridhar7632"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/full_stack_todo_app/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a29d47-e1ec-76fc-a78e-613d025b0e11/0todo_app.png",
+  "cover": "https://cdn.hackclub.com/01a29d47-e1ec-76fc-a78e-613d025b0e11/0todo_app.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

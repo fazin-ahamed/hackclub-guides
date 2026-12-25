@@ -1,0 +1,38 @@
+{
+  "slug": "guides/jolts-guides-tamagotchi-06-order-your-board",
+  "title": "Tamagotchi console: Order your board",
+  "description": "Export files and order your Tamagotchi PCB from a board house.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/jolts-guides-tamagotchi-06-order-your-board/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/jolts/blob/main/content/guides/tamagotchi/06-order-your-board.mdx",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/jolts-guides-tamagotchi-06-order-your-board.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [
+    "guides/jolts-guides-tamagotchi-07-enclosure"
+  ],
+  "finish": true
+}

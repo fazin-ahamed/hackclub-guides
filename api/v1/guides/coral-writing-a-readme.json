@@ -1,0 +1,47 @@
+{
+  "slug": "guides/coral-writing-a-readme",
+  "title": "Writing a README",
+  "description": "What to put in a project README, with Markdown basics and a template to copy.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/coral-writing-a-readme/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Tools"
+  ],
+  "languages": [
+    "Markdown"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "20 minutes",
+  "minutes": 20,
+  "ysws": "coral",
+  "program": {
+    "slug": "coral",
+    "name": "Coral",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/coral/",
+    "site": "https://coral.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/coral/icon.png",
+    "logo": "https://guides.dino.icu/programs/coral/logo.webp",
+    "art": "The icon is the program's own site icon.",
+    "color": "#F9F1E6"
+  },
+  "source": "https://coral.hackclub.com/docs/shipping/writing-a-readme",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/coral-writing-a-readme.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "guides/digit-recognition",
+  "title": "Handwriting Recognition",
+  "description": "An introduction to machine learning with TensorFlow and Keras",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/digit-recognition/",
+  "external": null,
+  "authors": [
+    {
+      "name": "rpalakkal",
+      "github": "rpalakkal"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "AI"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/digit_recognition/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe9-d5be-7f65-ad28-badf1928e346/0image.png",
+  "cover": "https://cdn.hackclub.com/01a28fe9-d5be-7f65-ad28-badf1928e346/0image.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

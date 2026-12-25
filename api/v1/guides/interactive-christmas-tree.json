@@ -1,0 +1,39 @@
+{
+  "slug": "guides/interactive-christmas-tree",
+  "title": "Make an interactive Christmas tree website",
+  "description": "Use HTML, CSS and JavaScript to build a tree that you can decorate in the browser.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/interactive-christmas-tree/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Astra"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/hackmas-day-7/blob/main/README.md",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/interactive-christmas-tree.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

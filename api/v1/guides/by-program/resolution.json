@@ -1,0 +1,243 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 5,
+  "guides": [
+    {
+      "slug": "guides/rust-egui-desktop-app",
+      "title": "Rust: Build a Desktop App with egui",
+      "description": "Make a to-do list desktop app in Rust and publish it with GitHub Releases.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/rust-egui-desktop-app/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Rust"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "3 hours",
+      "minutes": 180,
+      "ysws": "resolution",
+      "program": {
+        "slug": "resolution",
+        "name": "Resolution",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/resolution/",
+        "site": "https://resolution.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/resolution/icon.png",
+        "logo": null,
+        "art": "The icon is from the program's own open source site, github.com/hackclub/resolution.",
+        "color": "#000005"
+      },
+      "source": "https://rust.resolution.hackclub.com/guides/egui-app",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/rust-egui-desktop-app.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/rust-programming-language",
+      "title": "Rust: Build a Programming Language",
+      "description": "Write a grammar with LALRPOP and a small interpreter for your own language in Rust.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/rust-programming-language/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Rust"
+      ],
+      "tags": [],
+      "difficulty": "advanced",
+      "time": "4 hours",
+      "minutes": 240,
+      "ysws": "resolution",
+      "program": {
+        "slug": "resolution",
+        "name": "Resolution",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/resolution/",
+        "site": "https://resolution.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/resolution/icon.png",
+        "logo": null,
+        "art": "The icon is from the program's own open source site, github.com/hackclub/resolution.",
+        "color": "#000005"
+      },
+      "source": "https://rust.resolution.hackclub.com/guides/programming-language",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/rust-programming-language.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/rust-ratatui-tui",
+      "title": "Rust: Build a Terminal UI with ratatui",
+      "description": "Build a GitHub pull request comment viewer that runs in your terminal.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/rust-ratatui-tui/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Terminal"
+      ],
+      "languages": [
+        "Rust"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "3 hours",
+      "minutes": 180,
+      "ysws": "resolution",
+      "program": {
+        "slug": "resolution",
+        "name": "Resolution",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/resolution/",
+        "site": "https://resolution.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/resolution/icon.png",
+        "logo": null,
+        "art": "The icon is from the program's own open source site, github.com/hackclub/resolution.",
+        "color": "#000005"
+      },
+      "source": "https://rust.resolution.hackclub.com/guides/tui-app",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/rust-ratatui-tui.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/rust-axum-web-service",
+      "title": "Rust: Build a Web Service with Axum",
+      "description": "Build an authenticated HTTP API in Rust with Axum and SQLite.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/rust-axum-web-service/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Web"
+      ],
+      "languages": [
+        "Rust",
+        "SQL"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "3 hours",
+      "minutes": 180,
+      "ysws": "resolution",
+      "program": {
+        "slug": "resolution",
+        "name": "Resolution",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/resolution/",
+        "site": "https://resolution.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/resolution/icon.png",
+        "logo": null,
+        "art": "The icon is from the program's own open source site, github.com/hackclub/resolution.",
+        "color": "#000005"
+      },
+      "source": "https://rust.resolution.hackclub.com/guides/web-service",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/rust-axum-web-service.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/rust-getting-started",
+      "title": "Rust: Your First Command Line Tool",
+      "description": "Install Rust, learn the basics and build a terminal viewer for top Hacker News stories.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/rust-getting-started/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Terminal"
+      ],
+      "languages": [
+        "Rust"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": "resolution",
+      "program": {
+        "slug": "resolution",
+        "name": "Resolution",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/resolution/",
+        "site": "https://resolution.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/resolution/icon.png",
+        "logo": null,
+        "art": "The icon is from the program's own open source site, github.com/hackclub/resolution.",
+        "color": "#000005"
+      },
+      "source": "https://rust.resolution.hackclub.com/guides/getting-started",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/rust-getting-started.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

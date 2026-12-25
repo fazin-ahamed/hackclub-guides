@@ -1,0 +1,31 @@
+{
+  "slug": "blot",
+  "name": "Blot",
+  "description": "Write JavaScript that makes art and draw it with a pen plotter. It has ended.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/blot/",
+  "site": "https://blot.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+  "logo": null,
+  "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+  "color": "#383854",
+  "submit": null,
+  "help": {
+    "channel": "blot",
+    "url": "https://hackclub.slack.com/archives/C04GCH8A91D"
+  },
+  "guideCount": 11,
+  "guideSlugs": [
+    "guides/blot-10print",
+    "guides/blot-cellular-automata",
+    "guides/blot-cubic-disarray",
+    "guides/blot-draw-a-leaf",
+    "guides/blot-draw-a-tree",
+    "guides/blot-joy-division",
+    "guides/blot-landscape",
+    "guides/blot-raymarching",
+    "guides/blot-roots",
+    "guides/blot-square-disarray",
+    "guides/blot-triangle-mesh"
+  ]
+}

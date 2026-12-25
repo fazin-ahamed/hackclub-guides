@@ -1,0 +1,38 @@
+{
+  "slug": "guides/circuitpython-pet-game",
+  "title": "Code a pet game with CircuitPython displayio",
+  "description": "Draw sprites, move a cat and dodge fireballs in a small Python game that runs on your computer.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/circuitpython-pet-game/",
+  "external": null,
+  "authors": [
+    {
+      "name": "acon"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games",
+    "Hardware"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1-2 hours",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/hackapet/blob/main/site/src/pages/CodeGuide.mdx",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/circuitpython-pet-game.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

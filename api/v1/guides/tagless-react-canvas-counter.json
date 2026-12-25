@@ -1,0 +1,48 @@
+{
+  "slug": "guides/tagless-react-canvas-counter",
+  "title": "Build a click counter with React and canvas",
+  "description": "Learn how React mounts and updates by drawing a counter on a canvas, without JSX or a build step.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/tagless-react-canvas-counter/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "React"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "tagless",
+  "program": {
+    "slug": "tagless",
+    "name": "Tagless",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/tagless/",
+    "site": "https://tagless.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/tagless/icon.png",
+    "logo": "https://guides.dino.icu/programs/tagless/logo.webp",
+    "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+    "color": "#ffffff"
+  },
+  "source": "https://tagless.hackclub.com/docs/tutorials/counter",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/tagless-react-canvas-counter.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

@@ -1,0 +1,215 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 4,
+  "guides": [
+    {
+      "slug": "guides/bluetooth-messenger-display",
+      "title": "Bluetooth Messenger Display",
+      "description": "Build a small display that shows messages sent from your phone over Bluetooth.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/bluetooth-messenger-display/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Clay Nicholson",
+          "github": "claynicholson"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Stasis",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/stasis"
+        }
+      ],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [
+        "C++"
+      ],
+      "tags": [
+        "esp32"
+      ],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "stasis",
+      "program": {
+        "slug": "stasis",
+        "name": "Stasis",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/stasis/",
+        "site": "https://stasis.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/stasis/icon.png",
+        "logo": "https://guides.dino.icu/programs/stasis/logo.webp",
+        "art": "The logo and icon are from Stasis's own site repo, github.com/hackclub/stasis.",
+        "color": "#D8D2C3"
+      },
+      "source": "https://github.com/hackclub/stasis/blob/main/app/starter-projects/content/bluetooth.mdx",
+      "license": "none",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/bluetooth-messenger-display.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/stasis-hermes-i2c-sensor-board",
+      "title": "Build an I2C sensor board (Hermes)",
+      "description": "Choose a sensor, wire it to a XIAO RP2040 in KiCad, lay out the PCB and write the firmware.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/stasis-hermes-i2c-sensor-board/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Meghana"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [
+        "C++"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "5 hours",
+      "minutes": 300,
+      "ysws": "stasis",
+      "program": {
+        "slug": "stasis",
+        "name": "Stasis",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/stasis/",
+        "site": "https://stasis.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/stasis/icon.png",
+        "logo": "https://guides.dino.icu/programs/stasis/logo.webp",
+        "art": "The logo and icon are from Stasis's own site repo, github.com/hackclub/stasis.",
+        "color": "#D8D2C3"
+      },
+      "source": "https://github.com/hackclub/stasis/tree/main/public/starter-projects/hermes",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/stasis-hermes-i2c-sensor-board.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/stasis-meshtastic-lora",
+      "title": "Make a Meshtastic LoRa board",
+      "description": "Hello! In this guide, you will create a custom Meshtastic-enabled LORA board with a microcontroller, antenna, radio chip, and other things.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/stasis-meshtastic-lora/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [
+        "esp32-s3",
+        "meshtastic"
+      ],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "stasis",
+      "program": {
+        "slug": "stasis",
+        "name": "Stasis",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/stasis/",
+        "site": "https://stasis.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/stasis/icon.png",
+        "logo": "https://guides.dino.icu/programs/stasis/logo.webp",
+        "art": "The logo and icon are from Stasis's own site repo, github.com/hackclub/stasis.",
+        "color": "#D8D2C3"
+      },
+      "source": "https://github.com/hackclub/stasis/blob/main/app/starter-projects/content/meshtastic-lora.mdx",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/stasis-meshtastic-lora.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/spotify-display-a-tutorial",
+      "title": "Spotify Display - A Tutorial",
+      "description": "Build an ESP32 screen that shows what you are playing on Spotify, from CAD to code.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/spotify-display-a-tutorial/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Alex Park",
+          "github": "alx-alexpark"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Stasis",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/stasis"
+        }
+      ],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [
+        "C++"
+      ],
+      "tags": [
+        "esp32"
+      ],
+      "difficulty": "beginner",
+      "time": "2-3 hours",
+      "minutes": 120,
+      "ysws": "stasis",
+      "program": {
+        "slug": "stasis",
+        "name": "Stasis",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/stasis/",
+        "site": "https://stasis.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/stasis/icon.png",
+        "logo": "https://guides.dino.icu/programs/stasis/logo.webp",
+        "art": "The logo and icon are from Stasis's own site repo, github.com/hackclub/stasis.",
+        "color": "#D8D2C3"
+      },
+      "source": "https://github.com/hackclub/stasis/blob/main/app/starter-projects/content/spotify-display.mdx",
+      "license": "none",
+      "lastChecked": "2026-12-18",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/spotify-display-a-tutorial.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    }
+  ]
+}

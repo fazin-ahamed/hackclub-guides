@@ -1,0 +1,68 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 1,
+  "guides": [
+    {
+      "slug": "guides/midi-keyboard",
+      "title": "Design a MIDI controller",
+      "description": "Trace a Raspberry Pi Pico-compatible MIDI controller with a key matrix, rotary encoders, a display, an audio DAC, and CircuitPython examples.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/midi-keyboard/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Nimit Vijayvargee",
+          "github": "nimitvijayvargee"
+        },
+        {
+          "name": "Aarav J",
+          "github": "aaravjhamb"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Hack Club",
+          "for": "Original guide text and schematic illustrations",
+          "url": "https://github.com/hackclub/mini-midi-magic"
+        }
+      ],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [
+        "CircuitPython"
+      ],
+      "tags": [
+        "raspberry pi pico",
+        "circuitpython"
+      ],
+      "difficulty": "intermediate",
+      "time": "10-15 hours",
+      "minutes": 600,
+      "ysws": "mini-midi-magic",
+      "program": {
+        "slug": "mini-midi-magic",
+        "name": "Mini MIDI Magic",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/mini-midi-magic/",
+        "site": "https://midi.hackclub.com/",
+        "icon": "https://raw.githubusercontent.com/hackclub/mini-midi-magic/main/site/public/favicon.png",
+        "logo": "https://raw.githubusercontent.com/hackclub/mini-midi-magic/main/assets/readme/controller.png",
+        "art": "The icon and logo are from the Mini MIDI Magic repository.",
+        "color": "#1f2d3d"
+      },
+      "source": "https://github.com/hackclub/mini-midi-magic/blob/main/GUIDE.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/midi-keyboard.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

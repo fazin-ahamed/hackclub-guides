@@ -1,0 +1,38 @@
+{
+  "slug": "guides/boba-drops",
+  "title": "Build and publish your first website with HTML and CSS",
+  "description": "The Boba Drops guide: write a page in Codespaces, style it and put it online with GitHub Pages.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/boba-drops/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Lynn Beato"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://www.canva.com/design/DAGr1zQLfE4/eqe5sSP6hE9-4SZez72QFA/view",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/boba-drops.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

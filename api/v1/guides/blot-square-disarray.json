@@ -1,0 +1,50 @@
+{
+  "slug": "guides/blot-square-disarray",
+  "title": "Square Disarray with Blot",
+  "description": "Make a generative art grid of squares that grows more chaotic, in the Blot editor.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/blot-square-disarray/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Leo McElroy",
+      "github": "leomcelroy"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [
+    "blot"
+  ],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": "blot",
+  "program": {
+    "slug": "blot",
+    "name": "Blot",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/blot/",
+    "site": "https://blot.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+    "logo": null,
+    "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+    "color": "#383854"
+  },
+  "source": "https://github.com/hackclub/blot/blob/main/guides/square-disarray.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/blot-square-disarray.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

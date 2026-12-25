@@ -1,0 +1,40 @@
+{
+  "slug": "guides/cpu-land-the-translator-in-your-computer",
+  "title": "Putting the You in CPU 5: The Translator in Your Computer",
+  "description": "How virtual memory, paging and demand paging work.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/cpu-land-the-translator-in-your-computer/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Lexi Mattick"
+    },
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "C"
+  ],
+  "tags": [],
+  "difficulty": "advanced",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/putting-the-you-in-cpu/blob/main/src/content/chapters/5-the-translator-in-your-computer.mdx",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/cpu-land-the-translator-in-your-computer.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

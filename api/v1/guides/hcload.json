@@ -1,0 +1,40 @@
+{
+  "slug": "guides/hcload",
+  "title": "Hack Club CDN Uploader",
+  "description": "Legacy tutorial for a Hack Club CDN uploader using Deno 1.5.3 and older pinned dependencies.",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/hcload/",
+  "external": null,
+  "authors": [
+    {
+      "name": "khrj",
+      "github": "khrj"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Terminal"
+  ],
+  "languages": [
+    "JavaScript",
+    "Bash",
+    "TypeScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/hcload/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/hcload.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

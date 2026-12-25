@@ -1,0 +1,32 @@
+{
+  "slug": "cad",
+  "name": "CAD",
+  "description": "Design parts and cases, then print or cut them.",
+  "url": "https://guides.dino.icu/?topic=CAD",
+  "guideCount": 23,
+  "guideSlugs": [
+    "guides/3d-armory",
+    "guides/bakebuild",
+    "guides/custom-keycaps",
+    "guides/decorative-cad",
+    "guides/design-a-case",
+    "guides/designing-for-3d-printing",
+    "guides/fallen-cad-build-the-shell",
+    "guides/fallen-cad-cut-the-holes",
+    "guides/fallen-cad-sketch-the-case",
+    "guides/fallen-cad-tips",
+    "guides/fusion-360-ruler",
+    "guides/hardware-codex-design-tips",
+    "guides/jolts-concepts-hinges-index",
+    "guides/jolts-guides-keeb-06-case",
+    "guides/jolts-guides-tamagotchi-07-enclosure",
+    "guides/jus-study-stationery-organiser",
+    "guides/printboard-onshape-skadis-hook",
+    "guides/printboard-tinker-skadis-hook",
+    "guides/shipfinity-freecad",
+    "guides/shipfinity-onshape",
+    "guides/squeak",
+    "guides/stardance-blare-alarm-clock",
+    "guides/the-anicept-vex-my-adventures-with-a-corexy-3d-printer"
+  ]
+}

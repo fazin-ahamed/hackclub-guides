@@ -1,0 +1,350 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 7,
+  "guides": [
+    {
+      "slug": "guides/leds-guide",
+      "title": "Designing with 5mm LEDs",
+      "description": "Wire, drive, code and lay out circuit boards with ordinary and RGB LEDs.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/leds-guide/",
+      "external": null,
+      "authors": [
+        {
+          "name": "MeghanaM4"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [
+        "Arduino",
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "3 hours",
+      "minutes": 180,
+      "ysws": "half-life",
+      "program": {
+        "slug": "half-life",
+        "name": "Half Life",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/half-life/",
+        "site": "https://halflife.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/half-life/icon.png",
+        "logo": "https://guides.dino.icu/programs/half-life/logo.webp",
+        "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+        "color": "#31222c"
+      },
+      "source": "https://github.com/hackclub/halflife/blob/main/src/lib/starters/guides/leds.ts",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/leds-guide.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/seven-segment-guide",
+      "title": "Designing with 7-segment displays",
+      "description": "Show numbers with 7-segment displays and driver chips on your own board.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/seven-segment-guide/",
+      "external": null,
+      "authors": [
+        {
+          "name": "MeghanaM4"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [
+        "Arduino",
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "4 hours",
+      "minutes": 240,
+      "ysws": "half-life",
+      "program": {
+        "slug": "half-life",
+        "name": "Half Life",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/half-life/",
+        "site": "https://halflife.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/half-life/icon.png",
+        "logo": "https://guides.dino.icu/programs/half-life/logo.webp",
+        "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+        "color": "#31222c"
+      },
+      "source": "https://github.com/hackclub/halflife/blob/main/src/lib/starters/guides/segments.ts",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/seven-segment-guide.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/led-filament-guide",
+      "title": "Designing with LED filament",
+      "description": "Power and dim glowing LED filament for lamps, signs and clocks.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/led-filament-guide/",
+      "external": null,
+      "authors": [
+        {
+          "name": "MeghanaM4"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [
+        "Arduino",
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "5 hours",
+      "minutes": 300,
+      "ysws": "half-life",
+      "program": {
+        "slug": "half-life",
+        "name": "Half Life",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/half-life/",
+        "site": "https://halflife.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/half-life/icon.png",
+        "logo": "https://guides.dino.icu/programs/half-life/logo.webp",
+        "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+        "color": "#31222c"
+      },
+      "source": "https://github.com/hackclub/halflife/blob/main/src/lib/starters/guides/filament.ts",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/led-filament-guide.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/led-matrices-guide",
+      "title": "Designing with LED matrices",
+      "description": "Scroll text and draw pictures on LED matrices and drive them from a microcontroller.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/led-matrices-guide/",
+      "external": null,
+      "authors": [
+        {
+          "name": "MeghanaM4"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [
+        "Arduino",
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "5 hours",
+      "minutes": 300,
+      "ysws": "half-life",
+      "program": {
+        "slug": "half-life",
+        "name": "Half Life",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/half-life/",
+        "site": "https://halflife.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/half-life/icon.png",
+        "logo": "https://guides.dino.icu/programs/half-life/logo.webp",
+        "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+        "color": "#31222c"
+      },
+      "source": "https://github.com/hackclub/halflife/blob/main/src/lib/starters/guides/matrices.ts",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/led-matrices-guide.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/neopixels-guide",
+      "title": "Designing with NeoPixels",
+      "description": "Control rings and strips of addressable colour LEDs from a single pin.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/neopixels-guide/",
+      "external": null,
+      "authors": [
+        {
+          "name": "MeghanaM4"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [
+        "Arduino",
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "5 hours",
+      "minutes": 300,
+      "ysws": "half-life",
+      "program": {
+        "slug": "half-life",
+        "name": "Half Life",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/half-life/",
+        "site": "https://halflife.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/half-life/icon.png",
+        "logo": "https://guides.dino.icu/programs/half-life/logo.webp",
+        "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+        "color": "#31222c"
+      },
+      "source": "https://github.com/hackclub/halflife/blob/main/src/lib/starters/guides/neopixels.ts",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/neopixels-guide.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/oled-screens-guide",
+      "title": "Designing with OLED screens",
+      "description": "Add a small OLED screen to a board and draw text and menus on it.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/oled-screens-guide/",
+      "external": null,
+      "authors": [
+        {
+          "name": "MeghanaM4"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [
+        "Arduino",
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "5 hours",
+      "minutes": 300,
+      "ysws": "half-life",
+      "program": {
+        "slug": "half-life",
+        "name": "Half Life",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/half-life/",
+        "site": "https://halflife.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/half-life/icon.png",
+        "logo": "https://guides.dino.icu/programs/half-life/logo.webp",
+        "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+        "color": "#31222c"
+      },
+      "source": "https://github.com/hackclub/halflife/blob/main/src/lib/starters/guides/oled.ts",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/oled-screens-guide.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/tft-screens-guide",
+      "title": "Designing with TFT screens",
+      "description": "Drive a full colour TFT screen over SPI for graphics, graphs and games.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/tft-screens-guide/",
+      "external": null,
+      "authors": [
+        {
+          "name": "MeghanaM4"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [
+        "Arduino",
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "8 hours",
+      "minutes": 480,
+      "ysws": "half-life",
+      "program": {
+        "slug": "half-life",
+        "name": "Half Life",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/half-life/",
+        "site": "https://halflife.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/half-life/icon.png",
+        "logo": "https://guides.dino.icu/programs/half-life/logo.webp",
+        "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+        "color": "#31222c"
+      },
+      "source": "https://github.com/hackclub/halflife/blob/main/src/lib/starters/guides/tft.ts",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/tft-screens-guide.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

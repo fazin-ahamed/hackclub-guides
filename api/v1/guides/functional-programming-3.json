@@ -1,0 +1,38 @@
+{
+  "slug": "guides/functional-programming-3",
+  "title": "Functional Programming with JS (Part 3)",
+  "description": "Learn how to deal with arrays in Functional Programming with Ramda!",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/functional-programming-3/",
+  "external": null,
+  "authors": [
+    {
+      "name": "bajpai244",
+      "github": "bajpai244"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/functional_programming_3/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/functional-programming-3.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

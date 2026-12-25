@@ -1,0 +1,38 @@
+{
+  "slug": "guides/flask-login",
+  "title": "Flask Login",
+  "description": "Make a Flask API that allows you to register and log in users.",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/flask-login/",
+  "external": null,
+  "authors": [
+    {
+      "name": "sohamb117",
+      "github": "sohamb117"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/flask_login/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a29d47-d794-7d3d-b076-338b9ec0f3e2/0screen-capture.gif",
+  "cover": "https://cdn.hackclub.com/01a29d47-d794-7d3d-b076-338b9ec0f3e2/0screen-capture.gif",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "guides/minecraft-shaders-3-passes",
+  "title": "Minecraft shaders 3: passes",
+  "description": "See how shader passes, uniforms, textures, light levels and render targets fit together.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/minecraft-shaders-3-passes/",
+  "external": null,
+  "authors": [
+    {
+      "name": "ascpixi"
+    },
+    {
+      "name": "Echo"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "GLSL"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/lumen/blob/main/src/content/docs/guides/03-passes.mdx",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/minecraft-shaders-3-passes.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

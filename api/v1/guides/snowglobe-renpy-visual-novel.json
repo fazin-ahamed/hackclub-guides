@@ -1,0 +1,48 @@
+{
+  "slug": "guides/snowglobe-renpy-visual-novel",
+  "title": "Build a Ren'Py visual novel",
+  "description": "Write a branching text adventure in Ren'Py, back it up on GitHub and publish it on itch.io.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/snowglobe-renpy-visual-novel/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "Python",
+    "Ren'Py"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "2 to 3 hours",
+  "minutes": 120,
+  "ysws": "snowglobe",
+  "program": {
+    "slug": "snowglobe",
+    "name": "Snowglobe",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/snowglobe/",
+    "site": "https://snowglobe.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/snowglobe/icon.png",
+    "logo": "https://guides.dino.icu/programs/snowglobe/logo-api.webp",
+    "art": "The icon is the program's own site icon.",
+    "color": "#ec3750"
+  },
+  "source": "https://snowglobe.hackclub.com/renpy-text-adventure",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/snowglobe-renpy-visual-novel.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

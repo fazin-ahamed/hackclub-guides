@@ -1,0 +1,39 @@
+{
+  "slug": "guides/react-christmas-clicker",
+  "title": "Create a Christmas clicker game with React",
+  "description": "Build a small clicker game with Next.js, TypeScript and React hooks.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/react-christmas-clicker/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Sahana"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web",
+    "Games"
+  ],
+  "languages": [
+    "TypeScript",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1-2 hours",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/hackmas-day-1/blob/main/README.md",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/react-christmas-clicker.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

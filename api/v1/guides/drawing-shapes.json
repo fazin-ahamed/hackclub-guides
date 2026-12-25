@@ -1,0 +1,38 @@
+{
+  "slug": "guides/drawing-shapes",
+  "title": "Drawing Shapes with Turtle",
+  "description": "Make a shape drawing program with Python Turtle!",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/drawing-shapes/",
+  "external": null,
+  "authors": [
+    {
+      "name": "JakeGerber",
+      "github": "JakeGerber"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/drawing_shapes/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fea-4773-7b36-891e-dc1191eb1dd4/0screenshot__1391_.png",
+  "cover": "https://cdn.hackclub.com/01a28fea-4773-7b36-891e-dc1191eb1dd4/0screenshot__1391_.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

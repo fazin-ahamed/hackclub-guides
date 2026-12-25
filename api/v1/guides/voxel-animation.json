@@ -1,0 +1,39 @@
+{
+  "slug": "guides/voxel-animation",
+  "title": "Creating Your Own 3D Club Lofi Animation",
+  "description": "In this workshop, you'll create an awesome unique Lofi Animation using Voxels! It will be a lot of fun and you will have an awesome animation as a result!",
+  "type": "jam",
+  "url": "https://guides.dino.icu/guides/voxel-animation/",
+  "external": null,
+  "authors": [
+    {
+      "name": "GalaxyGamingBoy"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "Javascript",
+    "JavaScript",
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1.5-2 hours",
+  "minutes": 90,
+  "ysws": null,
+  "program": null,
+  "source": "https://jams.hackclub.com/jam/voxel-animation",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28ff3-0379-752d-b1b5-bfab643b8421/0lofi.gif",
+  "cover": "https://cdn.hackclub.com/01a28ff3-0379-752d-b1b5-bfab643b8421/0lofi.gif",
+  "slides": "https://www.figma.com/proto/ImHTihOiCSxpcpS2AC7zYy/Voxel-Animation---Slides",
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

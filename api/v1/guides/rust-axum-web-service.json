@@ -1,0 +1,48 @@
+{
+  "slug": "guides/rust-axum-web-service",
+  "title": "Rust: Build a Web Service with Axum",
+  "description": "Build an authenticated HTTP API in Rust with Axum and SQLite.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/rust-axum-web-service/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "Rust",
+    "SQL"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "3 hours",
+  "minutes": 180,
+  "ysws": "resolution",
+  "program": {
+    "slug": "resolution",
+    "name": "Resolution",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/resolution/",
+    "site": "https://resolution.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/resolution/icon.png",
+    "logo": null,
+    "art": "The icon is from the program's own open source site, github.com/hackclub/resolution.",
+    "color": "#000005"
+  },
+  "source": "https://rust.resolution.hackclub.com/guides/web-service",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/rust-axum-web-service.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

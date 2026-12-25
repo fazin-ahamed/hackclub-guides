@@ -1,0 +1,690 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 14,
+  "guides": [
+    {
+      "slug": "guides/waypoint-add-teleop-and-autonomy",
+      "title": "Add Teleop and Autonomy",
+      "description": "Use standard ROS teleoperation and build a safe, timer-driven autonomous routine.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/waypoint-add-teleop-and-autonomy/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [
+        "Python",
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": "waypoint",
+      "program": {
+        "slug": "waypoint",
+        "name": "Waypoint",
+        "status": "upcoming",
+        "url": "https://guides.dino.icu/ysws/waypoint/",
+        "site": "https://waypoint.hackclub.com",
+        "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+        "logo": null,
+        "art": "Waypoint's star icon from its official site.",
+        "color": "#a633d6"
+      },
+      "source": "https://github.com/hackclub/waypoint/blob/main/website/src/content/docs/guides/ros2-package-guide/autonomy.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/waypoint-add-teleop-and-autonomy.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/waypoint-build-movement-nodes",
+      "title": "Build Movement Nodes",
+      "description": "Implement ROS 2 motor control and command-based odometry for a differential-drive robot.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/waypoint-build-movement-nodes/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "advanced",
+      "time": "4-6 hours",
+      "minutes": 240,
+      "ysws": "waypoint",
+      "program": {
+        "slug": "waypoint",
+        "name": "Waypoint",
+        "status": "upcoming",
+        "url": "https://guides.dino.icu/ysws/waypoint/",
+        "site": "https://waypoint.hackclub.com",
+        "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+        "logo": null,
+        "art": "Waypoint's star icon from its official site.",
+        "color": "#a633d6"
+      },
+      "source": "https://github.com/hackclub/waypoint/blob/main/website/src/content/docs/guides/ros2-package-guide/driving.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/waypoint-build-movement-nodes.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/ros2-workspace-setup",
+      "title": "Create a ROS 2 Python workspace",
+      "description": "Create, build, and run a small ROS 2 Python package.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/ros2-workspace-setup/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Logan Peterson"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Waypoint",
+          "for": "the original ROS 2 workspace guide",
+          "url": "https://github.com/hackclub/waypoint"
+        }
+      ],
+      "topics": [
+        "Hardware",
+        "Terminal"
+      ],
+      "languages": [
+        "Bash",
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1-2 hours",
+      "minutes": 60,
+      "ysws": "waypoint",
+      "program": {
+        "slug": "waypoint",
+        "name": "Waypoint",
+        "status": "upcoming",
+        "url": "https://guides.dino.icu/ysws/waypoint/",
+        "site": "https://waypoint.hackclub.com",
+        "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+        "logo": null,
+        "art": "Waypoint's star icon from its official site.",
+        "color": "#a633d6"
+      },
+      "source": "https://github.com/hackclub/waypoint/blob/main/website/src/content/docs/guides/ros2-package-guide/workspace.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/ros2-workspace-setup.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/waypoint-designing-your-pcb",
+      "title": "Designing your PCB",
+      "description": "Design a custom robot controller PCB in KiCad, from schematic through routing and checks.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/waypoint-designing-your-pcb/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "advanced",
+      "time": "6 hours",
+      "minutes": 360,
+      "ysws": "waypoint",
+      "program": {
+        "slug": "waypoint",
+        "name": "Waypoint",
+        "status": "upcoming",
+        "url": "https://guides.dino.icu/ysws/waypoint/",
+        "site": "https://waypoint.hackclub.com",
+        "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+        "logo": null,
+        "art": "Waypoint's star icon from its official site.",
+        "color": "#a633d6"
+      },
+      "source": "https://github.com/hackclub/waypoint/blob/main/website/src/content/docs/guides/pcb-guide.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/waypoint-designing-your-pcb.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/waypoint-event-based-keyboard-teleop",
+      "title": "Event-Based Keyboard Teleop",
+      "description": "Reuse a Tk keyboard teleop node that publishes while keys are held and stops on release.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/waypoint-event-based-keyboard-teleop/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [
+        "Python",
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "waypoint",
+      "program": {
+        "slug": "waypoint",
+        "name": "Waypoint",
+        "status": "upcoming",
+        "url": "https://guides.dino.icu/ysws/waypoint/",
+        "site": "https://waypoint.hackclub.com",
+        "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+        "logo": null,
+        "art": "Waypoint's star icon from its official site.",
+        "color": "#a633d6"
+      },
+      "source": "https://github.com/hackclub/waypoint/blob/main/website/src/content/docs/extras/event-based-keyboard-teleop.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/waypoint-event-based-keyboard-teleop.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/waypoint-gyro-bias-calibration",
+      "title": "Gyro Bias Calibration",
+      "description": "Measure a stationary MPU6050 gyroscope bias with a small ROS 2 node.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/waypoint-gyro-bias-calibration/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [
+        "Python",
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "waypoint",
+      "program": {
+        "slug": "waypoint",
+        "name": "Waypoint",
+        "status": "upcoming",
+        "url": "https://guides.dino.icu/ysws/waypoint/",
+        "site": "https://waypoint.hackclub.com",
+        "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+        "logo": null,
+        "art": "Waypoint's star icon from its official site.",
+        "color": "#a633d6"
+      },
+      "source": "https://github.com/hackclub/waypoint/blob/main/website/src/content/docs/extras/gyro-bias-calibration.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/waypoint-gyro-bias-calibration.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/waypoint-import-kicad-libraries",
+      "title": "How to Import KiCad Libraries",
+      "description": "Add project-specific symbol and footprint libraries to a KiCad project.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/waypoint-import-kicad-libraries/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "waypoint",
+      "program": {
+        "slug": "waypoint",
+        "name": "Waypoint",
+        "status": "upcoming",
+        "url": "https://guides.dino.icu/ysws/waypoint/",
+        "site": "https://waypoint.hackclub.com",
+        "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+        "logo": null,
+        "art": "Waypoint's star icon from its official site.",
+        "color": "#a633d6"
+      },
+      "source": "https://github.com/hackclub/waypoint/blob/main/website/src/content/docs/reference/how-to-import-kicad-libraries.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/waypoint-import-kicad-libraries.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/waypoint-polish-ros2-package",
+      "title": "Polish your ROS 2 package",
+      "description": "Tidy package metadata, prove your assets install, add an RViz model and write a README that explains the robot.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/waypoint-polish-ros2-package/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "waypoint",
+      "program": {
+        "slug": "waypoint",
+        "name": "Waypoint",
+        "status": "upcoming",
+        "url": "https://guides.dino.icu/ysws/waypoint/",
+        "site": "https://waypoint.hackclub.com",
+        "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+        "logo": null,
+        "art": "Waypoint's star icon from its official site.",
+        "color": "#a633d6"
+      },
+      "source": "https://github.com/hackclub/waypoint/blob/main/website/src/content/docs/guides/ros2-package-guide/polish.md",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/waypoint-polish-ros2-package.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/waypoint-publish-imu-data",
+      "title": "Publish IMU Data",
+      "description": "Read an MPU6050 over I2C and publish correctly scaled sensor_msgs/msg/Imu data.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/waypoint-publish-imu-data/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "advanced",
+      "time": "3 hours",
+      "minutes": 180,
+      "ysws": "waypoint",
+      "program": {
+        "slug": "waypoint",
+        "name": "Waypoint",
+        "status": "upcoming",
+        "url": "https://guides.dino.icu/ysws/waypoint/",
+        "site": "https://waypoint.hackclub.com",
+        "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+        "logo": null,
+        "art": "Waypoint's star icon from its official site.",
+        "color": "#a633d6"
+      },
+      "source": "https://github.com/hackclub/waypoint/blob/main/website/src/content/docs/guides/ros2-package-guide/imu.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/waypoint-publish-imu-data.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/waypoint-ros2-robot-bringup",
+      "title": "Put Your Package on a Robot",
+      "description": "Install a ROS 2 package on robot hardware and verify safe movement, sensors, and networking.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/waypoint-ros2-robot-bringup/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [
+        "Bash",
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "advanced",
+      "time": "3-4 hours",
+      "minutes": 180,
+      "ysws": "waypoint",
+      "program": {
+        "slug": "waypoint",
+        "name": "Waypoint",
+        "status": "upcoming",
+        "url": "https://guides.dino.icu/ysws/waypoint/",
+        "site": "https://waypoint.hackclub.com",
+        "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+        "logo": null,
+        "art": "Waypoint's star icon from its official site.",
+        "color": "#a633d6"
+      },
+      "source": "https://github.com/hackclub/waypoint/blob/main/website/src/content/docs/guides/robot-bringup.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/waypoint-ros2-robot-bringup.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/ros2-fundamentals",
+      "title": "ROS 2 fundamentals",
+      "description": "Learn the ROS 2 environment, nodes, topics, message types, and Python nodes.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/ros2-fundamentals/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Logan Peterson"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Waypoint",
+          "for": "the original ROS 2 guide",
+          "url": "https://github.com/hackclub/waypoint"
+        }
+      ],
+      "topics": [
+        "Hardware",
+        "Terminal"
+      ],
+      "languages": [
+        "Bash",
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "waypoint",
+      "program": {
+        "slug": "waypoint",
+        "name": "Waypoint",
+        "status": "upcoming",
+        "url": "https://guides.dino.icu/ysws/waypoint/",
+        "site": "https://waypoint.hackclub.com",
+        "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+        "logo": null,
+        "art": "Waypoint's star icon from its official site.",
+        "color": "#a633d6"
+      },
+      "source": "https://github.com/hackclub/waypoint/blob/main/website/src/content/docs/guides/ros2-package-guide/fundamentals.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/ros2-fundamentals.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/waypoint-ros2-message-types",
+      "title": "ROS 2 Message Types for a Robot",
+      "description": "Understand common ROS 2 message fields and populate them from Python.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/waypoint-ros2-message-types/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "waypoint",
+      "program": {
+        "slug": "waypoint",
+        "name": "Waypoint",
+        "status": "upcoming",
+        "url": "https://guides.dino.icu/ysws/waypoint/",
+        "site": "https://waypoint.hackclub.com",
+        "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+        "logo": null,
+        "art": "Waypoint's star icon from its official site.",
+        "color": "#a633d6"
+      },
+      "source": "https://github.com/hackclub/waypoint/blob/main/website/src/content/docs/reference/ros2-message-types.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/waypoint-ros2-message-types.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/ubuntu-setup-for-ros",
+      "title": "Set up Ubuntu for ROS 2",
+      "description": "Install Ubuntu 24.04 tools and ROS 2 Jazzy on a development computer.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/ubuntu-setup-for-ros/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Logan Peterson"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Waypoint",
+          "for": "the original ROS 2 setup reference",
+          "url": "https://github.com/hackclub/waypoint"
+        }
+      ],
+      "topics": [
+        "Hardware",
+        "Terminal"
+      ],
+      "languages": [
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "waypoint",
+      "program": {
+        "slug": "waypoint",
+        "name": "Waypoint",
+        "status": "upcoming",
+        "url": "https://guides.dino.icu/ysws/waypoint/",
+        "site": "https://waypoint.hackclub.com",
+        "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+        "logo": null,
+        "art": "Waypoint's star icon from its official site.",
+        "color": "#a633d6"
+      },
+      "source": "https://github.com/hackclub/waypoint/blob/main/website/src/content/docs/reference/set-up-ubuntu-for-ros.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/ubuntu-setup-for-ros.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/waypoint-ros2-messages-parameters-launch",
+      "title": "Understand Messages, Parameters, and Launch Files",
+      "description": "Read ROS 2 message fields, configure node parameters with YAML, and start nodes with launch files.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/waypoint-ros2-messages-parameters-launch/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [
+        "Bash",
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "waypoint",
+      "program": {
+        "slug": "waypoint",
+        "name": "Waypoint",
+        "status": "upcoming",
+        "url": "https://guides.dino.icu/ysws/waypoint/",
+        "site": "https://waypoint.hackclub.com",
+        "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+        "logo": null,
+        "art": "Waypoint's star icon from its official site.",
+        "color": "#a633d6"
+      },
+      "source": "https://github.com/hackclub/waypoint/blob/main/website/src/content/docs/guides/ros2-package-guide/messages-and-launch.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/waypoint-ros2-messages-parameters-launch.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

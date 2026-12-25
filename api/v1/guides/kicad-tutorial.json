@@ -1,0 +1,78 @@
+{
+  "slug": "guides/kicad-tutorial",
+  "title": "KiCad Tutorial",
+  "description": "For this tutorial we are just going to make two button controlled LEDs.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/kicad-tutorial/",
+  "external": null,
+  "authors": [
+    {
+      "name": "cheyao",
+      "github": "cheyao"
+    },
+    {
+      "name": "acon",
+      "github": "acornitum"
+    },
+    {
+      "name": "Muhammad Irtaza",
+      "github": "Irtaza2009"
+    },
+    {
+      "name": "Kieran Klukas",
+      "github": "taciturnaxolotl"
+    },
+    {
+      "name": "Leo Wilkin",
+      "github": "leowilkin"
+    },
+    {
+      "name": "krunchiekrunch",
+      "github": "krunchiekrunch"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Solder",
+      "for": "Hack Club's PCB program, the source of this guide",
+      "url": "https://github.com/hackclub/solder"
+    },
+    {
+      "name": "Solder",
+      "for": "the program it was first written for (ended)",
+      "url": "https://github.com/hackclub/solder"
+    }
+  ],
+  "topics": [
+    "PCB",
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "solder",
+  "program": {
+    "slug": "solder",
+    "name": "Solder",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/solder/",
+    "site": "https://solder.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/solder/icon.png",
+    "logo": null,
+    "art": "The icon is the program's own site icon.",
+    "color": "#c05621"
+  },
+  "source": "https://github.com/hackclub/solder/blob/main/src/pages/tutorial.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/kicad-tutorial.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

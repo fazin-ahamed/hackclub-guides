@@ -1,0 +1,38 @@
+{
+  "slug": "guides/pico-8-maze",
+  "title": "PICO-8 Maze",
+  "description": "A \"scary maze\" game built on the PICO-8",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/pico-8-maze/",
+  "external": null,
+  "authors": [
+    {
+      "name": "jajoosam",
+      "github": "jajoosam"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "Lua"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/pico_8_maze/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/019e032e-4562-7e70-ac42-1b314388f49a/maze.png",
+  "cover": "https://cdn.hackclub.com/019e032e-4562-7e70-ac42-1b314388f49a/maze.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

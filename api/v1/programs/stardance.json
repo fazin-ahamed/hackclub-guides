@@ -1,0 +1,29 @@
+{
+  "slug": "stardance",
+  "name": "Stardance",
+  "description": "Hack Club's big summer STEM event, made with NASA, AMD and GitHub. It ended on 31 October 2026.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/stardance/",
+  "site": "https://stardance.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/stardance/icon.png",
+  "logo": "https://guides.dino.icu/programs/stardance/logo.webp",
+  "art": "The logo and star are from Stardance's own open source site, github.com/hackclub/stardance.",
+  "color": "#120b26",
+  "submit": null,
+  "help": {
+    "channel": "stardance-help",
+    "url": "https://hackclub.slack.com/archives/C0AP0NMSP3P"
+  },
+  "guideCount": 9,
+  "guideSlugs": [
+    "guides/stardance-blare-alarm-clock",
+    "guides/stardance-build-your-own-blog",
+    "guides/stardance-github-repository",
+    "guides/stardance-give-your-website-a-pulse",
+    "guides/stardance-good-git-commits",
+    "guides/stardance-great-readme",
+    "guides/stardance-make-a-slack-bot",
+    "guides/stardance-make-a-warioware-game",
+    "guides/stardance-personal-site"
+  ]
+}

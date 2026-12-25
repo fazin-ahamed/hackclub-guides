@@ -1,0 +1,21 @@
+{
+  "slug": "fallout",
+  "name": "Fallout",
+  "description": "Build 60 hours of hardware projects to qualify for a hackathon in Shenzhen. It ended in 2026.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/fallout/",
+  "site": "https://fallout.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/fallout/icon.png",
+  "logo": "https://guides.dino.icu/programs/fallout/logo.webp",
+  "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+  "color": "#39c9ff",
+  "submit": null,
+  "help": {
+    "channel": "fallout-help",
+    "url": "https://hackclub.slack.com/archives/C0ACJ290090"
+  },
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/led-circuit-with-a-button"
+  ]
+}

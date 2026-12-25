@@ -1,0 +1,38 @@
+{
+  "slug": "guides/discord-message-bot",
+  "title": "Discord Custom Message Bot",
+  "description": "Save your own own custom messages with a Discord Bot!",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/discord-message-bot/",
+  "external": null,
+  "authors": [
+    {
+      "name": "JakeGerber",
+      "github": "JakeGerber"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Bots"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/discord_message_bot/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fea-0d89-7663-89a5-d347202d31b4/examplebot.png",
+  "cover": "https://cdn.hackclub.com/01a28fea-0d89-7663-89a5-d347202d31b4/examplebot.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

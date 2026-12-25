@@ -1,0 +1,38 @@
+{
+  "slug": "guides/stressed-ball",
+  "title": "Reverse Workshop: Stressed Ball",
+  "description": "learn to code like real programmers, by looking everything up",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/stressed-ball/",
+  "external": null,
+  "authors": [
+    {
+      "name": "leomcelroy",
+      "github": "leomcelroy"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/stressed_ball/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28ff1-e50c-759a-8aa9-59ce0ee2c994/0demo.png",
+  "cover": "https://cdn.hackclub.com/01a28ff1-e50c-759a-8aa9-59ce0ee2c994/0demo.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

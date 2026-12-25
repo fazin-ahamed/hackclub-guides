@@ -1,0 +1,39 @@
+{
+  "slug": "guides/particle-physics",
+  "title": "Making a Basic Particle Physics Simulation",
+  "description": "Creating a basic particle physics simulation and rendering using p5.js",
+  "type": "jam",
+  "url": "https://guides.dino.icu/guides/particle-physics/",
+  "external": null,
+  "authors": [
+    {
+      "name": "sahitid",
+      "github": "sahitid"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30-45 minutes",
+  "minutes": 30,
+  "ysws": null,
+  "program": null,
+  "source": "https://jams.hackclub.com/jam/particle-physics",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fed-c4ab-74ac-9dc8-44b537ede360/0particle-physics-summary.png",
+  "cover": "https://cdn.hackclub.com/01a28fed-c4ab-74ac-9dc8-44b537ede360/0particle-physics-summary.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

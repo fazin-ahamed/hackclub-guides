@@ -1,0 +1,36 @@
+{
+  "slug": "guides/guide-meetings-readme",
+  "title": "Meeting Templates",
+  "description": "Meeting templates for Hack Club clubs, alternating workshops with free-form hacking.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/guide-meetings-readme/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Clubs"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/guide/blob/main/docs/meetings/README.md",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/guide-meetings-readme.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

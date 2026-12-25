@@ -1,0 +1,38 @@
+{
+  "slug": "guides/dialogue-tree",
+  "title": "Dialogue Tree",
+  "description": "Create your own dialogue tree system with C#!",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/dialogue-tree/",
+  "external": null,
+  "authors": [
+    {
+      "name": "JakeGerber",
+      "github": "JakeGerber"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "C#"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/dialogue_tree/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe9-90b9-7a96-9f57-aef307c7777c/0screenshot__1426_.png",
+  "cover": "https://cdn.hackclub.com/01a28fe9-90b9-7a96-9f57-aef307c7777c/0screenshot__1426_.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

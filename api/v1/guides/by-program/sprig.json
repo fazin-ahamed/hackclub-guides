@@ -1,0 +1,305 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 6,
+  "guides": [
+    {
+      "slug": "guides/sprig-how-to-grow-a-sprig",
+      "title": "How to Grow a Sprig",
+      "description": "Explore the PCB, RP2040, enclosure and JavaScript-based firmware behind the Sprig handheld game console.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/sprig-how-to-grow-a-sprig/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [
+        "raspberry pi pico",
+        "rp2040"
+      ],
+      "difficulty": "advanced",
+      "time": "4 hours",
+      "minutes": 240,
+      "ysws": "sprig",
+      "program": {
+        "slug": "sprig",
+        "name": "Sprig",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/sprig/",
+        "site": "https://sprig.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/sprig/icon.png",
+        "logo": "https://guides.dino.icu/programs/sprig/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#0a0a16"
+      },
+      "source": "https://github.com/hackclub/sprig/blob/main/docs/GROWING_A_SPRIG.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/sprig-how-to-grow-a-sprig.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/sprig-getting-started",
+      "title": "Let's make our first game in Sprig!",
+      "description": "All Sprig games take place on a grid of tiles.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/sprig-getting-started/",
+      "external": null,
+      "authors": [
+        {
+          "name": "leomcelroy",
+          "github": "leomcelroy"
+        },
+        {
+          "name": "Kognise",
+          "github": "kognise"
+        },
+        {
+          "name": "Lucas",
+          "github": "LucasHT22"
+        },
+        {
+          "name": "jeninh",
+          "github": "jeninh"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "sprig",
+      "program": {
+        "slug": "sprig",
+        "name": "Sprig",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/sprig/",
+        "site": "https://sprig.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/sprig/icon.png",
+        "logo": "https://guides.dino.icu/programs/sprig/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#0a0a16"
+      },
+      "source": "https://github.com/hackclub/sprig/blob/main/docs/GETTING_STARTED.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/sprig-getting-started.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/sprig-maze-game-mechanics",
+      "title": "Maze Game: adding gameplay mechanics",
+      "description": "Add keys and locks, traps, portals, two players and moving obstacles to a Sprig maze game.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/sprig-maze-game-mechanics/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour 30 minutes",
+      "minutes": 90,
+      "ysws": "sprig",
+      "program": {
+        "slug": "sprig",
+        "name": "Sprig",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/sprig/",
+        "site": "https://sprig.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/sprig/icon.png",
+        "logo": "https://guides.dino.icu/programs/sprig/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#0a0a16"
+      },
+      "source": "https://github.com/hackclub/sprig/blob/main/games/maze_game_starter-1.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/sprig-maze-game-mechanics.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/sprig-maze-game-characters-enemies-maps",
+      "title": "Maze Game: Characters, Enemies and Maps.",
+      "description": "Build a tile-based maze game by creating sprites and maps, adding movement, walls, goals, and level changes.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/sprig-maze-game-characters-enemies-maps/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour 30 minutes",
+      "minutes": 90,
+      "ysws": "sprig",
+      "program": {
+        "slug": "sprig",
+        "name": "Sprig",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/sprig/",
+        "site": "https://sprig.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/sprig/icon.png",
+        "logo": "https://guides.dino.icu/programs/sprig/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#0a0a16"
+      },
+      "source": "https://github.com/hackclub/sprig/blob/main/games/maze_game_starter-0.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/sprig-maze-game-characters-enemies-maps.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/sprig-sokoban-tutorial",
+      "title": "Sprig: build a Sokoban puzzle game",
+      "description": "Finish a half written box pushing puzzle game step by step in the Sprig editor.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/sprig-sokoban-tutorial/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "sprig",
+      "program": {
+        "slug": "sprig",
+        "name": "Sprig",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/sprig/",
+        "site": "https://sprig.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/sprig/icon.png",
+        "logo": "https://guides.dino.icu/programs/sprig/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#0a0a16"
+      },
+      "source": "https://github.com/hackclub/sprig/blob/main/games/getting_started-0.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/sprig-sokoban-tutorial.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/sprig-toolkit-reference",
+      "title": "The Sprig toolkit",
+      "description": "Every function for building tile games in the Sprig editor, with examples.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/sprig-toolkit-reference/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "sprig",
+      "program": {
+        "slug": "sprig",
+        "name": "Sprig",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/sprig/",
+        "site": "https://sprig.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/sprig/icon.png",
+        "logo": "https://guides.dino.icu/programs/sprig/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#0a0a16"
+      },
+      "source": "https://github.com/hackclub/sprig/blob/main/docs/docs.md",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/sprig-toolkit-reference.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

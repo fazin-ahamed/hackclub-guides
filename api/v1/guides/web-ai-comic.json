@@ -1,0 +1,42 @@
+{
+  "slug": "guides/web-ai-comic",
+  "title": "Create Your Own Comic Book with AI",
+  "description": "In this jam, we'll be using ChatGPT to generate the text of a children's comic, and use Stable Diffusion to create pictures for the comic. Both ChatGPT and Stable Diffusion are completely free. Lastly, we'll walk through deploying your comic as a website (yes, with a live URL :)) so you can share it with your friends 🌎",
+  "type": "jam",
+  "url": "https://guides.dino.icu/guides/web-ai-comic/",
+  "external": null,
+  "authors": [
+    {
+      "name": "ganning127",
+      "github": "ganning127"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "AI",
+    "Web"
+  ],
+  "languages": [
+    "ChatGPT",
+    "HTMl",
+    "CSS",
+    "StableDiffusion"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "60 minutes",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://jams.hackclub.com/jam/web-ai-comic",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a29d4e-1e5a-7070-8d54-1169f9b8d7cd/00000thumbnail__2___1_-2_70_50.webp",
+  "cover": "https://cdn.hackclub.com/01a29d4e-1e5a-7070-8d54-1169f9b8d7cd/00000thumbnail__2___1_-2_70_50.webp",
+  "slides": "https://www.figma.com/proto/vPvkTekK6hzED7fowx0aBf/ComicBookAi?type=design&node-id=1-2&t=Qgq1JvXvHyxwNwAo-0&scaling=contain&page-id=0%3A1",
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

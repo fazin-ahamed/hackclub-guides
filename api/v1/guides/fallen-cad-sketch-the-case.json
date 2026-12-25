@@ -1,0 +1,46 @@
+{
+  "slug": "guides/fallen-cad-sketch-the-case",
+  "title": "Tamagotchi CAD: Sketch the case",
+  "description": "I then experimented with the CAD a lot. I used revolve, but it did not look nice and was hard to use. I also tried multiple placements for the battery and found it was optimal if it's placed",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/fallen-cad-sketch-the-case/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware",
+    "CAD"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "15 minutes",
+  "minutes": 15,
+  "ysws": "fallen",
+  "program": {
+    "slug": "fallen",
+    "name": "Fallen",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/fallen/",
+    "site": "https://fallen.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/fallen/icon.png",
+    "logo": "https://guides.dino.icu/programs/fallen/logo.webp",
+    "art": "The icon is the program's own site icon.",
+    "color": "#E98C21"
+  },
+  "source": "https://github.com/hackclub/fallen/blob/main/platform/app/frontend/guides/tamagotchi-cad/sketch-the-case.mdx",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/fallen-cad-sketch-the-case.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,47 @@
+{
+  "slug": "guides/stardance-give-your-website-a-pulse",
+  "title": "Give Your Website a Pulse",
+  "description": "Build your own custom new tab page with the NASA API: layout, styling and interactivity, then deploy it.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/stardance-give-your-website-a-pulse/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "3 hours",
+  "minutes": 180,
+  "ysws": "stardance",
+  "program": {
+    "slug": "stardance",
+    "name": "Stardance",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/stardance/",
+    "site": "https://stardance.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/stardance/icon.png",
+    "logo": "https://guides.dino.icu/programs/stardance/logo.webp",
+    "art": "The logo and star are from Stardance's own open source site, github.com/hackclub/stardance.",
+    "color": "#120b26"
+  },
+  "source": "https://stardance.hackclub.com/missions/nasa-page/guide",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/stardance-give-your-website-a-pulse.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

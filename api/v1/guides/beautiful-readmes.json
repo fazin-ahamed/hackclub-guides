@@ -1,0 +1,38 @@
+{
+  "slug": "guides/beautiful-readmes",
+  "title": "How to make beautiful READMEs",
+  "description": "Lay out a README with images, badges and sections so people want to read it.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/beautiful-readmes/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Anicetus"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Tools"
+  ],
+  "languages": [
+    "Markdown",
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "20 minutes",
+  "minutes": 20,
+  "ysws": null,
+  "program": null,
+  "source": "https://highway.hackclub.com/guides/beautiful-readmes",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/beautiful-readmes.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

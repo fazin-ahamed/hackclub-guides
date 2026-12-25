@@ -1,0 +1,39 @@
+{
+  "slug": "guides/pyramid-discord-bot",
+  "title": "Pyramid Bot",
+  "description": "Build a Discord bot that makes pyramids!",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/pyramid-discord-bot/",
+  "external": null,
+  "authors": [
+    {
+      "name": "safinsingh",
+      "github": "safinsingh"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Bots"
+  ],
+  "languages": [
+    "TypeScript",
+    "Bash"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/pyramid_discord_bot/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/pyramid-discord-bot.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

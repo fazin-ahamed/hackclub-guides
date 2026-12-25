@@ -1,0 +1,47 @@
+{
+  "slug": "guides/braize-browser-engine-layout-paint",
+  "title": "Browser engine part 2: layout and paint",
+  "description": "Turn a styled DOM tree into layout boxes and draw them as pixels.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/braize-browser-engine-layout-paint/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "C++"
+  ],
+  "tags": [],
+  "difficulty": "advanced",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": "braize",
+  "program": {
+    "slug": "braize",
+    "name": "Braize",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/braize/",
+    "site": "https://braize.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/braize/icon.png",
+    "logo": null,
+    "art": "The icon is the favicon of the program's own site.",
+    "color": "#117a7a"
+  },
+  "source": "https://braize.hackclub.com/guides/browser-engine-layout-paint/",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/braize-browser-engine-layout-paint.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

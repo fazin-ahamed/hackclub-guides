@@ -1,0 +1,49 @@
+{
+  "slug": "guides/fallen-tamagotchi-setup",
+  "title": "Tamagotchi: Setup",
+  "description": "KiCad is the free app we'll design the circuit board in. Download the **newest stable release** from [kicad.org/download](https://www.kicad.org/download/):",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/fallen-tamagotchi-setup/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [
+    "xiao esp32-c3"
+  ],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": "fallen",
+  "program": {
+    "slug": "fallen",
+    "name": "Fallen",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/fallen/",
+    "site": "https://fallen.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/fallen/icon.png",
+    "logo": "https://guides.dino.icu/programs/fallen/logo.webp",
+    "art": "The icon is the program's own site icon.",
+    "color": "#E98C21"
+  },
+  "source": "https://github.com/hackclub/fallen/blob/main/platform/app/frontend/guides/tamagotchi/setup.mdx",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/fallen-tamagotchi-setup.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [
+    "guides/fallen-tamagotchi-draw-the-schematic"
+  ],
+  "finish": true
+}

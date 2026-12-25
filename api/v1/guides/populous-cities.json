@@ -1,0 +1,38 @@
+{
+  "slug": "guides/populous-cities",
+  "title": "Populous Cities",
+  "description": "Create a map of 50 most populous cities using React Leaflet",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/populous-cities/",
+  "external": null,
+  "authors": [
+    {
+      "name": "faisalsayed10",
+      "github": "faisalsayed10"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/populous_cities/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fee-93b5-7159-a41f-179ebf8ed469/0image.png",
+  "cover": "https://cdn.hackclub.com/01a28fee-93b5-7159-a41f-179ebf8ed469/0image.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

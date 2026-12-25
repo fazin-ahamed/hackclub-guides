@@ -1,0 +1,16 @@
+{
+  "slug": "mipmap",
+  "name": "Mipmap",
+  "description": "Make a game without an engine and earn prizes down your tech tree.",
+  "status": "running",
+  "url": "https://guides.dino.icu/ysws/mipmap/",
+  "site": "https://mipmap.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/mipmap/icon.svg",
+  "logo": "https://guides.dino.icu/programs/mipmap/logo-api.webp",
+  "art": "The icon is the Mipmap gear mark from its official repo, github.com/hackclub/mipmap (frontend/src/lib/assets/favicon.svg).",
+  "color": "#b08a5e",
+  "submit": null,
+  "help": null,
+  "guideCount": 0,
+  "guideSlugs": []
+}

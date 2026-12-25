@@ -1,0 +1,47 @@
+{
+  "slug": "guides/playground-particles",
+  "title": "Desktop pet: make it burst into hearts",
+  "description": "Add a one-shot particle burst to a Godot 2D project.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/playground-particles/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "GDScript"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": "playground",
+  "program": {
+    "slug": "playground",
+    "name": "Playground",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/playground/",
+    "site": "https://playground.hackclub.com",
+    "icon": "https://playground.hackclub.com/icon.png",
+    "logo": "https://raw.githubusercontent.com/hackclub/playground/main/app/assets/images/landing/logo.png",
+    "art": "The icon and logo link to image assets in Playground's official site and repository.",
+    "color": "#338eda"
+  },
+  "source": "https://github.com/hackclub/playground/blob/main/app/assets/images/blocks/particles/guide.md",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/playground-particles.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

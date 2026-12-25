@@ -1,0 +1,50 @@
+{
+  "slug": "guides/blot-cellular-automata",
+  "title": "Elementary Cellular Automata",
+  "description": "Turn one-line rules into patterns with elementary cellular automata.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/blot-cellular-automata/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Henry Bass",
+      "github": "henrybass"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [
+    "blot"
+  ],
+  "difficulty": "intermediate",
+  "time": "20 minutes",
+  "minutes": 20,
+  "ysws": "blot",
+  "program": {
+    "slug": "blot",
+    "name": "Blot",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/blot/",
+    "site": "https://blot.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+    "logo": null,
+    "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+    "color": "#383854"
+  },
+  "source": "https://github.com/hackclub/blot/blob/main/guides/eca.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/blot-cellular-automata.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "guides/ship-docs-libraries-npm",
+  "title": "Publishing a Package to npm",
+  "description": "Set up a Node.js package, publish it to npm and release updates.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/ship-docs-libraries-npm/",
+  "external": null,
+  "authors": [
+    {
+      "name": "ObayM"
+    },
+    {
+      "name": "Eric Zilvytis"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/ship/blob/main/content/docs/libraries/npm.mdx",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/ship-docs-libraries-npm.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

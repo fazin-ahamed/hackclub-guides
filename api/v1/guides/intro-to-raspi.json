@@ -1,0 +1,38 @@
+{
+  "slug": "guides/intro-to-raspi",
+  "title": "Intro to Raspberry Pi: meet it and set it up",
+  "description": "What a Raspberry Pi is, which model to pick, and how to install Raspberry Pi OS and boot it for the first time.",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/intro-to-raspi/",
+  "external": null,
+  "authors": [
+    {
+      "name": "1061999",
+      "github": "1061999"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [
+    "raspberry pi"
+  ],
+  "difficulty": "beginner",
+  "time": "1.5 hours",
+  "minutes": 90,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/intro_to_raspi/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/intro-to-raspi.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

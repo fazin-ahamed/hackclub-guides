@@ -1,0 +1,46 @@
+{
+  "slug": "guides/some-assembly-required-uppercaser",
+  "title": "Some Assembly Required 4: Build an Uppercaser",
+  "description": "Write a complete x86-64 assembly program that turns text into upper case.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/some-assembly-required-uppercaser/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Jessica Card"
+    },
+    {
+      "name": "Javier Zaleta Martínez"
+    },
+    {
+      "name": "Belle"
+    },
+    {
+      "name": "Hack Club contributors"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "Assembly"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/some-assembly-required/blob/main/guide/writing-code/uppercaser.md",
+  "license": "CC BY-SA 4.0, code MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/some-assembly-required-uppercaser.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

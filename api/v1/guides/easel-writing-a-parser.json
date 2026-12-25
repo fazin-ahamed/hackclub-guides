@@ -1,0 +1,37 @@
+{
+  "slug": "guides/easel-writing-a-parser",
+  "title": "Easel: write a parser",
+  "description": "Turn tokens into a syntax tree.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/easel-writing-a-parser/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": null,
+  "program": null,
+  "source": "https://easel.hackclub.com/orpheus-writes-parser",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/easel-writing-a-parser.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

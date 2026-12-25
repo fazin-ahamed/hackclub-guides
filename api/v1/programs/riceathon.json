@@ -1,0 +1,20 @@
+{
+  "slug": "riceathon",
+  "name": "Riceathon",
+  "description": "Customize a Linux desktop and learn to share your dotfiles.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/riceathon/",
+  "site": "https://riceathon.hackclub.com",
+  "icon": "https://riceathon.hackclub.com/favicon.ico",
+  "logo": null,
+  "art": "The icon is Riceathon's official site favicon; program details are from its site and repository.",
+  "color": "#338eda",
+  "submit": null,
+  "help": null,
+  "guideCount": 3,
+  "guideSlugs": [
+    "guides/riceathon-part-1-en-us",
+    "guides/riceathon-part-2-en-us",
+    "guides/riceathon-part-3-en-us"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "guides/explorables-build-your-first-explorable",
+  "title": "Build your first explorable!",
+  "description": "A beginner tutorial: build a small explorable about pizza with HTML, CSS and JavaScript, then make one about anything you like.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/explorables-build-your-first-explorable/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour 30 minutes",
+  "minutes": 90,
+  "ysws": "explorables",
+  "program": {
+    "slug": "explorables",
+    "name": "Explorables Challenge",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/explorables/",
+    "site": "https://explorables.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/explorables/icon.png",
+    "logo": "https://guides.dino.icu/programs/explorables/logo.webp",
+    "art": "The icon is the program's own site icon.",
+    "color": "#1f1976"
+  },
+  "source": "https://explorables.hackclub.com/tutorial",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/explorables-build-your-first-explorable.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

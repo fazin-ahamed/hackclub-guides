@@ -1,0 +1,49 @@
+{
+  "slug": "guides/fallen-tamagotchi-design-the-board",
+  "title": "Tamagotchi: Design the board",
+  "description": "A **PCB** (printed circuit board) is the physical version of your schematic. Copper lines called **traces** connect the parts.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/fallen-tamagotchi-design-the-board/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [
+    "xiao esp32-c3"
+  ],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "fallen",
+  "program": {
+    "slug": "fallen",
+    "name": "Fallen",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/fallen/",
+    "site": "https://fallen.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/fallen/icon.png",
+    "logo": "https://guides.dino.icu/programs/fallen/logo.webp",
+    "art": "The icon is the program's own site icon.",
+    "color": "#E98C21"
+  },
+  "source": "https://github.com/hackclub/fallen/blob/main/platform/app/frontend/guides/tamagotchi/pcb.mdx",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/fallen-tamagotchi-design-the-board.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [
+    "guides/fallen-tamagotchi-customize-your-board"
+  ],
+  "finish": true
+}

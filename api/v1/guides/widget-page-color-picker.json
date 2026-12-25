@@ -1,0 +1,40 @@
+{
+  "slug": "guides/widget-page-color-picker",
+  "title": "Page Color Picker (advanced guide)",
+  "description": "Build a Chrome extension that picks a color from the current page and copies its hex value.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/widget-page-color-picker/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "advanced",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/widget/blob/main/docs/guides/page-color-picker.md",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/widget-page-color-picker.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

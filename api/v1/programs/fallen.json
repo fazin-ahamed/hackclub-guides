@@ -1,0 +1,32 @@
+{
+  "slug": "fallen",
+  "name": "Fallen",
+  "description": "Build a hardware project for free and present it in Shenzhen. It ended on 14 December 2026.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/fallen/",
+  "site": "https://fallen.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/fallen/icon.png",
+  "logo": "https://guides.dino.icu/programs/fallen/logo.webp",
+  "art": "The icon is the program's own site icon.",
+  "color": "#E98C21",
+  "submit": null,
+  "help": null,
+  "guideCount": 15,
+  "guideSlugs": [
+    "guides/fallen-cad-build-the-shell",
+    "guides/fallen-cad-cut-the-holes",
+    "guides/fallen-cad-sketch-the-case",
+    "guides/fallen-cad-tips",
+    "guides/fallen-firmware-draw-it-and-run-it",
+    "guides/fallen-firmware-make-it-react",
+    "guides/fallen-firmware-match-the-pins-to-your-schematic",
+    "guides/fallen-firmware-set-up-the-arduino-ide",
+    "guides/fallen-firmware-set-up-the-pet",
+    "guides/fallen-tamagotchi-customize-your-board",
+    "guides/fallen-tamagotchi-design-the-board",
+    "guides/fallen-tamagotchi-draw-the-schematic",
+    "guides/fallen-tamagotchi-how-to-make-your-own-tamagotchi-pet",
+    "guides/fallen-tamagotchi-setup",
+    "guides/fallen-tamagotchi-tutorial"
+  ]
+}

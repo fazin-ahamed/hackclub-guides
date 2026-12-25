@@ -1,0 +1,39 @@
+{
+  "slug": "guides/geometric-pattern",
+  "title": "Geometric Pattern",
+  "description": "Generate geometric patterns using p5.js",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/geometric-pattern/",
+  "external": null,
+  "authors": [
+    {
+      "name": "jkwok91",
+      "github": "jkwok91"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/geometric_pattern/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28feb-278e-7f07-a680-0a17bd02cad5/1sample1.png",
+  "cover": "https://cdn.hackclub.com/01a28feb-278e-7f07-a680-0a17bd02cad5/1sample1.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

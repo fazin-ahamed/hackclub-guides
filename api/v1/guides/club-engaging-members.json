@@ -1,0 +1,35 @@
+{
+  "slug": "guides/club-engaging-members",
+  "title": "Keeping Members Engaged",
+  "description": "Icebreakers, games and habits that keep club members coming back.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/club-engaging-members/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Eureka Soriano"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Clubs"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "5 minutes",
+  "minutes": 5,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/hackclub/blob/main/clubs/guides/engaging-members.md",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/club-engaging-members.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

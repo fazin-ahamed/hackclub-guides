@@ -1,0 +1,21 @@
+{
+  "slug": "tty",
+  "name": "TTY",
+  "description": "Ship terminal apps and earn prizes in Hack Club's terminal app program.",
+  "status": "running",
+  "url": "https://guides.dino.icu/ysws/tty/",
+  "site": "https://tty.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/tty/icon.png",
+  "logo": "https://guides.dino.icu/programs/tty/logo.webp",
+  "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+  "color": "#ec3750",
+  "submit": null,
+  "help": null,
+  "guideCount": 4,
+  "guideSlugs": [
+    "guides/tty-bubbletea",
+    "guides/tty-ideas",
+    "guides/tty-kovid",
+    "guides/tty-opentui"
+  ]
+}

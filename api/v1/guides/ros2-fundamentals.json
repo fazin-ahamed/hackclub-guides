@@ -1,0 +1,55 @@
+{
+  "slug": "guides/ros2-fundamentals",
+  "title": "ROS 2 fundamentals",
+  "description": "Learn the ROS 2 environment, nodes, topics, message types, and Python nodes.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/ros2-fundamentals/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Logan Peterson"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Waypoint",
+      "for": "the original ROS 2 guide",
+      "url": "https://github.com/hackclub/waypoint"
+    }
+  ],
+  "topics": [
+    "Hardware",
+    "Terminal"
+  ],
+  "languages": [
+    "Bash",
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "waypoint",
+  "program": {
+    "slug": "waypoint",
+    "name": "Waypoint",
+    "status": "upcoming",
+    "url": "https://guides.dino.icu/ysws/waypoint/",
+    "site": "https://waypoint.hackclub.com",
+    "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+    "logo": null,
+    "art": "Waypoint's star icon from its official site.",
+    "color": "#a633d6"
+  },
+  "source": "https://github.com/hackclub/waypoint/blob/main/website/src/content/docs/guides/ros2-package-guide/fundamentals.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/ros2-fundamentals.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

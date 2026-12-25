@@ -1,0 +1,41 @@
+{
+  "slug": "guides/ship-docs-browser-extensions-firefox",
+  "title": "Publishing a Firefox Add-on",
+  "description": "Package a Firefox extension, get it signed by Mozilla and listed on AMO.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/ship-docs-browser-extensions-firefox/",
+  "external": null,
+  "authors": [
+    {
+      "name": "KuzuiYaridomi"
+    },
+    {
+      "name": "Eric Zilvytis"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web",
+    "Software"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/ship/blob/main/content/docs/browser-extensions/firefox.mdx",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/ship-docs-browser-extensions-firefox.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

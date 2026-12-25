@@ -1,0 +1,38 @@
+{
+  "slug": "guides/nextjs-dashboard",
+  "title": "Dashboard with Next.js",
+  "description": "News/weather personal dashboard built with React & Next.js",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/nextjs-dashboard/",
+  "external": null,
+  "authors": [
+    {
+      "name": "lachlanjc",
+      "github": "lachlanjc"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1.5-2 hours",
+  "minutes": 90,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/nextjs_dashboard/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/nextjs-dashboard.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

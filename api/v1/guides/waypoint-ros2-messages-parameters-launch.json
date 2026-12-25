@@ -1,0 +1,48 @@
+{
+  "slug": "guides/waypoint-ros2-messages-parameters-launch",
+  "title": "Understand Messages, Parameters, and Launch Files",
+  "description": "Read ROS 2 message fields, configure node parameters with YAML, and start nodes with launch files.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/waypoint-ros2-messages-parameters-launch/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [
+    "Bash",
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "waypoint",
+  "program": {
+    "slug": "waypoint",
+    "name": "Waypoint",
+    "status": "upcoming",
+    "url": "https://guides.dino.icu/ysws/waypoint/",
+    "site": "https://waypoint.hackclub.com",
+    "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+    "logo": null,
+    "art": "Waypoint's star icon from its official site.",
+    "color": "#a633d6"
+  },
+  "source": "https://github.com/hackclub/waypoint/blob/main/website/src/content/docs/guides/ros2-package-guide/messages-and-launch.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/waypoint-ros2-messages-parameters-launch.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "guides/3d-models-with-zdog",
+  "title": "Animated 3D Models",
+  "description": "Make animated 3D models using a simple JavaScript library",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/3d-models-with-zdog/",
+  "external": null,
+  "authors": [
+    {
+      "name": "wollygfx",
+      "github": "wollygfx"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/3d_models_with_zdog/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe5-47ee-77d4-8069-ab364d2dd046/3d-models-with-zdog.webp",
+  "cover": "https://cdn.hackclub.com/01a28fe5-47ee-77d4-8069-ab364d2dd046/3d-models-with-zdog.webp",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "guides/club-fundraising",
+  "title": "Raising Money for Your Club",
+  "description": "Raise seed money through donations, swag and restaurant fundraisers.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/club-fundraising/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Megan Cui"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Clubs"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "6 minutes",
+  "minutes": 6,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/hackclub/blob/main/clubs/guides/fundraising.md",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/club-fundraising.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

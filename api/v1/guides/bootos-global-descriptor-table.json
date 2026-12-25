@@ -1,0 +1,37 @@
+{
+  "slug": "guides/bootos-global-descriptor-table",
+  "title": "Write a Global Descriptor Table",
+  "description": "Build an x86 GDT entry by entry and understand what each bit does.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/bootos-global-descriptor-table/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Ingo Wolf"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "Assembly"
+  ],
+  "tags": [],
+  "difficulty": "advanced",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/Choccy-vr/Boot-Web/blob/main/content/guides/notes/globalDescriptionTable.mdx",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/bootos-global-descriptor-table.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

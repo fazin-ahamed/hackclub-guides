@@ -1,0 +1,47 @@
+{
+  "slug": "guides/waypoint-ros2-message-types",
+  "title": "ROS 2 Message Types for a Robot",
+  "description": "Understand common ROS 2 message fields and populate them from Python.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/waypoint-ros2-message-types/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": "waypoint",
+  "program": {
+    "slug": "waypoint",
+    "name": "Waypoint",
+    "status": "upcoming",
+    "url": "https://guides.dino.icu/ysws/waypoint/",
+    "site": "https://waypoint.hackclub.com",
+    "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+    "logo": null,
+    "art": "Waypoint's star icon from its official site.",
+    "color": "#a633d6"
+  },
+  "source": "https://github.com/hackclub/waypoint/blob/main/website/src/content/docs/reference/ros2-message-types.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/waypoint-ros2-message-types.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

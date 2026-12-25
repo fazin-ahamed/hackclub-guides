@@ -1,0 +1,190 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 4,
+  "guides": [
+    {
+      "slug": "guides/macondo-personal-website",
+      "title": "Build your first personal website",
+      "description": "Write a personal page with HTML, style it with Tailwind and describe it in a README.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/macondo-personal-website/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Echo"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Web"
+      ],
+      "languages": [
+        "HTML",
+        "Tailwind CSS"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "macondo",
+      "program": {
+        "slug": "macondo",
+        "name": "Macondo",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/macondo/",
+        "site": "https://macondo.hackclub.com",
+        "icon": null,
+        "logo": "https://guides.dino.icu/programs/macondo/logo.webp",
+        "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events).",
+        "color": "#3a5a40"
+      },
+      "source": "https://macondo.hackclub.com/docs/personal-website",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/macondo-personal-website.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/get-your-own-domain",
+      "title": "Get your own domain",
+      "description": "Claim a free hackclub subdomain for your project by opening one pull request to the hackclub/dns repo. No prior GitHub experience needed.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/get-your-own-domain/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Macondo"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Web"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "macondo",
+      "program": {
+        "slug": "macondo",
+        "name": "Macondo",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/macondo/",
+        "site": "https://macondo.hackclub.com",
+        "icon": null,
+        "logo": "https://guides.dino.icu/programs/macondo/logo.webp",
+        "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events).",
+        "color": "#3a5a40"
+      },
+      "source": "https://macondo.hackclub.com/docs/pull-request-guide",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/get-your-own-domain.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/learn-how-to-use-an-api",
+      "title": "Learn how to use an API",
+      "description": "Build a custom new-tab homepage that pulls NASA's photo of the day, a live clock, and your local weather, using plain HTML, CSS, and JavaScript to call REST APIs. By Nico from Resolution Coding.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/learn-how-to-use-an-api/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Macondo"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Web"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1-1.5 hours",
+      "minutes": 60,
+      "ysws": "macondo",
+      "program": {
+        "slug": "macondo",
+        "name": "Macondo",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/macondo/",
+        "site": "https://macondo.hackclub.com",
+        "icon": null,
+        "logo": "https://guides.dino.icu/programs/macondo/logo.webp",
+        "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events).",
+        "color": "#3a5a40"
+      },
+      "source": "https://macondo.hackclub.com/docs/api-homepage",
+      "license": null,
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/learn-how-to-use-an-api.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/software-setup",
+      "title": "Software setup",
+      "description": "Get your computer ready to build, install GitHub Desktop, VS Code, and connect Hackatime, all from scratch.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/software-setup/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Macondo"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "macondo",
+      "program": {
+        "slug": "macondo",
+        "name": "Macondo",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/macondo/",
+        "site": "https://macondo.hackclub.com",
+        "icon": null,
+        "logo": "https://guides.dino.icu/programs/macondo/logo.webp",
+        "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events).",
+        "color": "#3a5a40"
+      },
+      "source": "https://macondo.hackclub.com/docs/environment",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/software-setup.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    }
+  ]
+}

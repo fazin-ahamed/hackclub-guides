@@ -1,0 +1,39 @@
+{
+  "slug": "guides/muse",
+  "title": "Jamming with Muse",
+  "description": "Compose music with code",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/muse/",
+  "external": null,
+  "authors": [
+    {
+      "name": "leomcelroy",
+      "github": "leomcelroy"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "Muse",
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/muse/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fec-e057-79b0-b4f7-6f15a09f6b9c/0demo.png",
+  "cover": "https://cdn.hackclub.com/01a28fec-e057-79b0-b4f7-6f15a09f6b9c/0demo.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

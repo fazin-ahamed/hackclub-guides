@@ -1,0 +1,49 @@
+{
+  "slug": "guides/tty-ideas",
+  "title": "Terminal App Ideas",
+  "description": "A reference list of 30 terminal app project prompts, from a few hours to a bigger build.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/tty-ideas/",
+  "external": null,
+  "authors": [
+    {
+      "name": "cloudglides",
+      "github": "cloudglides"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Terminal"
+  ],
+  "languages": [],
+  "tags": [
+    "Project ideas",
+    "Reference"
+  ],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": "tty",
+  "program": {
+    "slug": "tty",
+    "name": "TTY",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/tty/",
+    "site": "https://tty.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/tty/icon.png",
+    "logo": "https://guides.dino.icu/programs/tty/logo.webp",
+    "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+    "color": "#ec3750"
+  },
+  "source": "https://github.com/hackclub/tty/blob/main/guides/ideas.mdx",
+  "license": "MIT",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/tty-ideas.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

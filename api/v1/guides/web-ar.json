@@ -1,0 +1,38 @@
+{
+  "slug": "guides/web-ar",
+  "title": "Mastering the Matrix: Crafting Your Own Web-based AR App",
+  "description": "This guide shows how to build a web AR scene with A-Frame and AR.js that places 3D models on markers, and how to add several models to one scene.",
+  "type": "jam",
+  "url": "https://guides.dino.icu/guides/web-ar/",
+  "external": null,
+  "authors": [
+    {
+      "name": "DevIos01"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "AR.js",
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "60 minutes",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://jams.hackclub.com/jam/web-ar",
+  "license": null,
+  "lastChecked": "2026-12-18",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28ff3-487d-74f6-aed0-6e3426c15852/0000thumbnail-jam__1__50.webp",
+  "cover": "https://cdn.hackclub.com/01a28ff3-487d-74f6-aed0-6e3426c15852/0000thumbnail-jam__1__50.webp",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "guides/getting-started-with-react",
+  "title": "Getting Started with React",
+  "description": "A collection of information about React.js",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/getting-started-with-react/",
+  "external": null,
+  "authors": [
+    {
+      "name": "itenpn",
+      "github": "itenpn"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "Bash"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/getting_started_with_react/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/getting-started-with-react.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

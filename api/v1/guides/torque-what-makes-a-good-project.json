@@ -1,0 +1,45 @@
+{
+  "slug": "guides/torque-what-makes-a-good-project",
+  "title": "What Makes a Good Project?",
+  "description": "Choose a specific hardware project idea and design it to be useful, distinctive, and buildable.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/torque-what-makes-a-good-project/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": "torque",
+  "program": {
+    "slug": "torque",
+    "name": "Torque",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/torque/",
+    "site": "https://torque.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/torque/icon.png",
+    "logo": "https://guides.dino.icu/programs/torque/logo.png",
+    "art": "The icon is the program's own site icon.",
+    "color": "#535965"
+  },
+  "source": "https://torque.hackclub.com/docs/projects/what-is-a-good-project",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/torque-what-makes-a-good-project.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

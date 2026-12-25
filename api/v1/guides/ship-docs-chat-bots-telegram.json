@@ -1,0 +1,41 @@
+{
+  "slug": "guides/ship-docs-chat-bots-telegram",
+  "title": "Build and Host a Telegram Bot",
+  "description": "Register a bot with BotFather, write it in Python or JavaScript and keep it online.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/ship-docs-chat-bots-telegram/",
+  "external": null,
+  "authors": [
+    {
+      "name": "ObayM"
+    },
+    {
+      "name": "Eric Zilvytis"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Bots"
+  ],
+  "languages": [
+    "Python",
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1-2 hours",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/ship/blob/main/content/docs/chat-bots/telegram.mdx",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/ship-docs-chat-bots-telegram.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

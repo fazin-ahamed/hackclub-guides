@@ -1,0 +1,20 @@
+{
+  "slug": "folktale",
+  "name": "Folktale",
+  "description": "Learn Python, make a game and get free stickers.",
+  "status": "running",
+  "url": "https://guides.dino.icu/ysws/folktale/",
+  "site": "https://folktale.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/folktale/icon.png",
+  "logo": "https://guides.dino.icu/programs/folktale/logo.webp",
+  "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+  "color": "#2b1e3f",
+  "submit": null,
+  "help": null,
+  "guideCount": 3,
+  "guideSlugs": [
+    "guides/folktale-coding-in-python-basics",
+    "guides/folktale-setting-up-spaces-and-python",
+    "guides/making-a-text-adventure-game"
+  ]
+}

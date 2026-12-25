@@ -1,0 +1,74 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 3,
+  "programs": [
+    {
+      "slug": "jus-study",
+      "name": "Jus'STUDY",
+      "description": "Build projects that help you and others study.",
+      "status": "upcoming",
+      "url": "https://guides.dino.icu/ysws/jus-study/",
+      "site": "https://jus-study.hackclub.com/",
+      "icon": "https://raw.githubusercontent.com/hackclub/YSWS-jus-study/master/client/public/favicon-32x32.png",
+      "logo": "https://raw.githubusercontent.com/hackclub/YSWS-jus-study/master/client/public/logo.webp",
+      "art": "The icon and logo link to assets in Jus'STUDY's official repository.",
+      "color": "#a633d6",
+      "submit": null,
+      "help": null,
+      "guideCount": 1,
+      "guideSlugs": [
+        "guides/jus-study-stationery-organiser"
+      ]
+    },
+    {
+      "slug": "trek",
+      "name": "Trek",
+      "description": "Design and build a hardware project for land, water or air.",
+      "status": "upcoming",
+      "url": "https://guides.dino.icu/ysws/trek/",
+      "site": "https://ysws-sigma.vercel.app/",
+      "icon": "https://raw.githubusercontent.com/hackclub/trek-ysws/main/images/logo.png",
+      "logo": "https://raw.githubusercontent.com/hackclub/trek-ysws/main/images/logo.png",
+      "art": "The icon and logo link to Trek's image asset in its official repository.",
+      "color": "#338eda",
+      "submit": null,
+      "help": null,
+      "guideCount": 1,
+      "guideSlugs": [
+        "guides/trek-journaling"
+      ]
+    },
+    {
+      "slug": "waypoint",
+      "name": "Waypoint",
+      "description": "Learn ROS 2 and design a custom robot.",
+      "status": "upcoming",
+      "url": "https://guides.dino.icu/ysws/waypoint/",
+      "site": "https://waypoint.hackclub.com",
+      "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+      "logo": null,
+      "art": "Waypoint's star icon from its official site.",
+      "color": "#a633d6",
+      "submit": null,
+      "help": null,
+      "guideCount": 14,
+      "guideSlugs": [
+        "guides/ros2-fundamentals",
+        "guides/ros2-workspace-setup",
+        "guides/ubuntu-setup-for-ros",
+        "guides/waypoint-add-teleop-and-autonomy",
+        "guides/waypoint-build-movement-nodes",
+        "guides/waypoint-designing-your-pcb",
+        "guides/waypoint-event-based-keyboard-teleop",
+        "guides/waypoint-gyro-bias-calibration",
+        "guides/waypoint-import-kicad-libraries",
+        "guides/waypoint-polish-ros2-package",
+        "guides/waypoint-publish-imu-data",
+        "guides/waypoint-ros2-message-types",
+        "guides/waypoint-ros2-messages-parameters-launch",
+        "guides/waypoint-ros2-robot-bringup"
+      ]
+    }
+  ]
+}

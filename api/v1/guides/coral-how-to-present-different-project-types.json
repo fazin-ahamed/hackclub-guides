@@ -1,0 +1,45 @@
+{
+  "slug": "guides/coral-how-to-present-different-project-types",
+  "title": "How to present different project types",
+  "description": "Choose clear demo materials for a website, game, app, command-line tool, hardware project, or creative work.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/coral-how-to-present-different-project-types/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Tools"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": "coral",
+  "program": {
+    "slug": "coral",
+    "name": "Coral",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/coral/",
+    "site": "https://coral.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/coral/icon.png",
+    "logo": "https://guides.dino.icu/programs/coral/logo.webp",
+    "art": "The icon is the program's own site icon.",
+    "color": "#F9F1E6"
+  },
+  "source": "https://coral.hackclub.com/docs/shipping/how-to-present-different-project-types",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/coral-how-to-present-different-project-types.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

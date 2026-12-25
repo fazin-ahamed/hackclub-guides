@@ -1,0 +1,35 @@
+{
+  "slug": "guides/nest-systemd",
+  "title": "Keeping Apps Running with systemd",
+  "description": "Run a project around the clock on a Linux server as a systemd service.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/nest-systemd/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Terminal"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "20 minutes",
+  "minutes": 20,
+  "ysws": null,
+  "program": null,
+  "source": "https://guides.hackclub.app/index.php/Systemd",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/nest-systemd.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "guides/docker-basics",
+  "title": "Docker Basics",
+  "description": "What containers are and how to run one with Docker Compose or docker run.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/docker-basics/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web",
+    "Terminal"
+  ],
+  "languages": [
+    "YAML"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "15 minutes",
+  "minutes": 15,
+  "ysws": null,
+  "program": null,
+  "source": "https://dockerize.hackclub.com/guide/docker-basics",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/docker-basics.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

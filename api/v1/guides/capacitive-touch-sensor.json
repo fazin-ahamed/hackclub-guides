@@ -1,0 +1,46 @@
+{
+  "slug": "guides/capacitive-touch-sensor",
+  "title": "Add a capacitive touch button to your PCB",
+  "description": "Use a copper pad and a touch chip to sense a finger.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/capacitive-touch-sensor/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "PCB",
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "10 minutes",
+  "minutes": 10,
+  "ysws": "onboard",
+  "program": {
+    "slug": "onboard",
+    "name": "OnBoard",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/onboard/",
+    "site": "https://hackclub.com/onboard",
+    "icon": "https://guides.dino.icu/programs/onboard/icon.png",
+    "logo": null,
+    "art": "The icon is from Hack Club's YSWS catalog, github.com/hackclub/YSWS-Catalog.",
+    "color": "#52131c"
+  },
+  "source": "https://github.com/hackclub/OnBoard/blob/main/examples/ingredients/capacitive_touch.md",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/capacitive-touch-sensor.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

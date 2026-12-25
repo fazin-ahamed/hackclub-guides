@@ -1,0 +1,40 @@
+{
+  "slug": "guides/temperature-monitor",
+  "title": "Temperature Monitor",
+  "description": "Build a temperature monitor with Arduino",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/temperature-monitor/",
+  "external": null,
+  "authors": [
+    {
+      "name": "AthulBless",
+      "github": "AthulBless"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [
+    "C++"
+  ],
+  "tags": [
+    "arduino uno"
+  ],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/temperature_monitor/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/temperature-monitor.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

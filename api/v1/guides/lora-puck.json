@@ -1,0 +1,50 @@
+{
+  "slug": "guides/lora-puck",
+  "title": "LoRa Puck",
+  "description": "Learn how basic RF boards work, and make your own",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/lora-puck/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Aarav J",
+      "github": "aaravjhamb"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "PCB",
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [
+    "rp2040",
+    "lora"
+  ],
+  "difficulty": "advanced",
+  "time": "6-8 hours",
+  "minutes": 360,
+  "ysws": "forge",
+  "program": {
+    "slug": "forge",
+    "name": "Forge",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/forge/",
+    "site": "https://forge.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/forge/icon.png",
+    "logo": "https://guides.dino.icu/programs/forge/logo.webp",
+    "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+    "color": "#f6efe6"
+  },
+  "source": "https://github.com/hackclub/forge/blob/main/guides/lora/guide.md",
+  "license": "none",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/lora-puck.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,50 @@
+{
+  "slug": "guides/go-taskfile",
+  "title": "Automate Go tasks with Task",
+  "description": "Use Taskfile to repeat common commands in a Go project.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/go-taskfile/",
+  "external": null,
+  "authors": [
+    {
+      "name": "BananaJeans",
+      "github": "BananaJeanss"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "Go",
+    "YAML",
+    "Bash"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": "go-ship",
+  "program": {
+    "slug": "go-ship",
+    "name": "Go Ship!",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/go-ship/",
+    "site": "https://goship.hackclub.com",
+    "icon": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/favicon.ico",
+    "logo": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/GoShip.webp",
+    "art": "Icon and logo from the Go Ship repository, github.com/hackclub/go-ship (MIT).",
+    "color": "#00ADD8"
+  },
+  "source": "https://github.com/hackclub/go-ship/blob/main/public/guides/taskfile.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/go-taskfile.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

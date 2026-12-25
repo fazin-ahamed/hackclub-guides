@@ -1,0 +1,38 @@
+{
+  "slug": "guides/fetch-a-hack-clubber",
+  "title": "Fetch a Hack Clubber",
+  "description": "Learn data-fetching with Next.js and meet someone new!",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/fetch-a-hack-clubber/",
+  "external": null,
+  "authors": [
+    {
+      "name": "sampoder",
+      "github": "sampoder"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/fetch_a_hack_clubber/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fea-7a1a-7cc2-8597-b14166074bc7/ezgif-7-3455d319b9c1.gif",
+  "cover": "https://cdn.hackclub.com/01a28fea-7a1a-7cc2-8597-b14166074bc7/ezgif-7-3455d319b9c1.gif",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

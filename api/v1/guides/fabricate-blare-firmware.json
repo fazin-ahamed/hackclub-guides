@@ -1,0 +1,50 @@
+{
+  "slug": "guides/fabricate-blare-firmware",
+  "title": "Set up an ST7789 TFT display",
+  "description": "Initialize an ST7789 TFT display with an ESP32-C3 in the Arduino IDE, then draw text and shapes on its screen.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/fabricate-blare-firmware/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [
+    "C++"
+  ],
+  "tags": [
+    "xiao esp32-c3",
+    "arduino"
+  ],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "fabricate",
+  "program": {
+    "slug": "fabricate",
+    "name": "Fabricate",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/fabricate/",
+    "site": "https://fabricate.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/fabricate/icon.png",
+    "logo": "https://guides.dino.icu/programs/fabricate/logo.webp",
+    "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events). The icon is the program's own site icon.",
+    "color": "#1f2d3d"
+  },
+  "source": "https://fabricate.hackclub.com/docs/blare/firmware.md",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/fabricate-blare-firmware.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

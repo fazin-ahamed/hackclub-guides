@@ -1,0 +1,54 @@
+{
+  "slug": "guides/pi-hole",
+  "title": "Block ads on your network with Pi-hole",
+  "description": "Pi-hole is a Linux network-level advertisement and Internet tracker blocking application which acts as a DNS sinkhole and optionally a DHCP server, intended for use on a private network.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/pi-hole/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Ad-archer",
+      "github": "AD-Archer"
+    }
+  ],
+  "credits": [
+    {
+      "name": "CloudFALL",
+      "for": "the program it was first written for (ended)",
+      "url": "https://github.com/hackclub/stern-docs"
+    }
+  ],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "Bash"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": "cloudfall",
+  "program": {
+    "slug": "cloudfall",
+    "name": "CloudFALL",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/cloudfall/",
+    "site": "https://cloudfall.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/cloudfall/icon.png",
+    "logo": "https://guides.dino.icu/programs/cloudfall/logo.webp",
+    "art": "The icon is the program's own site icon.",
+    "color": "#ec3750"
+  },
+  "source": "https://github.com/hackclub/stern-docs/blob/main/content/cloudfall/guides/pi-hole.md",
+  "license": "none",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/pi-hole.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

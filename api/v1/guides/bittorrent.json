@@ -1,0 +1,42 @@
+{
+  "slug": "guides/bittorrent",
+  "title": "How the BitTorrent Protocol Works",
+  "description": "BitTorrent is a communication protocol for peer-to-peer file sharing (P2P), which enables users to distribute data and electronic files over the Internet in a decentralized manner.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/bittorrent/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Ad-archer",
+      "github": "AD-Archer"
+    }
+  ],
+  "credits": [
+    {
+      "name": "CloudFALL",
+      "for": "the program it was first written for (ended)",
+      "url": "https://github.com/hackclub/stern-docs"
+    }
+  ],
+  "topics": [
+    "Tools"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "20 minutes",
+  "minutes": 20,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/stern-docs/blob/main/content/cloudfall/guides/bittorrent.md",
+  "license": "none",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/bittorrent.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

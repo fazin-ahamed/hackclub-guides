@@ -1,0 +1,40 @@
+{
+  "slug": "guides/artificial-intelligence",
+  "title": "Create Your Own Smart AI Voice Companion",
+  "description": "Let's build our own AI companion! My companion is going to be Orpheus (you might have heard of her ;) but by the end of this jam, you'll have your own AI best friend.",
+  "type": "batch",
+  "url": "https://guides.dino.icu/guides/artificial-intelligence/",
+  "external": null,
+  "authors": [
+    {
+      "name": "sahitid",
+      "github": "sahitid"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "AI"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "4 hours",
+  "minutes": 240,
+  "ysws": null,
+  "program": null,
+  "source": "https://jams.hackclub.com/batch/artificial-intelligence",
+  "license": null,
+  "lastChecked": "2026-12-18",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe7-dda8-7c3c-8b5b-21996a19d40e/00overall_thumbnail.webp",
+  "cover": "https://cdn.hackclub.com/01a28fe7-dda8-7c3c-8b5b-21996a19d40e/00overall_thumbnail.webp",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

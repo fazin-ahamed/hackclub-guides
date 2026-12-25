@@ -1,0 +1,556 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 11,
+  "guides": [
+    {
+      "slug": "guides/blot-10print",
+      "title": "10PRINT",
+      "description": "Recreate the classic 10PRINT maze pattern with random diagonal lines.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/blot-10print/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Henry Bass",
+          "github": "henrybass"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [
+        "blot"
+      ],
+      "difficulty": "beginner",
+      "time": "25 minutes",
+      "minutes": 25,
+      "ysws": "blot",
+      "program": {
+        "slug": "blot",
+        "name": "Blot",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/blot/",
+        "site": "https://blot.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+        "logo": null,
+        "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+        "color": "#383854"
+      },
+      "source": "https://github.com/hackclub/blot/blob/main/guides/10PRINT.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/blot-10print.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/blot-cubic-disarray",
+      "title": "Cubic Disarray",
+      "description": "Recreate Georg Nees' grid of squares that falls into disorder.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/blot-cubic-disarray/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Henry Bass",
+          "github": "henrybass"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [
+        "blot"
+      ],
+      "difficulty": "beginner",
+      "time": "20 minutes",
+      "minutes": 20,
+      "ysws": "blot",
+      "program": {
+        "slug": "blot",
+        "name": "Blot",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/blot/",
+        "site": "https://blot.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+        "logo": null,
+        "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+        "color": "#383854"
+      },
+      "source": "https://github.com/hackclub/blot/blob/main/guides/cubic_disarray.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/blot-cubic-disarray.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/blot-triangle-mesh",
+      "title": "Draw a triangle mesh",
+      "description": "Build a jittered grid of points and connect it into triangles.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/blot-triangle-mesh/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Henry Bass",
+          "github": "henrybass"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [
+        "blot"
+      ],
+      "difficulty": "beginner",
+      "time": "20 minutes",
+      "minutes": 20,
+      "ysws": "blot",
+      "program": {
+        "slug": "blot",
+        "name": "Blot",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/blot/",
+        "site": "https://blot.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+        "logo": null,
+        "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+        "color": "#383854"
+      },
+      "source": "https://github.com/hackclub/blot/blob/main/guides/mesh.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/blot-triangle-mesh.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/blot-cellular-automata",
+      "title": "Elementary Cellular Automata",
+      "description": "Turn one-line rules into patterns with elementary cellular automata.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/blot-cellular-automata/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Henry Bass",
+          "github": "henrybass"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [
+        "blot"
+      ],
+      "difficulty": "intermediate",
+      "time": "20 minutes",
+      "minutes": 20,
+      "ysws": "blot",
+      "program": {
+        "slug": "blot",
+        "name": "Blot",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/blot/",
+        "site": "https://blot.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+        "logo": null,
+        "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+        "color": "#383854"
+      },
+      "source": "https://github.com/hackclub/blot/blob/main/guides/eca.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/blot-cellular-automata.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/blot-draw-a-leaf",
+      "title": "How to draw a leaf with Blot",
+      "description": "Draw a leaf with veins in the Blot editor using curves and the drawing toolkit.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/blot-draw-a-leaf/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Leo McElroy",
+          "github": "leomcelroy"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [
+        "blot"
+      ],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "blot",
+      "program": {
+        "slug": "blot",
+        "name": "Blot",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/blot/",
+        "site": "https://blot.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+        "logo": null,
+        "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+        "color": "#383854"
+      },
+      "source": "https://github.com/hackclub/blot/blob/main/guides/leaf.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/blot-draw-a-leaf.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/blot-roots",
+      "title": "How to draw roots with Blot",
+      "description": "Grow a branching root drawing step by step.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/blot-roots/",
+      "external": null,
+      "authors": [
+        {
+          "name": "profsucrose",
+          "github": "profsucrose"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [
+        "blot"
+      ],
+      "difficulty": "intermediate",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": "blot",
+      "program": {
+        "slug": "blot",
+        "name": "Blot",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/blot/",
+        "site": "https://blot.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+        "logo": null,
+        "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+        "color": "#383854"
+      },
+      "source": "https://github.com/hackclub/blot/blob/main/guides/roots.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/blot-roots.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/blot-joy-division",
+      "title": "Joy Division",
+      "description": "Draw the stacked wave lines from the Unknown Pleasures album cover.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/blot-joy-division/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Henry Bass",
+          "github": "henrybass"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [
+        "blot"
+      ],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "blot",
+      "program": {
+        "slug": "blot",
+        "name": "Blot",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/blot/",
+        "site": "https://blot.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+        "logo": null,
+        "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+        "color": "#383854"
+      },
+      "source": "https://github.com/hackclub/blot/blob/main/guides/joydivision.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/blot-joy-division.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/blot-landscape",
+      "title": "Landscape",
+      "description": "Generate a layered landscape drawing with code.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/blot-landscape/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Henry Bass",
+          "github": "henrybass"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [
+        "blot"
+      ],
+      "difficulty": "intermediate",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": "blot",
+      "program": {
+        "slug": "blot",
+        "name": "Blot",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/blot/",
+        "site": "https://blot.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+        "logo": null,
+        "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+        "color": "#383854"
+      },
+      "source": "https://github.com/hackclub/blot/blob/main/guides/landscape.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/blot-landscape.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/blot-draw-a-tree",
+      "title": "Let's draw a tree",
+      "description": "Turn abstract scribbles into a tree in the Blot editor.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/blot-draw-a-tree/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [
+        "blot"
+      ],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "blot",
+      "program": {
+        "slug": "blot",
+        "name": "Blot",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/blot/",
+        "site": "https://blot.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+        "logo": null,
+        "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+        "color": "#383854"
+      },
+      "source": "https://github.com/hackclub/blot/blob/main/guides/tree.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/blot-draw-a-tree.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/blot-raymarching",
+      "title": "Raymarching in Blot",
+      "description": "Render 3D shapes with lighting and shadows using raymarching.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/blot-raymarching/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Henry Bass",
+          "github": "henrybass"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [
+        "blot"
+      ],
+      "difficulty": "advanced",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "blot",
+      "program": {
+        "slug": "blot",
+        "name": "Blot",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/blot/",
+        "site": "https://blot.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+        "logo": null,
+        "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+        "color": "#383854"
+      },
+      "source": "https://github.com/hackclub/blot/blob/main/guides/raymarching.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/blot-raymarching.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/blot-square-disarray",
+      "title": "Square Disarray with Blot",
+      "description": "Make a generative art grid of squares that grows more chaotic, in the Blot editor.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/blot-square-disarray/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Leo McElroy",
+          "github": "leomcelroy"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [
+        "blot"
+      ],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "blot",
+      "program": {
+        "slug": "blot",
+        "name": "Blot",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/blot/",
+        "site": "https://blot.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+        "logo": null,
+        "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+        "color": "#383854"
+      },
+      "source": "https://github.com/hackclub/blot/blob/main/guides/square-disarray.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/blot-square-disarray.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

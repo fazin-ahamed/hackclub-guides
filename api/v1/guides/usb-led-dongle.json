@@ -1,0 +1,38 @@
+{
+  "slug": "guides/usb-led-dongle",
+  "title": "Design a USB LED Dongle",
+  "description": "Design a CH552 USB board in KiCad, give it a case and program it with Arduino.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/usb-led-dongle/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "PCB",
+    "Hardware"
+  ],
+  "languages": [
+    "C++"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "5 hours",
+  "minutes": 300,
+  "ysws": null,
+  "program": null,
+  "source": "https://dongle.hackclub.com/guide",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/usb-led-dongle.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

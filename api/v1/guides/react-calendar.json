@@ -1,0 +1,39 @@
+{
+  "slug": "guides/react-calendar",
+  "title": "Mini Calendar",
+  "description": "Build a simple mini calendar with ReactJS.",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/react-calendar/",
+  "external": null,
+  "authors": [
+    {
+      "name": "faisalsayed10",
+      "github": "faisalsayed10"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/react_calendar/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fef-f4f5-7eac-9e4f-87fa4387cbc8/0image.png",
+  "cover": "https://cdn.hackclub.com/01a28fef-f4f5-7eac-9e4f-87fa4387cbc8/0image.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

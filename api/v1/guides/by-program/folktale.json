@@ -1,0 +1,149 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 3,
+  "guides": [
+    {
+      "slug": "guides/folktale-coding-in-python-basics",
+      "title": "Coding in Python Basics",
+      "description": "Learn Python basics with small examples of functions, variables, conditions, and loops.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/folktale-coding-in-python-basics/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "folktale",
+      "program": {
+        "slug": "folktale",
+        "name": "Folktale",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/folktale/",
+        "site": "https://folktale.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/folktale/icon.png",
+        "logo": "https://guides.dino.icu/programs/folktale/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#2b1e3f"
+      },
+      "source": "https://folktale.hackclub.com/guide/4",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/folktale-coding-in-python-basics.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/making-a-text-adventure-game",
+      "title": "Making a Text Adventure Game",
+      "description": "Learn the Python you need, then plan and write a text adventure game in Python, one room at a time.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/making-a-text-adventure-game/",
+      "external": null,
+      "authors": [
+        {
+          "name": "breynard",
+          "github": "breynard0"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": "folktale",
+      "program": {
+        "slug": "folktale",
+        "name": "Folktale",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/folktale/",
+        "site": "https://folktale.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/folktale/icon.png",
+        "logo": "https://guides.dino.icu/programs/folktale/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#2b1e3f"
+      },
+      "source": "https://github.com/hackclub/folktale/blob/main/guide/5-gamedev.md",
+      "license": "none",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/making-a-text-adventure-game.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/folktale-setting-up-spaces-and-python",
+      "title": "Setting up Spaces and Python",
+      "description": "Create a Hack Club Spaces coding environment and set up Python in its browser-based VS Code editor.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/folktale-setting-up-spaces-and-python/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": "folktale",
+      "program": {
+        "slug": "folktale",
+        "name": "Folktale",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/folktale/",
+        "site": "https://folktale.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/folktale/icon.png",
+        "logo": "https://guides.dino.icu/programs/folktale/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#2b1e3f"
+      },
+      "source": "https://folktale.hackclub.com/guide/3",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/folktale-setting-up-spaces-and-python.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

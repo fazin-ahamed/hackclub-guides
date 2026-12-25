@@ -1,0 +1,48 @@
+{
+  "slug": "guides/hackxpansion-first-driver",
+  "title": "Writing your first driver",
+  "description": "Write a Rust driver for a hardware module and add it to the HackXpansion firmware.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/hackxpansion-first-driver/",
+  "external": null,
+  "authors": [
+    {
+      "name": "KOEGlike",
+      "github": "KOEGlike"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [
+    "Rust"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": "hackxpansion",
+  "program": {
+    "slug": "hackxpansion",
+    "name": "Hackxpansion",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/hackxpansion/",
+    "site": "https://hackxpansion.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/hackxpansion/icon.png",
+    "logo": null,
+    "art": "The icon is from the program's own site.",
+    "color": "#62a0ea"
+  },
+  "source": "https://github.com/hackclub/hackxpansion/blob/main/website/src/lib/content/docs/quickstart/first-driver.md",
+  "license": "GPL-3.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/hackxpansion-first-driver.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

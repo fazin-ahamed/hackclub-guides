@@ -1,0 +1,47 @@
+{
+  "slug": "guides/caught-slacking-with-machine-learning",
+  "title": "Find unfocused moments in timelapses with machine learning",
+  "description": "Use CLIP embeddings and scikit-learn to find the stretches of a coding timelapse where someone stopped working.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/caught-slacking-with-machine-learning/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Haggle"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "AI"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "advanced",
+  "time": "6-10 hours",
+  "minutes": 360,
+  "ysws": "haggle",
+  "program": {
+    "slug": "haggle",
+    "name": "Haggle",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/haggle/",
+    "site": "https://haggle.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/haggle/icon.png",
+    "logo": null,
+    "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events).",
+    "color": "#6b2d2d"
+  },
+  "source": "https://haggle.hackclub.com/guides/slacking-start/",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/caught-slacking-with-machine-learning.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

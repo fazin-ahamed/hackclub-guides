@@ -1,0 +1,49 @@
+{
+  "count": 11,
+  "topics": [
+    {
+      "name": "Web",
+      "guides": 172
+    },
+    {
+      "name": "Games",
+      "guides": 83
+    },
+    {
+      "name": "Hardware",
+      "guides": 144
+    },
+    {
+      "name": "Software",
+      "guides": 70
+    },
+    {
+      "name": "CAD",
+      "guides": 23
+    },
+    {
+      "name": "PCB",
+      "guides": 35
+    },
+    {
+      "name": "Bots",
+      "guides": 15
+    },
+    {
+      "name": "Terminal",
+      "guides": 34
+    },
+    {
+      "name": "AI",
+      "guides": 18
+    },
+    {
+      "name": "Clubs",
+      "guides": 31
+    },
+    {
+      "name": "Tools",
+      "guides": 51
+    }
+  ]
+}

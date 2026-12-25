@@ -1,0 +1,45 @@
+{
+  "slug": "guides/stardance-github-repository",
+  "title": "Create your GitHub repository",
+  "description": "Make a GitHub account, install Git, create a public repository and push your first commit.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/stardance-github-repository/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Tools"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "20 minutes",
+  "minutes": 20,
+  "ysws": "stardance",
+  "program": {
+    "slug": "stardance",
+    "name": "Stardance",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/stardance/",
+    "site": "https://stardance.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/stardance/icon.png",
+    "logo": "https://guides.dino.icu/programs/stardance/logo.webp",
+    "art": "The logo and star are from Stardance's own open source site, github.com/hackclub/stardance.",
+    "color": "#120b26"
+  },
+  "source": "https://stardance.hackclub.com/resources/github_repository",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/stardance-github-repository.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

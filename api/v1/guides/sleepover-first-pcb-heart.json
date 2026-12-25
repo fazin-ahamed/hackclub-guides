@@ -1,0 +1,36 @@
+{
+  "slug": "guides/sleepover-first-pcb-heart",
+  "title": "How to Build Your First PCB: A Heart of LEDs",
+  "description": "Design a heart shaped LED board with a 555 timer in KiCad, from schematic to manufacturing files.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/sleepover-first-pcb-heart/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Afia Khanom Ava"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "PCB",
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/sleepover/blob/main/public/pcb-tutorial/How%20to%20build%20your%20first%20PCB%2031ec530f0da8809b8a0acc2bc621650d.md",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/sleepover-first-pcb-heart.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

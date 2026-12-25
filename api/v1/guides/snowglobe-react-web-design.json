@@ -1,0 +1,49 @@
+{
+  "slug": "guides/snowglobe-react-web-design",
+  "title": "Make a personal site in React that looks like yours",
+  "description": "Build a React personal site with your own colors, fonts, story, motion and sound.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/snowglobe-react-web-design/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "React",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "3 to 4 hours",
+  "minutes": 180,
+  "ysws": "snowglobe",
+  "program": {
+    "slug": "snowglobe",
+    "name": "Snowglobe",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/snowglobe/",
+    "site": "https://snowglobe.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/snowglobe/icon.png",
+    "logo": "https://guides.dino.icu/programs/snowglobe/logo-api.webp",
+    "art": "The icon is the program's own site icon.",
+    "color": "#ec3750"
+  },
+  "source": "https://snowglobe.hackclub.com/react-web-design",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/snowglobe-react-web-design.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

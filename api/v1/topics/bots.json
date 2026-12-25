@@ -1,0 +1,24 @@
+{
+  "slug": "bots",
+  "name": "Bots",
+  "description": "Bots for Slack, Discord and anywhere else people chat.",
+  "url": "https://guides.dino.icu/?topic=Bots",
+  "guideCount": 15,
+  "guideSlugs": [
+    "guides/discord-bot-with-rust",
+    "guides/discord-message-bot",
+    "guides/go-slack-bot",
+    "guides/hello-bot",
+    "guides/pixl-260-slack",
+    "guides/pyramid-discord-bot",
+    "guides/selenium",
+    "guides/selenium-cookie-clicker",
+    "guides/ship-docs-chat-bots-discord",
+    "guides/ship-docs-chat-bots-slack",
+    "guides/ship-docs-chat-bots-telegram",
+    "guides/slack-pfp",
+    "guides/slack-todo-list",
+    "guides/stardance-make-a-slack-bot",
+    "guides/wikibot"
+  ]
+}

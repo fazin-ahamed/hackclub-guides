@@ -1,0 +1,48 @@
+{
+  "slug": "guides/making-a-text-adventure-game",
+  "title": "Making a Text Adventure Game",
+  "description": "Learn the Python you need, then plan and write a text adventure game in Python, one room at a time.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/making-a-text-adventure-game/",
+  "external": null,
+  "authors": [
+    {
+      "name": "breynard",
+      "github": "breynard0"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": "folktale",
+  "program": {
+    "slug": "folktale",
+    "name": "Folktale",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/folktale/",
+    "site": "https://folktale.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/folktale/icon.png",
+    "logo": "https://guides.dino.icu/programs/folktale/logo.webp",
+    "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+    "color": "#2b1e3f"
+  },
+  "source": "https://github.com/hackclub/folktale/blob/main/guide/5-gamedev.md",
+  "license": "none",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/making-a-text-adventure-game.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

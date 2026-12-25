@@ -1,0 +1,52 @@
+{
+  "slug": "guides/carnival-devlog",
+  "title": "Write a useful project devlog",
+  "description": "Keep clear notes about what changed, what you tried, and what you learned while building.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/carnival-devlog/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Hack Club",
+      "for": "Original guide and examples",
+      "url": "https://github.com/hackclub/the-carnival"
+    }
+  ],
+  "topics": [
+    "Tools"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "20 minutes",
+  "minutes": 20,
+  "ysws": "the-carnival",
+  "program": {
+    "slug": "the-carnival",
+    "name": "The Carnival",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/the-carnival/",
+    "site": "https://carnival.hackclub.com/",
+    "icon": "https://raw.githubusercontent.com/hackclub/the-carnival/main/public/favicon.png",
+    "logo": "https://raw.githubusercontent.com/hackclub/the-carnival/main/public/logo.png",
+    "art": "The icon and wordmark are from the program's website repository.",
+    "color": "#338eda"
+  },
+  "source": "https://github.com/hackclub/the-carnival/blob/main/src/app/devlog-guide/page.tsx",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/carnival-devlog.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "guides/fibonacci-sequence",
+  "title": "Fibonacci Graph Generator",
+  "description": "Build a Fibonacci Graph Generator with Python!",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/fibonacci-sequence/",
+  "external": null,
+  "authors": [
+    {
+      "name": "iamsid47",
+      "github": "iamsid47"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/fibonacci_sequence/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fea-7dbf-7fc5-9918-c715c912bd75/0fibonacci-test2.png",
+  "cover": "https://cdn.hackclub.com/01a28fea-7dbf-7fc5-9918-c715c912bd75/0fibonacci-test2.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

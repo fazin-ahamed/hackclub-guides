@@ -1,0 +1,23 @@
+{
+  "slug": "sprig",
+  "name": "Sprig",
+  "description": "Build a JavaScript game and play it on your own Sprig console.",
+  "status": "running",
+  "url": "https://guides.dino.icu/ysws/sprig/",
+  "site": "https://sprig.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/sprig/icon.png",
+  "logo": "https://guides.dino.icu/programs/sprig/logo.webp",
+  "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+  "color": "#0a0a16",
+  "submit": null,
+  "help": null,
+  "guideCount": 6,
+  "guideSlugs": [
+    "guides/sprig-getting-started",
+    "guides/sprig-how-to-grow-a-sprig",
+    "guides/sprig-maze-game-characters-enemies-maps",
+    "guides/sprig-maze-game-mechanics",
+    "guides/sprig-sokoban-tutorial",
+    "guides/sprig-toolkit-reference"
+  ]
+}

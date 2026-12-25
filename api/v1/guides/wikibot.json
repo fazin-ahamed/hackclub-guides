@@ -1,0 +1,38 @@
+{
+  "slug": "guides/wikibot",
+  "title": "WikiBot",
+  "description": "Build a WhatsApp bot with Twilio APIs, in 30 minutes 🕐",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/wikibot/",
+  "external": null,
+  "authors": [
+    {
+      "name": "jajoosam",
+      "github": "jajoosam"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Bots"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/wikibot/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/wikibot.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "guides/teachable-machine",
+  "title": "Teachable Machine",
+  "description": "Easily get started with machine learning—no coding required",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/teachable-machine/",
+  "external": null,
+  "authors": [
+    {
+      "name": "MatthewStanciu",
+      "github": "MatthewStanciu"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "AI"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/teachable_machine/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28ff2-09fd-7f00-97a0-181cfae79ff1/0demo-3.png",
+  "cover": "https://cdn.hackclub.com/01a28ff2-09fd-7f00-97a0-181cfae79ff1/0demo-3.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

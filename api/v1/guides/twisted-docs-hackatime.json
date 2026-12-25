@@ -1,0 +1,46 @@
+{
+  "slug": "guides/twisted-docs-hackatime",
+  "title": "Hackatime",
+  "description": "Set up Hack Club's free coding-time tracker so your hours count toward projects.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/twisted-docs-hackatime/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Tools"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "15 minutes",
+  "minutes": 15,
+  "ysws": "twisted",
+  "program": {
+    "slug": "twisted",
+    "name": "Twisted",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/twisted/",
+    "site": "https://twisted.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/twisted/icon.png",
+    "logo": "https://guides.dino.icu/programs/twisted/logo-api.webp",
+    "art": "The icon is the program's own site icon.",
+    "color": "#1B0D25"
+  },
+  "source": "https://github.com/hackclub/twisted-docs/blob/main/content/Software/hackatime.md",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/twisted-docs-hackatime.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

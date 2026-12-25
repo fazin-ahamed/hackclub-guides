@@ -1,0 +1,40 @@
+{
+  "slug": "guides/web-chat",
+  "title": "Web Chat",
+  "description": "Make a personal chat server for you and your friends with WebSockets and Deno",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/web-chat/",
+  "external": null,
+  "authors": [
+    {
+      "name": "khrj",
+      "github": "khrj"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "advanced",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/web_chat/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a29d4e-6e91-7227-a4a1-9434e4be4b1b/2cover.png",
+  "cover": "https://cdn.hackclub.com/01a29d4e-6e91-7227-a4a1-9434e4be4b1b/2cover.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

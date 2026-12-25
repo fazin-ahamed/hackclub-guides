@@ -1,0 +1,18 @@
+{
+  "slug": "infill",
+  "name": "Infill",
+  "description": "Plan a custom 3D printer; Infill has ended, but its design notes remain useful.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/infill/",
+  "site": "https://infill.hackclub.com",
+  "icon": "https://infill.hackclub.com/favicon.svg",
+  "logo": null,
+  "art": "The official site uses the shared Hack Club favicon; no Infill-specific icon was present in its public assets.",
+  "color": "#338eda",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/plan-a-3d-printer"
+  ]
+}

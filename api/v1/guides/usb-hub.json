@@ -1,0 +1,36 @@
+{
+  "slug": "guides/usb-hub",
+  "title": "Build a USB hub (jam)",
+  "description": "Ever have a keyboard, mouse, and more to plug in but only one free USB port to use? You probably fixed it with a USB hub– but how do they work? In this jam you'll build your own from scratch.",
+  "type": "batch",
+  "url": "https://guides.dino.icu/guides/usb-hub/",
+  "external": null,
+  "authors": [
+    {
+      "name": "maxwofford",
+      "github": "maxwofford"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "4-6 hours",
+  "minutes": 240,
+  "ysws": null,
+  "program": null,
+  "source": "https://jams.hackclub.com/batch/usb-hub",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28ff2-e2b7-7a80-8e39-cdfd5e286081/0usb_hub_jam_thumbnail.png",
+  "cover": "https://cdn.hackclub.com/01a28ff2-e2b7-7a80-8e39-cdfd5e286081/0usb_hub_jam_thumbnail.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,154 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 3,
+  "guides": [
+    {
+      "slug": "guides/asset-libraries-sprites-backgrounds-etc",
+      "title": "Asset Libraries (Sprites, Backgrounds, etc.)",
+      "description": "Find sprites and backgrounds for your visual novel with these asset libraries.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/asset-libraries-sprites-backgrounds-etc/",
+      "external": null,
+      "authors": [
+        {
+          "name": "kat",
+          "github": "ikealoverkat"
+        },
+        {
+          "name": "kaylee",
+          "github": "kaylz-d"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games",
+        "AI"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "storyboard",
+      "program": {
+        "slug": "storyboard",
+        "name": "Storyboard",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/storyboard/",
+        "site": "https://storyboard.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/storyboard/icon.png",
+        "logo": "https://guides.dino.icu/programs/storyboard/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#302865"
+      },
+      "source": "https://github.com/hackclub/storyboard/blob/v3/src/lib/docs/assets.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/asset-libraries-sprites-backgrounds-etc.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/storyboard-quickstart-guide",
+      "title": "Storyboard Quickstart Guide",
+      "description": "Set up Ren'Py and GitHub, write branching dialogue, and export a visual novel to share.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/storyboard-quickstart-guide/",
+      "external": null,
+      "authors": [
+        {
+          "name": "kat",
+          "github": "ikealoverkat"
+        },
+        {
+          "name": "kaylee",
+          "github": "kaylz-d"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "storyboard",
+      "program": {
+        "slug": "storyboard",
+        "name": "Storyboard",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/storyboard/",
+        "site": "https://storyboard.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/storyboard/icon.png",
+        "logo": "https://guides.dino.icu/programs/storyboard/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#302865"
+      },
+      "source": "https://github.com/hackclub/storyboard/blob/v3/src/lib/docs/quickstart.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/storyboard-quickstart-guide.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/storytelling-101",
+      "title": "Storytelling 101",
+      "description": "Stuck on how to write your visual novel? Or maybe just looking for some guidance? Read this awesome guide by @yunfei covering storytelling from start to finish :)",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/storytelling-101/",
+      "external": null,
+      "authors": [
+        {
+          "name": "kat",
+          "github": "ikealoverkat"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "storyboard",
+      "program": {
+        "slug": "storyboard",
+        "name": "Storyboard",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/storyboard/",
+        "site": "https://storyboard.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/storyboard/icon.png",
+        "logo": "https://guides.dino.icu/programs/storyboard/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#302865"
+      },
+      "source": "https://github.com/hackclub/storyboard/blob/v3/src/lib/docs/storytelling.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/storytelling-101.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

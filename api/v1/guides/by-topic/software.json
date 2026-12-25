@@ -1,0 +1,2939 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 70,
+  "guides": [
+    {
+      "slug": "guides/blot-10print",
+      "title": "10PRINT",
+      "description": "Recreate the classic 10PRINT maze pattern with random diagonal lines.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/blot-10print/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Henry Bass",
+          "github": "henrybass"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [
+        "blot"
+      ],
+      "difficulty": "beginner",
+      "time": "25 minutes",
+      "minutes": 25,
+      "ysws": "blot",
+      "program": {
+        "slug": "blot",
+        "name": "Blot",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/blot/",
+        "site": "https://blot.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+        "logo": null,
+        "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+        "color": "#383854"
+      },
+      "source": "https://github.com/hackclub/blot/blob/main/guides/10PRINT.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/blot-10print.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/3d-mountain",
+      "title": "3D Mountain",
+      "description": "Create a 3D mountain with Python data viz tools",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/3d-mountain/",
+      "external": null,
+      "authors": [
+        {
+          "name": "shivesh01",
+          "github": "shivesh01"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/3d_mountain/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a29d45-cb57-78a8-87b7-59b81d1d8faf/0workshop1.gif",
+      "cover": "https://cdn.hackclub.com/01a29d45-cb57-78a8-87b7-59b81d1d8faf/0workshop1.gif",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/some-assembly-required-6502",
+      "title": "An Introduction to 6502 Assembly",
+      "description": "Registers, memory and common instructions of the 6502 processor, with working examples.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/some-assembly-required-6502/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Belle"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Assembly"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/some-assembly-required/blob/main/code/6502/README.md",
+      "license": "CC BY-SA 4.0, code MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/some-assembly-required-6502.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/go-taskfile",
+      "title": "Automate Go tasks with Task",
+      "description": "Use Taskfile to repeat common commands in a Go project.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/go-taskfile/",
+      "external": null,
+      "authors": [
+        {
+          "name": "BananaJeans",
+          "github": "BananaJeanss"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Go",
+        "YAML",
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "go-ship",
+      "program": {
+        "slug": "go-ship",
+        "name": "Go Ship!",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/go-ship/",
+        "site": "https://goship.hackclub.com",
+        "icon": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/favicon.ico",
+        "logo": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/GoShip.webp",
+        "art": "Icon and logo from the Go Ship repository, github.com/hackclub/go-ship (MIT).",
+        "color": "#00ADD8"
+      },
+      "source": "https://github.com/hackclub/go-ship/blob/main/public/guides/taskfile.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/go-taskfile.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/braize-browser-engine-dom-css",
+      "title": "Browser engine part 1: DOM and CSS",
+      "description": "Parse HTML into a tree and attach CSS styles to it.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/braize-browser-engine-dom-css/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "C++"
+      ],
+      "tags": [],
+      "difficulty": "advanced",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": "braize",
+      "program": {
+        "slug": "braize",
+        "name": "Braize",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/braize/",
+        "site": "https://braize.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/braize/icon.png",
+        "logo": null,
+        "art": "The icon is the favicon of the program's own site.",
+        "color": "#117a7a"
+      },
+      "source": "https://braize.hackclub.com/guides/browser-engine-dom-css/",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/braize-browser-engine-dom-css.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/braize-browser-engine-layout-paint",
+      "title": "Browser engine part 2: layout and paint",
+      "description": "Turn a styled DOM tree into layout boxes and draw them as pixels.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/braize-browser-engine-layout-paint/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "C++"
+      ],
+      "tags": [],
+      "difficulty": "advanced",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": "braize",
+      "program": {
+        "slug": "braize",
+        "name": "Braize",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/braize/",
+        "site": "https://braize.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/braize/icon.png",
+        "logo": null,
+        "art": "The icon is the favicon of the program's own site.",
+        "color": "#117a7a"
+      },
+      "source": "https://braize.hackclub.com/guides/browser-engine-layout-paint/",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/braize-browser-engine-layout-paint.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/raycast-extension-macos",
+      "title": "Build a Raycast extension (macOS)",
+      "description": "Build a weather extension for Raycast on macOS and learn how extensions work.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/raycast-extension-macos/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Sam Liu",
+          "github": "samdev-7"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "TypeScript",
+        "React"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/cmd-k/blob/main/src/routes/guide/mac/+page.svx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/raycast-extension-macos.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/raycast-extension-windows",
+      "title": "Build a Raycast extension (Windows)",
+      "description": "Build a weather extension for Raycast on Windows and learn how extensions work.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/raycast-extension-windows/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Sam Liu",
+          "github": "samdev-7"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "TypeScript",
+        "React"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/cmd-k/blob/main/src/routes/guide/windows/+page.svx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/raycast-extension-windows.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/braize-browser-engine",
+      "title": "Build a tiny browser engine",
+      "description": "The pieces of a browser engine and the smallest version worth building first.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/braize-browser-engine/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "C++"
+      ],
+      "tags": [],
+      "difficulty": "advanced",
+      "time": "15 minutes",
+      "minutes": 15,
+      "ysws": "braize",
+      "program": {
+        "slug": "braize",
+        "name": "Braize",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/braize/",
+        "site": "https://braize.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/braize/icon.png",
+        "logo": null,
+        "art": "The icon is the favicon of the program's own site.",
+        "color": "#117a7a"
+      },
+      "source": "https://braize.hackclub.com/guides/browser-engine/",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/braize-browser-engine.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/folktale-coding-in-python-basics",
+      "title": "Coding in Python Basics",
+      "description": "Learn Python basics with small examples of functions, variables, conditions, and loops.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/folktale-coding-in-python-basics/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "folktale",
+      "program": {
+        "slug": "folktale",
+        "name": "Folktale",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/folktale/",
+        "site": "https://folktale.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/folktale/icon.png",
+        "logo": "https://guides.dino.icu/programs/folktale/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#2b1e3f"
+      },
+      "source": "https://folktale.hackclub.com/guide/4",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/folktale-coding-in-python-basics.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/glsl-shaders",
+      "title": "Create INFINITE ART with MATH (and code)",
+      "description": "In this jam, you'll learn about the Mandelbrot set, and how to render it (and other fractals!) in realtime using ShaderToy.",
+      "type": "jam",
+      "url": "https://guides.dino.icu/guides/glsl-shaders/",
+      "external": null,
+      "authors": [
+        {
+          "name": "NalinPlad"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "GLSL",
+        "C"
+      ],
+      "tags": [],
+      "difficulty": "advanced",
+      "time": "60 minutes",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://jams.hackclub.com/jam/glsl-shaders",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28feb-7904-706c-a845-d166c5bd85fe/00render-min.gif",
+      "cover": "https://cdn.hackclub.com/01a28feb-7904-706c-a845-d166c5bd85fe/00render-min.gif",
+      "slides": "https://www.figma.com/proto/KTFep6bY1tTuoI72RPVKrJ/GLSL-Fractals?page-id=0%3A1&type=design&node-id=103-2&viewport=140%2C-1561%2C0.36&t=0Ze2BaKYdvrRsYn5-1&scaling=contain",
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/erc-20-token",
+      "title": "Create your own Club Crypto Currency",
+      "description": "In this Jam, you'll be creating an awesome cryptocurrency which you will be able to personilize and share with others!",
+      "type": "jam",
+      "url": "https://guides.dino.icu/guides/erc-20-token/",
+      "external": null,
+      "authors": [
+        {
+          "name": "briyandyju09",
+          "github": "briyandyju09"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Solidity"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://jams.hackclub.com/jam/erc-20-token",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/019d2a9d-f7ae-7f0d-8ef2-987d3d91fd48/000image__1__50.webp",
+      "cover": "https://cdn.hackclub.com/019d2a9d-f7ae-7f0d-8ef2-987d3d91fd48/000image__1__50.webp",
+      "slides": "https://www.figma.com/proto/UFFlwD9kEFmMkygaY8yG3h/Untitled?type=design&node-id=2-2&t=IebotsxN9M6q3Edr-1&scaling=contain&page-id=0%3A1&mode=design",
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/create-your-own-programming-language",
+      "title": "Create Your Own Programming Language",
+      "description": "Build an interpreter for Easel, a small programming language, in JavaScript: a lexer, a parser and an evaluator that run real programs.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/create-your-own-programming-language/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "advanced",
+      "time": "4-6 hours",
+      "minutes": 240,
+      "ysws": null,
+      "program": null,
+      "source": "https://easel.hackclub.com/orpheus-finds-easel",
+      "license": "none",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/create-your-own-programming-language.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/blot-cubic-disarray",
+      "title": "Cubic Disarray",
+      "description": "Recreate Georg Nees' grid of squares that falls into disorder.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/blot-cubic-disarray/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Henry Bass",
+          "github": "henrybass"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [
+        "blot"
+      ],
+      "difficulty": "beginner",
+      "time": "20 minutes",
+      "minutes": 20,
+      "ysws": "blot",
+      "program": {
+        "slug": "blot",
+        "name": "Blot",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/blot/",
+        "site": "https://blot.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+        "logo": null,
+        "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+        "color": "#383854"
+      },
+      "source": "https://github.com/hackclub/blot/blob/main/guides/cubic_disarray.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/blot-cubic-disarray.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/blot-triangle-mesh",
+      "title": "Draw a triangle mesh",
+      "description": "Build a jittered grid of points and connect it into triangles.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/blot-triangle-mesh/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Henry Bass",
+          "github": "henrybass"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [
+        "blot"
+      ],
+      "difficulty": "beginner",
+      "time": "20 minutes",
+      "minutes": 20,
+      "ysws": "blot",
+      "program": {
+        "slug": "blot",
+        "name": "Blot",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/blot/",
+        "site": "https://blot.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+        "logo": null,
+        "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+        "color": "#383854"
+      },
+      "source": "https://github.com/hackclub/blot/blob/main/guides/mesh.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/blot-triangle-mesh.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/drawing-shapes",
+      "title": "Drawing Shapes with Turtle",
+      "description": "Make a shape drawing program with Python Turtle!",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/drawing-shapes/",
+      "external": null,
+      "authors": [
+        {
+          "name": "JakeGerber",
+          "github": "JakeGerber"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/drawing_shapes/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fea-4773-7b36-891e-dc1191eb1dd4/0screenshot__1391_.png",
+      "cover": "https://cdn.hackclub.com/01a28fea-4773-7b36-891e-dc1191eb1dd4/0screenshot__1391_.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/easel-decoding-a-program",
+      "title": "Easel: read a program",
+      "description": "Work through an Easel program and what each line does.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/easel-decoding-a-program/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": null,
+      "program": null,
+      "source": "https://easel.hackclub.com/orpheus-decodes-program",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/easel-decoding-a-program.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/easel-writing-a-lexer",
+      "title": "Easel: write a lexer",
+      "description": "Split source code into tokens.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/easel-writing-a-lexer/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": null,
+      "program": null,
+      "source": "https://easel.hackclub.com/orpheus-writes-lexer",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/easel-writing-a-lexer.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/easel-writing-a-parser",
+      "title": "Easel: write a parser",
+      "description": "Turn tokens into a syntax tree.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/easel-writing-a-parser/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": null,
+      "program": null,
+      "source": "https://easel.hackclub.com/orpheus-writes-parser",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/easel-writing-a-parser.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/easel-writing-an-interpreter",
+      "title": "Easel: write an interpreter",
+      "description": "Run the syntax tree.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/easel-writing-an-interpreter/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": null,
+      "program": null,
+      "source": "https://easel.hackclub.com/orpheus-writes-interpreter",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/easel-writing-an-interpreter.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/blot-cellular-automata",
+      "title": "Elementary Cellular Automata",
+      "description": "Turn one-line rules into patterns with elementary cellular automata.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/blot-cellular-automata/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Henry Bass",
+          "github": "henrybass"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [
+        "blot"
+      ],
+      "difficulty": "intermediate",
+      "time": "20 minutes",
+      "minutes": 20,
+      "ysws": "blot",
+      "program": {
+        "slug": "blot",
+        "name": "Blot",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/blot/",
+        "site": "https://blot.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+        "logo": null,
+        "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+        "color": "#383854"
+      },
+      "source": "https://github.com/hackclub/blot/blob/main/guides/eca.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/blot-cellular-automata.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/fibonacci-sequence",
+      "title": "Fibonacci Graph Generator",
+      "description": "Build a Fibonacci Graph Generator with Python!",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/fibonacci-sequence/",
+      "external": null,
+      "authors": [
+        {
+          "name": "iamsid47",
+          "github": "iamsid47"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/fibonacci_sequence/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fea-7dbf-7fc5-9918-c715c912bd75/0fibonacci-test2.png",
+      "cover": "https://cdn.hackclub.com/01a28fea-7dbf-7fc5-9918-c715c912bd75/0fibonacci-test2.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/program-in-a-qr-code",
+      "title": "Fit a Program inside a QR Code",
+      "description": "Shrink an app under three kilobytes and pack it into a scannable data URI.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/program-in-a-qr-code/",
+      "external": null,
+      "authors": [
+        {
+          "name": "commonkestrel"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript",
+        "Assembly"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": null,
+      "program": null,
+      "source": "https://saycheese.hackclub.com/tutorial.html",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/program-in-a-qr-code.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/blot-draw-a-leaf",
+      "title": "How to draw a leaf with Blot",
+      "description": "Draw a leaf with veins in the Blot editor using curves and the drawing toolkit.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/blot-draw-a-leaf/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Leo McElroy",
+          "github": "leomcelroy"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [
+        "blot"
+      ],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "blot",
+      "program": {
+        "slug": "blot",
+        "name": "Blot",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/blot/",
+        "site": "https://blot.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+        "logo": null,
+        "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+        "color": "#383854"
+      },
+      "source": "https://github.com/hackclub/blot/blob/main/guides/leaf.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/blot-draw-a-leaf.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/blot-roots",
+      "title": "How to draw roots with Blot",
+      "description": "Grow a branching root drawing step by step.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/blot-roots/",
+      "external": null,
+      "authors": [
+        {
+          "name": "profsucrose",
+          "github": "profsucrose"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [
+        "blot"
+      ],
+      "difficulty": "intermediate",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": "blot",
+      "program": {
+        "slug": "blot",
+        "name": "Blot",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/blot/",
+        "site": "https://blot.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+        "logo": null,
+        "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+        "color": "#383854"
+      },
+      "source": "https://github.com/hackclub/blot/blob/main/guides/roots.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/blot-roots.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/blot-joy-division",
+      "title": "Joy Division",
+      "description": "Draw the stacked wave lines from the Unknown Pleasures album cover.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/blot-joy-division/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Henry Bass",
+          "github": "henrybass"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [
+        "blot"
+      ],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "blot",
+      "program": {
+        "slug": "blot",
+        "name": "Blot",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/blot/",
+        "site": "https://blot.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+        "logo": null,
+        "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+        "color": "#383854"
+      },
+      "source": "https://github.com/hackclub/blot/blob/main/guides/joydivision.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/blot-joy-division.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/blot-landscape",
+      "title": "Landscape",
+      "description": "Generate a layered landscape drawing with code.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/blot-landscape/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Henry Bass",
+          "github": "henrybass"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [
+        "blot"
+      ],
+      "difficulty": "intermediate",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": "blot",
+      "program": {
+        "slug": "blot",
+        "name": "Blot",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/blot/",
+        "site": "https://blot.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+        "logo": null,
+        "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+        "color": "#383854"
+      },
+      "source": "https://github.com/hackclub/blot/blob/main/guides/landscape.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/blot-landscape.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/arm-assembly-with-armlite",
+      "title": "Learn ARM assembly with ARMlite",
+      "description": "Learn registers, memory, branching and pixel drawing in ARM assembly using the free ARMlite simulator.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/arm-assembly-with-armlite/",
+      "external": null,
+      "authors": [
+        {
+          "name": "alexvd"
+        },
+        {
+          "name": "vandorena",
+          "github": "vandorena"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Assembly"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/armed/blob/main/src/routes/assembly_guide/interactive/%2Bpage.svelte",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/arm-assembly-with-armlite.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/blot-draw-a-tree",
+      "title": "Let's draw a tree",
+      "description": "Turn abstract scribbles into a tree in the Blot editor.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/blot-draw-a-tree/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [
+        "blot"
+      ],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "blot",
+      "program": {
+        "slug": "blot",
+        "name": "Blot",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/blot/",
+        "site": "https://blot.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+        "logo": null,
+        "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+        "color": "#383854"
+      },
+      "source": "https://github.com/hackclub/blot/blob/main/guides/tree.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/blot-draw-a-tree.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/bootos-make-a-bootloader",
+      "title": "Make a bootloader",
+      "description": "Boot your own 512 byte program in QEMU, then learn how to load more than one sector.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/bootos-make-a-bootloader/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Jackson"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Assembly"
+      ],
+      "tags": [],
+      "difficulty": "advanced",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/Choccy-vr/Boot-Web/blob/main/content/guides/from-scratch/bootloader.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/bootos-make-a-bootloader.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/bytebeat-music",
+      "title": "Make Music with One Line of Code",
+      "description": "Learn bytebeat and build a short song with drums, melody and chords.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/bytebeat-music/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://bytebeat.hackclub.com/guide",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/bytebeat-music.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/ship-docs-desktop-apps-linux",
+      "title": "Packaging a Desktop App for Linux",
+      "description": "Package Electron, Tauri, Python or native apps as AppImages and other Linux formats.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/ship-docs-desktop-apps-linux/",
+      "external": null,
+      "authors": [
+        {
+          "name": "ObayM"
+        },
+        {
+          "name": "Eric Zilvytis"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/ship/blob/main/content/docs/desktop-apps/linux.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/ship-docs-desktop-apps-linux.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/passwordcracker",
+      "title": "Password cracker with Python!",
+      "description": "Learn how to create a password cracker with Python!",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/passwordcracker/",
+      "external": null,
+      "authors": [
+        {
+          "name": "bajpai244",
+          "github": "bajpai244"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/passwordcracker/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/passwordcracker.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/python-password-generator",
+      "title": "Password Hashing Demo with Python",
+      "description": "Explore password hashing by building a toy local sign-up and sign-in program.",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/python-password-generator/",
+      "external": null,
+      "authors": [
+        {
+          "name": "0-0hyun",
+          "github": "0-0hyun"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/python_password_generator/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fef-7ad2-70ab-b8b1-c03e559d3418/068747470733a2f2f636c6f75642d6f763636733978726c2e76657263656c2e6170702f30616e73695f73616d706c655f70726f6772616d5f6f75747075742e706e67.png",
+      "cover": "https://cdn.hackclub.com/01a28fef-7ad2-70ab-b8b1-c03e559d3418/068747470733a2f2f636c6f75642d6f763636733978726c2e76657263656c2e6170702f30616e73695f73616d706c655f70726f6772616d5f6f75747075742e706e67.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/python-pokedex",
+      "title": "Pokedex with Python",
+      "description": "Create a Pokemon Simulator with Python",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/python-pokedex/",
+      "external": null,
+      "authors": [
+        {
+          "name": "ryanchou-dev",
+          "github": "ryanchou-dev"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/python_pokedex/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": "https://images.unsplash.com/photo-1605979257913-1704eb7b6246?ixid=MnwxMjA3fDB8MHxzZWFyY2h8Mnx8cG9rZW1vbnxlbnwwfHwwfHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+      "cover": "https://images.unsplash.com/photo-1605979257913-1704eb7b6246?ixid=MnwxMjA3fDB8MHxzZWFyY2h8Mnx8cG9rZW1vbnxlbnwwfHwwfHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/ship-docs-cli",
+      "title": "Publishing a Command Line Tool",
+      "description": "Publish a CLI to npm, PyPI, Crates.io or Go, or ship standalone binaries.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/ship-docs-cli/",
+      "external": null,
+      "authors": [
+        {
+          "name": "ObayM"
+        },
+        {
+          "name": "Eric Zilvytis"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Terminal",
+        "Software"
+      ],
+      "languages": [
+        "JavaScript",
+        "Python",
+        "Rust",
+        "Go"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/ship/blob/main/content/docs/cli/cli.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/ship-docs-cli.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/ship-docs-libraries-cargo",
+      "title": "Publishing a Crate to Crates.io",
+      "description": "Set up a Rust project, publish it to Crates.io and release binaries.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/ship-docs-libraries-cargo/",
+      "external": null,
+      "authors": [
+        {
+          "name": "i-am-unknown-81514525"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Rust"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/ship/blob/main/content/docs/libraries/cargo.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/ship-docs-libraries-cargo.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/ship-docs-browser-extensions-firefox",
+      "title": "Publishing a Firefox Add-on",
+      "description": "Package a Firefox extension, get it signed by Mozilla and listed on AMO.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/ship-docs-browser-extensions-firefox/",
+      "external": null,
+      "authors": [
+        {
+          "name": "KuzuiYaridomi"
+        },
+        {
+          "name": "Eric Zilvytis"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Web",
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/ship/blob/main/content/docs/browser-extensions/firefox.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/ship-docs-browser-extensions-firefox.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/ship-docs-libraries-npm",
+      "title": "Publishing a Package to npm",
+      "description": "Set up a Node.js package, publish it to npm and release updates.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/ship-docs-libraries-npm/",
+      "external": null,
+      "authors": [
+        {
+          "name": "ObayM"
+        },
+        {
+          "name": "Eric Zilvytis"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/ship/blob/main/content/docs/libraries/npm.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/ship-docs-libraries-npm.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/ship-docs-libraries-pypi",
+      "title": "Publishing a Package to PyPI",
+      "description": "Set up a Python project, publish it to PyPI and build executables.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/ship-docs-libraries-pypi/",
+      "external": null,
+      "authors": [
+        {
+          "name": "i-am-unknown-81514525"
+        },
+        {
+          "name": "Eric Zilvytis"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/ship/blob/main/content/docs/libraries/pypi.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/ship-docs-libraries-pypi.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/ship-docs-browser-extensions-chrome",
+      "title": "Publishing to the Chrome Web Store",
+      "description": "Package a Chrome extension and get it published on the Chrome Web Store.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/ship-docs-browser-extensions-chrome/",
+      "external": null,
+      "authors": [
+        {
+          "name": "KuzuiYaridomi"
+        },
+        {
+          "name": "Eric Zilvytis"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Web",
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/ship/blob/main/content/docs/browser-extensions/chrome.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/ship-docs-browser-extensions-chrome.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/cpu-land-the-basics",
+      "title": "Putting the You in CPU 1: The \"Basics\"",
+      "description": "How the processor, kernel mode and system calls let your computer run programs.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/cpu-land-the-basics/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Lexi Mattick"
+        },
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/putting-the-you-in-cpu/blob/main/src/content/chapters/1-the-basics.mdx",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/cpu-land-the-basics.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/cpu-land-slice-dat-time",
+      "title": "Putting the You in CPU 2: Slice Dat Time",
+      "description": "How the kernel uses hardware interrupts to share one processor between many programs.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/cpu-land-slice-dat-time/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Lexi Mattick"
+        },
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/putting-the-you-in-cpu/blob/main/src/content/chapters/2-slice-dat-time.mdx",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/cpu-land-slice-dat-time.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/cpu-land-how-to-run-a-program",
+      "title": "Putting the You in CPU 3: How to Run a Program",
+      "description": "What the Linux kernel does when you ask it to execute a file.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/cpu-land-how-to-run-a-program/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Lexi Mattick"
+        },
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "C"
+      ],
+      "tags": [],
+      "difficulty": "advanced",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/putting-the-you-in-cpu/blob/main/src/content/chapters/3-how-to-run-a-program.mdx",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/cpu-land-how-to-run-a-program.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/cpu-land-becoming-an-elf-lord",
+      "title": "Putting the You in CPU 4: Becoming an Elf-Lord",
+      "description": "A tour of the ELF executable format and how linking works.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/cpu-land-becoming-an-elf-lord/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Lexi Mattick"
+        },
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "C"
+      ],
+      "tags": [],
+      "difficulty": "advanced",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/putting-the-you-in-cpu/blob/main/src/content/chapters/4-becoming-an-elf-lord.mdx",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/cpu-land-becoming-an-elf-lord.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/cpu-land-the-translator-in-your-computer",
+      "title": "Putting the You in CPU 5: The Translator in Your Computer",
+      "description": "How virtual memory, paging and demand paging work.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/cpu-land-the-translator-in-your-computer/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Lexi Mattick"
+        },
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "C"
+      ],
+      "tags": [],
+      "difficulty": "advanced",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/putting-the-you-in-cpu/blob/main/src/content/chapters/5-the-translator-in-your-computer.mdx",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/cpu-land-the-translator-in-your-computer.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/cpu-land-lets-talk-about-forks-and-cows",
+      "title": "Putting the You in CPU 6: Let's Talk About Forks and Cows",
+      "description": "How fork, copy-on-write and the Linux boot process create new programs.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/cpu-land-lets-talk-about-forks-and-cows/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Lexi Mattick"
+        },
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "C"
+      ],
+      "tags": [],
+      "difficulty": "advanced",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/putting-the-you-in-cpu/blob/main/src/content/chapters/6-lets-talk-about-forks-and-cows.mdx",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/cpu-land-lets-talk-about-forks-and-cows.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/py-christmas",
+      "title": "PyChristmas",
+      "description": "Make Christmas greetings with Turtle graphics in Python",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/py-christmas/",
+      "external": null,
+      "authors": [
+        {
+          "name": "raz8153",
+          "github": "raz8153"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/py_christmas/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fef-249d-7d89-ad19-fc5699cb3e45/0image.png",
+      "cover": "https://cdn.hackclub.com/01a28fef-249d-7d89-ad19-fc5699cb3e45/0image.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/python-data-viz",
+      "title": "Python Data Viz",
+      "description": "Use python to create basic graphs and visualizations with real data",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/python-data-viz/",
+      "external": null,
+      "authors": [
+        {
+          "name": "maddieWillett-boop",
+          "github": "maddieWillett-boop"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/python_data_viz/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fef-6677-7230-9019-2a53a379bd33/0image_from_ios.jpg",
+      "cover": "https://cdn.hackclub.com/01a28fef-6677-7230-9019-2a53a379bd33/0image_from_ios.jpg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/python-turtle",
+      "title": "Python Turtle",
+      "description": "Draw shapes & patterns using Python’s Turtle library",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/python-turtle/",
+      "external": null,
+      "authors": [
+        {
+          "name": "YashKalbande",
+          "github": "YashKalbande"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/python_turtle/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/python-turtle.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/blot-raymarching",
+      "title": "Raymarching in Blot",
+      "description": "Render 3D shapes with lighting and shadows using raymarching.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/blot-raymarching/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Henry Bass",
+          "github": "henrybass"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [
+        "blot"
+      ],
+      "difficulty": "advanced",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "blot",
+      "program": {
+        "slug": "blot",
+        "name": "Blot",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/blot/",
+        "site": "https://blot.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+        "logo": null,
+        "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+        "color": "#383854"
+      },
+      "source": "https://github.com/hackclub/blot/blob/main/guides/raymarching.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/blot-raymarching.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/read-the-internet",
+      "title": "Reading the Internet",
+      "description": "Use Python to read HTML and extract any information you can find!",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/read-the-internet/",
+      "external": null,
+      "authors": [
+        {
+          "name": "RafaelCenzano",
+          "github": "RafaelCenzano"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Python",
+        "HTML"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/read_the_internet/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/read-the-internet.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/robot-emails",
+      "title": "Robotic Emails",
+      "description": "Build a mass-emailer with easy templating in Python",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/robot-emails/",
+      "external": null,
+      "authors": [
+        {
+          "name": "rohan-bansal",
+          "github": "rohan-bansal"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Python",
+        "Go"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45-60 minutes",
+      "minutes": 45,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/robot_emails/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": "2026-12-18",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/robot-emails.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/go-first-program",
+      "title": "Run your first Go program",
+      "description": "Create a Go module, write a Hello World program, and run or build it.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/go-first-program/",
+      "external": null,
+      "authors": [
+        {
+          "name": "BananaJeans",
+          "github": "BananaJeanss"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Go"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "go-ship",
+      "program": {
+        "slug": "go-ship",
+        "name": "Go Ship!",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/go-ship/",
+        "site": "https://goship.hackclub.com",
+        "icon": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/favicon.ico",
+        "logo": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/GoShip.webp",
+        "art": "Icon and logo from the Go Ship repository, github.com/hackclub/go-ship (MIT).",
+        "color": "#00ADD8"
+      },
+      "source": "https://github.com/hackclub/go-ship/blob/main/public/guides/yourfirstgo.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/go-first-program.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/rust-egui-desktop-app",
+      "title": "Rust: Build a Desktop App with egui",
+      "description": "Make a to-do list desktop app in Rust and publish it with GitHub Releases.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/rust-egui-desktop-app/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Rust"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "3 hours",
+      "minutes": 180,
+      "ysws": "resolution",
+      "program": {
+        "slug": "resolution",
+        "name": "Resolution",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/resolution/",
+        "site": "https://resolution.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/resolution/icon.png",
+        "logo": null,
+        "art": "The icon is from the program's own open source site, github.com/hackclub/resolution.",
+        "color": "#000005"
+      },
+      "source": "https://rust.resolution.hackclub.com/guides/egui-app",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/rust-egui-desktop-app.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/rust-programming-language",
+      "title": "Rust: Build a Programming Language",
+      "description": "Write a grammar with LALRPOP and a small interpreter for your own language in Rust.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/rust-programming-language/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Rust"
+      ],
+      "tags": [],
+      "difficulty": "advanced",
+      "time": "4 hours",
+      "minutes": 240,
+      "ysws": "resolution",
+      "program": {
+        "slug": "resolution",
+        "name": "Resolution",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/resolution/",
+        "site": "https://resolution.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/resolution/icon.png",
+        "logo": null,
+        "art": "The icon is from the program's own open source site, github.com/hackclub/resolution.",
+        "color": "#000005"
+      },
+      "source": "https://rust.resolution.hackclub.com/guides/programming-language",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/rust-programming-language.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/scalable-snowman",
+      "title": "Scalable Snowman",
+      "description": "Create your own scalable snowman using Python Turtle!",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/scalable-snowman/",
+      "external": null,
+      "authors": [
+        {
+          "name": "JakeGerber",
+          "github": "JakeGerber"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Python",
+        "Go"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/scalable_snowman/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28ff0-8f2f-7af2-8785-f6aa9d9d64f2/0image.png",
+      "cover": "https://cdn.hackclub.com/01a28ff0-8f2f-7af2-8785-f6aa9d9d64f2/0image.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/go-setup",
+      "title": "Set up Go",
+      "description": "Install Go and verify your toolchain on macOS, Windows or Linux.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/go-setup/",
+      "external": null,
+      "authors": [
+        {
+          "name": "BananaJeans",
+          "github": "BananaJeanss"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Go",
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "15 minutes",
+      "minutes": 15,
+      "ysws": "go-ship",
+      "program": {
+        "slug": "go-ship",
+        "name": "Go Ship!",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/go-ship/",
+        "site": "https://goship.hackclub.com",
+        "icon": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/favicon.ico",
+        "logo": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/GoShip.webp",
+        "art": "Icon and logo from the Go Ship repository, github.com/hackclub/go-ship (MIT).",
+        "color": "#00ADD8"
+      },
+      "source": "https://github.com/hackclub/go-ship/blob/main/public/guides/gosetup.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/go-setup.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/shared-clipboard",
+      "title": "Shared Clipboard",
+      "description": "Sync clipboards across devices using Go",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/shared-clipboard/",
+      "external": null,
+      "authors": [
+        {
+          "name": "quackduck",
+          "github": "quackduck"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Go",
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour 15 minutes",
+      "minutes": 75,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/shared_clipboard/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28ff0-b708-7b4d-a0e4-1143bbc7c02f/0image.png",
+      "cover": "https://cdn.hackclub.com/01a28ff0-b708-7b4d-a0e4-1143bbc7c02f/0image.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/smart-calculator",
+      "title": "Smart Calculator",
+      "description": "Build a human-like calculator that responds to text prompts using Python",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/smart-calculator/",
+      "external": null,
+      "authors": [
+        {
+          "name": "iamsid47",
+          "github": "iamsid47"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/smart_calculator/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28ff1-0e3b-71d3-aa41-c79881f2d913/0smart-calc.png",
+      "cover": "https://cdn.hackclub.com/01a28ff1-0e3b-71d3-aa41-c79881f2d913/0smart-calc.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/some-assembly-required-how-a-cpu-works",
+      "title": "Some Assembly Required 1: How a CPU Works",
+      "description": "What a CPU is, how it runs instructions and how it talks to the rest of the computer.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/some-assembly-required-how-a-cpu-works/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Jessica Card"
+        },
+        {
+          "name": "Javier Zaleta Martínez"
+        },
+        {
+          "name": "Belle"
+        },
+        {
+          "name": "Hack Club contributors"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Assembly"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/some-assembly-required/blob/main/guide/introduction.md",
+      "license": "CC BY-SA 4.0, code MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/some-assembly-required-how-a-cpu-works.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/some-assembly-required-math",
+      "title": "Some Assembly Required 2: Number Systems and Logic",
+      "description": "Decimal, binary, hexadecimal and boolean logic for low level programming.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/some-assembly-required-math/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Jessica Card"
+        },
+        {
+          "name": "Javier Zaleta Martínez"
+        },
+        {
+          "name": "Belle"
+        },
+        {
+          "name": "Hack Club contributors"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Assembly"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/some-assembly-required/blob/main/guide/math/number-systems.md",
+      "license": "CC BY-SA 4.0, code MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/some-assembly-required-math.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/some-assembly-required-writing-code",
+      "title": "Some Assembly Required 3: Writing Assembly",
+      "description": "Data, registers and the core x86 instructions, from mov to functions and calling conventions.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/some-assembly-required-writing-code/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Jessica Card"
+        },
+        {
+          "name": "Javier Zaleta Martínez"
+        },
+        {
+          "name": "Belle"
+        },
+        {
+          "name": "Hack Club contributors"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Assembly"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/some-assembly-required/blob/main/guide/writing-code/multitude.md",
+      "license": "CC BY-SA 4.0, code MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/some-assembly-required-writing-code.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/some-assembly-required-uppercaser",
+      "title": "Some Assembly Required 4: Build an Uppercaser",
+      "description": "Write a complete x86-64 assembly program that turns text into upper case.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/some-assembly-required-uppercaser/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Jessica Card"
+        },
+        {
+          "name": "Javier Zaleta Martínez"
+        },
+        {
+          "name": "Belle"
+        },
+        {
+          "name": "Hack Club contributors"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Assembly"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/some-assembly-required/blob/main/guide/writing-code/uppercaser.md",
+      "license": "CC BY-SA 4.0, code MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/some-assembly-required-uppercaser.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/blot-square-disarray",
+      "title": "Square Disarray with Blot",
+      "description": "Make a generative art grid of squares that grows more chaotic, in the Blot editor.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/blot-square-disarray/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Leo McElroy",
+          "github": "leomcelroy"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [
+        "blot"
+      ],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "blot",
+      "program": {
+        "slug": "blot",
+        "name": "Blot",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/blot/",
+        "site": "https://blot.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/blot/icon.svg",
+        "logo": null,
+        "art": "The icon is from Blot's own site; the project is open source at github.com/hackclub/blot (MIT).",
+        "color": "#383854"
+      },
+      "source": "https://github.com/hackclub/blot/blob/main/guides/square-disarray.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/blot-square-disarray.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/python-stock-viewer",
+      "title": "Stock Visualizer in Python",
+      "description": "Make a stock visualizer in Python and learn how to use web requests",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/python-stock-viewer/",
+      "external": null,
+      "authors": [
+        {
+          "name": "sohamb117",
+          "github": "sohamb117"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/python_stock_viewer/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fef-a6a7-716f-a816-a86acd14ce65/0545f63e3d1003e629450f6017d83582d.jpg",
+      "cover": "https://cdn.hackclub.com/01a28fef-a6a7-716f-a816-a86acd14ce65/0545f63e3d1003e629450f6017d83582d.jpg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/vigenere-cipher",
+      "title": "Vigenere Cipher",
+      "description": "Make a cryptographic cipher with python",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/vigenere-cipher/",
+      "external": null,
+      "authors": [
+        {
+          "name": "polytroper",
+          "github": "polytroper"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/vigenere_cipher/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/vigenere-cipher.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/bootos-global-descriptor-table",
+      "title": "Write a Global Descriptor Table",
+      "description": "Build an x86 GDT entry by entry and understand what each bit does.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/bootos-global-descriptor-table/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Ingo Wolf"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Assembly"
+      ],
+      "tags": [],
+      "difficulty": "advanced",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/Choccy-vr/Boot-Web/blob/main/content/guides/notes/globalDescriptionTable.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/bootos-global-descriptor-table.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/krita-plugin",
+      "title": "Write a Krita Plugin in Python",
+      "description": "Script Krita with Python, add actions and a window, then package it as a plugin.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/krita-plugin/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": null,
+      "program": null,
+      "source": "https://wrangler.hackclub.com/docs/krita/",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/krita-plugin.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/bootos-x86-cpu-modes",
+      "title": "x86 CPU modes for OS developers",
+      "description": "Compare real, protected, virtual 8086 and long mode, with code that switches between them.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/bootos-x86-cpu-modes/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Ingo Wolf"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Assembly"
+      ],
+      "tags": [],
+      "difficulty": "advanced",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/Choccy-vr/Boot-Web/blob/main/content/guides/notes/cpuModesArchitectures.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/bootos-x86-cpu-modes.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

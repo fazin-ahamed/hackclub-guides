@@ -1,0 +1,37 @@
+{
+  "slug": "guides/nest-docker",
+  "title": "Running a Project with Docker Compose",
+  "description": "Install Docker on a Linux server and run your app with a compose file.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/nest-docker/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Terminal"
+  ],
+  "languages": [
+    "YAML"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": null,
+  "program": null,
+  "source": "https://guides.hackclub.app/index.php/Docker",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/nest-docker.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

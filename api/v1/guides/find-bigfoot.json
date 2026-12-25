@@ -1,0 +1,45 @@
+{
+  "slug": "guides/find-bigfoot",
+  "title": "Find Bigfoot",
+  "description": "Simple game to find Bigfoot using HTML, CSS and JS",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/find-bigfoot/",
+  "external": null,
+  "authors": [
+    {
+      "name": "ad510",
+      "github": "ad510"
+    },
+    {
+      "name": "qmogh",
+      "github": "qmogh"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games",
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "JavaScript",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/find_bigfoot/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fea-a4d2-7064-832e-32c9708f007a/0demo.png",
+  "cover": "https://cdn.hackclub.com/01a28fea-a4d2-7064-832e-32c9708f007a/0demo.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

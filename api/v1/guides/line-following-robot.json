@@ -1,0 +1,40 @@
+{
+  "slug": "guides/line-following-robot",
+  "title": "Line Following Robot",
+  "description": "Make your very own Line Following Robot",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/line-following-robot/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Prithul0218",
+      "github": "Prithul0218"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [
+    "C++"
+  ],
+  "tags": [
+    "esp32"
+  ],
+  "difficulty": "beginner",
+  "time": "4-6 hours",
+  "minutes": 240,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/line_following_robot/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fec-5e1f-7f9e-a377-d5a66fa21868/4youtube_thumbnail.png",
+  "cover": "https://cdn.hackclub.com/01a28fec-5e1f-7f9e-a377-d5a66fa21868/4youtube_thumbnail.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

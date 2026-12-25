@@ -1,0 +1,18 @@
+{
+  "slug": "bakebuild",
+  "name": "BakeBuild",
+  "description": "Create a CAD model of a cookie cutter and get a 3D printed version plus cookies.",
+  "status": "running",
+  "url": "https://guides.dino.icu/ysws/bakebuild/",
+  "site": "https://bakebuild.hackclub.com/",
+  "icon": null,
+  "logo": null,
+  "art": null,
+  "color": "#2F2B63",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/bakebuild"
+  ]
+}

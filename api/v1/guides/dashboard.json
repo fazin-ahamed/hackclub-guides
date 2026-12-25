@@ -1,0 +1,40 @@
+{
+  "slug": "guides/dashboard",
+  "title": "Dashboard",
+  "description": "Personal dashboard with news and weather",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/dashboard/",
+  "external": null,
+  "authors": [
+    {
+      "name": "shamdasani",
+      "github": "shamdasani"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "CSS",
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/dashboard/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe9-6e01-7f50-af51-97c29e497053/1demo.png",
+  "cover": "https://cdn.hackclub.com/01a28fe9-6e01-7f50-af51-97c29e497053/1demo.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "guides/program-in-a-qr-code",
+  "title": "Fit a Program inside a QR Code",
+  "description": "Shrink an app under three kilobytes and pack it into a scannable data URI.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/program-in-a-qr-code/",
+  "external": null,
+  "authors": [
+    {
+      "name": "commonkestrel"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "JavaScript",
+    "Assembly"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": null,
+  "program": null,
+  "source": "https://saycheese.hackclub.com/tutorial.html",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/program-in-a-qr-code.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

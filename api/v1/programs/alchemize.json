@@ -1,0 +1,23 @@
+{
+  "slug": "alchemize",
+  "name": "Alchemize",
+  "description": "Ship software or hardware projects, earn Aqua Regia and spend it in the shop.",
+  "status": "running",
+  "url": "https://guides.dino.icu/ysws/alchemize/",
+  "site": "https://alchemize.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/alchemize/icon.png",
+  "logo": "https://guides.dino.icu/programs/alchemize/logo.webp",
+  "art": "The logo and potion icon are from the program's own site.",
+  "color": "#3d4e54",
+  "submit": "https://alchemize.hackclub.com",
+  "help": {
+    "channel": "alchemize-help",
+    "url": "https://hackclub.slack.com/archives/C0ASVK0HHEX"
+  },
+  "guideCount": 3,
+  "guideSlugs": [
+    "guides/set-up-git-and-push-your-first-project",
+    "guides/unreal-engine-2d-game",
+    "guides/unreal-engine-getting-started"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "guides/nest-pm2",
+  "title": "Keeping Bots Running with PM2",
+  "description": "Keep a bot or script alive in the background and across reboots with PM2.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/nest-pm2/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Terminal"
+  ],
+  "languages": [
+    "JavaScript",
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "15 minutes",
+  "minutes": 15,
+  "ysws": null,
+  "program": null,
+  "source": "https://guides.hackclub.app/index.php/PM2",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/nest-pm2.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "guides/custom-search",
+  "title": "Custom Search Engine",
+  "description": "Build a personalized search engine with Google's Search API",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/custom-search/",
+  "external": null,
+  "authors": [
+    {
+      "name": "rajanwastaken",
+      "github": "rajanwastaken"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/custom_search/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a29d47-d155-72da-b1f6-6ac2627fa134/0demo.png",
+  "cover": "https://cdn.hackclub.com/01a29d47-d155-72da-b1f6-6ac2627fa134/0demo.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

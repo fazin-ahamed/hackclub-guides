@@ -1,0 +1,47 @@
+{
+  "slug": "guides/embassy-git-and-github",
+  "title": "Git and GitHub from the terminal",
+  "description": "Install Git, clone a repository, commit, branch and fix common mistakes.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/embassy-git-and-github/",
+  "external": null,
+  "authors": [
+    {
+      "name": "cloudglides"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Tools"
+  ],
+  "languages": [
+    "Git"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "20 minutes",
+  "minutes": 20,
+  "ysws": "embassy",
+  "program": {
+    "slug": "embassy",
+    "name": "Embassy",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/embassy/",
+    "site": "https://embassy.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/embassy/icon.png",
+    "logo": "https://guides.dino.icu/programs/embassy/logo.webp",
+    "art": "The icon is the program's own site icon.",
+    "color": "#000000"
+  },
+  "source": "https://github.com/hackclub/embassy/blob/main/content/guides/git-and-github.md",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/embassy-git-and-github.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "guides/ship-docs-web-vercel",
+  "title": "Deploying a Web App with Vercel",
+  "description": "Put a web app on the internet with Vercel, including environment variables.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/ship-docs-web-vercel/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Eric Zilvytis"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/ship/blob/main/content/docs/web/vercel.mdx",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/ship-docs-web-vercel.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

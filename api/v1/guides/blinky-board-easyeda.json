@@ -1,0 +1,54 @@
+{
+  "slug": "guides/blinky-board-easyeda",
+  "title": "Blinky Board: design it in EasyEDA",
+  "description": "Design a 555 timer and CD4017 LED chaser board in EasyEDA; this circuit has no microcontroller.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/blinky-board-easyeda/",
+  "external": null,
+  "authors": [
+    {
+      "name": "CAN"
+    },
+    {
+      "name": "Aarav J",
+      "github": "aaravjhamb"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "PCB",
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [
+    "555 timer"
+  ],
+  "difficulty": "beginner",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": "forge",
+  "program": {
+    "slug": "forge",
+    "name": "Forge",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/forge/",
+    "site": "https://forge.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/forge/icon.png",
+    "logo": "https://guides.dino.icu/programs/forge/logo.webp",
+    "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+    "color": "#f6efe6"
+  },
+  "source": "https://github.com/hackclub/forge/blob/main/guides/blinkyeda/guide.md",
+  "license": "none",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://blueprint.hackclub.com/old-cdn/766c5aee15a8c57b1bd57467f3382fc68c0a627c_unnamed.gif",
+  "cover": "https://blueprint.hackclub.com/old-cdn/766c5aee15a8c57b1bd57467f3382fc68c0a627c_unnamed.gif",
+  "slides": null,
+  "video": null,
+  "buildNext": [
+    "guides/twisted-docs-blinky-assembly"
+  ],
+  "finish": true
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "guides/fusion-360-ruler",
+  "title": "Make a 3D printable ruler in Fusion 360",
+  "description": "Sketch, extrude and pattern your way to a custom ruler you can 3D print.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/fusion-360-ruler/",
+  "external": null,
+  "authors": [
+    {
+      "name": "William",
+      "github": "WilliamPrime"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "CAD"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/haxmas/blob/main/src/content/day-6.md",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/fusion-360-ruler.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

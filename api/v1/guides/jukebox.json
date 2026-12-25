@@ -1,0 +1,52 @@
+{
+  "slug": "guides/jukebox",
+  "title": "Jukebox",
+  "description": "How one maker built a real version of the Minecraft jukebox.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/jukebox/",
+  "external": null,
+  "authors": [
+    {
+      "name": "danieliscrazy"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Highway",
+      "for": "the program it was first written for (ended)",
+      "url": "https://github.com/hackclub/highway"
+    }
+  ],
+  "topics": [
+    "Hardware",
+    "Games"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "4-6 hours",
+  "minutes": 240,
+  "ysws": "highway",
+  "program": {
+    "slug": "highway",
+    "name": "Highway",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/highway/",
+    "site": "https://highway.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/highway/icon.png",
+    "logo": "https://guides.dino.icu/programs/highway/logo.webp",
+    "art": "The logo and icon are from Highway's own open source site, github.com/hackclub/highway (MIT).",
+    "color": "#2e2a54"
+  },
+  "source": "https://github.com/hackclub/highway/blob/main/app/views/guides/jukebox.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/jukebox.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,48 @@
+{
+  "slug": "guides/go-slack-bot",
+  "title": "Build a Slack bot in Go",
+  "description": "Use Socket Mode, events, slash commands and Block Kit with slack-go/slack.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/go-slack-bot/",
+  "external": null,
+  "authors": [
+    {
+      "name": "BananaJeans",
+      "github": "BananaJeanss"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Bots"
+  ],
+  "languages": [
+    "Go"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "3-4 hours",
+  "minutes": 180,
+  "ysws": "go-ship",
+  "program": {
+    "slug": "go-ship",
+    "name": "Go Ship!",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/go-ship/",
+    "site": "https://goship.hackclub.com",
+    "icon": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/favicon.ico",
+    "logo": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/GoShip.webp",
+    "art": "Icon and logo from the Go Ship repository, github.com/hackclub/go-ship (MIT).",
+    "color": "#00ADD8"
+  },
+  "source": "https://github.com/hackclub/go-ship/blob/main/public/guides/slack.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/go-slack-bot.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

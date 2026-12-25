@@ -1,0 +1,18 @@
+{
+  "slug": "the-carnival",
+  "name": "The Carnival",
+  "description": "Build an extension, plugin, or widget for your workflow. The event has ended.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/the-carnival/",
+  "site": "https://carnival.hackclub.com/",
+  "icon": "https://raw.githubusercontent.com/hackclub/the-carnival/main/public/favicon.png",
+  "logo": "https://raw.githubusercontent.com/hackclub/the-carnival/main/public/logo.png",
+  "art": "The icon and wordmark are from the program's website repository.",
+  "color": "#338eda",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/carnival-devlog"
+  ]
+}

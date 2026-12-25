@@ -1,0 +1,37 @@
+{
+  "slug": "guides/draw-a-dino",
+  "title": "Make your first pull request: draw a dino",
+  "description": "Draw a dinosaur and add it to Hack Club's dinosaurs repo with a pull request.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/draw-a-dino/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Tools"
+  ],
+  "languages": [
+    "Markdown"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "20 minutes",
+  "minutes": 20,
+  "ysws": null,
+  "program": null,
+  "source": "https://draw-dino.hackclub.com/",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/draw-a-dino.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

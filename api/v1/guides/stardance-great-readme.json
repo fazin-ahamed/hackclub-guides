@@ -1,0 +1,47 @@
+{
+  "slug": "guides/stardance-great-readme",
+  "title": "Write a README people read",
+  "description": "A structure for a project README, section by section, and the mistakes to avoid.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/stardance-great-readme/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Tools"
+  ],
+  "languages": [
+    "Markdown"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "10 minutes",
+  "minutes": 10,
+  "ysws": "stardance",
+  "program": {
+    "slug": "stardance",
+    "name": "Stardance",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/stardance/",
+    "site": "https://stardance.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/stardance/icon.png",
+    "logo": "https://guides.dino.icu/programs/stardance/logo.webp",
+    "art": "The logo and star are from Stardance's own open source site, github.com/hackclub/stardance.",
+    "color": "#120b26"
+  },
+  "source": "https://stardance.hackclub.com/resources/great_readme",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/stardance-great-readme.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

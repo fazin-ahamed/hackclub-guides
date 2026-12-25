@@ -1,0 +1,191 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 4,
+  "guides": [
+    {
+      "slug": "guides/coral-good-git-commits",
+      "title": "Good Git commits",
+      "description": "Save useful checkpoints and write commit messages that explain your changes.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/coral-good-git-commits/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [
+        "Git"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "10 minutes",
+      "minutes": 10,
+      "ysws": "coral",
+      "program": {
+        "slug": "coral",
+        "name": "Coral",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/coral/",
+        "site": "https://coral.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/coral/icon.png",
+        "logo": "https://guides.dino.icu/programs/coral/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#F9F1E6"
+      },
+      "source": "https://coral.hackclub.com/docs/building/good-git-commits",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/coral-good-git-commits.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/coral-how-to-present-different-project-types",
+      "title": "How to present different project types",
+      "description": "Choose clear demo materials for a website, game, app, command-line tool, hardware project, or creative work.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/coral-how-to-present-different-project-types/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "coral",
+      "program": {
+        "slug": "coral",
+        "name": "Coral",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/coral/",
+        "site": "https://coral.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/coral/icon.png",
+        "logo": "https://guides.dino.icu/programs/coral/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#F9F1E6"
+      },
+      "source": "https://coral.hackclub.com/docs/shipping/how-to-present-different-project-types",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/coral-how-to-present-different-project-types.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/coral-starting-a-software-project",
+      "title": "Starting a software project",
+      "description": "Plan and start a small software project, build its first version, and make it easy for someone else to try.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/coral-starting-a-software-project/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "coral",
+      "program": {
+        "slug": "coral",
+        "name": "Coral",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/coral/",
+        "site": "https://coral.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/coral/icon.png",
+        "logo": "https://guides.dino.icu/programs/coral/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#F9F1E6"
+      },
+      "source": "https://coral.hackclub.com/docs/building/starting-a-software-project",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/coral-starting-a-software-project.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/coral-writing-a-readme",
+      "title": "Writing a README",
+      "description": "What to put in a project README, with Markdown basics and a template to copy.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/coral-writing-a-readme/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [
+        "Markdown"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "20 minutes",
+      "minutes": 20,
+      "ysws": "coral",
+      "program": {
+        "slug": "coral",
+        "name": "Coral",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/coral/",
+        "site": "https://coral.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/coral/icon.png",
+        "logo": "https://guides.dino.icu/programs/coral/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#F9F1E6"
+      },
+      "source": "https://coral.hackclub.com/docs/shipping/writing-a-readme",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/coral-writing-a-readme.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

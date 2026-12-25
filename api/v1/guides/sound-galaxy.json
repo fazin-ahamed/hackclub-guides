@@ -1,0 +1,39 @@
+{
+  "slug": "guides/sound-galaxy",
+  "title": "Sound Galaxy",
+  "description": "Visualize sound by making particles move in a galaxy",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/sound-galaxy/",
+  "external": null,
+  "authors": [
+    {
+      "name": "MatthewStanciu",
+      "github": "MatthewStanciu"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/sound_galaxy/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a29d49-ff5e-7f1d-be18-544a56df9a5c/0demo-4.png",
+  "cover": "https://cdn.hackclub.com/01a29d49-ff5e-7f1d-be18-544a56df9a5c/0demo-4.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

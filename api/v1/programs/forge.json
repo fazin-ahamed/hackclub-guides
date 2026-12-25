@@ -1,0 +1,25 @@
+{
+  "slug": "forge",
+  "name": "Forge",
+  "description": "Design and build hardware projects, get funding and a ticket to Hackaday Supercon.",
+  "status": "running",
+  "url": "https://guides.dino.icu/ysws/forge/",
+  "site": "https://forge.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/forge/icon.png",
+  "logo": "https://guides.dino.icu/programs/forge/logo.webp",
+  "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+  "color": "#f6efe6",
+  "submit": null,
+  "help": null,
+  "guideCount": 8,
+  "guideSlugs": [
+    "guides/blinky-board-easyeda",
+    "guides/blinky-board-kicad",
+    "guides/custom-devboard",
+    "guides/flight-controller",
+    "guides/hackpad",
+    "guides/lora-puck",
+    "guides/split-keyboard",
+    "guides/squeak"
+  ]
+}

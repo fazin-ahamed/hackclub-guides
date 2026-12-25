@@ -1,0 +1,145 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 3,
+  "guides": [
+    {
+      "slug": "guides/unreal-engine-2d-game",
+      "title": "Create a 2D game in Unreal Engine",
+      "description": "Set up sprites, a playable character and animation for a 2D game in Unreal Engine.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/unreal-engine-2d-game/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Utkarsh Chandel",
+          "github": "utkarshimo"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "alchemize",
+      "program": {
+        "slug": "alchemize",
+        "name": "Alchemize",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/alchemize/",
+        "site": "https://alchemize.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/alchemize/icon.png",
+        "logo": "https://guides.dino.icu/programs/alchemize/logo.webp",
+        "art": "The logo and potion icon are from the program's own site.",
+        "color": "#3d4e54"
+      },
+      "source": "https://github.com/hackclub/Alchemize/blob/main/src/routes/docs/markdown/Software/UnrealEngine/CreatingA2DGameWithUnrealEngine/Guide.md",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/unreal-engine-2d-game.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/unreal-engine-getting-started",
+      "title": "Getting started with Unreal Engine",
+      "description": "Install Unreal Engine 5, create a project and learn the editor, Blueprints and input.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/unreal-engine-getting-started/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Utkarsh Chandel",
+          "github": "utkarshimo"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "alchemize",
+      "program": {
+        "slug": "alchemize",
+        "name": "Alchemize",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/alchemize/",
+        "site": "https://alchemize.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/alchemize/icon.png",
+        "logo": "https://guides.dino.icu/programs/alchemize/logo.webp",
+        "art": "The logo and potion icon are from the program's own site.",
+        "color": "#3d4e54"
+      },
+      "source": "https://github.com/hackclub/Alchemize/blob/main/src/routes/docs/markdown/Software/UnrealEngine/GettingStartedWithUnrealEngine/GettingStarted.md",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/unreal-engine-getting-started.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/set-up-git-and-push-your-first-project",
+      "title": "Set up Git and push your first project",
+      "description": "Install Git, make your first commit and push a project to GitHub.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/set-up-git-and-push-your-first-project/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Utkarsh Chandel",
+          "github": "utkarshimo"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "20 minutes",
+      "minutes": 20,
+      "ysws": "alchemize",
+      "program": {
+        "slug": "alchemize",
+        "name": "Alchemize",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/alchemize/",
+        "site": "https://alchemize.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/alchemize/icon.png",
+        "logo": "https://guides.dino.icu/programs/alchemize/logo.webp",
+        "art": "The logo and potion icon are from the program's own site.",
+        "color": "#3d4e54"
+      },
+      "source": "https://github.com/hackclub/Alchemize/blob/main/src/routes/docs/markdown/getting-started/Setting%20Up%20Git.md",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/set-up-git-and-push-your-first-project.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

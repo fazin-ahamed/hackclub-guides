@@ -1,0 +1,36 @@
+{
+  "slug": "guides/ai-docs-replicate",
+  "title": "Using Replicate Models",
+  "description": "Call Replicate-hosted models through the Hack Club AI API with JavaScript and cURL examples.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/ai-docs-replicate/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "AI"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/ai-docs/blob/main/guide/replicate.md",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/ai-docs-replicate.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

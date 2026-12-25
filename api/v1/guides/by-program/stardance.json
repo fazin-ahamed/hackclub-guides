@@ -1,0 +1,439 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 9,
+  "guides": [
+    {
+      "slug": "guides/stardance-blare-alarm-clock",
+      "title": "Build your own BLARE alarm clock",
+      "description": "Design and build a BLARE alarm clock: plan the parts, draw the PCB in KiCad, model the case in Onshape and write the ESP32-C3 firmware.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/stardance-blare-alarm-clock/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware",
+        "CAD"
+      ],
+      "languages": [
+        "C++"
+      ],
+      "tags": [
+        "esp32",
+        "xiao",
+        "kicad",
+        "onshape",
+        "alarm clock",
+        "pcb",
+        "cad",
+        "xiao esp32-c3"
+      ],
+      "difficulty": "intermediate",
+      "time": "6 hours",
+      "minutes": 360,
+      "ysws": "stardance",
+      "program": {
+        "slug": "stardance",
+        "name": "Stardance",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/stardance/",
+        "site": "https://stardance.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/stardance/icon.png",
+        "logo": "https://guides.dino.icu/programs/stardance/logo.webp",
+        "art": "The logo and star are from Stardance's own open source site, github.com/hackclub/stardance.",
+        "color": "#120b26"
+      },
+      "source": "https://blare.hackclub.com/docs/getting-started",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/stardance-blare-alarm-clock.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/stardance-build-your-own-blog",
+      "title": "Build Your Own Blog",
+      "description": "Build, customize, and publish your own fullstack blog site with Next.js, MongoDB and Better Auth.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/stardance-build-your-own-blog/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Tony",
+          "github": "tonymac129"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Web"
+      ],
+      "languages": [
+        "TypeScript"
+      ],
+      "tags": [],
+      "difficulty": "advanced",
+      "time": "7 hours",
+      "minutes": 420,
+      "ysws": "stardance",
+      "program": {
+        "slug": "stardance",
+        "name": "Stardance",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/stardance/",
+        "site": "https://stardance.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/stardance/icon.png",
+        "logo": "https://guides.dino.icu/programs/stardance/logo.webp",
+        "art": "The logo and star are from Stardance's own open source site, github.com/hackclub/stardance.",
+        "color": "#120b26"
+      },
+      "source": "https://stardance.hackclub.com/missions/blog/guide",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/stardance-build-your-own-blog.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/stardance-github-repository",
+      "title": "Create your GitHub repository",
+      "description": "Make a GitHub account, install Git, create a public repository and push your first commit.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/stardance-github-repository/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "20 minutes",
+      "minutes": 20,
+      "ysws": "stardance",
+      "program": {
+        "slug": "stardance",
+        "name": "Stardance",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/stardance/",
+        "site": "https://stardance.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/stardance/icon.png",
+        "logo": "https://guides.dino.icu/programs/stardance/logo.webp",
+        "art": "The logo and star are from Stardance's own open source site, github.com/hackclub/stardance.",
+        "color": "#120b26"
+      },
+      "source": "https://stardance.hackclub.com/resources/github_repository",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/stardance-github-repository.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/stardance-give-your-website-a-pulse",
+      "title": "Give Your Website a Pulse",
+      "description": "Build your own custom new tab page with the NASA API: layout, styling and interactivity, then deploy it.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/stardance-give-your-website-a-pulse/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Web"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "3 hours",
+      "minutes": 180,
+      "ysws": "stardance",
+      "program": {
+        "slug": "stardance",
+        "name": "Stardance",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/stardance/",
+        "site": "https://stardance.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/stardance/icon.png",
+        "logo": "https://guides.dino.icu/programs/stardance/logo.webp",
+        "art": "The logo and star are from Stardance's own open source site, github.com/hackclub/stardance.",
+        "color": "#120b26"
+      },
+      "source": "https://stardance.hackclub.com/missions/nasa-page/guide",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/stardance-give-your-website-a-pulse.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/stardance-make-a-slack-bot",
+      "title": "Make a Slack Bot",
+      "description": "Make a Slack bot that responds to custom slash commands.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/stardance-make-a-slack-bot/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Bots"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour 30 minutes",
+      "minutes": 90,
+      "ysws": "stardance",
+      "program": {
+        "slug": "stardance",
+        "name": "Stardance",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/stardance/",
+        "site": "https://stardance.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/stardance/icon.png",
+        "logo": "https://guides.dino.icu/programs/stardance/logo.webp",
+        "art": "The logo and star are from Stardance's own open source site, github.com/hackclub/stardance.",
+        "color": "#120b26"
+      },
+      "source": "https://stardance.hackclub.com/missions/slack-bot/guide",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/stardance-make-a-slack-bot.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/stardance-make-a-warioware-game",
+      "title": "Make a WarioWare Game",
+      "description": "Build a Godot game that tests how fast a player is across a string of mini-games.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/stardance-make-a-warioware-game/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "GDScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "5 hours",
+      "minutes": 300,
+      "ysws": "stardance",
+      "program": {
+        "slug": "stardance",
+        "name": "Stardance",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/stardance/",
+        "site": "https://stardance.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/stardance/icon.png",
+        "logo": "https://guides.dino.icu/programs/stardance/logo.webp",
+        "art": "The logo and star are from Stardance's own open source site, github.com/hackclub/stardance.",
+        "color": "#120b26"
+      },
+      "source": "https://stardance.hackclub.com/missions/wario-ware/guide",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/stardance-make-a-warioware-game.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/stardance-personal-site",
+      "title": "Personal Site",
+      "description": "Make your own personal site, step by step.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/stardance-personal-site/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Web"
+      ],
+      "languages": [
+        "HTML"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": "stardance",
+      "program": {
+        "slug": "stardance",
+        "name": "Stardance",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/stardance/",
+        "site": "https://stardance.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/stardance/icon.png",
+        "logo": "https://guides.dino.icu/programs/stardance/logo.webp",
+        "art": "The logo and star are from Stardance's own open source site, github.com/hackclub/stardance.",
+        "color": "#120b26"
+      },
+      "source": "https://stardance.hackclub.com/missions/personal-page/guide",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/stardance-personal-site.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/stardance-great-readme",
+      "title": "Write a README people read",
+      "description": "A structure for a project README, section by section, and the mistakes to avoid.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/stardance-great-readme/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [
+        "Markdown"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "10 minutes",
+      "minutes": 10,
+      "ysws": "stardance",
+      "program": {
+        "slug": "stardance",
+        "name": "Stardance",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/stardance/",
+        "site": "https://stardance.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/stardance/icon.png",
+        "logo": "https://guides.dino.icu/programs/stardance/logo.webp",
+        "art": "The logo and star are from Stardance's own open source site, github.com/hackclub/stardance.",
+        "color": "#120b26"
+      },
+      "source": "https://stardance.hackclub.com/resources/great_readme",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/stardance-great-readme.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/stardance-good-git-commits",
+      "title": "Write good git commits",
+      "description": "One change per commit, messages the next reader understands, and the mistakes worth avoiding.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/stardance-good-git-commits/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [
+        "Shell"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "10 minutes",
+      "minutes": 10,
+      "ysws": "stardance",
+      "program": {
+        "slug": "stardance",
+        "name": "Stardance",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/stardance/",
+        "site": "https://stardance.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/stardance/icon.png",
+        "logo": "https://guides.dino.icu/programs/stardance/logo.webp",
+        "art": "The logo and star are from Stardance's own open source site, github.com/hackclub/stardance.",
+        "color": "#120b26"
+      },
+      "source": "https://stardance.hackclub.com/resources/good_git_commits",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/stardance-good-git-commits.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

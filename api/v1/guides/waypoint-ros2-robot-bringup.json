@@ -1,0 +1,48 @@
+{
+  "slug": "guides/waypoint-ros2-robot-bringup",
+  "title": "Put Your Package on a Robot",
+  "description": "Install a ROS 2 package on robot hardware and verify safe movement, sensors, and networking.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/waypoint-ros2-robot-bringup/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [
+    "Bash",
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "advanced",
+  "time": "3-4 hours",
+  "minutes": 180,
+  "ysws": "waypoint",
+  "program": {
+    "slug": "waypoint",
+    "name": "Waypoint",
+    "status": "upcoming",
+    "url": "https://guides.dino.icu/ysws/waypoint/",
+    "site": "https://waypoint.hackclub.com",
+    "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+    "logo": null,
+    "art": "Waypoint's star icon from its official site.",
+    "color": "#a633d6"
+  },
+  "source": "https://github.com/hackclub/waypoint/blob/main/website/src/content/docs/guides/robot-bringup.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/waypoint-ros2-robot-bringup.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

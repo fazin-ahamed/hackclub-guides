@@ -1,0 +1,48 @@
+{
+  "slug": "guides/waypoint-add-teleop-and-autonomy",
+  "title": "Add Teleop and Autonomy",
+  "description": "Use standard ROS teleoperation and build a safe, timer-driven autonomous routine.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/waypoint-add-teleop-and-autonomy/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [
+    "Python",
+    "Bash"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": "waypoint",
+  "program": {
+    "slug": "waypoint",
+    "name": "Waypoint",
+    "status": "upcoming",
+    "url": "https://guides.dino.icu/ysws/waypoint/",
+    "site": "https://waypoint.hackclub.com",
+    "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+    "logo": null,
+    "art": "Waypoint's star icon from its official site.",
+    "color": "#a633d6"
+  },
+  "source": "https://github.com/hackclub/waypoint/blob/main/website/src/content/docs/guides/ros2-package-guide/autonomy.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/waypoint-add-teleop-and-autonomy.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "guides/ai-travel",
+  "title": "Make an AI Trip Planner for a Club Adventure",
+  "description": "Build a trip planner with a browser form and a server endpoint that keeps your AI provider key private.",
+  "type": "jam",
+  "url": "https://guides.dino.icu/guides/ai-travel/",
+  "external": null,
+  "authors": [
+    {
+      "name": "ShubhamPatilsd"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "AI",
+    "Clubs"
+  ],
+  "languages": [
+    "HTML",
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1.5-2 hours",
+  "minutes": 90,
+  "ysws": null,
+  "program": null,
+  "source": "https://jams.hackclub.com/jam/ai-travel",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe7-65c1-7c95-bd71-d8e020addff5/00000image__2___1_-2_50.webp",
+  "cover": "https://cdn.hackclub.com/01a28fe7-65c1-7c95-bd71-d8e020addff5/00000image__2___1_-2_50.webp",
+  "slides": "https://www.figma.com/proto/eT0znn6hYdESlhCSfmmwBG/Untitled?type=design&node-id=1-2&t=jECJDbIDCUZQwKjc-1&scaling=contain&page-id=0%3A1&mode=design",
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

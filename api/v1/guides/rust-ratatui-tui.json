@@ -1,0 +1,47 @@
+{
+  "slug": "guides/rust-ratatui-tui",
+  "title": "Rust: Build a Terminal UI with ratatui",
+  "description": "Build a GitHub pull request comment viewer that runs in your terminal.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/rust-ratatui-tui/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Terminal"
+  ],
+  "languages": [
+    "Rust"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "3 hours",
+  "minutes": 180,
+  "ysws": "resolution",
+  "program": {
+    "slug": "resolution",
+    "name": "Resolution",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/resolution/",
+    "site": "https://resolution.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/resolution/icon.png",
+    "logo": null,
+    "art": "The icon is from the program's own open source site, github.com/hackclub/resolution.",
+    "color": "#000005"
+  },
+  "source": "https://rust.resolution.hackclub.com/guides/tui-app",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/rust-ratatui-tui.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

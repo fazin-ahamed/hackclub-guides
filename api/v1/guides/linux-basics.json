@@ -1,0 +1,37 @@
+{
+  "slug": "guides/linux-basics",
+  "title": "Linux basics",
+  "description": "What Linux is and how to move around it from the terminal.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/linux-basics/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Terminal"
+  ],
+  "languages": [
+    "Shell"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": null,
+  "program": null,
+  "source": "https://guides.hackclub.app/index.php/Linux",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/linux-basics.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

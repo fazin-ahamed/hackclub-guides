@@ -1,0 +1,46 @@
+{
+  "slug": "guides/keyboard-design-resources",
+  "title": "Keyboard and macropad design resources and tips",
+  "description": "KiCad libraries, tutorials, 3D models, case measurements and tips for designing a macropad or keyboard.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/keyboard-design-resources/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "15 minutes",
+  "minutes": 15,
+  "ysws": "fabricate",
+  "program": {
+    "slug": "fabricate",
+    "name": "Fabricate",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/fabricate/",
+    "site": "https://fabricate.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/fabricate/icon.png",
+    "logo": "https://guides.dino.icu/programs/fabricate/logo.webp",
+    "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events). The icon is the program's own site icon.",
+    "color": "#1f2d3d"
+  },
+  "source": "https://fabricate.hackclub.com/docs/hackpad/resources",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/keyboard-design-resources.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

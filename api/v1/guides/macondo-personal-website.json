@@ -1,0 +1,48 @@
+{
+  "slug": "guides/macondo-personal-website",
+  "title": "Build your first personal website",
+  "description": "Write a personal page with HTML, style it with Tailwind and describe it in a README.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/macondo-personal-website/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Echo"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "Tailwind CSS"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "macondo",
+  "program": {
+    "slug": "macondo",
+    "name": "Macondo",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/macondo/",
+    "site": "https://macondo.hackclub.com",
+    "icon": null,
+    "logo": "https://guides.dino.icu/programs/macondo/logo.webp",
+    "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events).",
+    "color": "#3a5a40"
+  },
+  "source": "https://macondo.hackclub.com/docs/personal-website",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/macondo-personal-website.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

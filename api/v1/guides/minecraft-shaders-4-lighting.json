@@ -1,0 +1,40 @@
+{
+  "slug": "guides/minecraft-shaders-4-lighting",
+  "title": "Minecraft shaders 4: lighting",
+  "description": "Add normals, sunlight, a sky light colour and gamma correction.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/minecraft-shaders-4-lighting/",
+  "external": null,
+  "authors": [
+    {
+      "name": "ascpixi"
+    },
+    {
+      "name": "Echo"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "GLSL"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/lumen/blob/main/src/content/docs/guides/04-making-it-fancy.mdx",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/minecraft-shaders-4-lighting.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

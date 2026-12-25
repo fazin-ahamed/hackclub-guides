@@ -1,0 +1,145 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 3,
+  "guides": [
+    {
+      "slug": "guides/bash-conditionals",
+      "title": "Bash conditionals",
+      "description": "If, else, elif and case statements in Bash, with an exercise to try them out.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/bash-conditionals/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Terminal"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "bashed",
+      "program": {
+        "slug": "bashed",
+        "name": "Bashed",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/bashed/",
+        "site": "https://bashed.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/bashed/icon.png",
+        "logo": "https://guides.dino.icu/programs/bashed/logo-api.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#2b2e38"
+      },
+      "source": "https://bashed.hackclub.com/guides/bash-conditionals",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/bash-conditionals.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/how-to-fish",
+      "title": "How to fish",
+      "description": "Learn the fish shell's scripting language by building a small command line tool.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/how-to-fish/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Terminal"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": "bashed",
+      "program": {
+        "slug": "bashed",
+        "name": "Bashed",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/bashed/",
+        "site": "https://bashed.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/bashed/icon.png",
+        "logo": "https://guides.dino.icu/programs/bashed/logo-api.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#2b2e38"
+      },
+      "source": "https://bashed.hackclub.com/guides/how-to-fish",
+      "license": "none",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/how-to-fish.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/set-up-bash-on-windows-with-wsl",
+      "title": "Set up Bash on Windows with WSL",
+      "description": "Install WSL so you can write and run Bash scripts on a Windows PC without a virtual machine.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/set-up-bash-on-windows-with-wsl/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Terminal"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "bashed",
+      "program": {
+        "slug": "bashed",
+        "name": "Bashed",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/bashed/",
+        "site": "https://bashed.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/bashed/icon.png",
+        "logo": "https://guides.dino.icu/programs/bashed/logo-api.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#2b2e38"
+      },
+      "source": "https://bashed.hackclub.com/guides/windows",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/set-up-bash-on-windows-with-wsl.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    }
+  ]
+}

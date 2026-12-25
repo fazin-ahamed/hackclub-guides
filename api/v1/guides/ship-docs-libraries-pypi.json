@@ -1,0 +1,40 @@
+{
+  "slug": "guides/ship-docs-libraries-pypi",
+  "title": "Publishing a Package to PyPI",
+  "description": "Set up a Python project, publish it to PyPI and build executables.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/ship-docs-libraries-pypi/",
+  "external": null,
+  "authors": [
+    {
+      "name": "i-am-unknown-81514525"
+    },
+    {
+      "name": "Eric Zilvytis"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/ship/blob/main/content/docs/libraries/pypi.mdx",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/ship-docs-libraries-pypi.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

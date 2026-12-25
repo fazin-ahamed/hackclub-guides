@@ -1,0 +1,48 @@
+{
+  "slug": "guides/cloudfall-self-hosting-basics",
+  "title": "Self-hosting basics",
+  "description": "Set up a small home server with Docker Compose, reach it safely with Tailscale, and keep a separate backup.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/cloudfall-self-hosting-basics/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Archer",
+      "github": "AD-Archer"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "Bash"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": "cloudfall",
+  "program": {
+    "slug": "cloudfall",
+    "name": "CloudFALL",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/cloudfall/",
+    "site": "https://cloudfall.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/cloudfall/icon.png",
+    "logo": "https://guides.dino.icu/programs/cloudfall/logo.webp",
+    "art": "The icon is the program's own site icon.",
+    "color": "#ec3750"
+  },
+  "source": "https://sterndocs.hackclub.com/cloudfall/self-hosting-basics",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/cloudfall-self-hosting-basics.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

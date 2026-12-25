@@ -1,0 +1,38 @@
+{
+  "slug": "guides/selenium",
+  "title": "Twitter Automation",
+  "description": "Automate Everything from twitter login to posting a tweet!",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/selenium/",
+  "external": null,
+  "authors": [
+    {
+      "name": "bajpai244",
+      "github": "bajpai244"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Bots"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/selenium/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/selenium.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

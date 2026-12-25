@@ -1,0 +1,40 @@
+{
+  "slug": "guides/tunes",
+  "title": "Tunes on JS",
+  "description": "Make a piano for your web browser with Tone.js",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/tunes/",
+  "external": null,
+  "authors": [
+    {
+      "name": "sampoder",
+      "github": "sampoder"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/tunes/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28ff2-436f-770b-9cd2-244c77857461/0screenshot_2020-10-10_at_6.17.58_am.png",
+  "cover": "https://cdn.hackclub.com/01a28ff2-436f-770b-9cd2-244c77857461/0screenshot_2020-10-10_at_6.17.58_am.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

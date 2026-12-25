@@ -1,0 +1,39 @@
+{
+  "slug": "guides/api-canvas",
+  "title": "API Canvas",
+  "description": "Make a web API that wreaks havoc on your website",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/api-canvas/",
+  "external": null,
+  "authors": [
+    {
+      "name": "MatthewStanciu",
+      "github": "MatthewStanciu"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "JSON"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/api_canvas/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/api-canvas.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

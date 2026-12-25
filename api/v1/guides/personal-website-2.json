@@ -1,0 +1,39 @@
+{
+  "slug": "guides/personal-website-2",
+  "title": "Personal Website 2",
+  "description": "The personal website workshop, slide-deck style",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/personal-website-2/",
+  "external": null,
+  "authors": [
+    {
+      "name": "MatthewStanciu",
+      "github": "MatthewStanciu"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/personal_website_2/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/personal-website-2.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

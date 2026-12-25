@@ -1,0 +1,38 @@
+{
+  "slug": "guides/rick-roll",
+  "title": "Rickroll",
+  "description": "Use the Nexmo API to call your phone and rickroll you",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/rick-roll/",
+  "external": null,
+  "authors": [
+    {
+      "name": "MatthewStanciu",
+      "github": "MatthewStanciu"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/rick_roll/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/rick-roll.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

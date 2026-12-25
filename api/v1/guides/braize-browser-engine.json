@@ -1,0 +1,47 @@
+{
+  "slug": "guides/braize-browser-engine",
+  "title": "Build a tiny browser engine",
+  "description": "The pieces of a browser engine and the smallest version worth building first.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/braize-browser-engine/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "C++"
+  ],
+  "tags": [],
+  "difficulty": "advanced",
+  "time": "15 minutes",
+  "minutes": 15,
+  "ysws": "braize",
+  "program": {
+    "slug": "braize",
+    "name": "Braize",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/braize/",
+    "site": "https://braize.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/braize/icon.png",
+    "logo": null,
+    "art": "The icon is the favicon of the program's own site.",
+    "color": "#117a7a"
+  },
+  "source": "https://braize.hackclub.com/guides/browser-engine/",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/braize-browser-engine.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

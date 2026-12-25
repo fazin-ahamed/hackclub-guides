@@ -1,0 +1,39 @@
+{
+  "slug": "guides/sveltekit-animal-site",
+  "title": "Make an animal themed site with SvelteKit",
+  "description": "Set up SvelteKit, make components, store state with runes, add pages and deploy to GitHub Pages.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/sveltekit-animal-site/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "Svelte",
+    "JavaScript",
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/The-Zoo/blob/main/zoo.pdf",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/sveltekit-animal-site.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

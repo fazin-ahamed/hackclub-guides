@@ -1,0 +1,21 @@
+{
+  "slug": "stasis",
+  "name": "Stasis",
+  "description": "Hardware projects funded by Hack Club, and a hardware hackathon in Austin, Texas. It ended on 30 June 2026.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/stasis/",
+  "site": "https://stasis.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/stasis/icon.png",
+  "logo": "https://guides.dino.icu/programs/stasis/logo.webp",
+  "art": "The logo and icon are from Stasis's own site repo, github.com/hackclub/stasis.",
+  "color": "#D8D2C3",
+  "submit": null,
+  "help": null,
+  "guideCount": 4,
+  "guideSlugs": [
+    "guides/bluetooth-messenger-display",
+    "guides/spotify-display-a-tutorial",
+    "guides/stasis-hermes-i2c-sensor-board",
+    "guides/stasis-meshtastic-lora"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "guides/color-scheme-generator",
+  "title": "Color Scheme Generator",
+  "description": "Create color schemes using React Hooks",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/color-scheme-generator/",
+  "external": null,
+  "authors": [
+    {
+      "name": "giridhar7632",
+      "github": "giridhar7632"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/color_scheme_generator/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe8-d4d1-7c02-a373-1c29162b2962/0colorschemegenerator.png",
+  "cover": "https://cdn.hackclub.com/01a28fe8-d4d1-7c02-a373-1c29162b2962/0colorschemegenerator.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

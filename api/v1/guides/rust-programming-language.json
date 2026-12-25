@@ -1,0 +1,47 @@
+{
+  "slug": "guides/rust-programming-language",
+  "title": "Rust: Build a Programming Language",
+  "description": "Write a grammar with LALRPOP and a small interpreter for your own language in Rust.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/rust-programming-language/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "Rust"
+  ],
+  "tags": [],
+  "difficulty": "advanced",
+  "time": "4 hours",
+  "minutes": 240,
+  "ysws": "resolution",
+  "program": {
+    "slug": "resolution",
+    "name": "Resolution",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/resolution/",
+    "site": "https://resolution.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/resolution/icon.png",
+    "logo": null,
+    "art": "The icon is from the program's own open source site, github.com/hackclub/resolution.",
+    "color": "#000005"
+  },
+  "source": "https://rust.resolution.hackclub.com/guides/programming-language",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/rust-programming-language.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

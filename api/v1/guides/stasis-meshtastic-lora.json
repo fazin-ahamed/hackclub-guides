@@ -1,0 +1,49 @@
+{
+  "slug": "guides/stasis-meshtastic-lora",
+  "title": "Make a Meshtastic LoRa board",
+  "description": "Hello! In this guide, you will create a custom Meshtastic-enabled LORA board with a microcontroller, antenna, radio chip, and other things.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/stasis-meshtastic-lora/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "PCB",
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [
+    "esp32-s3",
+    "meshtastic"
+  ],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "stasis",
+  "program": {
+    "slug": "stasis",
+    "name": "Stasis",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/stasis/",
+    "site": "https://stasis.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/stasis/icon.png",
+    "logo": "https://guides.dino.icu/programs/stasis/logo.webp",
+    "art": "The logo and icon are from Stasis's own site repo, github.com/hackclub/stasis.",
+    "color": "#D8D2C3"
+  },
+  "source": "https://github.com/hackclub/stasis/blob/main/app/starter-projects/content/meshtastic-lora.mdx",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/stasis-meshtastic-lora.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

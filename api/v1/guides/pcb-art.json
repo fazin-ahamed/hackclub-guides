@@ -1,0 +1,58 @@
+{
+  "slug": "guides/pcb-art",
+  "title": "PCB Art",
+  "description": "Here's how to add art and polish to your PCB!",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/pcb-art/",
+  "external": null,
+  "authors": [
+    {
+      "name": "acon",
+      "github": "acornitum"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Solder",
+      "for": "Hack Club's PCB program, the source of this guide",
+      "url": "https://github.com/hackclub/solder"
+    },
+    {
+      "name": "Solder",
+      "for": "the program it was first written for (ended)",
+      "url": "https://github.com/hackclub/solder"
+    }
+  ],
+  "topics": [
+    "PCB",
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": "solder",
+  "program": {
+    "slug": "solder",
+    "name": "Solder",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/solder/",
+    "site": "https://solder.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/solder/icon.png",
+    "logo": null,
+    "art": "The icon is the program's own site icon.",
+    "color": "#c05621"
+  },
+  "source": "https://github.com/hackclub/solder/blob/main/src/pages/art.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/pcb-art.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

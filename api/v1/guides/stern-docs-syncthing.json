@@ -1,0 +1,36 @@
+{
+  "slug": "guides/stern-docs-syncthing",
+  "title": "Syncthing",
+  "description": "Keep folders in sync across your devices with Syncthing, peer to peer.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/stern-docs-syncthing/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Tools"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/stern-docs/blob/main/content/cloudfall/guides/syncthing.md",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/stern-docs-syncthing.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

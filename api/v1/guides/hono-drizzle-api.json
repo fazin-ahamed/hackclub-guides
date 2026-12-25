@@ -1,0 +1,37 @@
+{
+  "slug": "guides/hono-drizzle-api",
+  "title": "Build your own API with Hono, SQLite and Drizzle",
+  "description": "Write a small web API in TypeScript that stores its data in a SQLite database.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/hono-drizzle-api/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Deployor"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "TypeScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1-2 hours",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/hackmas-day-4/blob/main/README.md",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/hono-drizzle-api.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "hackxpansion",
+  "name": "Hackxpansion",
+  "description": "Design expansion cards for a handheld console and earn the console. It ended in 2026.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/hackxpansion/",
+  "site": "https://hackxpansion.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/hackxpansion/icon.png",
+  "logo": null,
+  "art": "The icon is from the program's own site.",
+  "color": "#62a0ea",
+  "submit": null,
+  "help": {
+    "channel": "hackxpansion",
+    "url": "https://hackclub.slack.com/archives/C0A9B4152BY"
+  },
+  "guideCount": 3,
+  "guideSlugs": [
+    "guides/hackxpansion-first-app",
+    "guides/hackxpansion-first-driver",
+    "guides/hackxpansion-first-module"
+  ]
+}

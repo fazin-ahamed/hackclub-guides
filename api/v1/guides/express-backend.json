@@ -1,0 +1,37 @@
+{
+  "slug": "guides/express-backend",
+  "title": "Build a backend with Express",
+  "description": "Learn how a server answers requests, run your first Node.js server and put it online.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/express-backend/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://express.athena.hackclub.com/home",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/express-backend.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

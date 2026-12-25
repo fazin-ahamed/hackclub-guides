@@ -1,0 +1,39 @@
+{
+  "slug": "guides/robot-emails",
+  "title": "Robotic Emails",
+  "description": "Build a mass-emailer with easy templating in Python",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/robot-emails/",
+  "external": null,
+  "authors": [
+    {
+      "name": "rohan-bansal",
+      "github": "rohan-bansal"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "Python",
+    "Go"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45-60 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/robot_emails/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-18",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/robot-emails.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

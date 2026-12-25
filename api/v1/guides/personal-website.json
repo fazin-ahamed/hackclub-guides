@@ -1,0 +1,45 @@
+{
+  "slug": "guides/personal-website",
+  "title": "Personal Website",
+  "description": "Make your first website from scratch",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/personal-website/",
+  "external": null,
+  "authors": [
+    {
+      "name": "MaxWofford",
+      "github": "MaxWofford"
+    }
+  ],
+  "credits": [
+    {
+      "name": "jonleung",
+      "for": "the optional circular portrait styling tip",
+      "url": "https://github.com/jonleung"
+    }
+  ],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/personal_website/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/personal-website.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

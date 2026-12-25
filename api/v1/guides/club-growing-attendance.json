@@ -1,0 +1,35 @@
+{
+  "slug": "guides/club-growing-attendance",
+  "title": "Growing Attendance with Handouts",
+  "description": "How one club leader went from eight to fourteen members in a week.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/club-growing-attendance/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Dina Elhanan"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Clubs"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "5 minutes",
+  "minutes": 5,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/hackclub/blob/main/clubs/guides/doubling-attendance.md",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/club-growing-attendance.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

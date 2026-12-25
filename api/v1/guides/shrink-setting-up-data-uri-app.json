@@ -1,0 +1,47 @@
+{
+  "slug": "guides/shrink-setting-up-data-uri-app",
+  "title": "Setting up a compact HTML app",
+  "description": "Set up an HTML project that builds a compact data URI with Terser.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/shrink-setting-up-data-uri-app/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": "shrink",
+  "program": {
+    "slug": "shrink",
+    "name": "Shrink",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/shrink/",
+    "site": "https://shrink.hackclub.dev",
+    "icon": "https://raw.githubusercontent.com/hackclub/shrink/main/app/icon.png",
+    "logo": "https://raw.githubusercontent.com/hackclub/shrink/main/public/design/shrink-logo.svg",
+    "art": "Official Shrink icon and wordmark from github.com/hackclub/shrink.",
+    "color": "#ffffff"
+  },
+  "source": "https://github.com/hackclub/shrink/blob/main/app/%28guides%29/app/guides/content/setup.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/shrink-setting-up-data-uri-app.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

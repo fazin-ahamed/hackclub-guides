@@ -1,0 +1,39 @@
+{
+  "slug": "guides/tree-machine",
+  "title": "Tree Machine",
+  "description": "Generate virtual trees with p5",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/tree-machine/",
+  "external": null,
+  "authors": [
+    {
+      "name": "polytroper",
+      "github": "polytroper"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/tree_machine/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28ff2-3280-7af9-9720-696eedd1cd1c/0demo-5.png",
+  "cover": "https://cdn.hackclub.com/01a28ff2-3280-7af9-9720-696eedd1cd1c/0demo-5.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "guides/meme-generator",
+  "title": "Meme Generator",
+  "description": "Create your own meme generator with HTML, CSS, and JavaScript!",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/meme-generator/",
+  "external": null,
+  "authors": [
+    {
+      "name": "aaryanporwal",
+      "github": "aaryanporwal"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/meme_generator/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fec-8c27-7ad6-aaa8-1147c7ec3522/0image.png",
+  "cover": "https://cdn.hackclub.com/01a28fec-8c27-7ad6-aaa8-1147c7ec3522/0image.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

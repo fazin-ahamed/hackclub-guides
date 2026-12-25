@@ -1,0 +1,38 @@
+{
+  "slug": "guides/cpu-land-slice-dat-time",
+  "title": "Putting the You in CPU 2: Slice Dat Time",
+  "description": "How the kernel uses hardware interrupts to share one processor between many programs.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/cpu-land-slice-dat-time/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Lexi Mattick"
+    },
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/putting-the-you-in-cpu/blob/main/src/content/chapters/2-slice-dat-time.mdx",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/cpu-land-slice-dat-time.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

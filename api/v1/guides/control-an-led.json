@@ -1,0 +1,38 @@
+{
+  "slug": "guides/control-an-led",
+  "title": "Control an LED!",
+  "description": "Build an IoT project with Cayenne on your Raspberry Pi",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/control-an-led/",
+  "external": null,
+  "authors": [
+    {
+      "name": "1061999",
+      "github": "1061999"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [
+    "raspberry pi"
+  ],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/control_an_led/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/control-an-led.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

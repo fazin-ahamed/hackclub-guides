@@ -1,0 +1,35 @@
+{
+  "slug": "guides/club-development-teams",
+  "title": "Development Teams",
+  "description": "Split your club into small teams that build real projects for your community.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/club-development-teams/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Jack Margeson"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Clubs"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "8 minutes",
+  "minutes": 8,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/hackclub/blob/main/clubs/guides/meeting_models/development-teams.md",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/club-development-teams.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "blueprint",
+  "name": "Blueprint",
+  "description": "Design a hardware project, like a macropad, and get it sent to you by Hack Club. It ended on 31 March 2026.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/blueprint/",
+  "site": "https://blueprint.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/blueprint/icon.png",
+  "logo": "https://guides.dino.icu/programs/blueprint/logo.webp",
+  "art": "The logo and icon are from Blueprint's public site repo, github.com/hackclub/blueprint.",
+  "color": "#338eda",
+  "submit": null,
+  "help": {
+    "channel": "blueprint",
+    "url": "https://hackclub.slack.com/archives/C083S537USC"
+  },
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/qmk-on-a-keyboard"
+  ]
+}

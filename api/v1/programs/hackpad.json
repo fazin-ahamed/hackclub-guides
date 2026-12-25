@@ -1,0 +1,20 @@
+{
+  "slug": "hackpad",
+  "name": "Hackpad",
+  "description": "Design and build a custom macropad, including its PCB, case and firmware.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/hackpad/",
+  "site": "https://hackpad.hackclub.com",
+  "icon": "https://hackpad.hackclub.com/favicon.ico",
+  "logo": null,
+  "art": "The icon is Hackpad's official site favicon; program details are from its site and repository.",
+  "color": "#ec3750",
+  "submit": null,
+  "help": null,
+  "guideCount": 3,
+  "guideSlugs": [
+    "guides/hackpad-adding-components",
+    "guides/hackpad-assembly",
+    "guides/hackpad-macropad"
+  ]
+}

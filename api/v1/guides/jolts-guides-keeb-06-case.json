@@ -1,0 +1,37 @@
+{
+  "slug": "guides/jolts-guides-keeb-06-case",
+  "title": "Mechanical Keyboard: Design the case",
+  "description": "Design a 3D-printable case that fits your keyboard PCB and switches.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/jolts-guides-keeb-06-case/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware",
+    "CAD"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/jolts/blob/main/content/guides/keeb/06-case.mdx",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/jolts-guides-keeb-06-case.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

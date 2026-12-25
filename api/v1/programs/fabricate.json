@@ -1,0 +1,22 @@
+{
+  "slug": "fabricate",
+  "name": "Fabricate",
+  "description": "Design a hardware project and we will pay for it.",
+  "status": "running",
+  "url": "https://guides.dino.icu/ysws/fabricate/",
+  "site": "https://fabricate.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/fabricate/icon.png",
+  "logo": "https://guides.dino.icu/programs/fabricate/logo.webp",
+  "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events). The icon is the program's own site icon.",
+  "color": "#1f2d3d",
+  "submit": null,
+  "help": null,
+  "guideCount": 5,
+  "guideSlugs": [
+    "guides/design-a-case",
+    "guides/fabricate-blare-firmware",
+    "guides/fabricate-devboard",
+    "guides/fabricate-midi-keypad",
+    "guides/keyboard-design-resources"
+  ]
+}

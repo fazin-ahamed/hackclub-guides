@@ -1,0 +1,35 @@
+{
+  "slug": "guides/club-hack-camp",
+  "title": "Running a Hack Camp",
+  "description": "Plan and run a week long summer coding camp for younger students.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/club-hack-camp/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Megan Cui"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Clubs"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "25 minutes",
+  "minutes": 25,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/hackclub/blob/main/clubs/guides/hack-camps.md",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/club-hack-camp.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

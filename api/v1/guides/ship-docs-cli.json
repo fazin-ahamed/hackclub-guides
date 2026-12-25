@@ -1,0 +1,44 @@
+{
+  "slug": "guides/ship-docs-cli",
+  "title": "Publishing a Command Line Tool",
+  "description": "Publish a CLI to npm, PyPI, Crates.io or Go, or ship standalone binaries.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/ship-docs-cli/",
+  "external": null,
+  "authors": [
+    {
+      "name": "ObayM"
+    },
+    {
+      "name": "Eric Zilvytis"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Terminal",
+    "Software"
+  ],
+  "languages": [
+    "JavaScript",
+    "Python",
+    "Rust",
+    "Go"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/ship/blob/main/content/docs/cli/cli.mdx",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/ship-docs-cli.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

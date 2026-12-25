@@ -1,0 +1,49 @@
+{
+  "slug": "guides/leds-guide",
+  "title": "Designing with 5mm LEDs",
+  "description": "Wire, drive, code and lay out circuit boards with ordinary and RGB LEDs.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/leds-guide/",
+  "external": null,
+  "authors": [
+    {
+      "name": "MeghanaM4"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "PCB",
+    "Hardware"
+  ],
+  "languages": [
+    "Arduino",
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "3 hours",
+  "minutes": 180,
+  "ysws": "half-life",
+  "program": {
+    "slug": "half-life",
+    "name": "Half Life",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/half-life/",
+    "site": "https://halflife.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/half-life/icon.png",
+    "logo": "https://guides.dino.icu/programs/half-life/logo.webp",
+    "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+    "color": "#31222c"
+  },
+  "source": "https://github.com/hackclub/halflife/blob/main/src/lib/starters/guides/leds.ts",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/leds-guide.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

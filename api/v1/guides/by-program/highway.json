@@ -1,0 +1,385 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 7,
+  "guides": [
+    {
+      "slug": "guides/custom-keycaps",
+      "title": "Custom Keycaps",
+      "description": "Try making your own custom keycaps!",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/custom-keycaps/",
+      "external": null,
+      "authors": [
+        {
+          "name": "egg_splats"
+        },
+        {
+          "name": "hunk egg",
+          "github": "geg-tech"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Highway",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/highway"
+        }
+      ],
+      "topics": [
+        "CAD"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "2-3 hours",
+      "minutes": 120,
+      "ysws": "highway",
+      "program": {
+        "slug": "highway",
+        "name": "Highway",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/highway/",
+        "site": "https://highway.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/highway/icon.png",
+        "logo": "https://guides.dino.icu/programs/highway/logo.webp",
+        "art": "The logo and icon are from Highway's own open source site, github.com/hackclub/highway (MIT).",
+        "color": "#2e2a54"
+      },
+      "source": "https://github.com/hackclub/highway/blob/main/app/views/guides/custom-keycaps.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/custom-keycaps.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/decorative-cad",
+      "title": "Decorative CAD",
+      "description": "Fusion techniques for the decorative parts of a case: patterns, text, fillets and more.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/decorative-cad/",
+      "external": null,
+      "authors": [
+        {
+          "name": "egg_splats"
+        },
+        {
+          "name": "hunk egg",
+          "github": "geg-tech"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Highway",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/highway"
+        }
+      ],
+      "topics": [
+        "CAD"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "highway",
+      "program": {
+        "slug": "highway",
+        "name": "Highway",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/highway/",
+        "site": "https://highway.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/highway/icon.png",
+        "logo": "https://guides.dino.icu/programs/highway/logo.webp",
+        "art": "The logo and icon are from Highway's own open source site, github.com/hackclub/highway (MIT).",
+        "color": "#2e2a54"
+      },
+      "source": "https://github.com/hackclub/highway/blob/main/app/views/guides/decorative-cad-tips.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/decorative-cad.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/double-row-keyboards",
+      "title": "Double Row Keyboards!",
+      "description": "Wire a big keyboard with encoders, a screen and RGB on a Pico without an IO expander.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/double-row-keyboards/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Taran Mittal",
+          "github": "Taran-the-Idiot"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Highway",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/highway"
+        }
+      ],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [
+        "raspberry pi pico"
+      ],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "highway",
+      "program": {
+        "slug": "highway",
+        "name": "Highway",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/highway/",
+        "site": "https://highway.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/highway/icon.png",
+        "logo": "https://guides.dino.icu/programs/highway/logo.webp",
+        "art": "The logo and icon are from Highway's own open source site, github.com/hackclub/highway (MIT).",
+        "color": "#2e2a54"
+      },
+      "source": "https://github.com/hackclub/highway/blob/main/app/views/guides/doublerow.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/double-row-keyboards.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/jukebox",
+      "title": "Jukebox",
+      "description": "How one maker built a real version of the Minecraft jukebox.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/jukebox/",
+      "external": null,
+      "authors": [
+        {
+          "name": "danieliscrazy"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Highway",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/highway"
+        }
+      ],
+      "topics": [
+        "Hardware",
+        "Games"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "4-6 hours",
+      "minutes": 240,
+      "ysws": "highway",
+      "program": {
+        "slug": "highway",
+        "name": "Highway",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/highway/",
+        "site": "https://highway.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/highway/icon.png",
+        "logo": "https://guides.dino.icu/programs/highway/logo.webp",
+        "art": "The logo and icon are from Highway's own open source site, github.com/hackclub/highway (MIT).",
+        "color": "#2e2a54"
+      },
+      "source": "https://github.com/hackclub/highway/blob/main/app/views/guides/jukebox.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/jukebox.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/keyboard",
+      "title": "Keyboard",
+      "description": "Hi, I'm Dodge1, and this is my guide for designing your own keyboard.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/keyboard/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Dodge1",
+          "github": "Dodge100"
+        },
+        {
+          "name": "DDbrother",
+          "github": "DDbrother9999"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Highway",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/highway"
+        }
+      ],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "n/a",
+      "minutes": null,
+      "ysws": "highway",
+      "program": {
+        "slug": "highway",
+        "name": "Highway",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/highway/",
+        "site": "https://highway.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/highway/icon.png",
+        "logo": "https://guides.dino.icu/programs/highway/logo.webp",
+        "art": "The logo and icon are from Highway's own open source site, github.com/hackclub/highway (MIT).",
+        "color": "#2e2a54"
+      },
+      "source": "https://github.com/hackclub/highway/blob/main/app/views/guides/keyboard.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/keyboard.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/easyeda-2-kicad-guide",
+      "title": "Move an EasyEDA project to KiCad",
+      "description": "A lot of us probably went through the pain of using EasyEDA when starting pcb designing.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/easyeda-2-kicad-guide/",
+      "external": null,
+      "authors": [
+        {
+          "name": "spectralo",
+          "github": "espcaa"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Highway",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/highway"
+        }
+      ],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "highway",
+      "program": {
+        "slug": "highway",
+        "name": "Highway",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/highway/",
+        "site": "https://highway.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/highway/icon.png",
+        "logo": "https://guides.dino.icu/programs/highway/logo.webp",
+        "art": "The logo and icon are from Highway's own open source site, github.com/hackclub/highway (MIT).",
+        "color": "#2e2a54"
+      },
+      "source": "https://github.com/hackclub/highway/blob/main/app/views/guides/easyeda2kicad.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/easyeda-2-kicad-guide.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/the-anicept-vex-my-adventures-with-a-corexy-3d-printer",
+      "title": "The Anicept Vex: my adventures with a CoreXY 3D Printer",
+      "description": "How one maker designed and built a CoreXY 3D printer, with the safety rules to follow first.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/the-anicept-vex-my-adventures-with-a-corexy-3d-printer/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Anicetus"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Highway",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/highway"
+        }
+      ],
+      "topics": [
+        "CAD"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30-45 minutes",
+      "minutes": 30,
+      "ysws": "highway",
+      "program": {
+        "slug": "highway",
+        "name": "Highway",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/highway/",
+        "site": "https://highway.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/highway/icon.png",
+        "logo": "https://guides.dino.icu/programs/highway/logo.webp",
+        "art": "The logo and icon are from Highway's own open source site, github.com/hackclub/highway (MIT).",
+        "color": "#2e2a54"
+      },
+      "source": "https://github.com/hackclub/highway/blob/main/app/views/guides/anicept-vex-corexy.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/the-anicept-vex-my-adventures-with-a-corexy-3d-printer.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    }
+  ]
+}

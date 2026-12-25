@@ -1,0 +1,9 @@
+# Hackxpansion
+
+> Design expansion cards for a handheld console and earn the console. It ended in 2026.
+
+Page: https://guides.dino.icu/ysws/hackxpansion/
+
+Hackxpansion asked you to design four expansion cards for a handheld console, get funding to build them and write apps that use them, in return for the console they plug into. The deadline was moved to 30 September 2026. It has ended, so you can't submit to it any more.
+
+## Guides

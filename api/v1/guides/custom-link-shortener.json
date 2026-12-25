@@ -1,0 +1,38 @@
+{
+  "slug": "guides/custom-link-shortener",
+  "title": "Custom Link Shortener",
+  "description": "Build your own custom link shortener to save time remembering links.",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/custom-link-shortener/",
+  "external": null,
+  "authors": [
+    {
+      "name": "shreyfirst",
+      "github": "shreyfirst"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/custom_link_shortener/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a29d47-d01d-7fa5-a7a5-0b7392b6a3ea/0image.png",
+  "cover": "https://cdn.hackclub.com/01a29d47-d01d-7fa5-a7a5-0b7392b6a3ea/0image.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

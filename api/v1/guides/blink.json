@@ -1,0 +1,40 @@
+{
+  "slug": "guides/blink",
+  "title": "Blink",
+  "description": "Blink an LED with Arduino",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/blink/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Athulbless",
+      "github": "Athulbless"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [
+    "C++"
+  ],
+  "tags": [
+    "arduino uno"
+  ],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/blink/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/blink.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

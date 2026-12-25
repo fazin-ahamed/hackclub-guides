@@ -1,0 +1,40 @@
+{
+  "slug": "guides/seven-segment-display",
+  "title": "Electronic Die",
+  "description": "Create an electronic die using a seven segment LED display",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/seven-segment-display/",
+  "external": null,
+  "authors": [
+    {
+      "name": "giridhar7632",
+      "github": "giridhar7632"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [
+    "C"
+  ],
+  "tags": [
+    "arduino uno"
+  ],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/seven_segment_display/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28ff0-b1b9-7e86-b46c-bdc842cbc3ff/01final_circuit.png",
+  "cover": "https://cdn.hackclub.com/01a28ff0-b1b9-7e86-b46c-bdc842cbc3ff/01final_circuit.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

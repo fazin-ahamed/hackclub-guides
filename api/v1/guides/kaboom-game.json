@@ -1,0 +1,39 @@
+{
+  "slug": "guides/kaboom-game",
+  "title": "Build a game (with explosions!)",
+  "description": "In this Jam, you'll be designing and creating a fun platformer-style game and sharing it with your friends.",
+  "type": "jam",
+  "url": "https://guides.dino.icu/guides/kaboom-game/",
+  "external": null,
+  "authors": [
+    {
+      "name": "ajs256",
+      "github": "ajs256"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games",
+    "Web"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": null,
+  "program": null,
+  "source": "https://jams.hackclub.com/jam/kaboom-game",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a29d47-f458-753b-959e-7a2d8e2aeb2f/0kaboom.gif",
+  "cover": "https://cdn.hackclub.com/01a29d47-f458-753b-959e-7a2d8e2aeb2f/0kaboom.gif",
+  "slides": "https://www.figma.com/proto/fUIpjYIAnybmQXUOr8rEPn/KaboomJam?type=design&node-id=1-2&t=phUMnwxbFt7UStva-1&scaling=contain&page-id=0%3A1&mode=design",
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

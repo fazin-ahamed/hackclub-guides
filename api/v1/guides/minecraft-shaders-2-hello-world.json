@@ -1,0 +1,40 @@
+{
+  "slug": "guides/minecraft-shaders-2-hello-world",
+  "title": "Minecraft shaders 2: hello, world",
+  "description": "Set up a shader pack template, run it in Minecraft and invert the colours.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/minecraft-shaders-2-hello-world/",
+  "external": null,
+  "authors": [
+    {
+      "name": "ascpixi"
+    },
+    {
+      "name": "Echo"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "GLSL"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/lumen/blob/main/src/content/docs/guides/02-hello-world.mdx",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/minecraft-shaders-2-hello-world.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

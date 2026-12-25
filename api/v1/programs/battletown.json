@@ -1,0 +1,18 @@
+{
+  "slug": "battletown",
+  "name": "Battletown",
+  "description": "Make projects, fight bosses and get loot.",
+  "status": "running",
+  "url": "https://guides.dino.icu/ysws/battletown/",
+  "site": "https://battletown.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/battletown/icon.png",
+  "logo": "https://guides.dino.icu/programs/battletown/logo-api.webp",
+  "art": "The icon is the program's own site icon.",
+  "color": "#FF4697",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/battletown-github-desktop"
+  ]
+}

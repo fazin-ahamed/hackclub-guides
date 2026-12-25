@@ -1,0 +1,620 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 15,
+  "guides": [
+    {
+      "slug": "guides/selenium-cookie-clicker",
+      "title": "Automate Cookie Clicker with Python and Selenium",
+      "description": "Write a script that drives a real browser to click cookies and buy buildings.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/selenium-cookie-clicker/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Aditya"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Bots",
+        "Tools"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30-60 minutes",
+      "minutes": 30,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/hackmas-day-8/blob/main/README.md",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/selenium-cookie-clicker.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/slack-pfp",
+      "title": "Automating your Slack Profile Picture",
+      "description": "Make a program that changes your Slack profile picture based on the time of day.",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/slack-pfp/",
+      "external": null,
+      "authors": [
+        {
+          "name": "sampoder",
+          "github": "sampoder"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Bots"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/slack_pfp/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28ff1-0946-7098-bb75-e3cf773470e3/0screen_shot_2020-12-08_at_9.38.36_am.png",
+      "cover": "https://cdn.hackclub.com/01a28ff1-0946-7098-bb75-e3cf773470e3/0screen_shot_2020-12-08_at_9.38.36_am.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/go-slack-bot",
+      "title": "Build a Slack bot in Go",
+      "description": "Use Socket Mode, events, slash commands and Block Kit with slack-go/slack.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/go-slack-bot/",
+      "external": null,
+      "authors": [
+        {
+          "name": "BananaJeans",
+          "github": "BananaJeanss"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Bots"
+      ],
+      "languages": [
+        "Go"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "3-4 hours",
+      "minutes": 180,
+      "ysws": "go-ship",
+      "program": {
+        "slug": "go-ship",
+        "name": "Go Ship!",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/go-ship/",
+        "site": "https://goship.hackclub.com",
+        "icon": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/favicon.ico",
+        "logo": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/GoShip.webp",
+        "art": "Icon and logo from the Go Ship repository, github.com/hackclub/go-ship (MIT).",
+        "color": "#00ADD8"
+      },
+      "source": "https://github.com/hackclub/go-ship/blob/main/public/guides/slack.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/go-slack-bot.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/ship-docs-chat-bots-discord",
+      "title": "Build and Host a Discord Bot",
+      "description": "Create a Discord application, write a bot in JavaScript or Python and keep it online.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/ship-docs-chat-bots-discord/",
+      "external": null,
+      "authors": [
+        {
+          "name": "ObayM"
+        },
+        {
+          "name": "Eric Zilvytis"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Bots"
+      ],
+      "languages": [
+        "JavaScript",
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1-2 hours",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/ship/blob/main/content/docs/chat-bots/discord.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/ship-docs-chat-bots-discord.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/ship-docs-chat-bots-slack",
+      "title": "Build and Host a Slack Bot with Bolt",
+      "description": "Create a Slack app, write a bot with Bolt in JavaScript or Python and keep it online.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/ship-docs-chat-bots-slack/",
+      "external": null,
+      "authors": [
+        {
+          "name": "ObayM"
+        },
+        {
+          "name": "Eric Zilvytis"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Bots"
+      ],
+      "languages": [
+        "JavaScript",
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1-2 hours",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/ship/blob/main/content/docs/chat-bots/slack.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/ship-docs-chat-bots-slack.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/ship-docs-chat-bots-telegram",
+      "title": "Build and Host a Telegram Bot",
+      "description": "Register a bot with BotFather, write it in Python or JavaScript and keep it online.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/ship-docs-chat-bots-telegram/",
+      "external": null,
+      "authors": [
+        {
+          "name": "ObayM"
+        },
+        {
+          "name": "Eric Zilvytis"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Bots"
+      ],
+      "languages": [
+        "Python",
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1-2 hours",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/ship/blob/main/content/docs/chat-bots/telegram.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/ship-docs-chat-bots-telegram.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/discord-message-bot",
+      "title": "Discord Custom Message Bot",
+      "description": "Save your own own custom messages with a Discord Bot!",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/discord-message-bot/",
+      "external": null,
+      "authors": [
+        {
+          "name": "JakeGerber",
+          "github": "JakeGerber"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Bots"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/discord_message_bot/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fea-0d89-7663-89a5-d347202d31b4/examplebot.png",
+      "cover": "https://cdn.hackclub.com/01a28fea-0d89-7663-89a5-d347202d31b4/examplebot.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/discord-bot-with-rust",
+      "title": "Discord poll bot in Rust",
+      "description": "Make a Discord polling bot in Rust using the Serenity library",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/discord-bot-with-rust/",
+      "external": null,
+      "authors": [
+        {
+          "name": "anirudhb",
+          "github": "anirudhb"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Bots"
+      ],
+      "languages": [
+        "Rust"
+      ],
+      "tags": [],
+      "difficulty": "advanced",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/discord_bot_with_rust/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fe9-e06f-7622-b2c7-e8f1c71f8ba3/0poll-bot-example.gif",
+      "cover": "https://cdn.hackclub.com/01a28fe9-e06f-7622-b2c7-e8f1c71f8ba3/0poll-bot-example.gif",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/hello-bot",
+      "title": "Hello Bot",
+      "description": "A Discord bot with a simple \"Hello World!\" command.",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/hello-bot/",
+      "external": null,
+      "authors": [
+        {
+          "name": "hickorysb",
+          "github": "hickorysb"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Bots"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/hello_bot/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/hello-bot.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/stardance-make-a-slack-bot",
+      "title": "Make a Slack Bot",
+      "description": "Make a Slack bot that responds to custom slash commands.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/stardance-make-a-slack-bot/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Bots"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour 30 minutes",
+      "minutes": 90,
+      "ysws": "stardance",
+      "program": {
+        "slug": "stardance",
+        "name": "Stardance",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/stardance/",
+        "site": "https://stardance.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/stardance/icon.png",
+        "logo": "https://guides.dino.icu/programs/stardance/logo.webp",
+        "art": "The logo and star are from Stardance's own open source site, github.com/hackclub/stardance.",
+        "color": "#120b26"
+      },
+      "source": "https://stardance.hackclub.com/missions/slack-bot/guide",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/stardance-make-a-slack-bot.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/pyramid-discord-bot",
+      "title": "Pyramid Bot",
+      "description": "Build a Discord bot that makes pyramids!",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/pyramid-discord-bot/",
+      "external": null,
+      "authors": [
+        {
+          "name": "safinsingh",
+          "github": "safinsingh"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Bots"
+      ],
+      "languages": [
+        "TypeScript",
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/pyramid_discord_bot/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/pyramid-discord-bot.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/pixl-260-slack",
+      "title": "Slack app guide",
+      "description": "Build a Slack app that responds to your messages and commands.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/pixl-260-slack/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Pixl",
+          "for": "original guide and MIT copyright holder (2026)",
+          "url": "https://github.com/hackclub/pixl"
+        }
+      ],
+      "topics": [
+        "Bots"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "3 hours",
+      "minutes": 180,
+      "ysws": "pixl",
+      "program": {
+        "slug": "pixl",
+        "name": "Pixl",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/pixl/",
+        "site": "https://pixl.hackclub.com",
+        "icon": "https://raw.githubusercontent.com/hackclub/pixl/main/apps/game/icon.svg",
+        "logo": "https://raw.githubusercontent.com/hackclub/pixl/main/apps/pixl-dashboard/public/pixl-logo.png",
+        "art": "The icon and wordmark link to the official Pixl repository.",
+        "color": "#F5EED2"
+      },
+      "source": "https://github.com/hackclub/pixl/blob/main/docs/260-slack.md",
+      "license": "MIT",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/pixl-260-slack.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/slack-todo-list",
+      "title": "Slack Todo List",
+      "description": "Make a todo list Slack bot with Node.js and Bolt",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/slack-todo-list/",
+      "external": null,
+      "authors": [
+        {
+          "name": "khrj",
+          "github": "khrj"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Bots"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/slack_todo_list/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a29d4e-5b70-791f-a0ec-a5420ee5d546/0screenshot_2020-11-16_at_1.00.14_pm.png",
+      "cover": "https://cdn.hackclub.com/01a29d4e-5b70-791f-a0ec-a5420ee5d546/0screenshot_2020-11-16_at_1.00.14_pm.png",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/selenium",
+      "title": "Twitter Automation",
+      "description": "Automate Everything from twitter login to posting a tweet!",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/selenium/",
+      "external": null,
+      "authors": [
+        {
+          "name": "bajpai244",
+          "github": "bajpai244"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Bots"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/selenium/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/selenium.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/wikibot",
+      "title": "WikiBot",
+      "description": "Build a WhatsApp bot with Twilio APIs, in 30 minutes 🕐",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/wikibot/",
+      "external": null,
+      "authors": [
+        {
+          "name": "jajoosam",
+          "github": "jajoosam"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Bots"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/wikibot/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/wikibot.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "guides/weather-app",
+  "title": "Weather App",
+  "description": "Making a Weather App using HTML, CSS and JavaScript",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/weather-app/",
+  "external": null,
+  "authors": [
+    {
+      "name": "gautamjajoo",
+      "github": "gautamjajoo"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "JavaScript",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/weather_app/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28ff3-22d7-7c4e-8ae2-9e81d6c9fedd/0weather-app.png",
+  "cover": "https://cdn.hackclub.com/01a28ff3-22d7-7c4e-8ae2-9e81d6c9fedd/0weather-app.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

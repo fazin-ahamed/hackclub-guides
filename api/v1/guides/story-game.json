@@ -1,0 +1,39 @@
+{
+  "slug": "guides/story-game",
+  "title": "Crafting a Build Your Own Adventure Game!",
+  "description": "Whether you have programmed your whole life or this is your very first project, there is plenty of fun to be had with creating a Choose Your Own Adventure Game (CYOA)! This build incorporates music, interactive elements, and the ability to control all stylistic features! The most important part is to use your imagination since there is no limit to what YOU can create!",
+  "type": "jam",
+  "url": "https://guides.dino.icu/guides/story-game/",
+  "external": null,
+  "authors": [
+    {
+      "name": "necode2",
+      "github": "necode2"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games",
+    "Terminal"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "2-3 hours",
+  "minutes": 120,
+  "ysws": null,
+  "program": null,
+  "source": "https://jams.hackclub.com/jam/story-game",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe5-d5ed-7dcc-a6b1-bfecf67eaf28/story-game.webp",
+  "cover": "https://cdn.hackclub.com/01a28fe5-d5ed-7dcc-a6b1-bfecf67eaf28/story-game.webp",
+  "slides": null,
+  "video": "https://cdn.hackclub.com/rescue?url=https://cloud-9mn1z1s9z-hack-club-bot.vercel.app/0coose_your_own_adventure_game.mp4",
+  "buildNext": [],
+  "finish": true
+}

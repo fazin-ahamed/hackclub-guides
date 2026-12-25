@@ -1,0 +1,36 @@
+{
+  "slug": "guides/your-first-ship",
+  "title": "Your First Ship",
+  "description": "Quick workshop for club members to ship their first hack!",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/your-first-ship/",
+  "external": null,
+  "authors": [
+    {
+      "name": "sampoder",
+      "github": "sampoder"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Tools"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "10 minutes",
+  "minutes": 10,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/your_first_ship/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a29d4e-2638-78c3-b9a1-31d3c862bcd6/0facebook_post_-_1.png",
+  "cover": "https://cdn.hackclub.com/01a29d4e-2638-78c3-b9a1-31d3c862bcd6/0facebook_post_-_1.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

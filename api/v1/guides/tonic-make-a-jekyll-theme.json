@@ -1,0 +1,45 @@
+{
+  "slug": "guides/tonic-make-a-jekyll-theme",
+  "title": "Make Your Own Jekyll Theme",
+  "description": "Build a Jekyll theme with layouts, includes and Sass, then publish it as a gem and on GitHub Pages.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/tonic-make-a-jekyll-theme/",
+  "external": null,
+  "authors": [
+    {
+      "name": "sporeball"
+    },
+    {
+      "name": "reemlifa"
+    },
+    {
+      "name": "MathiasDPX"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "CSS",
+    "Ruby"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "3 hours",
+  "minutes": 180,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/tonic/tree/main/learn/tasks",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/tonic-make-a-jekyll-theme.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "hideout",
+  "name": "Hideout",
+  "description": "Ship a software project, then spend a week finding bugs in other people's.",
+  "status": "running",
+  "url": "https://guides.dino.icu/ysws/hideout/",
+  "site": "https://hideout.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/hideout/icon.png",
+  "logo": null,
+  "art": "The icon is the program's own site icon.",
+  "color": "#3f6b3f",
+  "submit": null,
+  "help": null,
+  "guideCount": 0,
+  "guideSlugs": []
+}

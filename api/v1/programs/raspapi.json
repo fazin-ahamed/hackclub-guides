@@ -1,0 +1,25 @@
+{
+  "slug": "raspapi",
+  "name": "RaspAPI",
+  "description": "Build an API and earn a Raspberry Pi Zero 2 W. It ended on 10 March 2025.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/raspapi/",
+  "site": "https://raspapi.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/raspapi/icon.png",
+  "logo": "https://guides.dino.icu/programs/raspapi/logo.png",
+  "art": "The icon is the program's own site icon.",
+  "color": "#3d0516",
+  "submit": null,
+  "help": null,
+  "guideCount": 8,
+  "guideSlugs": [
+    "guides/cloudflare-tunnels-selfhosted",
+    "guides/codespaces",
+    "guides/go-standard-library",
+    "guides/making-an-api-in-c-with-mongoose",
+    "guides/nest",
+    "guides/ngrok-selfhosted",
+    "guides/python-with-fastapi-and-uv",
+    "guides/typescript-with-hono"
+  ]
+}

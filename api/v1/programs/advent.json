@@ -1,0 +1,16 @@
+{
+  "slug": "advent",
+  "name": "Advent",
+  "description": "A new mission and guide every day from 15 to 25 December.",
+  "status": "running",
+  "url": "https://guides.dino.icu/ysws/advent/",
+  "site": "https://advent.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/advent/icon.png",
+  "logo": "https://guides.dino.icu/programs/advent/logo.webp",
+  "art": "The icon is the program's own site icon.",
+  "color": "#ec3750",
+  "submit": null,
+  "help": null,
+  "guideCount": 0,
+  "guideSlugs": []
+}

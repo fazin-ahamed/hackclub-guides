@@ -1,0 +1,35 @@
+{
+  "slug": "guides/balloon-payload-testing",
+  "title": "Test a high-altitude balloon payload",
+  "description": "Check battery life, cold and drop survival before your payload flies.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/balloon-payload-testing/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "10 minutes",
+  "minutes": 10,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/apex/blob/main/real-website/src/content/resources/testing.md",
+  "license": "No license in the source repo",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/balloon-payload-testing.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

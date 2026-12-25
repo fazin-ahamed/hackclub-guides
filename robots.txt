@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://guides.dino.icu/sitemap-index.xml
+# A short map of the site for programs: https://guides.dino.icu/llms.txt

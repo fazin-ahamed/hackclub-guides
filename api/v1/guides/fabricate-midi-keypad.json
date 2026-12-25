@@ -1,0 +1,47 @@
+{
+  "slug": "guides/fabricate-midi-keypad",
+  "title": "Design your own MIDI keypad",
+  "description": "Design a MIDI controller PCB with capacitive touch keys, sliders and lights in KiCad.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/fabricate-midi-keypad/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Kai Pereira"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [
+    "KiCad"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "4-8 hours",
+  "minutes": 240,
+  "ysws": "fabricate",
+  "program": {
+    "slug": "fabricate",
+    "name": "Fabricate",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/fabricate/",
+    "site": "https://fabricate.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/fabricate/icon.png",
+    "logo": "https://guides.dino.icu/programs/fabricate/logo.webp",
+    "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events). The icon is the program's own site icon.",
+    "color": "#1f2d3d"
+  },
+  "source": "https://fabricate.hackclub.com/docs/guides-midi-keypad",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/fabricate-midi-keypad.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

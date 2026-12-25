@@ -1,0 +1,47 @@
+{
+  "slug": "guides/waypoint-publish-imu-data",
+  "title": "Publish IMU Data",
+  "description": "Read an MPU6050 over I2C and publish correctly scaled sensor_msgs/msg/Imu data.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/waypoint-publish-imu-data/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "advanced",
+  "time": "3 hours",
+  "minutes": 180,
+  "ysws": "waypoint",
+  "program": {
+    "slug": "waypoint",
+    "name": "Waypoint",
+    "status": "upcoming",
+    "url": "https://guides.dino.icu/ysws/waypoint/",
+    "site": "https://waypoint.hackclub.com",
+    "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+    "logo": null,
+    "art": "Waypoint's star icon from its official site.",
+    "color": "#a633d6"
+  },
+  "source": "https://github.com/hackclub/waypoint/blob/main/website/src/content/docs/guides/ros2-package-guide/imu.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/waypoint-publish-imu-data.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

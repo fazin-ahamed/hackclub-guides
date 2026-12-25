@@ -1,0 +1,39 @@
+{
+  "slug": "guides/reverse-workshop-generative-art",
+  "title": "Reverse Workshop: Generative Art",
+  "description": "use a toolbox of examples to compose dynamic art pieces",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/reverse-workshop-generative-art/",
+  "external": null,
+  "authors": [
+    {
+      "name": "leomcelroy",
+      "github": "leomcelroy"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/reverse_workshop_generative_art/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/reverse-workshop-generative-art.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "guides/led-matrices-guide",
+  "title": "Designing with LED matrices",
+  "description": "Scroll text and draw pictures on LED matrices and drive them from a microcontroller.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/led-matrices-guide/",
+  "external": null,
+  "authors": [
+    {
+      "name": "MeghanaM4"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "PCB",
+    "Hardware"
+  ],
+  "languages": [
+    "Arduino",
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "5 hours",
+  "minutes": 300,
+  "ysws": "half-life",
+  "program": {
+    "slug": "half-life",
+    "name": "Half Life",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/half-life/",
+    "site": "https://halflife.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/half-life/icon.png",
+    "logo": "https://guides.dino.icu/programs/half-life/logo.webp",
+    "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+    "color": "#31222c"
+  },
+  "source": "https://github.com/hackclub/halflife/blob/main/src/lib/starters/guides/matrices.ts",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/led-matrices-guide.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

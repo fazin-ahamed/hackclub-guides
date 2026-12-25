@@ -1,0 +1,35 @@
+{
+  "slug": "guides/club-discussion-meetings",
+  "title": "Discussion Meetings",
+  "description": "Run a relaxed, discussion based meeting instead of a workshop.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/club-discussion-meetings/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Mingjie Jiang"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Clubs"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "6 minutes",
+  "minutes": 6,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/hackclub/blob/main/clubs/guides/meeting_models/fireside-discussions.md",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/club-discussion-meetings.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

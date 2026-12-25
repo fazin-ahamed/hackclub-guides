@@ -1,0 +1,47 @@
+{
+  "slug": "guides/sprig-sokoban-tutorial",
+  "title": "Sprig: build a Sokoban puzzle game",
+  "description": "Finish a half written box pushing puzzle game step by step in the Sprig editor.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/sprig-sokoban-tutorial/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "sprig",
+  "program": {
+    "slug": "sprig",
+    "name": "Sprig",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/sprig/",
+    "site": "https://sprig.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/sprig/icon.png",
+    "logo": "https://guides.dino.icu/programs/sprig/logo.webp",
+    "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+    "color": "#0a0a16"
+  },
+  "source": "https://github.com/hackclub/sprig/blob/main/games/getting_started-0.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/sprig-sokoban-tutorial.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

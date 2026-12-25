@@ -1,0 +1,18 @@
+{
+  "slug": "explorables",
+  "name": "Explorables Challenge",
+  "description": "Make an explorable explanation and win prizes, with a hackathon in San Francisco for the top 50.",
+  "status": "running",
+  "url": "https://guides.dino.icu/ysws/explorables/",
+  "site": "https://explorables.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/explorables/icon.png",
+  "logo": "https://guides.dino.icu/programs/explorables/logo.webp",
+  "art": "The icon is the program's own site icon.",
+  "color": "#1f1976",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/explorables-build-your-first-explorable"
+  ]
+}

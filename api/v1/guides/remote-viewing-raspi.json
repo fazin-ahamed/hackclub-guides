@@ -1,0 +1,40 @@
+{
+  "slug": "guides/remote-viewing-raspi",
+  "title": "Remote Viewing on a Pi",
+  "description": "Use VNC to view or control a Raspberry Pi OS desktop from another device on your network.",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/remote-viewing-raspi/",
+  "external": null,
+  "authors": [
+    {
+      "name": "1061999",
+      "github": "1061999"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [
+    "Bash"
+  ],
+  "tags": [
+    "raspberry pi"
+  ],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/remote_viewing_raspi/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/remote-viewing-raspi.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

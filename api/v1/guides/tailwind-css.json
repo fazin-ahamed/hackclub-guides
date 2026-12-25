@@ -1,0 +1,38 @@
+{
+  "slug": "guides/tailwind-css",
+  "title": "Build a website with Tailwind CSS",
+  "description": "Style a page with Tailwind classes instead of writing CSS, including colours, spacing, grids and responsive layouts.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/tailwind-css/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://docs.google.com/presentation/d/e/2PACX-1vRzZoNoMDwq340x6XvRoZqSOLxQ2tJk3w-t1_hH9CI4XRNzF-34hydf4bZ1lEFX9gKyxp1ANrnfSxDR/pub",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/tailwind-css.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

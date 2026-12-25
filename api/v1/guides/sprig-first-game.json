@@ -1,0 +1,42 @@
+{
+  "slug": "guides/sprig-first-game",
+  "title": "Build your first Sprig game!",
+  "description": "Get started with Sprig and build a game!",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/sprig-first-game/",
+  "external": null,
+  "authors": [
+    {
+      "name": "jianmin-chen",
+      "github": "jianmin-chen"
+    },
+    {
+      "name": "leomcelroy",
+      "github": "leomcelroy"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/sprig_first_game/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a29d4a-1311-7701-ac8f-66127fe51346/0image.png",
+  "cover": "https://cdn.hackclub.com/01a29d4a-1311-7701-ac8f-66127fe51346/0image.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

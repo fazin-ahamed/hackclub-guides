@@ -1,0 +1,253 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 5,
+  "guides": [
+    {
+      "slug": "guides/go-taskfile",
+      "title": "Automate Go tasks with Task",
+      "description": "Use Taskfile to repeat common commands in a Go project.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/go-taskfile/",
+      "external": null,
+      "authors": [
+        {
+          "name": "BananaJeans",
+          "github": "BananaJeanss"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Go",
+        "YAML",
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "go-ship",
+      "program": {
+        "slug": "go-ship",
+        "name": "Go Ship!",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/go-ship/",
+        "site": "https://goship.hackclub.com",
+        "icon": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/favicon.ico",
+        "logo": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/GoShip.webp",
+        "art": "Icon and logo from the Go Ship repository, github.com/hackclub/go-ship (MIT).",
+        "color": "#00ADD8"
+      },
+      "source": "https://github.com/hackclub/go-ship/blob/main/public/guides/taskfile.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/go-taskfile.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/go-gin",
+      "title": "Build a message board with Gin",
+      "description": "Make a small Go web app with Gin, HTML templates, static files and SQLite.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/go-gin/",
+      "external": null,
+      "authors": [
+        {
+          "name": "BananaJeans",
+          "github": "BananaJeanss"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Web"
+      ],
+      "languages": [
+        "Go",
+        "HTML",
+        "CSS",
+        "SQL"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "2-3 hours",
+      "minutes": 120,
+      "ysws": "go-ship",
+      "program": {
+        "slug": "go-ship",
+        "name": "Go Ship!",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/go-ship/",
+        "site": "https://goship.hackclub.com",
+        "icon": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/favicon.ico",
+        "logo": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/GoShip.webp",
+        "art": "Icon and logo from the Go Ship repository, github.com/hackclub/go-ship (MIT).",
+        "color": "#00ADD8"
+      },
+      "source": "https://github.com/hackclub/go-ship/blob/main/public/guides/gin.md",
+      "license": "MIT",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/go-gin.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/go-slack-bot",
+      "title": "Build a Slack bot in Go",
+      "description": "Use Socket Mode, events, slash commands and Block Kit with slack-go/slack.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/go-slack-bot/",
+      "external": null,
+      "authors": [
+        {
+          "name": "BananaJeans",
+          "github": "BananaJeanss"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Bots"
+      ],
+      "languages": [
+        "Go"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "3-4 hours",
+      "minutes": 180,
+      "ysws": "go-ship",
+      "program": {
+        "slug": "go-ship",
+        "name": "Go Ship!",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/go-ship/",
+        "site": "https://goship.hackclub.com",
+        "icon": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/favicon.ico",
+        "logo": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/GoShip.webp",
+        "art": "Icon and logo from the Go Ship repository, github.com/hackclub/go-ship (MIT).",
+        "color": "#00ADD8"
+      },
+      "source": "https://github.com/hackclub/go-ship/blob/main/public/guides/slack.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/go-slack-bot.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/go-first-program",
+      "title": "Run your first Go program",
+      "description": "Create a Go module, write a Hello World program, and run or build it.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/go-first-program/",
+      "external": null,
+      "authors": [
+        {
+          "name": "BananaJeans",
+          "github": "BananaJeanss"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Go"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "go-ship",
+      "program": {
+        "slug": "go-ship",
+        "name": "Go Ship!",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/go-ship/",
+        "site": "https://goship.hackclub.com",
+        "icon": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/favicon.ico",
+        "logo": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/GoShip.webp",
+        "art": "Icon and logo from the Go Ship repository, github.com/hackclub/go-ship (MIT).",
+        "color": "#00ADD8"
+      },
+      "source": "https://github.com/hackclub/go-ship/blob/main/public/guides/yourfirstgo.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/go-first-program.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/go-setup",
+      "title": "Set up Go",
+      "description": "Install Go and verify your toolchain on macOS, Windows or Linux.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/go-setup/",
+      "external": null,
+      "authors": [
+        {
+          "name": "BananaJeans",
+          "github": "BananaJeanss"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "Go",
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "15 minutes",
+      "minutes": 15,
+      "ysws": "go-ship",
+      "program": {
+        "slug": "go-ship",
+        "name": "Go Ship!",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/go-ship/",
+        "site": "https://goship.hackclub.com",
+        "icon": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/favicon.ico",
+        "logo": "https://raw.githubusercontent.com/hackclub/go-ship/main/public/GoShip.webp",
+        "art": "Icon and logo from the Go Ship repository, github.com/hackclub/go-ship (MIT).",
+        "color": "#00ADD8"
+      },
+      "source": "https://github.com/hackclub/go-ship/blob/main/public/guides/gosetup.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/go-setup.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

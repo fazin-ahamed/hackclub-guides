@@ -1,0 +1,458 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 8,
+  "guides": [
+    {
+      "slug": "guides/making-an-api-in-c-with-mongoose",
+      "title": "Build an API in C with Mongoose",
+      "description": "Build a simple API using the Mongoose library in C",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/making-an-api-in-c-with-mongoose/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Samhithpola",
+          "github": "SamhithPola2025"
+        },
+        {
+          "name": "Sahil Deshmukh",
+          "github": "sadeshmukh"
+        }
+      ],
+      "credits": [
+        {
+          "name": "RaspAPI",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/raspapi"
+        }
+      ],
+      "topics": [
+        "Web"
+      ],
+      "languages": [
+        "C",
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "raspapi",
+      "program": {
+        "slug": "raspapi",
+        "name": "RaspAPI",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/raspapi/",
+        "site": "https://raspapi.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/raspapi/icon.png",
+        "logo": "https://guides.dino.icu/programs/raspapi/logo.png",
+        "art": "The icon is the program's own site icon.",
+        "color": "#3d0516"
+      },
+      "source": "https://github.com/hackclub/raspapi/blob/main/src/content/guides/building/c-mongoose.md",
+      "license": "none",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/making-an-api-in-c-with-mongoose.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/go-standard-library",
+      "title": "Build an API in Go",
+      "description": "Build an API with no dependencies or frameworks in Go!",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/go-standard-library/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Sahil Deshmukh",
+          "github": "sadeshmukh"
+        }
+      ],
+      "credits": [
+        {
+          "name": "RaspAPI",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/raspapi"
+        }
+      ],
+      "topics": [
+        "Web"
+      ],
+      "languages": [
+        "Go",
+        "Bash",
+        "HTML"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "raspapi",
+      "program": {
+        "slug": "raspapi",
+        "name": "RaspAPI",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/raspapi/",
+        "site": "https://raspapi.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/raspapi/icon.png",
+        "logo": "https://guides.dino.icu/programs/raspapi/logo.png",
+        "art": "The icon is the program's own site icon.",
+        "color": "#3d0516"
+      },
+      "source": "https://github.com/hackclub/raspapi/blob/main/src/content/guides/building/go.md",
+      "license": "none",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/go-standard-library.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/python-with-fastapi-and-uv",
+      "title": "Build an API in Python with FastAPI",
+      "description": "Build a simple API using FastAPI and uv in Python.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/python-with-fastapi-and-uv/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Sahil Deshmukh",
+          "github": "sadeshmukh"
+        }
+      ],
+      "credits": [
+        {
+          "name": "RaspAPI",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/raspapi"
+        }
+      ],
+      "topics": [
+        "Web"
+      ],
+      "languages": [
+        "Python",
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "raspapi",
+      "program": {
+        "slug": "raspapi",
+        "name": "RaspAPI",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/raspapi/",
+        "site": "https://raspapi.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/raspapi/icon.png",
+        "logo": "https://guides.dino.icu/programs/raspapi/logo.png",
+        "art": "The icon is the program's own site icon.",
+        "color": "#3d0516"
+      },
+      "source": "https://github.com/hackclub/raspapi/blob/main/src/content/guides/building/python-fastapi.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/python-with-fastapi-and-uv.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/typescript-with-hono",
+      "title": "Build an API in TypeScript with Hono",
+      "description": "Build an API with Hono, a lightweight framework (easily deployed to Workers).",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/typescript-with-hono/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Sahil Deshmukh",
+          "github": "sadeshmukh"
+        },
+        {
+          "name": "Jolly",
+          "github": "jollyroger182"
+        }
+      ],
+      "credits": [
+        {
+          "name": "RaspAPI",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/raspapi"
+        }
+      ],
+      "topics": [
+        "Web"
+      ],
+      "languages": [
+        "TypeScript",
+        "SQL",
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "raspapi",
+      "program": {
+        "slug": "raspapi",
+        "name": "RaspAPI",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/raspapi/",
+        "site": "https://raspapi.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/raspapi/icon.png",
+        "logo": "https://guides.dino.icu/programs/raspapi/logo.png",
+        "art": "The icon is the program's own site icon.",
+        "color": "#3d0516"
+      },
+      "source": "https://github.com/hackclub/raspapi/blob/main/src/content/guides/building/ts-hono.md",
+      "license": "none",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/typescript-with-hono.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/codespaces",
+      "title": "Code your API in GitHub Codespaces",
+      "description": "Set up your dev environment in the web!",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/codespaces/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Sahil Deshmukh",
+          "github": "sadeshmukh"
+        }
+      ],
+      "credits": [
+        {
+          "name": "RaspAPI",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/raspapi"
+        }
+      ],
+      "topics": [
+        "Web"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "raspapi",
+      "program": {
+        "slug": "raspapi",
+        "name": "RaspAPI",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/raspapi/",
+        "site": "https://raspapi.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/raspapi/icon.png",
+        "logo": "https://guides.dino.icu/programs/raspapi/logo.png",
+        "art": "The icon is the program's own site icon.",
+        "color": "#3d0516"
+      },
+      "source": "https://github.com/hackclub/raspapi/blob/main/src/content/guides/building/codespaces.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/codespaces.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/nest",
+      "title": "Host your API on Nest",
+      "description": "Host on Hack Club's very own Nest!",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/nest/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Nihaal"
+        },
+        {
+          "name": "Sahil Deshmukh",
+          "github": "sadeshmukh"
+        }
+      ],
+      "credits": [
+        {
+          "name": "RaspAPI",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/raspapi"
+        }
+      ],
+      "topics": [
+        "Web",
+        "Terminal"
+      ],
+      "languages": [
+        "Bash",
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "raspapi",
+      "program": {
+        "slug": "raspapi",
+        "name": "RaspAPI",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/raspapi/",
+        "site": "https://raspapi.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/raspapi/icon.png",
+        "logo": "https://guides.dino.icu/programs/raspapi/logo.png",
+        "art": "The icon is the program's own site icon.",
+        "color": "#3d0516"
+      },
+      "source": "https://github.com/hackclub/raspapi/blob/main/src/content/guides/hosting/nest.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/nest.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/cloudflare-tunnels-selfhosted",
+      "title": "Put your API online with Cloudflare Tunnel",
+      "description": "Connect your selfhosted API to the internet with Cloudflare Tunnels.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/cloudflare-tunnels-selfhosted/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Sahil Deshmukh",
+          "github": "sadeshmukh"
+        }
+      ],
+      "credits": [
+        {
+          "name": "RaspAPI",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/raspapi"
+        }
+      ],
+      "topics": [
+        "Web",
+        "Terminal"
+      ],
+      "languages": [
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "raspapi",
+      "program": {
+        "slug": "raspapi",
+        "name": "RaspAPI",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/raspapi/",
+        "site": "https://raspapi.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/raspapi/icon.png",
+        "logo": "https://guides.dino.icu/programs/raspapi/logo.png",
+        "art": "The icon is the program's own site icon.",
+        "color": "#3d0516"
+      },
+      "source": "https://github.com/hackclub/raspapi/blob/main/src/content/guides/hosting/cf-tunnels.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/cloudflare-tunnels-selfhosted.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/ngrok-selfhosted",
+      "title": "Put your API online with ngrok",
+      "description": "Connect your selfhosted API to the internet with Ngrok.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/ngrok-selfhosted/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Sahil Deshmukh",
+          "github": "sadeshmukh"
+        }
+      ],
+      "credits": [
+        {
+          "name": "RaspAPI",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/raspapi"
+        }
+      ],
+      "topics": [
+        "Web",
+        "Terminal"
+      ],
+      "languages": [
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "raspapi",
+      "program": {
+        "slug": "raspapi",
+        "name": "RaspAPI",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/raspapi/",
+        "site": "https://raspapi.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/raspapi/icon.png",
+        "logo": "https://guides.dino.icu/programs/raspapi/logo.png",
+        "art": "The icon is the program's own site icon.",
+        "color": "#3d0516"
+      },
+      "source": "https://github.com/hackclub/raspapi/blob/main/src/content/guides/hosting/ngrok.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/ngrok-selfhosted.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": true
+    }
+  ]
+}

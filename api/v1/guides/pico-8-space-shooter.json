@@ -1,0 +1,42 @@
+{
+  "slug": "guides/pico-8-space-shooter",
+  "title": "Build a space shooter in PICO-8",
+  "description": "Make a small arcade shooter in PICO-8 with movement, bullets, enemies, collisions and a score.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/pico-8-space-shooter/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Gus Ruben",
+      "github": "gusruben"
+    },
+    {
+      "name": "genr234",
+      "github": "genr234"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "Lua"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/downscale/blob/main/src/routes/guide/+page.svx",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/pico-8-space-shooter.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

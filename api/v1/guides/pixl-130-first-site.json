@@ -1,0 +1,60 @@
+{
+  "slug": "guides/pixl-130-first-site",
+  "title": "Your first site, line by line",
+  "description": "Build a small personal site from two files, and learn what every line of its HTML and CSS does.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/pixl-130-first-site/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club",
+      "github": "hackclub"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Pixl",
+      "for": "original guide and MIT copyright holder (2026)",
+      "url": "https://github.com/hackclub/pixl"
+    },
+    {
+      "name": "cloudglides",
+      "for": "original website guide and MIT copyright holder (2026)",
+      "url": "https://github.com/cloudglides"
+    }
+  ],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "pixl",
+  "program": {
+    "slug": "pixl",
+    "name": "Pixl",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/pixl/",
+    "site": "https://pixl.hackclub.com",
+    "icon": "https://raw.githubusercontent.com/hackclub/pixl/main/apps/game/icon.svg",
+    "logo": "https://raw.githubusercontent.com/hackclub/pixl/main/apps/pixl-dashboard/public/pixl-logo.png",
+    "art": "The icon and wordmark link to the official Pixl repository.",
+    "color": "#F5EED2"
+  },
+  "source": "https://github.com/hackclub/pixl/blob/main/docs/130-first-site.md",
+  "license": "MIT",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/pixl-130-first-site.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "guides/raycast-extension-macos",
+  "title": "Build a Raycast extension (macOS)",
+  "description": "Build a weather extension for Raycast on macOS and learn how extensions work.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/raycast-extension-macos/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Sam Liu",
+      "github": "samdev-7"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "TypeScript",
+    "React"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/cmd-k/blob/main/src/routes/guide/mac/+page.svx",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/raycast-extension-macos.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

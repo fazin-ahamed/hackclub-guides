@@ -1,0 +1,47 @@
+{
+  "slug": "guides/stardance-good-git-commits",
+  "title": "Write good git commits",
+  "description": "One change per commit, messages the next reader understands, and the mistakes worth avoiding.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/stardance-good-git-commits/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Tools"
+  ],
+  "languages": [
+    "Shell"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "10 minutes",
+  "minutes": 10,
+  "ysws": "stardance",
+  "program": {
+    "slug": "stardance",
+    "name": "Stardance",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/stardance/",
+    "site": "https://stardance.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/stardance/icon.png",
+    "logo": "https://guides.dino.icu/programs/stardance/logo.webp",
+    "art": "The logo and star are from Stardance's own open source site, github.com/hackclub/stardance.",
+    "color": "#120b26"
+  },
+  "source": "https://stardance.hackclub.com/resources/good_git_commits",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/stardance-good-git-commits.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

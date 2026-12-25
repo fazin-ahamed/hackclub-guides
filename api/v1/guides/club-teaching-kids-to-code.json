@@ -1,0 +1,38 @@
+{
+  "slug": "guides/club-teaching-kids-to-code",
+  "title": "Teaching Kids to Code",
+  "description": "How to teach middle and elementary school students and run your first event for them.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/club-teaching-kids-to-code/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Jack Margeson"
+    },
+    {
+      "name": "Ava Scherocman"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Clubs"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "15 minutes",
+  "minutes": 15,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/hackclub/blob/main/clubs/guides/teaching-kids-to-code.md",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/club-teaching-kids-to-code.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

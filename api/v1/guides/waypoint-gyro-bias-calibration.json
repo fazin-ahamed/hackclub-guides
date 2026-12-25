@@ -1,0 +1,48 @@
+{
+  "slug": "guides/waypoint-gyro-bias-calibration",
+  "title": "Gyro Bias Calibration",
+  "description": "Measure a stationary MPU6050 gyroscope bias with a small ROS 2 node.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/waypoint-gyro-bias-calibration/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [
+    "Python",
+    "Bash"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "waypoint",
+  "program": {
+    "slug": "waypoint",
+    "name": "Waypoint",
+    "status": "upcoming",
+    "url": "https://guides.dino.icu/ysws/waypoint/",
+    "site": "https://waypoint.hackclub.com",
+    "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+    "logo": null,
+    "art": "Waypoint's star icon from its official site.",
+    "color": "#a633d6"
+  },
+  "source": "https://github.com/hackclub/waypoint/blob/main/website/src/content/docs/extras/gyro-bias-calibration.md",
+  "license": "MIT",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/waypoint-gyro-bias-calibration.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}

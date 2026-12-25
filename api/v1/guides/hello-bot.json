@@ -1,0 +1,38 @@
+{
+  "slug": "guides/hello-bot",
+  "title": "Hello Bot",
+  "description": "A Discord bot with a simple \"Hello World!\" command.",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/hello-bot/",
+  "external": null,
+  "authors": [
+    {
+      "name": "hickorysb",
+      "github": "hickorysb"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Bots"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/hello_bot/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/hello-bot.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "guides/speak-colors",
+  "title": "Speak & Color Your Screen Outloud",
+  "description": "Color your screen with your voice via speech recognition.",
+  "type": "jam",
+  "url": "https://guides.dino.icu/guides/speak-colors/",
+  "external": null,
+  "authors": [
+    {
+      "name": "sahitid",
+      "github": "sahitid"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JS",
+    "JavaScript",
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30-45 minutes",
+  "minutes": 30,
+  "ysws": null,
+  "program": null,
+  "source": "https://jams.hackclub.com/jam/speak-colors",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28ff1-2ac3-787a-b73b-f1a2ab3fbe5a/0screen_shot_2022-01-24_at_1.04.09_pm.png",
+  "cover": "https://cdn.hackclub.com/01a28ff1-2ac3-787a-b73b-f1a2ab3fbe5a/0screen_shot_2022-01-24_at_1.04.09_pm.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "guides/minecraft-modding",
+  "title": "Minecraft Mod",
+  "description": "Make your first Minecraft mod using Forge and IntelliJ IDEA",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/minecraft-modding/",
+  "external": null,
+  "authors": [
+    {
+      "name": "KaiDevrim",
+      "github": "KaiDevrim"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "4-5 hours",
+  "minutes": 240,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/minecraft_modding/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fec-b53a-76a7-8cee-5592068a9af1/image.png",
+  "cover": "https://cdn.hackclub.com/01a28fec-b53a-76a7-8cee-5592068a9af1/image.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

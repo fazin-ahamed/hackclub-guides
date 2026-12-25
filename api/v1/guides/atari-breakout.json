@@ -1,0 +1,40 @@
+{
+  "slug": "guides/atari-breakout",
+  "title": "Atari Breakout",
+  "description": "Build the classic Atari Breakout game using p5.js",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/atari-breakout/",
+  "external": null,
+  "authors": [
+    {
+      "name": "shayanhalder",
+      "github": "shayanhalder"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games",
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/atari_breakout/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe7-e862-72bd-acee-417cb1a40dc4/0atari_breakout_workshop_cover_image.png",
+  "cover": "https://cdn.hackclub.com/01a28fe7-e862-72bd-acee-417cb1a40dc4/0atari_breakout_workshop_cover_image.png",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

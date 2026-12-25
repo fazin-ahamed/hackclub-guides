@@ -1,0 +1,40 @@
+{
+  "slug": "guides/wizard-orpheus",
+  "title": "Make an AI Game in 40 Lines",
+  "description": "In this workshop, you will make your own AI Game in 40 lines of code using Wizard Orpheus! Wizard Orpheus is a JavaScript library that makes it easy peasy to build AI apps in JavaScript with minimal prior knowledge!",
+  "type": "jam",
+  "url": "https://guides.dino.icu/guides/wizard-orpheus/",
+  "external": null,
+  "authors": [
+    {
+      "name": "zachlatta",
+      "github": "zachlatta"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games",
+    "AI",
+    "Web"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "60 minutes",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://jams.hackclub.com/jam/wizard-orpheus",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28ff3-6f00-7ec6-95d1-b518310d3989/00rugmerchant__1_.png",
+  "cover": "https://cdn.hackclub.com/01a28ff3-6f00-7ec6-95d1-b518310d3989/00rugmerchant__1_.png",
+  "slides": "https://www.figma.com/proto/NbF4B2LzkN1GSYEEuSFkpp/AI-Orpheus?page-id=0%3A1&type=design&node-id=1-2&viewport=411%2C392%2C0.3&t=lAQeAkJIJzYIFPzn-1&scaling=scale-down-width&mode=design",
+  "video": null,
+  "buildNext": [],
+  "finish": true
+}

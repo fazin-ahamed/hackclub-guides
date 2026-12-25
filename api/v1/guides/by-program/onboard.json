@@ -1,0 +1,234 @@
+{
+  "apiVersion": "1.0.0",
+  "generatedAt": "2026-12-25T22:17:36.128Z",
+  "count": 5,
+  "guides": [
+    {
+      "slug": "guides/capacitive-touch-sensor",
+      "title": "Add a capacitive touch button to your PCB",
+      "description": "Use a copper pad and a touch chip to sense a finger.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/capacitive-touch-sensor/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "10 minutes",
+      "minutes": 10,
+      "ysws": "onboard",
+      "program": {
+        "slug": "onboard",
+        "name": "OnBoard",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/onboard/",
+        "site": "https://hackclub.com/onboard",
+        "icon": "https://guides.dino.icu/programs/onboard/icon.png",
+        "logo": null,
+        "art": "The icon is from Hack Club's YSWS catalog, github.com/hackclub/YSWS-Catalog.",
+        "color": "#52131c"
+      },
+      "source": "https://github.com/hackclub/OnBoard/blob/main/examples/ingredients/capacitive_touch.md",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/capacitive-touch-sensor.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/led-resistor-circuit",
+      "title": "Light an LED with the right resistor",
+      "description": "Build a simple LED circuit and calculate the resistor that protects it.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/led-resistor-circuit/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "10 minutes",
+      "minutes": 10,
+      "ysws": "onboard",
+      "program": {
+        "slug": "onboard",
+        "name": "OnBoard",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/onboard/",
+        "site": "https://hackclub.com/onboard",
+        "icon": "https://guides.dino.icu/programs/onboard/icon.png",
+        "logo": null,
+        "art": "The icon is from Hack Club's YSWS catalog, github.com/hackclub/YSWS-Catalog.",
+        "color": "#52131c"
+      },
+      "source": "https://github.com/hackclub/OnBoard/blob/main/examples/ingredients/led.md",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/led-resistor-circuit.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/jlcpcb-order-settings",
+      "title": "What the JLCPCB order settings mean",
+      "description": "Upload your Gerbers and understand each board and assembly option before you pay.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/jlcpcb-order-settings/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "20 minutes",
+      "minutes": 20,
+      "ysws": "onboard",
+      "program": {
+        "slug": "onboard",
+        "name": "OnBoard",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/onboard/",
+        "site": "https://hackclub.com/onboard",
+        "icon": "https://guides.dino.icu/programs/onboard/icon.png",
+        "logo": null,
+        "art": "The icon is from Hack Club's YSWS catalog, github.com/hackclub/YSWS-Catalog.",
+        "color": "#52131c"
+      },
+      "source": "https://github.com/hackclub/OnBoard/blob/main/docs/ordering_from_JLCPCB.md",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/jlcpcb-order-settings.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/timer-555-circuit",
+      "title": "Wire a 555 timer",
+      "description": "Learn the pins of the 555 timer and change how fast it oscillates.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/timer-555-circuit/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "20 minutes",
+      "minutes": 20,
+      "ysws": "onboard",
+      "program": {
+        "slug": "onboard",
+        "name": "OnBoard",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/onboard/",
+        "site": "https://hackclub.com/onboard",
+        "icon": "https://guides.dino.icu/programs/onboard/icon.png",
+        "logo": null,
+        "art": "The icon is from Hack Club's YSWS catalog, github.com/hackclub/YSWS-Catalog.",
+        "color": "#52131c"
+      },
+      "source": "https://github.com/hackclub/OnBoard/blob/main/examples/ingredients/555_timer.md",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/timer-555-circuit.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/usb-connector-wiring",
+      "title": "Wire a USB connector on your PCB",
+      "description": "What the USB pins do, and how to get power from a USB-C port.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/usb-connector-wiring/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "PCB",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "10 minutes",
+      "minutes": 10,
+      "ysws": "onboard",
+      "program": {
+        "slug": "onboard",
+        "name": "OnBoard",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/onboard/",
+        "site": "https://hackclub.com/onboard",
+        "icon": "https://guides.dino.icu/programs/onboard/icon.png",
+        "logo": null,
+        "art": "The icon is from Hack Club's YSWS catalog, github.com/hackclub/YSWS-Catalog.",
+        "color": "#52131c"
+      },
+      "source": "https://github.com/hackclub/OnBoard/blob/main/examples/ingredients/usb.md",
+      "license": "No license in the source repo",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/usb-connector-wiring.svg",
+      "slides": null,
+      "video": null,
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

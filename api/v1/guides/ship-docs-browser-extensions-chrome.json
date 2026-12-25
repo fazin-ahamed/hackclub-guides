@@ -1,0 +1,41 @@
+{
+  "slug": "guides/ship-docs-browser-extensions-chrome",
+  "title": "Publishing to the Chrome Web Store",
+  "description": "Package a Chrome extension and get it published on the Chrome Web Store.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/ship-docs-browser-extensions-chrome/",
+  "external": null,
+  "authors": [
+    {
+      "name": "KuzuiYaridomi"
+    },
+    {
+      "name": "Eric Zilvytis"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web",
+    "Software"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/ship/blob/main/content/docs/browser-extensions/chrome.mdx",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/ship-docs-browser-extensions-chrome.svg",
+  "slides": null,
+  "video": null,
+  "buildNext": [],
+  "finish": false
+}
