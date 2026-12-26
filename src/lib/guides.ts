@@ -1,4 +1,4 @@
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCollection, type Entry } from './content';
 import { redirectedGuides } from './redirects.mjs';
 
 // A guide whose address redirects to another page (src/lib/redirects.mjs) is not listed anywhere.
@@ -25,7 +25,7 @@ export type Program = {
 const plates = ['#1f2d3d', '#8492a6', '#ec3750', '#338eda', '#a633d6', '#33d6a6'];
 const plateFor = (slug: string) => plates[[...slug].reduce((n, c) => n + c.charCodeAt(0), 0) % plates.length];
 
-export function toProgram(d: CollectionEntry<'docs'>, guides = 0): Program {
+export function toProgram(d: Entry, guides = 0): Program {
   const p = d.data.program;
   return {
     slug: d.id.replace('ysws/', ''),
@@ -45,7 +45,7 @@ export function toProgram(d: CollectionEntry<'docs'>, guides = 0): Program {
 }
 
 export async function getPrograms(): Promise<Program[]> {
-  const docs = await getCollection('docs');
+  const docs = await getCollection();
   const count = (slug: string) => docs.filter((d) => listed(d) && d.data.ysws === slug).length;
   return docs
     .filter((d) => d.id.startsWith('ysws/'))
@@ -54,7 +54,7 @@ export async function getPrograms(): Promise<Program[]> {
 }
 
 // Everyone who wrote a guide: authors, or the older single author line.
-export function authorsOf(d: CollectionEntry<'docs'>['data']) {
+export function authorsOf(d: Entry['data']) {
   if (d.authors?.length) return d.authors;
   return [{ name: d.author ?? 'Hack Club', github: !d.author || d.author === 'Hack Club' ? 'hackclub' : undefined }];
 }
@@ -90,9 +90,9 @@ export type GuideCard = {
   href?: string; // set for type: link, opens the linked site
 };
 
-// A guide with no picture of its own gets a drawn one, made by src/pages/covers/[slug].svg.ts.
+// A guide with no picture of its own gets a drawn one, made by src/app/covers/[file]/route.ts.
 export const coverOf = (slug: string, thumbnail?: string) =>
-  thumbnail ?? `${import.meta.env.BASE_URL.replace(/\/$/, '')}/covers/${slug.replace(/^guides\//, '')}.svg`;
+  thumbnail ?? `/covers/${slug.replace(/^guides\//, '')}.svg`;
 
 const YEAR = 365 * 24 * 60 * 60 * 1000;
 
@@ -121,7 +121,7 @@ const isPicture = (u?: string) => isWebUrl(u) || (!!u && /^\/[^/]/.test(u));
 const badgeOf = (p?: Program) => (p ? { slug: p.slug, name: p.name, icon: p.icon, logo: p.logo, color: p.color } : undefined);
 
 // The same fields the sidebar reads, so src/lib/sections.ts files every guide in the same place for both.
-type Doc = CollectionEntry<'docs'>;
+type Doc = Entry;
 const sectionPage = (d: Doc) => ({
   slug: d.id,
   title: d.data.title,
@@ -134,8 +134,13 @@ const sectionPage = (d: Doc) => ({
   order: d.data.order,
 });
 
-export async function getGuides(): Promise<GuideCard[]> {
-  const docs = await getCollection('docs');
+let cards: Promise<GuideCard[]> | undefined;
+
+/** Every guide as a card. Worked out once per build. */
+export const getGuides = (): Promise<GuideCard[]> => (process.env.NODE_ENV === 'development' ? readGuides() : (cards ??= readGuides()));
+
+async function readGuides(): Promise<GuideCard[]> {
+  const docs = await getCollection();
   const programs = new Map(
     docs.filter((d) => d.id.startsWith('ysws/')).map((d) => [d.id.replace('ysws/', ''), toProgram(d)]),
   );
@@ -216,7 +221,7 @@ export type SectionList = { kind: 'category'; items: { label: string; count: num
 
 /** Each split topic's sections in sidebar order, with how many guides each has, for the home page's section filter. */
 export async function getSections(): Promise<Record<string, SectionList>> {
-  const docs = (await getCollection('docs')).filter(listed);
+  const docs = (await getCollection()).filter(listed);
   const { topics, github } = topicSections(docs.map(sectionPage));
   const out: Record<string, SectionList> = {};
   for (const t of topics) {

@@ -1,4 +1,4 @@
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCollection, type Entry } from './content';
 import { redirectedGuides } from './redirects.mjs';
 import { authorsOf, coverOf, toMinutes, toProgram } from './guides';
 import { blurbFor, sortTopics } from './topics';
@@ -6,7 +6,7 @@ import { blurbFor, sortTopics } from './topics';
 export const API_VERSION = '1.0.0';
 
 type SiteUrl = URL | undefined;
-type Doc = CollectionEntry<'docs'>;
+type Doc = Entry;
 
 export type ApiProgram = {
   slug: string;
@@ -214,7 +214,7 @@ export function getApiCatalog(site?: SiteUrl): Promise<ApiCatalog> {
 }
 
 async function buildApiCatalog(site?: SiteUrl): Promise<ApiCatalog> {
-  const docs = await getCollection('docs');
+  const docs = await getCollection();
   const guideEntries = docs.filter((entry) => entry.id.startsWith('guides/') && !redirectedGuides.has(entry.id));
   const programEntries = docs.filter((entry) => entry.id.startsWith('ysws/'));
   const now = Date.now();

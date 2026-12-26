@@ -1,6 +1,6 @@
 // Where each guide sits: its topic, then the section inside that topic, a subcategory like "Raspberry Pi" or
-// "Servers and self-hosting". The sidebar (astro.config.mjs), the home page's filters
-// (src/components/GuideLibrary.svelte) and the breadcrumb on each guide all use this one file, so a guide is
+// "Servers and self-hosting". The sidebar (src/lib/sidebar.ts), the home page's filters
+// (src/components/library/GuideLibrary.tsx) and the breadcrumb on each guide all use this one file, so a guide is
 // in the same place everywhere.
 //
 // A guide's `category` in its front matter puts it in that subcategory. A guide without one is placed by the

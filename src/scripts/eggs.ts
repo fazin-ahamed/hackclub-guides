@@ -1,4 +1,4 @@
-// The site's easter eggs, in one listener set that loads once from src/overrides/Header.astro:
+// The site's easter eggs, in one listener set that loads once from src/components/SiteScripts.tsx:
 //   - the Konami code raises Hack Club's flag
 //   - typing "orpheus", "heidi" or "hackclub" (outside text fields) shows a toast with a link
 //   - five quick clicks on the 0 of the 404 page (data-zero)
@@ -10,10 +10,11 @@ const WORDS: Record<string, { text: string; href: string; link: string }> = {
   heidi: { text: 'Heidi the raccoon says hi.', href: '/heidi/', link: 'Find her' },
   hackclub: { text: 'Hack Club, in a few facts.', href: '/hackclub/', link: 'Open the card' },
 };
-const flag = window as unknown as { hcEggs?: boolean };
+let hidden = false;
 
-if (!flag.hcEggs) {
-  flag.hcEggs = true;
+export function hideEggs() {
+  if (hidden) return;
+  hidden = true;
   let at = 0;
   let typed = '';
 

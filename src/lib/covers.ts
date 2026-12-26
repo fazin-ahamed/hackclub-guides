@@ -1,6 +1,6 @@
 // A simple picture for every guide that has none of its own: the topic's colour, a few soft shapes
 // placed from the guide's name (so each guide gets its own and it never changes), and the topic's
-// Kubai icon on a white disc. Served as /covers/<guide>.svg (src/pages/covers/[slug].svg.ts) and
+// Kubai icon on a white disc. Served as /covers/<guide>.svg (src/app/covers/[file]/route.ts) and
 // drawn into each page's share picture (src/lib/og.ts).
 import { toSvg, type KubaiIconData } from 'kubai-icons';
 import { BookOpen, Bot, CircuitBoard, Code, Cpu, Cube, Gamepad, Globe, Sparkles, SquareTerminal, Toolbox, Users } from 'kubai-icons/line';

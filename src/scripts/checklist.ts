@@ -2,7 +2,7 @@
 // remembers the ticks in this browser, per page, so a reader can come back to a checklist later.
 const KEY = 'guides:checklist:';
 
-function setUp() {
+export function setUpChecklist() {
   const items = document.querySelectorAll<HTMLLIElement>('.sl-markdown-content li.task-list-item');
   if (!items.length) return;
   const store = KEY + location.pathname;
@@ -28,5 +28,3 @@ function setUp() {
     });
   });
 }
-
-setUp();

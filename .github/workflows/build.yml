@@ -24,7 +24,10 @@ jobs:
           git diff --name-only --diff-filter=AM "origin/${{ github.base_ref }}...HEAD" -- src/content > changed.txt
           if [ -s changed.txt ]; then node scripts/check-pictures.mjs $(cat changed.txt); else echo "No guide files changed."; fi
       - run: npm ci
-      - run: npm run build
+      - run: npm run check
+      # A pull request gets the ordinary build. On main the site is made as plain files, because Nest only serves files.
+      - run: npm run ${{ github.event_name == 'pull_request' && 'build' || 'build:static' }}
+      - run: npm test
       - uses: actions/upload-artifact@v4
         if: github.event_name != 'pull_request'
         with:
