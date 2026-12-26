@@ -1,5 +1,6 @@
-# Moves images from merged guides to the Hack Club CDN: files next to a guide, and pictures pasted as
-# GitHub attachment links (github.com/user-attachments/assets/...), so contributors never run anything.
+# Moves images from merged guides to the Hack Club CDN: files next to a guide, pictures pasted as GitHub
+# attachment links (github.com/user-attachments/assets/...), and (--remote) pictures that still load from
+# somewhere else, like raw.githubusercontent.com or a program's own site. Contributors never run anything.
 # Runs after merge (not on PRs), because GitHub doesn't give secrets to PRs from forks.
 # Setup: Settings > Secrets and variables > Actions > New repository secret, name CDN_API_KEY.
 # Some source sites rate-limit the CDN's downloads. The script queues those images and backs off,
@@ -28,7 +29,7 @@ jobs:
       # If some images fail, still commit the ones that made it (and the manifest),
       # so the next run doesn't upload them twice. The last step then fails the job.
       - id: upload
-        run: node scripts/upload-images.mjs
+        run: node scripts/upload-images.mjs --remote
         continue-on-error: true
         env:
           CDN_API_KEY: ${{ secrets.CDN_API_KEY }}

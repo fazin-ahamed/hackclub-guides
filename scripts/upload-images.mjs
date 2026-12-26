@@ -4,7 +4,7 @@
 // Usage:
 //   CDN_API_KEY=sk_cdn_... node scripts/upload-images.mjs            # upload + rewrite
 //   node scripts/upload-images.mjs --dry-run                          # list what would change, no key needed
-//   CDN_API_KEY=... node scripts/upload-images.mjs --remote           # also copy external image URLs to the CDN
+//   CDN_API_KEY=... node scripts/upload-images.mjs --remote           # also copy external image URLs to the CDN (the GitHub Action does this)
 //   CDN_API_KEY=... node scripts/upload-images.mjs --keep-local       # don't delete a guide's local files after upload (files in public/ are never deleted)
 //
 // The key is only ever read from the CDN_API_KEY environment variable (or a GitHub Actions secret).
@@ -21,7 +21,8 @@
 //      POST /api/v4/upload_from_url.
 //   4. Each reference is rewritten to the returned https://cdn.hackclub.com/<id>/<filename> URL.
 //   5. .cdn-manifest.json maps a file's sha256 (or a source URL) to its CDN URL, so nothing is uploaded twice.
-//      A "gone:<url>" entry marks a source that answered 404 or 410 with no other copy found, so it isn't asked again.
+//      A "gone:<url>" entry marks a source that answered 404, 410 or a web page instead of a picture,
+//      with no other copy found, so it isn't asked again.
 //   6. External images go through a queue that is gentle with each source site (see below).
 //      Tune it with CDN_CONCURRENCY, CDN_HOST_GAP_MS, CDN_MAX_TRIES and CDN_TIME_BUDGET_MIN.
 
@@ -61,22 +62,54 @@ async function walk(dir) {
   return out;
 }
 
-// Find image references in a Markdown file: returns [{ raw, url }]
+// Blank out code, keeping every other character where it is. A picture inside a code sample is part of the
+// lesson ("type this"), not a picture of the guide, so it must not be uploaded or rewritten.
+function withoutCode(text) {
+  const blank = (s) => s.replace(/[^\n]/g, " ");
+  return text
+    .replace(/^([ \t>]*(?:(?:[-*+]|\d+[.)])[ \t]+)?)(`{3,}|~{3,})[^\n]*\n[\s\S]*?(?:^[ \t>]*\2[`~]*[ \t]*$|(?![\s\S]))/gm, blank)
+    .replace(/(?<!`)(`+)(?!`)[^\n]*?[^`\n]\1(?!`)/g, blank);
+}
+
+// Find image references in a Markdown file: returns [{ url, start }], start being where the url begins.
 function findImages(text) {
   const refs = [];
   const patterns = [
-    /!\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g, // ![alt](url "title")
-    /<img\b[^>]*?\bsrc=["']([^"']+)["']/gi,                 // <img src="url">
-    /^(?:thumbnail|image|img|cover):\s*["']?([^"'\s]+)["']?\s*$/gm, // frontmatter
+    // ![alt](url "title"). The url may hold pairs of brackets, like "photo(1).jpg".
+    /!\[[^\]]*\]\(\s*(?:<([^<>\n]+)>|((?:[^()\s<>]|\([^()\s]*\))+))(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)/dg,
+    /<img\b[^>]*?\bsrc=["']([^"']+)["']/dgi,                 // <img src="url">
+    /^(?:thumbnail|image|img|cover):[ \t]*["']?([^"'\s]+)["']?[ \t]*$/dgm, // frontmatter
   ];
-  for (const re of patterns) for (const m of text.matchAll(re)) refs.push({ raw: m[0], url: m[1] });
+  const clean = withoutCode(text);
+  for (const re of patterns)
+    for (const m of clean.matchAll(re)) {
+      const g = m[1] !== undefined ? 1 : 2;
+      refs.push({ url: m[g], start: m.indices[g][0] });
+    }
   return refs;
 }
+
+// The file a local image reference points at. "/x.png" is a file in public/; anything else is relative to the guide.
+function localPath(file, url) {
+  const bare = url.split(/[?#]/)[0];
+  let rel = bare;
+  try { rel = decodeURI(bare); } catch { /* a literal % in the name: use it as written */ }
+  return rel.startsWith("/") ? path.join(ROOT, "public", rel) : path.resolve(path.dirname(file), rel);
+}
+
+// The CDN cleans up file names before it stores them, and answers with the clean name. Send it that name
+// right away, or a file called "step 1: wiring?.png" uploads fine but is never matched to its guide.
+const cleanName = (name) => name.trim().replace(/[\u202E%$|:;/<>?*"\t\r\n\\]/g, "-");
 
 // For old rescue links, fetch the original image instead of the dead proxy.
 function sourceUrl(u) {
   const m = u.match(/^https:\/\/cdn\.hackclub\.com\/rescue\?url=(.+)$/);
-  return m ? decodeURIComponent(m[1]) : u;
+  let src = u;
+  if (m) try { src = decodeURIComponent(m[1]); } catch { src = m[1]; }
+  // A github.com/<owner>/<repo>/blob/... link is a web page about the picture, so ask for the picture itself.
+  src = src.replace(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/blob\/([^?#]+).*$/, "https://github.com/$1/raw/$2");
+  // The CDN only takes plain addresses, so spaces and accents have to be percent-encoded.
+  try { return new URL(src).href; } catch { return src; }
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -111,7 +144,7 @@ const manifest = JSON.parse(await readFile(MANIFEST, "utf8").catch(() => "{}"));
 const files = await walk(CONTENT_DIR);
 
 // Collect work
-const local = new Map(); // abs path -> { hash, name, refs: [{file, raw, url}] }
+const local = new Map(); // abs path -> { hash, name, refs: [{file, url}] }
 const remote = new Map(); // url -> refs
 const attached = new Map(); // GitHub attachment url -> refs
 for (const file of files) {
@@ -127,16 +160,12 @@ for (const file of files) {
       if (!remote.has(u)) remote.set(u, []);
       remote.get(u).push({ file, ...ref });
     } else if (IMAGE_EXT.test(u.split(/[?#]/)[0])) {
-      const bare = u.split(/[?#]/)[0];
-      let rel = bare;
-      try { rel = decodeURI(bare); } catch { /* a literal % in the name: use it as written */ }
-      // "/x.png" is a file in public/; anything else is relative to the guide.
-      const abs = rel.startsWith("/") ? path.join(ROOT, "public", rel) : path.resolve(path.dirname(file), rel);
+      const abs = localPath(file, u);
       const s = await stat(abs).catch(() => null);
       if (!s) { console.warn(`  missing image ${u} in ${path.relative(ROOT, file)}`); continue; }
       if (!local.has(abs)) {
         const hash = createHash("sha256").update(await readFile(abs)).digest("hex");
-        local.set(abs, { hash, name: path.basename(abs), size: s.size, refs: [] });
+        local.set(abs, { hash, name: cleanName(path.basename(abs)), size: s.size, refs: [] });
       }
       local.get(abs).refs.push({ file, ...ref });
     }
@@ -252,6 +281,8 @@ for (const [n, chunk] of batches.entries()) {
       urlFor.set(abs, up.url); manifest[info.hash] = up.url;
       if (info.src) manifest[info.src] = up.url;
       console.log(`  uploaded ${info.name} -> ${up.url}`);
+    } else if ((data.uploads ?? []).length && !(data.failed ?? []).some((f) => f.filename === info.name)) {
+      failures.push(`${info.name}: the CDN's answer didn't mention this file`);
     }
   }
   for (const f of data.failed ?? []) failures.push(`${f.filename}: ${f.reason}`);
@@ -279,6 +310,8 @@ const hostState = (h) => hosts.get(h) ?? hosts.set(h, { gap: BASE_GAP, nextAt: 0
 const jitter = (ms) => Math.round(ms * (0.75 + Math.random() * 0.5));
 const transient = (msg) => /Failed to download: (429|5\d\d)|timed? ?out|ECONNRESET|socket hang up/i.test(msg);
 const missing = (msg) => /Failed to download: (404|410)/.test(msg);
+// Older CDN answers had no content_type; those count as pictures.
+const isPicture = (up) => !up.content_type || /^(image|video)\//i.test(up.content_type);
 
 // When the original is gone, two other copies are often still around: the old rescue address keeps a
 // cached copy of some pictures, and the Internet Archive has many more. Try those before giving up.
@@ -312,7 +345,18 @@ async function copyOne(job) {
     if (!res) return;
     const { status, data } = res;
     const msg = `${data.code ?? ""} ${data.message ?? ""}`;
-    if (data.url) {
+    if (data.url && !isPicture(data)) {
+      // The site answered with a web page instead of the picture (a login page, a "not found" page that
+      // says 200). Take the copy off the CDN again and leave the guide's link alone.
+      await call("DELETE", `/upload/${data.id}`);
+      const next = (job.fallbacks ??= await fallbacksFor(job.u)).shift();
+      if (next) { Object.assign(job, { src: next, tries: 0, readyAt: 0 }); queue.push(job); }
+      else {
+        manifest[`gone:${job.u}`] = new Date().toISOString().slice(0, 10);
+        gone.push(job.u);
+        console.warn(`  not a picture any more (${data.content_type}): ${job.u}`);
+      }
+    } else if (data.url) {
       urlFor.set(job.u, data.url); manifest[job.u] = data.url;
       hs.gap = Math.max(BASE_GAP, Math.round(hs.gap * 0.8)); // ease back toward the normal pace
       console.log(`  copied ${job.u} -> ${data.url}${job.src !== sourceUrl(job.u) ? ` (from ${job.src})` : ""}`);
@@ -369,20 +413,22 @@ while (queue.length || running.size) {
 }
 await Promise.all(running);
 
-// Rewrite references, file by file
-const edits = new Map(); // file -> [[raw, newRaw]]
-const add = (file, raw, from, to) => {
-  if (!edits.has(file)) edits.set(file, []);
-  edits.get(file).push([raw, raw.replace(from, to)]);
-};
-for (const [abs, info] of local) if (urlFor.has(abs)) for (const r of info.refs) add(r.file, r.raw, r.url, urlFor.get(abs));
-for (const [u, refs] of remote) if (urlFor.has(u)) for (const r of refs) add(r.file, r.raw, r.url, urlFor.get(u));
-
-for (const [file, list] of edits) {
-  let text = await readFile(file, "utf8");
-  for (const [raw, next] of list) text = text.split(raw).join(next);
-  await writeFile(file, text);
-  console.log(`  rewrote ${list.length} link(s) in ${path.relative(ROOT, file)}`);
+// Rewrite references, file by file. Each link is changed at its own place in the text, so the same address
+// in a code sample or in a picture's alt text stays as it is.
+const touched = new Set([...local.values()].flatMap((i) => i.refs).concat([...remote.values()].flat()).map((r) => r.file));
+for (const file of touched) {
+  const text = await readFile(file, "utf8");
+  let out = "", at = 0, changed = 0;
+  for (const { url, start } of findImages(text).sort((a, b) => a.start - b.start)) {
+    const to = isCdn(url) || start < at ? undefined : urlFor.get(isRemote(url) ? url : localPath(file, url));
+    if (!to) continue;
+    out += text.slice(at, start) + to;
+    at = start + url.length;
+    changed++;
+  }
+  if (!changed) continue;
+  await writeFile(file, out + text.slice(at));
+  console.log(`  rewrote ${changed} link(s) in ${path.relative(ROOT, file)}`);
 }
 await writeFile(MANIFEST, JSON.stringify(manifest, null, 2) + "\n");
 
@@ -397,7 +443,7 @@ const report = [
   "### Guide images",
   `- Moved to the CDN this run: ${todo.filter(([abs]) => urlFor.has(abs)).length + saved}`,
   `- Left for the next run (source still rate-limited or out of time): ${deferred.length}`,
-  `- Gone everywhere (404 or 410, no other copy found): ${gone.length}`,
+  `- Gone everywhere (404, 410 or a web page, no other copy found): ${gone.length}`,
   `- Failed: ${failures.length}`,
 ];
 if (deferred.length) report.push("", "<details><summary>Left for the next run</summary>", "", ...deferred.map((u) => `- ${u}`), "", "</details>");
