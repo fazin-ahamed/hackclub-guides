@@ -46,7 +46,14 @@ jobs:
             for try in 1 2 3; do
               git push && break
               [ "$try" = 3 ] && exit 1
-              git pull --rebase origin main || { git rebase --abort; exit 1; }
+              git pull --rebase origin main && continue
+              # Someone changed the same lines. Keep main's guides and save only the manifest: the next run
+              # then rewrites the links from it without uploading anything twice.
+              git rebase --abort
+              ours=$(git rev-parse HEAD)
+              git reset --hard origin/main
+              git checkout "$ours" -- .cdn-manifest.json
+              git diff --cached --quiet || git commit -m "Remember uploaded guide images [skip ci]"
             done
             echo "pushed=true" >> "$GITHUB_OUTPUT"
           fi
