@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-  actions: write # to start the Build (and so the Nest deploy) after committing new links
+  actions: write # to start the Build after committing new links
 concurrency: cdn-images
 jobs:
   upload:

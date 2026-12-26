@@ -63,7 +63,8 @@
 :where(.standalone) .facts dt { margin: 0; font-size: clamp(3rem, 12vw, 5rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em; color: var(--hc-red); font-variant-numeric: tabular-nums; }
 :where(.standalone) .facts dd { margin: 0; max-width: 10rem; color: var(--g-soft); text-wrap: balance; }
 
-:where(.standalone) h1 { display: flex; flex-direction: column; align-items: center; gap: clamp(0.75rem, 2.5vh, 1.5rem); }
+/* From here on, the 404 only. */
+.standalone h1:has(> .code) { display: flex; flex-direction: column; align-items: center; gap: clamp(0.75rem, 2.5vh, 1.5rem); }
 :where(.standalone) .code {
   position: relative;
   display: block;
@@ -123,8 +124,8 @@
 :where(.standalone) .maybe-link, :where(.standalone) .lost-link { text-wrap: balance; }
 /* Phones: the ways out stack as full-width buttons, the main one first */
 @media (max-width: 40rem) {
-  :where(.standalone) .actions { flex-direction: column; align-items: stretch; width: 100%; }
-  :where(.standalone) .actions .pill { justify-content: center; width: 100%; box-sizing: border-box; min-height: 3rem; text-align: center; line-height: 1.25; }
+  :where(.standalone:has(.code)) .actions { flex-direction: column; align-items: stretch; width: 100%; }
+  :where(.standalone:has(.code)) .actions .pill { justify-content: center; width: 100%; box-sizing: border-box; min-height: 3rem; text-align: center; line-height: 1.25; }
   :where(.standalone) .maybe-link, :where(.standalone) .lost-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
 }
 

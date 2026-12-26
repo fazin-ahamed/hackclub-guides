@@ -5,6 +5,7 @@ import { redirects } from './src/lib/redirects.mjs';
 const config: NextConfig = {
   trailingSlash: true, // the addresses the guides already have: /guides/blink/
   poweredByHeader: false,
+  agentRules: false, // no AGENTS.md written into the repo by `npm run dev`
   outputFileTracingExcludes: { '*': ['public/**', 'src/content/**'] }, // every page is made at build time, so a server needs none of it
   experimental: { optimizePackageImports: ['kubai-icons', 'kubai-icons/line'] },
   images: {
@@ -20,6 +21,8 @@ const config: NextConfig = {
     ...Object.entries(redirects).map(([source, destination]) => ({ source, destination: destination.endsWith('/') ? destination : `${destination}/`, permanent: true })),
     // Where guides lived on workshops.hackclub.com and jams.hackclub.com.
     ...oldAddresses().map((r) => ({ ...r, permanent: true })),
+    // A guide's finished project is a small site of its own in public/demos.
+    { source: '/demos/:name', destination: '/demos/:name/index.html', permanent: true },
     { source: '/sitemap-index.xml', destination: '/sitemap.xml', permanent: true },
     { source: '/sitemap-0.xml', destination: '/sitemap.xml', permanent: true },
   ],

@@ -23,7 +23,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:4321`. Before a pull request, run `npm run check` and `npm run build`, because GitHub runs the same build and it's nicer to find out on your own computer.
+Open `http://localhost:4321`. Before a pull request, run `npm run check`, `npm run build` and `npm test`, because GitHub runs the same three and it's nicer to find out on your own computer.
 
 ## Write a guide
 
@@ -49,4 +49,4 @@ Every page on the site also has a plain Markdown copy (add `.md` to its address)
 
 ## Built with
 
-[Astro](https://astro.build), [Starlight](https://starlight.astro.build) and [Svelte](https://svelte.dev), styled with Hack Club's colors and fonts from [`@hackclub/tokens` and `@hackclub/css-base`](https://github.com/hackclub/theme). The icons are [Kubai Icons](https://icons.kubai.design) (MIT). The old plan for the project is in [docs/PLAN.md](docs/PLAN.md).
+[Next.js](https://nextjs.org) and [Pagefind](https://pagefind.app), with a layout that started from [Starlight](https://starlight.astro.build), styled with Hack Club's colors and fonts from [`@hackclub/tokens` and `@hackclub/css-base`](https://github.com/hackclub/theme). The icons are [Kubai Icons](https://icons.kubai.design) (MIT). The old plan for the project is in [docs/PLAN.md](docs/PLAN.md).

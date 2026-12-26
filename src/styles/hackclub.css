@@ -119,7 +119,7 @@ html, body { background: var(--g-canvas); }
 
 /* Header */
 header.header { border-bottom: 1px solid var(--g-rule); background: var(--g-canvas); }
-/* The one search bar is src/overrides/Search.astro; the theme switch is src/overrides/ThemeSelect.astro. */
+/* The one search bar is src/components/Search.tsx; the theme switch is src/components/ThemeMenu.tsx. */
 header.header .right-group { gap: 0.25rem; align-items: center; }
 
 /* Pages with a sidebar: the brand sits in the sidebar, so the header only holds search and links. */
@@ -131,7 +131,7 @@ header.header .right-group { gap: 0.25rem; align-items: center; }
   :where(:root):has(.sidebar) .sidebar-pane { inset-block-start: 0; border-inline-end: 1px solid var(--g-rule); }
 }
 
-/* The sidebar folds away on wide screens (button in src/overrides/Header.astro).
+/* The sidebar folds away on wide screens (button in src/components/SidebarToggle.tsx).
    Folded, the page uses the full width and the logo moves back into the header. */
 @media (min-width: 50rem) {
   :root:has(.sidebar)[data-sidebar='hidden'] { --sl-content-inline-start: 0rem; }
@@ -419,7 +419,7 @@ nav.sidebar ul ul ul > li:has(> a[aria-current='page'])::before, nav.sidebar [da
 
 /* Kubai icons (icons.kubai.design, MIT) in place of Starlight's own. scripts/kubai-masks.mjs writes them to
    public/icons/kubai/; here each one is a mask over the icon's box, so it keeps Starlight's size, place,
-   rotation and text colour. Our own icons come from src/components/Icon.astro instead. */
+   rotation and text colour. Our own icons come from src/components/Icon.tsx instead. */
 :is( .sl-menu-button svg, summary > svg.caret, .pagination-links a > svg, footer .meta a[href*='/edit/'] > svg, .sl-anchor-icon > svg, .starlight-aside__icon ) {
   background-color: currentColor;
   -webkit-mask: var(--ki) center / contain no-repeat;
@@ -502,7 +502,7 @@ footer .meta a[href*='/edit/'] > svg { --ki: url('/icons/kubai/pencil.svg'); }
 /* Shared frame for videos and slides */
 .sl-markdown-content .embed-frame { position: relative; overflow: hidden; border-radius: 0.75rem; background: #17171d; box-shadow: 0 0 0 1px var(--g-rule); }
 .sl-markdown-content .embed-frame > :is(iframe, video, .play-video) { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; margin: 0; }
-/* A jam's slides above the guide (src/overrides/MarkdownContent.astro) sit outside the text, so they need the
+/* A jam's slides above the guide (src/app/(library)/guides) sit outside the text, so they need the
    same frame: full width, 16:9, rounded, no border. Its "Open in Figma" link is a button. */
 .slides-embed figure.embed { margin: 0 0 0.85rem; }
 .slides-embed .embed-frame { position: relative; overflow: hidden; border-radius: 0.75rem; background: #17171d; box-shadow: 0 0 0 1px var(--g-rule); }
@@ -816,7 +816,7 @@ a.show-more { color: var(--hc-red); font-weight: 600; }
   .pagination-links a:active, .sl-link-card:active { background: var(--g-fill); }
 
   /* A table or code block wider than the screen fades at the edge it can scroll towards
-     (src/overrides/MarkdownContent.astro marks which edges have more). */
+     (src/scripts/phone.ts marks which edges have more). */
   .sl-markdown-content [data-more='end'] { mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); }
   .sl-markdown-content [data-more='start'] { mask-image: linear-gradient(to right, transparent, #000 2.5rem); }
   .sl-markdown-content [data-more='both'] { mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent); }

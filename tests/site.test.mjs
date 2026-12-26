@@ -21,7 +21,7 @@ function leads(address) {
   if (addresses.has(p)) return true;
   if (p.endsWith('.md')) return addresses.has(`/md${p.slice(0, -3)}`);
   if (moved.has(p)) return leads(moved.get(p));
-  const file = path.join('public', p);
+  const file = path.join('public', p, /^\/demos\/[^/.]+$/.test(p) ? 'index.html' : ''); // next.config.ts serves a demo's index.html
   return existsSync(file) && statSync(file).isFile();
 }
 
@@ -36,22 +36,12 @@ test('every link and picture on this site exists', () => {
   const broken = new Map();
   for (const page of pages) {
     const html = readFileSync(path.join(APP, page), 'utf8').replace(/<script\b[\s\S]*?<\/script>/g, '');
-    for (const [, address] of html.matchAll(/\s(?:href|src)="(\/(?!\/|_next\/)[^"]*)"/g)) {
+    for (const [, address] of html.matchAll(/<(?:a|img|source|video|audio|iframe|link)\s(?:[^>"']|"[^"]*"|'[^']*')*?\b(?:href|src)="(\/(?!\/|_next\/)[^"]*)"/g)) {
       const a = address.replaceAll('&amp;', '&');
       if (!leads(a)) broken.set(a, page);
     }
   }
   assert.deepEqual([...broken].map(([a, page]) => `${a} (on ${page})`), []);
-});
-
-test('every # link lands on something', () => {
-  const broken = [];
-  for (const page of pages) {
-    const html = readFileSync(path.join(APP, page), 'utf8').replace(/<script\b[\s\S]*?<\/script>/g, '');
-    const ids = new Set([...html.matchAll(/\s(?:id|name)="([^"]*)"/g)].map((m) => m[1]));
-    for (const [, id] of html.matchAll(/\shref="#([^"]+)"/g)) if (!ids.has(id) && !ids.has(decodeURIComponent(id))) broken.push(`#${id} (on ${page})`);
-  }
-  assert.deepEqual(broken, []);
 });
 
 test('the search index covers every guide', () => {

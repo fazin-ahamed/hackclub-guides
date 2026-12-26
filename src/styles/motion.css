@@ -40,13 +40,6 @@
   ::view-transition-group(site-header), ::view-transition-group(site-sidebar) { animation-duration: 0s; }
   ::view-transition-old(root) { animation: m-fade-out 160ms var(--m-fluid) both; }
   ::view-transition-new(root) { animation: m-settle-in var(--m-morph) var(--m-fluid) both; }
-
-  /* A guide's picture flies from the card you clicked into the top of the guide (src/overrides/Header.astro
-     names the card's picture just before the page changes; the guide page's cover always has the name). */
-  .banner .cover { view-transition-name: guide-cover; }
-  :root[data-theme-switching] .banner .cover { view-transition-name: none; }
-  ::view-transition-group(guide-cover) { animation-duration: var(--m-morph); animation-timing-function: var(--m-spring-soft); overflow: clip; border-radius: 1rem; }
-  ::view-transition-old(guide-cover), ::view-transition-new(guide-cover) { height: 100%; object-fit: cover; animation-duration: var(--m-morph); }
 }
 @keyframes m-fade-out { to { opacity: 0; } }
 @keyframes m-rise-in { from { opacity: 0; transform: translateY(6px); } }
@@ -94,7 +87,7 @@ nav.sidebar a[data-status]::before, nav.sidebar a[data-program]::after { transit
 nav.sidebar a[data-status]:hover::before { transform: scale(1.08) rotate(-4deg); }
 
 /* ---------- The guide list ---------- */
-/* Rows and cards rise in, a few at a time, whenever the list changes (src/components/GuideLibrary.svelte). */
+/* Rows and cards rise in, a few at a time, whenever the list changes (src/components/library/GuideLibrary.tsx). */
 @media (prefers-reduced-motion: no-preference) {
   .library .rows > li, .library .resume > li, .library .cards > li {
     animation: m-settle-in var(--m-slow) var(--m-fluid) both;

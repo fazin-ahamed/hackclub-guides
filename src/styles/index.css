@@ -1,6 +1,5 @@
-/* Every style of the site, in the order it applies. The layers come first: anything outside a layer (all of our own
-   styles) wins over anything in one (the base styles from Starlight). */
-@layer starlight.base, starlight.reset, starlight.core, starlight.content, starlight.components, starlight.components.icon, starlight.components.aside, starlight.utils;
+/* Every style of the site, in the order it applies. */
+@import './base/layers.css';
 
 /* The base: layout and text styles from Starlight, which the site was first built with. */
 @import './base/props.css';
