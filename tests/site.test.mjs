@@ -19,7 +19,7 @@ const moved = new Map([...Object.entries(redirects), ...oldAddresses().map((r) =
 function leads(address) {
   const p = decodeURIComponent(address.split(/[?#]/)[0]).replace(/(.)\/$/, '$1');
   if (addresses.has(p)) return true;
-  if (p.endsWith('.md')) return addresses.has(`/md${p.slice(0, -3)}`);
+  if (p.endsWith('.md')) return addresses.has(`/md${p}`);
   if (moved.has(p)) return leads(moved.get(p));
   const file = path.join('public', p, /^\/demos\/[^/.]+$/.test(p) ? 'index.html' : ''); // next.config.ts serves a demo's index.html
   return existsSync(file) && statSync(file).isFile();

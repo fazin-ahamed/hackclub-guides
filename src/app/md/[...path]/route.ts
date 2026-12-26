@@ -7,10 +7,10 @@ import { abs } from '../../../lib/site';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
-export const generateStaticParams = async () => (await getCollection()).map((e) => ({ path: e.id.split('/') }));
+export const generateStaticParams = async () => (await getCollection()).map((e) => ({ path: `${e.id}.md`.split('/') }));
 
 export async function GET(_: Request, { params }: { params: Promise<{ path: string[] }> }) {
-  const { id, data: d, body } = (await getPage((await params).path.join('/')))!;
+  const { id, data: d, body } = (await getPage((await params).path.join('/').replace(/\.md$/, '')))!;
   const lines = [`# ${d.title}`, ''];
   if (d.description) lines.push(`> ${d.description}`, '');
   lines.push(`Page: ${abs(id === 'index' ? '/' : `/${id}/`)}`);

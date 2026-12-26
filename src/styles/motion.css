@@ -30,16 +30,25 @@
 }
 
 /* ---------- Moving between pages ---------- */
-/* The header and the sidebar stay put while the page in the middle settles in from a soft blur. */
+/* The header and the sidebar stay put while the page in the middle settles in from a soft blur. React starts these
+   (<ViewTransition> in Shell.tsx, PageHead.tsx and GuideLibrary.tsx); a class in brackets is one it was given there. */
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
   header.header { view-transition-name: site-header; }
   #starlight__sidebar { view-transition-name: site-sidebar; }
   /* The theme reveal covers the whole page, header and sidebar included. */
   :root[data-theme-switching] header.header, :root[data-theme-switching] #starlight__sidebar { view-transition-name: none; }
-  ::view-transition-group(site-header), ::view-transition-group(site-sidebar) { animation-duration: 0s; }
-  ::view-transition-old(root) { animation: m-fade-out 160ms var(--m-fluid) both; }
-  ::view-transition-new(root) { animation: m-settle-in var(--m-morph) var(--m-fluid) both; }
+  ::view-transition-group(site-header), ::view-transition-group(site-sidebar) { animation-duration: 0s; z-index: 1; }
+  ::view-transition-old(.page) { animation: m-fade-out 160ms var(--m-fluid) both; }
+  ::view-transition-new(.page) { animation: m-settle-in var(--m-morph) var(--m-fluid) both; }
+
+  /* A guide's picture flies from the card you clicked into the top of the guide, and back. */
+  ::view-transition-group(.cover) { animation-duration: var(--m-morph); animation-timing-function: var(--m-spring-soft); overflow: clip; border-radius: 1rem; }
+  ::view-transition-old(.cover), ::view-transition-new(.cover) { height: 100%; object-fit: cover; animation-duration: var(--m-morph); }
+  /* A click while something still moves goes through to the page. */
+  ::view-transition { pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
 }
 @keyframes m-fade-out { to { opacity: 0; } }
 @keyframes m-rise-in { from { opacity: 0; transform: translateY(6px); } }

@@ -1,6 +1,6 @@
 // The frame around every page: the header, the sidebar when the page has one, and the footer line under the text.
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import { ViewTransition, type ReactNode } from 'react';
 import flag from '../assets/flag-standalone.svg';
 import type { Entry } from '../lib/content';
 import { lastUpdated } from '../lib/content';
@@ -67,32 +67,34 @@ export function Shell({ nav, docs, children }: { nav?: NavItem[]; docs?: boolean
   );
 }
 
-/** A page's own part: "On this page" beside it, its title, its text, and when it last changed. `indexed` puts it in the search. */
+/** A page's own part, which fades and settles in when you arrive (src/styles/motion.css): "On this page" beside it, its title, its text, and when it last changed. `indexed` puts it in the search. */
 export function PageFrame({ toc, title, indexed, entry, children }: { toc?: ReactNode; title?: ReactNode; indexed?: boolean; entry?: Entry; children: ReactNode }) {
   const updated = entry && entry.data.lastUpdated !== false ? lastUpdated(entry.filePath) : undefined;
   return (
-    <div className="lg:sl-flex">
-      {toc}
-      <div className="main-pane">
-        <main data-pagefind-body={indexed ? '' : undefined} lang="en" dir="ltr">
-          <div className="content-panel"><div className="sl-container">{title}</div></div>
-          <div className="content-panel">
-            <div className="sl-container">
-              {children}
-              <footer className="sl-flex">
-                <div className="meta sl-flex">
-                  {entry && entry.data.editUrl !== false && (
-                    <a href={editUrl(entry.filePath)} className="sl-flex print:hidden">
-                      <svg className="sl-icon" style={{ '--sl-icon-size': '1.2em' } as React.CSSProperties} aria-hidden="true" viewBox="0 0 24 24" />Edit page
-                    </a>
-                  )}
-                  {updated && <p>Last updated: <time dateTime={updated.toISOString()}>{updated.toLocaleDateString('en-US', { dateStyle: 'medium', timeZone: 'UTC' })}</time></p>}
-                </div>
-              </footer>
+    <ViewTransition enter="page" exit="page" default="none">
+      <div className="lg:sl-flex">
+        {toc}
+        <div className="main-pane">
+          <main data-pagefind-body={indexed ? '' : undefined} lang="en" dir="ltr">
+            <div className="content-panel"><div className="sl-container">{title}</div></div>
+            <div className="content-panel">
+              <div className="sl-container">
+                {children}
+                <footer className="sl-flex">
+                  <div className="meta sl-flex">
+                    {entry && entry.data.editUrl !== false && (
+                      <a href={editUrl(entry.filePath)} className="sl-flex print:hidden">
+                        <svg className="sl-icon" style={{ '--sl-icon-size': '1.2em' } as React.CSSProperties} aria-hidden="true" viewBox="0 0 24 24" />Edit page
+                      </a>
+                    )}
+                    {updated && <p>Last updated: <time dateTime={updated.toISOString()}>{updated.toLocaleDateString('en-US', { dateStyle: 'medium', timeZone: 'UTC' })}</time></p>}
+                  </div>
+                </footer>
+              </div>
             </div>
-          </div>
-        </main>
+          </main>
+        </div>
       </div>
-    </div>
+    </ViewTransition>
   );
 }

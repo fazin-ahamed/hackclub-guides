@@ -3,6 +3,8 @@ import { getCollection, lastUpdated } from '../lib/content';
 import { redirectedGuides } from '../lib/redirects.mjs';
 import { abs } from '../lib/site';
 
+export const dynamic = 'force-static';
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages = (await getCollection()).filter((e) => !redirectedGuides.has(e.id));
   return [

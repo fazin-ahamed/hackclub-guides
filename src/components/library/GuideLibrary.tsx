@@ -6,7 +6,7 @@
 // the sidebar or a breadcrumb changes the list without loading the page again.
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState, ViewTransition } from 'react';
 import {
   ArrowRight, ArrowUpRight, BookOpen, Bot, ChevronDown, CircuitBoard, Code, Cpu, Cube, FlagTriangleRight, Gamepad, Globe, Hourglass,
   Live, Search, Sparkles, SquareTerminal, Toolbox, Users,
@@ -49,6 +49,7 @@ type Props = {
 };
 
 const PAGE = 24; // a long list shows a page at a time
+let lastOpened = ''; // which card, as "row slug": a guide can be on the page twice, and only one picture can fly
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function GuideLibrary({ programs, starters = [], rows = [], total = 0, sections = {}, guides: own, ysws: fixed = '' }: Props) {
@@ -58,6 +59,9 @@ export function GuideLibrary({ programs, starters = [], rows = [], total = 0, se
   const [guides, setGuides] = useState(own);
   const [failed, setFailed] = useState(false);
   const [limit, setLimit] = useState(PAGE);
+  // The card opened last. Its picture flies into the guide, and back into the same card when you return.
+  const [opened, setOpened] = useState(lastOpened);
+  const open = (place: string) => setOpened((lastOpened = place));
   const [sheet, setSheet] = useState(false); // on phones the filters fold away behind one button
   const filtersButton = useRef<HTMLButtonElement>(null);
   const toolbar = useRef<HTMLDivElement>(null);
@@ -137,7 +141,11 @@ export function GuideLibrary({ programs, starters = [], rows = [], total = 0, se
   const active = [f.section, !fixed && f.ysws, f.language, f.level, f.length, f.sort !== 'az'].filter(Boolean).length;
   const count = (n: number) => (n === 1 ? '1 guide' : `${n} guides`);
   const picked = fixed ? undefined : programOf.get(f.ysws);
-  const cards = (list: Card[]) => list.map((g) => <li key={g.slug}><GuideCardLink g={g} program={fixed ? undefined : programOf.get(g.ysws ?? '')} /></li>);
+  const cards = (list: Card[], row = '') =>
+    list.map((g) => {
+      const place = `${row} ${g.slug}`;
+      return <li key={g.slug}><GuideCardLink g={g} program={fixed ? undefined : programOf.get(g.ysws ?? '')} flies={opened === place} onOpen={() => open(place)} /></li>;
+    });
   const waiting = !guides && filtering;
 
   return (
@@ -159,8 +167,8 @@ export function GuideLibrary({ programs, starters = [], rows = [], total = 0, se
           <ul className="starters">
             {starters.map((g) => (
               <li key={g.slug}>
-                <Link className="starter" href={`/${g.slug}/`} prefetch={false}>
-                  <Picture g={g} eager />
+                <Link className="starter" href={`/${g.slug}/`} prefetch={false} onClick={() => open(`start ${g.slug}`)}>
+                  <Picture g={g} eager flies={opened === `start ${g.slug}`} />
                   <span className="title">{g.title}</span>
                   <span className="desc">{g.description}</span>
                   <Facts g={g} program={programOf.get(g.ysws ?? '')} />
@@ -229,7 +237,7 @@ export function GuideLibrary({ programs, starters = [], rows = [], total = 0, se
                 <button type="button" className="see-all" onClick={() => pickTopic(r.topic)}>See all {r.count} <Icon icon={ArrowRight} size={15} strokeWidth={2.2} /></button>
               </div>
               <ul className="cards">
-                {cards(r.items)}
+                {cards(r.items, r.topic)}
                 {phone && r.count > r.items.length && (
                   <li className="rest"><button type="button" className="see-tile" onClick={() => pickTopic(r.topic)}>See all {r.count}<Icon icon={ArrowRight} size={18} strokeWidth={2.2} /></button></li>
                 )}
@@ -361,9 +369,10 @@ const Plate = ({ p }: { p: CardProgram }) => (
 );
 
 /** A guide with no picture of its own shows a drawn cover in its topic's color. */
-const Picture = ({ g, eager }: { g: Card; eager?: boolean }) => (
-  <img className={`pic${g.drawn ? ' drawn' : ''}`} {...sized(g.cover, 384, '(max-width: 40rem) 72vw, 24rem')} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
-);
+const Picture = ({ g, eager, flies }: { g: Card; eager?: boolean; flies?: boolean }) => {
+  const img = <img className={`pic${g.drawn ? ' drawn' : ''}`} {...sized(g.cover, 384, '(max-width: 40rem) 72vw, 24rem')} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />;
+  return flies ? <ViewTransition name={`cover-${g.slug}`} share="cover" default="none">{img}</ViewTransition> : img;
+};
 
 /** One quiet line under a guide: level, time and the program it was made for. */
 const Facts = ({ g, program }: { g: Card; program?: CardProgram }) => (
@@ -373,10 +382,10 @@ const Facts = ({ g, program }: { g: Card; program?: CardProgram }) => (
   </span>
 );
 
-function GuideCardLink({ g, program }: { g: Card; program?: CardProgram }) {
+function GuideCardLink({ g, program, flies, onOpen }: { g: Card; program?: CardProgram; flies: boolean; onOpen: () => void }) {
   const inside = (
     <>
-      <Picture g={g} />
+      <Picture g={g} flies={flies} />
       <span className="title">
         {g.title}
         {g.href && <><span className="ext" aria-hidden="true"><Icon icon={ArrowUpRight} size={15} strokeWidth={2.2} /></span><span className="sr-only"> (opens another site)</span></>}
@@ -385,5 +394,5 @@ function GuideCardLink({ g, program }: { g: Card; program?: CardProgram }) {
       <Facts g={g} program={program} />
     </>
   );
-  return g.href ? <a className="card" href={g.href} rel="noopener">{inside}</a> : <Link className="card" href={`/${g.slug}/`} prefetch={false}>{inside}</Link>;
+  return g.href ? <a className="card" href={g.href} rel="noopener">{inside}</a> : <Link className="card" href={`/${g.slug}/`} prefetch={false} onClick={onOpen}>{inside}</Link>;
 }

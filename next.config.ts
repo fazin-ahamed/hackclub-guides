@@ -2,13 +2,19 @@ import type { NextConfig } from 'next';
 import { oldAddresses } from './src/lib/old-addresses.mjs';
 import { redirects } from './src/lib/redirects.mjs';
 
+// `npm run build:static` makes the site as plain files in dist/, for a host that only serves files (Hack Club Nest).
+// Such a host can't do the redirects, headers and smaller pictures below, so scripts/build-static.mjs writes what it can as files.
+const STATIC = !!process.env.STATIC_SITE;
+
 const config: NextConfig = {
+  ...(STATIC && { output: 'export' as const }),
   trailingSlash: true, // the addresses the guides already have: /guides/blink/
   poweredByHeader: false,
   agentRules: false, // no AGENTS.md written into the repo by `npm run dev`
   outputFileTracingExcludes: { '*': ['public/**', 'src/content/**'] }, // every page is made at build time, so a server needs none of it
   experimental: { optimizePackageImports: ['kubai-icons', 'kubai-icons/line'] },
   images: {
+    unoptimized: STATIC,
     // Only pictures on our CDN are resized (src/lib/images.ts). Pictures there never change, so a smaller copy is kept a month.
     remotePatterns: [{ protocol: 'https', hostname: 'cdn.hackclub.com', pathname: '/**' }],
     deviceSizes: [640, 828, 1200, 1600],
@@ -16,28 +22,30 @@ const config: NextConfig = {
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 60 * 60 * 24 * 31,
   },
-  redirects: async () => [
-    // Old guide addresses (src/lib/redirects.mjs). Links people shared years ago keep working.
-    ...Object.entries(redirects).map(([source, destination]) => ({ source, destination: destination.endsWith('/') ? destination : `${destination}/`, permanent: true })),
-    // Where guides lived on workshops.hackclub.com and jams.hackclub.com.
-    ...oldAddresses().map((r) => ({ ...r, permanent: true })),
-    // A guide's finished project is a small site of its own in public/demos.
-    { source: '/demos/:name', destination: '/demos/:name/index.html', permanent: true },
-    { source: '/sitemap-index.xml', destination: '/sitemap.xml', permanent: true },
-    { source: '/sitemap-0.xml', destination: '/sitemap.xml', permanent: true },
-  ],
-  // A page's Markdown: /guides/blink.md next to /guides/blink/ (src/app/md).
-  rewrites: async () => [{ source: '/:path*.md', destination: '/md/:path*' }],
-  headers: async () => [
-    {
-      source: '/api/:path*',
-      headers: [
-        { key: 'Access-Control-Allow-Origin', value: '*' },
-        { key: 'Access-Control-Allow-Methods', value: 'GET, HEAD' },
-        { key: 'Cache-Control', value: 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400' },
-      ],
-    },
-  ],
+  ...(!STATIC && {
+    redirects: async () => [
+      // Old guide addresses (src/lib/redirects.mjs). Links people shared years ago keep working.
+      ...Object.entries(redirects).map(([source, destination]) => ({ source, destination: destination.endsWith('/') ? destination : `${destination}/`, permanent: true })),
+      // Where guides lived on workshops.hackclub.com and jams.hackclub.com.
+      ...oldAddresses().map((r) => ({ ...r, permanent: true })),
+      // A guide's finished project is a small site of its own in public/demos.
+      { source: '/demos/:name', destination: '/demos/:name/index.html', permanent: true },
+      { source: '/sitemap-index.xml', destination: '/sitemap.xml', permanent: true },
+      { source: '/sitemap-0.xml', destination: '/sitemap.xml', permanent: true },
+    ],
+    // A page's Markdown: /guides/blink.md next to /guides/blink/ (src/app/md).
+    rewrites: async () => [{ source: '/:path*.md', destination: '/md/:path*.md' }],
+    headers: async () => [
+      {
+        source: '/api/:path*',
+        headers: [
+          { key: 'Access-Control-Allow-Origin', value: '*' },
+          { key: 'Access-Control-Allow-Methods', value: 'GET, HEAD' },
+          { key: 'Cache-Control', value: 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400' },
+        ],
+      },
+    ],
+  }),
 };
 
 export default config;

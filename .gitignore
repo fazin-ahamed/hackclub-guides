@@ -5,3 +5,5 @@ next-env.d.ts
 public/pagefind/
 .env
 .env.*
+out/
+dist/

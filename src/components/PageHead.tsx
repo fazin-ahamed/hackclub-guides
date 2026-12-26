@@ -4,7 +4,7 @@
 // with the facts that decide whether to start (level, time, languages) resting on its lower edge.
 // A program: its logo on its own colour, what it is, whether it runs, and its site.
 import Link from 'next/link';
-import { Fragment } from 'react';
+import { Fragment, ViewTransition } from 'react';
 import {
   Braces, Clock, ClockAlert, ExternalLink, FlagTriangleRight, Gauge, Hourglass, Live, MessageCircleQuestion, Pencil,
 } from 'kubai-icons/line';
@@ -105,7 +105,10 @@ export async function GuideHead({ entry }: { entry: Entry }) {
       </div>
       <div className={`banner${card.thumbnail ? '' : ' drawn'}`}>
         {/* The biggest picture on the page and the first one seen, so it loads before the others. */}
-        <img className="cover" {...sized(card.cover, 736, '(max-width: 48rem) 100vw, 48rem')} alt="" fetchPriority="high" />
+        {/* The picture of the card you clicked flies here (src/components/library/GuideLibrary.tsx has the same name). */}
+        <ViewTransition name={`cover-${card.slug}`} share="cover" default="none">
+          <img className="cover" {...sized(card.cover, 736, '(max-width: 48rem) 100vw, 48rem')} alt="" fetchPriority="high" />
+        </ViewTransition>
       </div>
       {stats.length > 0 && (
         <ul className="stats" style={{ '--n': stats.length } as React.CSSProperties}>
