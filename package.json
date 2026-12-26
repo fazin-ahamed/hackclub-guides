@@ -7,11 +7,11 @@
     "doc": "docs"
   },
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 4321",
     "build": "next build && node scripts/build-search.mjs",
-    "start": "next start",
+    "start": "next start -p 4321",
     "check": "tsc --noEmit",
-    "test": "node --test tests/",
+    "test": "node --test tests/*.test.mjs",
     "code-css": "node scripts/build-code-css.mjs",
     "new-guide": "node scripts/new-guide.mjs",
     "update-guide": "node scripts/update-guide.mjs",

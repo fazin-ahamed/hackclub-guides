@@ -75,10 +75,10 @@ async function localInfo(src: string, sizeOnly = false): Promise<{ bytes?: numbe
   const file = publicFile(src);
   if (!file) return {};
   try {
-    const { size } = await stat(file);
+    const { size } = await stat(/* turbopackIgnore: true */ file);
     if (sizeOnly || !/\.(png|jpe?g|gif|webp|avif)$/i.test(file)) return { bytes: size };
     const sharp = (await import('sharp')).default;
-    const m = await sharp(file).metadata();
+    const m = await sharp(/* turbopackIgnore: true */ file).metadata();
     return { bytes: size, width: m.width, height: m.height };
   } catch {
     return {};

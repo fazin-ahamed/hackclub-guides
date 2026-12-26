@@ -57,7 +57,7 @@
   background: var(--g-fill);
   transition: translate var(--m-morph) var(--m-spring-soft), height var(--m-morph) var(--m-spring-soft), opacity var(--m-fast) var(--m-fluid);
 }
-:where(.find)[role='listbox'] { position: relative; }
+:where(.find) [role='listbox'] { position: relative; }
 :where(.find) .scroll .label { display: flex; align-items: center; gap: 0.4rem; margin: 0.55rem 0.6rem 0.3rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--g-muted); }
 :where(.find) .scroll .label:first-child { margin-top: 0.3rem; }
 :where(.find) .scroll a.row {

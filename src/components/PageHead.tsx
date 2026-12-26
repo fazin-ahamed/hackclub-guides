@@ -78,7 +78,7 @@ export async function GuideHead({ entry }: { entry: Entry }) {
       </nav>
       <h1 id="_top">{d.title}</h1>
       {d.description && <p className={`lede${plain(d.description) === plain(d.title) ? ' same' : ''}`}>{d.description}</p>}
-      <div className="byline guide-by" data-pagefind-ignore>
+      <div className="byline guide-by" data-pagefind-ignore="">
         <span className="faces">
           {authors.map((a) => {
             const initial = a.name.trim()[0]?.toUpperCase();

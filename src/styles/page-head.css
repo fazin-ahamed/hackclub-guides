@@ -158,7 +158,6 @@
   :where(.hero, .guide-head, .program-head) .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: -1.5rem 0.6rem 0; }
   :where(.hero, .guide-head, .program-head) .stats li { padding: 0.7rem 0.75rem; column-gap: 0.55rem; }
   :where(.hero, .guide-head, .program-head) .stats li + li { border-inline-start: 0; }
-  :where(.hero, .guide-head, .program-head) .stats li:nth-child(even) { border-inline-start: 1px solid var(--g-rule); }
   :where(.hero, .guide-head, .program-head) .stats li:nth-child(n + 3) { border-top: 1px solid var(--g-rule); }
   :where(.hero, .guide-head, .program-head) .stats li:last-child:nth-child(odd) { grid-column: span 2; }
   :where(.hero, .guide-head, .program-head) .stats .ic { width: 2rem; height: 2rem; border-radius: 0.55rem; }

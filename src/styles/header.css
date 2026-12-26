@@ -14,7 +14,7 @@
 @media (min-width: 50rem) { :where(header) .fold { display: grid; } }
 :where(header) .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.brand {
+.site-title.brand {
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;

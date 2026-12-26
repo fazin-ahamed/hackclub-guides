@@ -39,7 +39,7 @@ export async function GuideMedia({ entry: { data: d } }: { entry: Entry }) {
       )}
       {file && <div className="player"><video src={file} controls preload="none" playsInline /></div>}
       {slides && <div className="slides-embed" dangerouslySetInnerHTML={{ __html: slides }} />}
-      <p className="media-line" data-pagefind-ignore>
+      <p className="media-line" data-pagefind-ignore="">
         <Icon icon={video ? Clapperboard : Presentation} size={22} />
         <span>
           {video ? 'Prefer watching? The video walks through the same steps.' : 'This guide was first run as a live workshop.'}
@@ -74,7 +74,7 @@ function Credits({ entry, program }: { entry: Entry; program?: Program }) {
   const d = entry.data;
   const authors = authorsOf(d);
   return (
-    <section className="credits not-content" aria-labelledby="credits-title" data-pagefind-ignore>
+    <section className="credits not-content" aria-labelledby="credits-title" data-pagefind-ignore="">
       <h2 id="credits-title">Credits</h2>
       <dl>
         <Credit icon={Users} name="Written by">
@@ -129,7 +129,7 @@ function Finish({ entry, program }: { entry: Entry; program?: Program }) {
   // A running program with a submit page gets its own button; ended programs don't.
   const submit = program?.status === 'running' ? program.submit : undefined;
   return (
-    <aside className="finish not-content" aria-label="You finished the guide" data-pagefind-ignore>
+    <aside className="finish not-content" aria-label="You finished the guide" data-pagefind-ignore="">
       <Icon icon={PartyPopper} size={48} className="cheer" />
       <div className="say">
         <p className="big">You built it!</p>
@@ -178,7 +178,7 @@ function WhatNext({ guides }: { guides: GuideCard[] }) {
   if (!guides.length) return null;
   const level = (l?: string) => (l ? l[0].toUpperCase() + l.slice(1) : '');
   return (
-    <section className="next not-content" aria-labelledby="next-title" data-pagefind-ignore>
+    <section className="next not-content" aria-labelledby="next-title" data-pagefind-ignore="">
       <h2 id="next-title">What to build next</h2>
       <ul>
         {guides.map((g) => (
