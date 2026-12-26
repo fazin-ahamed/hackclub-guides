@@ -36,10 +36,8 @@
   header.header { view-transition-name: site-header; }
   #starlight__sidebar { view-transition-name: site-sidebar; }
   /* The theme reveal covers the whole page, header and sidebar included. */
-  :root[data-theme-switching] header.header,
-  :root[data-theme-switching] #starlight__sidebar { view-transition-name: none; }
-  ::view-transition-group(site-header),
-  ::view-transition-group(site-sidebar) { animation-duration: 0s; }
+  :root[data-theme-switching] header.header, :root[data-theme-switching] #starlight__sidebar { view-transition-name: none; }
+  ::view-transition-group(site-header), ::view-transition-group(site-sidebar) { animation-duration: 0s; }
   ::view-transition-old(root) { animation: m-fade-out 160ms var(--m-fluid) both; }
   ::view-transition-new(root) { animation: m-settle-in var(--m-morph) var(--m-fluid) both; }
 
@@ -48,8 +46,7 @@
   .banner .cover { view-transition-name: guide-cover; }
   :root[data-theme-switching] .banner .cover { view-transition-name: none; }
   ::view-transition-group(guide-cover) { animation-duration: var(--m-morph); animation-timing-function: var(--m-spring-soft); overflow: clip; border-radius: 1rem; }
-  ::view-transition-old(guide-cover),
-  ::view-transition-new(guide-cover) { height: 100%; object-fit: cover; animation-duration: var(--m-morph); }
+  ::view-transition-old(guide-cover), ::view-transition-new(guide-cover) { height: 100%; object-fit: cover; animation-duration: var(--m-morph); }
 }
 @keyframes m-fade-out { to { opacity: 0; } }
 @keyframes m-rise-in { from { opacity: 0; transform: translateY(6px); } }
@@ -67,10 +64,7 @@
   to { clip-path: circle(var(--theme-r, 150vmax) at var(--theme-x, 100%) var(--theme-y, 0)); }
 }
 /* Without them: colours cross-fade for a moment instead of jumping. */
-:root.theme-fade,
-:root.theme-fade *,
-:root.theme-fade *::before,
-:root.theme-fade *::after {
+:root.theme-fade, :root.theme-fade *, :root.theme-fade *::before, :root.theme-fade *::after {
   transition: background-color var(--m-slow) var(--m-ease), color var(--m-slow) var(--m-ease),
     border-color var(--m-slow) var(--m-ease), fill var(--m-slow) var(--m-ease), box-shadow var(--m-slow) var(--m-ease) !important;
 }
@@ -93,20 +87,16 @@
 summary > svg.caret { transition: transform var(--m-slow) var(--m-spring); }
 
 /* ---------- Links and buttons in the sidebar ---------- */
-nav.sidebar :is(ul a, summary),
-starlight-toc a { transition: background-color var(--m-fast) var(--m-fluid), color var(--m-fast) var(--m-fluid), translate var(--m-base) var(--m-spring); }
+nav.sidebar :is(ul a, summary), .toc a { transition: background-color var(--m-fast) var(--m-fluid), color var(--m-fast) var(--m-fluid), translate var(--m-base) var(--m-spring); }
 nav.sidebar ul a:hover { translate: 2px 0; }
 nav.sidebar ul a:active { translate: 1px 0; }
-nav.sidebar a[data-status]::before,
-nav.sidebar a[data-program]::after { transition: transform var(--m-base) var(--m-spring), filter var(--m-base) ease, opacity var(--m-base) ease; }
+nav.sidebar a[data-status]::before, nav.sidebar a[data-program]::after { transition: transform var(--m-base) var(--m-spring), filter var(--m-base) ease, opacity var(--m-base) ease; }
 nav.sidebar a[data-status]:hover::before { transform: scale(1.08) rotate(-4deg); }
 
 /* ---------- The guide list ---------- */
 /* Rows and cards rise in, a few at a time, whenever the list changes (src/components/GuideLibrary.svelte). */
 @media (prefers-reduced-motion: no-preference) {
-  .library .rows > li,
-  .library .resume > li,
-  .library .cards > li {
+  .library .rows > li, .library .resume > li, .library .cards > li {
     animation: m-settle-in var(--m-slow) var(--m-fluid) both;
     animation-delay: calc(min(var(--i, sibling-index()), 10) * 28ms);
   }

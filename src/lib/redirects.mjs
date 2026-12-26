@@ -1,4 +1,4 @@
-// Old guide addresses and where they go now. astro.config.mjs serves these as redirects, and every list of
+// Old guide addresses and where they go now. next.config.ts serves these as redirects, and every list of
 // guides (the sidebar, the home page's library, search counts and the API) leaves out a guide whose address is
 // here, so a card never opens a different guide from the one it names.
 /** @type {Record<string, string>} */

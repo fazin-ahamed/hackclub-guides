@@ -1,5 +1,5 @@
 // Turns plain Markdown into rich media, so writers never need components. Runs at build time on the
-// HTML of each page (see MarkdownContent.astro); src/scripts/media.ts makes the interactive parts work.
+// HTML of each page (src/lib/markdown.ts); src/scripts/media.ts makes the interactive parts work.
 //
 // Pictures
 //   ![alt](pic.png)                      a picture you can click to see big (with the others on the page)
@@ -483,7 +483,7 @@ export async function embedFor(raw: string): Promise<string | undefined> {
   if (/\.(pptx?|ppsx?)$/.test(lower)) {
     const SITE = (process.env.SITE_URL ?? 'https://guides.dino.icu').replace(/\/$/, '');
     const bytes = local ? await size() : undefined;
-    const viewable = local ? !import.meta.env.DEV && (bytes ?? 0) < 10 * 1024 * 1024 : true;
+    const viewable = local ? !(process.env.NODE_ENV === 'development') && (bytes ?? 0) < 10 * 1024 * 1024 : true;
     if (viewable)
       return figure(
         'slides',

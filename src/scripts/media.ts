@@ -2,6 +2,11 @@
 // The markup comes from src/lib/embeds.ts; this file makes it work in the browser.
 // Heavy parts (pdf.js, three.js) only load when that kind of embed scrolls into view.
 
+// Going to another page swaps the guide without loading the site again, so what a guide set up outside its own text
+// (the picture viewer, a running 3D model, an observer) is put away when the reader leaves it.
+let leaving: (() => void)[] = [];
+const onLeave = (fn: () => void) => leaving.push(fn);
+
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Run `fn` once, the first time `el` comes near the screen. */
@@ -13,6 +18,7 @@ function whenNear(el: Element, fn: () => void, margin = '400px') {
     }
   }, { rootMargin: margin });
   io.observe(el);
+  onLeave(() => io.disconnect());
 }
 
 /* ---------- Pictures: a gallery viewer over every picture in the guide ---------- */
@@ -35,6 +41,7 @@ function setUpViewer(root: HTMLElement) {
     <button type="button" class="viewer-btn viewer-next" aria-label="Next picture">›</button>
     <p class="viewer-caption"></p>`;
   document.body.append(dlg);
+  onLeave(() => dlg.remove());
 
   const stage = dlg.querySelector<HTMLElement>('.viewer-stage')!;
   const big = stage.querySelector('img')!;
@@ -47,7 +54,7 @@ function setUpViewer(root: HTMLElement) {
   const show = (i: number) => {
     at = (i + pics.length) % pics.length;
     const img = pics[at];
-    big.src = img.currentSrc || img.src;
+    big.src = img.dataset.full ?? img.src; // the original, not the smaller copy in the page
     big.alt = img.alt;
     const cap = img.closest('figure')?.querySelector('figcaption')?.textContent?.trim();
     caption.textContent = cap || img.alt || '';
@@ -114,10 +121,12 @@ function setUpClips(root: HTMLElement) {
       paused = !video.paused;
       if (paused) video.pause(); else video.play().catch(() => {});
     });
-    new IntersectionObserver(([e]) => {
+    const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting && !paused) video.play().catch(() => {});
       else if (!e.isIntersecting) video.pause();
-    }, { threshold: 0.4 }).observe(frame);
+    }, { threshold: 0.4 });
+    io.observe(frame);
+    onLeave(() => io.disconnect());
     sync();
   });
 }
@@ -140,11 +149,8 @@ function setUpVideos(root: HTMLElement) {
 /* ---------- PDFs: draw the pages right in the guide (works on phones too) ---------- */
 
 async function loadPdfJs() {
-  const [pdfjs, worker] = await Promise.all([
-    import('pdfjs-dist'),
-    import('pdfjs-dist/build/pdf.worker.min.mjs?url'),
-  ]);
-  pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
+  const pdfjs = await import('pdfjs-dist');
+  pdfjs.GlobalWorkerOptions.workerPort ??= new Worker(new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url), { type: 'module' });
   return pdfjs;
 }
 
@@ -206,10 +212,16 @@ function setUpPdfs(root: HTMLElement) {
 
         // Redraw sharp pages when the column changes width (phone turned, window resized).
         let t = 0;
-        new ResizeObserver(() => {
+        const ro = new ResizeObserver(() => {
           clearTimeout(t);
           t = window.setTimeout(() => canvases.forEach((c, i) => { if (!c.hidden) draw(i + 1); }), 200);
-        }).observe(box);
+        });
+        ro.observe(box);
+        onLeave(() => {
+          ro.disconnect();
+          clearTimeout(t);
+          doc.loadingTask.destroy();
+        });
       } catch {
         fig.classList.add('pdf-failed'); // the fallback link stays in the box
       }
@@ -344,6 +356,14 @@ function setUpModels(root: HTMLElement) {
           controls.update();
           renderer.render(scene, camera);
         });
+        // Browsers keep only a few 3D canvases alive, so a page gives its own back.
+        const free = () => {
+          renderer.setAnimationLoop(null);
+          controls.dispose();
+          renderer.dispose();
+        };
+        if (stage.isConnected) onLeave(free);
+        else free(); // the reader left while the model was loading
       } catch {
         hint.textContent = 'This model can’t be shown here. Download it below.';
         stage.classList.add('failed');
@@ -398,11 +418,15 @@ function setUpKicad(root: HTMLElement) {
   });
 }
 
+/** Makes a guide's pictures, clips, videos, PDFs and models work. Returns the function that puts them away again. */
 export function setUpMedia(root: HTMLElement) {
+  leaving = [];
   setUpViewer(root);
   setUpClips(root);
   setUpVideos(root);
   setUpPdfs(root);
   setUpModels(root);
   setUpKicad(root);
+  const mine = leaving;
+  return () => mine.splice(0).forEach((fn) => fn());
 }

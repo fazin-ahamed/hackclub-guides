@@ -1,23 +1,23 @@
 // Small things that make a long page easier on a phone. Each one only acts at phone width, so wider
 // screens look and behave as before.
-const PHONE = matchMedia('(max-width: 40rem)');
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const isPhone = () => matchMedia('(max-width: 40rem)').matches;
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // A "Back to top" button on a long page. It shows once you are two screens down, and hides again near the top.
-function backToTop() {
+export function backToTop() {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'to-top';
   button.setAttribute('aria-label', 'Back to top');
   button.innerHTML =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
-  button.addEventListener('click', () => scrollTo({ top: 0, behavior: calm.matches ? 'instant' : 'smooth' }));
+  button.addEventListener('click', () => scrollTo({ top: 0, behavior: calm() ? 'instant' : 'smooth' }));
   document.body.append(button);
   let ticking = false;
   const sync = () => {
     ticking = false;
     const long = document.documentElement.scrollHeight > innerHeight * 3;
-    const on = PHONE.matches && long && scrollY > innerHeight * 2;
+    const on = isPhone() && long && scrollY > innerHeight * 2;
     button.classList.toggle('on', on);
     button.tabIndex = on ? 0 : -1;
     button.toggleAttribute('aria-hidden', !on);
@@ -32,7 +32,7 @@ function backToTop() {
 
 // A table or code block wider than the screen scrolls sideways. Mark which edges have more to see, so the
 // styles can fade those edges (src/styles/hackclub.css) and show that it scrolls.
-function scrollHints() {
+export function scrollHints() {
   const boxes = document.querySelectorAll<HTMLElement>('.sl-markdown-content table, .sl-markdown-content .expressive-code pre');
   const mark = (el: HTMLElement) => {
     const max = el.scrollWidth - el.clientWidth;
@@ -47,12 +47,13 @@ function scrollHints() {
     ro.observe(el);
     el.addEventListener('scroll', () => mark(el), { passive: true });
   });
+  return () => ro.disconnect();
 }
 
 // Notes at the very top of a guide (a tool that changed, a platform it was written for) can fill a phone's
 // first screen before the guide starts. On a phone they fold into one line you can open.
-function foldTopNotes() {
-  if (!PHONE.matches || !document.querySelector('.guide-head')) return;
+export function foldTopNotes() {
+  if (!isPhone() || !document.querySelector('.guide-head')) return;
   const body = document.querySelector('.sl-markdown-content');
   const notes: HTMLElement[] = [];
   for (const el of body?.children ?? []) {
@@ -70,12 +71,4 @@ function foldTopNotes() {
   fold.append(summary);
   notes[0].before(fold);
   fold.append(...notes);
-}
-
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true });
-else run();
-function run() {
-  backToTop();
-  scrollHints();
-  foldTopNotes();
 }

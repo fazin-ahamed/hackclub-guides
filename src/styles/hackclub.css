@@ -91,14 +91,12 @@
   --sl-color-gray-7: #fafbfc;
 }
 
-html,
-body { background: var(--g-canvas); }
+html, body { background: var(--g-canvas); }
 ::selection { background: color-mix(in srgb, var(--hc-red) 25%, transparent); }
 :focus-visible { outline: 2px solid var(--hc-red); outline-offset: 2px; }
 
 /* Type: Phantom Sans everywhere, bold headings */
-.sl-markdown-content :is(h1, h2, h3, h4):not(:where(.not-content *)),
-h1#_top {
+.sl-markdown-content :is(h1, h2, h3, h4):not(:where(.not-content *)), h1#_top {
   font-family: var(--hc-font-sans);
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -126,30 +124,27 @@ header.header .right-group { gap: 0.25rem; align-items: center; }
 
 /* Pages with a sidebar: the brand sits in the sidebar, so the header only holds search and links. */
 @media (min-width: 50rem) {
-  [data-has-sidebar] header.header .title-wrapper { display: none; }
-  [data-has-sidebar] header.header { inset-inline: var(--sl-sidebar-width) 0; width: auto; padding-inline-start: 1.5rem; }
-  [data-has-sidebar] header.header .header { display: flex; justify-content: space-between; }
-  [data-has-sidebar] header.header .header > div:has(site-find) { flex: 0 1 26rem; }
-  [data-has-sidebar] .sidebar-pane { inset-block-start: 0; border-inline-end: 1px solid var(--g-rule); }
+  :where(:root):has(.sidebar) header.header .title-wrapper { display: none; }
+  :where(:root):has(.sidebar) header.header { inset-inline: var(--sl-sidebar-width) 0; width: auto; padding-inline-start: 1.5rem; }
+  :where(:root):has(.sidebar) header.header .header { display: flex; justify-content: space-between; }
+  :where(:root):has(.sidebar) header.header .header > div:has(.find) { flex: 0 1 26rem; }
+  :where(:root):has(.sidebar) .sidebar-pane { inset-block-start: 0; border-inline-end: 1px solid var(--g-rule); }
 }
 
 /* The sidebar folds away on wide screens (button in src/overrides/Header.astro).
    Folded, the page uses the full width and the logo moves back into the header. */
 @media (min-width: 50rem) {
-  :root[data-has-sidebar][data-sidebar='hidden'] { --sl-content-inline-start: 0rem; }
+  :root:has(.sidebar)[data-sidebar='hidden'] { --sl-content-inline-start: 0rem; }
   :root[data-sidebar='hidden'] .sidebar-pane { display: none; }
-  :root[data-has-sidebar][data-sidebar='hidden'] header.header { inset-inline: 0; padding-inline-start: var(--sl-nav-pad-x); }
-  :root[data-has-sidebar][data-sidebar='hidden'] header.header .title-wrapper { display: flex; margin-inline-end: 1rem; }
+  :root:has(.sidebar)[data-sidebar='hidden'] header.header { inset-inline: 0; padding-inline-start: var(--sl-nav-pad-x); }
+  :root:has(.sidebar)[data-sidebar='hidden'] header.header .title-wrapper { display: flex; margin-inline-end: 1rem; }
 }
 
 /* Pages without a sidebar (404) and the home page: a wider middle for the list of guides. */
-:root:not([data-has-sidebar]),
-:root:has(.hero) { --sl-content-width: 60rem; }
+:root:not(:has(.sidebar)), :root:has(.hero) { --sl-content-width: 60rem; }
 :root[data-sidebar='hidden']:has(.hero) { --sl-content-width: 68rem; }
-:root:not([data-has-sidebar]) .content-panel,
-:root:has(.hero) .content-panel + .content-panel { border-top: 0; }
-:root:not([data-has-sidebar]) .content-panel + .content-panel,
-:root:has(.hero) .content-panel + .content-panel { padding-top: 0; }
+:root:not(:has(.sidebar)) .content-panel, :root:has(.hero) .content-panel + .content-panel { border-top: 0; }
+:root:not(:has(.sidebar)) .content-panel + .content-panel, :root:has(.hero) .content-panel + .content-panel { padding-top: 0; }
 /* A plain page (the docs, a program page) has only a title above its text, so the divider Starlight draws between them is just a stray line. A guide keeps it under its cover and info card. */
 .content-panel:not(:has(.guide-head, .hero)) + .content-panel { border-top: 0; }
 
@@ -237,8 +232,7 @@ nav.sidebar ul ul ul summary:hover .large { color: var(--g-ink); }
 
 
 /* The page you're on: Hack Club red, and a short red mark on the guide line beside it */
-nav.sidebar a[aria-current='page'],
-nav.sidebar a[aria-current='page']:hover {
+nav.sidebar a[aria-current='page'], nav.sidebar a[aria-current='page']:hover {
   background: color-mix(in srgb, var(--hc-red) 12%, transparent);
   color: var(--g-red-text);
   font-weight: 600;
@@ -293,16 +287,14 @@ nav.sidebar ul ul li { border-inline-start: 0; margin-inline-start: 0; padding-i
 /* A section's own list (the topics, the programs) sits flush under its heading, with no line. */
 nav.sidebar ul.top-level > li > details > ul { margin: 0.125rem 0 0; padding: 0; }
 /* Every list inside a group steps in by one --nav-step... */
-nav.sidebar ul ul ul,
-nav.sidebar [data-docs] ul.top-level > li > details > ul {
+nav.sidebar ul ul ul, nav.sidebar [data-docs] ul.top-level > li > details > ul {
   position: relative;
   margin: 0.125rem 0 0.25rem;
   padding: 0 0 0 var(--nav-step);
 }
 /* ...with a guide line right under the first letter of its parent's name, from just below the parent's row
    to the middle of its own last row, so it never trails past the last child. */
-nav.sidebar ul ul ul::before,
-nav.sidebar [data-docs] ul.top-level > li > details > ul::before {
+nav.sidebar ul ul ul::before, nav.sidebar [data-docs] ul.top-level > li > details > ul::before {
   content: '';
   position: absolute;
   inset-inline-start: calc(var(--nav-pad) - 0.5px);
@@ -315,10 +307,8 @@ nav.sidebar [data-docs] ul.top-level > li > details > ul::before {
 /* The branch that leads to the page you're on is drawn a little stronger, so you can trace where you are. */
 nav.sidebar details:has(a[aria-current='page']) > ul::before { background: var(--g-guide-strong); }
 /* The page you're on gets a short red mark on its line. */
-nav.sidebar ul ul ul > li:has(> a[aria-current='page']),
-nav.sidebar [data-docs] ul.top-level > li > details > ul > li:has(> a[aria-current='page']) { position: relative; }
-nav.sidebar ul ul ul > li:has(> a[aria-current='page'])::before,
-nav.sidebar [data-docs] ul.top-level > li > details > ul > li:has(> a[aria-current='page'])::before {
+nav.sidebar ul ul ul > li:has(> a[aria-current='page']), nav.sidebar [data-docs] ul.top-level > li > details > ul > li:has(> a[aria-current='page']) { position: relative; }
+nav.sidebar ul ul ul > li:has(> a[aria-current='page'])::before, nav.sidebar [data-docs] ul.top-level > li > details > ul > li:has(> a[aria-current='page'])::before {
   content: '';
   position: absolute;
   inset-inline-start: calc(var(--nav-pad) - var(--nav-step) - 1px);
@@ -337,15 +327,14 @@ nav.sidebar [data-docs] ul.top-level > li > details > ul > li:has(> a[aria-curre
 /* On this page: the same rows and guide lines as the sidebar, a size smaller.
    Starlight indents each heading with padding (1rem per level); here every nested list steps in by --toc-step
    instead and draws a guide line under its parent heading's first letter. */
-starlight-toc {
+.toc {
   --toc-pad: 0.5rem;
   --toc-step: 0.875rem;
 }
-starlight-toc h2 { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--g-label); }
-starlight-toc nav > ul { margin-inline-start: calc(var(--toc-pad) * -1); }
-starlight-toc li + li,
-starlight-toc ul ul { margin-top: 0.0625rem; }
-starlight-toc a {
+.toc h2 { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--g-label); }
+.toc nav > ul { margin-inline-start: calc(var(--toc-pad) * -1); }
+.toc li + li, .toc ul ul { margin-top: 0.0625rem; }
+.toc a {
   display: block;
   padding: 0.3rem var(--toc-pad);
   border-radius: var(--hc-radius-sm);
@@ -355,10 +344,10 @@ starlight-toc a {
   text-decoration: none;
   text-wrap: pretty;
 }
-starlight-toc a:hover { background: var(--g-fill); color: var(--g-ink); }
-starlight-toc a:focus-visible { outline: 2px solid var(--hc-red); outline-offset: -2px; }
-starlight-toc ul ul { position: relative; padding-inline-start: var(--toc-step); }
-starlight-toc ul ul::before {
+.toc a:hover { background: var(--g-fill); color: var(--g-ink); }
+.toc a:focus-visible { outline: 2px solid var(--hc-red); outline-offset: -2px; }
+.toc ul ul { position: relative; padding-inline-start: var(--toc-step); }
+.toc ul ul::before {
   content: '';
   position: absolute;
   inset-inline-start: calc(var(--toc-pad) - 0.5px);
@@ -368,15 +357,14 @@ starlight-toc ul ul::before {
   border-radius: 1px;
   background: var(--g-guide);
 }
-starlight-toc li:has(> a[aria-current='true']) > ul::before { background: var(--g-guide-strong); }
-starlight-toc a[aria-current='true'],
-starlight-toc a[aria-current='true']:hover {
+.toc li:has(> a[aria-current='true']) > ul::before { background: var(--g-guide-strong); }
+.toc a[aria-current='true'], .toc a[aria-current='true']:hover {
   position: relative;
   background: color-mix(in srgb, var(--hc-red) 12%, transparent);
   color: var(--g-red-text);
   font-weight: 600;
 }
-starlight-toc ul ul a[aria-current='true']::before {
+.toc ul ul a[aria-current='true']::before {
   content: '';
   position: absolute;
   inset-inline-start: calc(var(--toc-pad) - var(--toc-step) - 1px);
@@ -386,27 +374,21 @@ starlight-toc ul ul a[aria-current='true']::before {
   background: var(--hc-red);
 }
 @media (forced-colors: active) {
-  starlight-toc ul ul::before { background: CanvasText; }
+  .toc ul ul::before { background: CanvasText; }
 }
 
 /* Buttons: Hack Club's pills */
-.sl-link-button,
-.action {
+.sl-link-button, .action {
   border-radius: 999px !important;
   font-weight: 600;
   padding: 0.6rem 1.25rem !important;
   transition: transform 0.15s var(--hc-ease-playful, ease), background 0.15s ease;
 }
-.sl-link-button:hover,
-.action:hover { transform: translateY(-1px); }
-.sl-link-button:active,
-.action:active { transform: scale(0.97); }
-.sl-link-button.primary,
-.action.primary { background: var(--hc-red-button) !important; border: 0 !important; color: #fff !important; }
-.sl-link-button.secondary,
-.action.secondary { background: transparent !important; border: 1.5px solid var(--g-rule-strong) !important; color: var(--g-ink) !important; }
-.sl-link-button.secondary:hover,
-.action.secondary:hover { border-color: var(--g-ink) !important; }
+.sl-link-button:hover, .action:hover { transform: translateY(-1px); }
+.sl-link-button:active, .action:active { transform: scale(0.97); }
+.sl-link-button.primary, .action.primary { background: var(--hc-red-button) !important; border: 0 !important; color: #fff !important; }
+.sl-link-button.secondary, .action.secondary { background: transparent !important; border: 1.5px solid var(--g-rule-strong) !important; color: var(--g-ink) !important; }
+.sl-link-button.secondary:hover, .action.secondary:hover { border-color: var(--g-ink) !important; }
 
 /* Code, tables, asides */
 .sl-markdown-content .expressive-code .frame { border-radius: var(--hc-radius-lg); overflow: hidden; }
@@ -422,15 +404,13 @@ starlight-toc ul ul a[aria-current='true']::before {
 .sl-markdown-content th:not(:where(.not-content *)) { background: var(--g-sunken); font-weight: 700; }
 .starlight-aside { border: 0; border-inline-start: 3px solid var(--sl-color-asides-border, var(--hc-blue)); border-radius: 0 var(--hc-radius-lg) var(--hc-radius-lg) 0; }
 
-.pagination-links a,
-.sl-link-card {
+.pagination-links a, .sl-link-card {
   border: 1px solid var(--g-rule);
   border-radius: var(--hc-radius-lg);
   background: var(--g-paper);
   box-shadow: none;
 }
-.pagination-links a:hover,
-.sl-link-card:hover { border-color: var(--g-rule-strong); box-shadow: var(--g-card-shadow-hover); }
+.pagination-links a:hover, .sl-link-card:hover { border-color: var(--g-rule-strong); box-shadow: var(--g-card-shadow-hover); }
 
 .sl-banner { background: var(--g-sunken); color: var(--g-ink); border-bottom: 1px solid var(--g-rule); font-size: 0.875rem; }
 
@@ -440,18 +420,12 @@ starlight-toc ul ul a[aria-current='true']::before {
 /* Kubai icons (icons.kubai.design, MIT) in place of Starlight's own. scripts/kubai-masks.mjs writes them to
    public/icons/kubai/; here each one is a mask over the icon's box, so it keeps Starlight's size, place,
    rotation and text colour. Our own icons come from src/components/Icon.astro instead. */
-:is(
-  .sl-menu-button svg, summary > svg.caret, .pagination-links a > svg, footer .meta a[href*='/edit/'] > svg,
-  .sl-anchor-icon > svg, .starlight-aside__icon
-) {
+:is( .sl-menu-button svg, summary > svg.caret, .pagination-links a > svg, footer .meta a[href*='/edit/'] > svg, .sl-anchor-icon > svg, .starlight-aside__icon ) {
   background-color: currentColor;
   -webkit-mask: var(--ki) center / contain no-repeat;
   mask: var(--ki) center / contain no-repeat;
 }
-:is(
-  .sl-menu-button svg, summary > svg.caret, .pagination-links a > svg, footer .meta a[href*='/edit/'] > svg,
-  .sl-anchor-icon > svg, .starlight-aside__icon
-) > * { display: none; }
+:is( .sl-menu-button svg, summary > svg.caret, .pagination-links a > svg, footer .meta a[href*='/edit/'] > svg, .sl-anchor-icon > svg, .starlight-aside__icon ) > * { display: none; }
 .sl-menu-button .open-menu { --ki: url('/icons/kubai/menu.svg'); }
 .sl-menu-button .close-menu { --ki: url('/icons/kubai/x.svg'); }
 summary > svg.caret { --ki: url('/icons/kubai/chevron-right.svg'); }
@@ -461,8 +435,7 @@ footer .meta a[href*='/edit/'] > svg { --ki: url('/icons/kubai/pencil.svg'); }
 /* Heading links: a quiet # that turns red on hover, in place of Starlight's chain link */
 .sl-anchor-icon > svg { --ki: url('/icons/kubai/hash.svg'); }
 .sl-markdown-content .sl-anchor-link { color: var(--g-muted); transition: color 0.12s ease, opacity 0.12s ease; }
-.sl-markdown-content .sl-anchor-link:hover,
-.sl-markdown-content .sl-anchor-link:focus-visible { color: var(--g-red-text); }
+.sl-markdown-content .sl-anchor-link:hover, .sl-markdown-content .sl-anchor-link:focus-visible { color: var(--g-red-text); }
 /* Asides keep their colours; only the icon changes */
 .starlight-aside--note .starlight-aside__icon { --ki: url('/icons/kubai/info.svg'); }
 .starlight-aside--tip .starlight-aside__icon { --ki: url('/icons/kubai/lightbulb.svg'); }
@@ -499,8 +472,7 @@ footer .meta a[href*='/edit/'] > svg { --ki: url('/icons/kubai/pencil.svg'); }
 /* ---------- Media in guides (markup from src/lib/embeds.ts, behaviour in src/scripts/media.ts) ---------- */
 .sl-markdown-content :is(figure.media, figure.embed, .gallery) { margin: 1.75rem 0; }
 .sl-markdown-content :is(figure.media, figure.embed, .gallery) + :is(figure.media, figure.embed, .gallery) { margin-top: 1rem; }
-.sl-markdown-content figure.media img,
-.sl-markdown-content figure.media video { display: block; width: 100%; height: auto; border-radius: 0.75rem; box-shadow: 0 0 0 1px var(--g-rule); background: var(--g-sunken); }
+.sl-markdown-content figure.media img, .sl-markdown-content figure.media video { display: block; width: 100%; height: auto; border-radius: 0.75rem; box-shadow: 0 0 0 1px var(--g-rule); background: var(--g-sunken); }
 .sl-markdown-content :is(figure.media, figure.embed) figcaption { margin-top: 0.55rem; font-size: 0.875rem; line-height: 1.45; color: var(--g-muted); }
 .sl-markdown-content figure.embed figcaption a { color: var(--g-muted); }
 .sl-markdown-content img.zoomable { cursor: zoom-in; }
@@ -514,8 +486,7 @@ footer .meta a[href*='/edit/'] > svg { --ki: url('/icons/kubai/pencil.svg'); }
 .sl-markdown-content .gallery figure.media img { width: auto; max-width: 100%; max-height: 24rem; margin-inline: auto; }
 .sl-markdown-content .gallery figcaption { text-align: center; }
 @media (max-width: 30rem) {
-  .sl-markdown-content .gallery[data-count='3'],
-  .sl-markdown-content .gallery[data-count='4'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sl-markdown-content .gallery[data-count='3'], .sl-markdown-content .gallery[data-count='4'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Short clips (an .mp4 written like a picture): loop quietly, with a pause button */
@@ -816,17 +787,17 @@ a.show-more { color: var(--hc-red); font-weight: 600; }
   :is(a, button, summary, label, [role='option']) { -webkit-tap-highlight-color: transparent; }
 
   /* "On this page" under the header: the whole bar opens it, and each heading in its list is a 44px row */
-  mobile-starlight-toc summary { cursor: pointer; }
-  mobile-starlight-toc summary:active .toggle { background: var(--g-fill); }
-  mobile-starlight-toc .dropdown { padding-bottom: env(safe-area-inset-bottom); }
-  mobile-starlight-toc .dropdown a { display: flex; align-items: center; min-height: 2.75rem; box-sizing: border-box; font-size: 0.9375rem; }
-  mobile-starlight-toc .dropdown a:active { background: var(--g-fill); }
+  .mobile-toc summary { cursor: pointer; }
+  .mobile-toc summary:active .toggle { background: var(--g-fill); }
+  .mobile-toc .dropdown { padding-bottom: env(safe-area-inset-bottom); }
+  .mobile-toc .dropdown a { display: flex; align-items: center; min-height: 2.75rem; box-sizing: border-box; font-size: 0.9375rem; }
+  .mobile-toc .dropdown a:active { background: var(--g-fill); }
   /* Starlight already keeps a heading clear of the header and this bar when you jump to it; the extra
      margin the desktop needs would leave it far down the screen. */
   h2[id], h3[id] { scroll-margin-top: 0.75rem; }
   /* A page whose "On this page" would only list "Overview" (a program page) skips the bar and its space. */
-  mobile-starlight-toc:has(.dropdown > ul > li:only-child > a:only-child) { display: none; }
-  :root:has(mobile-starlight-toc .dropdown > ul > li:only-child > a:only-child) { --sl-mobile-toc-height: 0rem; }
+  .mobile-toc:has(.dropdown > ul > li:only-child > a:only-child) { display: none; }
+  :root:has(.mobile-toc .dropdown > ul > li:only-child > a:only-child) { --sl-mobile-toc-height: 0rem; }
 
   /* A task list: each step is a 44px row you tap anywhere on to tick (src/scripts/checklist.ts), with a bigger box */
   .sl-markdown-content li.task-list-item { min-height: 2.75rem; box-sizing: border-box; padding-block: 0.55rem; border-radius: 0.6rem; }
