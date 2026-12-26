@@ -4,7 +4,7 @@
 // Next.js writes the pages, the API and the pictures (output: 'export' in next.config.ts). What next.config.ts does on a
 // real server becomes files here: a page's Markdown at /guides/blink.md, and a small page for every address that moved.
 import { spawnSync } from 'node:child_process';
-import { cp, mkdir, rename, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { oldAddresses } from '../src/lib/old-addresses.mjs';
@@ -12,7 +12,7 @@ import { redirects } from '../src/lib/redirects.mjs';
 
 const run = (...args) => {
   const { status } = spawnSync(process.execPath, args, { stdio: 'inherit', env: { ...process.env, STATIC_SITE: '1' } });
-  if (status) process.exit(status);
+  if (status !== 0) process.exit(status ?? 1); // null: something stopped it, like running out of memory
 };
 run('node_modules/next/dist/bin/next', 'build');
 run('scripts/build-search.mjs');
@@ -37,7 +37,9 @@ for (const [source, destination] of moved) {
   made++;
 }
 // The sitemap's older addresses, which search engines may still ask for.
-for (const f of ['sitemap-index.xml', 'sitemap-0.xml']) await cp(path.join(out, 'sitemap.xml'), path.join(out, f));
+const sitemap = (await readFile(path.join(out, 'robots.txt'), 'utf8')).match(/^Sitemap: (.+)$/m)[1];
+await cp(path.join(out, 'sitemap.xml'), path.join(out, 'sitemap-0.xml'));
+await writeFile(path.join(out, 'sitemap-index.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>${sitemap}</loc></sitemap></sitemapindex>\n`);
 await rm(dist, { recursive: true, force: true });
 await rename(out, dist);
 console.log(`Static site in ${dist}/, with ${made} pages for addresses that moved.`);

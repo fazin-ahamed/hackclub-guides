@@ -44,6 +44,11 @@ test('every link and picture on this site exists', () => {
   assert.deepEqual([...broken].map(([a, page]) => `${a} (on ${page})`), []);
 });
 
+test('a Markdown copy keeps the code samples whole', () => {
+  const copy = readFileSync(path.join(APP, 'md/guides/typescript-with-hono.md.body'), 'utf8');
+  assert.match(copy, /^import \{ Hono \} from "hono";$/m);
+});
+
 test('the search index covers every guide', () => {
   const guides = pages.filter((f) => f.startsWith('guides/')).length;
   const entry = JSON.parse(readFileSync('public/pagefind/pagefind-entry.json', 'utf8'));

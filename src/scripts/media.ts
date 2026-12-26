@@ -162,6 +162,7 @@ function setUpPdfs(root: HTMLElement) {
       try {
         const pdfjs = await loadPdfJs();
         const doc = await pdfjs.getDocument({ url: fig.dataset.pdf! }).promise;
+        if (!fig.isConnected) return void doc.loadingTask.destroy(); // the reader left while it was loading
         const n = doc.numPages;
         if (label) label.textContent = n === 1 ? '1 page' : `${n} pages`;
         box.innerHTML = '';
@@ -194,6 +195,7 @@ function setUpPdfs(root: HTMLElement) {
           box.append(canvas);
         }
         await draw(1);
+        if (!fig.isConnected) return void doc.loadingTask.destroy();
 
         if (n > 1) {
           const more = document.createElement('button');
