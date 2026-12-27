@@ -502,19 +502,6 @@ footer .meta a[href*='/edit/'] > svg { --ki: url('/icons/kubai/pencil.svg'); }
 /* Shared frame for videos and slides */
 .sl-markdown-content .embed-frame { position: relative; overflow: hidden; border-radius: 0.75rem; background: #17171d; box-shadow: 0 0 0 1px var(--g-rule); }
 .sl-markdown-content .embed-frame > :is(iframe, video, .play-video) { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; margin: 0; }
-/* A jam's slides above the guide (src/app/(library)/guides) sit outside the text, so they need the
-   same frame: full width, 16:9, rounded, no border. Its "Open in Figma" link is a button. */
-.slides-embed figure.embed { margin: 0 0 0.85rem; }
-.slides-embed .embed-frame { position: relative; overflow: hidden; border-radius: 0.75rem; background: #17171d; box-shadow: 0 0 0 1px var(--g-rule); }
-.slides-embed .embed-frame > iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; margin: 0; }
-.slides-embed figcaption { margin-top: 0.6rem; }
-.slides-embed figcaption a {
-  display: inline-flex; align-items: center; min-height: 2.75rem; box-sizing: border-box; padding: 0 1.1rem; border-radius: 999px;
-  border: 1.5px solid var(--g-rule-strong); color: var(--g-ink); font-weight: 600; font-size: 0.95rem; text-decoration: none;
-  transition: border-color 0.15s ease, scale var(--m-base, 200ms) var(--m-spring, ease);
-}
-.slides-embed figcaption a:hover { border-color: var(--g-ink); }
-.slides-embed figcaption a:active { scale: 0.97; }
 
 /* YouTube / Vimeo: a picture with a play button until it's pressed */
 .sl-markdown-content .play-video { position: relative; padding: 0; cursor: pointer; background: #17171d; color: #fff; }

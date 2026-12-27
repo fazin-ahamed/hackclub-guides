@@ -1,0 +1,577 @@
+guide,type,last_checked,review_flags,review,image_404s,other_image_errors,non_cdn_image_urls,images,empty_alt,missing_dimensions,responsive,missing_section_ids,html_KiB,tool_mentions,license_field
+the-anicept-vex-my-adventures-with-a-corexy-3d-printer,guide,,,Replace missing image; Test walkthrough,6,0,6,15,2,15,7,,503,,MIT
+jolts-guides-keeb-05-pcb,guide,,Needs work,Replace missing image; Recheck review flag; Test walkthrough,3,0,3,10,0,10,7,,385,,No license in the source repo
+json-db,workshop,,Rewrite,Replace missing image; Recheck review flag; Test walkthrough,2,0,2,5,0,5,3,,509,Replit,CC BY-SA 4.0
+stardance-make-a-warioware-game,guide,,,Replace missing image; Test walkthrough,2,0,2,100,96,100,89,,807,,No license in the source repo
+sparkletilt-pcb,batch,,,Replace missing image; Fix section links; Check presenter resources; Test walkthrough,1,0,1,126,123,126,113,Component Listing | Ground Plane | LEDs | The Voltage Dilemma,699,,
+jolts-guides-tamagotchi-04-footprint-fixes,guide,,Needs work,Replace missing image; Recheck review flag; Test walkthrough,1,0,1,15,3,15,13,,370,,No license in the source repo
+that-was-easy,workshop,,Rewrite,Replace missing image; Recheck review flag; Test walkthrough,1,0,1,5,5,5,3,,549,Replit,CC BY-SA 4.0
+3d-armory,batch,,,Check image access; Check presenter resources; Test walkthrough,0,1,1,59,0,59,58,,521,,
+colorful-grammar,jam,,Rewrite,Check image access; Recheck review flag; Test walkthrough,0,1,1,1,0,1,0,,446,Replit,
+create-your-own-efidget,guide,,,Check image access; Test walkthrough,0,1,1,34,34,34,10,,425,,none
+space-game,workshop,2026-12-19,Rewrite,Check image access; Recheck review flag,0,1,1,11,0,11,3,,605,Replit,CC BY-SA 4.0
+p5js-snowman,guide,,,Fix section links; Test walkthrough,0,0,0,15,0,15,10,background | ifstatement | setupdraw,434,,
+some-assembly-required-writing-code,guide,,,Fix section links; Test walkthrough,0,0,0,21,21,21,21,number-systems | the-stack-pointer,666,,"CC BY-SA 4.0, code MIT"
+micro-bit-flappy-bird,workshop,,,Fix section links; Test walkthrough,0,0,0,3,0,3,1,step-3:-generating-obstacles,528,,CC BY-SA 4.0
+club-hack-camp,guide,,,Fix section links; Test walkthrough,0,0,0,1,1,1,1,overview-of-mason-hack-camp,394,Replit,CC BY-SA 4.0
+krita-plugin,guide,,,Fix section links; Test walkthrough,0,0,0,1,0,1,1,footnote-1 | footnote-2,354,,
+lora-puck,guide,,,Fix section links; Test walkthrough,0,0,0,36,0,36,35,calculating-microstrips,488,,none
+guide-to-web-dev-04-git-and-github,guide,,,Fix section links; Test walkthrough,0,0,0,0,0,0,0,05-deploying-a-site.md,363,,No license in the source repo
+guide-to-web-dev-05-deploying-a-site,guide,,Needs work,Fix section links; Recheck review flag; Test walkthrough,0,0,0,0,0,0,0,04-git-and-github.md,376,,No license in the source repo
+guide-to-web-dev-03-javascript-basics,guide,,Needs work,Fix section links; Recheck review flag; Test walkthrough,0,0,0,0,0,0,0,02-css-basics.md,444,,No license in the source repo
+some-assembly-required-how-a-cpu-works,guide,,,Fix section links; Test walkthrough,0,0,0,17,17,16,16,number-systems,422,,"CC BY-SA 4.0, code MIT"
+some-assembly-required-6502,guide,,,Fix section links; Test walkthrough,0,0,0,3,3,1,3,hexadecimal,454,,"CC BY-SA 4.0, code MIT"
+passwordcracker,workshop,,Rewrite,Fix section links; Recheck review flag; Test walkthrough,0,0,0,14,0,14,8,Appendix,456,Replit,CC BY-SA 4.0
+program-in-a-qr-code,guide,,,Fix section links; Test walkthrough,0,0,0,0,0,0,0,datauri,308,,
+3d-club-village,jam,,,Check presenter resources; Test walkthrough,0,0,0,22,0,22,10,,386,,
+3d-models-with-zdog,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,14,0,14,6,,461,Replit,CC BY-SA 4.0
+3d-mountain,workshop,,,Test walkthrough,0,0,0,7,0,7,2,,415,Replit,CC BY-SA 4.0
+3d-website,jam,,Needs work; Rewrite,Check presenter resources; Recheck review flag; Test walkthrough,0,0,0,15,0,15,13,,376,Replit; Glitch,
+a-guide-to-git-commits,guide,,,Test walkthrough,0,0,0,5,0,5,5,,392,,MIT
+ai-docs-api-reference,guide,,,Test walkthrough,0,0,0,0,0,0,0,,1308,,
+ai-docs-getting-started,guide,,,Test walkthrough,0,0,0,0,0,0,0,,322,,
+ai-docs-replicate,guide,,,Test walkthrough,0,0,0,0,0,0,0,,363,,No license in the source repo
+ai-docs-using-with-vercel-ai-sdk,guide,,,Test walkthrough,0,0,0,0,0,0,0,,354,,No license in the source repo
+ai-docs-web-search,guide,,,Test walkthrough,0,0,0,0,0,0,0,,442,,No license in the source repo
+ai-travel,jam,,Rewrite,Check presenter resources; Recheck review flag; Test walkthrough,0,0,0,1,0,1,0,,667,,
+api-canvas,workshop,,,Test walkthrough,0,0,0,15,0,15,13,,463,Replit,CC BY-SA 4.0
+ar-with-echoar,workshop,,,Test walkthrough,0,0,2,14,0,14,12,,480,Replit,CC BY-SA 4.0
+arm-assembly-with-armlite,guide,,,Test walkthrough,0,0,0,0,0,0,0,,318,,
+artificial-intelligence,batch,2026-12-18,,Check presenter resources,0,0,0,31,1,31,19,,937,,
+asset-libraries-sprites-backgrounds-etc,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,0,0,0,0,,359,,none
+astro-markdown-blog,guide,,,Test walkthrough,0,0,0,8,0,8,8,,519,,
+atari-breakout,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,4,0,4,1,,661,Replit,CC BY-SA 4.0
+bakebuild,jam,,,Check presenter resources; Test walkthrough,0,0,0,10,10,10,10,,377,,
+balloon-payload-build,guide,,,Test walkthrough,0,0,0,0,0,0,0,,336,,No license in the source repo
+balloon-payload-testing,guide,,,Test walkthrough,0,0,0,0,0,0,0,,328,,No license in the source repo
+bash-conditionals,guide,,,Test walkthrough,0,0,0,0,0,0,0,,440,,none
+basic-music-theory-for-game-makers,guide,,,Test walkthrough,0,0,0,3,0,3,3,,380,,none
+battleship,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,8,0,8,2,,689,Replit,CC BY-SA 4.0
+battletown-github-desktop,guide,,,Test walkthrough,0,0,0,4,0,4,4,,328,,
+beautiful-readmes,guide,,,Test walkthrough,0,0,0,5,0,5,4,,327,,
+bitex,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,15,0,15,11,,540,Replit,CC BY-SA 4.0
+bittorrent,guide,,,Test walkthrough,0,0,0,0,0,0,0,,395,,none
+blink,workshop,2026-12-19,,,0,0,0,6,0,6,5,,355,,CC BY-SA 4.0
+blinky-board-easyeda,guide,,,Test walkthrough,0,0,1,50,49,50,48,,520,,none
+blinky-board-kicad,guide,,,Test walkthrough,0,0,1,41,34,41,39,,503,,none
+blot-10print,guide,,,Test walkthrough,0,0,0,8,6,8,8,,449,,MIT
+blot-cellular-automata,guide,,,Test walkthrough,0,0,0,7,5,7,6,,455,,MIT
+blot-cubic-disarray,guide,,,Test walkthrough,0,0,0,2,1,2,2,,456,,MIT
+blot-draw-a-leaf,guide,,,Test walkthrough,0,0,0,13,0,13,13,,521,,MIT
+blot-draw-a-tree,guide,,,Test walkthrough,0,0,0,19,19,19,19,,640,,MIT
+blot-joy-division,guide,,,Test walkthrough,0,0,0,2,2,2,1,,464,,MIT
+blot-landscape,guide,,,Test walkthrough,0,0,0,9,8,9,9,,546,,MIT
+blot-raymarching,guide,,,Test walkthrough,0,0,0,14,11,14,9,,754,,MIT
+blot-roots,guide,,,Test walkthrough,0,0,0,6,5,6,6,,653,,MIT
+blot-square-disarray,guide,,,Test walkthrough,0,0,0,10,9,10,10,,466,,MIT
+blot-triangle-mesh,guide,,,Test walkthrough,0,0,0,1,0,1,1,,468,,MIT
+bluetooth-messenger-display,guide,2026-12-19,,,0,0,0,20,0,20,20,,467,,none
+boba-drops,guide,,,Test walkthrough,0,0,0,0,0,0,0,,357,,CC BY-SA 4.0
+bootos-global-descriptor-table,guide,,,Test walkthrough,0,0,0,0,0,0,0,,391,,
+bootos-make-a-bootloader,guide,,,Test walkthrough,0,0,0,0,0,0,0,,389,,
+bootos-x86-cpu-modes,guide,,,Test walkthrough,0,0,0,0,0,0,0,,610,,
+braize-browser-buddy,guide,,,Test walkthrough,0,0,0,0,0,0,0,,346,,
+braize-browser-engine,guide,,,Test walkthrough,0,0,0,0,0,0,0,,340,,
+braize-browser-engine-dom-css,guide,,,Test walkthrough,0,0,0,0,0,0,0,,367,,
+braize-browser-engine-layout-paint,guide,,,Test walkthrough,0,0,0,0,0,0,0,,372,,
+braize-browser-extension,guide,,,Test walkthrough,0,0,0,0,0,0,0,,358,,
+build-a-rhythm-game-in-godot,guide,,,Test walkthrough,0,0,0,22,0,22,22,,537,,none
+building-social-media-apps,jam,2026-12-19,Rewrite,Check presenter resources; Recheck review flag,0,0,0,9,0,9,9,,575,Replit,
+bytebeat-music,guide,,,Test walkthrough,0,0,0,0,0,0,0,,460,,
+capacitive-touch-sensor,guide,,,Test walkthrough,0,0,0,2,1,2,1,,349,,No license in the source repo
+carnival-devlog,guide,,,Test walkthrough,0,0,0,0,0,0,0,,379,,MIT
+catch-fraud-with-machine-learning,guide,2026-12-18,,,0,0,0,0,0,0,0,,353,,
+caught-slacking-with-machine-learning,guide,,,Test walkthrough,0,0,0,0,0,0,0,,954,,
+change-minecraft-with-mixins,guide,,,Test walkthrough,0,0,0,1,0,1,1,,381,,none
+chart-js,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,15,0,15,9,,482,Replit,CC BY-SA 4.0
+christmas-ornament-pcb,guide,,,Test walkthrough,0,0,0,41,0,41,41,,398,,
+chrome-extension,workshop,2026-12-18,,,0,0,0,2,0,2,2,,451,,CC BY-SA 4.0
+circuitpython-pet-game,guide,,,Test walkthrough,0,0,0,0,0,0,0,,440,,
+cli-app-with-nodejs,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,10,0,10,6,,468,Replit,CC BY-SA 4.0
+clicker-game,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,3,0,3,0,,424,Replit,CC BY-SA 4.0
+cloudfall-self-hosting-basics,guide,,,Test walkthrough,0,0,0,0,0,0,0,,369,,No license in the source repo
+cloudflare-tunnels-selfhosted,guide,,,Test walkthrough,0,0,0,1,0,1,1,,387,,none
+club-ctf-meetings,guide,,,Test walkthrough,0,0,0,0,0,0,0,,334,,CC BY-SA 4.0
+club-development-teams,guide,,,Test walkthrough,0,0,0,1,1,1,1,,341,,CC BY-SA 4.0
+club-discussion-meetings,guide,,,Test walkthrough,0,0,0,0,0,0,0,,333,,CC BY-SA 4.0
+club-engaging-members,guide,,,Test walkthrough,0,0,0,0,0,0,0,,328,,CC BY-SA 4.0
+club-explaining-hacking,guide,,,Test walkthrough,0,0,0,0,0,0,0,,330,,CC BY-SA 4.0
+club-fairs,guide,,,Test walkthrough,0,0,0,1,1,1,1,,337,,CC BY-SA 4.0
+club-first-meeting-prep,guide,,,Test walkthrough,0,0,0,1,1,1,0,,336,,CC BY-SA 4.0
+club-first-meeting-talk,guide,,,Test walkthrough,0,0,0,0,0,0,0,,325,,CC BY-SA 4.0
+club-fundraising,guide,,,Test walkthrough,0,0,0,0,0,0,0,,333,,CC BY-SA 4.0
+club-git-meeting,guide,,,Test walkthrough,0,0,0,0,0,0,0,,331,,CC BY-SA 4.0
+club-growing-attendance,guide,,,Test walkthrough,0,0,0,1,0,1,1,,330,,CC BY-SA 4.0
+club-hardware-meetings,guide,,,Test walkthrough,0,0,0,0,0,0,0,,338,,CC BY-SA 4.0
+club-marketing,guide,,,Test walkthrough,0,0,0,2,2,2,1,,350,,CC BY-SA 4.0
+club-teaching-kids-to-code,guide,,,Test walkthrough,0,0,0,0,0,0,0,,351,,CC BY-SA 4.0
+codespaces,guide,,,Test walkthrough,0,0,0,5,0,5,5,,379,,none
+coffin-dance-arduino,workshop,,,Test walkthrough,0,0,0,11,1,11,5,,456,,CC BY-SA 4.0
+collaborative-sketch,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,1,0,1,0,,586,Replit,CC BY-SA 4.0
+color-scheme-generator,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,2,0,2,2,,498,Replit,CC BY-SA 4.0
+components-in-a-cap,jam,,,Check presenter resources; Test walkthrough,0,0,0,17,0,17,8,,362,,
+contact-form-serverless,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,7,0,7,4,,510,Replit,CC BY-SA 4.0
+control-an-led,workshop,,,Test walkthrough,0,0,0,14,0,14,14,,370,,CC BY-SA 4.0
+coral-good-git-commits,guide,,,Test walkthrough,0,0,0,0,0,0,0,,328,,
+coral-how-to-present-different-project-types,guide,,,Test walkthrough,0,0,0,0,0,0,0,,356,,No license in the source repo
+coral-starting-a-hardware-project,guide,,,Test walkthrough,0,0,0,4,0,4,4,,344,,No license in the source repo
+coral-starting-a-software-project,guide,,,Test walkthrough,0,0,0,0,0,0,0,,353,,No license in the source repo
+coral-writing-a-readme,guide,,,Test walkthrough,0,0,0,1,0,1,1,,353,,
+cpu-land-becoming-an-elf-lord,guide,,,Test walkthrough,0,0,2,6,0,6,4,,386,,MIT
+cpu-land-how-to-run-a-program,guide,,,Test walkthrough,0,0,0,3,0,3,3,,443,,MIT
+cpu-land-lets-talk-about-forks-and-cows,guide,,,Test walkthrough,0,0,0,4,0,4,4,,454,,MIT
+cpu-land-slice-dat-time,guide,,,Test walkthrough,0,0,0,2,0,2,2,,348,,MIT
+cpu-land-the-basics,guide,,,Test walkthrough,0,0,0,7,0,7,7,,389,,MIT
+cpu-land-the-translator-in-your-computer,guide,,,Test walkthrough,0,0,0,7,0,7,7,,388,,MIT
+craps-simulator,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,10,0,10,3,,668,Replit,CC BY-SA 4.0
+create-your-own-programming-language,guide,2026-12-19,,,0,0,0,0,0,0,0,,472,,none
+cupid-first-game,guide,,,Test walkthrough,0,0,0,7,0,7,7,,1226,,MIT
+custom-devboard,guide,2026-12-18,,,0,0,0,97,1,97,96,,719,,none
+custom-keycaps,guide,,,Test walkthrough,0,0,0,38,1,38,38,,490,,MIT
+custom-link-shortener,workshop,,,Test walkthrough,0,0,0,6,0,6,4,,444,Replit,CC BY-SA 4.0
+custom-search,workshop,,,Test walkthrough,0,0,0,5,0,5,5,,433,Replit,CC BY-SA 4.0
+custom-snowglobe,jam,2026-12-21,Rewrite,Check presenter resources; Recheck review flag,0,0,0,9,1,9,7,,537,Replit,
+dashboard,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,3,0,3,2,,527,Replit,CC BY-SA 4.0
+dawgshop,workshop,,,Test walkthrough,0,0,0,12,1,12,3,,499,,CC BY-SA 4.0
+decorative-cad,guide,,,Test walkthrough,0,0,0,16,0,16,16,,432,,MIT
+design-a-case,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,23,23,23,7,,366,,
+design-a-playful-interface,guide,,,Test walkthrough,0,0,0,0,0,0,0,,371,,MIT
+designing-for-3d-printing,guide,,,Test walkthrough,0,0,0,19,0,19,18,,359,,
+dialogue-tree,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,7,0,7,3,,587,Replit,CC BY-SA 4.0
+dice-rolling,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,7,0,7,5,,676,Replit,CC BY-SA 4.0
+dicegamereactnative,workshop,,,Test walkthrough,0,0,0,18,0,18,10,,562,,CC BY-SA 4.0
+digit-recognition,workshop,,,Test walkthrough,0,0,0,4,0,4,3,,638,,CC BY-SA 4.0
+discord-bot-with-rust,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,17,0,17,14,,1223,Replit,CC BY-SA 4.0
+discord-message-bot,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,21,0,21,14,,616,Replit,CC BY-SA 4.0
+docker-basics,guide,,,Test walkthrough,0,0,0,0,0,0,0,,302,,
+dockerfile-react-express,guide,,,Test walkthrough,0,0,0,0,0,0,0,,317,,
+dodge,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,9,0,9,4,,717,Replit,CC BY-SA 4.0
+double-row-keyboards,guide,,,Test walkthrough,0,0,0,7,0,7,6,,391,,MIT
+draw-a-dino,guide,,,Test walkthrough,0,0,0,5,0,5,0,,309,,
+drawing-shapes,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,11,0,11,6,,569,Replit,CC BY-SA 4.0
+drum-pad,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,6,0,6,4,,536,Replit,CC BY-SA 4.0
+dungeon-crawler,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,9,0,9,3,,629,Replit,CC BY-SA 4.0
+dvd-and-blu-ray-ripping,guide,,,Test walkthrough,0,0,0,0,0,0,0,,418,,none
+easel-decoding-a-program,guide,,,Test walkthrough,0,0,0,0,0,0,0,,442,,
+easel-writing-a-lexer,guide,,,Test walkthrough,0,0,0,4,4,4,4,,3230,,
+easel-writing-a-parser,guide,,,Test walkthrough,0,0,0,3,0,3,3,,1788,,
+easel-writing-an-interpreter,guide,,,Test walkthrough,0,0,0,4,2,4,4,,770,,
+easyeda-2-kicad-guide,guide,,,Test walkthrough,0,0,0,1,0,1,1,,395,,MIT
+easyeda-tutorial,guide,,,Test walkthrough,0,0,0,14,14,14,14,,407,,MIT
+embassy-git-and-github,guide,,,Test walkthrough,0,0,0,0,0,0,0,,345,,
+erc-20-token,jam,,,Check presenter resources; Test walkthrough,0,0,0,15,0,15,13,,408,,
+explorables-build-your-first-explorable,guide,,,Test walkthrough,0,0,0,0,0,0,0,,576,,MIT
+express-backend,guide,,,Test walkthrough,0,0,0,3,2,3,1,,409,,
+fabricate-blare-firmware,guide,,,Test walkthrough,0,0,0,0,0,0,0,,428,,No license in the source repo
+fabricate-devboard,guide,,,Test walkthrough,0,0,0,31,30,31,28,,434,,
+fabricate-midi-keypad,guide,,,Test walkthrough,0,0,0,42,0,42,42,,456,,
+fallen-cad-build-the-shell,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,1,0,1,1,,357,,No license in the source repo
+fallen-cad-cut-the-holes,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,2,0,2,2,,359,,No license in the source repo
+fallen-cad-sketch-the-case,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,3,0,3,3,,361,,No license in the source repo
+fallen-cad-tips,guide,,,Test walkthrough,0,0,0,0,0,0,0,,357,,No license in the source repo
+fallen-firmware-draw-it-and-run-it,guide,,,Test walkthrough,0,0,0,1,0,1,1,,503,,No license in the source repo
+fallen-firmware-make-it-react,guide,,,Test walkthrough,0,0,0,0,0,0,0,,434,,No license in the source repo
+fallen-firmware-match-the-pins-to-your-schematic,guide,,,Test walkthrough,0,0,0,0,0,0,0,,371,,No license in the source repo
+fallen-firmware-set-up-the-arduino-ide,guide,,,Test walkthrough,0,0,0,0,0,0,0,,371,,No license in the source repo
+fallen-firmware-set-up-the-pet,guide,,,Test walkthrough,0,0,0,0,0,0,0,,414,,No license in the source repo
+fallen-tamagotchi-customize-your-board,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,0,0,0,0,,357,,No license in the source repo
+fallen-tamagotchi-design-the-board,guide,,,Test walkthrough,0,0,0,8,0,8,8,,394,,No license in the source repo
+fallen-tamagotchi-draw-the-schematic,guide,,,Test walkthrough,0,0,0,6,0,6,6,,397,,No license in the source repo
+fallen-tamagotchi-how-to-make-your-own-tamagotchi-pet,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,1,1,1,0,,362,,No license in the source repo
+fallen-tamagotchi-setup,guide,,,Test walkthrough,0,0,0,1,0,1,1,,370,,No license in the source repo
+fallen-tamagotchi-tutorial,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,58,25,58,55,,563,,No license in the source repo
+feature-extractor,workshop,,,Test walkthrough,0,0,0,5,0,5,3,,469,Replit,CC BY-SA 4.0
+fetch-a-hack-clubber,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,3,0,3,2,,469,Replit,CC BY-SA 4.0
+fibonacci-sequence,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,5,0,5,4,,446,Replit,CC BY-SA 4.0
+find-bigfoot,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,12,0,12,9,,481,Replit,CC BY-SA 4.0
+firstnpmpackage,workshop,2026-12-19,,,0,0,0,29,0,29,18,,482,,CC BY-SA 4.0
+flask-gift-list-app,guide,,,Test walkthrough,0,0,0,0,0,0,0,,735,,
+flask-login,workshop,,,Test walkthrough,0,0,0,8,0,8,7,,504,Replit,CC BY-SA 4.0
+flight-controller,guide,,,Test walkthrough,0,0,0,169,1,169,168,,982,,none
+folktale-coding-in-python-basics,guide,,,Test walkthrough,0,0,0,1,0,1,1,,491,,No license in the source repo
+folktale-setting-up-spaces-and-python,guide,,,Test walkthrough,0,0,0,15,0,15,15,,387,,No license in the source repo
+full-stack-todo-app,workshop,,,Test walkthrough,0,0,0,2,0,2,2,,757,Replit,CC BY-SA 4.0
+functional-programming-1,workshop,2026-12-19,,,0,0,0,17,0,17,10,,412,,CC BY-SA 4.0
+functional-programming-2,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,15,0,15,6,,448,Replit,CC BY-SA 4.0
+functional-programming-3,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,12,0,12,7,,452,Replit,CC BY-SA 4.0
+fusion-360-ruler,guide,,,Test walkthrough,0,0,0,30,0,30,30,,391,,
+gamemaker-platformer-heidi-jump,guide,,,Test walkthrough,0,0,0,19,19,19,19,,384,,
+geometric-pattern,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,10,10,10,8,,692,Replit; Cloud9,CC BY-SA 4.0
+get-your-own-domain,guide,,,Test walkthrough,0,0,0,0,0,0,0,,351,,
+getting-started-with-react,workshop,2026-12-19,,,0,0,0,0,0,0,0,,509,,CC BY-SA 4.0
+glsl-shaders,jam,,Rewrite,Check presenter resources; Recheck review flag; Test walkthrough,0,0,0,40,40,40,35,,661,Replit,
+go-first-program,guide,,,Test walkthrough,0,0,0,0,0,0,0,,386,,MIT
+go-gin,guide,2026-12-19,,,0,0,0,4,0,4,4,,577,,MIT
+go-setup,guide,,,Test walkthrough,0,0,0,0,0,0,0,,370,,MIT
+go-slack-bot,guide,,,Test walkthrough,0,0,0,1,0,1,1,,707,,MIT
+go-standard-library,guide,2026-12-19,,,0,0,0,0,0,0,0,,568,,none
+go-taskfile,guide,,,Test walkthrough,0,0,0,1,0,1,0,,388,,MIT
+godot-platformer,jam,,,Check presenter resources; Test walkthrough,0,0,0,15,0,15,2,,388,,
+guide-events-readme,guide,,,Test walkthrough,0,0,0,0,0,0,0,,326,,No license in the source repo
+guide-first-meeting,guide,,,Test walkthrough,0,0,0,0,0,0,0,,343,,No license in the source repo
+guide-hack-day,guide,,,Test walkthrough,0,0,0,0,0,0,0,,328,,No license in the source repo
+guide-meetings-readme,guide,,,Test walkthrough,0,0,0,0,0,0,0,,328,,No license in the source repo
+guide-second-meeting,guide,,,Test walkthrough,0,0,0,1,1,1,0,,337,,No license in the source repo
+guide-student-signups,guide,,,Test walkthrough,0,0,0,0,0,0,0,,329,,No license in the source repo
+guide-teacher-sponsor,guide,,,Test walkthrough,0,0,0,0,0,0,0,,328,,No license in the source repo
+guide-to-web-dev-01-html-basics,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,0,0,0,0,,420,,No license in the source repo
+guide-to-web-dev-02-css-basics,guide,,,Test walkthrough,0,0,0,0,0,0,0,,444,,No license in the source repo
+guide-venue,guide,,,Test walkthrough,0,0,0,0,0,0,0,,351,,No license in the source repo
+guide-workshop-day,guide,,,Test walkthrough,0,0,0,0,0,0,0,,328,,No license in the source repo
+hackcraft-first-mod,guide,,,Test walkthrough,0,0,0,1,0,1,1,,329,,
+hacker-card,jam,,,Check presenter resources; Test walkthrough,0,0,0,26,26,26,25,,444,,
+hackide,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,12,0,12,9,,487,Replit; Cloud9,CC BY-SA 4.0
+hackpad,guide,,,Test walkthrough,0,0,1,64,64,64,63,,533,,none
+hackpad-adding-components,guide,,,Test walkthrough,0,0,0,3,0,3,2,,356,,MIT
+hackpad-assembly,guide,2026-12-19,,,0,0,0,1,0,1,1,,367,,MIT
+hackpad-macropad,guide,2026-12-19,,,0,0,0,12,10,12,12,,400,,MIT
+hackxpansion-first-app,guide,,,Test walkthrough,0,0,0,1,1,1,1,,554,,GPL-3.0
+hackxpansion-first-driver,guide,,,Test walkthrough,0,0,0,0,0,0,0,,462,,GPL-3.0
+hackxpansion-first-module,guide,,,Test walkthrough,0,0,0,42,16,42,41,,512,,GPL-3.0
+hangman,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,6,0,6,3,,518,Replit,CC BY-SA 4.0
+hardlinks-and-instant-moves-atomic-moves,guide,,,Test walkthrough,0,0,0,0,0,0,0,,397,,none
+hardware-codex-design-tips,guide,,,Test walkthrough,0,0,0,2,0,2,2,,345,,MIT
+hardware-codex-drc-errors,guide,,,Test walkthrough,0,0,0,4,0,4,4,,397,,MIT
+hardware-codex-ordering,guide,,,Test walkthrough,0,0,0,0,0,0,0,,342,,MIT
+hardware-codex-part-sourcing,guide,,,Test walkthrough,0,0,0,0,0,0,0,,363,,MIT
+hardware-codex-schematic-practices,guide,,,Test walkthrough,0,0,0,10,1,10,0,,356,,MIT
+hardware-codex-symbol-design,guide,,,Test walkthrough,0,0,0,16,4,16,16,,390,,MIT
+hardware-codex-troubleshooting,guide,,,Test walkthrough,0,0,0,0,0,0,0,,340,,MIT
+hcload,workshop,2026-12-19,,,0,0,0,1,1,1,0,,599,,CC BY-SA 4.0
+hello-bot,workshop,,,Test walkthrough,0,0,0,6,0,6,6,,420,Replit,CC BY-SA 4.0
+help-orpheus,workshop,,,Test walkthrough,0,0,0,5,0,5,5,,416,,CC BY-SA 4.0
+highway-designing-your-own-project,guide,,,Test walkthrough,0,0,0,0,0,0,0,,335,,MIT
+hono-drizzle-api,guide,,,Test walkthrough,0,0,0,0,0,0,0,,497,,
+how-compose-works,guide,,,Test walkthrough,0,0,0,0,0,0,0,,371,,none
+how-to-fish,guide,2026-12-19,,,0,0,0,0,0,0,0,,664,,none
+image-classifier-website,guide,,,Test walkthrough,0,0,0,8,0,8,8,,327,,
+image-editor,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,12,0,12,7,,693,Replit,CC BY-SA 4.0
+immich,guide,,,Test walkthrough,0,0,0,0,0,0,0,,419,,none
+interactive-christmas-tree,guide,,,Test walkthrough,0,0,0,0,0,0,0,,569,,
+intro-to-raspi,workshop,,,Test walkthrough,0,0,0,12,4,12,10,,388,,CC BY-SA 4.0
+iotworkshop,workshop,2026-12-19,,,0,0,0,19,1,19,17,,485,,CC BY-SA 4.0
+javascript-snake,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,3,0,3,3,,612,Replit,CC BY-SA 4.0
+javascript-typing-test,workshop,,,Test walkthrough,0,0,0,5,0,5,5,,540,Replit,CC BY-SA 4.0
+jellyfin,guide,,,Test walkthrough,0,0,0,0,0,0,0,,437,,none
+jlcpcb-cost-optimizing,guide,,,Test walkthrough,0,0,0,0,0,0,0,,348,,MIT
+jlcpcb-order-settings,guide,,,Test walkthrough,0,0,0,9,5,9,8,,383,,No license in the source repo
+jolts-concepts-hinges-index,guide,,,Test walkthrough,0,0,0,19,0,19,19,,395,,No license in the source repo
+jolts-guides-keeb-01-planning,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,0,0,0,0,,351,,No license in the source repo
+jolts-guides-keeb-02-kicad-setup,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,1,0,1,1,,346,,No license in the source repo
+jolts-guides-keeb-03-schematic,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,9,0,9,9,,379,,No license in the source repo
+jolts-guides-keeb-04-footprints,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,1,0,1,1,,351,,No license in the source repo
+jolts-guides-keeb-06-case,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,7,0,7,7,,392,,No license in the source repo
+jolts-guides-tamagotchi-01-getting-started,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,0,0,0,0,,342,,No license in the source repo
+jolts-guides-tamagotchi-02-schematic,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,13,9,13,12,,379,,No license in the source repo
+jolts-guides-tamagotchi-03-pcb-layout,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,4,2,4,4,,348,,No license in the source repo
+jolts-guides-tamagotchi-05-routing,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,7,0,7,7,,360,,No license in the source repo
+jolts-guides-tamagotchi-06-order-your-board,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,3,0,3,3,,350,,No license in the source repo
+jolts-guides-tamagotchi-07-enclosure,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,11,10,11,10,,365,,No license in the source repo
+jolts-guides-tamagotchi-index,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,0,0,0,0,,328,,No license in the source repo
+jukebox,guide,,,Test walkthrough,0,0,0,5,0,5,5,,409,,MIT
+julia-fractals,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,18,1,18,4,,1191,Replit,CC BY-SA 4.0
+jus-study-stationery-organiser,guide,,,Test walkthrough,0,0,0,17,0,17,17,,403,,none
+kaboom,workshop,,,Test walkthrough,0,0,0,0,0,0,0,,340,Replit,CC BY-SA 4.0
+kaboom-game,jam,,,Check presenter resources; Test walkthrough,0,0,0,6,0,6,5,,379,Glitch,
+kahoot,workshop,,,Test walkthrough,0,0,0,4,0,4,4,,385,Replit,CC BY-SA 4.0
+kanye-rest-quote-generator,workshop,2026-12-21,,,0,0,0,4,0,4,1,,491,Replit,CC BY-SA 4.0
+keyboard,guide,,,Test walkthrough,0,0,0,0,0,0,0,,379,,MIT
+keyboard-design-resources,guide,,,Test walkthrough,0,0,0,1,0,1,1,,333,,
+kicad-tutorial,guide,,,Test walkthrough,0,0,0,21,21,21,21,,431,,MIT
+konami-code,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,7,1,7,3,,546,Replit,CC BY-SA 4.0
+kuizzy,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,0,0,0,0,,789,Replit,CC BY-SA 4.0
+leadership-team,workshop,2026-12-19,,,0,0,0,0,0,0,0,,326,,CC BY-SA 4.0
+learn-how-to-use-an-api,guide,2026-12-19,,,0,0,0,1,0,1,1,,524,,
+learning-resources,guide,2026-12-20,,,0,0,0,0,0,0,0,,333,,
+led-circuit-with-a-button,guide,,,Test walkthrough,0,0,0,20,0,20,17,,402,,
+led-filament-guide,guide,,,Test walkthrough,0,0,0,3,0,3,3,,468,,
+led-matrices-guide,guide,,,Test walkthrough,0,0,0,3,0,3,3,,546,,
+led-resistor-circuit,guide,,,Test walkthrough,0,0,0,1,1,1,1,,354,,No license in the source repo
+leds-guide,guide,,,Test walkthrough,0,0,0,3,0,3,3,,590,,
+line-following-robot,workshop,2026-12-19,,,0,0,0,8,1,8,5,,554,,CC BY-SA 4.0
+linux-basics,guide,,,Test walkthrough,0,0,0,0,0,0,0,,313,,
+linux-on-a-stick,workshop,2026-12-19,,,0,0,0,1,0,1,0,,365,,CC BY-SA 4.0
+local-first-collaborative-app,guide,,,Test walkthrough,0,0,0,0,0,0,0,,427,,
+login-auth,workshop,,,Test walkthrough,0,0,0,17,0,17,15,,630,Replit,CC BY-SA 4.0
+love2d-runner-game,guide,,,Test walkthrough,0,0,0,0,0,0,0,,705,,
+macondo-docs-en-usb-hub-index,guide,,No program set,Test walkthrough,0,0,0,6,0,6,6,,359,,No license in the source repo
+macondo-docs-en-usb-hub-ordering,guide,,No program set,Test walkthrough,0,0,0,3,0,3,3,,354,,No license in the source repo
+macondo-docs-en-usb-hub-pcb,guide,,No program set,Test walkthrough,0,0,0,17,0,17,17,,431,,No license in the source repo
+macondo-docs-en-usb-hub-schematics,guide,,No program set,Test walkthrough,0,0,0,13,0,13,13,,410,,No license in the source repo
+macondo-hardware-tools-and-software,guide,,,Test walkthrough,0,0,0,0,0,0,0,,334,,No license in the source repo
+macondo-personal-website,guide,,,Test walkthrough,0,0,0,0,0,0,0,,437,,
+mad-libs,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,8,0,8,3,,547,Replit,CC BY-SA 4.0
+make-a-bom,guide,2026-12-19,,,0,0,0,6,1,6,5,,381,,none
+make-a-game-in-gamemaker,guide,2026-12-19,,,0,0,0,20,0,20,19,,464,,MIT
+make-a-web-app-load-faster,guide,,,Test walkthrough,0,0,0,0,0,0,0,,367,,MIT
+make-a-web-app-with-flask,guide,2026-12-19,,,0,0,0,0,0,0,0,,623,,MIT
+make-your-own-music-visualizer,guide,2026-12-19,,,0,0,0,5,4,5,5,,393,,none
+making-a-text-adventure-game,guide,2026-12-19,,,0,0,0,1,1,1,0,,594,,none
+making-an-api-in-c-with-mongoose,guide,2026-12-19,,,0,0,0,1,0,1,1,,506,,none
+making-your-first-commit,guide,,,Test walkthrough,0,0,0,0,0,0,0,,314,,
+map-notes-to-a-song-with-godot-s-midi-plugin,guide,,,Test walkthrough,0,0,0,12,0,12,12,,492,,none
+markdown-files,guide,2026-12-19,,,0,0,0,0,0,0,0,,417,,MIT
+mechanical-keyboard,guide,,,Test walkthrough,0,0,0,0,0,0,0,,344,,none
+meme-generator,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,7,0,7,4,,687,Replit,CC BY-SA 4.0
+memory-game,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,10,0,10,4,,652,Replit,CC BY-SA 4.0
+mentorship-outreach,workshop,,,Test walkthrough,0,0,0,0,0,0,0,,342,,CC BY-SA 4.0
+midi-keyboard,guide,,,Test walkthrough,0,0,0,25,0,25,25,,520,,MIT
+minecraft-modding,workshop,,,Test walkthrough,0,0,0,17,0,17,17,,646,,CC BY-SA 4.0
+minecraft-server,guide,,,Test walkthrough,0,0,0,0,0,0,0,,444,,none
+minecraft-shaders-1-getting-oriented,guide,,,Test walkthrough,0,0,0,2,0,2,2,,351,,
+minecraft-shaders-2-hello-world,guide,,,Test walkthrough,0,0,0,7,5,7,7,,327,,
+minecraft-shaders-3-passes,guide,,,Test walkthrough,0,0,0,6,6,6,6,,388,,
+minecraft-shaders-4-lighting,guide,,,Test walkthrough,0,0,0,7,6,7,7,,504,,
+minecraft-shaders-5-shadows,guide,,,Test walkthrough,0,0,0,8,8,8,8,,578,,
+minecraft-shaders-6-fog,guide,,,Test walkthrough,0,0,0,4,4,4,4,,368,,
+muse,workshop,,,Test walkthrough,0,0,0,3,1,3,2,,357,,CC BY-SA 4.0
+navidrome,guide,,,Test walkthrough,0,0,0,0,0,0,0,,430,,none
+neopixels-guide,guide,,,Test walkthrough,0,0,0,4,0,4,4,,523,,
+nest,guide,,,Test walkthrough,0,0,0,2,0,2,2,,406,,none
+nest-docker,guide,,,Test walkthrough,0,0,0,0,0,0,0,,373,,CC BY-SA 4.0
+nest-pm2,guide,,,Test walkthrough,0,0,0,0,0,0,0,,352,,CC BY-SA 4.0
+nest-systemd,guide,,,Test walkthrough,0,0,0,0,0,0,0,,335,,CC BY-SA 4.0
+nextjs-dashboard,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,1,0,1,1,,599,Replit,CC BY-SA 4.0
+nextjs-starter,workshop,2026-12-19,,,0,0,0,0,0,0,0,,528,,CC BY-SA 4.0
+ngrok-selfhosted,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,1,0,1,1,,377,,none
+oled-screens-guide,guide,,,Test walkthrough,0,0,0,3,0,3,3,,504,,
+one-key-gambling-game,guide,,,Test walkthrough,0,0,0,7,5,7,6,,573,,
+online-store,workshop,,,Check presenter resources; Test walkthrough,0,0,0,38,2,38,33,,444,,
+ordering-your-pcb,guide,,,Test walkthrough,0,0,0,5,5,5,5,,364,,MIT
+orpheus-run,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,14,0,14,3,,636,Replit,CC BY-SA 4.0
+oscillart,batch,,,Check presenter resources; Test walkthrough,0,0,0,25,1,25,6,,698,,
+p5js-ghost-game,guide,,,Test walkthrough,0,0,0,4,0,4,4,,441,,
+pacman-game,workshop,2026-12-19,,,0,0,0,1,0,1,0,,615,,CC BY-SA 4.0
+painting-app,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,6,0,6,5,,537,Replit,CC BY-SA 4.0
+parallax-effect,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,4,0,3,1,,411,Replit,CC BY-SA 4.0
+particle-physics,jam,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,1,0,1,1,,452,Replit,
+password-generator,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,9,1,9,4,,538,Replit,CC BY-SA 4.0
+pcb-art,guide,,,Test walkthrough,0,0,0,12,12,12,12,,401,,MIT
+persisting-container-data,guide,,,Test walkthrough,0,0,0,0,0,0,0,,429,,none
+personal-website,workshop,2026-12-19,,,0,0,0,19,0,19,17,,505,,CC BY-SA 4.0
+personal-website-2,workshop,,,Test walkthrough,0,0,0,1,0,1,1,,343,,CC BY-SA 4.0
+pi-hole,guide,,,Test walkthrough,0,0,0,0,0,0,0,,428,,none
+pico-8,workshop,,,Test walkthrough,0,0,0,15,15,15,9,,717,,CC BY-SA 4.0
+pico-8-maze,workshop,,,Test walkthrough,0,0,0,9,9,9,9,,426,,CC BY-SA 4.0
+pico-8-space-shooter,guide,,,Test walkthrough,0,0,0,2,2,2,1,,654,,
+pixel-art-pad,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,12,0,12,5,,654,Replit,CC BY-SA 4.0
+pixl-130-first-site,guide,2026-12-19,,,0,0,0,0,0,0,0,,460,,MIT
+pixl-260-slack,guide,2026-12-19,,,0,0,0,0,0,0,0,,401,,MIT
+pixl-270-roblox,guide,,,Test walkthrough,0,0,0,0,0,0,0,,403,,MIT
+pixl-280-react-native,guide,2026-12-19,,,0,0,0,0,0,0,0,,427,,MIT
+pixl-290-pixel-art,guide,,,Test walkthrough,0,0,0,0,0,0,0,,373,,MIT
+pixl-300-hackatime,guide,,,Test walkthrough,0,0,0,0,0,0,0,,373,,MIT
+pixl-building,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,0,0,0,0,,358,,MIT
+pixl-getting-unstuck,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,0,0,0,0,,360,,MIT
+plan-a-3d-printer,guide,,,Test walkthrough,0,0,0,0,0,0,0,,367,,MIT
+platformer,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,4,0,4,2,,685,Replit,CC BY-SA 4.0
+playground-godot-pet,guide,,,Test walkthrough,0,0,0,24,0,24,24,,603,,none
+playground-godot-pet-extras,guide,,,Test walkthrough,0,0,0,39,0,39,18,,690,,
+playground-particles,guide,,,Test walkthrough,0,0,0,4,0,4,3,,364,,No license in the source repo
+playground-second-window,guide,,,Test walkthrough,0,0,0,6,0,6,5,,370,,No license in the source repo
+playground-throw,guide,,,Test walkthrough,0,0,0,1,0,1,0,,360,,No license in the source repo
+polygon-3d-website,guide,,,Test walkthrough,0,0,0,7,0,7,7,,376,,
+pomodoro-app,workshop,2026-12-19,,,0,0,0,2,0,2,2,,697,,CC BY-SA 4.0
+populous-cities,workshop,,,Test walkthrough,0,0,0,10,0,10,6,,675,,CC BY-SA 4.0
+popup-chrome-extension,workshop,2026-12-18,Rewrite,Recheck review flag,0,0,0,11,0,11,8,,715,Replit,CC BY-SA 4.0
+preface,workshop,,,Test walkthrough,0,0,0,0,0,0,0,,328,,CC BY-SA 4.0
+prepare-your-hardware-project-repository,guide,,,Test walkthrough,0,0,0,0,0,0,0,,344,,
+printboard-onshape-skadis-hook,guide,,,Test walkthrough,0,0,0,6,6,6,6,,318,,
+printboard-tinker-skadis-hook,guide,,,Test walkthrough,0,0,0,12,12,12,12,,323,,
+project-ysws-guide-writing,guide,,,Test walkthrough,0,0,0,4,0,4,4,,365,,none
+py-christmas,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,2,0,2,1,,551,Replit,CC BY-SA 4.0
+pycuriosity,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,6,0,6,5,,536,Replit,CC BY-SA 4.0
+pyramid-discord-bot,workshop,,,Test walkthrough,0,0,0,5,0,5,5,,541,,CC BY-SA 4.0
+python-data-viz,workshop,,,Test walkthrough,0,0,0,24,4,24,16,,524,,CC BY-SA 4.0
+python-password-generator,workshop,2026-12-19,,,0,0,0,6,0,6,6,,468,Replit,CC BY-SA 4.0
+python-pokedex,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,2,0,2,2,,486,Replit,CC BY-SA 4.0
+python-snake,workshop,2026-12-19,,,0,0,0,6,0,6,2,,536,Replit,CC BY-SA 4.0
+python-stock-viewer,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,6,0,6,5,,480,Replit,CC BY-SA 4.0
+python-turtle,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,0,0,0,0,,505,Replit,CC BY-SA 4.0
+python-with-fastapi-and-uv,guide,,,Test walkthrough,0,0,0,0,0,0,0,,447,,none
+qmk-on-a-keyboard,guide,,,Test walkthrough,0,0,0,0,0,0,0,,465,,none
+quotes-generator,workshop,2026-12-19,,,0,0,0,3,0,3,1,,497,,CC BY-SA 4.0
+raycast-extension-macos,guide,,,Test walkthrough,0,0,0,5,0,5,5,,379,,
+raycast-extension-windows,guide,,,Test walkthrough,0,0,0,4,0,4,4,,414,,
+react-calculator,workshop,,,Test walkthrough,0,0,0,9,0,9,4,,636,,CC BY-SA 4.0
+react-calendar,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,17,1,17,14,,715,Replit,CC BY-SA 4.0
+react-christmas-clicker,guide,,,Test walkthrough,0,0,0,0,0,0,0,,403,,
+react-hooks,workshop,2026-12-19,,,0,0,0,0,0,0,0,,497,,CC BY-SA 4.0
+read-the-internet,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,4,0,4,1,,452,Replit,CC BY-SA 4.0
+remote-viewing-raspi,workshop,2026-12-19,,,0,0,0,12,0,12,12,,378,,CC BY-SA 4.0
+responsive-navbar,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,12,1,12,4,,585,Replit,CC BY-SA 4.0
+reverse-workshop-generative-art,workshop,,,Test walkthrough,0,0,0,3,0,3,2,,354,,CC BY-SA 4.0
+riceathon-part-1-en-us,guide,,,Test walkthrough,0,0,0,0,0,0,0,,439,,No license in the source repo
+riceathon-part-2-en-us,guide,,,Test walkthrough,0,0,0,0,0,0,0,,403,,No license in the source repo
+riceathon-part-3-en-us,guide,,,Test walkthrough,0,0,0,0,0,0,0,,700,,No license in the source repo
+rick-roll,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,3,1,3,2,,405,Replit,CC BY-SA 4.0
+rick-roll-leader,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,7,0,7,7,,352,Replit,CC BY-SA 4.0
+robot-emails,workshop,2026-12-18,,,0,0,0,5,0,5,3,,457,,CC BY-SA 4.0
+rock-paper-scissors,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,6,1,6,2,,503,Replit,CC BY-SA 4.0
+ros2-fundamentals,guide,,,Test walkthrough,0,0,0,0,0,0,0,,403,,MIT
+ros2-workspace-setup,guide,,,Test walkthrough,0,0,0,0,0,0,0,,474,,MIT
+running-a-sprig-workshop,workshop,,,Test walkthrough,0,0,0,8,0,8,8,,384,,CC BY-SA 4.0
+rust-axum-web-service,guide,,,Test walkthrough,0,0,0,0,0,0,0,,727,,
+rust-egui-desktop-app,guide,,,Test walkthrough,0,0,0,1,0,1,1,,664,,
+rust-getting-started,guide,,,Test walkthrough,0,0,0,0,0,0,0,,501,,
+rust-programming-language,guide,,,Test walkthrough,0,0,0,0,0,0,0,,785,,
+rust-ratatui-tui,guide,,,Test walkthrough,0,0,0,0,0,0,0,,580,,
+rust-text-game,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,2,1,2,0,,514,Replit,CC BY-SA 4.0
+save-hack-club-bank,workshop,,,Test walkthrough,0,0,0,18,0,18,18,,414,Replit,CC BY-SA 4.0
+scalable-snowman,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,9,0,9,5,,686,Replit,CC BY-SA 4.0
+scrapbook-css,workshop,,Needs work,Recheck review flag; Test walkthrough,0,0,0,7,0,7,3,,422,,CC BY-SA 4.0
+selenium,workshop,,,Test walkthrough,0,0,0,20,3,20,12,,496,,CC BY-SA 4.0
+selenium-cookie-clicker,guide,,,Test walkthrough,0,0,0,0,0,0,0,,365,,
+self-hosting,guide,,,Test walkthrough,0,0,0,0,0,0,0,,380,,none
+set-up-bash-on-windows-with-wsl,guide,,,Test walkthrough,0,0,0,24,0,24,24,,489,,none
+set-up-git-and-push-your-first-project,guide,,,Test walkthrough,0,0,0,0,0,0,0,,375,,
+seven-segment-display,workshop,,,Test walkthrough,0,0,0,2,0,2,1,,505,,CC BY-SA 4.0
+seven-segment-guide,guide,,,Test walkthrough,0,0,0,4,0,4,4,,479,,
+share-your-project,guide,,,Test walkthrough,0,0,0,0,0,0,0,,316,,
+shared-clipboard,workshop,,,Test walkthrough,0,0,0,4,0,4,1,,1186,,CC BY-SA 4.0
+ship-docs-browser-extensions-chrome,guide,,,Test walkthrough,0,0,0,0,0,0,0,,313,,
+ship-docs-browser-extensions-firefox,guide,,,Test walkthrough,0,0,0,0,0,0,0,,315,,
+ship-docs-chat-bots-discord,guide,,,Test walkthrough,0,0,0,0,0,0,0,,410,,
+ship-docs-chat-bots-slack,guide,,,Test walkthrough,0,0,0,0,0,0,0,,404,,
+ship-docs-chat-bots-telegram,guide,,,Test walkthrough,0,0,0,0,0,0,0,,412,,
+ship-docs-cli,guide,,,Test walkthrough,0,0,0,0,0,0,0,,363,,
+ship-docs-desktop-apps-linux,guide,,,Test walkthrough,0,0,0,0,0,0,0,,327,,
+ship-docs-extenstions-hackatime,guide,,,Test walkthrough,0,0,0,0,0,0,0,,566,,No license in the source repo
+ship-docs-extenstions-vscode,guide,,,Test walkthrough,0,0,0,0,0,0,0,,337,,
+ship-docs-libraries-cargo,guide,,,Test walkthrough,0,0,0,0,0,0,0,,333,,
+ship-docs-libraries-npm,guide,,,Test walkthrough,0,0,0,0,0,0,0,,347,,
+ship-docs-libraries-pypi,guide,,,Test walkthrough,0,0,0,0,0,0,0,,366,,
+ship-docs-web-vercel,guide,,,Test walkthrough,0,0,1,8,0,8,7,,330,,
+shipfinity-freecad,guide,,,Test walkthrough,0,0,24,26,1,26,0,,379,,none
+shipfinity-onshape,guide,,,Test walkthrough,0,0,14,14,0,14,0,,366,,none
+shredder-beepbox-guide,guide,,,Test walkthrough,0,0,0,3,0,3,3,,360,,No license in the source repo
+shrink-setting-up-data-uri-app,guide,,,Test walkthrough,0,0,0,0,0,0,0,,453,,MIT
+simple-clock,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,16,1,16,10,,623,Replit,CC BY-SA 4.0
+slack-pfp,workshop,,Topics; Rewrite,Recheck review flag; Test walkthrough,0,0,0,21,0,21,21,,502,Replit,CC BY-SA 4.0
+slack-todo-list,workshop,,,Test walkthrough,0,0,4,18,0,18,13,,507,Replit,CC BY-SA 4.0
+slash-z-guide-2-scheduled-meetings,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,7,0,7,7,,340,,No license in the source repo
+sleepover-first-pcb-heart,guide,,,Test walkthrough,0,0,23,23,0,23,0,,350,,
+smart-calculator,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,2,0,2,1,,454,Replit,CC BY-SA 4.0
+snowglobe-html-css-js,guide,,,Test walkthrough,0,0,0,0,0,0,0,,819,,
+snowglobe-react-web-design,guide,,,Test walkthrough,0,0,0,1,0,1,1,,613,,
+snowglobe-renpy-visual-novel,guide,,,Test walkthrough,0,0,0,1,0,1,1,,408,,
+software-setup,guide,,,Test walkthrough,0,0,0,6,0,6,6,,373,,
+solder-advanced-tutorial,guide,,,Test walkthrough,0,0,0,3,2,3,3,,305,,
+solder-getting-started,guide,,,Test walkthrough,0,0,0,5,5,5,4,,322,,
+solder-parts,guide,,,Test walkthrough,0,0,0,10,0,10,10,,331,,
+some-assembly-required-math,guide,,,Test walkthrough,0,0,0,11,11,11,11,,431,,"CC BY-SA 4.0, code MIT"
+some-assembly-required-uppercaser,guide,,,Test walkthrough,0,0,0,1,1,1,1,,527,,"CC BY-SA 4.0, code MIT"
+sound-galaxy,workshop,,,Test walkthrough,0,0,0,3,1,3,1,,486,Replit; Glitch,CC BY-SA 4.0
+speak-colors,jam,,,Test walkthrough,0,0,0,0,0,0,0,,413,,
+speech-recognition,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,5,0,5,5,,531,Replit,CC BY-SA 4.0
+spinning-wheel,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,11,0,11,6,,640,Replit,CC BY-SA 4.0
+splatter-paint,jam,,,Test walkthrough,0,0,0,6,0,6,6,,387,Replit,
+split-keyboard,guide,,,Test walkthrough,0,0,0,23,1,23,22,,438,,none
+spotify-display-a-tutorial,guide,2026-12-18,,,0,0,0,21,0,21,21,,585,,none
+sprig,batch,,,Check presenter resources; Test walkthrough,0,0,0,8,8,8,7,,367,,
+sprig-dodge,workshop,,,Test walkthrough,0,0,0,1,0,1,0,,546,,CC BY-SA 4.0
+sprig-first-game,workshop,,,Test walkthrough,0,0,0,12,0,12,6,,571,,CC BY-SA 4.0
+sprig-getting-started,guide,,,Test walkthrough,0,0,0,6,0,6,0,,565,,MIT
+sprig-how-to-grow-a-sprig,guide,,,Test walkthrough,0,0,0,46,35,46,46,,504,,MIT
+sprig-maze-game-characters-enemies-maps,guide,,,Test walkthrough,0,0,0,5,5,5,1,,437,,MIT
+sprig-maze-game-mechanics,guide,,,Test walkthrough,0,0,0,9,9,9,0,,669,,MIT
+sprig-sokoban-tutorial,guide,,,Test walkthrough,0,0,0,1,0,1,1,,494,,MIT
+sprig-toolkit-reference,guide,,,Test walkthrough,0,0,0,1,1,1,0,,421,,
+sprig-upload,guide,,No program set,Test walkthrough,0,0,0,1,0,1,1,,360,,No license in the source repo
+sprig-v1-1,guide,,Merges; No program set,Test walkthrough,0,0,0,11,0,11,11,,378,,No license in the source repo
+squeak,guide,,,Test walkthrough,0,0,0,42,0,42,42,,476,,none
+ssh-app,guide,,,Test walkthrough,0,0,0,0,0,0,0,,342,,
+stardance-blare-alarm-clock,guide,,,Test walkthrough,0,0,0,30,0,30,30,,514,,No license in the source repo
+stardance-build-your-own-blog,guide,,,Test walkthrough,0,0,0,0,0,0,0,,768,,No license in the source repo
+stardance-github-repository,guide,,,Test walkthrough,0,0,3,5,0,5,2,,380,,No license in the source repo
+stardance-give-your-website-a-pulse,guide,,,Test walkthrough,0,0,0,16,16,16,16,,698,,No license in the source repo
+stardance-good-git-commits,guide,,,Test walkthrough,0,0,0,0,0,0,0,,342,,
+stardance-great-readme,guide,,,Test walkthrough,0,0,0,0,0,0,0,,335,,
+stardance-make-a-slack-bot,guide,,,Test walkthrough,0,0,0,13,0,13,13,,560,,No license in the source repo
+stardance-personal-site,guide,,,Test walkthrough,0,0,0,10,0,10,10,,444,,No license in the source repo
+stasis-design-resources,guide,,,Test walkthrough,0,0,0,0,0,0,0,,335,,No license in the source repo
+stasis-design-tips,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,0,0,0,0,,326,,No license in the source repo
+stasis-hermes-i2c-sensor-board,guide,,,Test walkthrough,0,0,17,18,1,18,0,,425,,
+stasis-meshtastic-lora,guide,,,Test walkthrough,0,0,0,3,0,0,3,,385,,No license in the source repo
+stern-docs-syncthing,guide,,No program set,Test walkthrough,0,0,0,0,0,0,0,,343,,No license in the source repo
+stopwatch,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,6,0,6,4,,581,Replit,CC BY-SA 4.0
+story-game,jam,,Rewrite,Check presenter resources; Recheck review flag; Test walkthrough,0,0,0,9,0,9,2,,723,Replit,
+storyboard-quickstart-guide,guide,,,Test walkthrough,0,0,0,13,1,13,12,,467,,none
+storytelling-101,guide,,,Test walkthrough,0,0,0,5,0,5,4,,381,,none
+stressed-ball,workshop,,,Test walkthrough,0,0,0,8,0,8,2,,404,,CC BY-SA 4.0
+sveltekit-animal-site,guide,,,Test walkthrough,0,0,0,0,0,0,0,,338,,
+synth,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,4,0,4,1,,615,Replit,CC BY-SA 4.0
+tagless-canvas-snake,guide,,,Test walkthrough,0,0,0,0,0,0,0,,533,,
+tagless-css-only-site,guide,,,Test walkthrough,0,0,0,0,0,0,0,,654,,
+tagless-react-canvas-counter,guide,,,Test walkthrough,0,0,0,0,0,0,0,,534,,
+tailwind-css,guide,,,Test walkthrough,0,0,0,0,0,0,0,,334,,
+teachable-machine,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,9,1,9,6,,366,Replit,CC BY-SA 4.0
+temperature-monitor,workshop,,,Test walkthrough,0,0,0,4,0,4,4,,378,,CC BY-SA 4.0
+textual-terminal-app,guide,,,Test walkthrough,0,0,4,4,0,4,0,,779,,
+tft-screens-guide,guide,,,Test walkthrough,0,0,4,4,0,4,0,,536,,
+the-checklist-for-making-mass-produced-pcbs,guide,,,Test walkthrough,0,0,0,0,0,0,0,,358,,MIT
+thunderstorm,workshop,,,Test walkthrough,0,0,0,3,0,3,0,,619,Replit,CC BY-SA 4.0
+tic-tac-toe,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,5,0,5,4,,583,Replit,CC BY-SA 4.0
+tier-list,jam,,,Test walkthrough,0,0,0,3,3,3,3,,503,,
+timer-555-circuit,guide,,,Test walkthrough,0,0,0,2,2,2,2,,357,,No license in the source repo
+tonic-make-a-jekyll-theme,guide,,,Test walkthrough,0,0,55,57,0,57,0,,462,,MIT
+toolsmith-javascript-mcp,guide,,,Test walkthrough,0,0,0,0,0,0,0,,449,,none
+toolsmith-python-mcp,guide,,,Test walkthrough,0,0,0,0,0,0,0,,455,,none
+torque-what-makes-a-good-project,guide,,,Test walkthrough,0,0,0,0,0,0,0,,348,,No license in the source repo
+tree-machine,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,11,0,11,3,,726,Replit,CC BY-SA 4.0
+trek-journaling,guide,,,Test walkthrough,0,0,0,3,0,3,3,,385,,none
+tribute,guide,,,Test walkthrough,0,0,0,13,11,13,12,,420,,none
+tty-bubbletea,guide,,,Test walkthrough,0,0,6,6,4,6,0,,554,,MIT
+tty-ideas,guide,2026-12-19,,,0,0,0,0,0,0,0,,351,,MIT
+tty-kovid,guide,2026-12-19,,,0,0,0,0,0,0,0,,366,,MIT
+tty-opentui,guide,,,Test walkthrough,0,0,6,6,0,6,0,,468,,MIT
+tube-archivist,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,0,0,0,0,,393,,none
+tunes,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,3,0,3,2,,457,Replit,CC BY-SA 4.0
+twine,workshop,,,Test walkthrough,0,0,0,12,0,12,11,,398,Cloud9,CC BY-SA 4.0
+twisted-docs-blinky-assembly,guide,,,Test walkthrough,0,0,0,6,0,6,6,,388,,No license in the source repo
+twisted-docs-bom,guide,,,Test walkthrough,0,0,0,6,1,6,5,,388,,No license in the source repo
+twisted-docs-hackatime,guide,,,Test walkthrough,0,0,0,0,0,0,0,,363,,No license in the source repo
+twisted-docs-jlc-ordering,guide,,,Test walkthrough,0,0,0,11,3,11,10,,371,,No license in the source repo
+twisted-docs-nest-guide,guide,,Needs work,Recheck review flag; Test walkthrough,0,0,0,0,0,0,0,,361,,No license in the source repo
+twisted-docs-split-keyboard,guide,,,Test walkthrough,0,0,0,23,1,23,22,,437,,No license in the source repo
+typescript-with-hono,guide,2026-12-19,,,0,0,0,0,0,0,0,,489,,none
+ubuntu-setup-for-ros,guide,,,Test walkthrough,0,0,0,0,0,0,0,,411,,MIT
+uno,guide,2026-12-19,,,0,0,0,2,1,2,2,,340,,CC BY-SA 4.0
+unreal-engine-2d-game,guide,,,Test walkthrough,0,0,15,15,0,15,0,,343,,
+unreal-engine-getting-started,guide,,,Test walkthrough,0,0,39,40,0,40,0,,378,,
+usb-connector-wiring,guide,,,Test walkthrough,0,0,0,1,1,1,1,,350,,No license in the source repo
+usb-hub,batch,,,Test walkthrough,0,0,0,53,52,53,50,,474,,
+usb-led-dongle,guide,,,Test walkthrough,0,0,0,36,36,36,36,,428,,
+verilog-vga-stripes,guide,,,Test walkthrough,0,0,0,0,0,0,0,,511,,
+vigenere-cipher,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,9,0,9,3,,759,Replit,CC BY-SA 4.0
+voxel-animation,jam,,Rewrite,Check presenter resources; Recheck review flag; Test walkthrough,0,0,0,13,3,13,9,,628,Replit,
+vr-worlds,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,3,15,0,15,4,,468,Replit,CC BY-SA 4.0
+waffles-javascript,guide,,,Test walkthrough,0,0,0,0,0,0,0,,488,,
+waypoint-add-teleop-and-autonomy,guide,,,Test walkthrough,0,0,0,0,0,0,0,,518,,MIT
+waypoint-build-movement-nodes,guide,,,Test walkthrough,0,0,0,0,0,0,0,,786,,MIT
+waypoint-designing-your-pcb,guide,,,Test walkthrough,0,0,25,25,0,25,0,,399,,MIT
+waypoint-event-based-keyboard-teleop,guide,,,Test walkthrough,0,0,0,0,0,0,0,,385,,MIT
+waypoint-gyro-bias-calibration,guide,,,Test walkthrough,0,0,0,0,0,0,0,,429,,MIT
+waypoint-import-kicad-libraries,guide,,,Test walkthrough,0,0,4,4,0,4,0,,369,,MIT
+waypoint-polish-ros2-package,guide,,,Test walkthrough,0,0,0,0,0,0,0,,396,,
+waypoint-publish-imu-data,guide,,,Test walkthrough,0,0,0,0,0,0,0,,649,,MIT
+waypoint-ros2-message-types,guide,,,Test walkthrough,0,0,0,0,0,0,0,,429,,MIT
+waypoint-ros2-messages-parameters-launch,guide,,,Test walkthrough,0,0,0,0,0,0,0,,445,,MIT
+waypoint-ros2-robot-bringup,guide,,,Test walkthrough,0,0,0,0,0,0,0,,507,,MIT
+weather-app,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,7,0,7,2,,706,Replit,CC BY-SA 4.0
+weather-grapher,workshop,2026-12-19,Rewrite,Recheck review flag,0,0,0,4,0,4,3,,634,Replit,CC BY-SA 4.0
+web-ai-comic,jam,,,Check presenter resources; Test walkthrough,0,0,0,25,25,25,20,,541,Replit,
+web-ar,jam,2026-12-18,,,0,0,0,8,0,8,1,,437,,
+web-chat,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,1,7,1,7,3,,774,Replit,CC BY-SA 4.0
+web-scraping,workshop,2026-12-19,,,0,0,0,0,0,0,0,,458,,CC BY-SA 4.0
+webcomponents,workshop,,,Test walkthrough,0,0,0,0,0,0,0,,557,,CC BY-SA 4.0
+webos,batch,,,Check presenter resources; Test walkthrough,0,0,0,8,0,8,8,,1230,,
+website-mockup-generator,workshop,,Rewrite,Recheck review flag; Test walkthrough,0,0,0,9,0,9,2,,509,Replit,CC BY-SA 4.0
+whackamole,workshop,,,Test walkthrough,0,0,0,1,0,1,1,,348,Replit,CC BY-SA 4.0
+what-is-a-container,guide,,,Test walkthrough,0,0,0,0,0,0,0,,384,,none
+widget-page-color-picker,guide,,,Test walkthrough,0,0,0,0,0,0,0,,440,,No license in the source repo
+widget-rust-improvement-engine,guide,,,Test walkthrough,0,0,0,0,0,0,0,,367,,No license in the source repo
+wikibot,workshop,,,Test walkthrough,0,0,0,8,0,8,8,,425,Replit,CC BY-SA 4.0
+wizard-orpheus,jam,,,Check presenter resources; Test walkthrough,0,0,0,5,0,5,0,,401,,
+your-first-ship,workshop,,,Test walkthrough,0,0,0,0,0,0,0,,340,,CC BY-SA 4.0
+yubikey-drum-and-bass,guide,,,Test walkthrough,0,0,0,0,0,0,0,,1446,,

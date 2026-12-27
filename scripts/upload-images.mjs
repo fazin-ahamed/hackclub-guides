@@ -12,12 +12,17 @@
 //
 // What it does:
 //   1. Scans src/content/**/*.md(x) for images: ![alt](path), <img src="path">, and `thumbnail:` in frontmatter.
+//      Also the slides, notes, posters and recordings of a workshop in the front matter (slides_pdf:, notes:, poster:,
+//      video:) when they are files, and any Internet Archive copy of a picture, even in a code sample.
 //   2. Local images (relative to the guide file) are uploaded in batches of up to 40 (POST /api/v4/uploads).
 //   3. Pictures dragged into a GitHub issue or pull request (github.com/user-attachments/assets/...,
 //      github.com/<owner>/<repo>/assets/... and user-images.githubusercontent.com links) are always moved,
 //      with or without --remote: the script downloads each one from GitHub and uploads it like a local file.
 //      So a contributor can paste the link GitHub gives them, and after merge it ends up on the CDN.
-//   3b. With --remote, external images (and old cdn.hackclub.com/rescue?url=... links) are copied with
+//      With --remote, pictures on raw.githubusercontent.com go the same way: GitHub is quick to refuse the CDN, not us.
+//   3b. With --remote, the picture of each YouTube video (its poster) is copied too. No link changes for it: the site
+//      looks it up in .cdn-manifest.json, under "youtube:<id>", so readers don't load anything from YouTube before play.
+//   3c. With --remote, external images (and old cdn.hackclub.com/rescue?url=... links) are copied with
 //      POST /api/v4/upload_from_url.
 //   4. Each reference is rewritten to the returned https://cdn.hackclub.com/<id>/<filename> URL.
 //   5. .cdn-manifest.json maps a file's sha256 (or a source URL) to its CDN URL, so nothing is uploaded twice.
@@ -51,6 +56,7 @@ const isRemote = (u) => /^https?:\/\//.test(u);
 // with a redirect to a short-lived signed address, so we download it ourselves instead of asking the CDN to.
 const isAttachment = (u) =>
   /^https:\/\/(github\.com\/(user-attachments\/assets|[\w.-]+\/[\w.-]+\/assets)\/|user-images\.githubusercontent\.com\/)/i.test(u);
+const isRaw = (u) => /^https:\/\/raw\.githubusercontent\.com\//.test(u);
 const EXT_FOR_TYPE = { "image/png": "png", "image/jpeg": "jpg", "image/gif": "gif", "image/webp": "webp", "image/avif": "avif", "image/svg+xml": "svg" };
 
 async function walk(dir) {
@@ -80,15 +86,24 @@ function findImages(text) {
     /!\[[^\]]*\]\(\s*(?:<([^<>\n]+)>|((?:[^()\s<>]|\([^()\s]*\))+))(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)/dg,
     /<img\b[^>]*?\bsrc=["']([^"']+)["']/dgi,                 // <img src="url">
     /^(?:thumbnail|image|img|cover):[ \t]*["']?([^"'\s]+)["']?[ \t]*$/dgm, // frontmatter
+    // Workshop files in the frontmatter: a PDF, picture or recording, but not a link to a deck or a video site.
+    /^[ \t-]*(?:slides_pdf|notes|poster|video):[ \t]*["']?([^"'\s]+\.(?:pdf|png|jpe?g|webp|mp4|webm|mov)|https:\/\/drive\.google\.com\/uc\?[^"'\s]+)["']?[ \t]*$/dgm,
   ];
   const clean = withoutCode(text);
-  for (const re of patterns)
-    for (const m of clean.matchAll(re)) {
+  const add = (from, re) => {
+    for (const m of from.matchAll(re)) {
       const g = m[1] !== undefined ? 1 : 2;
-      refs.push({ url: m[g], start: m.indices[g][0] });
+      if (!refs.some((r) => r.start === m.indices[g][0])) refs.push({ url: m[g], start: m.indices[g][0] });
     }
+  };
+  for (const re of patterns) add(clean, re);
+  // An Internet Archive copy stands in for a file that is gone. It is slow and often down, so it moves wherever it is
+  // written, code samples included: a reader who copies the sample gets a picture that loads.
+  add(text, /(https:\/\/web\.archive\.org\/web\/\d+(?:id_|im_)\/[^\s"'<>`)\\]+\.(?:png|jpe?g|gif|webp|mp4|webm|pdf|txt))/dg);
   return refs;
 }
+
+const YOUTUBE = /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:embed\/|shorts\/|live\/|watch\?(?:[^\s"')]*&)?v=))([\w-]{11})/g;
 
 // The file a local image reference points at. "/x.png" is a file in public/; anything else is relative to the guide.
 function localPath(file, url) {
@@ -156,13 +171,15 @@ const files = await walk(CONTENT_DIR);
 // Collect work
 const local = new Map(); // abs path -> { hash, name, refs: [{file, url}] }
 const remote = new Map(); // url -> refs
-const attached = new Map(); // GitHub attachment url -> refs
+const attached = new Map(); // GitHub attachment (or raw GitHub picture) url -> refs
+const videos = new Set(); // YouTube ids
 for (const file of files) {
   const text = await readFile(file, "utf8");
+  if (REMOTE) for (const m of text.matchAll(YOUTUBE)) videos.add(m[1]);
   for (const ref of findImages(text)) {
     const u = ref.url;
     if (isCdn(u)) continue;
-    if (isAttachment(u)) {
+    if (isAttachment(u) || (REMOTE && isRaw(u))) {
       if (!attached.has(u)) attached.set(u, []);
       attached.get(u).push({ file, ...ref });
     } else if (isRemote(u)) {
@@ -181,6 +198,9 @@ for (const file of files) {
     }
   }
 }
+
+// Posters: no guide has a link to change, so they have no refs. The sharpest size only exists for some videos.
+for (const id of videos) if (!manifest[`youtube:${id}`]) remote.set(`youtube:${id}`, []);
 
 console.log(`${files.length} guide files, ${local.size} local images, ${attached.size} GitHub attachments, ${remote.size} external images to move`);
 
@@ -229,15 +249,18 @@ for (const [u, refs] of attached) {
   }
   if (outOfTime()) { deferred.push(u); continue; }
   let res;
+  // A picture GitHub won't give us is left to the queue below, which knows more places to look.
+  const queueIt = () => remote.set(u, refs);
   try { res = await fetch(u, { redirect: "follow", signal: AbortSignal.timeout(60_000) }); }
-  catch (e) { failures.push(`${u}: download failed (${e.message}), the next run tries again`); continue; }
+  catch (e) { if (isRaw(u)) queueIt(); else failures.push(`${u}: download failed (${e.message}), the next run tries again`); continue; }
+  const type = (res.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
+  if (isRaw(u) && !(res.ok && EXT_FOR_TYPE[type])) { queueIt(); continue; }
   if (res.status === 404 || res.status === 410) {
     manifest[`gone:${u}`] = today();
     gone.push(u);
     console.warn(`  gone on GitHub: ${u}`);
     continue;
   }
-  const type = (res.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
   if (!res.ok || !EXT_FOR_TYPE[type]) {
     // A video or a file that isn't a picture stays where it is; GitHub keeps serving it.
     console.warn(`  left on GitHub (${res.status} ${type || "no type"}): ${u}`);
@@ -326,12 +349,14 @@ const missing = (msg) => /Failed to download: (404|410)/.test(msg);
 const REFUSAL = /Failed to download: [34]\d\d|Could not resolve hostname|no public ip address|certificate verify failed|\d+ redirects|File too large/i;
 const refusal = (msg, host) => msg.match(REFUSAL)?.[0] ?? (msg.includes(`Failed to open TCP connection to ${host}`) ? "no connection" : null);
 // Older CDN answers had no content_type; those count as pictures.
-const isPicture = (up) => !up.content_type || /^(image|video)\//i.test(up.content_type);
+// Drives and raw file hosts call a PDF "octet-stream"; what must not get in is a web page.
+const isPicture = (up) => !up.content_type || /^(image|video)\/|^application\/(pdf|octet-stream)|^text\/plain/i.test(up.content_type);
 
 // When the original is gone, two other copies are often still around: the old rescue address keeps a
 // cached copy of some pictures, and the Internet Archive has many more. Try those before giving up.
 async function fallbacksFor(u) {
   const out = [];
+  if (u.startsWith("youtube:")) return [`https://i.ytimg.com/vi/${u.slice(8)}/hqdefault.jpg`];
   const src = sourceUrl(u);
   if (/^https:\/\/cdn\.hackclub\.com\/rescue/.test(u)) try { out.push(new URL(u).href); } catch { /* not an address */ }
   try {
@@ -359,11 +384,40 @@ function refuse(job, why) {
   console.warn(`  refused by the source (${why}), asked again in ${REFUSED_DAYS} days: ${job.u}`);
 }
 
+/** Where an old rescue link leads, when that is a file on the CDN. */
+async function rescued(u) {
+  if (!/^https:\/\/cdn\.hackclub\.com\/rescue\?/.test(u)) return null;
+  try {
+    const to = (await fetch(u, { method: "HEAD", redirect: "manual", signal: AbortSignal.timeout(20_000) })).headers.get("location");
+    return to && isCdn(to) ? to : null;
+  } catch { return null; }
+}
+
+/** Downloads a picture here and uploads it as a file. Answers its CDN address, or null. */
+async function carry(src) {
+  try {
+    const res = await fetch(src, { headers: { "User-Agent": "Mozilla/5.0 (compatible; image-mover/1.0)" }, signal: AbortSignal.timeout(60_000) });
+    const type = (res.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
+    if (!res.ok || !EXT_FOR_TYPE[type]) return null;
+    const base = decodeURIComponent(new URL(src).pathname.split("/").pop() || "picture").replace(/\.[a-z0-9]+$/i, "");
+    const form = new FormData();
+    form.append("files[]", new Blob([await res.arrayBuffer()]), cleanName(`${base}.${EXT_FOR_TYPE[type]}`));
+    return (await call("POST", "/uploads", form))?.data?.uploads?.[0]?.url ?? null;
+  } catch { return null; }
+}
+
 async function copyOne(job) {
-  job.src ??= sourceUrl(job.u);
+  job.src ??= job.u.startsWith("youtube:") ? `https://i.ytimg.com/vi/${job.u.slice(8)}/maxresdefault.jpg` : sourceUrl(job.u);
   const h = hostOf(job.src), hs = hostState(h);
   hs.busy = true;
   try {
+    // An old rescue link often leads straight to a file that is on the CDN already.
+    const known = job.tries ? null : await rescued(job.u);
+    if (known) {
+      urlFor.set(job.u, known); manifest[job.u] = known;
+      console.log(`  already on the CDN: ${job.u} -> ${known}`);
+      return void (await saveSoon());
+    }
     const res = await call("POST", "/upload_from_url", JSON.stringify({ url: job.src }), { "Content-Type": "application/json" });
     if (!res) return;
     const { status, data } = res;
@@ -402,7 +456,14 @@ async function copyOne(job) {
       deferred.push(job.u);
       console.warn(`  still busy after ${MAX_TRIES} tries, left for the next run: ${job.u}`);
     } else if (refusal(msg, h)) {
-      refuse(job, refusal(msg, h));
+      // Some sites refuse the CDN but not everyone, so try to carry the picture over ourselves.
+      const up = await carry(job.src);
+      if (up) {
+        urlFor.set(job.u, up); manifest[job.u] = up;
+        delete manifest[`refused:${job.u}`];
+        console.log(`  carried ${job.u} -> ${up}`);
+        await saveSoon();
+      } else refuse(job, refusal(msg, h));
     } else {
       failures.push(`${job.u}: ${status} ${msg.trim()}`);
     }
@@ -420,7 +481,7 @@ while (queue.length || running.size) {
   // Start whatever is ready: its own delay is over, its site isn't busy, and the site's gap has passed.
   let startedOne = false;
   for (let i = 0; i < queue.length && running.size < CONCURRENCY; i++) {
-    const job = queue[i], hs = hostState(hostOf(job.src ?? sourceUrl(job.u)));
+    const job = queue[i], hs = hostState(job.src || !job.u.startsWith("youtube:") ? hostOf(job.src ?? sourceUrl(job.u)) : "i.ytimg.com");
     if (job.readyAt > now || hs.busy || hs.nextAt > now) continue;
     queue.splice(i--, 1);
     const p = copyOne(job).finally(() => running.delete(p));
@@ -455,7 +516,7 @@ await writeFile(MANIFEST, JSON.stringify(manifest, null, 2) + "\n");
 const PUBLIC_DIR = path.join(ROOT, "public") + path.sep;
 if (!KEEP_LOCAL)
   for (const abs of local.keys())
-    if (urlFor.has(abs) && !isAttachment(abs) && !abs.startsWith(PUBLIC_DIR)) await unlink(abs).catch(() => {});
+    if (urlFor.has(abs) && !isRemote(abs) && !abs.startsWith(PUBLIC_DIR)) await unlink(abs).catch(() => {});
 
 // A short report for the GitHub Actions run page (and the log).
 const report = [

@@ -9,6 +9,17 @@ import { z } from 'zod';
 
 const ROOT = 'src/content/docs';
 
+// What someone running a guide as a workshop needs. A guide has one set; a workshop in parts has one for each part.
+const address = z.string().regex(/^(https:\/\/|\/[^/])/, 'needs a full https:// address, or a /path to a file in public/');
+const lesson = z.object({
+  slides: z.url().optional(), // the deck people present (Figma, Google Slides, Canva, Pitch...), shown above the guide
+  slides_source: z.url().optional(), // the same deck where it can be copied and edited, when that is another address
+  slides_pdf: address.optional(), // the deck as a PDF, for when the deck's site is slow or blocked
+  notes: address.optional(), // speaker notes, or a sheet to hand out
+  poster: address.optional(), // a poster to hang up before the workshop
+  video: z.url().optional(), // a walkthrough video, shown above the guide
+});
+
 // Fields every page can have. The rules only guides must follow (difficulty, time, topics, a real ysws slug, a url
 // for links) are checked in src/lib/guides.ts, which fails the build with a clear error.
 const fields = z.object({
@@ -36,8 +47,9 @@ const fields = z.object({
   thumbnail: z.string().optional(), // CDN URL (a local ./cover.png only shows after the upload script runs)
   url: z.url().optional(), // for type: link
   license: z.string().optional(), // the original's licence when it isn't this repo's, like "CC BY-SA 4.0"
-  slides: z.url().optional(), // a slide deck, shown above the guide
-  video: z.url().optional(), // a walkthrough video, shown above the guide
+  ...lesson.shape,
+  // For a workshop in parts: the materials of each part. "part: 2" belongs to the heading "## Part 2: ...".
+  parts: z.array(lesson.extend({ part: z.number().int().positive() })).optional(),
   imported: z.boolean().optional(), // made by scripts/import-guides.mjs, which may rewrite it
   // Set to false on guides that are not a build (reference, tips, process, links): hides the "You built it!" card.
   finish: z.boolean().optional(),
@@ -66,6 +78,7 @@ const fields = z.object({
     .optional(),
 });
 
+export type Lesson = z.infer<typeof lesson>;
 export type PageData = z.infer<typeof fields>;
 export type Entry = {
   /** The page's address without slashes at the ends: "guides/blink", "ysws/pixl", "docs/write" or "index". */

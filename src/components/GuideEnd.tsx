@@ -1,54 +1,78 @@
-// What comes around a guide's text: its slides or video above, and below it the credits (who wrote it, who else helped,
+// What comes around a guide's text: its slides and video above (src/components/Presenter.tsx), and below it the credits (who wrote it, who else helped,
 // where it first lived, the program it was made for), a card that asks people to share what they built, like the "We'd
 // love to see what you've made" box on workshops.hackclub.com, and where to go next.
 import Link from 'next/link';
 import { Fragment, type ReactNode } from 'react';
-import { Award, Certificate, Clapperboard, GitBranch, Globe, HandHeart, PartyPopper, Presentation, Users, type KubaiIconData } from 'kubai-icons';
-import { Pencil } from 'kubai-icons/line';
-import type { Entry } from '../lib/content';
-import { embedFor } from '../lib/embeds';
+import { Award, Certificate, GitBranch, Globe, HandHeart, PartyPopper, Presentation, Users, type KubaiIconData } from 'kubai-icons';
+import { ChevronLeft, ChevronRight, Download, ExternalLink, Fullscreen, Image, Notebook, Pencil, X } from 'kubai-icons/line';
+import type { Entry, Lesson as LessonData, PageData } from '../lib/content';
+import { slidesFrame } from '../lib/embeds';
 import { authorsOf, getGuides, getPrograms, whatNext, type GuideCard, type Program } from '../lib/guides';
 import { sized } from '../lib/images';
+import type { Heading } from '../lib/markdown';
 import { editUrl, historyUrl } from '../lib/site';
 import { Icon } from './Icon';
+import { Presenter, type Lesson } from './Presenter';
 
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
 const iconOk = (u?: string) => !!u && /^(https:\/\/|\/[^/])/.test(u);
 const youtubeId = (u?: string) => u?.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|watch\?v=))([\w-]{6,})/)?.[1];
 
-/** Jams came with a recording and slides. Both play here when their site allows it, and are plain links when it doesn't. */
-export async function GuideMedia({ entry: { data: d } }: { entry: Entry }) {
-  if (!d.video && !d.slides) return null;
+const deckSites: Record<string, string> = { 'figma.com': 'Figma', 'docs.google.com': 'Google Slides', 'canva.com': 'Canva', 'pitch.com': 'Pitch' };
+const siteName = (u: string) => deckSites[host(u)] ?? (/sharepoint|onedrive/.test(host(u)) ? 'PowerPoint' : host(u));
+
+async function lessonOf(part: number, title: string, d: LessonData): Promise<Lesson | undefined> {
   const youtube = youtubeId(d.video);
   const file = !youtube && d.video && /\.(mp4|webm|mov)$/i.test(d.video.split('?')[0]) ? d.video : undefined;
-  // Only a slide viewer goes here. A link that would be a download card or a video in the text stays a link: this
-  // block is outside the text, where the players for PDFs, models and videos are not set up.
-  const figure = d.slides ? await embedFor(d.slides) : undefined;
-  const slides = figure?.includes('class="embed embed-slides"') ? figure : undefined;
-  const video = !!(youtube || file);
-  if (!video && !d.slides) return null;
-  return (
-    <section className="guide-media not-content" aria-label="Video and slides">
-      {youtube && (
-        <div className="player">
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${youtube}`} title={`Video: ${d.title}`} loading="lazy"
-            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen
-          />
-        </div>
-      )}
-      {file && <div className="player"><video src={file} controls preload="none" playsInline /></div>}
-      {slides && <div className="slides-embed" dangerouslySetInnerHTML={{ __html: slides }} />}
-      <p className="media-line" data-pagefind-ignore="">
-        <Icon icon={video ? Clapperboard : Presentation} size={22} />
-        <span>
-          {video ? 'Prefer watching? The video walks through the same steps.' : 'This guide was first run as a live workshop.'}
-          {d.slides && <>{' '}<a href={d.slides} rel="noopener">Open the slides<span className="sr-only"> on {host(d.slides)}</span></a></>}
-        </span>
-      </p>
-    </section>
-  );
+  const lesson: Lesson = {
+    part,
+    title,
+    deck: d.slides && (await slidesFrame(d.slides)),
+    pdf: d.slides_pdf,
+    video: youtube ? { frame: `https://www.youtube-nocookie.com/embed/${youtube}?autoplay=1&rel=0` } : file ? { file } : undefined,
+    links: [],
+  };
+  const add = (icon: Lesson['links'][number]['icon'], label: string, href?: string, download = false) => href && lesson.links.push({ icon, label, href, ...(download && { download }) });
+  add('open', `Open in ${d.slides && siteName(d.slides)}`, d.slides);
+  add('copy', 'Edit your own copy', d.slides_source);
+  add('pdf', 'Download as PDF', d.slides_pdf, true);
+  add('notes', 'Speaker notes', d.notes);
+  add('poster', 'Poster to print', d.poster);
+  return lesson.deck || lesson.pdf || lesson.video || lesson.links.length ? lesson : undefined;
 }
+
+/** Workshops came with slides, a PDF of them, notes, a poster or a recording, for each part when they had parts. */
+export async function GuideMedia({ entry, headings }: { entry: Entry; headings: Heading[] }) {
+  const d = entry.data;
+  // A part is named after its own heading: "Part 2: Turn your blueprint into a board" is "Turn your blueprint into a board".
+  const partTitle = (n: number) => headings.map((h) => h.text.match(/^part (\d+)[:.]?\s*(.*)$/i)).find((m) => Number(m?.[1]) === n)?.[2] || `Part ${n}`;
+  const lessons = (await Promise.all([lessonOf(0, d.title, d), ...(d.parts ?? []).map((p) => lessonOf(p.part, partTitle(p.part), p))])).filter((l) => !!l);
+  if (!lessons.length) return null;
+  const playable = lessons.filter((l) => l.deck || l.pdf || l.video);
+  const card = (await getGuides()).find((g) => g.slug === entry.id);
+  const icons = {
+    present: <Icon icon={Fullscreen} size={18} />, close: <Icon icon={X} size={22} />, prev: <Icon icon={ChevronLeft} size={22} />, next: <Icon icon={ChevronRight} size={22} />,
+    open: <Icon icon={ExternalLink} size={18} />, copy: <Icon icon={Pencil} size={18} />, pdf: <Icon icon={Download} size={18} />, notes: <Icon icon={Notebook} size={18} />, poster: <Icon icon={Image} size={18} />,
+  };
+  if (!playable.length)
+    return (
+      <p className="media-line not-content" data-pagefind-ignore="">
+        <Icon icon={Presentation} size={22} />
+        <span>This guide was first run as a live workshop. {lessons[0].links.map((l) => <a key={l.label} href={l.href} rel="noopener">{l.label}</a>)}</span>
+      </p>
+    );
+  return <Presenter lessons={playable} title={d.title} icons={icons} cover={card && <img {...sized(card.cover, 736, '(max-width: 46rem) 100vw, 46rem')} alt="" loading="lazy" />} />;
+}
+
+/** Puts a "Slides for part 2" link under each part's heading, which opens that part in the player above. */
+export const withPartLinks = (html: string, parts: PageData['parts']) =>
+  (parts ?? []).filter((p) => p.slides || p.slides_pdf).reduce(
+    (page, { part }) => page.replace(
+      new RegExp(`<div class="sl-heading-wrapper level-h[12]"><h[12] id="part-${part}[-"][\\s\\S]*?</a></div>`),
+      (heading) => `${heading}<p class="part-slides not-content" data-pagefind-ignore=""><a href="#slides-${part}">Slides for part ${part}</a></p>`,
+    ),
+    html,
+  );
 
 export async function GuideEnd({ entry }: { entry: Entry }) {
   const d = entry.data;

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Article, renderEntry } from '../../../../components/Article';
-import { GuideEnd, GuideMedia } from '../../../../components/GuideEnd';
+import { GuideEnd, GuideMedia, withPartLinks } from '../../../../components/GuideEnd';
 import { JsonLd } from '../../../../components/JsonLd';
 import { GuideHead } from '../../../../components/PageHead';
 import { PageFrame } from '../../../../components/Shell';
@@ -31,8 +31,8 @@ export default async function Guide(props: Props) {
   const real = entry.data.type !== 'link'; // a link to a guide on another site has no credits or next steps here
   return (
     <PageFrame entry={entry} indexed={entry.data.pagefind !== false} toc={entry.data.tableOfContents !== false && <Toc items={toToc(headings)} />} title={<GuideHead entry={entry} />}>
-      {real && <GuideMedia entry={entry} />}
-      <Article id={entry.id} html={html} />
+      {real && <GuideMedia entry={entry} headings={headings} />}
+      <Article id={entry.id} html={withPartLinks(html, entry.data.parts)} />
       {real && <GuideEnd entry={entry} />}
       <JsonLd entry={entry} />
     </PageFrame>
