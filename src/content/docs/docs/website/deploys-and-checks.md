@@ -49,7 +49,9 @@ A picture whose own site won't hand it over (it answers 403, say, or the site is
 
 ## The site address
 
-`src/lib/site.ts` takes the site's address from `SITE_URL`, and falls back to `https://guides.dino.icu`. That address ends up in canonical links, in `og:url` and in the share pictures, so set `SITE_URL` where the site is built if it lives anywhere else. It's also the base for every URL in the API. When the site moves to another address, that line is the one to change.
+`src/lib/site.ts` says the site lives at `https://workshops.hackclub.com`, unless `SITE_URL` names another address. That address ends up in canonical links, in `og:url` and in the share pictures, so set `SITE_URL` where the site is built if it lives anywhere else. It's also the base for every URL in the API. The addresses in the API docs follow it too.
+
+Until workshops.hackclub.com serves this site, `build.yml` sets `SITE_URL` to `https://guides.dino.icu`, because a canonical link to a page that isn't there yet would take the guide out of search results. After the move, take that line out: the copy at guides.dino.icu then tells search engines that the real page is on workshops.
 
 ## What this doesn't cover
 

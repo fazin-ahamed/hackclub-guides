@@ -19,7 +19,7 @@ const single: Record<string, () => object | Promise<object>> = {
     const each = (path: string) => apiTemplateUrl(SITE, `api/v1/${path}.json`);
     return {
       apiVersion: API_VERSION,
-      description: 'Static, read-only catalog API for Hack Club Guides.',
+      description: 'Static, read-only catalog API for Hack Club Workshops.',
       openapi: url('v1/openapi'),
       endpoints: {
         catalog: url('v1/catalog'),

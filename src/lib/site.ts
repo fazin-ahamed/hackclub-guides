@@ -1,10 +1,13 @@
 // The site's name and addresses, in one place.
-export const NAME = 'Hack Club Guides';
-export const DESCRIPTION = 'Every Hack Club guide, workshop, jam and YSWS guide in one place.';
+export const NAME = 'Hack Club Workshops';
+/** The name it had before. Search engines get it too, so someone who types "hack club guides" still lands here. */
+export const OLD_NAME = 'Hack Club Guides';
+export const DESCRIPTION = 'Free Hack Club guides, workshops and jams in one place. Build websites, games, bots, PCBs and CAD models, one step at a time.';
 
-// Canonical links, share pictures, the sitemap and the API's addresses are built from this. The live site is
-// guides.dino.icu; when the guides move to another address, set SITE_URL there or change this line.
-export const SITE = new URL(process.env.SITE_URL ?? 'https://guides.dino.icu');
+// Canonical links, share pictures, the sitemap and the API's addresses are built from this. Until the site answers on
+// workshops.hackclub.com, .github/workflows/build.yml sets SITE_URL to the address it's live at, guides.dino.icu.
+export const HOME = 'https://workshops.hackclub.com';
+export const SITE = new URL(process.env.SITE_URL ?? HOME);
 export const abs = (path: string) => new URL(path, SITE).href;
 
 export const REPO = 'https://github.com/fazin-ahamed/hackclub-guides';

@@ -1,10 +1,10 @@
-# Hack Club Guides
+# Hack Club Workshops
 
 Say you want to make something and you have no idea where to start. Hack Club has hundreds of guides for exactly that, but they used to live on three different sites, plus a pile of GitHub repos. So you'd search one, miss the good one on another, and give up.
 
 This is the fix: one library for every Hack Club guide, workshop, jam and YSWS guide. You can sort it by skill level, topic, language and program, so you can ask for "a beginner Python guide that takes under an hour" and actually get one.
 
-It's live at [guides.dino.icu](https://guides.dino.icu).
+It's live at [guides.dino.icu](https://guides.dino.icu) for now, and it's moving to [workshops.hackclub.com](https://workshops.hackclub.com). It used to be called Hack Club Guides.
 
 ## Where the guides came from
 

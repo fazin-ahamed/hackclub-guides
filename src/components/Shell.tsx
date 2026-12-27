@@ -11,11 +11,11 @@ import { Sidebar } from './Sidebar';
 import { SidebarToggle } from './SidebarToggle';
 import { ThemeMenu } from './ThemeMenu';
 
-/** Hack Club's flag (from github.com/hackclub/assets) and the word "Guides". */
+/** Hack Club's flag (from github.com/hackclub/assets) and the word "Workshops". */
 const Brand = () => (
   <Link href="/" className="site-title brand">
     <img src={flag.src} width={flag.width} height={flag.height} alt="Hack Club" />
-    <span translate="no">Guides</span>
+    <span translate="no">Workshops</span>
   </Link>
 );
 

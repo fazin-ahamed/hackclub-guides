@@ -1,6 +1,6 @@
 // The top of a page.
 // Home: the name and one plain sentence about what's here, with the counts worked into it.
-// A guide: a breadcrumb (Guides / topic / program), the title, one line about it and who wrote it. Then its picture,
+// A guide: a breadcrumb (Workshops / topic / program), the title, one line about it and who wrote it. Then its picture,
 // with the facts that decide whether to start (level, time, languages) resting on its lower edge.
 // A program: its logo on its own colour, what it is, whether it runs, and its site.
 import Link from 'next/link';
@@ -13,7 +13,7 @@ import type { Entry } from '../lib/content';
 import { authorsOf, getGuides, getPrograms } from '../lib/guides';
 import { sized } from '../lib/images';
 import { translationsOf, type Translation } from '../lib/pages';
-import { editUrl, reportUrl } from '../lib/site';
+import { editUrl, NAME, reportUrl } from '../lib/site';
 import { sortTopics, topicLabel } from '../lib/topics';
 import { Avatar } from './Avatar';
 import { Icon } from './Icon';
@@ -27,9 +27,9 @@ export async function HomeHead() {
   const some = topics.slice(0, 3).map((t) => topicLabel(t).toLowerCase()).join(', ');
   return (
     <div className="hero not-content">
-      <h1 id="_top">Hack Club Guides</h1>
+      <h1 id="_top">{NAME}</h1>
       <p className="lede">
-        Build real things, one step at a time. {guides.length} guides{some && ` on ${some}${topics.length > 3 ? ' and more' : ''}`}, written by Hack
+        Build real things, one step at a time. <Link href="/guides/">{guides.length} guides</Link>{some && ` on ${some}${topics.length > 3 ? ' and more' : ''}`}, written by Hack
         Clubbers for Hack Clubbers. Made something worth teaching? <Link href="/docs/write/">Write a guide</Link>.
       </p>
     </div>
@@ -48,7 +48,7 @@ export async function GuideHead({ entry, translation }: { entry: Entry; translat
   const topic = card.sectionTopic;
   const query = `/?topic=${encodeURIComponent(topic)}`;
   const crumbs = [
-    { label: 'Guides', href: '/' },
+    { label: 'Workshops', href: '/' },
     ...(topic ? [{ label: topicLabel(topic), href: `${query}#guides` }] : []),
     ...(topic && card.section ? [{ label: card.section, href: `${query}&section=${encodeURIComponent(card.section)}#guides` }] : []),
     ...(program ? [{ label: program.name, href: `/ysws/${program.slug}/` }] : []),
@@ -164,7 +164,7 @@ export async function ProgramHead({ entry }: { entry: Entry }) {
   return (
     <div className="program-head not-content">
       <nav className="crumbs" aria-label="Breadcrumb">
-        <Link href="/">Guides</Link>
+        <Link href="/">Workshops</Link>
         <span aria-hidden="true">/</span>
         <span>YSWS programs</span>
       </nav>

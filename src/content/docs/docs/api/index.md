@@ -1,5 +1,5 @@
 ---
-title: Guides API
+title: Workshops API
 description: Get every guide, program and topic on this site as JSON, free and with no key. Start here.
 ---
 
@@ -9,12 +9,12 @@ People use it for club dashboards, for Slack or Discord bots that suggest a guid
 
 ## Try it
 
-Open [https://guides.dino.icu/api/v1/stats.json](https://guides.dino.icu/api/v1/stats.json) in your browser. You'll see how many guides, programs and topics the site has. That's the whole idea: the API is plain JSON files at web addresses.
+Open [https://workshops.hackclub.com/api/v1/stats.json](https://workshops.hackclub.com/api/v1/stats.json) in your browser. You'll see how many guides, programs and topics the site has. That's the whole idea: the API is plain JSON files at web addresses.
 
 From code, fetch the address and read the JSON:
 
 ```js
-const res = await fetch('https://guides.dino.icu/api/v1/guides.json');
+const res = await fetch('https://workshops.hackclub.com/api/v1/guides.json');
 const { guides } = await res.json();
 console.log(`There are ${guides.length} guides`);
 ```
@@ -23,13 +23,13 @@ console.log(`There are ${guides.length} guides`);
 import json
 from urllib.request import urlopen
 
-with urlopen("https://guides.dino.icu/api/v1/guides.json") as r:
+with urlopen("https://workshops.hackclub.com/api/v1/guides.json") as r:
     guides = json.load(r)["guides"]
 print(len(guides), "guides")
 ```
 
 ```bash
-curl https://guides.dino.icu/api/v1/stats.json
+curl https://workshops.hackclub.com/api/v1/stats.json
 ```
 
 If those lines don't mean much yet, [Your first request](/docs/api/your-first-request/) goes through it slowly, with no word left unexplained.
