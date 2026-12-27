@@ -27,8 +27,8 @@ function leads(address) {
 
 test('the site is built', () => assert.ok(pages.length > 600, `only ${pages.length} pages in ${APP}`));
 
-test('every redirect leads to a page', () => {
-  const broken = [...moved].filter(([, to]) => !leads(to)).map(([from, to]) => `${from} -> ${to}`);
+test('every redirect to this site leads to a page', () => {
+  const broken = [...moved].filter(([, to]) => to.startsWith('/') && !leads(to)).map(([from, to]) => `${from} -> ${to}`);
   assert.deepEqual(broken, []);
 });
 

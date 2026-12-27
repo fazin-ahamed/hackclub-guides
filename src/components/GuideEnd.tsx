@@ -1,6 +1,7 @@
 // What comes around a guide's text: its slides and video above (src/components/Presenter.tsx), and below it the credits (who wrote it, who else helped,
 // where it first lived, the program it was made for), a card that asks people to share what they built, like the "We'd
 // love to see what you've made" box on workshops.hackclub.com, and where to go next.
+import { existsSync } from 'node:fs';
 import Link from 'next/link';
 import { Fragment, type ReactNode } from 'react';
 import { Award, Certificate, GitBranch, Globe, HandHeart, PartyPopper, Presentation, Users, type KubaiIconData } from 'kubai-icons';
@@ -15,6 +16,13 @@ import { Icon } from './Icon';
 import { Presenter, type Lesson } from './Presenter';
 
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+/** Where the full text of a guide's licence is: Creative Commons, or the copy of the source repo's own licence in public/licenses. */
+function licenseText(license: string, source?: string) {
+  if (license === 'CC BY-SA 4.0') return 'https://creativecommons.org/licenses/by-sa/4.0/';
+  const repo = source?.match(/^https:\/\/github\.com\/[^/]+\/([\w.-]+)/)?.[1];
+  const file = `/licenses/${repo}-${license}.txt`;
+  return repo && existsSync(`public${file}`) ? file : undefined;
+}
 const iconOk = (u?: string) => !!u && /^(https:\/\/|\/[^/])/.test(u);
 const youtubeId = (u?: string) => u?.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|watch\?v=))([\w-]{6,})/)?.[1];
 
@@ -128,7 +136,7 @@ function Credits({ entry, program }: { entry: Entry; program?: Program }) {
               </>
             ) : (
               <>
-                {d.license === 'CC BY-SA 4.0' ? <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> : d.license}
+                {licenseText(d.license, d.source) ? <a href={licenseText(d.license, d.source)}>{d.license}</a> : d.license}
                 {d.source && ', moved here from the original with small changes for this site (layout, links and pictures)'}. This page is shared
                 under the same licence.
               </>

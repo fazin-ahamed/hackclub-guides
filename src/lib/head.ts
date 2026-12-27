@@ -62,7 +62,7 @@ export function structuredData({ id, data: d }: Entry): object[] {
       ...(d.difficulty ? { educationalLevel: d.difficulty } : {}),
       ...(minutes < 9999 ? { timeRequired: `PT${h ? `${h}H` : ''}${m ? `${m}M` : ''}` } : {}),
       ...(d.last_checked ? { dateModified: d.last_checked.toISOString().slice(0, 10) } : {}),
-      ...(d.license ? { license: d.license } : {}),
+      ...(d.license && d.license !== 'none' ? { license: d.license } : {}),
       author: authorsOf(d).map(({ name, github }) => ({ '@type': 'Person', name, ...(github ? { url: `https://github.com/${github}` } : {}) })),
       isPartOf: site,
       about: ['Hack Club', ...d.topics],
