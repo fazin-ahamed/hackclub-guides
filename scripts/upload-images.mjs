@@ -267,7 +267,10 @@ for (const [u, refs] of attached) {
     continue;
   }
   const buf = Buffer.from(await res.arrayBuffer());
-  const id = u.split(/[?#]/)[0].split("/").filter(Boolean).pop().replace(/\.[a-z0-9]+$/i, "");
+  // The CDN turns "image%201" back into "image 1" in its answer, so send a plain name it gives back unchanged.
+  let id = u.split(/[?#]/)[0].split("/").filter(Boolean).pop().replace(/\.[a-z0-9]+$/i, "");
+  try { id = decodeURIComponent(id); } catch { /* a literal % in the name: use it as written */ }
+  id = id.replace(/[^\w.-]+/g, "-");
   const hash = createHash("sha256").update(buf).digest("hex");
   local.set(u, { hash, src: u, buf, name: `${id}.${EXT_FOR_TYPE[type]}`, size: buf.length, refs });
   console.log(`  downloaded ${u} (${type}, ${buf.length} B)`);

@@ -29,7 +29,7 @@ const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/
 const moved = [...Object.entries(redirects), ...oldAddresses().map((r) => [r.source, r.destination])];
 let made = 0;
 for (const [source, destination] of moved) {
-  const to = /[/.][^/]*\.[a-z]+$|\/$/.test(destination) ? destination : `${destination}/`;
+  const to = /[/.][^/]*\.[a-z]+$|\/$|#|^https:/.test(destination) ? destination : `${destination}/`;
   const file = path.join(out, source, 'index.html');
   if (existsSync(file)) continue; // a page of its own wins
   await mkdir(path.dirname(file), { recursive: true });

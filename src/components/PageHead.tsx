@@ -12,10 +12,12 @@ import flag from '../assets/flag-standalone.svg';
 import type { Entry } from '../lib/content';
 import { authorsOf, getGuides, getPrograms } from '../lib/guides';
 import { sized } from '../lib/images';
+import { translationsOf, type Translation } from '../lib/pages';
 import { editUrl, reportUrl } from '../lib/site';
 import { sortTopics, topicLabel } from '../lib/topics';
 import { Avatar } from './Avatar';
 import { Icon } from './Icon';
+import { Languages } from './Languages';
 
 const picture = (u?: string) => (u && /^(https:\/\/|\/[^/])/.test(u) ? u : undefined);
 
@@ -34,8 +36,11 @@ export async function HomeHead() {
   );
 }
 
-export async function GuideHead({ entry }: { entry: Entry }) {
+/** `translation` puts the guide's title, summary, translators and edit link in another language; the facts stay. */
+export async function GuideHead({ entry, translation }: { entry: Entry; translation?: Translation }) {
   const d = entry.data;
+  const words = translation?.data ?? d;
+  const translations = translationsOf(entry);
   // The guide as the library and sidebar see it: its topic, its section there and its languages, spelled the same way
   // the filters spell them (so "JS" and "JavaScript" show once, as JavaScript).
   const card = (await getGuides()).find((g) => g.slug === entry.id)!;
@@ -48,7 +53,7 @@ export async function GuideHead({ entry }: { entry: Entry }) {
     ...(topic && card.section ? [{ label: card.section, href: `${query}&section=${encodeURIComponent(card.section)}#guides` }] : []),
     ...(program ? [{ label: program.name, href: `/ysws/${program.slug}/` }] : []),
   ];
-  const authors = authorsOf(d);
+  const authors = authorsOf(translation?.data.authors.length ? { authors: translation.data.authors } : d);
   // Some guides' summary only repeats the title ("Making 3D Worlds in HTML" twice); a phone hides that line.
   const plain = (s?: string) => (s ?? '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const level = d.difficulty ? ['beginner', 'intermediate', 'advanced'].indexOf(d.difficulty) : -1;
@@ -76,8 +81,8 @@ export async function GuideHead({ entry }: { entry: Entry }) {
           ))}
         </ol>
       </nav>
-      <h1 id="_top">{d.title}</h1>
-      {d.description && <p className={`lede${plain(d.description) === plain(d.title) ? ' same' : ''}`}>{d.description}</p>}
+      <h1 id="_top" lang={translation?.data.lang}>{words.title}</h1>
+      {words.description && <p className={`lede${plain(words.description) === plain(words.title) ? ' same' : ''}`} lang={translation?.data.lang}>{words.description}</p>}
       <div className="byline guide-by" data-pagefind-ignore="">
         <span className="faces">
           {authors.map((a) => {
@@ -98,11 +103,17 @@ export async function GuideHead({ entry }: { entry: Entry }) {
             ))}
           </li>
         </ul>
-        <a className="edit" href={editUrl(entry.filePath)} title="Fix or update this guide on GitHub. See /docs/write/update/ for the format.">
+        <a className="edit" href={editUrl((translation ?? entry).filePath)} title="Fix or update this guide on GitHub. See /docs/write/update/ for the format.">
           <Icon icon={Pencil} size={16} />Edit
         </a>
         <a className="edit report" href={report}><Icon icon={MessageCircleQuestion} size={16} />Report a problem</a>
       </div>
+      {translations.length > 0 && (
+        <Languages
+          here={translation?.href ?? `/${entry.id}/`}
+          items={[{ href: `/${entry.id}/`, lang: 'en' }, ...translations.map((t) => ({ href: t.href, lang: t.data.lang }))]}
+        />
+      )}
       <div className={`banner${card.thumbnail ? '' : ' drawn'}`}>
         {/* The biggest picture on the page and the first one seen, so it loads before the others. */}
         {/* The picture of the card you clicked flies here (src/components/library/GuideLibrary.tsx has the same name). */}

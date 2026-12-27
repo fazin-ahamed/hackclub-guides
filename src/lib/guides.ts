@@ -54,7 +54,7 @@ export async function getPrograms(): Promise<Program[]> {
 }
 
 // Everyone who wrote a guide: authors, or the older single author line.
-export function authorsOf(d: Entry['data']) {
+export function authorsOf(d: Pick<Entry['data'], 'author' | 'authors'>) {
   if (d.authors?.length) return d.authors;
   return [{ name: d.author ?? 'Hack Club', github: !d.author || d.author === 'Hack Club' ? 'hackclub' : undefined }];
 }
