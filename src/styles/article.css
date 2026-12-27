@@ -74,6 +74,7 @@ section.next .plate { width: 1.1rem; height: 1.1rem; border-radius: 0.25rem; pad
 .page-body .sl-markdown-content > table tr:last-child > * { border-bottom: 0; }
 .page-body .sl-markdown-content > table td, .page-body .sl-markdown-content > table th { min-width: 6rem; }
 .page-body .sl-markdown-content > table code { white-space: normal; overflow-wrap: anywhere; }
+.page-body .sl-markdown-content > table td:first-child code { overflow-wrap: break-word; } /* a name in the first column stays whole */
 @media (max-width: 40rem) { .page-body .sl-markdown-content > table { font-size: 0.875rem; } }
 /* Write a guide pages: room between the sidebar and the text, so tables and steps don't touch it */
 .write-page { padding-inline-start: 2.5rem; }
