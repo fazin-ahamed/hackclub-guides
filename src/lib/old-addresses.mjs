@@ -34,7 +34,6 @@ const MOVED = {
   '/privacy': '/privacy-and-terms/',
   '/conduct/english': '/conduct/',
   '/leader-newsletters/archived-newsletters': '/leader-newsletters/',
-  '/guides': '/#guides',
   '/banner': 'https://github.com/hackclub/banner',
 };
 

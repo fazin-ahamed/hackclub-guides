@@ -2,14 +2,15 @@
 //   - a share picture, so a link pasted into Slack, Discord, WhatsApp or a social site shows the page's title on a
 //     card (src/app/og)
 //   - structured data (JSON-LD), which search engines use to understand what a page is: a guide is a piece of learning
-//     material with a level and a time, the home page is a site you can search
+//     material with a level and a time, the home page is a site you can search and a few answered questions
 //   - links to the same page as Markdown and, for a guide, as JSON
 import type { Metadata } from 'next';
-import type { Entry } from './content';
+import { lastUpdated, type Entry } from './content';
 import { authorsOf, toMinutes } from './guides';
 import { ogSlug } from './og-slug';
 import { translationsOf } from './pages';
-import { abs, NAME } from './site';
+import type { Question } from './questions';
+import { abs, NAME, OLD_NAME } from './site';
 
 const pageUrl = (id: string) => abs(id === 'index' ? '/' : `/${id}/`);
 
@@ -17,7 +18,7 @@ export function metadataFor({ id, data: d }: Entry): Metadata {
   const url = pageUrl(id);
   const slug = id.replace(/^guides\//, '');
   const keywords =
-    id === 'index' ? ['Hack Club', 'hackclub', 'Hack Club guides', 'YSWS', 'You Ship We Ship', 'workshops', 'jams', 'coding guides for teens']
+    id === 'index' ? ['Hack Club', 'hackclub', 'Hack Club Workshops', 'Hack Club guides', 'YSWS', 'You Ship We Ship', 'workshops', 'jams', 'coding guides for teens']
     : id.startsWith('ysws/') ? ['Hack Club', 'YSWS', 'You Ship We Ship', d.title]
     : id.startsWith('guides/') ? ['Hack Club', ...(d.ysws ? [d.ysws] : []), ...d.topics, ...d.languages, ...d.tags]
     : undefined;
@@ -29,7 +30,7 @@ export function metadataFor({ id, data: d }: Entry): Metadata {
     keywords,
     alternates: {
       canonical: url,
-      ...(translations.length ? { languages: { en: url, ...Object.fromEntries(translations.map((t) => [t.data.lang, abs(t.href)])) } } : {}),
+      ...(translations.length ? { languages: { en: url, 'x-default': url, ...Object.fromEntries(translations.map((t) => [t.data.lang, abs(t.href)])) } } : {}),
       types: { 'text/markdown': abs(`/${id}.md`), ...(id.startsWith('guides/') && d.type !== 'link' ? { 'application/json': abs(`/api/v1/guides/${slug}.json`) } : {}) },
     },
     openGraph: { title: d.title, description: d.description, type: id === 'index' ? 'website' : 'article', url, locale: 'en', siteName: NAME, images },
@@ -37,9 +38,10 @@ export function metadataFor({ id, data: d }: Entry): Metadata {
   };
 }
 
-export function structuredData({ id, data: d }: Entry): object[] {
+export function structuredData({ id, data: d, filePath }: Entry): object[] {
   const url = pageUrl(id);
-  const site = { '@type': 'WebSite', name: NAME, url: abs('/') };
+  const publisher = { '@type': 'Organization', name: 'Hack Club', url: 'https://hackclub.com/', logo: 'https://assets.hackclub.com/flag-standalone.png', sameAs: ['https://github.com/hackclub', 'https://en.wikipedia.org/wiki/Hack_Club'] };
+  const site = { '@type': 'WebSite', name: NAME, alternateName: OLD_NAME, url: abs('/'), publisher };
   if (id === 'index')
     return [{
       '@context': 'https://schema.org', ...site, description: d.description, about: 'Hack Club', inLanguage: 'en',
@@ -54,6 +56,7 @@ export function structuredData({ id, data: d }: Entry): object[] {
   const minutes = toMinutes(d.time);
   const [h, m] = [Math.floor(minutes / 60), minutes % 60];
   const topic = d.topics[0];
+  const changed = d.last_checked ?? lastUpdated(filePath);
   return [
     {
       '@context': 'https://schema.org', '@type': 'LearningResource', name: d.title, headline: d.title, description: d.description, url,
@@ -61,10 +64,11 @@ export function structuredData({ id, data: d }: Entry): object[] {
       keywords: [...d.topics, ...d.languages, ...d.tags].join(', '),
       ...(d.difficulty ? { educationalLevel: d.difficulty } : {}),
       ...(minutes < 9999 ? { timeRequired: `PT${h ? `${h}H` : ''}${m ? `${m}M` : ''}` } : {}),
-      ...(d.last_checked ? { dateModified: d.last_checked.toISOString().slice(0, 10) } : {}),
+      ...(changed ? { dateModified: changed.toISOString().slice(0, 10) } : {}),
       ...(d.license && d.license !== 'none' ? { license: d.license } : {}),
       author: authorsOf(d).map(({ name, github }) => ({ '@type': 'Person', name, ...(github ? { url: `https://github.com/${github}` } : {}) })),
       isPartOf: site,
+      publisher,
       about: ['Hack Club', ...d.topics],
     },
     {
@@ -77,3 +81,12 @@ export function structuredData({ id, data: d }: Entry): object[] {
     },
   ];
 }
+
+/** The questions at the end of the home page (src/lib/questions.ts), as structured data. */
+export const questionData = (questions: Question[]) => ({
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: questions.map(({ q, a, link }) => ({
+    '@type': 'Question', name: q,
+    acceptedAnswer: { '@type': 'Answer', text: link ? `${a} ${link.label}: ${abs(link.href)}` : a },
+  })),
+});

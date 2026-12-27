@@ -6,6 +6,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { z } from 'zod';
+import { HOME, SITE } from './site';
 
 const ROOT = 'src/content/docs';
 
@@ -112,7 +113,11 @@ export function readFolder<T extends z.ZodType>(root: string, schema: T) {
   if (problems.length) throw new Error(`Some pages need fixing:\n  ${problems.join('\n  ')}`);
   return entries;
 }
-const read = (): Entry[] => readFolder(ROOT, fields);
+// The API docs give addresses on workshops.hackclub.com. On a copy of the site that lives somewhere else (SITE_URL), they give
+// that copy's own, so an example you paste works.
+const ours = /(?<=https:\/\/|`)workshops\.hackclub\.com(?=\/(?:api|guides|ysws|programs|covers|\?)|['"`])/g;
+const read = (): Entry[] =>
+  readFolder(ROOT, fields).map((e) => (e.id.startsWith('docs/api') && SITE.origin !== HOME ? { ...e, body: e.body.replace(ours, SITE.host) } : e));
 
 let all: Entry[] | undefined;
 let byId: Map<string, Entry> | undefined;

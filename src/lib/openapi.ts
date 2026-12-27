@@ -35,7 +35,7 @@ export function openApiDocument(site?: URL) {
   return {
     openapi: '3.1.0',
     info: {
-      title: 'Hack Club Guides API',
+      title: 'Hack Club Workshops API',
       version: API_VERSION,
       description:
         'A public, read-only JSON API for guides, YSWS programs, topics and site statistics. Responses are generated at deploy time and are available without authentication.',

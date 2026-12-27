@@ -106,7 +106,7 @@ export async function ogImage({ id, title: t, topic, label, thumbnail }: { id: s
 </svg>`;
   const pill = await text(`<span foreground="#ffffff" letter_spacing="2048">${esc(label.toUpperCase())}</span>`, 'Phantom Sans 0.8 Bold 22', BOLD, 600);
   const head = await title(t);
-  const site = await text('<span foreground="#ffffff">Hack Club Guides</span>', 'Phantom Sans 0.8 Medium 28', MEDIUM, 500);
+  const site = await text('<span foreground="#ffffff">Hack Club Workshops</span>', 'Phantom Sans 0.8 Medium 28', MEDIUM, 500);
   const flag = await sharp(await readFile(FLAG)).resize({ height: 52 }).png().toBuffer({ resolveWithObject: true });
 
   const x = PAD;
