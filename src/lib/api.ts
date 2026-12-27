@@ -2,8 +2,9 @@ import { getCollection, type Entry } from './content';
 import { redirectedGuides } from './redirects.mjs';
 import { authorsOf, coverOf, toMinutes, toProgram } from './guides';
 import { blurbFor, sortTopics } from './topics';
+import { translationsOf } from './pages';
 
-export const API_VERSION = '1.0.0';
+export const API_VERSION = '1.1.0';
 
 type SiteUrl = URL | undefined;
 type Doc = Entry;
@@ -34,7 +35,17 @@ export type ApiTopic = {
   guideSlugs: string[];
 };
 
-export type ApiGuide = {
+/** What someone needs to run a guide as a workshop. */
+export type ApiMaterials = {
+  slides: string | null;
+  slidesSource: string | null;
+  slidesPdf: string | null;
+  notes: string | null;
+  poster: string | null;
+  video: string | null;
+};
+
+export type ApiGuide = ApiMaterials & {
   slug: string;
   title: string;
   description: string;
@@ -58,8 +69,8 @@ export type ApiGuide = {
   outdated: boolean;
   thumbnail: string | null;
   cover: string;
-  slides: string | null;
-  video: string | null;
+  parts: ({ part: number } & ApiMaterials)[];
+  translations: { locale: string; url: string }[];
   buildNext: string[];
   finish: boolean;
 };
@@ -125,6 +136,17 @@ export function apiJson(data: unknown, init: ResponseInit = {}) {
   return new Response(JSON.stringify(data, null, 2), { ...init, headers });
 }
 
+function materials(data: Partial<Pick<Doc['data'], 'slides' | 'slides_source' | 'slides_pdf' | 'notes' | 'poster' | 'video'>>, site: SiteUrl): ApiMaterials {
+  return {
+    slides: data.slides ?? null,
+    slidesSource: data.slides_source ?? null,
+    slidesPdf: publicAsset(site, data.slides_pdf),
+    notes: publicAsset(site, data.notes),
+    poster: publicAsset(site, data.poster),
+    video: data.video ?? null,
+  };
+}
+
 function guideApiRecord(
   entry: Doc,
   site: SiteUrl,
@@ -176,8 +198,9 @@ function guideApiRecord(
     outdated: checked ? checkedAt - checked.getTime() > YEAR : false,
     thumbnail,
     cover,
-    slides: data.slides ?? null,
-    video: data.video ?? null,
+    ...materials(data, site),
+    parts: (data.parts ?? []).map((part) => ({ part: part.part, ...materials(part, site) })),
+    translations: translationsOf(entry).map(({ locale }) => ({ locale, url: apiUrl(site, `${slug}/${locale}/`) })),
     buildNext: (data.build_next ?? []).map((name) => `guides/${name}`),
     finish: data.finish ?? (data.type !== 'link'),
   };

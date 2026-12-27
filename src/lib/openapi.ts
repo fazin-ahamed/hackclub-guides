@@ -19,6 +19,17 @@ const listParameters = (name: string) => [
   },
 ];
 
+/** The six addresses of ApiMaterials, except the slides, which say more. */
+const materials = Object.fromEntries(
+  Object.entries({
+    slidesSource: 'The same slides where they can be copied and edited.',
+    slidesPdf: 'The slides as a PDF.',
+    notes: 'Speaker notes or a sheet to hand out.',
+    poster: 'A poster to hang up before the workshop.',
+    video: 'A walkthrough video.',
+  }).map(([name, description]) => [name, { type: ['string', 'null'], format: 'uri-reference', description }]),
+);
+
 export function openApiDocument(site?: URL) {
   const server = site ? new URL('.', site).href : '/';
   return {
@@ -242,7 +253,7 @@ export function openApiDocument(site?: URL) {
             'slug', 'title', 'description', 'type', 'url', 'external', 'authors', 'credits',
             'topics', 'languages', 'tags', 'difficulty', 'time', 'minutes', 'ysws', 'program',
             'source', 'license', 'lastChecked', 'unverified', 'outdated', 'thumbnail', 'cover',
-            'slides', 'video', 'buildNext', 'finish',
+            'slides', 'slidesSource', 'slidesPdf', 'notes', 'poster', 'video', 'parts', 'translations', 'buildNext', 'finish',
           ],
           properties: {
             slug: { type: 'string', example: 'guides/weather-grapher' },
@@ -269,7 +280,9 @@ export function openApiDocument(site?: URL) {
             thumbnail: { type: ['string', 'null'], format: 'uri-reference' },
             cover: { type: 'string', format: 'uri-reference' },
             slides: { type: ['string', 'null'], format: 'uri', description: 'A slide deck link. Google Slides, Figma, Canva, Pitch, Slides.com, OneDrive embed links and PowerPoint files at a web address play in the page; other links show as an "Open the slides" link.' },
-            video: { type: ['string', 'null'], format: 'uri' },
+            ...materials,
+            parts: { type: 'array', description: 'For a workshop in parts: the materials of each part.', items: { type: 'object', required: ['part', 'slides', ...Object.keys(materials)], properties: { part: { type: 'integer', minimum: 1 }, slides: { type: ['string', 'null'], format: 'uri' }, ...materials } } },
+            translations: { type: 'array', description: 'The same guide in other languages.', items: { type: 'object', required: ['locale', 'url'], properties: { locale: { type: 'string', example: 'pt-br' }, url: { type: 'string', format: 'uri-reference' } } } },
             buildNext: { type: 'array', items: { type: 'string' }, description: 'Guide IDs to build next.' },
             finish: { type: 'boolean', description: 'Whether the page presents a finished-build prompt.' },
           },
