@@ -3,14 +3,14 @@ title: Filtering and sorting recipes
 description: Short, copy-ready JavaScript and Python snippets for the questions people ask the guides API most, from "beginner guides under an hour" to a CSV for a spreadsheet.
 ---
 
-You have 167 guides in a list and you need ten of them for Saturday's workshop. Which ones? The API can't filter for you, since it only serves files, so you download the list once and ask your own questions of it. This page is a pile of those questions, each with a snippet you can paste.
+You have 166 guides in a list and you need ten of them for Saturday's workshop. Which ones? The API can't filter for you, since it only serves files, so you download the list once and ask your own questions of it. This page is a pile of those questions, each with a snippet you can paste.
 
 Every recipe starts from the same place, a `guides` list. Load it once at the top, then use whichever recipe you like. The numbers in the comments are from the day we wrote this, and yours will be a bit different.
 
 ## Load the list
 
 ```js
-const res = await fetch('https://guides.dino.icu/api/v1/guides.json');
+const res = await fetch('https://workshops.hackclub.com/api/v1/guides.json');
 const { guides } = await res.json();
 ```
 
@@ -18,7 +18,7 @@ const { guides } = await res.json();
 import json
 from urllib.request import urlopen
 
-with urlopen("https://guides.dino.icu/api/v1/guides.json") as response:
+with urlopen("https://workshops.hackclub.com/api/v1/guides.json") as response:
     guides = json.load(response)["guides"]
 ```
 
@@ -33,7 +33,7 @@ One thing to know before you start. Some fields can be `null`, and a comparison 
 ```js
 const quick = guides.filter(
   (g) => g.difficulty === 'beginner' && g.minutes !== null && g.minutes <= 60,
-); // 93 guides
+); // 92 guides
 ```
 
 ```python
@@ -64,7 +64,7 @@ Topic names are case sensitive here, so `Hardware`, not `hardware`. For a topic'
 Some guides list `JS` and `JavaScript` side by side, and a few spell it only one way. Compare in lower case and you won't miss any.
 
 ```js
-const js = guides.filter((g) => g.languages.some((l) => l.toLowerCase() === 'javascript')); // 55
+const js = guides.filter((g) => g.languages.some((l) => l.toLowerCase() === 'javascript')); // 54
 ```
 
 ```python
@@ -76,7 +76,7 @@ js = [g for g in guides if any(l.lower() == "javascript" for l in g["languages"]
 `program` is `null` for guides that aren't part of one, so look inside it carefully.
 
 ```js
-const live = guides.filter((g) => g.program?.status === 'running'); // 21
+const live = guides.filter((g) => g.program?.status === 'running'); // 20
 ```
 
 ```python
@@ -233,7 +233,7 @@ How long would it take to work through all of them? Add up `minutes`, and skip t
 const hours =
   guides
     .filter((g) => g.topics.includes('Games') && g.difficulty === 'beginner' && g.minutes !== null)
-    .reduce((sum, g) => sum + g.minutes, 0) / 60; // 22.6
+    .reduce((sum, g) => sum + g.minutes, 0) / 60; // 21.6
 ```
 
 ```python
@@ -265,7 +265,7 @@ pick = random.choice(pool)
 ### Guides nobody has checked
 
 ```js
-const unchecked = guides.filter((g) => g.unverified); // 133
+const unchecked = guides.filter((g) => g.unverified); // 132
 const stale = guides.filter((g) => g.outdated); // 0
 ```
 

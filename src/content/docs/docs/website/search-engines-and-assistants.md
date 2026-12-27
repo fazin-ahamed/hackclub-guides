@@ -11,16 +11,19 @@ Every page already has a title, a description, a canonical link and a share pict
 
 - A **guide** is marked as learning material, with its level, how long it takes, who wrote it, its topics and languages, its licence and the date someone last checked it.
 - Each guide also has a breadcrumb: the site, then its main topic, then the guide.
-- The **home page** says it's a site you can search, and tells search engines how a search link is built (`/?q=...`).
+- The **home page** says it's a site you can search, and tells search engines how a search link is built (`/?q=...`). It also gives the site's older name, Hack Club Guides, so people who search for that still find it.
+- The **questions** at the end of the home page are marked as questions and answers. Google stopped showing those under a result, but other search engines and assistants can still read them. They live in `src/lib/questions.ts`.
 - A **program page** says it's a collection of guides about that program.
 
 A page also gets a `keywords` meta tag that includes "Hack Club", so people who spell it `hackclub` still land here. Most search engines ignore that tag, but it costs nothing.
+
+`/guides/` lists every guide on one page. The home page fetches most of its cards only when you filter, which a search engine won't do, so that plain list is how it reaches them all.
 
 `src/app/sitemap.ts` makes the sitemap at build time, and `/robots.txt` points to it. Link guides, the ones that only open another site, don't get structured data, since the page isn't the content.
 
 ## For programs and assistants
 
-- `/llms.txt` is a short map of the site: what it is, the topics, every program and every guide with its description.
+- `/llms.txt` is a short map of the site: what it is, the questions from the home page with their answers, the topics, every program and every guide with its description.
 - `/llms-full.txt` is all the docs in one file, so a program can read how the site and the API work in one request.
 - Every guide, program and docs page has a Markdown copy at its own address plus `.md`, like `/guides/dodge.md`. It leaves out the menus and the page around it, which is what most tools want.
 - A page links to its Markdown copy in the head with `rel="alternate"`, and a guide also links to its JSON from the [API](/docs/api/).

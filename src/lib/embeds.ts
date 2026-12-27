@@ -53,6 +53,7 @@
 import { readFileSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
+import { abs } from './site';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const unesc = (s: string) =>
@@ -429,7 +430,7 @@ export async function embedFor(raw: string): Promise<string | undefined> {
   // The embed has the file's own address, on embed.figma.com (https://developers.figma.com/docs/embeds/).
   const fig = host === 'figma.com' && u.pathname.match(/^\/(deck|slides|proto|file|design)\/(\w+)/);
   if (fig) {
-    const q = new URLSearchParams({ 'embed-host': 'hackclub-guides' });
+    const q = new URLSearchParams({ 'embed-host': 'hackclub-workshops' });
     for (const k of ['node-id', 'page-id', 'starting-point-node-id', 'scaling', 'content-scaling']) if (u.searchParams.has(k)) q.set(k, u.searchParams.get(k)!);
     // An editing address of a deck shows Figma's editor; /deck/ shows the slides.
     const kind = { slides: 'deck', file: 'design' }[fig[1]] ?? fig[1];
@@ -501,13 +502,12 @@ export async function embedFor(raw: string): Promise<string | undefined> {
   // PowerPoint opens in Office's viewer. A file in public/ is fetched from the live site, so it only shows once the
   // site is deployed (and Office reads files up to 10 MB), and the download stays under it either way.
   if (/\.(pptx?|ppsx?)$/.test(lower)) {
-    const SITE = (process.env.SITE_URL ?? 'https://guides.dino.icu').replace(/\/$/, '');
     const bytes = local ? await size() : undefined;
     const viewable = local ? !(process.env.NODE_ENV === 'development') && (bytes ?? 0) < 10 * 1024 * 1024 : true;
     if (viewable)
       return figure(
         'slides',
-        iframe(`https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(local ? SITE + u.pathname : u.href)}`, 'Slides'),
+        iframe(`https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(local ? abs(u.pathname) : u.href)}`, 'Slides'),
         link('Download the slides'),
       );
   }

@@ -32,13 +32,13 @@ Add a script at the bottom of the file. It downloads the index once, when the pa
 
 ```html title="search.html"
 <script type="module">
-  const res = await fetch('https://guides.dino.icu/api/v1/search-index.json');
+  const res = await fetch('https://workshops.hackclub.com/api/v1/search-index.json');
   const { guides } = await res.json();
   document.querySelector('#count').textContent = `${guides.length} guides loaded`;
 </script>
 ```
 
-Reload the page. You should see "167 guides loaded", or whatever the number is today.
+Reload the page. You should see "166 guides loaded", or whatever the number is today.
 
 If you see nothing, open the browser console. Open the page through a local server, like `python -m http.server`, because most browsers won't let a page opened straight from disk `fetch` a file. A red message about CORS usually means the page fetches from an old address; the [tips page](/docs/api/tips/#from-a-web-page) has what to check.
 
@@ -48,7 +48,7 @@ Now the part that does the searching. Replace the script with this one:
 
 ```html title="search.html"
 <script type="module">
-  const res = await fetch('https://guides.dino.icu/api/v1/search-index.json');
+  const res = await fetch('https://workshops.hackclub.com/api/v1/search-index.json');
   const { guides } = await res.json();
 
   // One lower-case string per guide, so each search is a quick text match.

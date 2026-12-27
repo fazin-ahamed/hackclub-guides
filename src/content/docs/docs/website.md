@@ -1,6 +1,6 @@
 ---
 title: Website guide
-description: How to run the Hack Club Guides site on your computer, where each part lives, and how to send a code or data change.
+description: How to run the Hack Club Workshops site on your computer, where each part lives, and how to send a code or data change.
 ---
 
 You found something odd on the site. A filter shows nothing, a program says it's running when it ended last month, or you'd like the sidebar to behave differently. Can you fix it yourself? Yes, and there's less to set up than you'd think. The site is a Next.js app, and every page of it is made ahead of time. The guide library and the JSON feeds are made while the site builds, so there's no server or database to run.

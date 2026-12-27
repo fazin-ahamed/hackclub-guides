@@ -32,8 +32,8 @@ const moved = {
   '/guides/stern-docs-navidrome': '/guides/navidrome',
   '/guides/stern-docs-pi-hole': '/guides/pi-hole',
   '/guides/stern-docs-tubearchivist': '/guides/tube-archivist',
-  '/guides/sprig-getting-started-workshop': '/guides/sprig-getting-started',
-  '/guides/macondo-docs-en-minecraft-modding': '/guides/minecraft-modding',
+  '/guides/sprig-getting-started-workshop': '/guides/sprig-first-game',
+  '/guides/macondo-docs-en-minecraft-modding': '/guides/hackcraft-first-mod',
   '/guides/jolts-guides-devboard-02-usb-c': '/guides/custom-devboard',
   '/guides/jolts-guides-devboard-03-crystal': '/guides/custom-devboard',
   '/guides/jolts-guides-devboard-09-fabrication': '/guides/custom-devboard',
@@ -126,6 +126,26 @@ const moved = {
   '/guides/fallen-cad-tips': '/guides/fallen-cad-design-the-case',
   '/guides/twisted-docs-nest-guide': '/guides/nest',
   '/guides/squeak-onshape-mouse': '/guides/squeak',
+  '/guides/control-an-led': '/guides/intro-to-raspi',
+  '/guides/kahoot': '/guides/kuizzy',
+  '/guides/selenium': '/guides/selenium-cookie-clicker',
+  '/guides/hcload': '/guides/cli-app-with-nodejs',
+  '/guides/slash-z-guide-2-scheduled-meetings': '/guides/guide-meetings-readme',
+  '/guides/minecraft-modding': '/guides/hackcraft-first-mod',
+  '/guides/personal-website-2': '/guides/personal-website',
+  '/guides/guide-events-readme': '/guides/guide-venue',
+  '/guides/your-first-ship': '/guides/share-your-project',
+  '/guides/preface': '/guides/learning-resources',
+  '/guides/jukebox': '/ysws/highway/',
+  '/guides/keyboard': '/guides/mechanical-keyboard',
+  '/guides/the-checklist-for-making-mass-produced-pcbs': '/guides/hardware-codex-ordering',
+  '/guides/braize-browser-buddy': '/guides/braize-browser-extension',
+  '/guides/folktale-coding-in-python-basics': '/guides/making-a-text-adventure-game',
+  '/guides/twisted-docs-split-keyboard': '/guides/split-keyboard',
+  '/guides/twisted-docs-bom': '/guides/make-a-bom',
+  '/guides/fabricate-blare-firmware': '/guides/stardance-blare-alarm-clock',
+  '/guides/sprig-getting-started': '/guides/sprig-first-game',
+  '/guides/stasis-design-tips': '/guides/hardware-codex-design-tips',
 };
 
 // Guides taken off the site in the quality review of December 2026, by where each address goes now.
@@ -192,7 +212,7 @@ const REVIEWED = {
     collaborative-sketch color-scheme-generator colorful-grammar contact-form-serverless custom-snowglobe dashboard
     dawgshop design-a-playful-interface dockerfile-react-express express-backend full-stack-todo-app
     full-stack-todo-app/pt-br functional-programming-1 functional-programming-2 functional-programming-3
-    getting-started-with-react interactive-christmas-tree json-db kahoot local-first-collaborative-app login-auth
+    getting-started-with-react interactive-christmas-tree json-db local-first-collaborative-app login-auth
     login-auth/pt-br make-a-web-app-load-faster make-your-own-music-visualizer nextjs-dashboard online-store oscillart
     p5js-snowman painting-app password-generator personal-website-2 pixel-art-pad polygon-3d-website pomodoro-app
     populous-cities popup-chrome-extension preface pycuriosity react-calendar react-christmas-clicker react-hooks
@@ -241,8 +261,6 @@ const REVIEWED = {
     blinky-board-easyeda blinky-board-kicad custom-devboard hardware-codex-symbol-design`,
   '/guides/macondo-docs-en-usb-hub-index': `
     easyeda-tutorial usb-hub`,
-  '/guides/make-a-bom': `
-    twisted-docs-bom`,
   '/guides/minecraft-shaders-5-shadows': `
     minecraft-shaders-6-fog`,
   '/guides/nest-systemd': `
@@ -261,10 +279,8 @@ const REVIEWED = {
   '/guides/sound-galaxy': `
     muse muse/es-xl splatter-paint splatter-paint/es-xl splatter-paint/pt-br`,
   '/guides/sprig-first-game': `
-    sprig-maze-game-characters-enemies-maps sprig-maze-game-mechanics sprig-sokoban-tutorial`,
-  '/guides/sprig-getting-started': `
     running-a-sprig-workshop running-a-sprig-workshop/es-xl running-a-sprig-workshop/pt-br sprig
-    sprig-how-to-grow-a-sprig`,
+    sprig-how-to-grow-a-sprig sprig-maze-game-characters-enemies-maps sprig-maze-game-mechanics sprig-sokoban-tutorial`,
   '/guides/stardance-github-repository': `
     club-git-meeting embassy-git-and-github guide-to-web-dev-04-git-and-github making-your-first-commit
     set-up-git-and-push-your-first-project`,
@@ -298,7 +314,7 @@ const REVIEWED = {
     fallen-firmware-match-the-pins-to-your-schematic fallen-firmware-set-up-the-arduino-ide
     fallen-firmware-set-up-the-pet`,
   '/ysws/highway/': `
-    double-row-keyboards easyeda-2-kicad-guide jukebox keyboard the-anicept-vex-my-adventures-with-a-corexy-3d-printer`,
+    double-row-keyboards easyeda-2-kicad-guide keyboard the-anicept-vex-my-adventures-with-a-corexy-3d-printer`,
   '/ysws/macondo/': `
     get-your-own-domain software-setup`,
   '/ysws/pixl/': `

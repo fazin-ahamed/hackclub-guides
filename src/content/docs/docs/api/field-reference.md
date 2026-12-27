@@ -5,7 +5,7 @@ description: Every field of a guide, program and topic in one table each, with i
 
 You're writing the code that reads a guide, and you keep asking the same two things. Can this field be `null`? And what does it hold when a guide leaves it out? This page is a lookup table for exactly that. For the same fields with longer explanations and an example record, read [What a guide looks like](/docs/api/guides/).
 
-The "Missing today" numbers are counts out of the 167 guides (or 68 programs) that the API had on 27 December 2026. They'll drift. They're here so you can see which fields are rare, and which are the rule.
+The "Missing today" numbers are counts out of the 166 guides (or 68 programs) that the API had on 27 December 2026. They'll drift. They're here so you can see which fields are rare, and which are the rule.
 
 ## Guide fields
 
@@ -16,12 +16,12 @@ The "Missing today" numbers are counts out of the 167 guides (or 68 programs) th
 | `description` | string | `""` | `description` | none |
 | `type` | string | `"guide"` | `type` | none |
 | `url` | string | never empty | built from the slug | none |
-| `external` | string or null | `null` | `url`, for link guides only | 167, so all of them |
+| `external` | string or null | `null` | `url`, for link guides only | 166, so all of them |
 | `authors` | array | holds Hack Club | `authors`, or `author` | none (54 credit only Hack Club) |
-| `credits` | array | `[]` | `credits` | 147 |
+| `credits` | array | `[]` | `credits` | 146 |
 | `topics` | string array | `[]` | `topics` | none |
 | `languages` | string array | `[]` | `languages` | 40 |
-| `tags` | string array | `[]` | `tags` | 154 |
+| `tags` | string array | `[]` | `tags` | 153 |
 | `difficulty` | string or null | `null` | `difficulty` | none |
 | `time` | string or null | `null` | `time` | none |
 | `minutes` | number or null | `null` | worked out from `time` | none |
@@ -29,20 +29,20 @@ The "Missing today" numbers are counts out of the 167 guides (or 68 programs) th
 | `program` | object or null | `null` | looked up from `ysws` | 92 |
 | `source` | string or null | `null` | `source` | 1 |
 | `license` | string or null | `null` | `license` | 44 |
-| `lastChecked` | string or null | `null` | `last_checked` | 133 |
-| `unverified` | boolean | `true` when `lastChecked` is `null` | worked out | 133 are `true` |
+| `lastChecked` | string or null | `null` | `last_checked` | 132 |
+| `unverified` | boolean | `true` when `lastChecked` is `null` | worked out | 132 are `true` |
 | `outdated` | boolean | `false` | worked out from `lastChecked` | none are `true` |
-| `thumbnail` | string or null | `null` | `thumbnail` | 126 |
+| `thumbnail` | string or null | `null` | `thumbnail` | 125 |
 | `cover` | string | never empty | `thumbnail`, or a drawn picture | none |
-| `slides` | string or null | `null` | `slides` | 165 |
-| `slidesSource` | string or null | `null` | `slides_source` | 165 |
-| `slidesPdf` | string or null | `null` | `slides_pdf` | 166 |
-| `notes` | string or null | `null` | `notes` | 167 |
-| `poster` | string or null | `null` | `poster` | 167 |
-| `video` | string or null | `null` | `video` | 167 |
-| `parts` | array | `[]` | `parts` | 167 |
-| `translations` | array | `[]` | the files in `src/content/translations/` | 155 |
-| `buildNext` | string array | `[]` | `build_next`, with `guides/` added | 161 |
+| `slides` | string or null | `null` | `slides` | 164 |
+| `slidesSource` | string or null | `null` | `slides_source` | 164 |
+| `slidesPdf` | string or null | `null` | `slides_pdf` | 165 |
+| `notes` | string or null | `null` | `notes` | 166 |
+| `poster` | string or null | `null` | `poster` | 166 |
+| `video` | string or null | `null` | `video` | 166 |
+| `parts` | array | `[]` | `parts` | 166 |
+| `translations` | array | `[]` | the files in `src/content/translations/` | 154 |
+| `buildNext` | string array | `[]` | `build_next`, with `guides/` added | 160 |
 | `finish` | boolean | `true`, or `false` for a link guide | `finish` | 81 are `false` |
 
 A few things in that table need a second look.

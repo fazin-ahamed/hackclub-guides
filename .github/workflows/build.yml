@@ -8,6 +8,10 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # The live site is still at guides.dino.icu, so its canonical links, sitemap and API name that address. Once
+    # workshops.hackclub.com serves this site, take SITE_URL out, and search engines are pointed there.
+    env:
+      SITE_URL: https://guides.dino.icu
     steps:
       - uses: actions/checkout@v4
         with:

@@ -4,7 +4,7 @@
 export const docsNav: { label: string; items: { label: string; href: string }[] }[] = [
   {
     label: 'Start',
-    items: [{ label: 'Guides docs', href: '/docs/' }],
+    items: [{ label: 'Workshops docs', href: '/docs/' }],
   },
   {
     label: 'Write a guide',
@@ -38,7 +38,7 @@ export const docsNav: { label: string; items: { label: string; href: string }[] 
     ],
   },
   {
-    label: 'Guides API',
+    label: 'Workshops API',
     items: [
       { label: 'Start here', href: '/docs/api/' },
       { label: 'Your first request', href: '/docs/api/your-first-request/' },

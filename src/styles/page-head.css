@@ -20,7 +20,7 @@
 .hero .lede { max-width: 40rem; margin: 0.9rem 0 0; font-size: 1.2rem; line-height: 1.5; color: var(--g-soft); }
 .hero .lede a { color: var(--g-red-text); font-weight: 600; text-underline-offset: 0.2em; }
 
-/* Guide: a breadcrumb trail (Guides / topic / program), the title, one line, one row of facts, then the picture */
+/* Guide: a breadcrumb trail (Workshops / topic / program), the title, one line, one row of facts, then the picture */
 .guide-head { padding-top: 0.25rem; }
 :where(.hero, .guide-head, .program-head) .crumbs { display: flex; gap: 0.5rem; font-size: 0.9rem; font-weight: 600; color: var(--g-muted); }
 :where(.hero, .guide-head, .program-head) .crumbs a { color: var(--g-muted); text-decoration: none; }

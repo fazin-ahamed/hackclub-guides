@@ -31,10 +31,10 @@ Here's a real one, from [`/api/v1/programs/tty.json`](/api/v1/programs/tty.json)
   "name": "TTY",
   "description": "Ship terminal apps and earn prizes in Hack Club's terminal app program.",
   "status": "running",
-  "url": "https://guides.dino.icu/ysws/tty/",
+  "url": "https://workshops.hackclub.com/ysws/tty/",
   "site": "https://tty.hackclub.com",
-  "icon": "https://guides.dino.icu/programs/tty/icon.png",
-  "logo": "https://guides.dino.icu/programs/tty/logo.webp",
+  "icon": "https://workshops.hackclub.com/programs/tty/icon.png",
+  "logo": "https://workshops.hackclub.com/programs/tty/logo.webp",
   "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
   "color": "#ec3750",
   "submit": null,
@@ -58,14 +58,14 @@ Programs come back with the running ones first, then the others by name. A progr
 
 ## Topics
 
-Every topic in `topics.json` and `topics/{slug}.json` has `slug`, `name`, `description`, `url`, `guideCount` and `guideSlugs`. The `url` is the home page with that topic picked, such as `https://guides.dino.icu/?topic=Hardware`. Here's one:
+Every topic in `topics.json` and `topics/{slug}.json` has `slug`, `name`, `description`, `url`, `guideCount` and `guideSlugs`. The `url` is the home page with that topic picked, such as `https://workshops.hackclub.com/?topic=Hardware`. Here's one:
 
 ```json
 {
   "slug": "cad",
   "name": "CAD",
   "description": "Design parts and cases, then print or cut them.",
-  "url": "https://guides.dino.icu/?topic=CAD",
+  "url": "https://workshops.hackclub.com/?topic=CAD",
   "guideCount": 25,
   "guideSlugs": ["guides/3d-armory", "guides/bakebuild", "..."]
 }
@@ -84,7 +84,7 @@ A topic is every topic any guide uses, so a topic with only one or two guides st
   "slug": "guides/playground-godot-pet",
   "title": "Build a Desktop Pet in Godot",
   "description": "Make a little pet that lives on your desktop: a Godot game with no window frame and no background that walks around your screen and can be dragged.",
-  "url": "https://guides.dino.icu/guides/playground-godot-pet/",
+  "url": "https://workshops.hackclub.com/guides/playground-godot-pet/",
   "external": null,
   "topics": ["Games"],
   "languages": ["Godot"],

@@ -64,6 +64,29 @@ test('every link to a section leads to a heading', () => {
   assert.deepEqual(broken, []);
 });
 
+test('the site calls itself Workshops, and people who search for Hack Club Guides find it', () => {
+  const home = readFileSync(path.join(APP, 'index.html'), 'utf8');
+  assert.match(home, /<title>Hack Club Workshops/);
+  assert.match(home, /"alternateName":"Hack Club Guides"/);
+  const old = pages.filter((f) => /<title>[^<]*Hack Club Guides|<meta property="og:site_name" content="Hack Club Guides/.test(readFileSync(path.join(APP, f), 'utf8')));
+  assert.deepEqual(old, []);
+});
+
+test('canonical links, the sitemap and the API docs name one address', () => {
+  const { origin } = new URL(process.env.SITE_URL ?? 'https://workshops.hackclub.com');
+  assert.ok(readFileSync(path.join(APP, 'guides/dodge.html'), 'utf8').includes(`<link rel="canonical" href="${origin}/guides/dodge/"/>`));
+  const sitemap = [...readFileSync(path.join(APP, 'sitemap.xml.body'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.deepEqual(sitemap.filter((a) => !a.startsWith(`${origin}/`)), []);
+  const docs = files.filter((f) => /^md\/docs\/api.*\.body$/.test(f)).map((f) => readFileSync(path.join(APP, f), 'utf8')).join('\n');
+  assert.deepEqual([...docs.matchAll(/https?:\/\/[^/'"`\s]+(?=\/api\/v1)/g)].map((m) => m[0]).filter((a) => a !== origin), []);
+});
+
+test('/guides/ links to every guide', () => {
+  const list = readFileSync(path.join(APP, 'guides.html'), 'utf8');
+  const { guides } = JSON.parse(readFileSync(path.join(APP, 'api/v1/guides.json.body'), 'utf8'));
+  assert.deepEqual(guides.filter((g) => g.type !== 'link' && !list.includes(`href="/${g.slug}/"`)).map((g) => g.slug), []);
+});
+
 test('the pages kept from the old sites are built', () => {
   const count = (start) => pages.filter((f) => f.startsWith(start)).length;
   const translations = readdirSync('src/content/translations').filter((f) => f.endsWith('.md')).map((f) => f.replace(/^(.*)\.([^.]+)\.md$/, 'guides/$1/$2.html'));

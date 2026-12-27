@@ -20,7 +20,7 @@ An API like this one is a set of web addresses. Each one returns a file of data 
 Paste this into your browser's address bar:
 
 ```txt
-https://guides.dino.icu/api/v1/stats.json
+https://workshops.hackclub.com/api/v1/stats.json
 ```
 
 You should see a block of text that starts with `{` and has words and numbers in it. Some browsers show it as a tree you can fold open, and some show it as plain text. Either is fine. That's your first request, and the browser made it for you.
@@ -29,13 +29,13 @@ You should see a block of text that starts with `{` and has words and numbers in
 
 The text is JSON, which is a way of writing down data so every language can read it. It has only a few parts.
 
-Curly braces `{ }` hold things that have names, like `"guideCount": 573`. The name is on the left, in quotes, and the value is on the right. Square brackets `[ ]` hold a list. Text goes in double quotes, numbers don't, and `null` means "there's nothing here". Here's the start of what you opened a moment ago:
+Curly braces `{ }` hold things that have names, like `"guideCount": 553`. The name is on the left, in quotes, and the value is on the right. Square brackets `[ ]` hold a list. Text goes in double quotes, numbers don't, and `null` means "there's nothing here". Here's the start of what you opened a moment ago:
 
 ```json
 {
   "apiVersion": "1.1.0",
   "generatedAt": "2026-12-20T19:24:00.174Z",
-  "guideCount": 573,
+  "guideCount": 553,
   "programCount": 68,
   "topicCount": 11,
   "byDifficulty": { "beginner": 390, "intermediate": 146, "advanced": 37 }
@@ -49,13 +49,13 @@ Your numbers will be different, since guides get added. `generatedAt` is when th
 If you have a terminal, `curl` makes the same request. It prints the response and nothing else:
 
 ```sh
-curl https://guides.dino.icu/api/v1/stats.json
+curl https://workshops.hackclub.com/api/v1/stats.json
 ```
 
 You should see the same JSON, probably all squashed onto a few lines. To make it easier to read, pass it through Python's formatter:
 
 ```sh
-curl -s https://guides.dino.icu/api/v1/stats.json | python -m json.tool
+curl -s https://workshops.hackclub.com/api/v1/stats.json | python -m json.tool
 ```
 
 `-s` hides curl's progress bar. On some computers the command is `python3`, not `python`.
@@ -65,12 +65,12 @@ curl -s https://guides.dino.icu/api/v1/stats.json | python -m json.tool
 Make a file called `first.mjs` and put this in it:
 
 ```js title="first.mjs"
-const res = await fetch('https://guides.dino.icu/api/v1/stats.json');
+const res = await fetch('https://workshops.hackclub.com/api/v1/stats.json');
 const stats = await res.json();
 console.log(`${stats.guideCount} guides, ${stats.programCount} programs, ${stats.topicCount} topics`);
 ```
 
-Run it with `node first.mjs`. You should see a line like `167 guides, 68 programs, 11 topics`.
+Run it with `node first.mjs`. You should see a line like `166 guides, 68 programs, 11 topics`.
 
 Two steps happen there. `fetch` makes the request and gives you a response. `res.json()` reads the body of that response and turns the text into an object, so `stats.guideCount` is a number you can use. The `.mjs` ending matters, because it lets the file use `await` at the top.
 
@@ -82,7 +82,7 @@ The same thing, with nothing to install. Make `first.py`:
 import json
 from urllib.request import urlopen
 
-with urlopen("https://guides.dino.icu/api/v1/stats.json") as response:
+with urlopen("https://workshops.hackclub.com/api/v1/stats.json") as response:
     stats = json.load(response)
 
 print(stats["guideCount"], "guides,", stats["programCount"], "programs,", stats["topicCount"], "topics")
@@ -95,7 +95,7 @@ Run it with `python first.py`. It prints the same line as the JavaScript one. In
 So far you've asked for counts. Now ask for a guide. Every guide has an address that ends in its name, and the name is the file name of the guide without the `.md`:
 
 ```js title="one.mjs"
-const res = await fetch('https://guides.dino.icu/api/v1/guides/atari-breakout.json');
+const res = await fetch('https://workshops.hackclub.com/api/v1/guides/atari-breakout.json');
 const guide = await res.json();
 console.log(guide.title);
 console.log(guide.difficulty, guide.time);
@@ -107,7 +107,7 @@ Run it with `node one.mjs`. You should see:
 ```txt
 Atari Breakout
 beginner 45 minutes
-https://guides.dino.icu/guides/atari-breakout/
+https://workshops.hackclub.com/guides/atari-breakout/
 ```
 
 That's a whole guide record, with its authors, topics, languages and more. [What a guide looks like](/docs/api/guides/) lists all of it. To find out what other names exist, ask for [`guides.json`](/api/v1/guides.json), which has every guide in one list, and read the `slug` of the ones you want. A slug looks like `guides/atari-breakout`, and the address uses what comes after the slash.
@@ -119,7 +119,7 @@ Ask for a guide that doesn't exist. Change the name to `javascript-snak` and run
 Why? Because the site answered with its "Page not found" page, which is HTML, and `res.json()` tried to read HTML as JSON. The server told you something was wrong, in the status code. The code didn't look. Check `res.ok` first:
 
 ```js title="careful.mjs"
-const res = await fetch('https://guides.dino.icu/api/v1/guides/javascript-snak.json');
+const res = await fetch('https://workshops.hackclub.com/api/v1/guides/javascript-snak.json');
 if (!res.ok) {
   console.log(`No such guide (${res.status}). Check the slug.`);
 } else {

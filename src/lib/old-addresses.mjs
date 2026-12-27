@@ -14,18 +14,26 @@ const OURS = new Set(['', 'guides', 'ysws', 'docs', 'api', 'covers', 'og', 'md',
 const MOVED = {
   '/choose_your_pi': '/guides/intro-to-raspi/',
   '/colorful_grammar': '/guides/colorful-grammar/',
+  '/control_an_led': '/guides/intro-to-raspi/',
   '/draw_dino': '/guides/draw-a-dino/',
   '/git_and_github': '/guides/guide-to-web-dev-04-git-and-github/',
   '/github_pages': '/guides/guide-to-web-dev-05-deploying-a-site/',
+  '/hcload': '/guides/cli-app-with-nodejs/',
   '/hosting': '/guides/guide-to-web-dev-05-deploying-a-site/',
+  '/kahoot': '/guides/kuizzy/',
   '/leadership_team_br': '/guides/leadership-team/pt-br/',
   '/make_a_sprig_game': '/guides/sprig-first-game/',
   '/maze': '/guides/pico-8-maze/',
+  '/minecraft_modding': '/guides/hackcraft-first-mod/',
   '/particle_physics': '/guides/particle-physics/',
+  '/personal_website_2': '/guides/personal-website/',
   '/portfolio': '/guides/personal-website/',
+  '/preface': '/guides/learning-resources/',
+  '/selenium': '/guides/selenium-cookie-clicker/',
   '/set_up_raspi': '/guides/intro-to-raspi/',
   '/speak_colors': '/guides/speak-colors/',
   '/splatter_paint': '/guides/splatter-paint/',
+  '/your_first_ship': '/guides/share-your-project/',
   '/jam/animated-3d-model': '/guides/3d-models-with-zdog/',
   '/jam/onboard-grant': '/ysws/onboard/',
   '/jam/sound-galaxy': '/guides/sound-galaxy/',
@@ -34,7 +42,6 @@ const MOVED = {
   '/privacy': '/privacy-and-terms/',
   '/conduct/english': '/conduct/',
   '/leader-newsletters/archived-newsletters': '/leader-newsletters/',
-  '/guides': '/#guides',
   '/banner': 'https://github.com/hackclub/banner',
 };
 
@@ -96,8 +103,8 @@ const REVIEWED = {
     /collaborative_sketch /color_scheme_generator /contact_form_serverless /dashboard /dawgshop /full_stack_todo_app
     /full_stack_todo_app/pt-br /functional_programming_1 /functional_programming_2 /functional_programming_3
     /getting_started_with_react /jam/3d-website /jam/building-social-media-apps /jam/colorful-grammar
-    /jam/custom-snowglobe /jam/online-store /jam/speak-colors /jam/voxel-animation /jam/web-ar /json_db /kahoot
-    /login_auth /login_auth/pt-br /nextjs_dashboard /painting_app /password_generator /personal_website_2 /pixel_art_pad
+    /jam/custom-snowglobe /jam/online-store /jam/speak-colors /jam/voxel-animation /jam/web-ar /json_db /login_auth
+    /login_auth/pt-br /nextjs_dashboard /painting_app /password_generator /personal_website_2 /pixel_art_pad
     /pomodoro_app /populous_cities /popup_chrome_extension /preface /pycuriosity /react_calendar /react_hooks
     /reverse_workshop_generative_art /reverse_workshop_generative_art/es-xl /rick_roll /simple_clock /speak_colors/pt-br
     /speech_recognition /spinning_wheel /stopwatch /stopwatch/pt-br /stressed_ball /stressed_ball/es-xl /vr_worlds
@@ -120,7 +127,7 @@ const REVIEWED = {
     /rust_text_game /rust_text_game/pt-br`,
   '/guides/sound-galaxy': `
     /jam/splatter-paint /muse /muse/es-xl /splatter_paint/es-xl /splatter_paint/pt-br`,
-  '/guides/sprig-getting-started': `
+  '/guides/sprig-first-game/': `
     /batch/sprig /batch/sprig/part-1 /batch/sprig/part-2 /batch/sprig/part-3 /batch/sprig/part-4 /sprig /sprig/es-xl
     /sprig/pt-br`,
   '/guides/synth': `
