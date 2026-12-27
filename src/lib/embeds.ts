@@ -50,6 +50,7 @@
 // address from the captured id only, and returns figure(kind, iframe(address, title), link('Open on ...')).
 // To add a file type: add a line to FILE_KINDS, or to MODEL if media.ts can draw it.
 
+import { readFileSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -142,6 +143,15 @@ const figure = (kind: string, inner: string, caption: string) =>
 
 const iframe = (src: string, title: string) =>
   `<iframe src="${esc(src)}" title="${esc(title)}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+
+/** A YouTube video's picture: our own copy on the CDN (scripts/upload-images.mjs makes them), or YouTube's until there is one. */
+let posters: Record<string, string> | undefined;
+function posterOf(id: string) {
+  if (!posters) {
+    try { posters = JSON.parse(readFileSync('.cdn-manifest.json', 'utf8')) as Record<string, string>; } catch { posters = {}; } // a server that only makes previews has no such file
+  }
+  return posters[`youtube:${id}`] ?? `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+}
 
 // A play button that swaps itself for the player, so a guide with videos doesn't load YouTube until asked.
 const facade = (embed: string, label: string, thumb?: string) =>
@@ -298,6 +308,13 @@ const fileLink = (href: string, name: string, kind: string, bytes?: number, note
 // The same file's raw address is what a viewer or a download needs.
 const GITHUB_BLOB = /^\/([\w.-]+)\/([\w.-]+)\/blob\/([\w.-]+)\/([\w./%-]+)$/;
 
+/** The address that shows a slide deck in a frame, or nothing when its site doesn't allow that. */
+export async function slidesFrame(url: string) {
+  const html = await embedFor(url);
+  const src = html?.startsWith('<figure class="embed embed-slides"') && html.match(/<iframe src="([^"]*)"/)?.[1];
+  return src ? unesc(src) : undefined;
+}
+
 export async function embedFor(raw: string): Promise<string | undefined> {
   let u: URL;
   try {
@@ -334,7 +351,7 @@ export async function embedFor(raw: string): Promise<string | undefined> {
   if (yt && /^[\w-]{11}$/.test(yt)) {
     const start = seconds(u.searchParams.get('t') ?? u.searchParams.get('start'));
     const src = `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0${start ? `&start=${start}` : ''}`;
-    return figure('video', facade(src, 'Play the video', `https://i.ytimg.com/vi/${yt}/hqdefault.jpg`), link('Watch on YouTube'));
+    return figure('video', facade(src, 'Play the video', posterOf(yt)), link('Watch on YouTube'));
   }
   // Vimeo
   const vm = host === 'vimeo.com' && u.pathname.match(/^\/(\d+)/);
@@ -408,13 +425,16 @@ export async function embedFor(raw: string): Promise<string | undefined> {
       iframe(`https://docs.google.com/spreadsheets/d/e/${gsheet[1]}/pubhtml?widget=true&headers=false`, 'Google Sheet'),
       link('Open the sheet'),
     );
-  // Figma: prototypes and design files open in Figma's own embed, so the reader never leaves the guide.
-  if (host === 'figma.com' && /^\/(proto|file|design)\//.test(u.pathname))
-    return figure(
-      'slides',
-      iframe(`https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(u.href)}`, 'Figma slides'),
-      link('Open in Figma'),
-    );
+  // Figma: slide decks, prototypes and design files open in Figma's own embed, so the reader never leaves the guide.
+  // The embed has the file's own address, on embed.figma.com (https://developers.figma.com/docs/embeds/).
+  const fig = host === 'figma.com' && u.pathname.match(/^\/(deck|slides|proto|file|design)\/(\w+)/);
+  if (fig) {
+    const q = new URLSearchParams({ 'embed-host': 'hackclub-guides' });
+    for (const k of ['node-id', 'page-id', 'starting-point-node-id', 'scaling', 'content-scaling']) if (u.searchParams.has(k)) q.set(k, u.searchParams.get(k)!);
+    // An editing address of a deck shows Figma's editor; /deck/ shows the slides.
+    const kind = { slides: 'deck', file: 'design' }[fig[1]] ?? fig[1];
+    return figure('slides', iframe(`https://embed.figma.com/${kind}/${fig[2]}?${q}`, 'Figma slides'), link('Open in Figma'));
+  }
   // Canva: a share link ("Share", then "View-only link") plays in Canva's own embed.
   const canva = host === 'canva.com' && u.pathname.match(/^\/design\/([\w-]+)\/([\w-]+)\/(?:view|watch)/);
   if (canva)

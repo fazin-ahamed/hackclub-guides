@@ -8,6 +8,7 @@ import type { Metadata } from 'next';
 import type { Entry } from './content';
 import { authorsOf, toMinutes } from './guides';
 import { ogSlug } from './og-slug';
+import { translationsOf } from './pages';
 import { abs, NAME } from './site';
 
 const pageUrl = (id: string) => abs(id === 'index' ? '/' : `/${id}/`);
@@ -20,6 +21,7 @@ export function metadataFor({ id, data: d }: Entry): Metadata {
     : id.startsWith('ysws/') ? ['Hack Club', 'YSWS', 'You Ship We Ship', d.title]
     : id.startsWith('guides/') ? ['Hack Club', ...(d.ysws ? [d.ysws] : []), ...d.topics, ...d.languages, ...d.tags]
     : undefined;
+  const translations = id.startsWith('guides/') ? translationsOf(id) : [];
   const images = [{ url: abs(`/og/${ogSlug(id)}.jpg`), width: 1200, height: 630, type: 'image/jpeg', alt: `${d.title}, on ${NAME}` }];
   return {
     title: d.title,
@@ -27,6 +29,7 @@ export function metadataFor({ id, data: d }: Entry): Metadata {
     keywords,
     alternates: {
       canonical: url,
+      ...(translations.length ? { languages: { en: url, ...Object.fromEntries(translations.map((t) => [t.data.lang, abs(t.href)])) } } : {}),
       types: { 'text/markdown': abs(`/${id}.md`), ...(id.startsWith('guides/') && d.type !== 'link' ? { 'application/json': abs(`/api/v1/guides/${slug}.json`) } : {}) },
     },
     openGraph: { title: d.title, description: d.description, type: id === 'index' ? 'website' : 'article', url, locale: 'en', siteName: NAME, images },
@@ -59,7 +62,7 @@ export function structuredData({ id, data: d }: Entry): object[] {
       ...(d.difficulty ? { educationalLevel: d.difficulty } : {}),
       ...(minutes < 9999 ? { timeRequired: `PT${h ? `${h}H` : ''}${m ? `${m}M` : ''}` } : {}),
       ...(d.last_checked ? { dateModified: d.last_checked.toISOString().slice(0, 10) } : {}),
-      ...(d.license ? { license: d.license } : {}),
+      ...(d.license && d.license !== 'none' ? { license: d.license } : {}),
       author: authorsOf(d).map(({ name, github }) => ({ '@type': 'Person', name, ...(github ? { url: `https://github.com/${github}` } : {}) })),
       isPartOf: site,
       about: ['Hack Club', ...d.topics],

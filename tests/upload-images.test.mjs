@@ -26,6 +26,8 @@ async function site(host, file, res) {
   if (/login/.test(file)) return send(200, '<!doctype html><html><svg></svg></html>', 'text/html');
   if (/members/.test(file)) return send(403, 'no', 'text/plain');
   if (/drawing/.test(file)) return send(200, '<?xml version="1.0"?>\n<svg xmlns="http://www.w3.org/2000/svg"></svg>', 'text/plain');
+  if (/maxresdefault/.test(file)) return send(404, 'no', 'text/plain');
+  if (/\.pdf$/.test(file)) return send(200, Buffer.from('%PDF-1.7'), 'application/octet-stream');
   if (/same/.test(file)) return send(200, png('the same picture'));
   await wait(20);
   send(200, png(host + file));
@@ -76,7 +78,7 @@ before(async () => {
   mkdirSync(guides, { recursive: true });
   const many = Array.from({ length: 50 }, (_, i) => `![${i}](https://many.example/${i}/image.png)`).join('\n');
   writeFileSync(path.join(guides, 'step.png'), png('local'));
-  writeFileSync(path.join(guides, 'a.md'), `---\ntitle: A\n---\n![local](./step.png)\n${many}
+  writeFileSync(path.join(guides, 'a.md'), `---\ntitle: A\nslides_pdf: https://files.example/deck.pdf\n---\nhttps://youtu.be/abcdefghijk\n![local](./step.png)\n${many}
 ![one](https://x.example/same-1.png) ![two](https://y.example/same-2.png)
 ![s1](https://slow.example/1.png) ![s2](https://slow.example/2.png) ![s3](https://slow.example/3.png)
 ${Array.from({ length: 12 }, (_, i) => `![b${i}](https://busy.example/${i}.png)`).join(' ')}
@@ -133,6 +135,11 @@ test('lets the CDN try when a site says no to us, and never keeps a web page', (
   assert.match(guide(), /!\[login\]\(https:\/\/x\.example/);
   assert.equal(seen.deleted.length, 1);
   assert.ok(manifest()['refused:https://x.example/login.png'] && manifest()['refused:https://x.example/huge.png']);
+});
+test('moves the slides of a workshop, and keeps a poster for each YouTube video', () => {
+  assert.match(guide(), /^slides_pdf: https:\/\/cdn\.hackclub\.com\/id\d+\/deck\.pdf$/m);
+  assert.match(manifest()['youtube:abcdefghijk'], /hqdefault\.jpg$/);
+  assert.match(guide(), /^https:\/\/youtu\.be\/abcdefghijk$/m, 'the link to the video stays');
 });
 test('a second run asks only for what was left', async () => {
   const count = () => seen.asked.filter((u) => !/^busy\.example|unsure/.test(u)).length;

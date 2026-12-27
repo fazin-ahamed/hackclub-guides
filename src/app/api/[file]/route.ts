@@ -4,6 +4,7 @@ import { apiJson } from '../../../lib/api';
 import { getGuides, getPrograms } from '../../../lib/guides';
 import { abs } from '../../../lib/site';
 import { sortTopics } from '../../../lib/topics';
+import { conductLanguages } from '../../../lib/workshops';
 
 const files: Record<string, () => Promise<object>> = {
   // Every guide.
@@ -48,6 +49,8 @@ const files: Record<string, () => Promise<object>> = {
     const topics = sortTopics([...new Set(guides.flatMap((g) => g.topics))]).map((name) => ({ name, guides: guides.filter((g) => g.topics.includes(name)).length }));
     return { count: topics.length, topics };
   },
+  // The languages of the code of conduct, as workshops.hackclub.com named them: /conduct/<language>/.
+  'conduct-languages.json': async () => ({ languages: conductLanguages() }),
 };
 
 export const dynamic = 'force-static';

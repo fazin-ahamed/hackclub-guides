@@ -123,6 +123,11 @@ function Group({ group, current }: { group: NavGroup; current?: string }) {
   const [open, setOpen] = useState(!!group.open || holdsCurrent);
   // Arriving on a page opens the lists around it. Closing one afterwards stays your choice.
   const [seen, setSeen] = useState(current);
+  // A list's links are made when it first opens: a page starts with the few lists you see, not hundreds of links.
+  const [made, setMade] = useState(open);
+  if (open && !made) setMade(true);
+  const box = useRef<HTMLDetailsElement>(null);
+  useEffect(() => { if (box.current?.open) setOpen(true); }, []); // opened before the page was ready
   if (seen !== current) {
     setSeen(current);
     if (holdsCurrent) setOpen(true);
@@ -139,7 +144,7 @@ function Group({ group, current }: { group: NavGroup; current?: string }) {
   };
 
   return (
-    <details open={open} onToggle={toggled}>
+    <details ref={box} open={open} onToggle={toggled}>
       <summary>
         <span className="group-label"><span className="large">{group.label}</span></span>
         {group.tiles && (
@@ -152,7 +157,7 @@ function Group({ group, current }: { group: NavGroup; current?: string }) {
         )}
         <svg className="sl-icon caret" style={{ '--sl-icon-size': '1.25rem' } as React.CSSProperties} viewBox="0 0 24 24" aria-hidden="true" />
       </summary>
-      <List items={group.items} current={current} rest={group.rest} />
+      {(made || open) && <List items={group.items} current={current} rest={group.rest} />}
     </details>
   );
 }

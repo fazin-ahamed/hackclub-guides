@@ -1,0 +1,303 @@
+group,path,status,redirect,action,suggested_target
+listed,/3d_models_with_zdog/,308,/guides/3d-models-with-zdog/,Preserve,/guides/3d-models-with-zdog/
+listed,/3d_mountain/,308,/guides/3d-mountain/,Preserve,/guides/3d-mountain/
+listed,/api_canvas/,308,/guides/api-canvas/,Preserve,/guides/api-canvas/
+listed,/ar_with_echoar/,308,/guides/ar-with-echoar/,Preserve,/guides/ar-with-echoar/
+listed,/atari_breakout/,308,/guides/atari-breakout/,Preserve,/guides/atari-breakout/
+listed,/battleship/,308,/guides/battleship/,Preserve,/guides/battleship/
+listed,/bitex/,308,/guides/bitex/,Preserve,/guides/bitex/
+listed,/blink/,308,/guides/blink/,Preserve,/guides/blink/
+listed,/chart_js/,308,/guides/chart-js/,Preserve,/guides/chart-js/
+listed,/cli_app_with_nodejs/,308,/guides/cli-app-with-nodejs/,Preserve,/guides/cli-app-with-nodejs/
+listed,/clicker_game/,308,/guides/clicker-game/,Preserve,/guides/clicker-game/
+listed,/coffin_dance_arduino/,308,/guides/coffin-dance-arduino/,Preserve,/guides/coffin-dance-arduino/
+listed,/collaborative_sketch/,308,/guides/collaborative-sketch/,Preserve,/guides/collaborative-sketch/
+listed,/color_scheme_generator/,308,/guides/color-scheme-generator/,Preserve,/guides/color-scheme-generator/
+listed,/colorful_grammar/,404,,Add alias,/guides/colorful-grammar/
+listed,/contact_form_serverless/,308,/guides/contact-form-serverless/,Preserve,/guides/contact-form-serverless/
+listed,/craps_simulator/,308,/guides/craps-simulator/,Preserve,/guides/craps-simulator/
+listed,/custom_link_shortener/,308,/guides/custom-link-shortener/,Preserve,/guides/custom-link-shortener/
+listed,/custom_search/,308,/guides/custom-search/,Preserve,/guides/custom-search/
+listed,/dashboard/,308,/guides/dashboard/,Preserve,/guides/dashboard/
+listed,/dialogue_tree/,308,/guides/dialogue-tree/,Preserve,/guides/dialogue-tree/
+listed,/dice_rolling/,308,/guides/dice-rolling/,Preserve,/guides/dice-rolling/
+listed,/dicegamereactnative/,308,/guides/dicegamereactnative/,Preserve,/guides/dicegamereactnative/
+listed,/digit_recognition/,308,/guides/digit-recognition/,Preserve,/guides/digit-recognition/
+listed,/discord_bot_with_rust/,308,/guides/discord-bot-with-rust/,Preserve,/guides/discord-bot-with-rust/
+listed,/discord_message_bot/,308,/guides/discord-message-bot/,Preserve,/guides/discord-message-bot/
+listed,/dodge/,308,/guides/dodge/,Preserve,/guides/dodge/
+listed,/drawing_shapes/,308,/guides/drawing-shapes/,Preserve,/guides/drawing-shapes/
+listed,/drum_pad/,308,/guides/drum-pad/,Preserve,/guides/drum-pad/
+listed,/dungeon_crawler/,308,/guides/dungeon-crawler/,Preserve,/guides/dungeon-crawler/
+listed,/feature_extractor/,308,/guides/feature-extractor/,Preserve,/guides/feature-extractor/
+listed,/fetch_a_hack_clubber/,308,/guides/fetch-a-hack-clubber/,Preserve,/guides/fetch-a-hack-clubber/
+listed,/fibonacci_sequence/,308,/guides/fibonacci-sequence/,Preserve,/guides/fibonacci-sequence/
+listed,/find_bigfoot/,308,/guides/find-bigfoot/,Preserve,/guides/find-bigfoot/
+listed,/firstnpmpackage/,308,/guides/firstnpmpackage/,Preserve,/guides/firstnpmpackage/
+listed,/flask_login/,308,/guides/flask-login/,Preserve,/guides/flask-login/
+listed,/flask_quote_generator/,308,/guides/kanye-rest-quote-generator/,Preserve,/guides/kanye-rest-quote-generator/
+listed,/full_stack_todo_app/,308,/guides/full-stack-todo-app/,Preserve,/guides/full-stack-todo-app/
+listed,/functional_programming_1/,308,/guides/functional-programming-1/,Preserve,/guides/functional-programming-1/
+listed,/functional_programming_2/,308,/guides/functional-programming-2/,Preserve,/guides/functional-programming-2/
+listed,/functional_programming_3/,308,/guides/functional-programming-3/,Preserve,/guides/functional-programming-3/
+listed,/geometric_pattern/,308,/guides/geometric-pattern/,Preserve,/guides/geometric-pattern/
+listed,/hackide/,308,/guides/hackide/,Preserve,/guides/hackide/
+listed,/hangman/,308,/guides/hangman/,Preserve,/guides/hangman/
+listed,/hcload/,308,/guides/hcload/,Preserve,/guides/hcload/
+listed,/hello_bot/,308,/guides/hello-bot/,Preserve,/guides/hello-bot/
+listed,/help_orpheus/,308,/guides/help-orpheus/,Preserve,/guides/help-orpheus/
+listed,/hosting/,404,,Add alias,/guides/guide-to-web-dev-05-deploying-a-site/
+listed,/image_editor/,308,/guides/image-editor/,Preserve,/guides/image-editor/
+listed,/iotworkshop/,308,/guides/iotworkshop/,Preserve,/guides/iotworkshop/
+listed,/javascript_snake/,308,/guides/javascript-snake/,Preserve,/guides/javascript-snake/
+listed,/javascript_typing_test/,308,/guides/javascript-typing-test/,Preserve,/guides/javascript-typing-test/
+listed,/json_db/,308,/guides/json-db/,Preserve,/guides/json-db/
+listed,/julia_fractals/,308,/guides/julia-fractals/,Preserve,/guides/julia-fractals/
+listed,/kaboom/,308,/guides/kaboom/,Preserve,/guides/kaboom/
+listed,/kahoot/,308,/guides/kahoot/,Preserve,/guides/kahoot/
+listed,/konami_code/,308,/guides/konami-code/,Preserve,/guides/konami-code/
+listed,/kuizzy/,308,/guides/kuizzy/,Preserve,/guides/kuizzy/
+listed,/line_following_robot/,308,/guides/line-following-robot/,Preserve,/guides/line-following-robot/
+listed,/login_auth/,308,/guides/login-auth/,Preserve,/guides/login-auth/
+listed,/mad_libs/,308,/guides/mad-libs/,Preserve,/guides/mad-libs/
+listed,/meme_generator/,308,/guides/meme-generator/,Preserve,/guides/meme-generator/
+listed,/memory_game/,308,/guides/memory-game/,Preserve,/guides/memory-game/
+listed,/micro_bit_flappy_bird/,308,/guides/micro-bit-flappy-bird/,Preserve,/guides/micro-bit-flappy-bird/
+listed,/minecraft_modding/,308,/guides/minecraft-modding/,Preserve,/guides/minecraft-modding/
+listed,/muse/,308,/guides/muse/,Preserve,/guides/muse/
+listed,/nextjs_starter/,308,/guides/nextjs-starter/,Preserve,/guides/nextjs-starter/
+listed,/orpheus_run/,308,/guides/orpheus-run/,Preserve,/guides/orpheus-run/
+listed,/painting_app/,308,/guides/painting-app/,Preserve,/guides/painting-app/
+listed,/parallax_effect/,308,/guides/parallax-effect/,Preserve,/guides/parallax-effect/
+listed,/particle_physics/,404,,Add alias,/guides/particle-physics/
+listed,/password_generator/,308,/guides/password-generator/,Preserve,/guides/password-generator/
+listed,/passwordcracker/,308,/guides/passwordcracker/,Preserve,/guides/passwordcracker/
+listed,/personal_website/,308,/guides/personal-website/,Preserve,/guides/personal-website/
+listed,/personal_website_2/,308,/guides/personal-website-2/,Preserve,/guides/personal-website-2/
+listed,/pico_8_maze/,308,/guides/pico-8-maze/,Preserve,/guides/pico-8-maze/
+listed,/pixel_art_pad/,308,/guides/pixel-art-pad/,Preserve,/guides/pixel-art-pad/
+listed,/platformer/,308,/guides/platformer/,Preserve,/guides/platformer/
+listed,/populous_cities/,308,/guides/populous-cities/,Preserve,/guides/populous-cities/
+listed,/popup_chrome_extension/,308,/guides/popup-chrome-extension/,Preserve,/guides/popup-chrome-extension/
+listed,/py_christmas/,308,/guides/py-christmas/,Preserve,/guides/py-christmas/
+listed,/pycuriosity/,308,/guides/pycuriosity/,Preserve,/guides/pycuriosity/
+listed,/pyramid_discord_bot/,308,/guides/pyramid-discord-bot/,Preserve,/guides/pyramid-discord-bot/
+listed,/python_data_viz/,308,/guides/python-data-viz/,Preserve,/guides/python-data-viz/
+listed,/python_password_generator/,308,/guides/python-password-generator/,Preserve,/guides/python-password-generator/
+listed,/python_pokedex/,308,/guides/python-pokedex/,Preserve,/guides/python-pokedex/
+listed,/python_snake/,308,/guides/python-snake/,Preserve,/guides/python-snake/
+listed,/python_stock_viewer/,308,/guides/python-stock-viewer/,Preserve,/guides/python-stock-viewer/
+listed,/python_turtle/,308,/guides/python-turtle/,Preserve,/guides/python-turtle/
+listed,/quotes_generator/,308,/guides/quotes-generator/,Preserve,/guides/quotes-generator/
+listed,/react_calculator/,308,/guides/react-calculator/,Preserve,/guides/react-calculator/
+listed,/react_calendar/,308,/guides/react-calendar/,Preserve,/guides/react-calendar/
+listed,/read_the_internet/,308,/guides/read-the-internet/,Preserve,/guides/read-the-internet/
+listed,/responsive_navbar/,308,/guides/responsive-navbar/,Preserve,/guides/responsive-navbar/
+listed,/robot_emails/,308,/guides/robot-emails/,Preserve,/guides/robot-emails/
+listed,/rock_paper_scissors/,308,/guides/rock-paper-scissors/,Preserve,/guides/rock-paper-scissors/
+listed,/rust_text_game/,308,/guides/rust-text-game/,Preserve,/guides/rust-text-game/
+listed,/save_hack_club_bank/,308,/guides/save-hack-club-bank/,Preserve,/guides/save-hack-club-bank/
+listed,/scalable_snowman/,308,/guides/scalable-snowman/,Preserve,/guides/scalable-snowman/
+listed,/scrapbook_css/,308,/guides/scrapbook-css/,Preserve,/guides/scrapbook-css/
+listed,/selenium/,308,/guides/selenium/,Preserve,/guides/selenium/
+listed,/seven_segment_display/,308,/guides/seven-segment-display/,Preserve,/guides/seven-segment-display/
+listed,/shared_clipboard/,308,/guides/shared-clipboard/,Preserve,/guides/shared-clipboard/
+listed,/simple_clock/,308,/guides/simple-clock/,Preserve,/guides/simple-clock/
+listed,/slack_pfp/,308,/guides/slack-pfp/,Preserve,/guides/slack-pfp/
+listed,/slack_todo_list/,308,/guides/slack-todo-list/,Preserve,/guides/slack-todo-list/
+listed,/smart_calculator/,308,/guides/smart-calculator/,Preserve,/guides/smart-calculator/
+listed,/sound_galaxy/,308,/guides/sound-galaxy/,Preserve,/guides/sound-galaxy/
+listed,/space_game/,308,/guides/space-game/,Preserve,/guides/space-game/
+listed,/speak_colors/,404,,Add alias,/guides/speak-colors/
+listed,/speech_recognition/,308,/guides/speech-recognition/,Preserve,/guides/speech-recognition/
+listed,/spinning_wheel/,308,/guides/spinning-wheel/,Preserve,/guides/spinning-wheel/
+listed,/splatter_paint/,404,,Add alias,/guides/splatter-paint/
+listed,/sprig/,308,/guides/running-a-sprig-workshop/,Preserve,/guides/running-a-sprig-workshop/
+listed,/sprig_dodge/,308,/guides/sprig-dodge/,Preserve,/guides/sprig-dodge/
+listed,/sprig_first_game/,308,/guides/sprig-first-game/,Preserve,/guides/sprig-first-game/
+listed,/stopwatch/,308,/guides/stopwatch/,Preserve,/guides/stopwatch/
+listed,/synth/,308,/guides/synth/,Preserve,/guides/synth/
+listed,/teachable_machine/,308,/guides/teachable-machine/,Preserve,/guides/teachable-machine/
+listed,/temperature_monitor/,308,/guides/temperature-monitor/,Preserve,/guides/temperature-monitor/
+listed,/thunderstorm/,308,/guides/thunderstorm/,Preserve,/guides/thunderstorm/
+listed,/tic_tac_toe/,308,/guides/tic-tac-toe/,Preserve,/guides/tic-tac-toe/
+listed,/tree_machine/,308,/guides/tree-machine/,Preserve,/guides/tree-machine/
+listed,/tunes/,308,/guides/tunes/,Preserve,/guides/tunes/
+listed,/vigenere_cipher/,308,/guides/vigenere-cipher/,Preserve,/guides/vigenere-cipher/
+listed,/vr_worlds/,308,/guides/vr-worlds/,Preserve,/guides/vr-worlds/
+listed,/weather_app/,308,/guides/weather-app/,Preserve,/guides/weather-app/
+listed,/weather_grapher/,308,/guides/weather-grapher/,Preserve,/guides/weather-grapher/
+listed,/web_chat/,308,/guides/web-chat/,Preserve,/guides/web-chat/
+listed,/web_scraping/,308,/guides/web-scraping/,Preserve,/guides/web-scraping/
+listed,/website_mockup_generator/,308,/guides/website-mockup-generator/,Preserve,/guides/website-mockup-generator/
+listed,/whackamole/,308,/guides/whackamole/,Preserve,/guides/whackamole/
+listed,/wikibot/,308,/guides/wikibot/,Preserve,/guides/wikibot/
+listed,/your_first_ship/,308,/guides/your-first-ship/,Preserve,/guides/your-first-ship/
+unlisted,/ajar/,404,,Review retirement and provide a useful archive or replacement,
+unlisted,/bumpteroids/,404,,Review retirement and provide a useful archive or replacement,
+unlisted,/challenge_ridiculous_api/,404,,Review retirement and provide a useful archive or replacement,
+unlisted,/chat/,404,,Review retirement and provide a useful archive or replacement,
+unlisted,/choose_your_pi/,404,,Add alias,/guides/intro-to-raspi/
+unlisted,/chrome_extension/,308,/guides/chrome-extension/,Preserve,/guides/chrome-extension/
+unlisted,/control_an_led/,308,/guides/control-an-led/,Preserve,/guides/control-an-led/
+unlisted,/crappy-bird/,404,,Review retirement and provide a useful archive or replacement,
+unlisted,/cringe_101/,404,,Review retirement and provide a useful archive or replacement,
+unlisted,/dawgshop/,308,/guides/dawgshop/,Preserve,/guides/dawgshop/
+unlisted,/gamelab/,404,,Review retirement and provide a useful archive or replacement,
+unlisted,/getting_started_with_react/,308,/guides/getting-started-with-react/,Preserve,/guides/getting-started-with-react/
+unlisted,/git_and_github/,404,,Add alias,/guides/guide-to-web-dev-04-git-and-github/
+unlisted,/github_pages/,404,,Add alias,/guides/guide-to-web-dev-05-deploying-a-site/
+unlisted,/interactive_sketch/,404,,Retest the drawing model and starter before restoring,
+unlisted,/intro_to_raspi/,308,/guides/intro-to-raspi/,Preserve,/guides/intro-to-raspi/
+unlisted,/leadership_team/,308,/guides/leadership-team/,Preserve,/guides/leadership-team/
+unlisted,/leadership_team_br/,404,,Keep the Portuguese version of leadership-team,
+unlisted,/linux_on_a_stick/,308,/guides/linux-on-a-stick/,Preserve,/guides/linux-on-a-stick/
+unlisted,/make_a_sprig_game/,404,,Compare sprig-first-game and its Portuguese translation,
+unlisted,/maze/,404,,Review Scary Maze vs PICO-8 before redirecting,
+unlisted,/mentorship_outreach/,308,/guides/mentorship-outreach/,Preserve,/guides/mentorship-outreach/
+unlisted,/nextjs_dashboard/,308,/guides/nextjs-dashboard/,Preserve,/guides/nextjs-dashboard/
+unlisted,/not_hotdog/,404,,Review retirement and provide a useful archive or replacement,
+unlisted,/notes_to_self/,404,,Review retirement and provide a useful archive or replacement,
+unlisted,/orpheus/,200,,Preserve,/orpheus/
+unlisted,/p5_challenge/,404,,Review retirement and provide a useful archive or replacement,
+unlisted,/pacman_game/,308,/guides/pacman-game/,Preserve,/guides/pacman-game/
+unlisted,/pico_8/,308,/guides/pico-8/,Preserve,/guides/pico-8/
+unlisted,/pomodoro_app/,308,/guides/pomodoro-app/,Preserve,/guides/pomodoro-app/
+unlisted,/portfolio/,404,,Add alias,/guides/personal-website/
+unlisted,/preface/,308,/guides/preface/,Preserve,/guides/preface/
+unlisted,/rails_notes/,404,,Review retirement and provide a useful archive or replacement,
+unlisted,/react_hooks/,308,/guides/react-hooks/,Preserve,/guides/react-hooks/
+unlisted,/remote_viewing_raspi/,308,/guides/remote-viewing-raspi/,Preserve,/guides/remote-viewing-raspi/
+unlisted,/reverse_workshop_generative_art/,308,/guides/reverse-workshop-generative-art/,Preserve,/guides/reverse-workshop-generative-art/
+unlisted,/rick_roll/,308,/guides/rick-roll/,Preserve,/guides/rick-roll/
+unlisted,/rick_roll_leader/,308,/guides/rick-roll-leader/,Preserve,/guides/rick-roll-leader/
+unlisted,/set_up_raspi/,404,,Add alias,/guides/intro-to-raspi/
+unlisted,/soccer/,404,,Review retirement and provide a useful archive or replacement,
+unlisted,/stressed_ball/,308,/guides/stressed-ball/,Preserve,/guides/stressed-ball/
+unlisted,/styled_components/,404,,Review retirement and provide a useful archive or replacement,
+unlisted,/that_was_easy/,308,/guides/that-was-easy/,Preserve,/guides/that-was-easy/
+unlisted,/todo_app_using_meanjs/,404,,Review retirement and provide a useful archive or replacement,
+unlisted,/twilio/,404,,Review retirement and provide a useful archive or replacement,
+unlisted,/twine/,308,/guides/twine/,Preserve,/guides/twine/
+unlisted,/uno/,308,/guides/uno/,Preserve,/guides/uno/
+unlisted,/webcomponents/,308,/guides/webcomponents/,Preserve,/guides/webcomponents/
+unlisted,/wishlist/,404,,Review retirement and provide a useful archive or replacement,
+locale,/3d_models_with_zdog/es-xl/,404,,Preserve translation or route to an accessible archive,
+locale,/3d_models_with_zdog/pt-br/,404,,Preserve translation or route to an accessible archive,
+locale,/3d_mountain/es-xl/,404,,Preserve translation or route to an accessible archive,
+locale,/clicker_game/es-xl/,404,,Preserve translation or route to an accessible archive,
+locale,/coffin_dance_arduino/pt-br/,404,,Preserve translation or route to an accessible archive,
+locale,/drum_pad/pt-br/,404,,Preserve translation or route to an accessible archive,
+locale,/fetch_a_hack_clubber/es-xl/,404,,Preserve translation or route to an accessible archive,
+locale,/flask_quote_generator/pt-br/,404,,Preserve translation or route to an accessible archive,
+locale,/full_stack_todo_app/pt-br/,404,,Preserve translation or route to an accessible archive,
+locale,/login_auth/pt-br/,404,,Preserve translation or route to an accessible archive,
+locale,/make_a_sprig_game/pt-br/,404,,Preserve translation or route to an accessible archive,
+locale,/meme_generator/pt-br/,404,,Preserve translation or route to an accessible archive,
+locale,/memory_game/pt-br/,404,,Preserve translation or route to an accessible archive,
+locale,/muse/es-xl/,404,,Preserve translation or route to an accessible archive,
+locale,/nextjs_starter/es-xl/,404,,Preserve translation or route to an accessible archive,
+locale,/personal_website/es-xl/,404,,Preserve translation or route to an accessible archive,
+locale,/personal_website/pt-br/,404,,Preserve translation or route to an accessible archive,
+locale,/python_data_viz/pt-br/,404,,Preserve translation or route to an accessible archive,
+locale,/quotes_generator/es-xl/,404,,Preserve translation or route to an accessible archive,
+locale,/quotes_generator/pt-br/,404,,Preserve translation or route to an accessible archive,
+locale,/react_calculator/pt-br/,404,,Preserve translation or route to an accessible archive,
+locale,/responsive_navbar/pt-br/,404,,Preserve translation or route to an accessible archive,
+locale,/reverse_workshop_generative_art/es-xl/,404,,Preserve translation or route to an accessible archive,
+locale,/rust_text_game/pt-br/,404,,Preserve translation or route to an accessible archive,
+locale,/scrapbook_css/pt-br/,404,,Preserve translation or route to an accessible archive,
+locale,/sound_galaxy/pt-br/,404,,Preserve translation or route to an accessible archive,
+locale,/speak_colors/pt-br/,404,,Preserve translation or route to an accessible archive,
+locale,/splatter_paint/es-xl/,404,,Preserve translation or route to an accessible archive,
+locale,/splatter_paint/pt-br/,404,,Preserve translation or route to an accessible archive,
+locale,/sprig/es-xl/,404,,Preserve translation or route to an accessible archive,
+locale,/sprig/pt-br/,404,,Preserve translation or route to an accessible archive,
+locale,/sprig_dodge/pt-br/,404,,Preserve translation or route to an accessible archive,
+locale,/stopwatch/pt-br/,404,,Preserve translation or route to an accessible archive,
+locale,/stressed_ball/es-xl/,404,,Preserve translation or route to an accessible archive,
+locale,/tic_tac_toe/pt-br/,404,,Preserve translation or route to an accessible archive,
+locale,/vr_worlds/pt-br/,404,,Preserve translation or route to an accessible archive,
+locale,/weather_app/pt-br/,404,,Preserve translation or route to an accessible archive,
+jam,/batch/3d-armory/,308,/guides/3d-armory/,Preserve,/guides/3d-armory/
+jam,/batch/artificial-intelligence/,308,/guides/artificial-intelligence/,Preserve,/guides/artificial-intelligence/
+jam,/batch/oscillart/,308,/guides/oscillart/,Preserve,/guides/oscillart/
+jam,/batch/sparkletilt-pcb/,308,/guides/sparkletilt-pcb/,Preserve,/guides/sparkletilt-pcb/
+jam,/batch/sprig/,308,/guides/sprig/,Preserve,/guides/sprig/
+jam,/batch/usb-hub/,308,/guides/usb-hub/,Preserve,/guides/usb-hub/
+jam,/batch/webOS/,308,/guides/webos/,Preserve,/guides/webos/
+jam,/jam/3d-club-village/,308,/guides/3d-club-village/,Preserve,/guides/3d-club-village/
+jam,/jam/3d-website/,308,/guides/3d-website/,Preserve,/guides/3d-website/
+jam,/jam/ai-travel/,308,/guides/ai-travel/,Preserve,/guides/ai-travel/
+jam,/jam/animated-3d-model/,404,,Covered by proposed Jams redirect,/guides/3d-models-with-zdog/
+jam,/jam/bakebuild/,308,/guides/bakebuild/,Preserve,/guides/bakebuild/
+jam,/jam/building-social-media-apps/,308,/guides/building-social-media-apps/,Preserve,/guides/building-social-media-apps/
+jam,/jam/colorful-grammar/,308,/guides/colorful-grammar/,Preserve,/guides/colorful-grammar/
+jam,/jam/components-in-a-cap/,308,/guides/components-in-a-cap/,Preserve,/guides/components-in-a-cap/
+jam,/jam/custom-snowglobe/,308,/guides/custom-snowglobe/,Preserve,/guides/custom-snowglobe/
+jam,/jam/erc-20-token/,308,/guides/erc-20-token/,Preserve,/guides/erc-20-token/
+jam,/jam/glsl-shaders/,308,/guides/glsl-shaders/,Preserve,/guides/glsl-shaders/
+jam,/jam/godot-platformer/,308,/guides/godot-platformer/,Preserve,/guides/godot-platformer/
+jam,/jam/hacker-card/,308,/guides/hacker-card/,Preserve,/guides/hacker-card/
+jam,/jam/kaboom-game/,308,/guides/kaboom-game/,Preserve,/guides/kaboom-game/
+jam,/jam/onboard-grant/,404,,Covered by proposed Jams redirect,/ysws/onboard/
+jam,/jam/online-store/,308,/guides/online-store/,Preserve,/guides/online-store/
+jam,/jam/particle-physics/,308,/guides/particle-physics/,Preserve,/guides/particle-physics/
+jam,/jam/sound-galaxy/,404,,Covered by proposed Jams redirect,/guides/sound-galaxy/
+jam,/jam/speak-colors/,308,/guides/speak-colors/,Preserve,/guides/speak-colors/
+jam,/jam/splatter-paint/,308,/guides/splatter-paint/,Preserve,/guides/splatter-paint/
+jam,/jam/story-game/,308,/guides/story-game/,Preserve,/guides/story-game/
+jam,/jam/tier-list/,308,/guides/tier-list/,Preserve,/guides/tier-list/
+jam,/jam/voxel-animation/,308,/guides/voxel-animation/,Preserve,/guides/voxel-animation/
+jam,/jam/web-ai-comic/,308,/guides/web-ai-comic/,Preserve,/guides/web-ai-comic/
+jam,/jam/web-ar/,308,/guides/web-ar/,Preserve,/guides/web-ar/
+jam,/jam/wizard-orpheus/,308,/guides/wizard-orpheus/,Preserve,/guides/wizard-orpheus/
+part,/batch/3d-armory/part-1/,404,,Covered by proposed Jams redirect,/guides/3d-armory/#part-1-preparing-your-forge-and-forging-the-blade
+part,/batch/3d-armory/part-2/,404,,Covered by proposed Jams redirect,/guides/3d-armory/#part-2-crafting-weapons-shields-and-armor-in-tinkercad
+part,/batch/artificial-intelligence/part-1/,404,,Covered by proposed Jams redirect,/guides/artificial-intelligence/#part-1-beginning-the-foundation-with-machine-learning
+part,/batch/artificial-intelligence/part-2/,404,,Covered by proposed Jams redirect,/guides/artificial-intelligence/#part-2-giving-your-smart-ai-companion-a-voice
+part,/batch/artificial-intelligence/part-3/,404,,Covered by proposed Jams redirect,/guides/artificial-intelligence/#part-3-teaching-your-ai-companion-to-listen-to-your-voice
+part,/batch/artificial-intelligence/part-4/,404,,Covered by proposed Jams redirect,/guides/artificial-intelligence/#part-4-giving-your-smart-ai-companion-a-body-and-brain
+part,/batch/oscillart/part-1/,404,,Covered by proposed Jams redirect,/guides/oscillart/#part-1-setup-and-getting-started
+part,/batch/oscillart/part-2/,404,,Covered by proposed Jams redirect,/guides/oscillart/#part-2-playing-sounds-with-sine-waves
+part,/batch/oscillart/part-3/,404,,Covered by proposed Jams redirect,/guides/oscillart/#part-3-drawing-sine-waves-on-the-js-canvas
+part,/batch/oscillart/part-4/,404,,Covered by proposed Jams redirect,/guides/oscillart/#part-4-write-full-songs-and-melodies
+part,/batch/oscillart/part-5/,404,,Covered by proposed Jams redirect,/guides/oscillart/#part-5-add-in-user-input-and-customization
+part,/batch/oscillart/part-6/,404,,Covered by proposed Jams redirect,/guides/oscillart/#part-6-recording-your-art
+part,/batch/oscillart/part-7/,404,,Covered by proposed Jams redirect,/guides/oscillart/#part-7-styling-and-shipping
+part,/batch/sparkletilt-pcb/part-1/,404,,Covered by proposed Jams redirect,/guides/sparkletilt-pcb/#part-1-microcontroller-circuit-design
+part,/batch/sparkletilt-pcb/part-2/,404,,Covered by proposed Jams redirect,/guides/sparkletilt-pcb/#part-2-turn-a-kicad-schematic-into-a-pcb
+part,/batch/sparkletilt-pcb/part-3/,404,,Covered by proposed Jams redirect,/guides/sparkletilt-pcb/#part-3-adding-peripherals
+part,/batch/sparkletilt-pcb/part-4/,404,,Covered by proposed Jams redirect,/guides/sparkletilt-pcb/#part-4-ordering-a-kicad-board-from-jlcpcb
+part,/batch/sprig/part-1/,404,,Covered by proposed Jams redirect,/guides/sprig/#part-1-getting-familiar-with-the-sprig-engine--make-your-first-puzzle
+part,/batch/sprig/part-2/,404,,Covered by proposed Jams redirect,/guides/sprig/#part-2-maze-game-part-13-characters-enemies-and-maps
+part,/batch/sprig/part-3/,404,,Covered by proposed Jams redirect,/guides/sprig/#part-3-maze-game-part-23-adding-gameplay-mechanics
+part,/batch/sprig/part-4/,404,,Covered by proposed Jams redirect,/guides/sprig/#part-4-maze-game-part-33-polish--submit-a-pull-request-to-the-gallery
+part,/batch/usb-hub/part-1/,404,,Covered by proposed Jams redirect,/guides/usb-hub/#part-1-get-familiar-with-pcbs--make-a-blueprint
+part,/batch/usb-hub/part-2/,404,,Covered by proposed Jams redirect,/guides/usb-hub/#part-2-turn-your-blueprint-into-a-board-and-order-it
+part,/batch/webOS/part-1/,404,,Covered by proposed Jams redirect,/guides/webos/#part-1-build-your-welcome-screen
+part,/batch/webOS/part-2/,404,,Covered by proposed Jams redirect,/guides/webos/#part-2-create-your-os-desktop--top-bar-w-a-clock
+part,/batch/webOS/part-3/,404,,Covered by proposed Jams redirect,/guides/webos/#part-3-make-your-window-draggable-closable-and-openable
+part,/batch/webOS/part-4/,404,,Covered by proposed Jams redirect,/guides/webos/#part-4-create-your-first-app
+part,/batch/webOS/part-5/,404,,Covered by proposed Jams redirect,/guides/webos/#part-5-create-an-advanced-app
+other,/conduct/,404,,Review existing service,
+other,/privacy/,404,,Review existing service,
+other,/privacy-and-terms/,404,,Review existing service,
+other,/safeguarding-policy/,404,,Review existing service,
+other,/submit-a-workshop/,404,,Review existing service,
+other,/workshop-bounty/,404,,Review existing service,
+other,/banner/,404,,Review existing service,
+other,/leader-newsletters/,404,,Review existing service,
+other,/newsletter/,404,,Review existing service,
+other,/vip-newsletters/,404,,Review existing service,
+other,/workshops.json,404,,Review existing service,
+other,/api/workshops/,404,,Review existing service,
+other,/api/conduct-languages/,404,,Review existing service,
+other,/api/locales/?slug=blink,404,,Review existing service,
+other,/api/patterns/blink/,404,,Review existing service,
+other,/content/workshops/blink/README.md,404,,Review existing service,
+other,/preview/main/blink/,404,,Review existing service,
+other,/external-preview/hackclub/main/blink/,404,,Review existing service,
+other,/guides/,404,,Review existing service,
+other,/api/guides/,404,,Review existing service,
+other,/api/v1/guides.json,200,,Preserve,

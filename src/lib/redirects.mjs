@@ -119,7 +119,12 @@ export const redirects = {
   '/guides/sprig-v1-0': '/guides/sprig-v1-1',
   '/guides/set-up-raspi': '/guides/intro-to-raspi',
   '/guides/fallen-later-firmware': '/guides/fallen-firmware-set-up-the-arduino-ide',
-  '/guides/fallen-later-design-a-case': '/guides/fallen-cad-sketch-the-case',
+  '/guides/fallen-later-design-a-case': '/guides/fallen-cad-design-the-case',
+  '/guides/fallen-cad-sketch-the-case': '/guides/fallen-cad-design-the-case',
+  '/guides/fallen-cad-cut-the-holes': '/guides/fallen-cad-design-the-case',
+  '/guides/fallen-cad-build-the-shell': '/guides/fallen-cad-design-the-case',
+  '/guides/fallen-cad-tips': '/guides/fallen-cad-design-the-case',
+  '/guides/twisted-docs-nest-guide': '/guides/nest',
   '/guides/squeak-onshape-mouse': '/guides/squeak',
 };
 

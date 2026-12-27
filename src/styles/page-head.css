@@ -177,3 +177,21 @@
   .program-head .edit { min-height: 2.75rem; box-sizing: border-box; }
   .program-head .byline { flex-wrap: wrap; align-items: center; padding-block: 0.5rem; }
 }
+
+/* The same page in other languages, each named in its own: the one you're reading is filled in. */
+.languages { margin-top: 1rem; }
+.languages ul { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.languages li { margin: 0; }
+.languages a {
+  display: inline-flex; align-items: center; min-height: 2rem; padding: 0 0.75rem;
+  font-size: 0.875rem; font-weight: 600; line-height: 1; text-decoration: none;
+  color: var(--g-soft); border: 1px solid var(--g-rule-strong); border-radius: var(--hc-radius-pill);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.languages a:hover { color: var(--g-red-text); border-color: currentColor; }
+.languages a[aria-current] { color: var(--g-paper); background: var(--g-ink); border-color: var(--g-ink); }
+@media (pointer: coarse) { .languages a { min-height: 2.5rem; padding-inline: 1rem; } }
+/* A line that says the text is not the newest one. */
+.older { margin: 0; padding: 0.75rem 1rem; font-size: 0.95rem; line-height: 1.5; color: var(--g-soft); background: var(--g-sunken); border-radius: 0.75rem; }
+.older + * { margin-top: 1.5rem; }
+.older a { color: var(--g-red-text); font-weight: 600; text-underline-offset: 0.2em; }

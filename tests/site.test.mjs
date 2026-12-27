@@ -27,8 +27,8 @@ function leads(address) {
 
 test('the site is built', () => assert.ok(pages.length > 600, `only ${pages.length} pages in ${APP}`));
 
-test('every redirect leads to a page', () => {
-  const broken = [...moved].filter(([, to]) => !leads(to)).map(([from, to]) => `${from} -> ${to}`);
+test('every redirect to this site leads to a page', () => {
+  const broken = [...moved].filter(([, to]) => to.startsWith('/') && !leads(to)).map(([from, to]) => `${from} -> ${to}`);
   assert.deepEqual(broken, []);
 });
 
@@ -42,6 +42,49 @@ test('every link and picture on this site exists', () => {
     }
   }
   assert.deepEqual([...broken].map(([a, page]) => `${a} (on ${page})`), []);
+});
+
+test('every link to a section leads to a heading', () => {
+  const html = new Map(pages.map((f) => [`/${f.replace(/(^index)?\.html$/, '')}`, readFileSync(path.join(APP, f), 'utf8').replace(/<script\b[\s\S]*?<\/script>/g, '')]));
+  const ids = new Map([...html].map(([address, text]) => [address, new Set([...text.matchAll(/\s(?:id|name)="([^"]+)"/g)].map((m) => m[1].replaceAll('&amp;', '&')))]));
+  const broken = [];
+  for (const [address, text] of html) {
+    for (const [, href] of text.matchAll(/<a\s[^>]*?\bhref="([^"]*#[^"]+)"/g)) {
+      const to = new URL(href.replaceAll('&amp;', '&'), `https://here${address}/`);
+      const page = ids.get(to.pathname.replace(/(.)\/$/, '$1'));
+      const id = decodeURIComponent(to.hash.slice(1));
+      if (to.host === 'here' && page && !page.has(id)) broken.push(`${href} (on ${address})`);
+    }
+  }
+  assert.deepEqual(broken, []);
+});
+
+test('the pages kept from the old sites are built', () => {
+  const count = (start) => pages.filter((f) => f.startsWith(start)).length;
+  const translations = readdirSync('src/content/translations').filter((f) => f.endsWith('.md')).map((f) => f.replace(/^(.*)\.([^.]+)\.md$/, 'guides/$1/$2.html'));
+  assert.deepEqual(translations.filter((f) => !pages.includes(f)), []);
+  assert.ok(count('leader-newsletters/') > 30 && count('vip-newsletters/') > 20 && count('conduct') > 5, 'a policy or newsletter is missing');
+});
+
+test('the API lists what someone needs to run a workshop', () => {
+  const { guides } = JSON.parse(readFileSync(path.join(APP, 'api/v1/guides.json.body'), 'utf8'));
+  assert.ok(guides.filter((g) => g.slidesPdf).length >= 10);
+  assert.ok(guides.some((g) => g.parts.length > 1 && g.parts[0].slides));
+  const { translations } = guides.find((g) => g.slug === 'guides/clicker-game');
+  assert.ok(translations.length && translations.every((t) => leads(new URL(t.url, 'https://here').pathname)));
+});
+
+test('pictures in guides say how big they are', () => {
+  let all = 0;
+  let sized = 0;
+  for (const page of pages.filter((f) => f.startsWith('guides/'))) {
+    for (const [img] of readFileSync(path.join(APP, page), 'utf8').replace(/<script\b[\s\S]*?<\/script>/g, '').matchAll(/<img\b[^>]*cdn\.hackclub\.com[^>]*>/g)) {
+      if (!img.includes('loading="lazy"')) continue; // covers, which the styles give a size
+      all += 1;
+      if (/\bwidth=/.test(img) && /\bheight=|\baspect-ratio/.test(img)) sized += 1;
+    }
+  }
+  assert.ok(sized / all > 0.95, `${sized} of ${all}`);
 });
 
 test('a Markdown copy keeps the code samples whole', () => {

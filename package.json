@@ -18,6 +18,7 @@
     "update-guide": "node scripts/update-guide.mjs",
     "check-pictures": "node scripts/check-pictures.mjs",
     "upload-images": "node scripts/upload-images.mjs",
+    "measure-pictures": "node scripts/measure-images.mjs",
     "icons": "node scripts/kubai-masks.mjs"
   },
   "repository": {

@@ -12,6 +12,8 @@
 //
 // What it does:
 //   1. Scans src/content/**/*.md(x) for images: ![alt](path), <img src="path">, and `thumbnail:` in frontmatter.
+//      Also the slides, notes, posters and recordings of a workshop in the front matter (slides_pdf:, notes:, poster:,
+//      video:) when they are files, and any Internet Archive copy of a picture, even in a code sample.
 //   2. Local images (relative to the guide file) are uploaded in batches of up to 40 (POST /api/v4/uploads).
 //   3. Pictures dragged into a GitHub issue or pull request (github.com/user-attachments/assets/...,
 //      github.com/<owner>/<repo>/assets/... and user-images.githubusercontent.com links) are always moved,
@@ -20,6 +22,8 @@
 //   3b. With --remote, external images (and old cdn.hackclub.com/rescue?url=... links) are downloaded here, many
 //      at once, and uploaded in batches. When a site won't answer us, the CDN is asked to fetch the picture
 //      itself (POST /api/v4/upload_from_url).
+//   3c. With --remote, the picture of each YouTube video (its poster) is copied too. No link changes for it: the site
+//      looks it up in .cdn-manifest.json, under "youtube:<id>", so readers don't load anything from YouTube before play.
 //   4. Each reference is rewritten to the returned https://cdn.hackclub.com/<id>/<filename> URL.
 //   5. .cdn-manifest.json maps a file's sha256 (or a source URL) to its CDN URL, so nothing is uploaded twice.
 //      A "gone:<url>" entry marks a source that answered 404 or 410, with no other copy found, so it isn't
@@ -82,16 +86,26 @@ function findImages(text) {
     // ![alt](url "title"). The url may hold pairs of brackets, like "photo(1).jpg".
     /!\[[^\]]*\]\(\s*(?:<([^<>\n]+)>|((?:[^()\s<>]|\([^()\s]*\))+))(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)/dg,
     /<img\b[^>]*?\bsrc=["']([^"']+)["']/dgi,                 // <img src="url">
+    /<video\b[^>]*?\bposter=["']([^"']+)["']/dgi,            // <video poster="url">
     /^(?:thumbnail|image|img|cover):[ \t]*["']?([^"'\s]+)["']?[ \t]*$/dgm, // frontmatter
+    // Workshop files in the frontmatter: a PDF, picture or recording, but not a link to a deck or a video site.
+    /^[ \t-]*(?:slides_pdf|notes|poster|video):[ \t]*["']?([^"'\s]+\.(?:pdf|png|jpe?g|webp|mp4|webm|mov)|https:\/\/drive\.google\.com\/uc\?[^"'\s]+)["']?[ \t]*$/dgm,
   ];
   const clean = withoutCode(text);
-  for (const re of patterns)
-    for (const m of clean.matchAll(re)) {
+  const add = (from, re) => {
+    for (const m of from.matchAll(re)) {
       const g = m[1] !== undefined ? 1 : 2;
-      refs.push({ url: m[g], start: m.indices[g][0] });
+      if (!refs.some((r) => r.start === m.indices[g][0])) refs.push({ url: m[g], start: m.indices[g][0] });
     }
+  };
+  for (const re of patterns) add(clean, re);
+  // An Internet Archive copy stands in for a file that is gone. It is slow and often down, so it moves wherever it is
+  // written, code samples included: a reader who copies the sample gets a picture that loads.
+  add(text, /(https:\/\/web\.archive\.org\/web\/\d+(?:id_|im_)\/[^\s"'<>`)\\]+\.(?:png|jpe?g|gif|webp|mp4|webm|pdf|txt))/dg);
   return refs;
 }
+
+const YOUTUBE = /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:embed\/|shorts\/|live\/|watch\?(?:[^\s"')]*&)?v=))([\w-]{11})/g;
 
 // The file a local image reference points at. "/x.png" is a file in public/; anything else is relative to the guide.
 function localPath(file, url) {
@@ -107,6 +121,7 @@ const cleanName = (name) => name.trim().replace(/[\u202E%$|:;/<>?*"\t\r\n\\]/g, 
 
 // For old rescue links, fetch the original image instead of the dead proxy.
 function sourceUrl(u) {
+  if (u.startsWith("youtube:")) return `https://i.ytimg.com/vi/${u.slice(8)}/maxresdefault.jpg`;
   const m = u.match(/^https:\/\/cdn\.hackclub\.com\/rescue\?url=(.+)$/);
   let src = u;
   if (m) try { src = decodeURIComponent(m[1]); } catch { src = m[1]; }
@@ -171,8 +186,10 @@ const files = await walk(CONTENT_DIR);
 const local = new Map(); // abs path -> { hash, name, refs: [{file, url}] }
 const remote = new Map(); // url -> refs
 const attached = new Map(); // GitHub attachment url -> refs
+const videos = new Set(); // YouTube ids
 for (const file of files) {
   const text = await readFile(file, "utf8");
+  if (REMOTE) for (const m of text.matchAll(YOUTUBE)) videos.add(m[1]);
   for (const ref of findImages(text)) {
     const u = ref.url;
     if (isCdn(u)) continue;
@@ -195,6 +212,9 @@ for (const file of files) {
     }
   }
 }
+
+// Posters: no guide has a link to change, so they have no refs. The sharpest size only exists for some videos.
+for (const id of videos) if (!manifest[`youtube:${id}`]) remote.set(`youtube:${id}`, []);
 
 console.log(`${files.length} guide files, ${local.size} local images, ${attached.size} GitHub attachments, ${remote.size} external images to move`);
 
@@ -403,6 +423,7 @@ function pictureKind(buf) {
   if (at(0, "\x1a\x45\xdf\xa3")) return "webm";
   if (at(0, "\x00\x00\x01\x00")) return "ico";
   if (at(0, "BM")) return "bmp";
+  if (at(0, "%PDF")) return "pdf"; // a workshop's slides or notes
   const head = buf.subarray(0, 4096).toString("utf8");
   return /<svg[\s>]/i.test(head) && !/<html[\s>]|<!doctype html/i.test(head) ? "svg" : null;
 }
@@ -410,13 +431,14 @@ function fileName(src, kind) {
   let name = new URL(src).pathname.split("/").pop();
   try { name = decodeURIComponent(name); } catch { /* keep it as it is */ }
   const { name: stem, ext } = path.parse(cleanName(name) || "picture");
-  if (/^\.(png|jpe?g|jfif|gif|webp|avif|svg|heic|bmp|ico|mp4|mov|webm)$/i.test(ext)) return stem.slice(0, 100) + ext;
+  if (/^\.(png|jpe?g|jfif|gif|webp|avif|svg|heic|bmp|ico|mp4|mov|webm|pdf)$/i.test(ext)) return stem.slice(0, 100) + ext;
   // "download.php" becomes "download.png", and "v1.2" stays whole as "v1.2.png".
   return (/^\.[a-z]{2,5}$/i.test(ext) ? stem : stem + ext).slice(0, 100) + `.${kind}`;
 }
 
 // Older CDN answers had no content_type; those count as pictures.
-const isPicture = (up) => !up.content_type || /^(image|video)\//i.test(up.content_type);
+// Drives and raw file hosts call a PDF "octet-stream"; what must not get in is a web page.
+const isPicture = (up) => !up.content_type || /^(image|video)\/|^application\/(pdf|octet-stream)|^text\/plain/i.test(up.content_type);
 
 // When the original is gone, two other copies are often still around: the old rescue address keeps a
 // cached copy of some pictures, and the Internet Archive has many more. Try those before giving up.
@@ -438,6 +460,7 @@ const askArchive = (src) => (archive = archive.then(async () => {
   }
 }));
 async function fallbacksFor(u) {
+  if (u.startsWith("youtube:")) return { out: [`https://i.ytimg.com/vi/${u.slice(8)}/hqdefault.jpg`] }; // every video has this size
   const out = [];
   const src = sourceUrl(u);
   if (/^https:\/\/cdn\.hackclub\.com\/rescue/.test(u)) try { out.push(new URL(u).href); } catch { /* not an address */ }

@@ -9,6 +9,17 @@ import { z } from 'zod';
 
 const ROOT = 'src/content/docs';
 
+// What someone running a guide as a workshop needs. A guide has one set; a workshop in parts has one for each part.
+const address = z.string().regex(/^(https:\/\/|\/[^/])/, 'needs a full https:// address, or a /path to a file in public/');
+const lesson = z.object({
+  slides: z.url().optional(), // the deck people present (Figma, Google Slides, Canva, Pitch...), shown above the guide
+  slides_source: z.url().optional(), // the same deck where it can be copied and edited, when that is another address
+  slides_pdf: address.optional(), // the deck as a PDF, for when the deck's site is slow or blocked
+  notes: address.optional(), // speaker notes, or a sheet to hand out
+  poster: address.optional(), // a poster to hang up before the workshop
+  video: z.url().optional(), // a walkthrough video, shown above the guide
+});
+
 // Fields every page can have. The rules only guides must follow (difficulty, time, topics, a real ysws slug, a url
 // for links) are checked in src/lib/guides.ts, which fails the build with a clear error.
 const fields = z.object({
@@ -36,8 +47,9 @@ const fields = z.object({
   thumbnail: z.string().optional(), // CDN URL (a local ./cover.png only shows after the upload script runs)
   url: z.url().optional(), // for type: link
   license: z.string().optional(), // the original's licence when it isn't this repo's, like "CC BY-SA 4.0"
-  slides: z.url().optional(), // a slide deck, shown above the guide
-  video: z.url().optional(), // a walkthrough video, shown above the guide
+  ...lesson.shape,
+  // For a workshop in parts: the materials of each part. "part: 2" belongs to the heading "## Part 2: ...".
+  parts: z.array(lesson.extend({ part: z.number().int().positive() })).optional(),
   imported: z.boolean().optional(), // made by scripts/import-guides.mjs, which may rewrite it
   // Set to false on guides that are not a build (reference, tips, process, links): hides the "You built it!" card.
   finish: z.boolean().optional(),
@@ -66,6 +78,7 @@ const fields = z.object({
     .optional(),
 });
 
+export type Lesson = z.infer<typeof lesson>;
 export type PageData = z.infer<typeof fields>;
 export type Entry = {
   /** The page's address without slashes at the ends: "guides/blink", "ysws/pixl", "docs/write" or "index". */
@@ -77,17 +90,19 @@ export type Entry = {
   filePath: string;
 };
 
-function read(): Entry[] {
+/** Every Markdown file in a folder, with its front matter checked. src/lib/pages.ts reads its own two folders with it. */
+export function readFolder<T extends z.ZodType>(root: string, schema: T) {
+  type Item = { id: string; data: z.infer<T>; body: string; filePath: string };
   const problems: string[] = [];
-  const entries = (readdirSync(path.join(process.cwd(), ROOT), { recursive: true }) as string[])
+  const entries = (readdirSync(path.join(/* turbopackIgnore: true */ process.cwd(), root), { recursive: true }) as string[])
     .map((f) => f.replaceAll('\\', '/'))
     .filter((f) => /\.mdx?$/.test(f))
     .sort()
-    .flatMap((file): Entry[] => {
-      const filePath = `${ROOT}/${file}`;
+    .flatMap((file): Item[] => {
+      const filePath = `${root}/${file}`;
       // Normalise Windows line endings, so a CRLF checkout builds the same site.
-      const { data, content } = matter(readFileSync(path.join(process.cwd(), filePath), 'utf8').replace(/\r\n?/g, '\n'));
-      const checked = fields.safeParse(data);
+      const { data, content } = matter(readFileSync(path.join(/* turbopackIgnore: true */ process.cwd(), filePath), 'utf8').replace(/\r\n?/g, '\n'));
+      const checked = schema.safeParse(data);
       if (!checked.success) {
         problems.push(...checked.error.issues.map((i) => `${filePath}: ${i.path.join('.') || 'front matter'}: ${i.message}`));
         return [];
@@ -97,6 +112,7 @@ function read(): Entry[] {
   if (problems.length) throw new Error(`Some pages need fixing:\n  ${problems.join('\n  ')}`);
   return entries;
 }
+const read = (): Entry[] => readFolder(ROOT, fields);
 
 let all: Entry[] | undefined;
 let byId: Map<string, Entry> | undefined;
@@ -120,7 +136,7 @@ export function lastUpdated(filePath: string): Date | undefined {
   if (!dates) {
     dates = new Map();
     try {
-      const log = execFileSync('git', ['log', '--format=t:%cI', '--name-only', '--', ROOT], { encoding: 'utf8', maxBuffer: 1 << 28 });
+      const log = execFileSync('git', ['log', '--format=t:%cI', '--name-only', '--', 'src/content'], { encoding: 'utf8', maxBuffer: 1 << 28 });
       let date = '';
       for (const line of log.split('\n')) {
         if (line.startsWith('t:')) date = line.slice(2);
