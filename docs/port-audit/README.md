@@ -13,12 +13,14 @@ Everything below this section describes the site **before** the fixes on the `re
 | Services | Conduct in 11 languages, privacy and terms, safeguarding, newsletters, previews and the old APIs are here. |
 | Translations | All 37 locale pages of Workshops are here, with a language choice on the guide. |
 | Pictures | Guide pictures are on cdn.hackclub.com, except a handful that wait for the next upload run. Pages know their sizes, so nothing jumps while they load. |
+| Lost material | The first import dropped pictures, audio and videos whose links looked dead. The ones the Internet Archive or the original site still had are back, most of them in Seven Segment Display, micro:bit Flappy Bird, Python Turtle and the music theory guide. |
 | Descriptions | Every picture in a guide, a docs page or a translation says what it shows. |
 | Quality | The workshops that needed Replit or Glitch are rewritten, section links work, and licences and dead services are cleaned up. The open flags are in [guide-flags.md](../guide-flags.md). |
 
 What is still open:
 
 - **469 of the 573 guides have no check date.** Nobody has followed them from start to finish. The other 104 have one.
+- About 100 pictures of old workshops are gone everywhere, mostly in Full-Stack Todo App, Git and GitHub, and the Christmas tree in Python. Their steps still read on their own, but new screenshots would help.
 - Old newsletters lost some pictures for good (41 on Google and 13 on Slack), 17 more are on postal.hackclub.com, and 316 have no description.
 - Nest only serves files, so it can't make smaller pictures or show previews. Workshops needs the normal `npm run build` and `npm start`.
 - Set `SITE_URL` to the Workshops address and change the repository links in `src/lib/site.ts` during the port.
