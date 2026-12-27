@@ -170,7 +170,7 @@ Now, you can link to this CSS file in your `index.html` like this:
 <link rel="stylesheet" href="/public/style.css" />
 ```
 
-Now, when you refresh the page, you should see the new styling applied!
+Restart the server with `go run main.go` after changing Go code or templates, then refresh the page to see the new styling!
 
 ---
 
@@ -203,7 +203,7 @@ To use SQLite in Go, we can use the `github.com/mattn/go-sqlite3` package. Let's
 go get github.com/mattn/go-sqlite3
 ```
 
-Note: `github.com/mattn/go-sqlite3` uses CGO, so you may need a C compiler installed. On Linux/macOS, you 90% likely already have one. On Windows, you can install MinGW or use WSL (Windows Subsystem for Linux).
+`github.com/mattn/go-sqlite3` needs a C compiler and cgo. Check `gcc --version` (or `clang --version`) and make sure `go env CGO_ENABLED` prints `1`. On Windows, you can use MinGW-w64 or work in WSL.
 
 To keep main.go clean, let's make a new file called `db.go` in a new directory `db`, which will handle the database.
 
@@ -254,7 +254,7 @@ func init() {
 }
 ```
 
-Make sure your `main.go` imports the `strings` package used above, your local database package, and Gin. Use the same module path that you put in `go.mod`:
+Make sure your `main.go` imports the `strings` package we'll use below, your local database package, and Gin. Use the same module path that you put in `go.mod`:
 
 ```go
 import (
@@ -265,7 +265,7 @@ import (
 )
 ```
 
-Now, we can use `db.DB` to interact with the database in our POST route:
+Replace the empty `r.POST` block inside `main()` with this one. Keep it above `r.Run()`.
 
 ```go
 // r.POST defines a route for the HTTP POST method.
@@ -308,7 +308,7 @@ r.POST("/post", func(ctx *gin.Context) {
 
 Now, when you submit the form, it will add the post to the database. But we still need to display the posts on the main page.
 
-To do that, we'll be making a type struct to represent a post, and then we'll query the database for all posts, scan them into a variable, and pass that variable to the template.
+Replace the existing `r.GET("/", ...)` block inside `main()` with the code below. We'll use a struct to represent a post, query the database for all posts, and pass them to the template.
 
 ```go
 type Post struct {

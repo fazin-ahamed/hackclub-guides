@@ -23,7 +23,7 @@ Teleop and autonomy both ask for movement. They should not publish at the same t
 
 ## Use Standard Teleop First
 
-The standard keyboard teleop package is the required first teleop tool because it is widely used and publishes plain `geometry_msgs/msg/Twist` messages. It proves your robot package speaks the normal ROS movement interface.
+The [standard keyboard teleop package](https://github.com/ros2/teleop_twist_keyboard/tree/2.4.1) publishes plain `geometry_msgs/msg/Twist` messages. It proves your robot package speaks the normal ROS movement interface.
 
 Install it on the computer that will drive the robot:
 
@@ -32,11 +32,10 @@ sudo apt update
 sudo apt install -y ros-jazzy-teleop-twist-keyboard
 source /opt/ros/jazzy/setup.bash
 ros2 run teleop_twist_keyboard teleop_twist_keyboard \
-  --ros-args \
-  -p key_timeout:=0.6
+  --ros-args -p speed:=0.08 -p turn:=0.35
 ```
 
-Terminal keyboard input depends on your terminal's key-repeat behavior. `key_timeout` stops a stale held command after keyboard input stops, and the motor node's watchdog remains the final safety fallback. If you want actual key-press and key-release events later, use the optional [event-based keyboard teleop guide](https://waypoint.hackclub.com/extras/event-based-keyboard-teleop/) after standard teleop works.
+Press `k` to send a stop command. Releasing a key sends no message. If key repeat stops, the motor node's watchdog zeros the outputs after `command_timeout_s`. Check that on a stand before floor driving. Exit teleop with `Ctrl+C` before trying autonomy. If you want actual key-press and key-release events later, use the optional [event-based keyboard teleop guide](https://waypoint.hackclub.com/extras/event-based-keyboard-teleop/) after standard teleop works.
 
 ## Design Your Autonomous Routine
 
@@ -69,6 +68,7 @@ import math
 
 from geometry_msgs.msg import Twist
 import rclpy
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 
 
@@ -107,6 +107,8 @@ class SimpleAuton(Node):
         self.publish_motion(0.0, 0.0)
         self.get_logger().info('Simple autonomous routine armed')
 ```
+
+Indent `read_duration`, `read_speed`, `tick`, and `publish_motion` inside `SimpleAuton`, level with `__init__`. Keep `main` at file level.
 
 The tuple shape is `(name, duration_seconds, linear_x_mps, angular_z_rad_s)`.
 
@@ -168,7 +170,8 @@ The node must publish zero:
 - before the first movement segment
 - between movement segments
 - after the last segment
-- when it receives `Ctrl+C`
+
+On `Ctrl+C`, ROS may already have shut down. The motor node must stop its own outputs on shutdown, and its watchdog must stop them if only the command publisher exits.
 
 ```python
 def main(args=None):
@@ -176,10 +179,9 @@ def main(args=None):
     node = SimpleAuton()
     try:
         rclpy.spin(node)
-    except KeyboardInterrupt:
-        node.publish_motion(0.0, 0.0)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
     finally:
-        node.publish_motion(0.0, 0.0)
         node.destroy_node()
         if rclpy.ok():
             rclpy.shutdown()
@@ -235,6 +237,26 @@ def generate_launch_description():
 
 `IncludeLaunchDescription` starts another launch file from this one. `PythonLaunchDescriptionSource` tells ROS that the included file is a Python launch file. Including normal bringup keeps you from copying the motor, odometry, IMU, and transform nodes into a second file and accidentally letting the two launch files drift apart.
 
+## Build and Check
+
+```bash
+WORKSPACE_NAME="cool_rover_ws"
+PACKAGE_NAME="cool_rover"
+
+cd ~/"$WORKSPACE_NAME"
+source /opt/ros/jazzy/setup.bash
+colcon build --symlink-install
+source install/setup.bash
+ros2 pkg executables "$PACKAGE_NAME"
+ros2 launch "$PACKAGE_NAME" auton.launch.py --show-args
+```
+
+Expected result: the executable list includes `simple_auton`, and ROS can find `auton.launch.py` from the installed package.
+
+## Run on the robot
+
+Wait until you have completed the stand and manual driving checks in [Put Your Package on a Robot](/guides/waypoint-ros2-robot-bringup/). Start with the wheels off the ground.
+
 Run autonomy with one launch command. Do not start `bringup.launch.py` separately first; `auton.launch.py` already includes it. Do not run keyboard teleop at the same time.
 
 ```bash
@@ -255,21 +277,3 @@ ros2 topic info /cmd_vel --verbose
 ```
 
 Expected result during normal autonomous driving: one command publisher, your `simple_auton` node, and the motor/odometry subscribers.
-
-## Build and Check
-
-```bash
-WORKSPACE_NAME="cool_rover_ws"
-PACKAGE_NAME="cool_rover"
-
-cd ~/"$WORKSPACE_NAME"
-source /opt/ros/jazzy/setup.bash
-colcon build --symlink-install
-source install/setup.bash
-ros2 pkg executables "$PACKAGE_NAME"
-ros2 launch "$PACKAGE_NAME" auton.launch.py --show-args
-```
-
-Expected result: the executable list includes `simple_auton`, and ROS can find `auton.launch.py` from the installed package.
-
-

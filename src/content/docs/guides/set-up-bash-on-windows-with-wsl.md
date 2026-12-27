@@ -1,6 +1,6 @@
 ---
 title: "Set up Bash on Windows with WSL"
-description: "Install WSL so you can write and run Bash scripts on a Windows PC without a virtual machine."
+description: "Install WSL so you can write and run Bash scripts on a Windows PC without setting up a virtual machine yourself."
 type: guide
 authors:
   - { name: "Hack Club", github: "hackclub" }
@@ -23,7 +23,7 @@ So you want to run and write Bash Scripts on Windows, but a Virtual Machine (VM)
 
 Happy that you're asking! WSL, also known as Windows Subsystem for Linux, is a Windows feature that lets you run a Linux environment on your Windows machine, without the need of a heavy virtual machine or dual booting. It lets you run Linux commands (including Bash scripts!), GUI apps (Windows 11 or 10 Build 19044 or newer), etc.
 
-WSL runs inside of a Hyper-V virtual machine. There's two version of WSL, WSL1 and WSL2. This guide will assume you are using the latest WSL2. You can read [here](https://learn.microsoft.com/en-us/windows/wsl/compare-versions) the difference between the two, and you can use:
+WSL 2 runs Linux inside a lightweight virtual machine that Windows manages for you. WSL 1 works differently. This guide will assume you are using the latest WSL2. You can read [here](https://learn.microsoft.com/en-us/windows/wsl/compare-versions) the difference between the two, and you can use:
 ```
 wsl --set-version <distro-name> 2
     
@@ -65,7 +65,7 @@ If you obtain a different message, like the one below, then that means that WSL 
 
 ![WSL installed but no distros](https://cdn.hackclub.com/01a2b495-4ee9-75a8-8c42-5baf66fa9f73/WSL-installed-no-distro.png)
 
-If you see a table with a distribution you want to use, skip to the first launch section.
+If you see a table with a distribution you want to use, launch it with `wsl -d Ubuntu` (use the name from your table) and skip to Step 4.
 
 ### Step 2: Installing WSL itself
 
@@ -119,18 +119,18 @@ For this guide we will stay with something simple (as we really don't need anyth
 
 When you're ready, you can run:
 ```
-wsl --install <distribution name>
+wsl --install -d Ubuntu
     
 ```
 
-to install your chosen distro. Here I'm installing Ubuntu:
+Replace `Ubuntu` with the name from `wsl --list --online` if you chose another distro.
 
 ![Ubuntu installing](https://cdn.hackclub.com/01a2b495-68ad-7410-888d-7d9d567a549f/ubuntu-install.png)
 
 (You may get, like me, a message saying that nested virtualization isn't available. For some reasons it appears but if the installation continues then you're fine).  
 When this is done you'll get a prompt saying `Create a default Unix user account:`. Type the username that you wish to use inside of this WSL instance, then press `Enter`, then choose a password and confirm it.
 
-Opt out of the analytics by typing `n` then `Enter` and... we're in!
+If Ubuntu asks about analytics, choose your preference and press `Enter`.
 
 ![Ubuntu prompt](https://cdn.hackclub.com/01a2b495-736a-74b4-9f05-a33f34feace5/ubuntu-prompt.png)
 
@@ -235,7 +235,7 @@ You'll be able to access all of it's subdirectories too, by clicking inside of t
 
 #### From PowerShell/CMD
 
-You can also access the WSL directories from PowerShell/CMD. You can do that by opening either of the two, and typing:
+In PowerShell, use `cd` with the network path below. In Command Prompt, use `pushd` in place of `cd`, then `popd` to return.
 ```
 cd \\wsl.localhost\<Name of your distro>
     
@@ -267,7 +267,7 @@ You can do the opposite and run Linux commands on Windows! You just prefix the c
 
 Do note that as for launching GUI apps from the Start Menu, if your WSL system is not running yet it can take some time before the commands run, even if it's a simple one.
 
-It can also allow you to run Bash scripts from your Windows drive with `wsl bash .\<script in the local folder>`  
+It can also allow you to run Bash scripts from your Windows drive with `wsl bash ./helloworld.sh` if `helloworld.sh` is in your current folder.
 If the script act weirdly or complain about `\r` characters, read the next section!
 
 ## Problems you may encounter
@@ -319,13 +319,13 @@ If you ever need to convert a path from WSL to Windows, or the opposite, WSL shi
 
 For example, I want to convert the path to the script on my Windows desktop to WSL to be able to run it. I simply run:
 ```
-wsl wslpath -ua "'C:\Users\Hash-AK\Desktop\helloworld.sh'"
+wsl.exe --exec wslpath -ua "C:\Users\Hash-AK\Desktop\helloworld.sh"
     
 ```
 
 ![wslpath convert Windows to Linux](https://cdn.hackclub.com/01a2b496-069c-7313-b606-5474fede7d6c/wslpath-ua-w2l.png)
 
-The quotes are needed so that neither PowerShell nor WSL strips the backslashes from the Windows path. `-ua` means "convert to Linux absolute path".
+Run that in PowerShell or CMD. `--exec` passes the path directly to `wslpath`. Double quotes keep paths with spaces together. `-ua` means "convert to Linux absolute path".
 
 To output Windows path from a Linux path, use `-w`:
 
@@ -370,18 +370,19 @@ Then, using `dos2unix`, convert it to an LF ending file.
 
 Finally, to be able to call it from any directory in WSL, you need to add it to the `PATH` variable. You can do so by putting it in `/home/<your user>/.local/bin` (create the directory if it doesn't exist yet):
 ```
-mv <path to the file on your desktop> ~/.local/bin/<name of the command without .sh at the end>
-    chmod +x ~/.local/bin/<name of the command>
-    
+mkdir -p ~/.local/bin
+mv "/mnt/c/Users/YOUR_NAME/Desktop/path-convert.sh" ~/.local/bin/path-convert
+chmod +x ~/.local/bin/path-convert
+export PATH="$HOME/.local/bin:$PATH"
 ```
 
-Run the above commands from WSL. They move your script in `~/.local/bin`, then add the `x` permission bit, which let you execute it. Use `cp` instead of `mv` if you want to keep a copy of the script on your desktop.
+Run the above commands from WSL, replacing `YOUR_NAME` and the desktop path as needed. They move your script in `~/.local/bin`, then add the `x` permission bit, which let you execute it. Use `cp` instead of `mv` if you want to keep a copy of the script on your desktop.
 
 ![Add to PATH](https://cdn.hackclub.com/01a2b496-2a1c-72c7-96a6-159e3d841adc/add-path.png)
 
-Close your session then reopen it before trying to use your command
+If your distro doesn't add `~/.local/bin` to your path when you log in, add the `export PATH` line to `~/.bashrc` too.
 
-Now you can use your newly-created command by running: `<name you gave your script> <a path to convert>`
+Now you can use your newly-created command by running: `path-convert '/mnt/c/Windows'`
 
 ![It's working!](https://cdn.hackclub.com/01a2b496-34aa-7577-a392-7c0283d4b5f9/its-working.png)
 

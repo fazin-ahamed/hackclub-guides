@@ -8,7 +8,7 @@ const STATIC = !!process.env.STATIC_SITE;
 
 const config: NextConfig = {
   ...(STATIC ? { output: 'export' as const } : { pageExtensions: ['tsx', 'ts', 'server.tsx'] }), // page.server.tsx: made on each visit, so only a real server has it
-  trailingSlash: true, // the addresses the guides already have: /guides/dodge/
+  trailingSlash: true, // the addresses the guides already have: /guides/blink/
   poweredByHeader: false,
   agentRules: false, // no AGENTS.md written into the repo by `npm run dev`
   outputFileTracingExcludes: { '*': ['public/**', 'src/content/**'] }, // every page is made at build time, so a server needs none of it
@@ -37,7 +37,7 @@ const config: NextConfig = {
       { source: '/conduct', has: [{ type: 'query', key: 'lang', value: '(?<lang>(?!english)[a-z]+)' }], destination: '/conduct/:lang/', permanent: true },
       { source: '/content/:path*', destination: 'https://raw.githubusercontent.com/hackclub/hackclub/main/:path*', permanent: false },
     ],
-    // A page's Markdown: /guides/dodge.md next to /guides/dodge/ (src/app/md).
+    // A page's Markdown: /guides/blink.md next to /guides/blink/ (src/app/md).
     rewrites: async () => [
       { source: '/:path*.md', destination: '/md/:path*.md' },
       // The API of workshops.hackclub.com, for the sites that read it.

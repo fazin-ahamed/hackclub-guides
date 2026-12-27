@@ -16,7 +16,7 @@ imported: true
 
 ## Install GitHub Desktop
 
-GitHub is a website that keeps your code safe and lets anyone read it. GitHub Desktop is its free app for Mac and Windows, and it does everything on this page with buttons.
+GitHub is a website where you can back up your code and choose who can read it. GitHub Desktop is its free app for Mac and Windows, and it does everything on this page with buttons.
 
 You do not have to use GitHub Desktop. If you already commit another way, keep doing that. GitHub Desktop is the simplest way to start if you are new.
 
@@ -30,7 +30,7 @@ GitHub Desktop says the folder is not a Git repository yet. Click "create a repo
 
 ![Adding a local repository in GitHub Desktop](https://cdn.hackclub.com/01a2b487-98ae-7b12-ba57-c79b9c1860f8/github-desktop-add.webp)
 
-## Commit about once an hour
+## Commit your changes
 
 A commit saves a snapshot of your code. The files you changed show up in the Changes list. Type a few words that say what you did, and press the blue Commit button.
 
@@ -40,7 +40,7 @@ Commit as you work. Small, messy commits are fine.
 
 ## Publish it
 
-Press "Publish repository" at the top of the window. Untick "Keep this code private".
+Press "Publish repository" at the top of the window. Leave "Keep this code private" checked unless you want anyone to be able to see your code. Check that you haven’t included any passwords or tokens before publishing.
 
 ![The Publish repository window](https://cdn.hackclub.com/01a2b487-aab9-7ae8-a144-c9e8da7657c5/github-desktop-publish.webp)
 

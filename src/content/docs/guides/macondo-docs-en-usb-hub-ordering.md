@@ -12,9 +12,13 @@ ysws: macondo
 ---
 # Ordering
 
-::note{title="What you'll do here"}
-This is the last step: turn your finished board into a real, manufactured USB hub. You'll run a quick design check (the DRC), fix the one error that almost always shows up, then place a PCBA order on JLCPCB with the right color, surface finish, quantity, and BOM. No prior ordering experience needed, every click is shown below.
-::
+:::note[What you'll do here]
+You'll run a design rule check (DRC) and get a quote for assembly. You can stop at the quote. Manufacturing, parts, assembly and shipping cost money.
+:::
+
+:::caution[Before you order]
+The videos show a simplified practice board. A clean DRC can't tell you whether a USB port supplies power at the right time. Check the [clock and downstream power circuit](/guides/macondo-docs-en-usb-hub-schematics/) with an experienced builder first. Keep the example with always-powered USB-C outputs on screen only.
+:::
 
 Now that our board is finished, it's time to get it ordered! We're going for PCBA, which stands for Printed Circuit Board Assembly, because we're having the board assembled for us. This is perfect since we have some tiny, fine-pitch components that are hard to hand-solder, especially if you're just starting out.
 
@@ -22,7 +26,7 @@ But before we hit that order button, there's one small but very important check 
 
 ### DRC
 
-The Design Rule Checker, or DRC for short, is a tool that scans your design for any issues that could cause problems during manufacturing. It checks things like whether different nets are accidentally connected or if something else might prevent your board from being made correctly. If everything passes, you're good to go.
+The Design Rule Checker, or DRC for short, is a tool that scans your design for any issues that could cause problems during manufacturing. It checks things like whether different nets are accidentally connected or if something else might prevent your board from being made correctly.
 
 Running the DRC is easy. Just click on DRC in the bottom bar, then hit Check DRC.
 
@@ -30,15 +34,15 @@ Running the DRC is easy. Just click on DRC in the bottom bar, then hit Check DRC
   <source src="https://fallout.hackclub.com/docs-assets/guided-projects/usb-hub/20260218-2123-12.1039924.mp4" type="video/mp4">
 </video>
 
-You'll probably see a Differential Pair Error pop up. This happens because differential pairs ideally need to be the same length for high-speed signals. Since we're only making a USB 2.0 hub, the rules for equal lengths are pretty relaxed, so we can adjust the DRC settings.
+If you see a Differential Pair Error, select it to find the affected USB data pair. Check whether the problem is the spacing, width or length difference between the two traces.
 
-To fix it, go to Design in the top bar and click on Design Rules. A new tab will open. On the side, find Differential Pair, click it, and change the length tolerance to 10. Then hit Confirm, and you're all set.
+Open **Design → Design Rules → Differential Pair** and check the units and limits. The video changes the tolerance for one example. On your board, keep the traces close together and shorten unnecessary detours. For a length mismatch, use [Route → Differential Pair Equal Length Tuning](https://prodocs.easyeda.com/en/pcb/route-differential-pair-equal-length-tuning/) on the shorter trace.
 
 <video controls muted playsinline>
   <source src="https://fallout.hackclub.com/docs-assets/guided-projects/usb-hub/20260218-2124-07.0257039.mp4" type="video/mp4">
 </video>
 
-After updating the tolerance, click Check DRC again. This time, you should see no more errors, which means your design is ready to go!
+Rebuild the copper areas with **Shift + B** and click **Check DRC** again. Resolve any remaining errors before uploading the design.
 
 <video controls muted playsinline>
   <source src="https://fallout.hackclub.com/docs-assets/guided-projects/usb-hub/20260218-2124-56.2626131.mp4" type="video/mp4">
@@ -54,7 +58,7 @@ With the DRC clean, you're ready to send the board off. To place your order, cli
   <source src="https://fallout.hackclub.com/docs-assets/guided-projects/usb-hub/20260218-2131-45.1865201.mp4" type="video/mp4">
 </video>
 
-There are a lot of settings here, which can be a bit overwhelming, but the only ones you really need to worry about are PCB Color and Surface Finish.
+First check the board outline, dimensions, layer count and quantity against your design. Then you can pick your PCB Color and Surface Finish.
 
 ![JLCPCB's order page with the board preview and PCB settings](https://cdn.hackclub.com/01a2b4a4-8994-706f-9229-3c165cfc6dcd/Pasted-20image-2020260218163322.webp)
 
@@ -64,20 +68,20 @@ PCB Color is pretty straightforward. It decides the color of your board. The def
 
 Surface Finish refers to how the exposed pads on your PCB are coated. HASL is the default and gives a silver finish. HASL Lead Free is the same but without lead, and ENIG gives a gold finish. For this project, I recommend using HASL, though you can choose the Lead Free option if you prefer.
 
-Next, scroll down and select the PCB Assembly option. In the configurations, make sure the PCBA Type is set to Economic and the PCBA Quantity is 2. You can leave the rest of the settings as they are.
+Next, scroll down and select the PCB Assembly option. I chose Economic assembly and two assembled boards for the example. Check which options are available for your parts and how many boards you actually want assembled.
 
 <video controls muted playsinline>
   <source src="https://fallout.hackclub.com/docs-assets/guided-projects/usb-hub/20260218-2139-57.9695767.mp4" type="video/mp4">
 </video>
 
-Now click Next, and then Next again. You'll reach the BOM page. Make sure all the parts are selected, since some may be unchecked by default. After that, just continue through the rest of the steps.
+Continue to the bill of materials (BOM). Check each part number, value, package and quantity, including anything left unselected. In the [assembly preview](https://jlcpcb.com/help/article/common-pcba-after-sales-issues-and-faq), check the connectors face outward and pin 1 of the chip matches your layout.
 
 <video controls muted playsinline>
   <source src="https://fallout.hackclub.com/docs-assets/guided-projects/usb-hub/20260218-2143-05.3479768.mp4" type="video/mp4">
 </video>
 
-You'll reach the quote and order page. Here you just need to enter a product description. It doesn't really matter what you put, so I chose DIY. Then click Save to Cart, and you're done.
+On the quote page, describe the board accurately, for example “USB 2.0 hub”. Check the price breakdown before saving it to your cart.
 
 ![JLCPCB's product description menu with DIY selected](https://cdn.hackclub.com/01a2b4a4-9a46-7214-8a14-96cfdfd382be/Pasted-20image-2020260218164615.webp)
 
-Now you can go ahead and order your very own custom USB Hub!
+If you decide to order, check the final total including delivery and any taxes before paying.

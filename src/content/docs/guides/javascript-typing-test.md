@@ -25,7 +25,7 @@ This project will be more fun to code if you have a general understanding of HTM
 
 ## Step 0: The starter
 
-You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/guides/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer. Then paste these in:
+You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/docs/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer. Then paste these in:
 
 ```html title="index.html"
 <!DOCTYPE html>
@@ -166,6 +166,7 @@ I'll go over this line by line. We make an empty ```errors``` array to store any
 Now that we've declared all of our variables, we need to start our event listener. The event listener simply consists of a function that runs when a key is pressed. The event listener will call the ```handleKey(key)``` function that takes care of the key that was pressed. Add this code at the end of your file:
 ```javascript
 document.addEventListener('keydown', event => {
+    if (currentPos === textArr.length) return;
     if (event.key === ' ') {
         event.preventDefault();
     }
@@ -184,7 +185,7 @@ We add a listener on the JavaScript ```document``` variable, using JavaScript's 
 
 The first argument is the ```'keydown'``` string. This string tells the listener to activate once any key is pressed down. The second argument is a function. That function is called whenever our listener picks up a ```'keydown'``` event. The function takes one argument: the ```event``` variable. This variable contains information about our event.
 
-The function we use first checks if ```event.key``` is a space (empty string). It does this by using the ```===``` operator. That operator compares two values. If they are the same it returns ```true```. To check what ```event```'s properties are on a certain keypress, check out [keycode.info](https://keycode.info).
+The function we use first checks if ```event.key``` is a space (`' '`). It does this by using the ```===``` operator. That operator compares two values. If they are the same it returns ```true```. To check what ```event```'s properties are on a certain keypress, check out [keycode.info](https://keycode.info).
 
 ```event.key``` returns the literal string representation of the key that was pressed. If it is a space, we use the ```event``` [```preventDefault()```](https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault) function. That function prevents the normal behavior of the key. Without this, whenever we type a space the page scrolls automatically to the end (which is very annoying).
 
@@ -235,6 +236,7 @@ let currentTime = 0;
 let repeat;
 
 document.addEventListener('keydown', event => {
+    if (currentPos === textArr.length) return;
     if (event.key === ' ') {
         event.preventDefault();
     }
@@ -269,7 +271,7 @@ function handleKey(key) {
             errors.push(textArr[currentPos]);
         }
     } else {
-        if (event.key === 'Backspace') {
+        if (key === 'Backspace') {
             if (textArr[currentPos] === ' ') {
                 span.backgroundColor = 'transparent';
             } else {
@@ -302,7 +304,7 @@ Now we need to add the final segement of our code: the ```handleEnd()``` functio
 function handleEnd() {
     let wpm = Math.floor(textArr.length / 5 / (currentTime / 60));
     let accuracy = Math.floor(
-        ((textArr.length - errors.length) / textArr.length) * 100,
+        (textArr.length / (textArr.length + errors.length)) * 100,
     );
     let multiples = Math.floor(currentTime / 60);
     let seconds = currentTime - multiples * 60;
@@ -313,7 +315,7 @@ function handleEnd() {
     resultsContainer.style.display = 'block';
 }
 ```
-First off, we calculate the time, the wpm, and the accuracy. If you want to learn how they are calculated, refer to [this site](https://www.speedtypingonline.com/typing-equations). But basically, we use `Math.floor()` to round results down, and divide by integers to compute our result. We finally store them in variables. JavaScript math operations follow the order of operations (PEMDAS). Therefore we can ensure that our result is accurate.
+We count five correct characters as one word. Accuracy is the percentage of counted attempts that were correct, so we divide the number of correct characters by that number plus the mistakes. If you want to learn how they are calculated, refer to [this site](https://www.speedtypingonline.com/typing-equations). But basically, we use `Math.floor()` to round results down, and divide by integers to compute our result. We finally store them in variables. JavaScript math operations follow the order of operations (PEMDAS). Therefore we can ensure that our result is accurate.
 
 As for the time, we get the minutes first. To get the minutes we divide the time by 60. The remainder is chopped off because we use ```Math.floor()``` (```Math.floor()``` rounds the result down). We then store the leftover seconds in ```seconds```. We modify the ```innerHTML``` properties of our ```wpmText```, ```accuracyText```, and ```timeText``` variables. Remember that these variables were declared at the very top of our file and refer to HTML elements. 
 

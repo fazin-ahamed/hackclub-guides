@@ -71,7 +71,7 @@ SLACK_BOT_TOKEN="xoxb-your-bot-token"
 
 And make a `.gitignore` file, so we don't accidentally upload our tokens to Git:
 
-```gitignore
+```text title=".gitignore"
 .env
 !.env.example
 ```

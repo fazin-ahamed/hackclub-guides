@@ -32,7 +32,7 @@ Basic knowledge of:
 
 ## Part 2: Setting Up The Environment
 
-You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/guides/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
+You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/docs/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
 
 ![Excited doge](https://cdn.hackclub.com/01a28fec-7ca6-7934-a836-ca7045d6ad81/0giphy.gif)
 
@@ -127,7 +127,7 @@ Our HTML code so far:
 </html>
 ```
 
-If you run the website now by clicking the green "Run" button at the top, you'll notice that the elements look kinda weird, something like this:
+If you save your files and check the preview now, you'll notice that the elements look kinda weird, something like this:
 
 ![website without div tags](https://cdn.hackclub.com/01a28fec-81bb-74a0-a2ba-92c394676de2/0image.png)
 
@@ -333,9 +333,10 @@ Navigate to the `script.js` file and:
     });
     ```
 
-  4. Inside the `EventListener`, we'll use the [FileReader API](https://developer.mozilla.org/en-US/docs/Web/API/FileReader) to read the meme template from the filesystem as a [DataURL](http://developer.mozilla.org/en-US/docs/Web/API/FileReader/readAsDataURL):
+  4. Inside the `EventListener`, we'll use the [FileReader API](https://developer.mozilla.org/en-US/docs/Web/API/FileReader) to read the meme template from the filesystem as a [DataURL](https://developer.mozilla.org/en-US/docs/Web/API/FileReader/readAsDataURL):
   
     ```javascript
+    if (!imageInput.files.length) return alert('Choose an image first!');
     const reader = new FileReader();
     reader.readAsDataURL(imageInput.files[0])
     ```
@@ -415,6 +416,7 @@ window.addEventListener('DOMContentLoaded', () => {
   // Generate button click listener
   generateBtn.addEventListener('click', () => {
     // Read image as DataURL using the FileReader API
+    if (!imageInput.files.length) return alert('Choose an image first!');
     const reader = new FileReader();
     reader.onload = () => {
       const img = new Image();
@@ -431,7 +433,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 </details>
 
-**_And with this, we've finished coding our Meme-Genie! Check out what you've just built by clicking the "Run" Button at the top._**
+**_And with this, we've finished coding our Meme-Genie! Save your files, choose an image in the preview, type your captions, and click Generate!_**
 
 ![Final Output](https://cdn.hackclub.com/01a28fec-8698-7c91-85cc-59230156db8e/0ezgif.com-gif-maker.gif)
 
@@ -451,7 +453,7 @@ Here are some things you can try to add:
 
 ## Part 5: The End
 
-To share your meme generator, [put it online](/guides/place-to-code/#put-your-page-online).
+To share your meme generator, [put it online](/docs/place-to-code/#put-your-page-online).
 
 If you're stuck, ask your club leader or someone on the [Hack Club Slack](https://hackclub.com/slack)!
 

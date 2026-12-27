@@ -16,8 +16,6 @@ imported: true
 
 Good commits aren't a moral exercise. They're a tool that makes your project easier to read, easier to revisit weeks from now, and easier to show off when someone asks "how did you build this?"
 
-Reviewers do look at your repo. A clean commit history is one of the cheapest signals you can send that you take your work seriously.
-
 ### The two rules that matter
 
 #### 1. One commit, one change

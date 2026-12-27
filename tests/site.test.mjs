@@ -25,7 +25,7 @@ function leads(address) {
   return existsSync(file) && statSync(file).isFile();
 }
 
-test('the site is built', () => assert.ok(pages.length > 300, `only ${pages.length} pages in ${APP}`));
+test('the site is built', () => assert.ok(pages.length > 600, `only ${pages.length} pages in ${APP}`));
 
 test('every redirect to this site leads to a page', () => {
   const broken = [...moved].filter(([, to]) => to.startsWith('/') && !leads(to)).map(([from, to]) => `${from} -> ${to}`);
@@ -74,7 +74,7 @@ test('the site calls itself Workshops, and people who search for Hack Club Guide
 
 test('canonical links, the sitemap and the API docs name one address', () => {
   const { origin } = new URL(process.env.SITE_URL ?? 'https://workshops.hackclub.com');
-  assert.ok(readFileSync(path.join(APP, 'guides/dodge.html'), 'utf8').includes(`<link rel="canonical" href="${origin}/guides/dodge/"/>`));
+  assert.ok(readFileSync(path.join(APP, 'guides/blink.html'), 'utf8').includes(`<link rel="canonical" href="${origin}/guides/blink/"/>`));
   const sitemap = [...readFileSync(path.join(APP, 'sitemap.xml.body'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.deepEqual(sitemap.filter((a) => !a.startsWith(`${origin}/`)), []);
   const docs = files.filter((f) => /^md\/docs\/api.*\.body$/.test(f)).map((f) => readFileSync(path.join(APP, f), 'utf8')).join('\n');
@@ -87,6 +87,18 @@ test('/guides/ links to every guide', () => {
   assert.deepEqual(guides.filter((g) => g.type !== 'link' && !list.includes(`href="/${g.slug}/"`)).map((g) => g.slug), []);
 });
 
+test('published workshops open directly and have no program submission forms', () => {
+  const { guides } = JSON.parse(readFileSync(path.join(APP, 'api/v1/guides.json.body'), 'utf8'));
+  for (const { slug, translations } of guides) {
+    assert.ok(!moved.has(`/${slug}`), slug);
+    for (const t of translations) assert.ok(!moved.has(new URL(t.url, 'https://here').pathname.replace(/\/$/, '')), t.url);
+  }
+  for (const page of pages.filter((f) => f.startsWith('guides/'))) {
+    const html = readFileSync(path.join(APP, page), 'utf8').replace(/<script\b[\s\S]*?<\/script>/g, '');
+    assert.doesNotMatch(html, /href="https?:\/\/forms\.hackclub\.com\/|>Submit to [^<]+<\/a>/i, page);
+  }
+});
+
 test('the pages kept from the old sites are built', () => {
   const count = (start) => pages.filter((f) => f.startsWith(start)).length;
   const translations = readdirSync('src/content/translations').filter((f) => f.endsWith('.md')).map((f) => f.replace(/^(.*)\.([^.]+)\.md$/, 'guides/$1/$2.html'));
@@ -96,8 +108,9 @@ test('the pages kept from the old sites are built', () => {
 
 test('the API lists what someone needs to run a workshop', () => {
   const { guides } = JSON.parse(readFileSync(path.join(APP, 'api/v1/guides.json.body'), 'utf8'));
-  assert.ok(guides.some((g) => g.slides && g.slidesPdf));
-  const { translations } = guides.find((g) => g.slug === 'guides/drum-pad');
+  assert.ok(guides.filter((g) => g.slidesPdf).length >= 10);
+  assert.ok(guides.some((g) => g.parts.length > 1 && g.parts[0].slides));
+  const { translations } = guides.find((g) => g.slug === 'guides/clicker-game');
   assert.ok(translations.length && translations.every((t) => leads(new URL(t.url, 'https://here').pathname)));
 });
 

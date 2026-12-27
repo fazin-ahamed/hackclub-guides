@@ -15,7 +15,7 @@ export default function Heidi() {
         the Tribute guide.
       </p>
       <ul className="actions">
-        <li><Link className="pill main" href="/guides/gamemaker-platformer-heidi-jump/">The Legend of Heidi</Link></li>
+        <li><Link className="pill main" href="/guides/make-a-game-in-gamemaker/">The Legend of Heidi</Link></li>
         <li><Link className="pill" href="/">All guides</Link></li>
       </ul>
     </StandalonePage>

@@ -31,7 +31,7 @@ Apart from building the drum pad, you will also be learning about different type
 
 ## Getting started
 
-You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/guides/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer. We'll start with the structure of the drum pad, in `index.html`.
+You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/docs/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer. We'll start with the structure of the drum pad, in `index.html`.
 
 ## HTML
 
@@ -260,7 +260,7 @@ If you run your code now, you should see a working drum pad!
 
 ## Hacking
 
-Now that you have finished building, [put your drum pad online](/guides/place-to-code/#put-your-page-online) and share the link with your friends and in the Hack Club Slack.
+Now that you have finished building, [put your drum pad online](/docs/place-to-code/#put-your-page-online) and share the link with your friends and in the Hack Club Slack.
 
 But you're not done yet. There are many ways this project can be expanded on. Here are a few examples:
 

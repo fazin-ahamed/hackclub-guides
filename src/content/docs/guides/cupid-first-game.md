@@ -25,11 +25,11 @@ This guide assumes basic familiarity with coding (variables, conditionals, loops
 
 You can read this guide right inside the [editor](https://cupid.hackclub.com/editor/) under the **Guide** tab below the game screen (next to **Docs** and **Console**), or keep it open in a separate tab. Type the code yourself instead of copying and pasting so you actually pick up Lua and LÖVE's syntax.
 
-If you run into issues, feel free to ask in [#cupid-help](https://hackclub.enterprise.slack.com/archives/C0CPBU1H4P4) on the Hack Club Slack! You can also expand the checkpoint at the bottom of any step to compare your whole `main.lua`, or look up functions on the [LÖVE wiki](https://love2d.org/wiki/Main_Page).
+If you run into issues, feel free to ask in [#cupid-help](https://hackclub.enterprise.slack.com/archives/C0CPBU1H4P4) on the Hack Club Slack! If you get an error, check the line number in the console and look up the function on the [LÖVE wiki](https://love2d.org/wiki/Main_Page).
 
 A few quick things about the editor:
 
-- Press [[F5]] (or click **Run**) to save and run your game on the right. Click inside the game screen before pressing keys so it receives your input.
+- Press <kbd>F5</kbd> (or click **Run**) to save and run your game on the right. Click inside the game screen before pressing keys so it receives your input.
 - Below the game screen you'll find **Docs** (the `cupid.lua` reference), **Guide** (this guide), and **Console**, which prints errors (with file and line number, like `main.lua:12`) and anything passed to `print()`.
 - Your project saves in your browser automatically, so you can close the tab and come back anytime.
 - In Lua, `--` starts a comment.
@@ -63,7 +63,7 @@ function love.draw()
 end
 ```
 
-Press [[F5]] (or click **Run**) to see it in action! LÖVE calls `love.draw` 60 times a second to redraw the screen. Here, `clear` fills the background purple and `rectangle` draws a pink square in the center.
+Press <kbd>F5</kbd> (or click **Run**) to see it in action! LÖVE calls `love.draw` 60 times a second to redraw the screen. Here, `clear` fills the background purple and `rectangle` draws a pink square in the center.
 
 ![A flat pink square centered on a purple screen](https://cdn.hackclub.com/01a2b495-34d9-7b52-afe3-ca10fa65290a/step-01.png)
 
@@ -115,7 +115,7 @@ function love.draw()
 end
 ```
 
-Now hit [[F5]], click the game window, and try out the arrow keys. You can move the square all around the screen (and straight off the edges).
+Now hit <kbd>F5</kbd>, click the game window, and try out the arrow keys. You can move the square all around the screen (and straight off the edges).
 
 > **If it doesn't work:** `attempt to index global 'player' (a nil value)` means `player` wasn't in scope yet. Check spelling and make sure `local player = ...` sits **above** `love.update` and `love.draw`.
 
@@ -175,7 +175,7 @@ function love.draw()
 end
 ```
 
-Run the game with [[F5]] and your sprite should appear in the center of the purple screen, ready to move around!
+Run the game with <kbd>F5</kbd> and your sprite should appear in the center of the purple screen, ready to move around!
 
 ![The pixel-art player sprite centered on the purple floor](https://cdn.hackclub.com/01a2b495-3f93-799f-91ab-33b05ac75361/step-03.png)
 
@@ -286,7 +286,7 @@ function love.update(dt)
 end
 ```
 
-Press [[F5]] and walk into a wall. It blocks you! Hold two arrow keys diagonally against a wall and you'll be able to slide across it (woah!!)
+Press <kbd>F5</kbd> and walk into a wall. It blocks you! Hold two arrow keys diagonally against a wall and you'll be able to slide across it (woah!!)
 
 > **Why?** Checking one axis at a time lets you slide along walls. Undoing both axes together would stop you on diagonal hits.
 
@@ -317,11 +317,11 @@ function love.update(dt)
 end
 ```
 
-`cupid.update(dt)` refreshes Cupid's input state each frame and belongs at the top of `love.update`. `cupid.input.axis("left", "right")` returns `-1`, `1`, or `0` for arrow keys, [[W]] [[A]] [[S]] [[D]], and gamepads.
+`cupid.update(dt)` refreshes Cupid's input state each frame and belongs at the top of `love.update`. `cupid.input.axis("left", "right")` returns `-1`, `1`, or `0` for arrow keys, <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>, and gamepads.
 
 [cupid.move](https://cupid.hackclub.com/docs/cupid#cupid-move-box-dx-dy-solids) handles wall collisions without gaps or tunneling. It also returns which sides hit a wall, which we'll use in Step 9 to make bouncy slimes.
 
-Hit [[F5]] and test moving around with [[W]] [[A]] [[S]] [[D]] or the arrow keys. You should slide cleanly right up against every wall!
+Hit <kbd>F5</kbd> and test moving around with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrow keys. You should slide cleanly right up against every wall!
 
 > **Why?** Why write `hitsWall` first? So `cupid.move` isn't a black box. Knowing how box overlap and per-axis sliding work makes it easier to build custom physics later, like pushing crates or one-way platforms :D
 
@@ -523,7 +523,7 @@ end
 
 `math.floor(time * sprite.fps) % sprite.frames + 1` cycles through frame numbers `1` to `sprite.frames`. We add `1` because Lua tables start at `1` instead of `0`. Passing `sprite.quads[frame]` to `love.graphics.draw` draws just that frame of the animation.
 
-Switch the coin line in `love.draw` from `drawSprite` to `drawAnimated`, then press [[F5]] to see your coin spin!
+Switch the coin line in `love.draw` from `drawSprite` to `drawAnimated`, then press <kbd>F5</kbd> to see your coin spin!
 
 ```lua
 function love.draw()
@@ -756,7 +756,7 @@ local function startGame()
 end
 ```
 
-In `love.load`, create `bigFont` at size `48` and remove the two `addSlime()` calls since `startGame` handles them now. Also bind [[Space]], [[Enter]], and gamepad A to a `"start"` action.
+In `love.load`, create `bigFont` at size `48` and remove the two `addSlime()` calls since `startGame` handles them now. Also bind <kbd>Space</kbd>, <kbd>Enter</kbd>, and gamepad A to a `"start"` action.
 
 ```lua
 function love.load()
@@ -806,7 +806,7 @@ local function updateSlimes(dt)
 end
 ```
 
-Update `love.update` so gameplay only runs when `state == "play"`, and otherwise wait for `cupid.input.pressed("start")`. Unlike `down`, `pressed` only fires once the frame a key goes down, so holding [[Space]] won't immediately restart the game.
+Update `love.update` so gameplay only runs when `state == "play"`, and otherwise wait for `cupid.input.pressed("start")`. Unlike `down`, `pressed` only fires once the frame a key goes down, so holding <kbd>Space</kbd> won't immediately restart the game.
 
 ```lua
 function love.update(dt)
@@ -887,7 +887,7 @@ end
 
 ![The Coin Chase title screen box drawn over the room, showing the controls and a gold coin on the right](https://cdn.hackclub.com/01a2b495-6753-7f87-8c98-ca1dcce415b5/step-10.png)
 
-Hit [[F5]], click the game, and press [[Space]] to play through a full round! You have a complete playable game now, and the last two steps add audio and a saved high score.
+Hit <kbd>F5</kbd>, click the game, and press <kbd>Space</kbd> to play through a full round! You have a complete playable game now, and the last two steps add audio and a saved high score.
 
 
 ## Step 11: Sound effects and music
@@ -1134,7 +1134,7 @@ function love.draw()
 end
 ```
 
-Play a round, grab a few coins, try to survive as long as you can, and press [[F5]] to restart the whole game. When it reloads, you'll notice your best score is still sitting there on the title screen! On Cupid, saves are stored in each player's browser, so everyone who plays your game keeps their own high score. You can use this save stuff like progression, stats, etc. permanently!
+Play a round, grab a few coins, try to survive as long as you can, and press <kbd>F5</kbd> to restart the whole game. When it reloads, you'll notice your best score is still sitting there on the title screen! On Cupid, saves are stored in each player's browser, so everyone who plays your game keeps their own high score. You can use this save stuff like progression, stats, etc. permanently!
 
 
 ## Next steps
@@ -1147,5 +1147,3 @@ Once you've got Coin Chase working, try messing with it before starting your own
 - **Drop power-ups.** Spawn an occasional extra heart or a short speed boost. You can use `cupid.after` from [cupid.lua](https://cupid.hackclub.com/docs/cupid) to reset the speed after a few seconds.
 
 Keep the [cupid.lua reference](https://cupid.hackclub.com/docs/cupid) and the [LÖVE wiki](https://love2d.org/wiki/Main_Page) handy while you experiment. The `cupid.lua` reference is also in the editor's **Docs** tab. Drop by [#cupid-help](https://hackclub.enterprise.slack.com/archives/C0CPBU1H4P4) on Slack whenever you want help or feedback.
-
-When you start a game of your own (this tutorial doesn't count!), click **Post devlog** in the editor as you build to share short updates and screenshots. Your first devlog creates the game's page, unlisted until you ship. When you're ready, click **Ship this version** on that page to earn coins toward prizes. Check the [FAQ](https://cupid.hackclub.com/#faq) to see what counts.

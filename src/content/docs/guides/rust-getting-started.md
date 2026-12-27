@@ -44,7 +44,7 @@ If you are using macOS or Linux, then open the Terminal app and paste in the fol
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
-If you're on Windows, visit [rustup.rs](http://rustup.rs/) and download and run the right installer for your computer.
+If you're on Windows, visit [rustup.rs](https://rustup.rs/) and download and run the right installer for your computer.
 
 ## Creating a new project
 
@@ -52,6 +52,7 @@ Now let's get onto the fun part! You'll want to start up your code editor, then 
 
 ```bash
 cargo new hn_cli
+cd hn_cli
 ```
 
 Let's see what we're doing here:
@@ -59,7 +60,7 @@ Let's see what we're doing here:
 - *Cargo* is the package management tool for Rust. It's the CLI you use when you want to create project, manage dependencies, run formatting and linting checks, and more.
 - We're creating a new *binary package* called "hn\_cli". This means that we're making an application rather than a library. Rust uses *snake\_case* for package names, hence the "hn\_cli" name.
 
-Now let's open the newly created "hn\_cli" folder and see its structure:
+Now let's open the newly created "hn\_cli" folder in the editor and see its structure:
 
 ```
 ❯ tree
@@ -139,7 +140,7 @@ Some common types you'll see:
 | `Vec<T>` | A growable list (like an array) |
 | `Option<T>` | A value that might or might not exist |
 
-*"What the heck is a <T>?"* you might ask. Good question! This is showing a *generic*, meaning that a `Vec` isn't just restricted to holding one type - for instance you can have a `Vec<String>` or `Vec<i32>` or even a `Vec<Vec<Vec<Option<i32>>>>`! Of course, you can't put an `i32` or some other non-`String` type into a `Vec<String>` - *all* values in the `Vec` need to have the same type as `T`.
+*"What the heck is a `<T>`?"* you might ask. Good question! This is showing a *generic*, meaning that a `Vec` isn't just restricted to holding one type - for instance you can have a `Vec<String>` or `Vec<i32>` or even a `Vec<Vec<Vec<Option<i32>>>>`! Of course, you can't put an `i32` or some other non-`String` type into a `Vec<String>` - *all* values in the `Vec` need to have the same type as `T`.
 
 ### Functions
 

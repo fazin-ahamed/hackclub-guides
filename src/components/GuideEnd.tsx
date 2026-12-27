@@ -89,7 +89,7 @@ export async function GuideEnd({ entry }: { entry: Entry }) {
   return (
     <>
       <Credits entry={entry} program={program} />
-      {d.finish !== false && <Finish entry={entry} program={program} />}
+      {d.finish !== false && <Finish entry={entry} />}
       <Neighbours slug={entry.id} />
       <WhatNext guides={await whatNext(entry.id, d.build_next)} />
     </>
@@ -158,27 +158,16 @@ function Credits({ entry, program }: { entry: Entry; program?: Program }) {
   );
 }
 
-function Finish({ entry, program }: { entry: Entry; program?: Program }) {
-  // A running program with a submit page gets its own button; ended programs don't.
-  const submit = program?.status === 'running' ? program.submit : undefined;
+function Finish({ entry }: { entry: Entry }) {
   return (
     <aside className="finish not-content" aria-label="You finished the guide" data-pagefind-ignore="">
       <Icon icon={PartyPopper} size={48} className="cheer" />
       <div className="say">
         <p className="big">You built it!</p>
-        <p>
-          {submit ? `Submit it to ${program!.name} on its site, then share it in #ship on the Hack Club Slack.` : 'Share what you made in the #ship channel on the Hack Club Slack.'}
-          {' '}People there love seeing new projects.
-        </p>
+        <p>Want feedback? Share what you made in the #ship channel on the Hack Club Slack.</p>
       </div>
       <div className="actions">
-        {submit && (
-          <a className="btn primary" href={submit}>
-            {iconOk(program!.icon) && <img className="plate" src={program!.icon} alt="" width="20" height="20" style={{ background: program!.color }} />}
-            Submit to {program!.name}
-          </a>
-        )}
-        <a className={`btn${submit ? '' : ' primary'}`} href="https://hackclub.slack.com/messages/ship">Share in #ship</a>
+        <a className="btn primary" href="https://hackclub.slack.com/messages/ship">Share in #ship</a>
         <a className="btn" href={editUrl(entry.filePath)}><Icon icon={Pencil} size={17} />Improve this guide</a>
       </div>
     </aside>

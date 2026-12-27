@@ -26,7 +26,7 @@ Close your eyes for a few seconds. Don't open them until I tell you.
 ...
 <br>
 
-Okay, open them. While your eyes were closed, I transported you to a parallel universe where gambling is legal. Oh and also you're now in a Vegas casino. Oh and also in this universe, Jeff Goldbum is the President of the United States, but nobody knows why. Yay!!! Now it's time to gamble with totally real money! And in this workshop, you're going to build a program that will allow you to do just that. (Minus the real money.)
+Okay, open them. While your eyes were closed, I transported you to a parallel universe where gambling is legal. Oh and also you're now in a Vegas casino. Oh and also in this universe, Jeff Goldblum is the President of the United States, but nobody knows why. Yay!!! Now it's time to gamble with totally real money! And in this workshop, you're going to build a program that will allow you to do just that. (Minus the real money.)
 
 <img src="https://cdn.hackclub.com/01a2b496-bbce-724d-a685-301305c8c1cc/in-article-how-to-play-craps-2.jpg" width="400" alt="Craps Tutorial">
 
@@ -36,7 +36,7 @@ Okay, open them. While your eyes were closed, I transported you to a parallel un
 
 First, if you don't know what craps is, I recommend taking a few minutes to [read up about it](https://www.venetian.com/casino/table-games/craps-basic-rules.html). Otherwise, this workshop may be confusing! You don't need to fully understand how to play, you just need to be kind of aware of the rules.
 
-We're writing this in C#. [Set up a C# project](/guides/place-to-code/#c) first: it takes a few minutes, and gives you a `Program.cs` file to write your code in. Don't worry if you've never written C# before: if you've written code in another language, you'll pick it up as you go.
+We're writing this in C#. [Set up a C# project](/docs/place-to-code/#c) first: it takes a few minutes, and gives you a `Program.cs` file to write your code in. Don't worry if you've never written C# before: if you've written code in another language, you'll pick it up as you go.
 
 ## Setting up the project
 
@@ -75,7 +75,7 @@ class MainClass
 }
 ```
 
-- We are creating a [random](https://docs.microsoft.com/en-us/dotnet/api/system.random?view=net-5.0) object which allows us to get random numbers later in our program.
+- We are creating a [random](https://learn.microsoft.com/en-us/dotnet/api/system.random) object which allows us to get random numbers later in our program.
 - The "balance" integer represents our money balance.
 - We are welcoming the user to Craps.
 
@@ -272,7 +272,7 @@ while (true)
 ```
 
 - Ask the user how much money they want to put down. We will ask them for their input in a moment.
-- Add the [try-catch](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/try-catch) statement so our program will not break if the user puts in a bad input. The catch portion will catch any errors and let the user know that they dod not put in a dollar amount.
+- Add the [try-catch](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/try-catch) statement so our program will not break if the user puts in a bad input. The catch portion will catch any errors and let the user know that they dod not put in a dollar amount.
 
 ### Finishing the Try Statement
 
@@ -453,6 +453,8 @@ If the user's total equals the point, they win. If they win, we let them know, a
 ## Final Code
 
 <img src="https://cdn.hackclub.com/01a2b487-c435-71e3-829a-f656a9411655/tenor.gif" width="400" alt="Kirby Gif">
+
+Save `Program.cs` and type `dotnet run` in your project folder to play.
 
 You are done! Congrats! Have fun virtually gambling!
 

@@ -6,7 +6,6 @@ authors:
   - { name: "acon", github: "acornitum" }
 credits:
   - { name: "Solder", for: "Hack Club's PCB program, the source of this guide", url: "https://github.com/hackclub/solder" }
-  - { name: "Solder", for: "the program it was first written for (ended)", url: "https://github.com/hackclub/solder" }
 source: "https://github.com/hackclub/solder/blob/main/src/pages/ordering-your-pcb.md"
 license: MIT
 topics: ["Tools", "Hardware"]
@@ -15,11 +14,6 @@ difficulty: beginner
 time: "30 minutes"
 imported: true
 ---
-
-
-:::note[First written for Solder]
-Solder was a Hack Club program that has ended, so its points, tiers and prizes no longer apply. The guide itself still works.
-:::
 
 Once your design is done, it's time to actually get it manufactured!
 
@@ -58,14 +52,12 @@ Please order from the cheapest place!
 
 Upload the .zip of your gerber and drill files where it says *Add gerber file*! 
 
-There are only two options you need to choose: the color of your PCB, and the surface finish. The color doesn't matter, so choose what you aesthetically want! For the surface finish, please choose LeadFree Hasl. ENIG is significantly more expensive :"D
+Check the board size, layer count and quantity against your design. Check the preview for missing holes or a cut-off outline. For a simple board like this one, pick a solder mask color and a surface finish such as lead-free HASL. Compare the quoted price as you change each setting.
 
 ![JLCPCB's order page with PCB Color and Surface Finish circled](https://cdn.hackclub.com/01a02080-a129-787d-af62-d2c2f1fa7fdd/jlcordering1.png)
 
 Save to cart when you're done!
 
-For shipping, choose Global Standard Direct Line.
+Compare the shipping methods available for your address. Check the delivery estimate and total cost before placing an order.
 
 ![JLCPCB's shipping methods with Global Standard Direct Line selected](https://cdn.hackclub.com/01a0209a-c33b-797b-a3fc-ab20a5914ee3/jlcordering2.png)
-
-JLCPCB has many coupons if it's your first time using it - I'd recommend adding one of those!

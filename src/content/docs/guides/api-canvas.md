@@ -37,7 +37,7 @@ If this doesn't quite make sense to you right now, don't worry about it—you'll
 
 # Getting started
 
-Start with an empty project: [Set up a Node.js project](/guides/place-to-code/#nodejs), in your browser or on your own computer. Then add the two packages we'll use, by running this in the terminal:
+Start with an empty project: [Set up a Node.js project](/docs/place-to-code/#nodejs), in your browser or on your own computer. Then add the two packages we'll use, by running this in the terminal:
 
 ```sh
 npm install express socket.io
@@ -132,7 +132,7 @@ In the terminal, run `node index.js`. The server starts up. If you open `http://
 
 ## Serving HTML
 
-Before the line that starts with `http.listen` line but after the line that starts wtih `const http`, add:
+Between `const http` and `http.listen`, add the following.
 
 ```js
 app.get('/', (req, res) => {
@@ -213,7 +213,7 @@ We need to open a line of communication between the server and the client. Lucki
 
 This workshop won't be diving deep into how websockets work—that's for a whole other workshop!—but basically, websockets open a wormhole between the server and the client, making it easy to quickly send data between them.
 
-Start by importing `socket.io` at the beginning of the file.
+Start by importing `socket.io`. Replace the first three lines of `index.js` with these four.
 
 ```js
 const express = require('express')
@@ -222,7 +222,7 @@ const http = require('http').Server(app)
 const io = require('socket.io')(http)
 ```
 
-Then, under the function that starts with `app.get('hello')`, add:
+Then, under the function that starts with `app.get('/hello')`, add:
 
 ```js
 app.get('/emojis', (req, res) => {
@@ -282,7 +282,7 @@ app.post('/background', (req, res) => {
   io.emit('background', {
     color: req.body.color
   })
-  res.status(200).send('Background color changed to ' + req.body.color)
+  res.type('text').send('Background color changed to ' + req.body.color)
 })
 ```
 

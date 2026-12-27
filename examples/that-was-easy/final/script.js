@@ -5,10 +5,12 @@ function sayThatWasEasy() {
 
 $('#easy').on('click', sayThatWasEasy)
 
-$(document).keypress(delegateKeypress)
+$(document).on('keydown', delegateKeypress)
 
 function delegateKeypress(event) {
-  if (event.charCode == 32) {
+  if (event.key === ' ') {
+    event.preventDefault()
+    if (event.originalEvent.repeat) return
     $('#easy').trigger('click')
   }
 }

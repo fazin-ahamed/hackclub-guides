@@ -282,8 +282,6 @@ When you flash it, copy `neopixel.mpy`, `adafruit_pixelbuf.mpy`, `adafruit_ahtx0
 
 ## Coding it
 
-Displays week asks for firmware, so you write it now and flash it once your board is built.
-
 **Arduino:** use [Adafruit_NeoPixel](https://github.com/adafruit/Adafruit_NeoPixel) for simplicity, or [FastLED](https://github.com/FastLED/FastLED) for fancy effects and power limiting. Install either from the Library Manager.
 
 **MicroPython:** the [`neopixel` module](https://docs.micropython.org/en/latest/library/neopixel.html) is built into the ESP32 and RP2 (Pico, XIAO RP2040) firmware, so there's nothing to install. **CircuitPython:** use [Adafruit_CircuitPython_NeoPixel](https://github.com/adafruit/Adafruit_CircuitPython_NeoPixel), which also handles brightness for you.

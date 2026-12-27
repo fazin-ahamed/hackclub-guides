@@ -20,9 +20,9 @@ You're going to build a small winter page with three files and no frameworks: a 
 
 ### Three files, one folder
 
-A website is just files sitting in a folder. You need three of them, and they always have these names.
+We'll start with three files in one folder, then add the picture of the snowglobe. Keep the names below so the links in the example work.
 
-- **`index.html`**: The page itself. Browsers open a file with this exact name by default, which is why you don't rename it.
+- **`index.html`**: The page itself. Many web servers look for this name when somebody visits a folder.
 - **`file extension`**: The bit after the dot. It tells the browser which language is inside: .html for structure, .css for looks, .js for behaviour.
 
 1. make a folder called my-snowglobe
@@ -37,7 +37,7 @@ my-snowglobe/
 └── script.js     what happens when you press the button
 ```
 
-> Three files is the whole setup. No installing anything, no build step.
+> That's the setup for now. No installing anything, no build step.
 
 ## HTML
 
@@ -60,6 +60,7 @@ The skeleton of every HTML page. You'll type it so many times it stops feeling l
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>my snowglobe</title>
   </head>
   <body>
@@ -87,6 +88,7 @@ h1 is the page's title, the one big thing it's about. p is a paragraph. Put them
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>my snowglobe</title>
   </head>
   <body>
@@ -117,6 +119,7 @@ These wrap other elements and draw nothing themselves. You use them to group thi
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>my snowglobe</title>
   </head>
   <body>
@@ -159,6 +162,7 @@ A snowglobe needs a picture of a snowglobe. Download ours with the button below,
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>my snowglobe</title>
   </head>
   <body>
@@ -200,6 +204,7 @@ Two more elements and the HTML is done. The button won't do anything yet; the em
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>my snowglobe</title>
   </head>
   <body>
@@ -245,6 +250,7 @@ CSS lives in its own file, and the page has to be told about it. One line in the
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>my snowglobe</title>
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -780,6 +786,7 @@ Same idea as the stylesheet, different tag, and it goes at the bottom of body, s
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>my snowglobe</title>
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -901,7 +908,7 @@ button.addEventListener("click", () => {
 
 ## It's yours now
 
-That's a finished thing: structure, style, and behaviour, in three files you wrote yourself. Everything below is a way to make it less like the example and more like you.
+That's a finished thing: structure, style, and behaviour, in three files you wrote yourself and a picture. Everything below is a way to make it less like the example and more like you.
 
 1. write your own messages, the ones you'd want to read on a bad day
 2. swap in your own picture, or draw one and export it as a png
@@ -909,4 +916,4 @@ That's a finished thing: structure, style, and behaviour, in three files you wro
 4. change the palette completely, because it doesn't have to be winter
 5. add a second button that gives you a fortune instead of a kindness
 
-> Nothing here needs a server. It's three files in a folder, and it already works.
+> Nothing here needs a server. Keep the picture in the same folder as your three files.

@@ -21,7 +21,7 @@ We'll be building the game Whackamole today! It's an extremely popular game wher
 
 ### How to Build It
 
-You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/guides/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer. Copy this starter code into them. You'll be writing most of this on your own!
+You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/docs/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer. Copy this starter code into them. You'll be writing most of this on your own!
 
 ```html title="index.html"
 <!DOCTYPE html>
@@ -89,7 +89,7 @@ body {
 // Hint: Math.random() * 256 is a random number from 0 to 256
 
 // Task 4: write a timer function that takes 1 off the time every second.
-// Hint: look up setInterval()
+// Hint: look up setInterval() and clearInterval()
 
 // Task 5: end the game when the time is 0. Clicking shouldn't count anymore!
 ```
@@ -100,7 +100,7 @@ Here's a rough guide for how to start.
 - Go through your HTML, JS, and CSS files. Read any comments and complete any immediate tasks you notice. **Hint:** One task is to link your JS file in your HTML code. *Check the comments.*
 - Start your JS by adding constants that refer to HTML elements that you'll be using
 - Write the relocate function - it handles what happens when a mole is clicked. Also, remember to add a `click` event listener in your JS.
-- Write the timer function. This will keep track of the time to make sure that the game ends when time runs out, and that the timer keeps going down. Refer to the examples!
+- Write the timer function. In the demo, the first click starts a single interval. Save its ID so later clicks don't start extra timers. Clear the interval when the clock reaches zero.
 - Write the game state management. This can work however you want, just make sure that it ends the game when the timer hits 0.
 - Test and customize! Add new functionality, animations, features, and maybe even gameplay mechanics! Or, just change how it looks! Have fun!
 

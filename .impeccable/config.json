@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/GuideEnd.tsx"
+        ],
+        "createdAt": "2026-12-27T17:31:11.930Z",
+        "reason": "Codex verified both cover tags spread sized(), which returns src on every path. coverOf() supplies a thumbnail or a generated SVG."
+      }
+    ]
+  }
+}

@@ -31,7 +31,7 @@ READMEs are written in Markdown. It looks a bit weird at first, but it's pretty 
 | Link | `[text to show](https://your-link.com)` |
 | Image / GIF | `![alt text](https://your-link.com/image.gif)` |
 | Inline code | `` `code` `` |
-| Code block | `language ...` |
+| Code block | Put ```` ```sh ```` on its own line, then your code, then ```` ``` ```` on its own line. |
 | Bullet list | `- item` |
 | Numbered list | `1. item` |
 | Quote | `> quoted text` |

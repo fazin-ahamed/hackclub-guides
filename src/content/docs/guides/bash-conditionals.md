@@ -143,10 +143,10 @@ You can make more complex cases. For example, to catch both `yes` and `y`, you c
 ```
 case "$input" in
         y | yes)
-            <commands>
+            echo "you said yes"
             ;;
         *)
-            <commands>
+            echo "you said something else"
             ;;
     esac
     
@@ -180,28 +180,29 @@ Now it's time for an exercise! You need to write a script that walks down a dire
 For that you'll need a loop. If you don't know how to do one, here's the structure:
 ```
 for item in **/*; do
-        # Your code goes here
+        : # Replace this no-op with your code
     done
     
 ```
 
 A few hints:
 
-  * To make the above loop work, you will need to enable the shell option that makes `**` match subdirectories (`globstar`)
+  * To make the above loop work, you will need to enable the shell option that makes `**` match subdirectories (`globstar`, available in Bash 4 and later).
   * As you want to match _any_ item that has "fish" in the name, you need to use wildcards before and after that string (so `*fish*` as the condition).
 
-Solutionshowhide
+### Solution
+
+```bash
+#!/usr/bin/env bash
+shopt -s globstar dotglob nullglob
+for item in **/*; do
+    if [[ "${item##*/}" == *fish* ]]; then
+        echo "Something fishy found: $item"
+    fi
+done
 ```
-#!/bin/bash
-    shopt -s globstar
-    for item in **/*; do
-        if [[ "$item" == *fish* ]]; then
-            echo "Something fishy found: $item"
-        fi
-    done
-    shopt -u globstar # optional
-    
-```
+
+`${item##*/}` strips off the directory path. That way, `fish/notes.txt` won't match just because its parent is named `fish`. `dotglob` includes hidden names and `nullglob` lets the loop skip an empty directory.
 
 If you want to go further, you can even verify if the item is a directory or a file, and print out which one it is!
 

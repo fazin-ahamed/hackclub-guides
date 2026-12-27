@@ -26,8 +26,8 @@ A list comes wrapped like this, with the items in an array named after what they
 ```json
 {
   "apiVersion": "1.1.0",
-  "generatedAt": "2026-12-20T19:24:00.174Z",
-  "count": 553,
+  "generatedAt": "2026-12-27T17:44:43.429Z",
+  "count": 377,
   "guides": [ ... ]
 }
 ```
@@ -39,15 +39,15 @@ A list comes wrapped like this, with the items in an array named after what they
 ```json
 {
   "apiVersion": "1.1.0",
-  "generatedAt": "2026-12-20T19:24:00.174Z",
-  "guideCount": 553,
+  "generatedAt": "2026-12-27T17:44:43.429Z",
+  "guideCount": 377,
   "programCount": 68,
   "topicCount": 11,
   "linkCount": 0,
-  "unverifiedGuideCount": 469,
+  "unverifiedGuideCount": 301,
   "outdatedGuideCount": 0,
-  "byType": { "guide": 392, "workshop": 152, "jam": 22, "batch": 7 },
-  "byDifficulty": { "beginner": 390, "intermediate": 146, "advanced": 37 },
+  "byType": { "guide": 250, "workshop": 108, "jam": 17, "batch": 2 },
+  "byDifficulty": { "beginner": 265, "intermediate": 89, "advanced": 23 },
   "byProgramStatus": { "running": 30, "ended": 35, "upcoming": 3 }
 }
 ```
@@ -58,7 +58,7 @@ A list comes wrapped like this, with the items in an array named after what they
 
 ### How big is each one?
 
-Sizes grow as guides are added, but the order stays the same: `stats.json` is under a kilobyte, `topics.json` and `programs.json` are tens of kilobytes, `search-index.json` is about 200 KB, `guides.json` about 500 KB and `catalog.json` a little over that. [How fresh is the data](/docs/api/how-fresh-is-the-data/) has the exact numbers, and a way to download less.
+For a quick count, download `stats.json`. It’s under a kilobyte. For a search box, the smaller `search-index.json` skips fields you won’t display. [How fresh is the data](/docs/api/how-fresh-is-the-data/) has the exact numbers, and a way to download less.
 
 ## One item
 

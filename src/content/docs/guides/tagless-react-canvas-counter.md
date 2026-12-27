@@ -27,11 +27,9 @@ A page with:
 - A drawn button you can click
 - Every click bumps the number by 1
 
-Here's the catch: the HTML file can only use `<html>`, `<head>`, `<body>`, `<meta>`, `<title>`, `<script>`, `<style>`, and `<canvas>`. No `<button>`, no `<div>`, no `<h1>`. Anything visible gets *drawn* , not laid out.
+We'll draw everything you see on one `<canvas>`, including the button.
 
 ## Step 1: The bare HTML shell
-
-Important
 
 **Code Change Step:** Create `index.html` and add the following code.
 
@@ -56,6 +54,8 @@ Instead of running `npm install` and setting up a bundler like Webpack or Vite, 
     /* 2. We make the canvas a block element and center it */
     canvas {
       display: block;
+      max-width: 100%;
+      height: auto;
       margin: 0 auto;
       cursor: pointer; /* This makes the mouse look like a clicking hand! */
     }
@@ -79,8 +79,6 @@ Instead of running `npm install` and setting up a bundler like Webpack or Vite, 
 
 ## Step 2: Why no JSX?
 
-Note
-
 **Learning Step:** No code changes required. Just read to understand the architecture!
 
 Normally, React code looks like this:
@@ -103,11 +101,9 @@ In this tutorial, we will skip the middleman and write the `React.createElement`
 
 ## Step 3: One canvas element
 
-Important
-
 **Code Change Step:** Create `app.js` and set up the main React component.
 
-Since we can't use `<button>` or `<div>`, our entire application is going to be rendered inside a single `<canvas>` element. We will tell React to create this canvas for us.
+Our entire application will be drawn on a single `<canvas>` element. We will tell React to create this canvas for us.
 
 ```js
 // 1. Extract the hooks we need from the global React object
@@ -136,8 +132,6 @@ function App() {
 
 ## Step 4: Mounting without a wrapper `<div>`
 
-Important
-
 **Code Change Step:** Add this to the very bottom of `app.js`.
 
 Now that we have an `App` component, we need to tell React to inject it into the webpage.
@@ -147,11 +141,9 @@ Now that we have an `App` component, we need to tell React to inject it into the
 ReactDOM.createRoot(document.body).render(React.createElement(App));
 ```
 
-**What does this code actually mean?** Most React tutorials have a `<div id="root"></div>` in their HTML and mount to that. Since we can't use `<div>` tags, we simply hand React the `document.body` element directly. `createRoot` sets up the React engine, and `render` tells it what component to start with.
+**What does this code actually mean?** Most React tutorials have a `<div id="root"></div>` in their HTML and mount to that. For this one-canvas page, we'll hand React the `document.body` element directly. React takes over its contents, so use a separate root element if you add other page content. `createRoot` sets up the React engine, and `render` tells it what component to start with.
 
 ## Step 5: Drawing the UI
-
-Important
 
 **Code Change Step:** Add this rendering logic above your `App` component in `app.js`.
 
@@ -212,8 +204,6 @@ function drawScene(ctx, count, hover, pressed) {
 
 ## Step 6: State with Hooks
 
-Important
-
 **Code Change Step:** Update your `App` function to include state and an effect.
 
 Now we need to keep track of our data and tell the canvas to redraw whenever that data changes.
@@ -254,8 +244,6 @@ function App() {
 
 ## Step 7: Detecting clicks on a shape that doesn't exist
 
-Important
-
 **Code Change Step:** Add this helper math inside `app.js` above the `App` component.
 
 Because we didn't use a real `<button>` tag, the browser has no idea our rectangle is supposed to be clickable. We have to detect mouse clicks globally on the canvas, and use math to figure out if the mouse was hovering over our drawn rectangle. This is called **hit-testing** .
@@ -276,8 +264,6 @@ This math is simple: it checks if the mouse's X coordinate is between the button
 
 ## Step 8: Wiring up mouse events
 
-Important
-
 **Code Change Step:** Add these callbacks inside your `App` function, before the `return` statement. You also need to pass them to `createElement`.
 
 We need to listen to the mouse moving, clicking down, and clicking up.
@@ -286,7 +272,10 @@ We need to listen to the mouse moving, clicking down, and clicking up.
   // 1. Convert global browser coordinates to canvas-specific coordinates
   const getPos = useCallback((e) => {
     const rect = canvasRef.current.getBoundingClientRect();
-    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    return {
+      x: (e.clientX - rect.left) * WIDTH / rect.width,
+      y: (e.clientY - rect.top) * HEIGHT / rect.height,
+    };
   }, []);
 
   // 2. Handle Mouse Movement (Hover State)
@@ -324,18 +313,20 @@ We need to listen to the mouse moving, clicking down, and clicking up.
     onMouseMove: onMouseMove,
     onMouseDown: onMouseDown,
     onMouseUp: onMouseUp,
+    onMouseLeave: () => {
+      setHover(false);
+      setPressed(false);
+    },
   });
 ```
 
 **What does this code actually mean?**
 
-- **`getBoundingClientRect`:** A mouse click gives us coordinates relative to the entire browser window (e.g. `e.clientX`). But our canvas might be centered or offset. This function calculates where the canvas actually is on the screen so we can subtract that offset and get the *true* X and Y coordinates inside the canvas.
-- **`useCallback`:** Every time React updates the state (like when `count` changes), it re-runs the `App` function. `useCallback` wraps our event listeners so that React doesn't accidentally delete and recreate them from scratch every single frame. It caches the functions to save memory.
+- **`getBoundingClientRect`:** A mouse click gives us coordinates relative to the entire browser window (e.g. `e.clientX`). But our canvas might be centered or offset. This function calculates where the canvas actually is on the screen so we can subtract that offset. We scale the result back to canvas pixels in case the canvas shrank to fit a small screen.
+- **`useCallback`:** Every time React updates the state (like when `count` changes), it re-runs the `App` function. `useCallback` gives us the same function reference as long as its dependencies stay the same.
 - **`setCount((c) => c + 1)`:** Notice we didn't write `setCount(count + 1)`. By passing a function into `setCount`, React guarantees we are adding 1 to the most recent, freshest version of the state, preventing race conditions.
 
 ## Step 9: Running it
-
-Important
 
 **Action Required:** Run the server to see your work!
 

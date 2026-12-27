@@ -71,7 +71,7 @@ const fields = z.object({
       icon: z.string().optional(), // small square picture for the sidebar and guide pages: /programs/<slug>/icon.png
       logo: z.string().optional(), // the program's wordmark for cards: /programs/<slug>/logo.webp
       art: z.string().optional(), // who made the logo, shown on the program page
-      // Where finished projects get submitted. Guides for a running program end with a button to it.
+      // Optional project submission URL for the program API.
       submit: z.url().optional(),
       // The program's Slack channel for questions: "Stuck?" on its guides opens it.
       help: z.object({ channel: z.string(), id: z.string().regex(/^C[A-Z0-9]{6,}$/) }).optional(),

@@ -1,6 +1,6 @@
 ---
 title: "Create your GitHub repository"
-description: "Make a GitHub account, install Git, create a public repository and push your first commit."
+description: "Make a GitHub account, install Git, create a repository and push your first commit."
 type: guide
 authors:
   - name: "Hack Club"
@@ -36,9 +36,9 @@ First of all, what *is* Git, and why do we need it? To start, Git and Github are
 ![Step 1, the plus menu on GitHub, and step 2, New repository](https://cdn.hackclub.com/01a2b5bd-97ec-7aa6-89d1-425a98e71048/new-repository(small).png)
 
 1.  Choose a name for your repository, and a short description. You can change these later.
-2.  Set visibility to public and add README to on.
+2.  Pick **Public** if you want everyone to see your code, or **Private** to keep it to yourself. Turn on **Add README**.
 3.  If you don't know what the "Add .gitignore" option is, then just leave it set to "None".
-4.  And lastly, you can optionally set a license. You can use any license you want, or none at all, but do know that if you don't set a license, then nobody is allowed to use and improve upon your code in their own projects. I personally like to use an open source license, such as the [MIT License](https://choosealicense.com/licenses/mit/), which allows others to use my code in their projects if they wish.
+4.  You can also [choose a license](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository). A public repository lets people view and fork your code on GitHub. A license spells out what else they can do with it. I personally like the [MIT License](https://choosealicense.com/licenses/mit/).
 
 ![Image showing the create repository page](https://cdn.hackclub.com/01a2b495-a06a-7f5b-9cd5-9791f107a2fd/create-repository.png)
 
@@ -117,7 +117,7 @@ In the terminal, type `git clone <URL of Github repository>`. Obviously, replace
 
 ### Committing your code
 
-You should put all of your code in your repository. Find your repository folder by clicking the **Show in File Explorer/Finder** button in Github Desktop.
+Keep passwords and API keys out of your repository. If you use a `.env` file for them, add `.env` to `.gitignore` before you commit anything. In GitHub Desktop, find your repository folder by clicking the **Show in File Explorer/Finder** button in Github Desktop.
 
 ![An arrow to the Show in Finder button in GitHub Desktop](https://cdn.hackclub.com/01a2b5bd-9890-72f7-8209-68c84045c32d/open-repository-folder.png)
 
@@ -131,7 +131,7 @@ Look for the sidebar on the left side of the Github Desktop app. It will show yo
 
 ![GitHub Desktop with one changed file and a commit message filled in](https://cdn.hackclub.com/01a2b5bd-9950-70c2-94c0-f984cdb0c0c7/commit-changes.png)
 
-Make sure all the files are selected (have a checkmark beside them). Then in the little textbox below, put a message summarizing what you changed. If you want to put a longer explanation, put it in the larger textbox right below that. Then press the **commit** button at the bottom!
+Select only the files you want to include in this commit. Then in the little textbox below, put a message summarizing what you changed. If you want to put a longer explanation, put it in the larger textbox right below that. Then press the **commit** button at the bottom!
 
 You've committed your changes, but the commit is only on your computer, not on the Github website. To upload it to Github (this action is referred to as "pushing" your code), click the **Push origin** button at the top of the app. That's it!
 
@@ -141,19 +141,23 @@ If you want to see a history of all of your commits/changes, check out the histo
 <summary>Committing your code using the terminal instead of Github Desktop</summary>
 
 Make sure you put all of your code into the repository folder.  
-Navigate into the repository folder in your terminal. Then:
+Navigate into the repository folder with `cd YOUR-REPOSITORY`. For your first commit, set your name and email here. Replace the examples with your own name and a verified email or the no-reply address from [GitHub's email settings](https://github.com/settings/emails).
+
+```sh
+git config user.name "Your Name"
+git config user.email "you@example.com"
+```
 
 -   Type `git status`. This will show you all the changes that you haven't committed yet.
 -   To add the files that you changed to the next commit, use `git add <file>`, replacing `<file>` with the name of the file you want to add. You can add multiple files at once, just put a space between each one. If you want to add *all* of the files, do `git add .`.
 -   Do `git status` again to make sure everything looks right.
 -   To commit, do `git commit -m "Summary of changes"` replacing `Summary of changes` with, well, a summary of your changes. If you want to also add a longer description going into more detail about the changes, do `git commit -m "Summary of changes" -m "Longer description of changes"` instead.
--   To upload the changes to the Github Website (the "remote repository"), do `git push`. It may ask for your Github credentials.
+-   To upload the changes to the Github Website (the "remote repository"), do `git push`. For an HTTPS URL, follow the browser sign-in if one opens. If Git prompts for a username and password, enter your GitHub username and use a [personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) with write access to this repository as the password.
 
 </details>
 
-### Before you ship
+### Good habits
 
--   Make sure the repo is public.
 -   Commit meaningful chunks of work as you build.
 -   Keep secrets, API keys, and .env files out of git.
 -   Add a README that explains what the project is and how to run it.

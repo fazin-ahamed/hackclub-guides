@@ -52,7 +52,7 @@ You can initialize this project by making a blank HTML file called `index.html`,
 	</body>
 </html>
 ```
-If you open this HTML file from your file system (File Explorer, Finder, etc) into your browser, it should display a white screen! Nice job - you've made a website! (unfortunately, a very boring one) Go ahead and publish this repository to GitHub!  
+If you open this HTML file from your file system (File Explorer, Finder, etc) into your browser, it should display a white screen! Nice job - you've made a website! (unfortunately, a very boring one) Save `index.html`. In GitHub Desktop, select it under **Changes**, enter a summary, and commit to your branch. Then click **Publish repository** to put your code on GitHub.
 ![The Keep this code private checkbox, not ticked](https://cdn.hackclub.com/019efb50-479b-7a0e-8a9c-b9557bdae33b/image%20(6))
 ## Drawing something on the screen
 Let's now put something on this very blank site! We'll use something called a `<h1>` element, which is short for "heading 1!" We can place that inside the `<body>` tags, which should contain anything that visually shows up on the page.
@@ -354,7 +354,7 @@ Add this right after you update `coins` inside your event listener, and boom - y
 ## Next Steps
 Right now your coins grow the exact same way every single time, which is kind of boring - let's throw a little luck into it! Once you see how this works, you'll be able to build every other idea below using basically the same trick.
 ### Adding a lucky number bonus
-Let's say landing on 7 is lucky, and pays out double coins! We can check for this right when we update `coins`, using an `if` / `else` statement:
+Let's say landing on 7 is lucky, and pays out double coins! Replace the two lines that update `coins` and `display.innerHTML` in your existing listener with the `if` / `else` below. Keep the color checks right after it.
 ```js
 document.addEventListener("keydown", (event) => {
 	if (event.key == "o") {
@@ -366,6 +366,7 @@ document.addEventListener("keydown", (event) => {
 			coins += random_number;
 			display.innerHTML = "Rolled " + random_number + "! Coins: " + coins;
 		}
+		// Keep your color checks here.
 	}
 });
 ```

@@ -27,7 +27,7 @@ This workshop used to search with Google. Google closed its search API to new pr
 
 ## Get started
 
-You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/guides/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer. We'll start with the page, in `index.html`.
+You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/docs/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer. We'll start with the page, in `index.html`.
 
 Add this in the `<body>`, above the `<script>` line:
 
@@ -268,7 +268,7 @@ function makeResult(page) {
 
 ## Make it yours
 
-You have a search engine! [Put it online](/guides/place-to-code/#put-your-page-online), then try some of these:
+You have a search engine! [Put it online](/docs/place-to-code/#put-your-page-online), then try some of these:
 
 - Give it your own name and logo.
 - Search in another language: change `en` in both addresses, for example to `es` or `hi`.

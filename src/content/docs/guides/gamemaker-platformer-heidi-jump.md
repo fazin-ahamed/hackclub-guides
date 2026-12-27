@@ -47,7 +47,7 @@ to make a sprite, right click on the blank space in the **Asset Browser** and cl
 
 (you can call it whatever you want, but i promise this naming scheme makes things super easy)
 
-now, you can import your sprite! normally you should make your own sprite but i made one for you this time. you can just hit **Import** and select the player sprite from my asset pack from the last slide. make sure to click yes in the popup!
+now, you can import your sprite! normally you should make your own sprite but i made one for you this time. you can just hit **Import** and select the player sprite from the asset pack you downloaded earlier. make sure to click yes in the popup!
 
 notice that each of these sprites are 16x16 pixels. generally, pixel art is done on a grid, where each sprite is either 16x16 pixels or 32x32 pixels. this makes everything look neat and super easy to work with.
 
@@ -71,9 +71,9 @@ create a new folder for **Objects**, and right click on the folder and select **
 
 here, you can create **Events** to add code your objects, but we can deal with that later.
 
-finally, go back and do it all again for the platform, spikes, and flag, creating sprites and objects for each one. make sure to import the sprites and attach them to objects!
+finally, go back and do it all again for the platform, spikes, and flag, naming their objects **oPlatform**, **oSpikes**, and **oFlag**. make sure to import the sprites and attach them to objects!
 
-see the pictures on the right for how it should look when completed
+see the pictures below for how it should look when completed
 
 (double click on an object/sprite in the asset browser to open it)
 
@@ -95,7 +95,7 @@ to make sure your game scales correctly, in the **Inspector** on the left, scrol
 
 (not the **Viewport Properties**!)
 
-you should also change the grid size in the top right corner of the room editorto 16x16 so the objects snap to the grid. (check the image on the right)
+you should also change the grid size in the top right corner of the room editor to 16x16 so the objects snap to the grid.
 
 now, make a level! you can drag in the objects from the asset browser into the room, or after selecting an object you can hold alt and click and drag to paint an object into the room. here’s what i made ->
 
@@ -187,7 +187,7 @@ then, go to **Parent** and add **oPlatform** as a child object
 
 ## collisions
 
-now go back to the **Step** event in **oPlayer** and add this code to let her jump and collide with platforms:
+now go back to the **Step** event in **oPlayer** and add this code just before `x += x_speed;` to let her jump and collide with platforms.
 
 ```
 if (place_meeting(x, y + 1, oSolid)) { // if heidi is on the ground
@@ -233,7 +233,7 @@ if (y > room_height or y < 0 or x > room_width or x < 0) { // if the player is o
     room_restart(); 
 }
 ```
-also, lets make heidi face the direction she's going by adding these lines:
+also, lets make heidi face the direction she's going! replace the left and right arrow checks near the start of the **Step** event with these lines.
 
 ```
 if keyboard_check(vk_right) {

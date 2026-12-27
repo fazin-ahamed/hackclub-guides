@@ -29,23 +29,11 @@ Open Godot, click Create New Project, name your game, select the Compatibility r
 
 <video controls muted loop playsinline preload="none" width="600" poster="https://cdn.hackclub.com/01a2b62f-afc1-7cf9-85bc-3962b680c9d6/new-project-poster.webp" aria-label="Screen recording: the Create New Project window, with the name My very cool pet, the Compatibility renderer picked, and Create clicked."><source src="/guides/playground-desktop-pet/new-project.mp4" type="video/mp4"></video>
 
-#### Install Godot Hackatime, and set up Hackatime on your machine
+### Optional backup on GitHub
 
-Open the Asset Store tab, search for Wakatime, and install “Godot Super Wakatime” by BartoszB
+You can skip to [building the scene](#build-the-scene) if you only want to work locally. To back up your code on GitHub, install [Git](https://git-scm.com/) and sign in to GitHub.
 
-<video controls muted loop playsinline preload="none" width="600" poster="https://cdn.hackclub.com/01a2b62f-b0a1-72f3-8293-5a8091641e3b/install-wakatime-poster.webp" aria-label="Screen recording: Godot's Asset Store tab, searching for wakatime and installing Godot Super Wakatime."><source src="/guides/playground-desktop-pet/install-wakatime.mp4" type="video/mp4"></video>
-
-Then enable the plugin. Go to **Project > Project Settings > Plugins**, find “Godot Super Wakatime” in the list, and tick its Enabled checkbox.
-
-![Godot's Project Settings window on the Plugins tab, with Godot Super-Wakatime listed and its Enabled checkbox ticked.](https://cdn.hackclub.com/01a2b4a8-db15-75fd-897e-b9b9fdf2b11a/plugins-tab-enabled.webp)
-
-If needed, set up Hackatime by following [its quick start](https://hackatime.hackclub.com/docs/getting-started/quick-start)
-
-### Make a GitHub Repository
-
-GitHub is a website that allows anyone to share their code, and keep it safe.
-
-open [https://github.com/new](https://github.com/new) to create a new repository, name it, make it public. Don’t add a license or gitignore as this will make the next step harder. You can add one later !
+Create an [empty repository](https://github.com/new) and give it a name. You can keep it private. Leave the README, license and gitignore options unchecked so the first commit comes from your computer.
 
 <video controls muted loop playsinline preload="none" width="600" poster="https://cdn.hackclub.com/01a2b62f-b161-7020-b676-6150d850eeef/github-repo-poster.webp" aria-label="Screen recording: GitHub's new repository page, naming the repository My very cool pet, keeping it public, and creating it."><source src="/guides/playground-desktop-pet/github-repo.mp4" type="video/mp4"></video>
 
@@ -97,7 +85,7 @@ Play your game with <kbd>Cmd B</kbd> on macOS or <kbd>F5</kbd> on Windows and Li
 
 #### In the terminal
 
-Be sure to commit regularly
+If you set up GitHub, save a version whenever you finish a step. Replace the commit message with a description of your change.
 
 ```shell
 git add .
@@ -457,7 +445,7 @@ func _physics_process(delta: float) -> void:
 
 This goes first because dragging should win over everything else. If you're holding the pet, it shouldn't be resting or walking.
 
-Don't forget to commit!
+If you set up GitHub, commit your changes now.
 
 ```shell
 git add .
@@ -496,7 +484,7 @@ Don't stop at the pet from this guide. Change the sprite, the speed, the way it 
 
 If you need ideas or help, ask in the #playground channel on the Hack Club Slack.
 
-## Publish and ship
+## Publish your pet
 
 ### Export your pet and put it on itch.io
 

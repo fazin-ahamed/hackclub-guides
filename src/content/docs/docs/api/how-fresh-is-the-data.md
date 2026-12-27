@@ -15,18 +15,18 @@ A new `generatedAt` doesn't promise that a guide changed. A build can come from 
 
 ## What it costs to ask
 
-The files aren't small, and the live host doesn't compress them. These are the sizes we measured:
+These are the uncompressed sizes from a local build.
 
 | File | Size |
 | --- | --- |
-| [`stats.json`](/api/v1/stats.json) | 485 bytes |
+| [`stats.json`](/api/v1/stats.json) | 470 bytes |
 | [`topics.json`](/api/v1/topics.json) | 19 KB |
-| [`programs.json`](/api/v1/programs.json) | 41 KB |
-| [`search-index.json`](/api/v1/search-index.json) | 204 KB |
-| [`guides.json`](/api/v1/guides.json) | 501 KB |
-| [`catalog.json`](/api/v1/catalog.json) | 561 KB |
+| [`programs.json`](/api/v1/programs.json) | 49 KB |
+| [`search-index.json`](/api/v1/search-index.json) | 205 KB |
+| [`guides.json`](/api/v1/guides.json) | 542 KB |
+| [`catalog.json`](/api/v1/catalog.json) | 611 KB |
 
-They grow as guides are added. A bot that downloads `guides.json` every minute moves about 700 MB a day to learn nothing new, so please don't. The next sections show a better way.
+They grow as guides are added. A bot that downloads `guides.json` every minute moves about 760 MB a day to learn nothing new, so please don't. The next sections show a better way.
 
 ## What the host sends
 
@@ -76,7 +76,7 @@ const guides = await loadGuides();
 console.log(guides[0].title);
 ```
 
-Run it twice with `node load-guides.mjs`. The first time you see `Downloaded 166 guides from ...`, and the second time `Using the copy from ...`. The guide list and the date will be whatever is current for you.
+Run it twice with `node load-guides.mjs`. The first time you see `Downloaded 377 guides from ...`, and the second time `Using the copy from ...`. The guide list and the date will be whatever is current for you.
 
 The same thing in Python:
 
