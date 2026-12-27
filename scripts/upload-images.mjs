@@ -85,6 +85,7 @@ function findImages(text) {
     // ![alt](url "title"). The url may hold pairs of brackets, like "photo(1).jpg".
     /!\[[^\]]*\]\(\s*(?:<([^<>\n]+)>|((?:[^()\s<>]|\([^()\s]*\))+))(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)/dg,
     /<img\b[^>]*?\bsrc=["']([^"']+)["']/dgi,                 // <img src="url">
+    /<video\b[^>]*?\bposter=["']([^"']+)["']/dgi,            // <video poster="url">
     /^(?:thumbnail|image|img|cover):[ \t]*["']?([^"'\s]+)["']?[ \t]*$/dgm, // frontmatter
     // Workshop files in the frontmatter: a PDF, picture or recording, but not a link to a deck or a video site.
     /^[ \t-]*(?:slides_pdf|notes|poster|video):[ \t]*["']?([^"'\s]+\.(?:pdf|png|jpe?g|webp|mp4|webm|mov)|https:\/\/drive\.google\.com\/uc\?[^"'\s]+)["']?[ \t]*$/dgm,

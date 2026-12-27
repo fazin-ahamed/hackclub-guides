@@ -2,6 +2,30 @@
 
 27 December 2026 · [hackclub-guides at ed8dae0a](https://github.com/fazin-ahamed/hackclub-guides/tree/ed8dae0a)
 
+## Where it stands now
+
+Everything below this section describes the site **before** the fixes on the `ready-for-workshops` branch. The CSV files are from then too. This is what changed.
+
+| Blocker | Now |
+| --- | --- |
+| Presentations | A guide has its own controls for presenting, opening the source, the PDF, leader notes, the poster and the video, and each part of a series keeps its own. The API lists them too. |
+| Old addresses | All 302 addresses in [routes.csv](routes.csv) were tried on a production build. 300 end on a page here, and part links end on a heading that exists. `/banner/` and `/content/*` go to another site and weren't followed. |
+| Services | Conduct in 11 languages, privacy and terms, safeguarding, newsletters, previews and the old APIs are here. |
+| Translations | All 37 locale pages of Workshops are here, with a language choice on the guide. |
+| Pictures | Guide pictures are on cdn.hackclub.com, except a handful that wait for the next upload run. Pages know their sizes, so nothing jumps while they load. |
+| Descriptions | Every picture in a guide, a docs page or a translation says what it shows. |
+| Quality | The workshops that needed Replit or Glitch are rewritten, section links work, and licences and dead services are cleaned up. The open flags are in [guide-flags.md](../guide-flags.md). |
+
+What is still open:
+
+- **469 of the 573 guides have no check date.** Nobody has followed them from start to finish. The other 104 have one.
+- Old newsletters lost some pictures for good (41 on Google and 13 on Slack), 17 more are on postal.hackclub.com, and 316 have no description.
+- Nest only serves files, so it can't make smaller pictures or show previews. Workshops needs the normal `npm run build` and `npm start`.
+- Set `SITE_URL` to the Workshops address and change the repository links in `src/lib/site.ts` during the port.
+- Nobody has checked every deck signed out, and loading speed wasn't measured on real phones.
+
+## The audit
+
 **Keep Workshops serving its existing routes until the migration passes the checks below.** A direct replacement would break five links on the current Workshops home page, all 37 translated workshop paths tested, and the conduct, privacy and safeguarding pages. The new library already has most of the lessons. The biggest missing pieces for club leaders are the resources that went with them.
 
 ## What to keep
