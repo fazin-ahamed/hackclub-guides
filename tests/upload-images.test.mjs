@@ -30,13 +30,14 @@ async function site(host, file, res) {
   await wait(20);
   send(200, png(host + file));
 }
-let ids = 0, full = false;
+let ids = 0, full = false, busy = false;
 const stored = (filename, type = 'image/png') => { const id = `id${++ids}`; return { id, filename, content_type: type, url: `https://cdn.hackclub.com/${id}/${encodeURIComponent(filename)}` }; };
 const server = http.createServer(async (req, res) => {
   const chunks = []; for await (const c of req) chunks.push(c);
   const body = Buffer.concat(chunks);
   const json = (status, data) => { res.writeHead(status, { 'content-type': 'application/json' }); res.end(JSON.stringify(data)); };
   if (req.url === '/cdn/me') return json(200, { storage_used: 0, storage_limit: 2 ** 30, quota_tier: 'verified' });
+  if (busy && req.url.startsWith('/cdn/')) { res.setHeader('retry-after', '3600'); return json(429, {}); }
   if (req.url === '/cdn/uploads') {
     const names = [...body.toString('latin1').matchAll(/filename="([^"]*)"/g)].map((m) => Buffer.from(m[1], 'latin1').toString());
     seen.batches.push(names);
@@ -149,4 +150,11 @@ test('a full account stops the run, and it says what is left', async () => {
   const [, left, failed] = log.match(/(\d+) left for the next run.* (\d+) failed/);
   assert.equal(Number(left) + Number(failed), 60 + 13, log);
   assert.ok(manifest()[`gone:https://x.example/gone.png`], 'the manifest is still whole');
+});
+test('a CDN that is busy for longer than the run may take is not a failure', async () => {
+  busy = true;
+  const { code, log } = await run();
+  busy = false;
+  assert.equal(code, 0, log);
+  assert.match(log, /73 left for the next run.* 0 failed/);
 });

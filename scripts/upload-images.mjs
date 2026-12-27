@@ -140,7 +140,7 @@ async function api(method, route, body, headers = {}, tries = 5) {
       res = await fetch(API + route, { method, headers: { ...auth, ...headers }, body, signal: AbortSignal.timeout(Math.max(1000, Math.min(300_000, timeLeft()))) });
     } catch (e) {
       if (mayWait(2 ** (i + 1) * 1000)) { await sleep(2 ** (i + 1) * 1000); continue; }
-      return { status: 0, data: { code: "network", message: `request failed: ${e.message} (timed out?)` } };
+      return { status: 0, late: i < tries, data: { code: "network", message: `request failed: ${e.message} (timed out?)` } };
     }
     const after = Number(res.headers.get("retry-after"));
     const wait = after > 0 ? after * 1000 : Math.round(2 ** (i + 1) * 1000 * (0.75 + Math.random() * 0.5));
@@ -149,11 +149,12 @@ async function api(method, route, body, headers = {}, tries = 5) {
       await sleep(wait);
       continue;
     }
+    const late = i < tries && (res.status === 429 || res.status >= 500); // there was no time left to wait for it
     const data = await res.json().catch(() => ({}));
     if (res.status === 402) {
       throw new Error(`CDN refused (${data.code}): ${data.message}${data.hint ? ` (${data.hint})` : ""}`);
     }
-    return { status: res.status, data };
+    return { status: res.status, late, data };
   }
 }
 
@@ -276,7 +277,14 @@ for (const [abs, info] of local) {
 // so links and the manifest are still saved for everything that did upload.
 let stopped = null;
 const call = async (...a) => {
-  try { return await api(...a); }
+  try {
+    const res = await api(...a);
+    if (!res.late) return res;
+    // Busy until after this run would have to end. That isn't a failure: the next run picks up the rest.
+    if (!stopped) console.warn("  the CDN is busy and there's no time left to wait for it, the rest is left for the next run");
+    stopped ??= "out of time";
+    return null;
+  }
   catch (e) { stopped = e.message; failures.push(`stopped early: ${e.message}`); return null; }
 };
 
@@ -561,7 +569,7 @@ async function download(job, h, hs) {
 
 async function letCdnFetch(job, h, hs) {
   const res = await call("POST", "/upload_from_url", JSON.stringify({ url: job.src }), { "Content-Type": "application/json" });
-  if (!res) return;
+  if (!res) return deferred.push(job.u);
   const { status, data } = res;
   const msg = `${data.code ?? ""} ${data.message ?? ""}`;
   if (data.url && !isPicture(data)) {
