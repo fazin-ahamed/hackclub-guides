@@ -17,11 +17,12 @@ const seen = { asked: [], busy: {}, most: {}, slow: 0, batches: [], deleted: [],
 async function site(host, file, res) {
   const send = (status, body, type = 'image/png', headers = {}) => { res.writeHead(status, { 'content-type': type, ...headers }); res.end(body); };
   seen.asked.push(host + file);
+  if (host === 'archive.org' && file.includes('unsure')) return send(429, 'slow down', 'text/plain');
   if (host === 'archive.org') return send(200, JSON.stringify({ archived_snapshots: file.includes('lost') ? { closest: { available: true, timestamp: '20200101000000' } } : {} }), 'application/json');
   if (host === 'web.archive.org') return send(200, png('from the archive'));
   if (host === 'slow.example' && ++seen.slow <= 2) return send(429, 'slow down', 'text/plain', { 'retry-after': '0' });
   if (host === 'busy.example') return send(429, 'no', 'text/plain');
-  if (/lost|gone/.test(file)) return send(404, 'no', 'text/plain');
+  if (/lost|gone|unsure/.test(file)) return send(404, 'no', 'text/plain');
   if (/login/.test(file)) return send(200, '<!doctype html><html><svg></svg></html>', 'text/html');
   if (/members/.test(file)) return send(403, 'no', 'text/plain');
   if (/drawing/.test(file)) return send(200, '<?xml version="1.0"?>\n<svg xmlns="http://www.w3.org/2000/svg"></svg>', 'text/plain');
@@ -29,7 +30,7 @@ async function site(host, file, res) {
   await wait(20);
   send(200, png(host + file));
 }
-let ids = 0;
+let ids = 0, full = false;
 const stored = (filename, type = 'image/png') => { const id = `id${++ids}`; return { id, filename, content_type: type, url: `https://cdn.hackclub.com/${id}/${encodeURIComponent(filename)}` }; };
 const server = http.createServer(async (req, res) => {
   const chunks = []; for await (const c of req) chunks.push(c);
@@ -39,6 +40,7 @@ const server = http.createServer(async (req, res) => {
   if (req.url === '/cdn/uploads') {
     const names = [...body.toString('latin1').matchAll(/filename="([^"]*)"/g)].map((m) => Buffer.from(m[1], 'latin1').toString());
     seen.batches.push(names);
+    if (full) return json(201, { uploads: [], failed: names.map((filename) => ({ filename, reason: 'Would exceed storage quota' })) });
     const big = (n) => n.startsWith('huge');
     return json(201, { uploads: names.filter((n) => !big(n)).map((n) => stored(n)), failed: names.filter(big).map((filename) => ({ filename, reason: 'File size (60 MB) exceeds limit of 50 MB' })) });
   }
@@ -77,7 +79,8 @@ before(async () => {
 ![one](https://x.example/same-1.png) ![two](https://y.example/same-2.png)
 ![s1](https://slow.example/1.png) ![s2](https://slow.example/2.png) ![s3](https://slow.example/3.png)
 ${Array.from({ length: 12 }, (_, i) => `![b${i}](https://busy.example/${i}.png)`).join(' ')}
-![svg](https://x.example/drawing) ![lost](https://x.example/lost.png) ![gone](https://x.example/gone.png)
+![svg](https://x.example/drawing) ![lost](https://x.example/lost.png) ![gone](https://x.example/gone.png) ![unsure](https://x.example/unsure.png)
+![script](https://x.example/download.php?id=3)
 ![login](https://x.example/login.png) ![members](https://x.example/members.png) ![huge](https://x.example/huge.png)
 \`\`\`md
 ![in code](https://many.example/1/image.png)
@@ -96,7 +99,7 @@ test('moves the pictures and leaves code samples alone', () => {
 });
 test('takes several at once from a site, and never more than six', () => {
   assert.ok(seen.most['many.example'] > 3 && seen.most['many.example'] <= 6, `${seen.most['many.example']} at once`);
-  assert.ok(seen.batches.every((b) => b.length <= 40 && new Set(b).size === b.length), 'names in a batch are different');
+  assert.ok(seen.batches.every((b) => b.length <= 20 && new Set(b).size === b.length), 'at most 20 files, all with different names');
   assert.ok(seen.batches.length <= 6, `${seen.batches.length} uploads`);
 });
 test('gets through a site that says slow down', () => {
@@ -105,7 +108,7 @@ test('gets through a site that says slow down', () => {
 });
 test('stops asking a site that only says no, and leaves its pictures for the next run', () => {
   assert.equal(guide().match(/busy\.example/g).length, 12);
-  assert.match(first.log, /12 left for the next run/);
+  assert.match(first.log, /13 left for the next run/); // and the one the archive said nothing about
   assert.ok(seen.asked.filter((u) => u.startsWith('busy.example')).length < 16);
 });
 test('uploads the same picture once', () => {
@@ -116,6 +119,13 @@ test('finds a lost picture in the archive and notes one that is gone', () => {
   assert.match(guide(), /!\[lost\]\(https:\/\/cdn/);
   assert.ok(manifest()['gone:https://x.example/gone.png']);
 });
+test('keeps a picture for the next run when the archive gives no answer', () => {
+  assert.match(guide(), /!\[unsure\]\(https:\/\/x\.example/);
+  assert.ok(!manifest()['gone:https://x.example/unsure.png']);
+});
+test('names a picture after what it is, not after the script that sends it', () => {
+  assert.match(guide(), /!\[script\]\(https:\/\/cdn\.hackclub\.com\/id\d+\/download\.png\)/);
+});
 test('lets the CDN try when a site says no to us, and never keeps a web page', () => {
   assert.deepEqual(seen.viaCdn.sort(), ['https://web.archive.org/web/20200101000000id_/https://x.example/lost.png', 'https://x.example/login.png', 'https://x.example/members.png']);
   assert.match(guide(), /!\[members\]\(https:\/\/cdn/);
@@ -124,9 +134,19 @@ test('lets the CDN try when a site says no to us, and never keeps a web page', (
   assert.ok(manifest()['refused:https://x.example/login.png'] && manifest()['refused:https://x.example/huge.png']);
 });
 test('a second run asks only for what was left', async () => {
-  const count = () => seen.asked.filter((u) => !u.startsWith('busy.example')).length;
+  const count = () => seen.asked.filter((u) => !/^busy\.example|unsure/.test(u)).length;
   const asked = count(), uploads = seen.batches.length;
   const second = await run();
   assert.equal(second.code, 0, second.log);
   assert.deepEqual([count(), seen.batches.length], [asked, uploads]);
+});
+test('a full account stops the run, and it says what is left', async () => {
+  full = true;
+  writeFileSync(path.join(guides, 'b.md'), Array.from({ length: 60 }, (_, i) => `![${i}](https://more.example/${i}.png)`).join('\n'));
+  const { code, log } = await run();
+  full = false;
+  assert.equal(code, 1);
+  const [, left, failed] = log.match(/(\d+) left for the next run.* (\d+) failed/);
+  assert.equal(Number(left) + Number(failed), 60 + 13, log);
+  assert.ok(manifest()[`gone:https://x.example/gone.png`], 'the manifest is still whole');
 });
