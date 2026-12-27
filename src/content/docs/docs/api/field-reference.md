@@ -5,7 +5,7 @@ description: Every field of a guide, program and topic in one table each, with i
 
 You're writing the code that reads a guide, and you keep asking the same two things. Can this field be `null`? And what does it hold when a guide leaves it out? This page is a lookup table for exactly that. For the same fields with longer explanations and an example record, read [What a guide looks like](/docs/api/guides/).
 
-The "Missing today" numbers are counts out of the 573 guides (or 68 programs) that the API had on 27 December 2026. They'll drift. They're here so you can see which fields are rare, and which are the rule.
+The "Missing today" numbers are counts out of the 553 guides (or 68 programs) that the API had on 27 December 2026. They'll drift. They're here so you can see which fields are rare, and which are the rule.
 
 ## Guide fields
 
@@ -16,34 +16,34 @@ The "Missing today" numbers are counts out of the 573 guides (or 68 programs) th
 | `description` | string | `""` | `description` | none |
 | `type` | string | `"guide"` | `type` | none |
 | `url` | string | never empty | built from the slug | none |
-| `external` | string or null | `null` | `url`, for link guides only | 573, so all of them |
-| `authors` | array | holds Hack Club | `authors`, or `author` | none (199 credit only Hack Club) |
-| `credits` | array | `[]` | `credits` | 505 |
+| `external` | string or null | `null` | `url`, for link guides only | 553, so all of them |
+| `authors` | array | holds Hack Club | `authors`, or `author` | none (191 credit only Hack Club) |
+| `credits` | array | `[]` | `credits` | 488 |
 | `topics` | string array | `[]` | `topics` | none |
-| `languages` | string array | `[]` | `languages` | 189 |
-| `tags` | string array | `[]` | `tags` | 510 |
+| `languages` | string array | `[]` | `languages` | 177 |
+| `tags` | string array | `[]` | `tags` | 492 |
 | `difficulty` | string or null | `null` | `difficulty` | none |
 | `time` | string or null | `null` | `time` | none |
 | `minutes` | number or null | `null` | worked out from `time` | none |
-| `ysws` | string or null | `null` | `ysws` | 352 |
-| `program` | object or null | `null` | looked up from `ysws` | 352 |
+| `ysws` | string or null | `null` | `ysws` | 340 |
+| `program` | object or null | `null` | looked up from `ysws` | 340 |
 | `source` | string or null | `null` | `source` | 2 |
-| `license` | string or null | `null` | `license` | 155 |
-| `lastChecked` | string or null | `null` | `last_checked` | 469 |
-| `unverified` | boolean | `true` when `lastChecked` is `null` | worked out | 469 are `true` |
+| `license` | string or null | `null` | `license` | 154 |
+| `lastChecked` | string or null | `null` | `last_checked` | 450 |
+| `unverified` | boolean | `true` when `lastChecked` is `null` | worked out | 450 are `true` |
 | `outdated` | boolean | `false` | worked out from `lastChecked` | none are `true` |
-| `thumbnail` | string or null | `null` | `thumbnail` | 439 |
+| `thumbnail` | string or null | `null` | `thumbnail` | 422 |
 | `cover` | string | never empty | `thumbnail`, or a drawn picture | none |
-| `slides` | string or null | `null` | `slides` | 555 |
-| `slidesSource` | string or null | `null` | `slides_source` | 558 |
-| `slidesPdf` | string or null | `null` | `slides_pdf` | 557 |
-| `notes` | string or null | `null` | `notes` | 568 |
-| `poster` | string or null | `null` | `poster` | 567 |
-| `video` | string or null | `null` | `video` | 567 |
-| `parts` | array | `[]` | `parts` | 569 |
-| `translations` | array | `[]` | the files in `src/content/translations/` | 539 |
-| `buildNext` | string array | `[]` | `build_next`, with `guides/` added | 545 |
-| `finish` | boolean | `true`, or `false` for a link guide | `finish` | 259 are `false` |
+| `slides` | string or null | `null` | `slides` | 535 |
+| `slidesSource` | string or null | `null` | `slides_source` | 538 |
+| `slidesPdf` | string or null | `null` | `slides_pdf` | 537 |
+| `notes` | string or null | `null` | `notes` | 548 |
+| `poster` | string or null | `null` | `poster` | 547 |
+| `video` | string or null | `null` | `video` | 547 |
+| `parts` | array | `[]` | `parts` | 549 |
+| `translations` | array | `[]` | the files in `src/content/translations/` | 519 |
+| `buildNext` | string array | `[]` | `build_next`, with `guides/` added | 525 |
+| `finish` | boolean | `true`, or `false` for a link guide | `finish` | 251 are `false` |
 
 A few things in that table need a second look.
 

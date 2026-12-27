@@ -14,8 +14,6 @@ last_checked: "2026-12-20"
 
 When a guide stops being enough, these are good places to keep learning. Everything here is free to use (some sites ask you to sign up first). Each topic has its own section, so jump to the one you're working on.
 
-New to workshops? Read the [Preface](/guides/preface/) for a few useful reminders before you start.
-
 Found something great that isn't here? [Add it](/docs/write/update/): this list is meant to grow.
 
 ## Web
@@ -53,7 +51,7 @@ On this site: [HTML Basics](/guides/guide-to-web-dev-01-html-basics/), [CSS Basi
 - [Arduino docs](https://docs.arduino.cc/) and [Raspberry Pi documentation](https://www.raspberrypi.com/documentation/): the official guides for both boards.
 - [Falstad circuit simulator](https://www.falstad.com/circuit/): try a circuit in your browser before you build it.
 
-On this site, start with [Starting a hardware project](/guides/coral-starting-a-hardware-project/). For design feedback and references, see [Stasis design tips](/guides/stasis-design-tips/) and [Stasis design resources](/guides/stasis-design-resources/). The Stasis pages were written for that program, so check current program requirements before using any program-specific advice.
+On this site, start with [Starting a hardware project](/guides/coral-starting-a-hardware-project/). For design feedback and references, see [Design tips](/guides/hardware-codex-design-tips/) and [Stasis design resources](/guides/stasis-design-resources/). The Stasis page was written for that program, so check current program requirements before using any program-specific advice.
 
 When you are ready to source and order parts, see [Part sourcing](/guides/hardware-codex-part-sourcing/), the general [PCB ordering guide](/guides/hardware-codex-ordering/), and [Ordering your PCB](/guides/ordering-your-pcb/). For a parts list, use [Make a Bill of Materials](/guides/make-a-bom/). These guides include examples from their original programs; check current rules and prices before ordering.
 

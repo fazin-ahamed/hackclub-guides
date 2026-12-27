@@ -27,7 +27,7 @@ A list comes wrapped like this, with the items in an array named after what they
 {
   "apiVersion": "1.1.0",
   "generatedAt": "2026-12-20T19:24:00.174Z",
-  "count": 573,
+  "count": 553,
   "guides": [ ... ]
 }
 ```
@@ -40,7 +40,7 @@ A list comes wrapped like this, with the items in an array named after what they
 {
   "apiVersion": "1.1.0",
   "generatedAt": "2026-12-20T19:24:00.174Z",
-  "guideCount": 573,
+  "guideCount": 553,
   "programCount": 68,
   "topicCount": 11,
   "linkCount": 0,
