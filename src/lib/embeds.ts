@@ -50,6 +50,7 @@
 // address from the captured id only, and returns figure(kind, iframe(address, title), link('Open on ...')).
 // To add a file type: add a line to FILE_KINDS, or to MODEL if media.ts can draw it.
 
+import { readFileSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -142,6 +143,15 @@ const figure = (kind: string, inner: string, caption: string) =>
 
 const iframe = (src: string, title: string) =>
   `<iframe src="${esc(src)}" title="${esc(title)}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+
+/** A YouTube video's picture: our own copy on the CDN (scripts/upload-images.mjs makes them), or YouTube's until there is one. */
+let posters: Record<string, string> | undefined;
+function posterOf(id: string) {
+  if (!posters) {
+    try { posters = JSON.parse(readFileSync('.cdn-manifest.json', 'utf8')) as Record<string, string>; } catch { posters = {}; } // a server that only makes previews has no such file
+  }
+  return posters[`youtube:${id}`] ?? `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+}
 
 // A play button that swaps itself for the player, so a guide with videos doesn't load YouTube until asked.
 const facade = (embed: string, label: string, thumb?: string) =>
@@ -341,7 +351,7 @@ export async function embedFor(raw: string): Promise<string | undefined> {
   if (yt && /^[\w-]{11}$/.test(yt)) {
     const start = seconds(u.searchParams.get('t') ?? u.searchParams.get('start'));
     const src = `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0${start ? `&start=${start}` : ''}`;
-    return figure('video', facade(src, 'Play the video', `https://i.ytimg.com/vi/${yt}/hqdefault.jpg`), link('Watch on YouTube'));
+    return figure('video', facade(src, 'Play the video', posterOf(yt)), link('Watch on YouTube'));
   }
   // Vimeo
   const vm = host === 'vimeo.com' && u.pathname.match(/^\/(\d+)/);

@@ -12,6 +12,7 @@ const config: NextConfig = {
   poweredByHeader: false,
   agentRules: false, // no AGENTS.md written into the repo by `npm run dev`
   outputFileTracingExcludes: { '*': ['public/**', 'src/content/**'] }, // every page is made at build time, so a server needs none of it
+  outputFileTracingIncludes: { '/preview/**': ['src/lib/code-theme/*'], '/external-preview/**': ['src/lib/code-theme/*'] }, // except previews, which colour code
   experimental: { optimizePackageImports: ['kubai-icons', 'kubai-icons/line'] },
   images: {
     unoptimized: STATIC,

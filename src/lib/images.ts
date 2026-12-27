@@ -8,21 +8,15 @@ import { getImageProps } from 'next/image';
 
 export const canResize = (src: string) => /^https:\/\/cdn\.hackclub\.com\/(?!rescue)[^?#]+\.(png|jpe?g|webp|avif)$/i.test(src);
 
-const unesc = (s: string) => s.replace(/&#x26;|&#38;|&amp;/g, '&').replace(/&#x22;|&quot;/g, '"');
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-
-/** src, srcset and sizes for a picture shown up to `width` CSS pixels wide, or just its src when it can't be resized. */
-export function sized(src: string, width: number, sizes: string): { src: string; srcSet?: string; sizes?: string } {
+/**
+ * src, srcset and sizes for a picture shown up to `width` CSS pixels wide, or just its src when it can't be resized.
+ * `own` is how wide the picture itself is, when that is known.
+ */
+export function sized(src: string, width: number, sizes: string, own = Infinity): { src: string; srcSet?: string; sizes?: string } {
   if (!canResize(src)) return { src };
   const { props } = getImageProps({ src, alt: '', width, height: width, sizes });
-  return { src: props.src, srcSet: props.srcSet, sizes };
+  // No copies wider than the picture itself: they would only be the same picture again.
+  const copies = props.srcSet?.split(', ').filter((copy, i, all) => i === 0 || Number(/ (\d+)w$/.exec(all[i - 1])?.[1] ?? 0) < own);
+  const last = copies?.at(-1);
+  return { src: last && copies!.length < props.srcSet!.split(', ').length ? last.replace(/ \d+w$/, '') : props.src, srcSet: copies?.join(', '), sizes };
 }
-
-/** Adds the smaller copies to every picture in a page's HTML. */
-export const responsiveImages = (html: string) =>
-  html.replace(/<img\b[^>]*>/g, (tag) => {
-    const raw = tag.match(/\ssrc="([^"]*)"/)?.[1];
-    if (!raw || /\ssrcset=/i.test(tag) || !canResize(unesc(raw))) return tag;
-    const s = sized(unesc(raw), 736, '(max-width: 46rem) 100vw, 46rem');
-    return tag.replace(/\ssrc="[^"]*"/, () => ` src="${esc(s.src)}" srcset="${esc(s.srcSet ?? '')}" sizes="${s.sizes}" data-full="${raw}"`);
-  });

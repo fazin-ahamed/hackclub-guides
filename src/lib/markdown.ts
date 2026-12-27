@@ -4,7 +4,7 @@
 //   text ─ remark ─> callouts, "smart" quotes, tables, task lists
 //        ─ rehype ─> heading links, coloured code
 //        ─ embeds ─> pictures, galleries, videos, slides, PDFs, models (src/lib/embeds.ts)
-//        ─ images ─> pictures on the CDN get sizes for small screens (src/lib/images.ts)
+//        ─ images ─> pictures on the CDN get sizes for small screens (src/lib/page-images.ts)
 import type { Element, ElementContent, Root as Hast } from 'hast';
 import type { Blockquote, Paragraph, Parent, PhrasingContent, Root as Mdast, RootContent } from 'mdast';
 import GithubSlugger from 'github-slugger';
@@ -20,7 +20,7 @@ import { unified } from 'unified';
 import { SKIP, visit } from 'unist-util-visit';
 import { pageCodeOptions } from './code-blocks.mjs';
 import { embed } from './embeds';
-import { responsiveImages } from './images';
+import { responsiveImages } from './page-images';
 
 export type Heading = { depth: number; slug: string; text: string };
 export type Rendered = { html: string; headings: Heading[] };

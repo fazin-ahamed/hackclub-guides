@@ -34,6 +34,10 @@ jobs:
         continue-on-error: true
         env:
           CDN_API_KEY: ${{ secrets.CDN_API_KEY }}
+      # Notes how big each new picture is, so pages keep the right space free for it. Without it a page still works.
+      - name: Measure the new pictures
+        run: npm ci && npm run measure-pictures
+        continue-on-error: true
       - name: Commit rewritten links
         id: commit
         run: |
