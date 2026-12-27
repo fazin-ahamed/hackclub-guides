@@ -42,6 +42,7 @@ async function lessonOf(part: number, title: string, d: LessonData): Promise<Les
   };
   const add = (icon: Lesson['links'][number]['icon'], label: string, href?: string, download = false) => href && lesson.links.push({ icon, label, href, ...(download && { download }) });
   add('open', `Open in ${d.slides && siteName(d.slides)}`, d.slides);
+  if (!lesson.video) add('open', 'Watch the recording', d.video); // on a site the player doesn't know
   add('copy', 'Edit your own copy', d.slides_source);
   add('pdf', 'Download as PDF', d.slides_pdf, true);
   add('notes', 'Speaker notes', d.notes);
@@ -131,7 +132,7 @@ function Credits({ entry, program }: { entry: Entry; program?: Program }) {
           <Credit icon={Certificate} name="Licence">
             {d.license === 'none' ? (
               <>
-                None. The original repo has no open licence, so this copy stays its authors' work. It is here, with small changes for this site
+                None. The original has no open licence, so this copy stays its authors' work. It is here, with small changes for this site
                 (layout, links and pictures), so you can read it alongside the other guides{d.source && <>; the original is on <a href={d.source}>{host(d.source)}</a></>}.
               </>
             ) : (

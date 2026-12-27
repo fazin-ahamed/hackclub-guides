@@ -57,10 +57,11 @@ const config: NextConfig = {
         ],
       },
       {
-        // A preview shows someone's unfinished Markdown from GitHub, so nothing in it may run here.
+        // A preview shows someone's unfinished Markdown from GitHub, so nothing in it may run here, show another site in a
+        // frame, or send the reader somewhere else by itself (sandbox also stops a <meta> refresh).
         source: '/:kind(preview|external-preview)/:path*',
         headers: [
-          { key: 'Content-Security-Policy', value: "script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'" },
+          { key: 'Content-Security-Policy', value: "sandbox allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation; script-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'" },
           { key: 'X-Robots-Tag', value: 'noindex' },
         ],
       },

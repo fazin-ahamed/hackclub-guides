@@ -15,7 +15,7 @@ export const canResize = (src: string) => /^https:\/\/cdn\.hackclub\.com\/(?!res
 export function sized(src: string, width: number, sizes: string, own = Infinity): { src: string; srcSet?: string; sizes?: string } {
   if (!canResize(src)) return { src };
   const { props } = getImageProps({ src, alt: '', width, height: width, sizes });
-  // No copies wider than the picture itself: they would only be the same picture again.
+  // Stop at the first copy that holds the whole picture. Next.js never enlarges one, so wider copies would be the same file.
   const copies = props.srcSet?.split(', ').filter((copy, i, all) => i === 0 || Number(/ (\d+)w$/.exec(all[i - 1])?.[1] ?? 0) < own);
   const last = copies?.at(-1);
   return { src: last && copies!.length < props.srcSet!.split(', ').length ? last.replace(/ \d+w$/, '') : props.src, srcSet: copies?.join(', '), sizes };
