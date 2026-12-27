@@ -8,24 +8,24 @@ Everything below this section describes the site **before** the fixes on the `re
 
 | Blocker | Now |
 | --- | --- |
-| Presentations | A guide has its own controls for presenting, opening the source, the PDF, leader notes, the poster and the video, and each part of a series keeps its own. The API lists them too. |
+| Presentations | A guide has its own controls for presenting, opening the source, the PDF, leader notes, the poster and the video, and each part of a series keeps its own. The API lists them too. All 34 online decks open and show their slides without signing in. |
 | Old addresses | All 302 addresses in [routes.csv](routes.csv) were tried on a production build. 300 end on a page here, and part links end on a heading that exists. `/banner/` and `/content/*` go to another site and weren't followed. |
 | Services | Conduct in 11 languages, privacy and terms, safeguarding, newsletters, previews and the old APIs are here. |
 | Translations | All 37 locale pages of Workshops are here, with a language choice on the guide. |
-| Pictures | Guide pictures are on cdn.hackclub.com, except a handful that wait for the next upload run. Pages know their sizes, so nothing jumps while they load. |
+| Pictures | Guide pictures are on cdn.hackclub.com. Pages know their sizes, so nothing jumps while they load. The heaviest PDFs, pictures and recordings were replaced with smaller copies. |
 | Lost material | The first import dropped pictures, audio and videos whose links looked dead. The ones the Internet Archive or the original site still had are back, most of them in Seven Segment Display, micro:bit Flappy Bird, Python Turtle and the music theory guide. |
-| Descriptions | Every picture in a guide, a docs page or a translation says what it shows. |
+| Descriptions | Every picture says what it shows, in guides, docs, translations and newsletters. |
 | Quality | The workshops that needed Replit or Glitch are rewritten, section links work, and licences and dead services are cleaned up. The open flags are in [guide-flags.md](../guide-flags.md). |
 
 What is still open:
 
 - **469 of the 573 guides have no check date.** Nobody has followed them from start to finish. The other 104 have one.
-- About 100 pictures of old workshops are gone everywhere, mostly in Full-Stack Todo App, Git and GitHub, and the Christmas tree in Python. Their steps still read on their own, but new screenshots would help.
-- Old newsletters lost some pictures for good (41 on Google and 13 on Slack). 17 more are on postal.hackclub.com, which doesn't answer any more, and the Internet Archive has no copy. Someone at Hack Club may still have those files.
-- 284 newsletter pictures have no description.
+- **83 pictures of old workshops are gone everywhere**, mostly in Full-Stack Todo App and the Christmas tree in Python. Their steps still read on their own, but new screenshots would help. [lost-pictures.csv](lost-pictures.csv) lists each one.
+- Old newsletters lost some pictures for good: 41 on Google, 13 on Slack and 17 on postal.hackclub.com, which doesn't answer any more. The Internet Archive has none of them. The Google and postal ones are in the same list, and the postal ones are marked on their page. Someone at Hack Club may still have those files.
 - Nest only serves files, so it can't make smaller pictures or show previews. Workshops needs the normal `npm run build` and `npm start`.
 - Set `SITE_URL` to the Workshops address and change the repository links in `src/lib/site.ts` during the port.
-- Nobody has checked every deck signed out, and loading speed wasn't measured on real phones.
+- Loading speed wasn't measured on real phones.
+- The leader notes of the AI comic workshop are on HackMD, which couldn't be reached from the network used here. The Internet Archive's copy is an early draft of the guide itself, so nothing would be lost with them.
 
 ## The audit
 
