@@ -21,7 +21,8 @@ What is still open:
 
 - **469 of the 573 guides have no check date.** Nobody has followed them from start to finish. The other 104 have one.
 - About 100 pictures of old workshops are gone everywhere, mostly in Full-Stack Todo App, Git and GitHub, and the Christmas tree in Python. Their steps still read on their own, but new screenshots would help.
-- Old newsletters lost some pictures for good (41 on Google and 13 on Slack), 17 more are on postal.hackclub.com, and 316 have no description.
+- Old newsletters lost some pictures for good (41 on Google and 13 on Slack). 17 more are on postal.hackclub.com, which doesn't answer any more, and the Internet Archive has no copy. Someone at Hack Club may still have those files.
+- 316 newsletter pictures have no description.
 - Nest only serves files, so it can't make smaller pictures or show previews. Workshops needs the normal `npm run build` and `npm start`.
 - Set `SITE_URL` to the Workshops address and change the repository links in `src/lib/site.ts` during the port.
 - Nobody has checked every deck signed out, and loading speed wasn't measured on real phones.
