@@ -21,9 +21,9 @@ In this workshop, you will make a game about finding Bigfoot. It will look like 
 
 ![Preview of final project](https://cdn.hackclub.com/01a28fea-85aa-7dd6-9c11-9653c2a7a303/6final_screenshot.gif)
 
-Links to a live demo and the final code below. This workshop should take around 1 hour.
+Here are a live demo and the final code. This workshop should take around 1 hour.
 
-[**Live Demo**](http://prophetorpheus.github.io/find_bigfoot/)
+[**Live Demo**](https://prophetorpheus.github.io/find_bigfoot/)
 
 [**Final Code**](https://github.com/prophetorpheus/prophetorpheus.github.io/tree/master/find_bigfoot)
 
@@ -46,7 +46,26 @@ Open a new Space on [spaces.hackclub.com](https://spaces.hackclub.com) and open 
 2. Click on each image, then right click and **Save Image As** to save it to your computer
 3. Put all the images you saved next to your `index.html`
 
-Now you're all set with the images you'll need!
+You need both of them: `bigfoot.png` and `forest.jpg`.
+
+### Make Your Three Files
+
+Your game needs three files next to each other: `index.html` for the page, `style.css` for how it looks and `script.js` for what it does. Make the last two as empty files for now, and put this in `index.html`:
+
+```html title="index.html"
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js"></script>
+  </head>
+  <body></body>
+</html>
+```
+
+The `<link>` line loads your styles and the `<script>` line loads your JavaScript. Without them, nothing you write in the other two files does anything.
+
+Now you're all set!
 
 ## Creating the Game
 
@@ -73,7 +92,10 @@ And the `index.html` file looks like this:
 ```html
 <!DOCTYPE html>
 <html>
-  <head></head>
+  <head>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js"></script>
+  </head>
   <body>
     <img src="bigfoot.png" />
   </body>
@@ -151,7 +173,7 @@ I guess you spotted the problem already. This game is way too easy! I mean, Bigf
 
 ### Putting Bigfoot Back in His Natural Habitat
 
-That must be because we took him out of his natural habitat. You see, normally Bigfoot is hiding in a dense forest, making it hard to find him. Let's fix that by adding a **background image** of a forest. We already uploaded `forest.jpg`, the image we'll use.
+That must be because we took him out of his natural habitat. You see, normally Bigfoot is hiding in a dense forest, making it hard to find him. Let's fix that by adding a **background image** of a forest. We'll use `forest.jpg`, which you saved at the start.
 
 When you are making your own projects, you won't have workshops telling the solution to every step. So this time, let's practice your Googling skills and see if you can figure out how to set that background image without being told the solution! After adding the background image, the live preview looks like this:
 
@@ -163,7 +185,7 @@ Sample solution, in `style.css`:
 
 ```css
 body {
-  background-image: url('/forest.jpg');
+  background-image: url('forest.jpg');
 }
 ```
 
@@ -173,7 +195,7 @@ There are several ways to add the background image. Here is one way:
 2. The first link brings you here: http://www.w3schools.com/cssref/pr_background-image.asp
 3. There is an example near the top. You can click "Try it yourself" to see the full HTML of the example.
 4. Open the `style.css` file like in the example, but replace the URL with the picture of the forest. You do not need the background-color rule since we are already setting a background image.
-5. Remember to link your CSS file to your HTML file!
+5. If nothing changes, check that the `<link>` line is in your `index.html` and that `forest.jpg` is next to it.
 
 ### Setting Bigfoot's Location
 
@@ -247,7 +269,7 @@ Open your script.js file and let’s make a new function `moveBigFoot();`
 function moveBigFoot() {}
 ```
 
-Now remember, we’re trying to move bigfoot randomly around the screen. So the first thing we need to do is make a variable that will get our image. Like earlier, we’ll use “document.getElementbyId.”
+Now remember, we’re trying to move bigfoot randomly around the screen. So the first thing we need to do is make a variable that will get our image. Like earlier, we’ll use “document.getElementById.”
 
 ```js
 function moveBigFoot() {
@@ -295,8 +317,11 @@ Next, back to our html file. We need to make it so that whenever we win the game
 Let’s create a new onclick method in our `<img>` tag in the html file.
 
 ```html
-<img id="bigFoot" onclick='alert'('Woohoo, you win! You found Bigfoot!') onclick
-= "moveBigFoot()"; />
+<img
+  id="bigFoot"
+  onclick="alert('Woohoo, you win! You found Bigfoot!');"
+  onclick="moveBigFoot()"
+/>
 ```
 
 Now let’s try and run that and see if it works.
@@ -307,7 +332,7 @@ No?
 
 Okay. Let's see what we can do about that.
 
-It looks like having two onclick methods is confusing the program. It will make it a lot easier and more efficient to move the alert to the moveBigFoot() function, so that it will all happen at once.
+A tag can only have one `onclick`, so the browser ignores the second one. It will make it a lot easier and more efficient to move the alert to the moveBigFoot() function, so that it will all happen at once.
 Let’s take out the `alert` in the `img` tag and put it in our moveBigFoot() function
 
 So now, our new `<img>`in the html file should just look like this
@@ -316,7 +341,7 @@ So now, our new `<img>`in the html file should just look like this
 <img id="bigFoot" onclick="moveBigFoot()" />
 ```
 
-And our `moveBigFoot()` function in scripts.js should look like this
+And our `moveBigFoot()` function in `script.js` should look like this
 
 ```js
 function moveBigFoot() {
@@ -351,4 +376,9 @@ Most importantly, by practicing Googling stuff, you are on your way toward becom
 
 ## Hacking
 
-Now is the chance to make the game into your own! For inspiration, you can look [here](http://andrewd.50webs.com/bigfoot) to see what's possible.
+Now is the chance to make the game into your own! A few ideas:
+
+- Count how often you find Bigfoot, and show the score.
+- Make Bigfoot smaller each time.
+- Give the player only ten seconds.
+- Use `window.innerWidth` and `window.innerHeight` instead of `300`, so he can hide anywhere on the screen.

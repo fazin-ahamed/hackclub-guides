@@ -22,7 +22,7 @@ LLMs have knowledge cutoffs and can hallucinate facts. By incorporating live sea
 ## Getting Started
 
 You'll need two API keys:
-1. **Hack Club AI** - for LLM inference ([get one here](/guides/ai-docs-getting-started/#authentication))
+1. **Hack Club AI** - for LLM inference ([get one here](/guides/ai-docs-getting-started/#get-a-key))
 2. **Hack Club Search** - for web search ([get one from the dashboard](https://search.hackclub.com))
 
 ## Basic Pattern
@@ -137,7 +137,7 @@ def ask_with_search(question: str) -> str:
     
     # Call Hack Club AI
     response = requests.post(
-        'https://ai.hackclub.com/chat/completions',
+        'https://ai.hackclub.com/proxy/v1/chat/completions',
         headers={'Authorization': f'Bearer {os.environ["HACK_CLUB_AI_API_KEY"]}'},
         json={
             'model': 'qwen/qwen3-32b',

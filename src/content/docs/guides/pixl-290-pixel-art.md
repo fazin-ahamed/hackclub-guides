@@ -36,6 +36,48 @@ A small canvas forces you to work on the silhouette, which is the thing people a
 2. **Pick a light source and keep it.** Usually top-left. If it moves between sprites, the whole sheet looks wrong and it's hard to say why.
 3. **Outline in something dark.** It keeps the sprite readable against whatever tile it's standing on.
 
+## Draw your first sprite
+
+Let's put all of that into one small heart, like the ones that show your lives in a game. It takes about ten minutes.
+
+Open [Piskel](https://www.piskelapp.com/), choose **Create Sprite**, and set the size to 16 by 16 pixels under **Resize** on the right.
+
+### 1. Draw the outline
+
+Pick the pen and a dark colour, like `#331C36`. A dark purple looks softer than pure black. Copy this shape, square by square:
+
+![The dark outline of a heart on a grid of 16 by 16 squares](./pixl-290-pixel-art/heart-1-outline.png)
+
+Tip: draw only the left half, and turn on the **vertical mirror pen**. It draws the right half for you.
+
+### 2. Fill it with one colour
+
+Use the paint bucket and a red, like `#E43B44`:
+
+![The same heart, filled with red](./pixl-290-pixel-art/heart-2-colour.png)
+
+It already reads as a heart, and you've used two colours.
+
+### 3. Add the shadow
+
+Our light comes from the top left, so the shadow goes on the right and at the bottom. Turn the mirror off, take a darker red, like `#9E2835`, and draw along the inside of the outline:
+
+![The heart with a darker red along its right edge and at the bottom](./pixl-290-pixel-art/heart-3-shadow.png)
+
+### 4. Add the light
+
+Now three pixels of a very light pink, like `#FFD6D0`, where the light hits the heart first:
+
+![The finished heart with three light pixels at the top left](./pixl-290-pixel-art/heart-4-light.png)
+
+That's a finished sprite with only four colours. Zoom out until it's as small as it will be in your game. Can you still tell what it is? If not, change the outline first, because the shape matters more than the shading.
+
+### 5. Change it
+
+- Make an empty heart for a lost life: keep the outline and fill it with grey.
+- Swap the reds for greens, and you have a poison heart.
+- Try a potion, a key or a coin in the same steps: outline, colour, shadow, light.
+
 ## Exporting for projects
 
 Export PNGs at 1x, their real size. Scale them up in CSS with `image-rendering: pixelated;` or in your engine's import settings, so they stay sharp instead of going blurry.

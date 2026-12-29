@@ -194,7 +194,7 @@ Click on the button node and click **control + d** to duplicate the buttons. Do 
 
 ### Saving the Project
 
-There will be times where Godot crashes and all the progress for your project will be unsaved. Don’t panic! I gotchu. To save a project, press **control + s.** A window will pop up asking you what to save the scene as. Create a new folder to save the scene in. Name the folder “Scenes.” Save the scene in that folder as “title\_scene” and then click “Save.”
+There will be times where Godot crashes and all the progress for your project will be unsaved. Don’t panic! I gotchu. To save a project, press **control + s.** A window will pop up asking you what to save the scene as. Create a new folder to save the scene in. Name the folder “scenes”, all in small letters. Save the scene in that folder as “title\_screen” and then click “Save.” Use exactly these names, because the code looks for them. Save every scene you make in this folder.
 
 ![Creating a new folder in Godot's Save Scene As window](https://cdn.hackclub.com/019e74cc-d082-7945-b4db-d72c60806137/image.png)
 
@@ -206,7 +206,7 @@ Now lets put some code into these buttons! The programming language that Godot u
 
 > We need to create a **script** for each node we want to add code to. A **script** is a set of written instructions for our nodes written in a programming language, specifically GDScript.
 
-Click the + next to the Title scene to create a new scene. Name it “level\_scene.”
+Click the + next to the Title scene to create a new scene. Save it in the “scenes” folder as “timer\_screen.” It’s the Level Scene, the screen between two minigames.
 
 ![An arrow to the plus button that adds a new scene](https://cdn.hackclub.com/019e74e9-0e64-79bb-9e7c-02e9643f8f41/image.png)
 
@@ -233,7 +233,7 @@ Under the “func \_on\_button\_pressed() -> void:” we want to add “get\_tre
 
 ```gdscript
 func _on_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://level_scene.tscn")
+	get_tree().change_scene_to_file("res://scenes/timer_screen.tscn")
 ```
 
 > OPTIONAL: It is your choice if you want to add a scene for the Settings button to navigate to. It would be preferred.
@@ -328,7 +328,7 @@ var lives = 5 #track how many lives left, also effecting garlic appearing
 
 ### Creating a New Scene
 
-Go to the “level\_scene” scene.
+Go to the “timer\_screen” scene.
 
 Click “2D Scene.” Click the + and add in a “TextureRect” node and change the texture in the right side of the screen to the desired background. For me, I am going to keep it the same image.
 
@@ -420,7 +420,7 @@ var time
 func _ready() -> void:
 	await Timer(5.0) # using the function created
 	
-	if Global.minigames_done < 3: # if you havent completed 3 minigames yet 
+	if Global.minigames_done < 2: # if you havent completed both minigames yet 
 		Global.minigames_done = Global.minigames_done +1
 		get_tree().change_scene_to_file("res://scenes/minigame_" + str(Global.minigames_done) + ".tscn") # changes your scene by arranging this frankenstein path. 
 # Above, your script is being told to go to the next minigame. If the 
@@ -515,7 +515,7 @@ func wait(seconds: float) -> void: # write this simple function out for wait!
 	await get_tree().create_timer(seconds).timeout # makes u wait
 ```
 
-Then save the scene. You can now drag this scene from the FileSystem to wherever and use it’s timer abilities. This will be shown later.
+Name the text node “timer” and the main node “ThemedTimer”, because the code uses those names. Then save the scene in the “scenes” folder as “themed\_timer.” You can now drag this scene from the FileSystem to wherever and use its timer abilities. This will be shown later.
 
 ## Creating a Platformer Minigame
 
@@ -556,7 +556,7 @@ Create a script for the “Player” node. Make sure its template is “Characte
 
 ### Creating the Platform
 
-Make a new 2D scene. Name it “minigame\_1.” Add a StaticBody2D node. To that node, add a ColorRect node and a CollisionShape2D node. Should look like the image below.
+Make a new 2D scene. Save it in the “scenes” folder as “minigame\_1.” Add a StaticBody2D node. To that node, add a ColorRect node and a CollisionShape2D node. Should look like the image below.
 
 ![The Minigame_1 scene with a StaticBody2D that holds a ColorRect and a CollisionShape2D](https://cdn.hackclub.com/019e76d9-5f49-76c8-8825-1e3330066e03/screenshot_2026-05-29_at_11.06.30___pm.png)
 
@@ -603,10 +603,10 @@ Now drag the player file from the bottom left corner into your game just like so
 
 Test the game out. Can you move the player with the arrow keys? Can you jump with the space button?
 
-Now go into the player.gd script and change the const JUMP\_VELOCITY to equal 500.0. It should look like this:
+Now go into the player.gd script and change the const JUMP\_VELOCITY to equal -500.0. In Godot, up is negative, so the minus is what makes your player jump up. It should look like this:
 
 ```gdscript
-const JUMP_VELOCITY = 500.0
+const JUMP_VELOCITY = -500.0
 ```
 
 ### Making the Platforms
@@ -725,7 +725,7 @@ func _ready() -> void:
 func _process(delta: float) -> void: # running every frame brochacho
 	
 	if garlic_collected == 3: # the double equals is just an argument asking if it's the same, with "=" it'll give an error
-		if Global.minigames_done > 3: # we access a global script and see how many minigames have been compeleted
+		if Global.minigames_done >= 2: # we access a global script and see if this was the last minigame
 			get_tree().change_scene_to_file("res://scenes/done_screen.tscn") # change current play scene into another, but you make your own finish screen in a later challenge, dont worry abt this rn
 		else:
 			get_tree().change_scene_to_file("res://scenes/timer_screen.tscn") # go back to the intermission scene
@@ -748,9 +748,9 @@ func garlic_collect() -> void: # cool function that you connect to those garlics
 
 ![Create a new scene](https://cdn.hackclub.com/019e7a09-646c-7ae0-a6ea-e03e7abd0c21/screenshot_2026-05-30_at_1.57.15___pm.png)
 
-First, create a new scene by pressing the **+** at the top of the viewport. Create a new **2D Scene** and name it **Minigame\_2**.
+First, create a new scene by pressing the **+** at the top of the viewport. Create a new **2D Scene** and save it in the “scenes” folder as **minigame\_2**.
 
-> **Note:** Name the scene exactly `Minigame_2`. Previously, in the timer screen code, we told Godot to load the next minigame by referencing a specific scene name. If the file is saved under a different name, the game won’t be able to find it and everybody dies.
+> **Note:** Name the file exactly `minigame_2`, in small letters. Previously, in the timer screen code, we told Godot to load the next minigame by referencing a specific scene name. If the file is saved under a different name, the game won’t be able to find it and everybody dies.
 
 ![Copy the background and platform](https://cdn.hackclub.com/019e7a0d-43d5-74c0-980f-c1436a64c0a7/screenshot_2026-05-29_at_9.46.34___pm.png)
 
@@ -814,7 +814,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if buttons_pressed == 4:
-		if Global.minigames_done > 3:
+		if Global.minigames_done >= 2:
 			get_tree().change_scene_to_file("res://scenes/done_screen.tscn")
 		else:
 			get_tree().change_scene_to_file("res://scenes/timer_screen.tscn")
@@ -834,37 +834,33 @@ Now, you can duplicate your Buttons all over your scene. Be sure to keep them in
 
 ## Challenge: Creating the Winner and Death Screens
 
-> CHALLENGE: This is your responsibility to make, and use what you’ve learned already to create a unique and personal one for your game. This will be judged by reviewers for originality.
+> CHALLENGE: This is your responsibility to make, and use what you’ve learned already to create a unique and personal one for your game.
+
+Here's what your two screens need so they work with the rest of the game:
+
+- Save the winner screen as `done_screen` in the “scenes” folder. The minigames already open it after the last one.
+- For the death screen, make a scene called `death_screen`. Then open it at the start of `_ready()` in your `timer_screen` script, when no lives are left:
+
+```gdscript
+	if Global.lives <= 0:
+		get_tree().change_scene_to_file("res://scenes/death_screen.tscn")
+		return
+```
+
+- Reset the game before someone plays again. Put these two lines in the function of your Start button, above the line that changes the scene:
+
+```gdscript
+	Global.lives = 5
+	Global.minigames_done = 0
+```
 
 ![Peppa Pig looking straight at you with tired eyes](https://cdn.hackclub.com/01a2b495-aed7-7f8d-ae49-abed77f6abcf/peppa-pig-meme-peppa-pig.gif)
 
 ## Expanding the Game
 
-> Since you have created 2 minigames for the mission, try thinking of other minigames you can include! Remember, you can include minigames you created yourself!
+> Your game has 2 minigames now. Try thinking of others you can include! Save the third one as `minigame_3`, and change the `2` in the `timer_screen` script and in both minigame scripts to a `3`.
 
-### Minigame Ideas
-
--   Flappybird
--   Pong
--   Space Invaders
-
-> ### Further Reading
-> 
-> I recommend reading this [forum](https://warioforums.com/threads/micro-game-ideas-for-d-i-y.2127/) for minigame ideas. They have cool ideas that you can challenge yourself.
-
-## Minigame Ideas
-
-### Minigame Ideas
-
--   Flappybird
--   Pong
--   Space Invaders
-
-> ### Further Reading
-> 
-> I recommend reading this [forum](https://warioforums.com/threads/micro-game-ideas-for-d-i-y.2127/) for minigame ideas. They have cool ideas that you can challenge yourself.
-
-## Publishing Your Game
+### Publishing Your Game
 
 > You’re finally done with your project! Now, how do we get this project to be accessible online so you can share it to all your friends, family, or to other hackers? I gotchu.
 

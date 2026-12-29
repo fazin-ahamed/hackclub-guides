@@ -118,6 +118,18 @@ Choose **Launch Project** and try both endings. Does the smile turn into a frown
 
 Change the reunion to a scene of your own. Give the character one more expression and add a third choice. What does the player learn in this ending that they couldn't learn in the others?
 
+### Find sprites and backgrounds
+
+Don't want to draw everything yourself? These libraries help. Read the license on each page before you use something, and credit the artist.
+
+| Library | What it's good for |
+| --- | --- |
+| [Free VN Backgrounds Starter Pack](https://potat0master.itch.io/free-visual-novel-backgrounds-starter-pack) | Backgrounds |
+| [Visual Novel Sprites (Male) by Chulang](https://chulagames.itch.io/visualnovelspritebychulang) | Building your own male characters, made without AI |
+| [Visual Novel Sprites (Female) by Chulang](https://chulagames.itch.io/visual-novel-sprites-by-chulang) | Building your own female characters, made without AI |
+| [Kinetic Text Tags](https://wattson.itch.io/kinetic-text-tags) | Text that trembles, bounces or explodes |
+| [Lemma Soft Forums](https://lemmasoft.renai.us/forums/viewtopic.php?f=52&t=17302) | Asking people who had the same problem as you |
+
 ## 7. Build for the web
 
 Select the project in the launcher. Open **Web** or **Web (Beta)**, install web support if prompted, then choose **Build and Open in Browser**. Test your choices in that browser tab. If a picture is missing, compare the file name and the name after `show`.

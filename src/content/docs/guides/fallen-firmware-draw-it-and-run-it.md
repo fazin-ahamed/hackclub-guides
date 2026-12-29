@@ -243,3 +243,8 @@ If something goes wrong:
 - **A button does nothing or does the wrong thing:** check the `BTN_` pin labels against your schematic.
 
 The pet lives only in the board’s memory, so resetting the board starts a new one. When you have it running, [write a README](/guides/markdown-files/) to document and share your project.
+
+## What's next
+
+- **Get the board made:** [Ordering your PCB](/guides/ordering-your-pcb/) shows you how to send your files to a factory.
+- **Give it a case:** [Design a case](/guides/design-a-case/) shows you how to draw one around your board and 3D print it.

@@ -52,6 +52,36 @@ Look for `choices` in the JSON, then read the first entry's `message.content`. T
 
 When you're done, run `unset HC_AI_KEY`. Check your usage on the dashboard and revoke the test key if you no longer need it. For more examples, see the [API reference](/guides/ai-docs-api-reference/).
 
+### Use it with the Vercel AI SDK
+
+Building something in JavaScript or TypeScript? The [Vercel AI SDK](https://ai-sdk.dev/docs/ai-sdk-core/overview) works with Hack Club AI too. Install it with the OpenRouter provider:
+
+```bash
+npm install ai @openrouter/ai-sdk-provider
+```
+
+Set your key as `HACK_CLUB_AI_API_KEY` on your server, then point the provider at Hack Club AI:
+
+```ts
+import { createOpenRouter } from '@openrouter/ai-sdk-provider';
+import { generateText } from 'ai';
+
+const hackclub = createOpenRouter({
+  apiKey: process.env.HACK_CLUB_AI_API_KEY,
+  baseURL: 'https://ai.hackclub.com/proxy/v1',
+});
+
+const { text } = await generateText({
+  model: hackclub('qwen/qwen3-32b'),
+  system: 'You are a helpful assistant.',
+  prompt: 'What is the capital of Peru?',
+});
+
+console.log(text);
+```
+
+This code belongs on a server, never in the browser, because everyone could read your key there.
+
 ## Rules & Rate Limiting
 
 ### Rules

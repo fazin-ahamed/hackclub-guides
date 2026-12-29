@@ -86,7 +86,7 @@ If that errors, run `gh auth login` first.
 ```bash
 cargo new pr_viewer
 cd pr_viewer
-cargo add [email protected] [email protected]
+cargo add ratatui crossterm
 cargo add serde --features derive
 cargo add serde_json
 ```

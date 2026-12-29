@@ -21,6 +21,12 @@ changed: improved
 Highway was a Hack Club program that has ended, so its points, tiers and prizes no longer apply. The guide itself still works.
 :::
 
+:::caution[Read this first]
+This is how one person built one printer. It isn't a step by step guide, and copying it won't give you a finished machine.
+
+A printer like this is wired to mains power, which can kill you or start a fire. Before you plug it in for the first time, have someone who knows mains wiring, like an electrician or an electronics teacher, check every connection.
+:::
+
 Written by: Anicetus
 
 Hello! When it comes to 3D printers, CoreXY's are the best. They're the most high-quality and fast, but tend to be much more expensive and complicated than a Cartesian 3D printer.  
@@ -31,7 +37,7 @@ But first, here's an overview about the differences between Cartesian and CoreXY
 3D printers are fire hazards. Their hotends heat very hot, and the beds heat hot on a large surface area. They use a lot of power. Here are _mandatory_ things you must do to ensure that you don't ruin the printer, injure yourself, or start a fire. You may balk at these requirements, and how strict and unnecessary they may be. But as the saying goes, "better safe than sorry."  
 1. Always buy your power supply from a trusted brand. Never ever buy from a no-name or knockoff brand. Mean Well is the best brand on the market and are widely used for their safety and quality.  
 2. Never solder AC wire connections. Use spade disconnect connectors for your power inlet and spade terminals for your PSU. More about this later.  
-3. Never tin (add a shell of solder around) your wires. Tinning wires is **_illegal_** in all of the UK, most of Europe, Australia, New Zealand, and South Africa because it starts fires. Due to a process called creep, the solder deforms and wires can come loose and start electrical fires. Instead, you must use ferrules or even just twist the wire before putting it in.  
+3. Never tin (add a shell of solder around) your wires. Tinned wires under a screw can start a fire. Due to a process called creep, the solder deforms and wires can come loose and start electrical fires. Instead, you must use ferrules or even just twist the wire before putting it in.  
 4. Never modify the PSU. There are capacitors inside that carry enough voltage to kill you. This is not a joke. Never open it unless you know exactly where not to touch it and are wearing electrical gloves.  
 5. Quadruple-check all wire connections and make sure everything is tight, and re-tighten every day for the next two weeks of operation.  
 6. Never leave the 3D printer unattended for long periods of time. The truth is, this is a DIY 3D printer cobbled together by (likely) an amateur. Things can go wrong that you would never expect, and if you don't catch it, you could pay severely.  
@@ -56,7 +62,7 @@ But back to CoreXY's. Here are the pros and cons as compared to a bedslinger or 
 2. Long belt paths: Tensioning CoreXY belts can be difficult, and routing them in your design can be incredibly hard.  
 3. Expensive: More components mean more price, and since the frame of a CoreXY is a cube instead of just an upside-down T, the frame is much larger.
 
-A CoreXY is no task for the weak of spirit. It will require perseverance, focus, and vigilance. It's going to be hard sometimes, and you're going to want to quit. But if you stay strong and power through it, you'll be well rewarded. It's gonna take the entire $350, and likely more out of pocket, but you'll be left with your _own_ 3D printer. You'll be able to tell people, "I made this!" Besides that, it might get you into MIT :3
+A CoreXY is no task for the weak of spirit. It will require perseverance, focus, and vigilance. It's going to be hard sometimes, and you're going to want to quit. But if you stay strong and power through it, you'll be well rewarded. It's gonna cost you around $500, but you'll be left with your _own_ 3D printer. You'll be able to tell people, "I made this!" Besides that, it might get you into MIT :3
 
 But, without further ado, here's how to design your own CoreXY.
 
@@ -67,7 +73,7 @@ Researching parts is at least the second hardest part of making a CoreXY--or any
 
 For the sake of the guide, I'm going to be assuming you're using Klipper firmware like me, and that you already own an external host (i.e. Raspberry Pi.) If you aren't using Klipper, note that you can't use the Klicky probe as mentioned later in the guide. If you want to use Klipper but don't have a host, I'd recommend the Raspberry Pi Zero 2 W for running a single printer. If you're going to run more printers on it later, go with the Pi 4 or 5. However, I'm currently using a rpi 3b for both, and it seems to be ok!
 
-Also, note that speed and size are mortal enemies; it's quite difficult to put both in the same machine. For a budget build with the $350 provided by Hack Club, I'd only do one. If you want fast, like 350mm/s or above, I'd recommend a 180x180mm plate. For incredibly fast printing, i.e. 500mm/s or even more, even as small as a 120mm printer would be beneficial. If you couldn't care less about speed but want it to be big enough to make, say, 7" drones, you could make it 400x400mm build size (or bigger!) and only print at around ~100mm/s.
+Also, note that speed and size are mortal enemies; it's quite difficult to put both in the same machine. For a budget build, I'd only do one. If you want fast, like 350mm/s or above, I'd recommend a 180x180mm plate. For incredibly fast printing, i.e. 500mm/s or even more, even as small as a 120mm printer would be beneficial. If you couldn't care less about speed but want it to be big enough to make, say, 7" drones, you could make it 400x400mm build size (or bigger!) and only print at around ~100mm/s.
 
 The main reason that speed and size are so exclusive is stability. If you have a printhead moving the length of a 500x500mm build plate in one second, multiple times in a row, it's going to rattle like crazy. To counter this, you'd need wider aluminum extrusions, making it even more expensive than it was already. This is why my printer uses 3030 extrusions, instead of the most common 2020's. It makes it so much bulkier and firmer. A smaller printer has less length for the extrusions to twist or bend, and is thus more stable. For future reference, when I say stability I don't mean how much the printer shakes or rattles, but how well it keeps its shape.
 
@@ -238,7 +244,7 @@ Last but not least, the heated bed spacers. Most people will make some sort of h
 
 ### Summary
 
-As you can see, this rough BOM is already over $350. The grand total across the outlines is around $550. I must admit, I've been very pessimistic about these prices, and with luck, you should be able to source cheaper ones. However, and I warn you, the Anicept Vex's grand total was around $500, but I was able to get a lot of parts from DigiKey using my High Seas grant, which many people won't have. There's a reason Bambu Labs printers are so expensive, and it's probably not just profit. These machines can get quite expensive.
+As you can see, this rough BOM adds up quickly. The grand total across the outlines is around $550. I must admit, I've been very pessimistic about these prices, and with luck, you should be able to source cheaper ones. However, and I warn you, the Anicept Vex's grand total was around $500, but I was able to get a lot of parts from DigiKey with credits from an earlier Hack Club event, which you won't have. There's a reason Bambu Labs printers are so expensive, and it's probably not just profit. These machines can get quite expensive.
 
 If you have access to sites like TaoBao or other incredibly cheap Chinese sellers, you'll be more likely to stay relatively within budget.  
 Well, that's the research! If you have any questions or need help, feel free to post in #highway or DM me (@anicetus) in the slack.

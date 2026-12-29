@@ -1,8 +1,8 @@
-# Verdicts on the 176 guides that PR #42 cuts
+# Verdicts on the 176 guides that PR #42 wanted to cut
 
 48 guides stay, 2 move to the docs and 126 are cut. The numbers match the PDF of cut guides.
 
-The fixes come from reading each guide and its code. The code was not run, so test each fixed guide once.
+This is the list as it was decided on December 29, 2026, before the fixes were made. The guides on the site now have them. The hardware guides were not built, so someone still has to follow each one once.
 
 ## Changes for the whole site
 

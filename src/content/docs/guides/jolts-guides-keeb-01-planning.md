@@ -97,6 +97,23 @@ keypresses.
 These are through-hole components (legs go through the PCB) and are
 straightforward to solder.
 
+### Shopping list
+
+This is what a 60% keyboard with 61 keys needs. If your layout has more or fewer keys, change the number of switches, keycaps and diodes. The prices are rough, so check them before you order.
+
+| Part | How many | About | Good to know |
+|---|---|---|---|
+| Raspberry Pi Pico | 1 | $4 | The brain of the keyboard |
+| MX-style switches | 61 | $20 | Linear, tactile or clicky |
+| DSA keycaps | 61 | $15 | Every row has the same height |
+| [1N4148 diodes](https://www.lcsc.com/product-detail/C14516.html) | 61 | $2 | One per switch |
+| PCB stabilizers | 4 | $3 | For keys that are 2u or wider |
+| Micro-USB cable | 1 | $3 | It has to carry data, not only power |
+| Your PCB | 1 | $10 | From a PCB factory, with shipping |
+| 3D printed case | 1 | $5 | Printed at home or by a service |
+
+You also need a soldering iron and solder. Solder in a room with fresh air, and put the iron back in its stand every time you let go of it.
+
 ### Optional add-ons
 
 If you want to go further, these parts can be added to your PCB:

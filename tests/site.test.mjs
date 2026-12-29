@@ -5,6 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { oldAddresses } from '../src/lib/old-addresses.mjs';
 import { redirects } from '../src/lib/redirects.mjs';
+import { readCutGuides } from '../scripts/cut-guides.mjs';
 
 const APP = '.next/server/app';
 const files = existsSync(APP) ? readdirSync(APP, { recursive: true }).map((f) => f.replaceAll('\\', '/')) : [];
@@ -85,6 +86,13 @@ test('/guides/ links to every guide', () => {
   const list = readFileSync(path.join(APP, 'guides.html'), 'utf8');
   const { guides } = JSON.parse(readFileSync(path.join(APP, 'api/v1/guides.json.body'), 'utf8'));
   assert.deepEqual(guides.filter((g) => g.type !== 'link' && !list.includes(`href="/${g.slug}/"`)).map((g) => g.slug), []);
+});
+
+test('no guide that was cut on purpose is back', () => {
+  const cut = readCutGuides('.');
+  assert.ok(cut.length > 300, `only ${cut.length} guides in docs/cut-guides.csv`);
+  const back = cut.filter(({ guide }) => ['md', 'mdx'].some((end) => existsSync(`src/content/docs/guides/${guide}.${end}`)));
+  assert.deepEqual(back.map(({ guide }) => guide), [], 'these are on the cut list: take them off docs/cut-guides.csv first if they should come back');
 });
 
 test('published workshops open directly and have no program submission forms', () => {
