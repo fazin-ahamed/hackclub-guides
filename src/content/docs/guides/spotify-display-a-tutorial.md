@@ -24,6 +24,10 @@ changed: improved
 Stasis was a Hack Club program that has ended, so its points, tiers and prizes no longer apply. The guide itself still works.
 :::
 
+:::caution[You need Spotify Premium]
+Spotify only lets you make your own app with a Premium account, and this project needs that app.
+:::
+
 Hello! This tutorial will be split into two parts, hardware and software. You will be learning about CAD, SPI communication, and WiFi!
 
 ## Hardware
@@ -153,7 +157,7 @@ That's it for the case! Next, we will work on the software and API setup.
 
 ![Spotify dashboard](https://cdn.hackclub.com/01a294f2-a330-78d1-9606-bafee94d133f/08ea6cbd-1e50-4130-96ad-a5f4a30cbff7.png)
 
-3. Give it a name, write a small description, and add a random redirect URI for now! (we will change this later)
+3. Give it a name, write a small description, and add exactly this redirect URI: `https://spesp32.finianlandes.workers.dev/api/spotify/callback`. It belongs to the SpotifyEsp32 library we'll use, and signing in fails with any other address. Then tick **Web API**.
 
 4. Press save, then click on the app you just created, copy the Client ID and client secret and keep it aside for now.
 
@@ -333,7 +337,7 @@ tft.setTextSize(integer);  // try it out! Use 1,2,3, etc.
 Note that when printing strings from Spotify, store the String into a variable, then properly format the string as such:
 
 ```cpp
-tft.write(variable.toString().c_str());
+tft.write(variable.c_str());
 ```
 
 It will not work otherwise and you will be met with an error!

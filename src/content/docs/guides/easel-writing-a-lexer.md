@@ -552,4 +552,4 @@ _The Easel repository has its own [lexer.js](https://github.com/hackclub/easel/b
 
 Try `prepare ready as false` and run the same command. Look for a `Boolean` token with the content `false`. Then try `true`. You’ve got a working lexer!
 
-In the original course, [Orpheus writes a parser](https://easel.hackclub.com/orpheus-writes-parser) turns these tokens into a syntax tree.
+Next, [write a parser](/guides/easel-writing-a-parser/) that turns these tokens into a syntax tree.

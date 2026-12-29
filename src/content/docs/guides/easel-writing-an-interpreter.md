@@ -355,12 +355,12 @@ body is *Statement[]*
 
 ```js
 case Ast.While: {
-  while (this.execute(node.condition, scope)) this.run(node.body, scope)
+  while (this.evaluate(node.condition, scope)) this.run(node.body, scope)
   break
 }
 ```
 
-We've finally reached our first example! This one you probably understand now :)
+We've finally reached our first example! This one you probably understand now :) Notice that the condition goes through `evaluate()`, because we need its value, true or false. `execute()` always gives back the scope, and that counts as true, so the loop would never stop.
 
 `Ast.For`:
 
@@ -376,16 +376,34 @@ body is *Statement[]*
 
 ```js
 case Ast.For: {
-  let localScope = { ...scope, [node.id]: this.evaluate(node.range[0]) }
-  while (localScope[node.id] < this.evaluate(node.range[1], scope)) {
-    this.run(node.body, localScope)
-    localScope[node.id]++
+  const existed = this.inScope(scope, node.id)
+  const before = scope[node.id]
+
+  let i = this.evaluate(node.range[0], scope)
+  while (i < this.evaluate(node.range[1], scope)) {
+    scope[node.id] = i
+    this.run(node.body, scope)
+    i++
   }
+
+  // Put the scope back the way it was
+  if (existed) scope[node.id] = before
+  else delete scope[node.id]
   break
 }
 ```
 
-For loops are really just variations on while loops. Here, we set up a local scope and inject the variable we'll use to keep track of what iteration we're on, and of course, we make to update it every iteration.
+For loops are really just variations on while loops. Here, we put the loop variable into the scope before each round, and take it out again when the loop is done.
+
+Why don't we make a copy of the scope, like we did for functions? Because then every change inside the loop would only reach the copy. This program would print 0 instead of 10:
+
+```plaintext
+prepare total as 0
+loop i through (0, 5) {
+  prepare total as total + i
+}
+ink(total)
+```
 
 `Ast.Conditional`:
 
@@ -421,7 +439,7 @@ Hey, I think we forgot one last node in `execute()`! Let's add it now:
 
 name is *Identifier*
 
-property is *Identifer*
+property is *Identifier*
 
 value is *Expression*
 
@@ -579,7 +597,7 @@ export class Canvas {
     this.rows = rows
     this.cols = cols
     this.grid = []
-    for (let i = 0; i < cols * rows; i++) this.grid.push(this.default)
+    for (let i = 0; i < cols * rows; i++) this.grid.push({ ...this.default })
   }
 
   get([x, y]) {
@@ -603,7 +621,9 @@ export class Canvas {
       throw new Error(
         `Cell at (${x}, ${y}) out of range for ${this.rows}x${this.cols} canvas`
       )
-    cell = { ...this.default }
+    cell.r = this.default.r
+    cell.g = this.default.g
+    cell.b = this.default.b
   }
 }
 
@@ -847,6 +867,9 @@ const repl = line => {
       else throw err
     }
   }
+
+  // Ask for the next line
+  input.question('> ', repl)
 }
 ```
 

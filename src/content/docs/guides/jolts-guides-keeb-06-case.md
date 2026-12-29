@@ -139,11 +139,18 @@ the keyboard feels and sounds when typing:
   mm to contain it (usually 10-15mm total height depending on your
   switch and keycap height).
 
+### Make the top plate
+
+The walls leave the top open, so the switches need a plate to sit in. It's a second part in the same Part Studio.
+
+- Create a new sketch on a plane at switch height, just above the walls.
+- Draw the outer boundary of the plate. It has the same size as your case.
+- Extrude it to **1.5mm** and choose **New**, so it becomes its own part. MX switches click into a plate of that thickness.
+
 ### Cut the switch holes
 
-- Each switch needs a 14mm × 14mm square hole in the top plate for the
-  switch stem to poke through.
-- Create a new sketch on the top face of your case.
+- Each switch needs a 14mm × 14mm square hole in the top plate to sit in.
+- Create a new sketch on the top face of the plate you just made.
 - Draw a **14mm × 14mm square** centered on where one switch sits.
   Reference the PCB footprint positions to get accurate locations.
 - Use the **Linear Pattern** tool to duplicate the square across your
@@ -163,7 +170,7 @@ the keyboard feels and sounds when typing:
 
 ### Cut the USB port opening
 
-- The Pico's USB-C port hangs off the edge of the PCB. You need to cut
+- The Pico's micro USB port hangs off the edge of the PCB. You need to cut
   a slot in the case wall so a cable can reach it.
 - Create a sketch on the side wall where the USB port is.
 - Draw a rectangle roughly **10mm wide × 5mm tall** centered on the USB
@@ -180,16 +187,6 @@ the keyboard feels and sounds when typing:
 - Extrude them upward as cylinders.
 - When you 3D print the case, press M3 heatset inserts into these holes
   using a soldering iron.
-
-### Model the top plate (optional)
-
-- If you want a separate top plate that sandwiches the switches, create
-  a second part in the same Part Studio:
-- Create a new sketch on a new plane at switch height.
-- Draw the outer boundary of the plate.
-- Cut the switch holes using the same Linear Pattern method as before.
-- Extrude to 1.5-2mm thickness.
-- This is optional. Many simple cases skip a separate plate.
 
 ## Size limits for 3D printing
 

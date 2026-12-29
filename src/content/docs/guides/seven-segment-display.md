@@ -179,6 +179,10 @@ Similarly, connect the port `f` of segment display to `6` pin of Arduino, `a` to
 
 Connect the upper side common port to the `9` pin of the Arduino board directly without any resistor.
 
+:::caution[On a real Arduino, use 5V]
+In Tinkercad, pin `9` works fine. If you build this with real parts, connect the common port to the `5V` pin instead. All the lit segments draw their power through that one connection, and that can be more than a single Arduino pin should give.
+:::
+
 Now coming to the lower side of the seven-segment display. In the same way, you connected the upper portion of the seven-segment display connects the lower ports `c` to `4`, `d` to `3`, `e` to `2`. The connections of the seven-segment display registers and Arduino board are completed now. Leave the common port and DP port on the lower side of the seven-segment display.
 
 The final circuit, after all the connections, looks like this.
@@ -199,7 +203,7 @@ As we saw earlier, the code button was at the right side top corner of our tinke
 We are now set to start coding. By default, in the code window, there will be some code written on it. Go ahead and delete everything in the window.
 Let's start coding, which our circuit requires.
 
-As we saw in the table earlier, this code written at the bottom is based on that one. `1` means `ON` and `0` means `OFF`.
+As we saw in the table earlier, this code written at the bottom is based on that one. Because the display shares its positive pin, a segment lights up when its own pin is low. So here `0` means `ON` and `1` means `OFF`, the other way round from the table.
 
 ```c
 int num[10][7]= {
@@ -248,7 +252,7 @@ After creating a `setup()` function, which initializes and sets the initial valu
 
 The `void` thing we wrote is a return type, i.e., if our code block does not require any value to return rather than just printing something or initializing or giving values. You can learn more [here](https://en.wikipedia.org/wiki/Void_type)
 
-Now coming to the first loop, i.e., `setup()`, first of all, we are going to tell Arduino which pins are we using, and the other one is to give commands of the pins which are connected to either any of the components, i.e., what should the pin connected have to do.
+Now coming to the first function, `setup()`, first of all, we are going to tell Arduino which pins are we using, and the other one is to give commands of the pins which are connected to either any of the components, i.e., what should the pin connected have to do.
 
 ```c
 void setup()
@@ -292,7 +296,7 @@ The next block of code is written in `loop()`.
 Add the following code:
 
 ```c
-void setup()
+void loop()
 {
   if(state)
  {
@@ -315,7 +319,7 @@ Let's add functionality to our button. When the button is clicked, we have to di
 Add the following code:
 
 ```c
-void setup()
+void loop()
 {
   // previous code
   while(digitalRead(roll)==LOW)
@@ -393,7 +397,7 @@ void loop()
 {
   if(state)
   {
-    r_num=random(1,6);
+    r_num=random(1,7);
     for(int i=0;i<7;i++)
     {
       digitalWrite(i+2,num[r_num][i]);

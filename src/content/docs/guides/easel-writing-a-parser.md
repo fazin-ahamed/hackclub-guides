@@ -487,52 +487,47 @@ Orpheus needs an acronym.
 
 Oopsies. We forgot about PEMDAS. We should fix that. Never fear! Orpheus has put on her wizard hat and come up with a rather ingenious way to tackle this.
 
-First things first, all operators should have a precedence hierarchy. If I see an addition operator and a multiplication operator in the same expression, then I should combine the operators next to the multiplication operator first before moving on to the addition operator. But if we've already parsed the addition operator, we can do a little switcheroo. Orpheus wants to show you what she means by this. Read the following in what you might imagine to be her voice.
+The trick is to give every operator a number that says how strongly it holds on to the values next to it. `*` holds on tighter than `+`, `+` holds on tighter than `<`, and `&&` and `||` come last. That way `x > 2 && y < 5` compares first and combines the two answers afterwards.
 
-First things first, at the top of `parser.js`!
-
-:::note
-Arithmetic operators are evaluated first, then comparison operators, as described [here](https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/operator-precedence).
-:::
+Put this at the top of `parser.js`:
 
 ```js
 const opOrder = {
-  '<': 0,
-  '<=': 0,
-  '>': 0,
-  '>=': 0,
-  '!=': 0,
-  '==': 0,
-  '&&': 0,
   '||': 0,
-  '+': 1,
-  '-': 1,
-  '*': 2,
-  '/': 2
+  '&&': 1,
+  '==': 2,
+  '!=': 2,
+  '<': 3,
+  '<=': 3,
+  '>': 3,
+  '>=': 3,
+  '+': 4,
+  '-': 4,
+  '*': 5,
+  '/': 5
 }
 ```
 
-Next, I am going to add a little if-statement that checks if `right` is also a binary expression node, and compare the operators if so:
+Now `expr()` gets a parameter, `minOrder`. It means "only take operators that are at least this strong":
 
 ```js
-expr() {
-  // expr has two sides
+expr(minOrder = 0) {
   let left = this.simple()
-  if (isOp(this.peekType())) {
+  while (isOp(this.peekType()) && opOrder[this.peek().value] >= minOrder) {
     const op = this.eat(this.peekType()).value
-    let right = this.expr()
-    if (right instanceof Ast.Binary && opOrder[op] > opOrder[right.operator])
-      // Quick reordering based on precedence
-      return new Ast.Binary(
-        new Ast.Binary(left, op, right.left),
-        right.operator,
-        right.right
-      )
-    return new Ast.Binary(left, op, right)
+    // The right side may only take stronger operators
+    const right = this.expr(opOrder[op] + 1)
+    left = new Ast.Binary(left, op, right)
   }
   return left
 }
 ```
+
+Let's follow `10 - 5 - 2`. `expr()` reads `10`, then the first `-`. The right side may only take operators stronger than `-`, so it stops after `5`. Now `left` is `10 - 5`. The loop goes around again, finds the second `-`, and makes `(10 - 5) - 2`, which is 3. If the right side could take everything, we'd get `10 - (5 - 2)`, and that's 7.
+
+With `2 + 3 * 4`, the right side of `+` is allowed to take `*`, so it becomes `2 + (3 * 4)`. Exactly what we want!
+
+This way of parsing is called _precedence climbing_.
 
 Ok. Back to me. I'll take the mic back. Thanks. [grabs mic]
 
@@ -552,7 +547,7 @@ case TOKENS.LeftParen: {
 }
 ```
 
-An expression inside an expression, essentially. This works because now `expr()` will call `simple()` and evaluate `(15 + 15)` on its own, before peeking at `/`. Now if we run our parser on this, we'll get the proper-looking AST and not a syntax error:
+An expression inside an expression, essentially. This works because now `expr()` will call `simple()` and evaluate `(15 + 15)` on its own, before peeking at `/`. Now if we run our parser on this, we'll get the proper-looking AST and not a syntax error.
 
 ## Statements
 
@@ -674,9 +669,9 @@ export class Func {
   }
 }
 
-export {
-  Func,
-  // ...
+export default {
+  // ...,
+  Func
 }
 ```
 
@@ -742,8 +737,8 @@ const forStmt = () => {
   const range = this.exprList()
   if (range.length !== 2)
     this.error(
-      range[range.length - 1],
-      'Expected (start, end) range but received more arguments than expected'
+      this.peek(),
+      `Expected a (start, end) range but got ${range.length} values`
     )
   this.eat(TOKENS.RightParen)
 
@@ -1088,8 +1083,8 @@ call() {
   return expr
 }
 
-expr() {
-  const left = this.call()
+expr(minOrder = 0) {
+  let left = this.call()
   // ...
 }
 ```
@@ -1163,846 +1158,50 @@ export default {
 Instead of calling `call()` in `expr()` now, we'll replace it with `unary()`, which will cascade down to `call()`:
 
 ```js
-expr() {
-  const left = this.unary()
+expr(minOrder = 0) {
+  let left = this.unary()
   // ...
 }
 ```
 
-Let's test out everything we have so far. Try running `node easel.js test.easel --dbg`, and you'll get a new debug file containing the AST in `ast.json`. Mine looks something like this:
+## Test it
 
-```json
-[
-  {
-    "type": "Var",
-    "name": "rows",
-    "value": { "type": "Literal", "value": 50 }
-  },
-  {
-    "type": "Var",
-    "name": "cols",
-    "value": { "type": "Literal", "value": 20 }
-  },
-  { "type": "Struct", "name": "Cell", "members": ["x", "y", "live"] },
-  {
-    "type": "Func",
-    "name": "seed",
-    "params": [],
-    "body": [
-      {
-        "type": "Var",
-        "name": "cells",
-        "value": { "type": "Array", "value": [] }
-      },
-      {
-        "type": "For",
-        "id": "x",
-        "range": [
-          { "type": "Literal", "value": 0 },
-          { "type": "Var", "name": "rows" }
-        ],
-        "body": [
-          {
-            "type": "For",
-            "id": "y",
-            "range": [
-              { "type": "Literal", "value": 0 },
-              { "type": "Var", "name": "cols" }
-            ],
-            "body": [
-              {
-                "type": "Var",
-                "name": "live",
-                "value": { "type": "Literal", "value": false }
-              },
-              {
-                "type": "Var",
-                "name": "chance",
-                "value": {
-                  "type": "Call",
-                  "caller": { "type": "Var", "name": "random" },
-                  "args": [
-                    { "type": "Literal", "value": 0 },
-                    { "type": "Literal", "value": 100 }
-                  ]
-                }
-              },
-              {
-                "type": "Conditional",
-                "condition": {
-                  "type": "Binary",
-                  "left": { "type": "Var", "name": "chance" },
-                  "operator": "<",
-                  "right": { "type": "Literal", "value": 20 }
-                },
-                "body": [
-                  {
-                    "type": "Var",
-                    "name": "live",
-                    "value": { "type": "Literal", "value": true }
-                  }
-                ],
-                "otherwise": []
-              },
-              {
-                "type": "Call",
-                "caller": {
-                  "type": "Get",
-                  "caller": { "type": "Var", "name": "cells" },
-                  "property": "add",
-                  "isExpr": false
-                },
-                "args": [
-                  {
-                    "type": "Instance",
-                    "name": "Cell",
-                    "members": {
-                      "x": { "type": "Var", "name": "x" },
-                      "y": { "type": "Var", "name": "y" },
-                      "live": { "type": "Var", "name": "live" }
-                    }
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      { "type": "Return", "value": { "type": "Var", "name": "cells" } }
-    ]
-  },
-  {
-    "type": "Var",
-    "name": "cells",
-    "value": {
-      "type": "Call",
-      "caller": { "type": "Var", "name": "seed" },
-      "args": []
-    }
-  },
-  {
-    "type": "Func",
-    "name": "getNeighbors",
-    "params": ["cells", "index"],
-    "body": [
-      {
-        "type": "Var",
-        "name": "neighbors",
-        "value": { "type": "Array", "value": [] }
-      },
-      {
-        "type": "Conditional",
-        "condition": {
-          "type": "Binary",
-          "left": {
-            "type": "Binary",
-            "left": { "type": "Var", "name": "index" },
-            "operator": "-",
-            "right": {
-              "type": "Binary",
-              "left": { "type": "Var", "name": "rows" },
-              "operator": "-",
-              "right": { "type": "Literal", "value": 1 }
-            }
-          },
-          "operator": ">",
-          "right": { "type": "Literal", "value": 0 }
-        },
-        "body": [
-          {
-            "type": "Call",
-            "caller": {
-              "type": "Get",
-              "caller": { "type": "Var", "name": "neighbors" },
-              "property": "add",
-              "isExpr": false
-            },
-            "args": [
-              {
-                "type": "Get",
-                "caller": { "type": "Var", "name": "cells" },
-                "property": {
-                  "type": "Binary",
-                  "left": { "type": "Var", "name": "index" },
-                  "operator": "-",
-                  "right": {
-                    "type": "Binary",
-                    "left": { "type": "Var", "name": "rows" },
-                    "operator": "-",
-                    "right": { "type": "Literal", "value": 1 }
-                  }
-                },
-                "isExpr": true
-              }
-            ]
-          }
-        ],
-        "otherwise": []
-      },
-      {
-        "type": "Conditional",
-        "condition": {
-          "type": "Binary",
-          "left": {
-            "type": "Binary",
-            "left": { "type": "Var", "name": "index" },
-            "operator": "-",
-            "right": { "type": "Var", "name": "rows" }
-          },
-          "operator": ">",
-          "right": { "type": "Literal", "value": 0 }
-        },
-        "body": [
-          {
-            "type": "Call",
-            "caller": {
-              "type": "Get",
-              "caller": { "type": "Var", "name": "neighbors" },
-              "property": "add",
-              "isExpr": false
-            },
-            "args": [
-              {
-                "type": "Get",
-                "caller": { "type": "Var", "name": "cells" },
-                "property": {
-                  "type": "Binary",
-                  "left": { "type": "Var", "name": "index" },
-                  "operator": "-",
-                  "right": { "type": "Var", "name": "rows" }
-                },
-                "isExpr": true
-              }
-            ]
-          }
-        ],
-        "otherwise": []
-      },
-      {
-        "type": "Conditional",
-        "condition": {
-          "type": "Binary",
-          "left": {
-            "type": "Binary",
-            "left": { "type": "Var", "name": "index" },
-            "operator": "-",
-            "right": {
-              "type": "Binary",
-              "left": { "type": "Var", "name": "rows" },
-              "operator": "+",
-              "right": { "type": "Literal", "value": 1 }
-            }
-          },
-          "operator": ">",
-          "right": { "type": "Literal", "value": 0 }
-        },
-        "body": [
-          {
-            "type": "Call",
-            "caller": {
-              "type": "Get",
-              "caller": { "type": "Var", "name": "neighbors" },
-              "property": "add",
-              "isExpr": false
-            },
-            "args": [
-              {
-                "type": "Get",
-                "caller": { "type": "Var", "name": "cells" },
-                "property": {
-                  "type": "Binary",
-                  "left": { "type": "Var", "name": "index" },
-                  "operator": "-",
-                  "right": {
-                    "type": "Binary",
-                    "left": { "type": "Var", "name": "rows" },
-                    "operator": "+",
-                    "right": { "type": "Literal", "value": 1 }
-                  }
-                },
-                "isExpr": true
-              }
-            ]
-          }
-        ],
-        "otherwise": []
-      },
-      {
-        "type": "Conditional",
-        "condition": {
-          "type": "Binary",
-          "left": { "type": "Var", "name": "index" },
-          "operator": ">",
-          "right": { "type": "Literal", "value": 0 }
-        },
-        "body": [
-          {
-            "type": "Call",
-            "caller": {
-              "type": "Get",
-              "caller": { "type": "Var", "name": "neighbors" },
-              "property": "add",
-              "isExpr": false
-            },
-            "args": [
-              {
-                "type": "Get",
-                "caller": { "type": "Var", "name": "cells" },
-                "property": {
-                  "type": "Binary",
-                  "left": { "type": "Var", "name": "index" },
-                  "operator": "-",
-                  "right": { "type": "Literal", "value": 1 }
-                },
-                "isExpr": true
-              }
-            ]
-          }
-        ],
-        "otherwise": []
-      },
-      {
-        "type": "Conditional",
-        "condition": {
-          "type": "Binary",
-          "left": { "type": "Var", "name": "index" },
-          "operator": "<",
-          "right": {
-            "type": "Binary",
-            "left": {
-              "type": "Get",
-              "caller": { "type": "Var", "name": "cells" },
-              "property": "length",
-              "isExpr": false
-            },
-            "operator": "-",
-            "right": { "type": "Literal", "value": 1 }
-          }
-        },
-        "body": [
-          {
-            "type": "Call",
-            "caller": {
-              "type": "Get",
-              "caller": { "type": "Var", "name": "neighbors" },
-              "property": "add",
-              "isExpr": false
-            },
-            "args": [
-              {
-                "type": "Get",
-                "caller": { "type": "Var", "name": "cells" },
-                "property": {
-                  "type": "Binary",
-                  "left": { "type": "Var", "name": "index" },
-                  "operator": "+",
-                  "right": { "type": "Literal", "value": 1 }
-                },
-                "isExpr": true
-              }
-            ]
-          }
-        ],
-        "otherwise": []
-      },
-      {
-        "type": "Conditional",
-        "condition": {
-          "type": "Binary",
-          "left": {
-            "type": "Binary",
-            "left": { "type": "Var", "name": "index" },
-            "operator": "+",
-            "right": {
-              "type": "Binary",
-              "left": { "type": "Var", "name": "rows" },
-              "operator": "-",
-              "right": { "type": "Literal", "value": 1 }
-            }
-          },
-          "operator": "<",
-          "right": {
-            "type": "Binary",
-            "left": {
-              "type": "Get",
-              "caller": { "type": "Var", "name": "cells" },
-              "property": "length",
-              "isExpr": false
-            },
-            "operator": "-",
-            "right": { "type": "Literal", "value": 1 }
-          }
-        },
-        "body": [
-          {
-            "type": "Call",
-            "caller": {
-              "type": "Get",
-              "caller": { "type": "Var", "name": "neighbors" },
-              "property": "add",
-              "isExpr": false
-            },
-            "args": [
-              {
-                "type": "Get",
-                "caller": { "type": "Var", "name": "cells" },
-                "property": {
-                  "type": "Binary",
-                  "left": { "type": "Var", "name": "index" },
-                  "operator": "+",
-                  "right": {
-                    "type": "Binary",
-                    "left": { "type": "Var", "name": "rows" },
-                    "operator": "-",
-                    "right": { "type": "Literal", "value": 1 }
-                  }
-                },
-                "isExpr": true
-              }
-            ]
-          }
-        ],
-        "otherwise": []
-      },
-      {
-        "type": "Conditional",
-        "condition": {
-          "type": "Binary",
-          "left": {
-            "type": "Binary",
-            "left": { "type": "Var", "name": "index" },
-            "operator": "+",
-            "right": { "type": "Var", "name": "rows" }
-          },
-          "operator": "<",
-          "right": {
-            "type": "Binary",
-            "left": {
-              "type": "Get",
-              "caller": { "type": "Var", "name": "cells" },
-              "property": "length",
-              "isExpr": false
-            },
-            "operator": "-",
-            "right": { "type": "Literal", "value": 1 }
-          }
-        },
-        "body": [
-          {
-            "type": "Call",
-            "caller": {
-              "type": "Get",
-              "caller": { "type": "Var", "name": "neighbors" },
-              "property": "add",
-              "isExpr": false
-            },
-            "args": [
-              {
-                "type": "Get",
-                "caller": { "type": "Var", "name": "cells" },
-                "property": {
-                  "type": "Binary",
-                  "left": { "type": "Var", "name": "index" },
-                  "operator": "+",
-                  "right": { "type": "Literal", "value": 1 }
-                },
-                "isExpr": true
-              }
-            ]
-          }
-        ],
-        "otherwise": []
-      },
-      {
-        "type": "Conditional",
-        "condition": {
-          "type": "Binary",
-          "left": {
-            "type": "Binary",
-            "left": { "type": "Var", "name": "index" },
-            "operator": "+",
-            "right": {
-              "type": "Binary",
-              "left": { "type": "Var", "name": "rows" },
-              "operator": "+",
-              "right": { "type": "Literal", "value": 1 }
-            }
-          },
-          "operator": "<",
-          "right": {
-            "type": "Binary",
-            "left": {
-              "type": "Get",
-              "caller": { "type": "Var", "name": "cells" },
-              "property": "length",
-              "isExpr": false
-            },
-            "operator": "-",
-            "right": { "type": "Literal", "value": 1 }
-          }
-        },
-        "body": [
-          {
-            "type": "Call",
-            "caller": {
-              "type": "Get",
-              "caller": { "type": "Var", "name": "neighbors" },
-              "property": "add",
-              "isExpr": false
-            },
-            "args": [
-              {
-                "type": "Get",
-                "caller": { "type": "Var", "name": "cells" },
-                "property": {
-                  "type": "Binary",
-                  "left": { "type": "Var", "name": "index" },
-                  "operator": "+",
-                  "right": {
-                    "type": "Binary",
-                    "left": { "type": "Var", "name": "rows" },
-                    "operator": "-",
-                    "right": { "type": "Literal", "value": 1 }
-                  }
-                },
-                "isExpr": true
-              }
-            ]
-          }
-        ],
-        "otherwise": []
-      },
-      {
-        "type": "Var",
-        "name": "alive",
-        "value": { "type": "Array", "value": [] }
-      },
-      {
-        "type": "For",
-        "id": "i",
-        "range": [
-          { "type": "Literal", "value": 0 },
-          {
-            "type": "Get",
-            "caller": { "type": "Var", "name": "neighbors" },
-            "property": "length",
-            "isExpr": false
-          }
-        ],
-        "body": [
-          {
-            "type": "Conditional",
-            "condition": {
-              "type": "Get",
-              "caller": {
-                "type": "Get",
-                "caller": { "type": "Var", "name": "neighbors" },
-                "property": { "type": "Var", "name": "i" },
-                "isExpr": true
-              },
-              "property": "live",
-              "isExpr": false
-            },
-            "body": [
-              {
-                "type": "Call",
-                "caller": {
-                  "type": "Get",
-                  "caller": { "type": "Var", "name": "alive" },
-                  "property": "add",
-                  "isExpr": false
-                },
-                "args": [
-                  {
-                    "type": "Get",
-                    "caller": { "type": "Var", "name": "neighbors" },
-                    "property": { "type": "Var", "name": "i" },
-                    "isExpr": true
-                  }
-                ]
-              }
-            ],
-            "otherwise": []
-          }
-        ]
-      },
-      { "type": "Return", "value": { "type": "Var", "name": "alive" } }
-    ]
-  },
-  {
-    "type": "Func",
-    "name": "painting",
-    "params": [],
-    "body": [
-      {
-        "type": "For",
-        "id": "i",
-        "range": [
-          { "type": "Literal", "value": 0 },
-          {
-            "type": "Get",
-            "caller": { "type": "Var", "name": "cells" },
-            "property": "length",
-            "isExpr": false
-          }
-        ],
-        "body": [
-          {
-            "type": "Var",
-            "name": "cell",
-            "value": {
-              "type": "Get",
-              "caller": { "type": "Var", "name": "cells" },
-              "property": { "type": "Var", "name": "i" },
-              "isExpr": true
-            }
-          },
-          {
-            "type": "Var",
-            "name": "neighbors",
-            "value": {
-              "type": "Call",
-              "caller": { "type": "Var", "name": "getNeighbors" },
-              "args": [
-                { "type": "Var", "name": "cells" },
-                { "type": "Var", "name": "i" }
-              ]
-            }
-          },
-          {
-            "type": "Conditional",
-            "condition": {
-              "type": "Get",
-              "caller": { "type": "Var", "name": "cell" },
-              "property": "live",
-              "isExpr": false
-            },
-            "body": [
-              {
-                "type": "Conditional",
-                "condition": {
-                  "type": "Binary",
-                  "left": {
-                    "type": "Get",
-                    "caller": { "type": "Var", "name": "neighbors" },
-                    "property": "length",
-                    "isExpr": false
-                  },
-                  "operator": "<",
-                  "right": {
-                    "type": "Binary",
-                    "left": { "type": "Literal", "value": 2 },
-                    "operator": "||",
-                    "right": {
-                      "type": "Binary",
-                      "left": {
-                        "type": "Get",
-                        "caller": { "type": "Var", "name": "neighbors" },
-                        "property": "length",
-                        "isExpr": false
-                      },
-                      "operator": ">",
-                      "right": { "type": "Literal", "value": 3 }
-                    }
-                  }
-                },
-                "body": [
-                  {
-                    "type": "Set",
-                    "caller": "cell",
-                    "property": "live",
-                    "value": { "type": "Literal", "value": false }
-                  }
-                ],
-                "otherwise": [
-                  {
-                    "type": "Conditional",
-                    "condition": {
-                      "type": "Unary",
-                      "operator": "!",
-                      "apply": {
-                        "type": "Binary",
-                        "left": {
-                          "type": "Get",
-                          "caller": { "type": "Var", "name": "cell" },
-                          "property": "live",
-                          "isExpr": false
-                        },
-                        "operator": "&&",
-                        "right": {
-                          "type": "Binary",
-                          "left": { "type": "Var", "name": "neighbors" },
-                          "operator": "==",
-                          "right": { "type": "Literal", "value": 3 }
-                        }
-                      }
-                    },
-                    "body": [
-                      {
-                        "type": "Set",
-                        "caller": "cell",
-                        "property": "live",
-                        "value": { "type": "Literal", "value": true }
-                      }
-                    ],
-                    "otherwise": []
-                  }
-                ]
-              }
-            ],
-            "otherwise": []
-          },
-          {
-            "type": "Conditional",
-            "condition": {
-              "type": "Get",
-              "caller": { "type": "Var", "name": "cell" },
-              "property": "live",
-              "isExpr": false
-            },
-            "body": [
-              {
-                "type": "Var",
-                "name": "color",
-                "value": {
-                  "type": "Instance",
-                  "name": "Color",
-                  "members": {
-                    "r": { "type": "Literal", "value": 0 },
-                    "g": { "type": "Literal", "value": 255 },
-                    "b": { "type": "Literal", "value": 0 }
-                  }
-                }
-              },
-              {
-                "type": "Call",
-                "caller": {
-                  "type": "Get",
-                  "caller": { "type": "Var", "name": "Canvas" },
-                  "property": "fill",
-                  "isExpr": false
-                },
-                "args": [
-                  {
-                    "type": "Get",
-                    "caller": { "type": "Var", "name": "cell" },
-                    "property": "x",
-                    "isExpr": false
-                  },
-                  {
-                    "type": "Get",
-                    "caller": { "type": "Var", "name": "cell" },
-                    "property": "y",
-                    "isExpr": false
-                  }
-                ]
-              },
-              {
-                "type": "Call",
-                "caller": { "type": "Var", "name": "ink" },
-                "args": [
-                  {
-                    "type": "Call",
-                    "caller": {
-                      "type": "Get",
-                      "caller": { "type": "Var", "name": "Canvas" },
-                      "property": "get",
-                      "isExpr": false
-                    },
-                    "args": [
-                      {
-                        "type": "Get",
-                        "caller": { "type": "Var", "name": "cell" },
-                        "property": "x",
-                        "isExpr": false
-                      },
-                      {
-                        "type": "Get",
-                        "caller": { "type": "Var", "name": "cell" },
-                        "property": "y",
-                        "isExpr": false
-                      }
-                    ]
-                  }
-                ]
-              }
-            ],
-            "otherwise": [
-              {
-                "type": "Conditional",
-                "condition": { "type": "Literal", "value": true },
-                "body": [
-                  {
-                    "type": "Call",
-                    "caller": {
-                      "type": "Get",
-                      "caller": { "type": "Var", "name": "Canvas" },
-                      "property": "erase",
-                      "isExpr": false
-                    },
-                    "args": [
-                      {
-                        "type": "Get",
-                        "caller": { "type": "Var", "name": "cell" },
-                        "property": "x",
-                        "isExpr": false
-                      },
-                      {
-                        "type": "Get",
-                        "caller": { "type": "Var", "name": "cell" },
-                        "property": "y",
-                        "isExpr": false
-                      }
-                    ]
-                  },
-                  {
-                    "type": "Call",
-                    "caller": { "type": "Var", "name": "ink" },
-                    "args": [
-                      {
-                        "type": "Call",
-                        "caller": {
-                          "type": "Get",
-                          "caller": { "type": "Var", "name": "Canvas" },
-                          "property": "get",
-                          "isExpr": false
-                        },
-                        "args": [
-                          {
-                            "type": "Get",
-                            "caller": { "type": "Var", "name": "cell" },
-                            "property": "x",
-                            "isExpr": false
-                          },
-                          {
-                            "type": "Get",
-                            "caller": { "type": "Var", "name": "cell" },
-                            "property": "y",
-                            "isExpr": false
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ],
-                "otherwise": []
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "type": "Call",
-    "caller": { "type": "Var", "name": "painting" },
-    "args": []
-  }
-]
+Let's test out everything we have so far. Put this in `test.easel`:
+
+```plaintext
+prepare rows as 50
+brush Cell has { x, y, live }
+
+sketch isAlive needs (cell) {
+  finished cell.live && 10 - 5 - 2 == 3
+}
+
+loop i through (0, rows) {
+  ink(isAlive(prep Cell(x: i, y: 0, live: true)))
+}
 ```
+
+Run `node easel.js test.easel --dbg` and open `ast.json`. You should find four nodes in it: a `Var`, a `Struct`, a `Func` and a `For`. Look inside the `Func` for the `Return` node, which shows the order of operations best. Here it is without the `type` lines of the small parts:
+
+```plaintext
+Return
+└─ &&
+   ├─ Get: cell.live
+   └─ ==
+      ├─ -
+      │  ├─ -
+      │  │  ├─ 10
+      │  │  └─ 5
+      │  └─ 2
+      └─ 3
+```
+
+The `&&` is at the top, so it runs last. The first `-` is at the bottom, so it runs first.
 
 Awesome! We've got a parser working. Clap yourself on the back - that wasn't so hard, was it?
 
 That was definitely longer than writing a lexer, for sure, but rev up - we're going to see our programming language in action in the next part and get Conway's Game of Life running (eventually)!
 
 _The complete code here is at [parser.js](https://github.com/hackclub/langjam/blob/main/easel/parser.js)._
+
+Next, [write an interpreter](/guides/easel-writing-an-interpreter/) that runs your syntax tree.

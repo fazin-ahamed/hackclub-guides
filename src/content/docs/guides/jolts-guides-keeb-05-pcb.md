@@ -249,3 +249,7 @@ This series does not write it for you. [RMK](https://rmk.rs/docs/user_guide/guid
 and [KMK](https://github.com/KMKfw/kmk_firmware) both run on the Pico.
 Whichever you choose, give it the row and column pins you wrote down in
 part 3 and set the diode direction to **COL2ROW**.
+
+## Next: the case
+
+Your board is done. In the last part, you [design a case](/guides/jolts-guides-keeb-06-case/) that fits around it.
