@@ -6,7 +6,7 @@ This is the list as it was decided on December 29, 2026, before the fixes were m
 
 ## Changes for the whole site
 
-- **Changed guides:** every guide that was rewritten or improved says so at the top, with a link to the original. Right now 61 guides that are mostly new text only say "small changes" at the end.
+- **Changed guides:** every guide that was rewritten or improved says so at the top, with a link to the original. The 61 guides that are mostly new text and only said "small changes" at the end are marked now too.
 - **Program:** guides that come from a Hack Club program say so at the top, like "First made for Shrink".
 - **Missing program links:** these 10 guides come from a program but don't link to it: [Make a Minecraft Mod](https://guides.dino.icu/guides/macondo-docs-en-minecraft-modding/), [Hardware tools and software](https://guides.dino.icu/guides/macondo-hardware-tools-and-software/), [Make a Bill of Materials](https://guides.dino.icu/guides/make-a-bom/), [Ordering your PCB](https://guides.dino.icu/guides/ordering-your-pcb/), [How to make beautiful READMEs](https://guides.dino.icu/guides/beautiful-readmes/), [Bring Down the Cost of a JLCPCB Order](https://guides.dino.icu/guides/jlcpcb-cost-optimizing/), [Write a README and Markdown files](https://guides.dino.icu/guides/markdown-files/), [Write a README that ships](https://guides.dino.icu/guides/embassy-readme/), [Build a website](https://guides.dino.icu/guides/embassy-website/), [Starting a hardware project](https://guides.dino.icu/guides/coral-starting-a-hardware-project/).
 - **Easel:** it gets its own program page and sidebar section. It ended on June 30, 2024. The four Easel guides that stay belong in it: the start, the lexer, the parser and the interpreter. It still needs a logo.

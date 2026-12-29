@@ -288,9 +288,17 @@ const retired = {
 // To bring one back, take its line out of that file first.
 const cutBySlug = new Map();
 const cutByUrl = new Map();
+// Some guides that stay came from the same address as one that was cut, so that address can't tell them apart.
+const guidesDir = join(root, 'src/content/docs/guides');
+const keptUrls = new Set(
+  readdirSync(guidesDir)
+    .filter((f) => /\.mdx?$/.test(f))
+    .map((f) => normUrl(readFileSync(join(guidesDir, f), 'utf8').match(/^source: *["']?([^"'\n]+)/m)?.[1])),
+);
 for (const c of readCutGuides(root)) {
   cutBySlug.set(c.guide, c);
-  if (c.original_address) cutByUrl.set(normUrl(c.original_address), c);
+  const url = normUrl(c.original_address);
+  if (url && !keptUrls.has(url)) cutByUrl.set(url, c);
 }
 
 function add(g) {

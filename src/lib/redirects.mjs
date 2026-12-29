@@ -194,8 +194,6 @@ const REVIEWED = {
     ngrok-selfhosted`,
   '/guides/club-marketing': `
     club-fairs club-growing-attendance guide-student-signups`,
-  '/guides/coffin-dance-arduino': `
-    coffin-dance-arduino/pt-br`,
   '/guides/coral-starting-a-hardware-project': `
     highway-designing-your-own-project`,
   '/guides/create-your-own-programming-language': `
@@ -269,8 +267,6 @@ const REVIEWED = {
     dicegamereactnative`,
   '/guides/pixl-300-hackatime': `
     twisted-docs-hackatime`,
-  '/guides/python-data-viz': `
-    python-data-viz/pt-br`,
   '/guides/python-snake': `
     circuitpython-pet-game`,
   '/guides/react-calendar': `

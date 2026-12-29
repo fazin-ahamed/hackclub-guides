@@ -85,8 +85,6 @@ const REVIEWED = {
     /jam/web-ar /vr_worlds /vr_worlds/pt-br`,
   '/guides/braize-browser-extension/': `
     /popup_chrome_extension`,
-  '/guides/coffin-dance-arduino/': `
-    /coffin_dance_arduino/pt-br`,
   '/guides/custom-devboard/': `
     /batch/sparkletilt-pcb /batch/sparkletilt-pcb/part-1 /batch/sparkletilt-pcb/part-2 /batch/sparkletilt-pcb/part-3
     /batch/sparkletilt-pcb/part-4`,
@@ -110,8 +108,6 @@ const REVIEWED = {
     /pacman_game`,
   '/guides/pixl-280-react-native/': `
     /dicegamereactnative`,
-  '/guides/python-data-viz/': `
-    /python_data_viz/pt-br`,
   '/guides/react-calendar/': `
     /getting_started_with_react`,
   '/guides/react-hooks/': `
