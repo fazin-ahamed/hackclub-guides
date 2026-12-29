@@ -13,7 +13,7 @@ languages: ["JavaScript"]
 difficulty: intermediate
 time: "2 hours"
 finish: false
-imported: true
+changed: improved
 ---
 
 Ok. We have a bunch of nice tokens now.

@@ -12,7 +12,7 @@ category: "Arduino and microcontrollers"
 languages: ["C++"]
 difficulty: beginner
 time: "45 minutes"
-imported: true
+changed: improved
 ---
 
 - Reference [www.arduino.cc](http://www.arduino.cc)

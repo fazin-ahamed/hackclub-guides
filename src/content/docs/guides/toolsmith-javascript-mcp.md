@@ -9,7 +9,8 @@ topics: ["AI", "Web"]
 category: "Use AI in your apps"
 languages: [JavaScript]
 difficulty: intermediate
-time: "2 hours"
+time: "1 hour"
+changed: improved
 ---
 
 Want to teach an AI how to check the weather? You're in the right place. This guide walks you through building a simple tool using the Model Context Protocol (MCP), which lets your code talk directly to AI assistants.

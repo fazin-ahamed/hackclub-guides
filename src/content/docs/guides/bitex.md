@@ -8,11 +8,11 @@ source: "https://workshops.hackclub.com/bitex/"
 license: "CC BY-SA 4.0"
 topics: [Web]
 languages: ["JavaScript", "CSS", "HTML"]
-difficulty: beginner
+difficulty: intermediate
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fe8-0e99-7361-bff0-324835f07370/0image.png"
-imported: true
 last_checked: "2026-12-19"
+changed: improved
 ---
 
 :::note
@@ -46,15 +46,11 @@ You need three files: `index.html`, `style.css` and `script.js`. [Set up a web p
 
 If there is something which is really important for any chrome extension, then it is the `manifest.json` file. Without it, we can't create any extensions. So let's first create our `manifest.json` file!
 
-First, click on `'Add file'`.
-
-![visual guide to creating manifest](https://cdn.hackclub.com/01a28fe8-1129-713e-b72c-c98e60cbf490/0image.png)
-
-Then, name your file as `manifest.json`.
+Make a new file next to your other three and name it `manifest.json`.
 
 Let's now start writing the json. First, we need to create an empty object (`{}`). Then, inside that, we'll first create a `name` key, then the `manifest_version` and so on.
 
-```json
+```json title="manifest.json"
 {
   "name": "BitEx",
   "manifest_version": 3,
@@ -62,7 +58,7 @@ Let's now start writing the json. First, we need to create an empty object (`{}`
   "description": "Chrome Extension which tracks Bitcoin prices",
   "action": {
     "default_title": "BitEx",
-    "default_icon": "icon.png",
+    "default_icon": "bitcoin.png",
     "default_popup": "index.html"
   },
   "host_permissions": ["https://api.coingecko.com/*"]
@@ -77,9 +73,9 @@ In Manifest V3, `action` replaces both `browser_action` and `page_action`, so th
 
 Next, the `action` will need the `default_title`, `default_icon` and the `default_popup` values for our extension to work. (Although these values are optional but for our case, we need them.)
 
-**NOTE:** You can download the icon which I used [here](https://cdn.hackclub.com/019c258b-fd5b-7c5a-b872-dfca660c5f6c/0image.png).
+**NOTE:** The icon is a picture called `bitcoin.png`. [Download it here](https://cdn.hackclub.com/019c258c-0209-7e41-8e0b-42ca4fe71ba5/0image.png), rename it to exactly `bitcoin.png` and put it next to your other files. If the name in the manifest doesn't match the file, Chrome won't load the extension.
 
-The popup fetches prices from CoinGecko, so declare that API host in `host_permissions`. Chrome asks users to grant access to this host when they install the extension.
+The popup fetches prices from CoinGecko, so declare that API host in `host_permissions`. That line lets your popup read the answer. Chrome doesn't ask about it when you load the extension from a folder.
 
 And with this, we finish building our manifest!
 
@@ -89,17 +85,23 @@ And with this, we finish building our manifest!
 
 Let's start building the UI for our extension. Building an extension's UI is no different than building a website! So let's start writing the HTML!
 
-```html
-<body>
-  <div>
-    <h1 class="title">Bitcoin Price Tracker</h1>
-    <div class="bitcoin">Loading...</div>
-  </div>
-  <script src="index.js"></script>
-</body>
+```html title="index.html"
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div>
+      <h1 class="title">Bitcoin Price Tracker</h1>
+      <img src="bitcoin.png" alt="Bitcoin" />
+      <div class="bitcoin">Loading...</div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
 ```
-
-**NOTE:** Download `bitcoin.png` from [here](https://cdn.hackclub.com/019c258c-0209-7e41-8e0b-42ca4fe71ba5/0image.png) and put it next to your other files.
 
 We simply create a `div` element containing a heading, an image and also another `div` which will display `Loading...` for now.
 
@@ -143,16 +145,20 @@ Similarly, the heading tag uses the font family `Sansita Swashed` and has a font
 
 The bitcoin logo image is set to `display: block` so that we can align it to center using `margin: 0 auto`. As it was a very large image, we also set its width to 76 pixels.
 
-Let's also set some styles to the `<p>` tag with the class of `bitcoin`
+Let's also set some styles to the `<div>` with the class of `bitcoin`, and a size for the little arrows we add later.
 
 ```css
 .bitcoin {
   font-family: 'Merriweather', serif;
   font-size: 22px;
 }
+
+svg {
+  width: 20px;
+}
 ```
 
-Here, we simply set its font family to `Merriweather` and its font size is set to 22px.
+Here, we simply set its font family to `Merriweather` and its font size is set to 22px. An `svg` with no size fills the whole popup, so the last rule keeps the arrows small.
 
 Yay! Now we have a far better UI compared to what we had earlier!
 
@@ -160,7 +166,7 @@ Yay! Now we have a far better UI compared to what we had earlier!
 
 ### 4) JavaScript
 
-Now we will use JavaScript to fetch the realtime Bitcoin prices and then to show it on the browser screen instead of showing `Loading...` all the time. First, navigate to your `index.js` file and let's start writing!
+Now we will use JavaScript to fetch the realtime Bitcoin prices and then to show it on the browser screen instead of showing `Loading...` all the time. First, navigate to your `script.js` file and let's start writing!
 
 ```js
 const div = document.querySelector(".bitcoin");
@@ -182,21 +188,23 @@ Now, let's fetch the data from that `url`.
 async function fetchData() {
   try {
     const res = await fetch(url);
+    if (!res.ok) throw new Error(`CoinGecko answered with ${res.status}`);
     data = await res.json();
   } catch (err) {
     console.error(err);
+    div.textContent = "Couldn't load the price. Try again in a minute.";
   }
 }
 ```
 
 Explanation: We first create an `async function` and then by using the `try-catch` blocks, the response we receive is stored inside the `res` variable. Then, after converting this response to `json` format, it is then stored into the `data` variable. As usual, the `fetch` API returns a promise and to handle that promise, we used the `async-await` syntax.
 
-If there's any error, it will simply get console logged.
+CoinGecko only answers a certain number of free requests a minute. `res.ok` is false when it turns one down. If there's any error, it gets logged and the popup says so, instead of showing `Loading...` forever.
 
 Learn more about [`async-await`](https://javascript.info/async-await).
 
 
-&lt;detail><summary>Now if you try console logging the data variable, you should see something like this:</summary>
+<details><summary>Now if you try console logging the data variable, you should see something like this:</summary>
 
 ```js
 [ { id: 'bitcoin',
@@ -218,6 +226,7 @@ Learn more about [`async-await`](https://javascript.info/async-await).
   {
     // ...
   }
+]
 ```
 
 </details>
@@ -281,10 +290,12 @@ Now let's call this function once all the data is fetched.
 async function fetchData() {
   try {
     const res = await fetch(url);
+    if (!res.ok) throw new Error(`CoinGecko answered with ${res.status}`);
     data = await res.json();
     showPrices(); // Calling the showPrices() function!
   } catch (err) {
     console.error(err);
+    div.textContent = "Couldn't load the price. Try again in a minute.";
   }
 }
 ```
@@ -303,10 +314,12 @@ let data;
 async function fetchData() {
   try {
     const res = await fetch(url);
+    if (!res.ok) throw new Error(`CoinGecko answered with ${res.status}`);
     data = await res.json();
     showPrices();
   } catch (err) {
     console.error(err);
+    div.textContent = "Couldn't load the price. Try again in a minute.";
   }
 }
 
@@ -334,7 +347,7 @@ fetchData();
 
 </details>
 
-If you `RUN` this code, you should see something like this!
+If you open `index.html` in your browser, you should see something like this!
 
 ![Preview of the code written so far](https://cdn.hackclub.com/01a28fe8-1d79-76e7-9540-c0fd67ece67a/0image.png)
 
@@ -358,7 +371,7 @@ Head back to `style.css` again and let's add styles for those 2 classes.
 
 The `increased` class gets a greenish color and similarly, the `decreased` class gets a reddish color!
 
-Now if you `RUN` the code, you'll see that everything works perfectly as we expected!
+Now if you refresh the page, you'll see that everything works perfectly as we expected!
 
 ![Demo of code written so far](https://cdn.hackclub.com/01a28fe8-0e99-7361-bff0-324835f07370/0image.png)
 
@@ -394,26 +407,20 @@ If you have a developer account, feel free to publish it on the chrome web store
 
 Here are some helpful links:
 
-1. Chrome Extension Documentation
+1. [Chrome Extension Documentation](https://developer.chrome.com/docs/extensions)
 
-2. [Cryptocurrency API](https://www.coingecko.com/api/documentations/v3)
-
-3. [Coindesk Bitcoin API](https://www.coindesk.com/coindesk-api)
+2. [CoinGecko API](https://docs.coingecko.com/)
 
 Here are some tasks for you:
 
-1. Create an extension which shows the current prices for top 5 cryptocurrencies.  
-Example
+1. Create an extension which shows the current prices for top 5 cryptocurrencies.
 
 2. Want to censor/highlight any words on websites you browse? You can create an extension for that too!  
 [Example where it highlights the word `Hack Club` on websites.](https://github.com/faisalsayed10/rainbow_extension)
 
-3. Create a chrome extension which displays the historical data for Bitcoin using [this](https://www.coindesk.com/coindesk-api#node-35:~:text=We%20offer%20historical%20data%20from%20our,Sample%20Request%3A%20https%3A%2F%2Fapi.coindesk.com%2Fv1%2Fbpi%2Fhistorical%2Fclose.json%3Fstart%3D2013%2D09%2D01%26end%3D2013%2D09%2D05) API.  
-Example
+3. Create a chrome extension which shows the past prices of any cyptocurrency of any given date(s)!
 
-4. Create a chrome extension which shows the past prices of any cyptocurrency of any given date(s)!
-
-5. Add a feature which alerts you if there is a big price drop!
+4. Add a feature which alerts you if there is a big price drop!
 
 Now that you have finished building it, you should share your beautiful creation with other people! (I can't wait to see you ship this!)
 

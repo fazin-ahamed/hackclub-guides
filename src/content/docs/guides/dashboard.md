@@ -8,11 +8,11 @@ source: "https://workshops.hackclub.com/dashboard/"
 license: "CC BY-SA 4.0"
 topics: [Web]
 languages: ["JavaScript", "CSS", "HTML"]
-difficulty: beginner
-time: "45 minutes"
+difficulty: intermediate
+time: "1 hour"
 last_checked: 2026-12-19
 thumbnail: "https://cdn.hackclub.com/01a28fe9-6e01-7f50-af51-97c29e497053/1demo.png"
-imported: true
+changed: improved
 ---
 
 What you'll be building:
@@ -29,21 +29,17 @@ In this project, we'll be building a personal dashboard with a couple widgets th
 - The weather based on the user's current location
 - The latest news
 
-We'll be using the [OpenWeather API](https://openweathermap.org/) for the weather, and the [News API](https://newsapi.org/) to fetch the latest news.
+We'll be using the [OpenWeather API](https://openweathermap.org/) for the weather, and the [Hacker News API](https://hn.algolia.com/api) for the latest tech news. The news one is free and needs no key, so it keeps working when your page is online.
 
-## Part I: Registering for the APIs
+You should know a little HTML and JavaScript before you start.
+
+## Part I: Registering for the API
 
 Before we begin, you'll have to sign up for a [OpenWeather API key](https://home.openweathermap.org/users/sign_up). Go ahead and visit the site and sign up. Once you're logged in, go to the API keys tab, under the successful sign-in notice. It should look like this when you get there:
 
 ![Screenshot of OpenWeather dashboard](https://cdn.hackclub.com/01a28fe9-694d-7018-8873-21de95c6691a/3owm-api.png)
 
-Take note of your API key (it'll be different for you).
-
-Next, go ahead and sign up for an [News API key](https://newsapi.org/). Once you sign up, you'll get to a page like this:
-
-![Screenshot of News API dashboard](https://cdn.hackclub.com/01a28fe9-6b66-7d6e-b37f-361aac6bec7c/2news-api.jpg)
-
-Once again, keep your API key handy to use in our JavaScript functions.
+Keep your API key handy to use in our JavaScript functions (it'll be different for you). A new key can take up to two hours before it works, so if the weather doesn't show at first, build the rest and try again later.
 
 ## Part II: The markup
 
@@ -75,7 +71,7 @@ We'll be keeping our markup really simple. Along with our basic tags, we'll be i
     <h2>Latest news</h2>
     <div id="news"></div>
     <p>
-      Powered by <a href="https://newsapi.org/">NewsAPI</a> and
+      Powered by <a href="https://news.ycombinator.com/">Hacker News</a> and
       <a href="https://openweathermap.org/">OpenWeatherMap</a>
     </p>
 
@@ -141,12 +137,14 @@ function success(position) {
         'Based on your current location, it is ' + data.main.temp + '°F right now'
       )
     }
-  )
+  ).fail(function () {
+    weather.text("Couldn't load the weather. Check your API key and try again.")
+  })
 }
 
-// This message is displayed if their is a geolocation error:
+// This message is displayed if there is a geolocation error:
 function error() {
-  alert('Unable to retrieve your location for weather')
+  weather.text('Unable to retrieve your location for weather')
 }
 
 // calling the geolocation API
@@ -156,7 +154,7 @@ navigator.geolocation.getCurrentPosition(success, error)
 weather.text('fetching weather…')
 ```
 
-_Note: If you would prefer to use Celsius, change `units=imperial` in the above code to `units=metric`\, and the `F` to a `C` on the line below._
+_Note: If you would prefer to use Celsius, change `units=imperial` in the above code to `units=metric`, and the `F` to a `C` on the line below._
 
 Here's what the `loadWeather()` function should look like:
 
@@ -181,15 +179,17 @@ function loadWeather() {
         apiKey,
       function (data) {
         weather.text(
-          'Based on your current location, it is ' + data.main.temp + '° F right now'
+          'Based on your current location, it is ' + data.main.temp + '°F right now'
         )
       }
-    )
+    ).fail(function () {
+      weather.text("Couldn't load the weather. Check your API key and try again.")
+    })
   }
 
-  // This message is displayed if their is a geolocation error:
+  // This message is displayed if there is a geolocation error:
   function error() {
-    alert('Unable to retrieve your location for weather')
+    weather.text('Unable to retrieve your location for weather')
   }
 
   // calling the geolocation API
@@ -205,8 +205,7 @@ At last, we come to our news function. Let's set the variables up similarly to h
 ```js
 function loadNews() {
   var news = $('#news')
-  var url = 'https://newsapi.org/v2/top-headlines?sources=the-next-web&apiKey=' // News API url
-  var apiKey = 'YOUR API KEY' // API key from News API
+  var url = 'https://hn.algolia.com/api/v1/search?tags=front_page' // what's on the front page of Hacker News right now
 }
 ```
 
@@ -215,43 +214,46 @@ The API request will be very similar to the `loadWeather()` request, but this ti
 - The title of the articles
 - The URL of those articles
 
-That's why we'll need to use a `map()` method to call every element in the data set. In this case, we'll need the URL of the articles and the titles.
+The answer has a list called `hits`, with one entry for each article. We use `forEach()` to go through the list and make a link for each one. Some entries are questions with no article, so they have no `url`. Those link to their page on Hacker News instead.
 
 ```js
-$.getJSON(url + apiKey, function (data) {
-  // map() method to call article urls and titles
+$.getJSON(url, function (data) {
+  news.empty() // take out "fetching news…"
 
-  var titles = data.articles.map(function (articles) {
-    return "<a href='" + articles.url + "'>" + articles.title + '</a>'
+  data.hits.slice(0, 10).forEach(function (article) {
+    var link = article.url || 'https://news.ycombinator.com/item?id=' + article.objectID
+    var title = $('<a>').attr('href', link).text(article.title)
+
+    news.append($('<p>').append(title))
   })
-
-  // joining the titles with two line breaks
-
-  news.html(titles.join('<br><br>'))
+}).fail(function () {
+  news.text("Couldn't load the news. Try again in a minute.")
 })
 
 // the text that will be displayed while the function is making the request
 news.text('fetching news…')
 ```
 
+Why `.text(article.title)` and not one long string of HTML? The titles come from strangers on the internet. `.text()` shows them as plain words, so nobody can sneak code into your page.
+
 This is what your `loadNews()` function should look like:
 
 ```js
 function loadNews() {
   var news = $('#news')
-  var url = 'https://newsapi.org/v2/top-headlines?sources=the-next-web&apiKey=' // News API url
-  var apiKey = 'YOUR API KEY' // API key from News API
+  var url = 'https://hn.algolia.com/api/v1/search?tags=front_page' // what's on the front page of Hacker News right now
 
-  $.getJSON(url + apiKey, function (data) {
-    // map() method to call article urls and titles
+  $.getJSON(url, function (data) {
+    news.empty() // take out "fetching news…"
 
-    var titles = data.articles.map(function (articles) {
-      return "<a href='" + articles.url + "'>" + articles.title + '</a>'
+    data.hits.slice(0, 10).forEach(function (article) {
+      var link = article.url || 'https://news.ycombinator.com/item?id=' + article.objectID
+      var title = $('<a>').attr('href', link).text(article.title)
+
+      news.append($('<p>').append(title))
     })
-
-    // joining the titles with two line breaks
-
-    news.html(titles.join('<br><br>'))
+  }).fail(function () {
+    news.text("Couldn't load the news. Try again in a minute.")
   })
 
   // the text that will be displayed while the function is making the request
@@ -315,7 +317,7 @@ Feel free to change up the styles to your liking!
 
 ## Part V: Publishing, sharing, and improving
 
-Your dashboard works! Your API keys are in `script.js`, where anyone who opens the page can read them. Show it off on your own screen, or [put it online](/docs/place-to-code/#put-your-page-online) only with free keys you don't mind losing.
+Your dashboard works! Now [put it online](/docs/place-to-code/#put-your-page-online). Your weather key is in `script.js`, where anyone who opens the page can read it, so only use a free key there.
 
 Then, make sure to share your project using the `#ship` channel on Slack!
 

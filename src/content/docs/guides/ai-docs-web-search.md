@@ -4,9 +4,10 @@ description: "Add real-time web search to an AI app using the Hack Club AI API."
 topics: [AI]
 category: "Use AI in your apps"
 difficulty: intermediate
-time: "1 hour"
+time: "30 minutes"
 source: https://github.com/hackclub/ai-docs/blob/main/guide/web-search.md
 license: none
+changed: improved
 ---
 Ground your AI responses with real-time web data using the [Hack Club Search API](https://search.hackclub.com). This guide shows how to combine Hack Club AI with web search for more accurate, up-to-date responses.
 

@@ -9,9 +9,9 @@ ysws: resolution
 topics: [Terminal]
 languages: ["Rust"]
 difficulty: intermediate
-time: "3 hours"
+time: "1.5 hours"
 finish: false
-imported: true
+changed: improved
 ---
 
 Make a fully-fledged terminal UI app using ratatui.

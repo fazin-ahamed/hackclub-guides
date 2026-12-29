@@ -10,9 +10,9 @@ category: "Learn PCB design"
 order: 12
 languages: []
 difficulty: beginner
-time: "20 minutes"
+time: "10 minutes"
 finish: false
-imported: true
+changed: improved
 ---
 
 [← back to home](https://solder.hackclub.com/) 

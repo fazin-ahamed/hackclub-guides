@@ -10,9 +10,9 @@ ysws: sprig
 topics: [Games]
 languages: ["JavaScript"]
 difficulty: intermediate
-time: "1 hour 30 minutes"
+time: "1.5 hours"
 finish: false
-imported: true
+changed: improved
 ---
 
 This follows on from [Maze Game: Characters, Enemies and Maps](/guides/sprig-maze-game-characters-enemies-maps/), so build that first. Functions and sprites are explained in the [Sprig toolkit](/guides/sprig-toolkit-reference/).

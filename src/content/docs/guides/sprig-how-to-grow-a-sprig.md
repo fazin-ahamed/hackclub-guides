@@ -11,10 +11,10 @@ topics: ["Hardware"]
 tags: ["raspberry pi pico", "rp2040"]
 category: "Projects"
 languages: [JavaScript]
-difficulty: advanced
-time: "4 hours"
+difficulty: intermediate
+time: "1.5 hours"
 finish: false
-imported: true
+changed: improved
 ---
 
 ## How to Grow a Sprig

@@ -13,7 +13,7 @@ languages: ["C++"]
 difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fe8-adeb-74b6-9172-af5be9e78e90/0thumbnail.png"
-imported: true
+changed: improved
 ---
 
 _Want to build this & get your arduino for free? High schoolers in the US can get an electronics kit for free through The Bin._

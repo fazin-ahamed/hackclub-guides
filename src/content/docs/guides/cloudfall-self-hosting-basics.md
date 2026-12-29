@@ -14,7 +14,7 @@ languages: ["Bash"]
 difficulty: intermediate
 time: "45 minutes"
 finish: false
-imported: true
+changed: improved
 ---
 
 Creating your own server isn't hard, a server is a computer that gives(serves) data to other computers(clients). All you need to do to create a server is have a computer that can share data to another computer. This can be a Pi, old desktop or even a chromebook.

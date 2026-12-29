@@ -8,9 +8,9 @@ source: "https://dockerize.hackclub.com/guide/dockerfile-guide"
 topics: [Web]
 languages: ["Dockerfile", "JavaScript"]
 difficulty: intermediate
-time: "30 minutes"
+time: "45 minutes"
 finish: false
-imported: true
+changed: improved
 ---
 
 This guide will focus on creating a Dockerfile for a

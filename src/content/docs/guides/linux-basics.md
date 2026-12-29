@@ -10,7 +10,7 @@ languages: ["Shell"]
 difficulty: beginner
 time: "30 minutes"
 finish: false
-imported: true
+changed: improved
 ---
 
 Every computer that you use has an _operating system_. An operating system manages your computer's resources and makes sure that everything running on your computer, from the internal system tools to the web browser you're using to read this, has time to run. Popular operating systems include Windows, macOS, and Linux!

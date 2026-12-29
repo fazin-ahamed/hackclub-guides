@@ -8,6 +8,7 @@ difficulty: intermediate
 time: "2 hours"
 source: https://github.com/hackclub/jolts/blob/main/content/guides/keeb/06-case.mdx
 license: none
+changed: improved
 ---
 
 This case fits the mechanical keyboard built around a Raspberry Pi Pico (RP2040).

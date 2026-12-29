@@ -8,10 +8,10 @@ source: "https://github.com/hackclub/hackclub/blob/main/clubs/guides/fundraising
 topics: [Clubs]
 languages: []
 difficulty: beginner
-time: "6 minutes"
+time: "5 minutes"
 finish: false
-imported: true
 license: "CC BY-SA 4.0"
+changed: improved
 ---
 
 _This article is meant to give you some ideas and actionables on how to raise money for your club. Note that, while these tips may work for hackathons, they won't raise quite enough money to be a reliable source of funding._

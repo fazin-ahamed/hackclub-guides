@@ -10,9 +10,9 @@ topics: ["Software"]
 category: "Data and charts"
 languages: ["Python"]
 difficulty: beginner
-time: "45 minutes"
+time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fef-6677-7230-9019-2a53a379bd33/0image_from_ios.jpg"
-imported: true
+changed: improved
 ---
 
 ![Stonks](https://cdn.hackclub.com/01a28fef-2da4-7f90-bca8-66aa1bb2db1d/0image_from_ios.jpg)

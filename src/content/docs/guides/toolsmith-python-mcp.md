@@ -9,7 +9,8 @@ topics: ["AI", "Web"]
 category: "Use AI in your apps"
 languages: [Python]
 difficulty: intermediate
-time: "1-2 hours"
+time: "1 hour"
+changed: improved
 ---
 
 # Let's Build a Weather Tool with FastMCP and an AI Client

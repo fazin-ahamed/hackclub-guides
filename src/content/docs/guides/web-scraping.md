@@ -8,10 +8,10 @@ source: "https://workshops.hackclub.com/web_scraping/"
 license: "CC BY-SA 4.0"
 topics: [Web]
 languages: ["TypeScript", "Bash"]
-difficulty: beginner
+difficulty: intermediate
 time: "45 minutes"
-imported: true
 last_checked: 2026-12-19
+changed: rewritten
 ---
 
 You can find the source code for this project [here](https://github.com/CometCode-io/web-scraper).

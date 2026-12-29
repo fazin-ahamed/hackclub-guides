@@ -12,9 +12,9 @@ category: "Projects"
 languages: ["C++"]
 tags: ["esp32", "xiao", "kicad", "onshape", "alarm clock", "pcb", "cad", "xiao esp32-c3"]
 difficulty: intermediate
-time: "6 hours"
+time: "8 hours"
 finish: false
-imported: true
+changed: improved
 ---
 
 ## Getting started

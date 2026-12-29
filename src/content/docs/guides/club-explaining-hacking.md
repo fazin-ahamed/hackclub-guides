@@ -10,8 +10,8 @@ languages: []
 difficulty: beginner
 time: "5 minutes"
 finish: false
-imported: true
 license: "CC BY-SA 4.0"
+changed: improved
 ---
 
 Having led my Hack Club at my school for over 2 years, I can’t even remember how many times I’ve been asked whether Hack Club is actually “hacking” people. Here are some tips to help you deal with these questions, so next time you’re “confronted” by a teacher or an admin about your club, you can breeze through the questions!

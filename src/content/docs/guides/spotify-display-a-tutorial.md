@@ -13,10 +13,10 @@ topics: ["Hardware"]
 tags: ["esp32"]
 category: "Projects"
 languages: ["C++"]
-difficulty: beginner
-time: "2-3 hours"
-imported: true
+difficulty: intermediate
+time: "4 hours"
 last_checked: 2026-12-18
+changed: improved
 ---
 
 

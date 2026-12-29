@@ -12,8 +12,8 @@ languages: ["Python"]
 difficulty: beginner
 time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28ff1-0e3b-71d3-aa41-c79881f2d913/0smart-calc.png"
-imported: true
 last_checked: 2026-12-19
+changed: improved
 ---
 
 In this workshop, we are going to make a calculator which can add, multiply, divide and subtract two numbers. But the catch is that instead of just adding those two numbers, we input a line in which we ask the program to either add, subtract, multiply, divide.

@@ -1,57 +1,29 @@
 ---
 title: "Pixel Art Pad"
-description: "Build a pixel art pad using HTML and Java."
+description: "Build a pixel art pad in Java with Processing, and draw with it in its own window."
 type: workshop
 authors:
   - { name: "hackyguru", github: "hackyguru" }
 source: "https://workshops.hackclub.com/pixel_art_pad/"
 license: "CC BY-SA 4.0"
-topics: [Web]
-languages: ["Java", "HTML"]
-difficulty: beginner
-time: "45 minutes"
+topics: [Software]
+languages: ["Java"]
+difficulty: intermediate
+time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fee-6a7a-7b83-bd34-48a31be03a13/0pixelpad.png"
-imported: true
 last_checked: "2026-12-19"
+changed: improved
 ---
 
-Java has earned a bit of a negative reputation among young people. After all, many college classes and even AP Computer Science in high schools introduce beginners to the world of programming by teaching them how to write boring, outdated desktop applications using Java. But just because computer science classes make Java boring doesn't mean it has to be! In this workshop, you're going to use Java as a tool for creative coding in the web by coding your own pixel art pad.
+Java has earned a bit of a negative reputation among young people. After all, many college classes and even AP Computer Science in high schools introduce beginners to the world of programming by teaching them how to write boring, outdated desktop applications using Java. But just because computer science classes make Java boring doesn't mean it has to be! In this workshop, you're going to use Java for creative coding, by making your own pixel art pad.
 
 Here's what it'll look like:
 
 ![homepage](https://cdn.hackclub.com/01a28fee-6a7a-7b83-bd34-48a31be03a13/0pixelpad.png)
 
-Live Demo
-<br />
-Final Code
+This workshop will take about an hour. The whole code is at the end, so you can compare.
 
-
-This workshop will take about 45 minutes to complete.
-
-## Part 1: A Disclaimer
-
-Before we begin, an important disclaimer. Listen up, **especially if you're new to coding!**
-
-The point of this workshop is to have a little fun with Java by making something fun in the browser with it. In order to do this, we're going to have to use Java in ways it's not supposed to be used and employ some very bad practices. **You should not write websites and web apps in Java.** Developers write code for the web using another language called JavaScript, which, despite its name sounding similar to Java, *is a completely different language*. JavaScript is a scripting language for adding functionality to websites, intended to be run in the browser; Java is a language intended for writing more complex applications, like desktop apps.
-
-We're breaking the rules in this workshop—but breaking the rules without fully understanding them first is dangerous and can potentially be a major source of confusion in your programming journey in the future. So, if you're a beginner doing this workshop alone, I recommend first trying some other workshops that make similarly-cool projects without employing bad practices. You can see some of my favorites by expanding the dropdown under this paragraph. If you're a club leader running this workshop for beginners, make sure you know what you're doing.
-
-<details>
-
-<summary> Some other great creative coding workshops: </summary>
-
-- [Splatter Paint](https://workshops.hackclub.com/splatter_paint/)
-- [Speak Colors](https://workshops.hackclub.com/speak_colors/)
-- [Sound Galaxy](https://workshops.hackclub.com/sound_galaxy/)
-- [Synth](https://workshops.hackclub.com/synth/)
-- [Animated 3D Models](https://workshops.hackclub.com/3d_models_with_zdog/)
-- [Tunes](https://workshops.hackclub.com/tunes/)
-
-</details>
-
-Now that that's out of the way, let's get started!
-
-## Part 2: Prerequisites
+## Part 1: Prerequisites
 
 This workshop assumes you have a basic understanding of Java, including:
 
@@ -61,142 +33,58 @@ This workshop assumes you have a basic understanding of Java, including:
 
 I've included some snippets explaining some Java concepts that we run into throughout in case you're a little rusty, but if you don't have a basic understanding of these concepts, you may get lost.
 
-It also helps to have a basic understanding of HTML, but it's not required.
+We'll write it in Processing, a free app that's made for drawing with Java. You write a few lines, press a button, and your drawing opens in its own window.
 
-We will be using a library called Processing.js, which makes it super easy to write creative code on the web.
+## Part 2: Getting started
 
-## Part 3: Getting started
+1. Download Processing from [processing.org/download](https://processing.org/download) and install it.
+2. Open it. You see an empty editor, called a *sketch*, with a round play button at the top.
+3. Choose **File** and **Save As**, and name the sketch `PixelArtPad`.
 
-You need one file, `index.html`. [Set up a web page](/docs/place-to-code/#a-web-page) has the steps, in your browser or on your own computer. Delete `style.css` and `script.js` if you have them, because we're not going to be using them for this workshop.
+Try it before you go on. Type this and press the play button:
 
-### 2) Creating the Java file
-
-As mentioned earlier, we're going to be writing the functionality for the pixel art pad in Java. So, let's create a file called `index.java` by clicking the "new file" icon at the top of the sidebar.
-
-![Creating index.java](https://cdn.hackclub.com/01a28fee-7290-7371-ba6e-57c211673d17/0creatingjava.gif)
-
-You should now have two files called `index.html` and `index.java`.
-
-## Part 5: Building The Pixel Art Pad
-
-### 1) index.html
-
-First, let's write the required HTML code for the pixel art pad. Replace everything in `index.html` with this:
-
-```html
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width">
-    <title>Pixel Art Pad</title>
-    <link href="style.css" rel="stylesheet" type="text/css" />
-  </head>
-  <body>
-    <script src="script.js"></script>
-  </body>
-</html>
+```java
+void setup()
+{
+  size(500, 500);
+}
 ```
 
-Replace the text inside the `<title>` tag to the title you want. In my case, I am replacing it with:
+An empty gray window should open. Close it and delete those lines again, because we'll write our own.
 
-```html 
-<title>Pixel Art Pad</title>
-```
-
-Next, since we're not going to be writing CSS in this workshop, you can remove the line that links the CSS file to the HTML file. Delete the line that looks like this:
-
-```html
-<link href="style.css" rel="stylesheet" type="text/css" />
-```
-
-Similarly, since we no longer have a JavaScript file to link, you can also remove this line:
-
-```html
-<script src="script.js"></script>
-```
-
-Finally, go ahead and delete everything between the `<body>` `</body>` tags and replace it with:
-
-```html
-<body>
-  <center>
-    <h1>Pixel Art Pad</h1>
-    <br>
-    <canvas data-processing-sources="index.java"></canvas>
-  </center>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/processing.js/1.6.6/processing.min.js"></script>
-</body>
-```
-
-Here, we're:
-
-- adding a heading (`<h1>`) to the top of the page
-- adding a line break (`<br>`)
-- creating an [HTML Canvas](https://www.w3schools.com/html/html5_canvas.asp) and linking our Java file to it (this is where our pixel art pad will appear!)
-- wrapping everything in a `<center>` tag so that we can center everything without having to write CSS. `<center>` is an obsolete element and you should not use it in your own projects, but in the spirit of hacking our way to a solution without considering bad practice, we're using it in this project.
-- importing the Processing.js library, which we'll use to create our pixel art pad
-
-#### Final index.html code:
-
-```html
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width">
-    <title>Pixel Art Pad</title>
-  </head>
-  <body>
-    <center>
-      <h1>Pixel Art Pad</h1>
-      <br>
-      <canvas data-processing-sources="index.java"></canvas>
-    </center>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/processing.js/1.6.6/processing.min.js"></script>
-  </body>
-</html>
-```
-
-And that's it! We have completed writing our HTML.
-
-### 2) index.java
+## Part 3: Building the pixel art pad
 
 #### The Tile class
 
-Now that we've written our HTML, it's time to write the Java code that will bring our pixel art pad to life.
+The pad is a grid of small squares. We call each square a tile.
 
-In the `index.java` file, create a class called `Tile` with the following code:
+In your sketch, create a class called `Tile` with the following code:
 
 ```java
 class Tile
 {
   int x, y;
-  color color;
+  color fillColor;
   
-  boolean spread;
-  
-  Tile(int x, int y, int color)
+  Tile(int x, int y, color fillColor)
   {
     this.x = x;
     this.y = y;
-    this.color = color;
-    
-    spread = false;
+    this.fillColor = fillColor;
   }
 }
 ```
 
-Here, we're setting up that the `Tile` class needs to be initialized with two integer variables `x` and `y`, a variable that sets a color, and a boolean variable.
+Here, we're setting up that the `Tile` class needs to be initialized with two integer variables `x` and `y`, and a color. `color` is a type that Processing adds to Java.
 
-*In case you're new to Java: the weird function-looking thing that starts with `Tile(int x, int y, int color)` is called a [constructor](https://www.w3schools.com/java/java_constructors.asp).*
+*In case you're new to Java: the weird function-looking thing that starts with `Tile(int x, int y, color fillColor)` is called a [constructor](https://www.w3schools.com/java/java_constructors.asp).*
 
 Under the `Tile` constructor, but inside the `Tile` class, create a method called `Display()`.
 
 ```java
 void Display()
 { 
-  fill(color);
+  fill(fillColor);
 
   if (!show) noStroke();
   else stroke(180);
@@ -205,7 +93,7 @@ void Display()
 }
 ```
 
-This method uses some handy functions—`fill()`, `noStroke()`, `stroke()`, and `rect()`—from the Processing.js library to display a tile. As a general rule throughout this workshop, if you see a random function that you haven't previously written suddenly appear in the code, it's probably from Processing.js. I recommend having the [Processing.js documentation](https://www.khanacademy.org/computing/computer-programming/pjs-documentation) open in another tab so that you can find out what each function does if you're curious.
+This method uses some handy functions—`fill()`, `noStroke()`, `stroke()`, and `rect()`—from Processing to display a tile. As a general rule throughout this workshop, if you see a random function that you haven't previously written suddenly appear in the code, it's probably from Processing. I recommend having the [Processing reference](https://processing.org/reference/) open in your browser so that you can find out what each function does if you're curious.
 
 <details>
   
@@ -215,7 +103,7 @@ All Java methods must specify a "return type", or the type of variable that the 
 
 ```java
 int addNumbers(int a, int b) {
-  return a + b // since a and b are integers, the return type is also an integer, which is consistent with the return type we declared
+  return a + b; // since a and b are integers, the return type is also an integer, which is consistent with the return type we declared
 }
 ```
 
@@ -223,7 +111,7 @@ And if you wanted to write a method that combined two strings, it would look som
 
 ```java
 String combineStrings(String a, String b) {
-  return a + b
+  return a + b;
 }
 ```
 
@@ -249,7 +137,7 @@ This initializes a square grid of 25x25 tiles. Once you finish this workshop, th
 
 Let's add the color options we'll want to use for the pixel art pad. I'll give you 9 colors to start with, but I recommend choosing your own colors! Google "rgb color picker" and you'll find a tool that lets you pick a color and get its RGB value.
 
-Under the `Tile` object, add:
+Under the grid, add:
 
 ```java
 color colors[] = {
@@ -367,7 +255,7 @@ if (mousePressed && mouseButton == LEFT)
           }
         }
 
-        grid[b][a].color = selected;
+        grid[b][a].fillColor = selected;
       }
     }
   }
@@ -380,7 +268,7 @@ Wow! Check out all of those for loops and if statements. Look through this piece
 
 We're almost done! There's just one more thing we need to do: right now, you'll be able to draw, but you won't be able to select a color. So, let's add that.
   
-After the `draw()` function, at the end of the file, add a function called `mousePressed():
+After the `draw()` function, at the end of the file, add a function called `mousePressed()`:
 
 ```java
 void mousePressed()
@@ -389,7 +277,7 @@ void mousePressed()
 }
 ```
 
-`mousePressed()` is another function Processing.js provides us. The code we write in this function will automatically run whenever it detects that the mouse has been pressed.
+`mousePressed()` is another function Processing gives us. The code we write in this function will automatically run whenever it detects that the mouse has been pressed.
 
 Inside the `mousePressed()` function, add the following code:
 
@@ -418,23 +306,19 @@ void mousePressed()
 class Tile
 {
   int x, y;
-  color color;
+  color fillColor;
   
-  boolean spread;
-  
-  Tile(int x, int y, int color)
+  Tile(int x, int y, color fillColor)
   {
     this.x = x;
     this.y = y;
-    this.color = color;
-    
-    spread = false;
+    this.fillColor = fillColor;
   }
   
   // Function to display tiles
   void Display()
   { 
-    fill(color);
+    fill(fillColor);
     
     if (!show) noStroke();
     else stroke(180);
@@ -511,7 +395,7 @@ void draw()
             }
           }
           
-          grid[b][a].color = selected;
+          grid[b][a].fillColor = selected;
         }
       }
     }
@@ -533,19 +417,17 @@ void mousePressed()
 
 </details>
 
-And with that, you've finished! Save and look at your page. If all goes well, you should see something like this:
+And with that, you've finished! Save and press the play button. Your pad opens in its own window. If all goes well, you should see something like this:
 
-![Pressing the run button](https://cdn.hackclub.com/01a28fee-7509-7ef7-8fdd-1caef24e17a0/0running.gif)
+![The pixel art pad with a column of colors on the left](https://cdn.hackclub.com/01a28fee-6a7a-7b83-bd34-48a31be03a13/0pixelpad.png)
 
-If you don't see it, that's okay! There are a bunch of tiny mistakes that break everything. Take a few minutes to debug your code. If you're having trouble figuring it out, ask your club leader.
-
-*Protip: I recommend opening the website in a few tab for the full effect. You can do so by clicking the button with a box and an arrow at the top right of your website preview.*
+If you don't see it, that's okay! There are a bunch of tiny mistakes that break everything. Processing shows the first mistake it finds in red at the bottom, with its line. Take a few minutes to debug your code. If you're having trouble figuring it out, ask your club leader.
 
 So now that it's running, what's the deal with those big code blocks that are difficult to understand? If you haven't figured out how they work yet, now's the time to figure it out! Start by commenting out all of the code inside the if statement that starts with `(mousePressed && mouseButton == LEFT)` and run the program. Then, comment out all of the code in the `mousePressed()` function and see what happens. Then, comment out individual lines and if statements.
 
-## Part 6: The End
+## Part 4: The End
 
-Congrats! You've built your own pixel art pad in the web using Java! Crazy, right?
+Congrats! You've built your own pixel art pad using Java! Crazy, right?
 
 ![Minnions celebrating](https://cdn.hackclub.com/01a2b488-3040-739b-b302-44b3dd2bb5eb/giphy.gif)
 
@@ -566,9 +448,9 @@ Take a few minutes to play around and make your own pixel art. Then share it wit
 Now that you've finished, make it your own! Here are a few things you could work on to expand this project:
 
 - Add an erase feature
-- Add a download button to download the pixel art as an image
+- Save the pixel art as an image when you press a key. Look up `save()` and `keyPressed()` in the reference
 - More colors or a custom color palette
-- Custom CSS styles to make the color palette look more attractive
+- Hide the colors and the lines when you press a key, by setting `show` to `false`
 - Add a clear button to clear the drawing from the grid
 
 Once you've finished, join the [Hack Club Slack](https://hackclub.com/slack) (if you aren't there already) and share your work in the `#scrapbook` channel!

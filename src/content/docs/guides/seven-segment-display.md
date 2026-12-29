@@ -13,7 +13,7 @@ languages: ["C"]
 difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28ff0-b1b9-7e86-b46c-bdc842cbc3ff/01final_circuit.png"
-imported: true
+changed: improved
 ---
 
 Have you ever made a die using electronics? This workshop will create a virtual die that displays a random number between 1 and 6. You can use this project for your next board game.

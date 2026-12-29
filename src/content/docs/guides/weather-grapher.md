@@ -8,11 +8,11 @@ source: "https://workshops.hackclub.com/weather_grapher/"
 license: "CC BY-SA 4.0"
 topics: [Web]
 languages: ["JavaScript", "HTML"]
-difficulty: beginner
-time: "1-2 hours"
+difficulty: intermediate
+time: "1.5 hours"
 last_checked: 2026-12-19
 thumbnail: "https://cdn.hackclub.com/01a28ff3-2fb5-7d02-81b8-076bcf6fd9c1/0summary_image.png"
-imported: true
+changed: improved
 ---
 
 In this workshop, you'll build a weather grapher that graphs the average temperature in a city over a date range. We'll use Open-Meteo's geocoding API to turn a city name into coordinates, the Meteostat JSON API to get weather data, and Chart.js to graph it. This workshop should take around 20-30 minutes to complete.

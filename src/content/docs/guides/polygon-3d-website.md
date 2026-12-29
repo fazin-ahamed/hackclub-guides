@@ -10,361 +10,351 @@ category: "Graphics and animation"
 languages: ["JavaScript"]
 difficulty: intermediate
 time: "2 hours"
-finish: false
-imported: true
+changed: improved
 ---
 
-Hey guys, welcome to the Polygon YSWS guide where I’ll be helping you make your 3d website for your submission to the Polygon YSWS. This guide will be divided into **3 parts** where you will be learning how to make a 3d website from **SCRATCH**, so lets get into it without further-a-do\!
+In this guide you'll make a 3D website from **scratch**: a cube with your own picture on it, a donut, a sky full of stars, and text that you scroll through. It has 3 parts.
 
-## Part 1
-So, you might be wondering how in the world do we make a 3d website?, and the answer for that my friend is through three.js which is a simple and easy javascript framework that is going to be what we are using to make our awesome 3d website\!
+You should know basic HTML, CSS and JavaScript before you start.
 
-**Firstly**, we will need Node JS installed on our computer as it will be the main thing through which we install the packages. To install Node JS, simply go to [**https\://nodejs.org/en/download**](https://nodejs.org/en/download) select your OS type and simply click install through your OS’s installer. (For Linux, you should be selecting the Standalone Binary option as that is the only option available till now)
+## Part 1: A cube that spins
 
-For Windows:  
+So, how in the world do you make a 3D website? The answer, my friend, is three.js, a JavaScript library that draws 3D in the browser.
+
+### 1. Install Node.js
+
+We need Node.js, because it installs the packages. Go to [nodejs.org/en/download](https://nodejs.org/en/download), select your system and run the installer. On Linux, pick the Standalone Binary option.
+
+For Windows:
 
 ![The Windows Installer button on the Node.js download page](https://cdn.hackclub.com/01a29d45-9b2b-767f-bc14-8ae6dc71ecbc/image1.png)
 
-For MacOS:   
+For macOS:
 
 ![The macOS Installer button on the Node.js download page](https://cdn.hackclub.com/01a29d45-9bd2-73fa-906e-52c3a94e8d3c/image2.png)
 
-For Linux:  
+For Linux:
 
 ![The Standalone Binary button for Linux on the Node.js download page](https://cdn.hackclub.com/01a29d45-9c3f-72c9-80dd-90791b68445d/image3.png)
 
-Now that we have Node.js installed on our computer, we can start downloading the packages for three.js and vite (it is a building tool we will be using to run our three.js site). 
+### 2. Install three.js and Vite
 
-Go ahead and open your code editor and create a new project. Then open up a new terminal through which we will be installing all the packages. To install three.js simply type in :
+Make a new folder for your project, open it in your code editor and open a terminal there. This command installs three.js:
 
-         **npm install \--save three**
+```sh
+npm install --save three
+```
 
-Then Node.js will do its magic and you will see that it has added  node\_modules/ and package.json to your project. If you see these files in your project folder then that means that you successfully installed three.js 
+You'll see a `node_modules` folder and a `package.json` file appear. That means it worked.
 
-Now what we need to do is install vite in the same way we did with three.js, so again go up to your terminal and type in :
+Now install Vite the same way. It's the tool that runs our site while we build it:
 
-       **npm install \--save-dev vite**
+```sh
+npm install --save-dev vite
+```
 
-This command will install vite onto your project. To test if everything has been successfully installed, add an index.html in your project and edit it to your liking and then run this command onto your terminal : 
+### 3. Make the page
 
-    **npx vite**
+Create `index.html`:
 
-If everything has been installed successfully, then you should see that the vite development server should run and you should have a local host live server generated and you should see something like this : 
+```html title="index.html"
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>My 3D website</title>
+  </head>
+  <body>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
+```
+
+The `<script>` line connects the page to a file called `main.js`, which we make next. Start Vite:
+
+```sh
+npx vite
+```
+
+It prints a local address, like this:
 
 ![The terminal after starting Vite, with the local address http://localhost:5173](https://cdn.hackclub.com/01a29d45-9ccf-7b69-a674-b95b7d8a5cd4/image4.png)
 
-You can then head on over to the local host url and you will see your html file that you created and edited, or else if you hadn't then it would show a 404 error.
+Open that address in your browser. The page is still empty. Leave Vite running, because it reloads the page each time you save.
 
-Lets now dive into how we can transform our website into 3d, to do this create a javascript file and name it whatever you want. This javascript file will be the main anchor point through which we use three.js to implement 4d shapes and models into our website.
+### 4. Set up the scene
 
-**import \* as THREE from 'three';**
+Create `main.js` next to `index.html`:
 
-**const scene \= new THREE.Scene();**  
-**const camera \= new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );**
+```js title="main.js"
+import * as THREE from 'three';
 
-**const renderer \= new THREE.WebGLRenderer();**  
-**renderer.setSize( window.innerWidth, window.innerHeight );**  
-**document.body.appendChild( renderer.domElement );**
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
 
-This is a basic code structure for creating a three.js scene in your 3d website and I’ll explain the code to you line by line so that you can understand it :D
+const renderer = new THREE.WebGLRenderer();
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+```
 
-* In the first line what we are doing is we are basically importing the three.js package so that we can use it in our code.  
-* In the next block of code, we are defining the variables scene and camera through which we can view our 3d creatives. The parameters of the camera in order are the FOV (field of view), aspect ratio, and the other two are for how far and how near will the object be rendered.  
-* In the last block of code we are defining the renderer through which our shapes and models are going to be rendered. We then set the size for the renderer (which is going to be our website's sizes) and then append the renderer onto the html file of ours\!
+Here's what each part does:
 
-Now let's add a cube onto the website, and let's make it so that the cube rotates infinitely and we have a solid foundation on how to add animations to 3d objects and shapes.
+- The first line imports three.js, so we can use it.
+- `scene` holds everything we make, and `camera` is where we look from. The camera's numbers are, in order, how wide it sees (the field of view), the shape of the window, and how near and how far away it can see things.
+- `renderer` draws the picture. We make it as big as the window and add it to the page.
 
-**const geometry \= new THREE.BoxGeometry( 1, 1, 1 );**  
-**const material \= new THREE.MeshBasicMaterial( { color: 0x00ff00 } );**  
-**const cube \= new THREE.Mesh( geometry, material );**  
-**scene.add( cube );**
+### 5. Add the cube
 
-**camera.position.z \= 5;**
+Add this to the end of `main.js`:
 
-**function animate() {**
+```js title="main.js"
+const geometry = new THREE.BoxGeometry(1, 1, 1);
+const material = new THREE.MeshBasicMaterial({ color: 0x00ff00 });
+const cube = new THREE.Mesh(geometry, material);
+scene.add(cube);
 
-  **cube.rotation.x \+= 0.01;**  
-  **cube.rotation.y \+= 0.01;**
+camera.position.z = 5;
 
-  **renderer.render( scene, camera );**
+function animate() {
+  cube.rotation.x += 0.01;
+  cube.rotation.y += 0.01;
 
-**}**
+  renderer.render(scene, camera);
+}
 
-**animate();**
+renderer.setAnimationLoop(animate);
+```
 
-(Add the code onto the continuation of our javascript file we created)
+A thing in three.js has a shape and a surface. `geometry` is the shape, a box that's 1 wide, 1 high and 1 deep. `material` is the surface, which is green here. `Mesh` puts the two together, and `scene.add` puts the cube in the scene.
 
-In the first block we are defining new variables such as geometry, material and cube. In geometry we are creating a Box Geometry where the parameters are used to define the faces and vertices of the cube. Then we use the material variable to put on a texture or color to the cube which in our case is the color green. Then in the cube we define the mesh and pass in the variables geometry and material. We then add the cube to the scene
+`animate` turns the cube a tiny bit and draws the picture again. `setAnimationLoop` calls it over and over, about 60 times a second, and that's what makes the cube spin.
 
-In the animate function we change the cube’s x and y rotations and make these updates through the renderer.render function which keeps updating infinitely until the website closes.
-
-Now we can head on over to the index.html file and add in this snippet of code into the body tag which connects our javascript file to the html file so that we can see the results.
-
-**\<script type="module" src="/main.js"\>\</script\>**
-
-Now go onto your local host server and you will see the cube that we added earlier in the code and you will also see that it moves around. You will be seeing something like this :   
-   
+Save the file. You should see this, and it should move:
 
 ![A green cube on a black page](https://cdn.hackclub.com/01a29d45-9d37-73d1-9690-82906f6484ce/image5.png)
 
-Congratulations you have just completed the first part of the guide, In the next part we will learn how to add textures to shapes and we will create A DONUT :D
+That's the first part done! Next we put a picture on the cube, and we make a DONUT :D
 
-## Part 2
-So in this part of the guide, we will be learning about textures, scroll animations and also how to improve upon positioning and animating of our 3d shapes. Now let’s move on to learning about textures.
+## Part 2: A picture, a donut and stars
 
-Let’s learn it by trying to add a texture to the cube we have already made, and also as an additional feature lets add orbital controls to our 3d website.
+### 6. Put a picture on the cube
 
-**const geometry \= new THREE.BoxGeometry( 1, 1, 1 );**  
-**const texture \= new THREE.TextureLoader().load('zaid.png')**  
-**const material \= new THREE.MeshBasicMaterial({map: texture});**  
-**const cube \= new THREE.Mesh( geometry, material );**  
-**scene.add( cube );**
+Make a folder called `public` in your project and put a picture in it, such as `me.png`. Vite serves everything in that folder. Then replace the line that makes `material` with these two:
 
-**camera.position.z \= 5;**
+```js title="main.js"
+const texture = new THREE.TextureLoader().load('/me.png');
+const material = new THREE.MeshBasicMaterial({ map: texture });
+```
 
-**function animate() {**
-
-  **cube.rotation.x \+= 0.01;**  
-  **cube.rotation.y \+= 0.01;**
-
-  **renderer.render( scene, camera );**
-
-**}**
-
-In the code where we declare the cube, we are adding a new variable called texture in which we are using the texture loader to load the texture present in our code directory (replace the ‘zaid.png’ with the image you have stored in your directory). After that, in the material variable we are using the texture as a map for our cube. By updating the code with the new textures, when you run the development server again and open the local host url you should see a cube with your texture on it. In my case it looks like this :
+The texture loader reads your picture, and `map` wraps it around the cube. It'll look something like this:
 
 ![A cube with a picture on each side](https://cdn.hackclub.com/01a29d45-9dd5-70a6-836a-e4e0897ca77d/image6.png)
 
-And that’s the simplest way to add textures to any shape geometry that you create. Now let’s add a donut into our website as we had promised above\!
+Is your cube black? Then the name in the code doesn't match the file in `public`.
 
-Now we are going to add a new code below the code for the cube so that we have an organized and easy-to-understand script.
+### 7. Add the donut
 
-**const geometry \= new THREE.BoxGeometry( 1, 1, 1 );**  
-**const texture \= new THREE.TextureLoader().load('zaid.png')**  
-**const material \= new THREE.MeshBasicMaterial({map: texture});**  
-**const cube \= new THREE.Mesh( geometry, material );**  
-**scene.add( cube );**
+Put this under `scene.add(cube);`:
 
-**const donut\_geo \= new THREE.TorusGeometry(10, 3, 16, 100);**  
-**const donut\_tex \= new THREE.MeshBasicMaterial({ color: 0xffffff });**  
-**const donut \= new THREE.Mesh(donut\_geo, donut\_tex);**  
-**scene.add(donut);**
+```js title="main.js"
+const donutGeometry = new THREE.TorusGeometry(10, 3, 16, 100);
+const donutMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff });
+const donut = new THREE.Mesh(donutGeometry, donutMaterial);
+scene.add(donut);
+```
 
-**camera.position.z \= 18;**
+The real name of the shape is a torus. Its first number is how big the ring is, and the second is how thick the tube is. The last two are how many pieces the shape is made of, so higher numbers look smoother.
 
-**function animate() {**
+The donut is much bigger than the cube, so move the camera back, and spin the donut instead of the cube:
 
-  **donut.rotation.x \+= 0.01;**  
-  **donut.rotation.y \+= 0.01;**
+```js title="main.js"
+camera.position.z = 18;
 
-  **renderer.render( scene, camera );**
+function animate() {
+  donut.rotation.x += 0.01;
+  donut.rotation.y += 0.01;
 
-**}**
+  renderer.render(scene, camera);
+}
+```
 
-After adding the highlighted code into our main.js, we can see that our website should have a white torus (we’ll call it a donut :3) orbiting your cube with the texture you have put on it. You can also go further by adding a donut texture to the torus the same way we added one to the cube but for now I’m gonna leave it as it is\!
+Now a white donut turns around your cube. The cube stands still, because we'll turn it later when someone scrolls. You can give the donut a picture too, the same way as the cube.
 
-Note : You might have observed that we removed the rotations for the cube in the animate() function, and this is because I plan to add the rotations for the cube later in the scroll animations.
+### 8. Add stars
 
-So about the parameters that we are passing into the TorusGeometry isn't that complicated either, in the first value we are specifying the radius of the torus, just as we do in a circle. Then we are defining the thickness of the tube, you can experiment with the values and see what suits you. Then the last two parameters are the radialSegments and tubularSegments, these are just used to define the shape of the torus.
+Because why not? Put this above the line with `camera.position.z`:
 
-Now we shall move onto adding stars into our website, cus why not?
+```js title="main.js"
+function addStar() {
+  const starGeometry = new THREE.SphereGeometry(0.25, 24, 24);
+  const starMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  const star = new THREE.Mesh(starGeometry, starMaterial);
 
-**function add\_star() {**  
-  **const star\_geometry \= new THREE.SphereGeometry(0.25, 24, 24);**  
-  **const star\_material \= new THREE.MeshBasicMaterial({ color: 0xffffff  });**  
-  **const star \= new THREE.Mesh(star\_geometry, star\_material);**
+  const [x, y, z] = Array(3)
+    .fill()
+    .map(() => THREE.MathUtils.randFloatSpread(200));
 
-  **const \[x, y, z\] \= Array(3)**  
-    **.fill()**  
-    **.map(() \=\> THREE.MathUtils.randFloatSpread(200));**
+  star.position.set(x, y, z);
+  scene.add(star);
+}
 
-  **star.position.set(x, y, z);**  
-  **scene.add(star);**  
-**}**
+Array(200).fill().forEach(addStar);
+```
 
-**Array(200).fill().forEach(add\_star);**
+`addStar` makes one small white ball and puts it in a random place. `randFloatSpread(200)` picks a number between -100 and 100, and we need three of them: x, y and z. The last line does that 200 times.
 
-We are going to add the function add\_star() in which we define the geometry and material for the stars as we did for the other shapes, then what we do is we create an array where we have the values x, y and z and we define their map by calling a math random function which will help us the scatter the stars in the website. We finally then set the dedicated positions and we add the star. Then outside the array we call an array function for 200 stars and specify the add\_star function to it, and by this you will see that you have thousands of white circles (stars\! :D) scattered around the website.
+### 9. Move the camera when you scroll
 
-Now let’s move onto the final stage of this part which is scrolling animations for our lovely 3d website with a cube, a donut and also stars\!
+So far, three.js adds its own picture to the page. To put text on top of it, we give it a fixed place instead. Add a canvas to `index.html`, above the `<script>` line:
 
-For this lets add a function called move\_camera() through which we are going to be constantly changing the movement of the camera when we scroll by which it seems to have a scrolling animation.
+```html title="index.html"
+<canvas id="bg"></canvas>
+```
 
-But before we do that, we need to make changes in the html file and also add some major changes in the javascript file too.
+Create `style.css`:
 
-**\<canvas id="bg"\>\</canvas\>** 
+```css title="style.css"
+body {
+  margin: 0;
+}
 
-We are going to add this line of code into our html file so that we have a canvas on which we can align our text and 3d elements in a perfect manner.
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+```
 
-Now let’s connect this to our javascript file and also don’t forget to add a style.css file and to connect it also to the html file, as that is what we are going to be using to style our website.
+Then change the top of `main.js`, so it loads the styles and draws on that canvas. The `appendChild` line is gone, because the canvas is already on the page:
 
-**import './style.css';**  
-**import \* as THREE from 'three';**
+```js title="main.js"
+import './style.css';
+import * as THREE from 'three';
 
-**const scene \= new THREE.Scene();**  
-**const camera \= new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );**
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
 
-**const renderer \= new THREE.WebGLRenderer({**  
-  **canvas: document.querySelector('\#bg'),**  
-**});**
+const renderer = new THREE.WebGLRenderer({
+  canvas: document.querySelector('#bg'),
+});
+renderer.setSize(window.innerWidth, window.innerHeight);
+```
 
-**renderer.setSize( window.innerWidth, window.innerHeight );**  
-**renderer.setAnimationLoop( animate );**
+Now take out the line `camera.position.z = 18;` and add this at the very end of the file:
 
-**renderer.render(scene, camera);**
+```js title="main.js"
+function moveCamera() {
+  const t = document.body.getBoundingClientRect().top;
 
-When we add the highlighted code above, we will see that the renderer gets connected with the canvas we have created in the html file, but only this will not give us the desired result, we still have to style the canvas in the css file. So let’s do that real quick. In your style.css file, code this
+  cube.rotation.y += 0.01;
+  cube.rotation.z += 0.01;
 
-**canvas {**  
-  **position: fixed;**  
-  **top: 0;**  
-  **left: 0;**  
-**}**
+  camera.position.z = 18 + t * -0.01;
+}
 
-After coding the above code into our css file, we will see that the website is up and running as it was before, you might not notice the changes yet but it will surely show when you add your text into it.
+document.body.onscroll = moveCamera;
+moveCamera();
+```
 
-Now let’s add our move\_camera() function into the code.
+`t` is how far the page has been scrolled. It starts at 0 and goes below zero as you scroll down, so the camera slowly moves back. Each scroll turns the cube a bit too.
 
-**camera.position.setZ(45);**
+You can't try it yet, because the page has nothing to scroll. That's what the last part is for.
 
-**function moveCamera() {**  
-  **const t \= document.body.getBoundingClientRect().top;**
+## Part 3: Text and style
 
-  **cube.rotation.y \+= 0.01;**  
-  **cube.rotation.z \+= 0.01;**
+### 10. Add your text
 
-  **camera.position.z \= t \* \-0.01;**  
-  **camera.position.x \= t \* \-0.0000;**  
-  **camera.rotation.y \= t \* \-0.0000;**
+In `index.html`, put this between the canvas and the script. Write about yourself, what you make, or anything you like:
 
-**}**
+```html title="index.html"
+<main>
+  <header>
+    <h1>Your name</h1>
+    <p>One line about you</p>
+  </header>
 
-**document.body.onscroll \= moveCamera;**  
-**moveCamera();**
+  <section class="left">
+    <h2>About me</h2>
+    <p>Write a few sentences here.</p>
+  </section>
 
-In the t variable we find out where the user is currently scrolling to and that we can animate it perfectly. Then we add our cube rotations and also our camera movements and after the closing the function we specify the document to call our function when the user starts scrolling.
+  <section class="right">
+    <h2>What I make</h2>
+    <p>Write a few sentences here.</p>
+  </section>
 
-After adding this and reloading your website, you will see that your scrolling animation isn't quite working the way you wanted it to, so don't worry much as that will be fixed when we add our text through which the user is going to scroll in our website.
+  <section class="left">
+    <h2>Find me</h2>
+    <p>Write a few sentences here.</p>
+  </section>
+</main>
+```
 
-And by this we have completed the second part of the three part series of the guide. In the next part we will work on adding text on our website and also how to carefully style it so that it looks good.
+The more sections you add, the longer people can scroll.
 
-## Part 3
-Welcome to the final part of the series where we will be completing the website and making your submission ready for the Polygon YSWS. In this part we will be mainly focusing on working on the structuring and styling part of the website.
+### 11. Style it
 
-In the index.html, let’s add a \<main\> tag in which we will put all our elements of the website into. Let’s start by opening the main tag and adding a header to it.
+Add this to `style.css`:
 
-**\<main\>**  
-      **\<header\>**  
-        **\<h1\>Mohammed Zaid\</h1\>**  
-        **\<p\>Meow meow meow purr...\</p\>**  
-      **\</header\>**  
-**\</main\>**
+```css title="style.css"
+* {
+  font-family: sans-serif;
+}
 
-Now that we have a header and some text below it, let’s add some content into the website through which the user will read what we have in our website (for now I’m using lorem ipsum which is a default place holder text for graphic design, but you should fill it out with whatever of what you wish to).  Below the header we are going to add the following.
+main {
+  color: white;
+  position: absolute;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 120px 0;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+}
 
-**\<section class=”left”\>**  
-        **\<p\>**  
-          **Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.**  
-        **\</p\>**  
-        **\<p\>**  
-          **Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.**  
-        **\</p\>**  
-        **\<p\>**  
-          **Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.**  
-        **\</p\>**  
-      **\</section\>**  
-      **\<section class="light"\>**  
-        **\<p\>**  
-          **Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.**  
-        **\</p\>**  
-        **\<p\>**  
-          **Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.**  
-        **\</p\>**
+header {
+  background: rgba(15, 15, 15, 0.95);
+  grid-column: 2 / span 5;
+  font-size: 40px;
+  padding: 32px;
+  margin-bottom: 350px;
+}
 
-      **\</section\>**
+section {
+  padding: 16px;
+  background: rgba(15, 15, 15, 0.95);
+  font-size: 20px;
+  line-height: 1.5;
+  margin-bottom: 350px;
+}
 
-      **\<section class="left"\>**  
-        **\<p\>**  
-          **Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.**  
-        **\</p\>**  
-        **\<p\>**  
-          **Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.**  
-        **\</p\>**  
-        **\<p\>**  
-          **Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.**  
-        **\</p\>**  
-      **\</section\>**
+.left {
+  grid-column: 2 / 8;
+}
 
-This is just a mess of paragraphs which we have put under sections, and you don’t have to worry much about this as it’s just the paragraphs that we are going to have in our website.
+.right {
+  grid-column: 6 / 12;
+}
+```
 
-Note : Try to add in some creativity too by adding different tags such as a h2 or a h1 and also experiment on what looks good to you and how you want your website to be.
+What does it do?
 
-Now we have finished the html part and we are going to move onto styling the website and after this we will have an amazing website ready to be submitted for Polygon YSWS.
+- `main` lies on top of the canvas and splits the page into 12 columns.
+- `header` and `section` get a dark background, so you can read the text in front of the stars. The big margin at the bottom leaves room to see the 3D between them.
+- `.left` and `.right` say which columns a section uses.
 
-**canvas {**  
-  **position: fixed;**  
-  **top: 0;**  
-  **left: 0;**  
-**}**
-
-**\* {**  
-  **font-family: brandon-grotesque, sans-serif;**  
-  **font-weight: 400;**  
-  **font-style: normal;**  
-**}**
-
-**main {**  
-  **color: white;**  
-  **position: absolute;**  
-  **width: 100%;**  
-  **margin: 0px auto;**  
-  **padding: 120px 0px;**  
-  **display: grid;**  
-  **grid-template-columns: repeat(12, 1fr);**  
-**}**
-
-  **header {**  
-    **background: rgba(15, 15, 15, 0.95);**  
-    **grid-column: 2 / span 5;**  
-    **font-size: 40px;**  
-    **padding: 32px;**  
-    **margin-bottom: 350px;**  
-  **}**
-
-  **section {**  
-    **grid-column: 2 / 8;**  
-    **padding: 16px;**  
-    **background: rgba(15, 15, 15, 0.95);**  
-    **font-size: 20px;**  
-    **line-height: 1.5;**  
-    **margin-bottom: 350px;**  
-  **}**
-
-  **.left {**  
-    **grid-column: 6 / 12;**  
-  **}**
-
-Let's decode all this code one by one so that you understand what’s going on with this big mess of css code.
-
-* Firstly, for the canvas we are making it perfectly aligned by setting its position to absolute and by centering it for the website.  
-    
-* Then for the main, we are setting the color as white for all the text in it and we are also setting the position for it as absolute, then we specify the width, margins and the paddings and finally we create a template grid for it  
-    
-* For the header we set the background to a nice black colour and set its grid properties and then we define the font size and finally the padding and the bottom margin.  
-    
-* For the section tag we define the grid-column, padding and the background as usual. Then as always we define the font size and the line height for the paragraphs and finally add the bottom margin  
-    
-* Lastly the left class where we define the grid to position that specific section to be on the left side of the grid.
-
-And there you have it folks, you have officially completed your website and it should look something like this (hoping yours turned out the same :D)
+Save and scroll. It should look something like this:
 
 ![The finished website: a cube with pictures on its sides, stars behind it and text in front](https://cdn.hackclub.com/01a29d45-9e7e-7834-a9fd-563277512b35/image7.png)
-  
-Inspired by FireShip’s Tutorial Website
 
-**OTHER GREAT RESOURCES FOR YOUR WEBSITE**
+## Test it
 
-* **https\://threejs.org/docs**  
-* **https\://github.com/fireship-io/threejs-scroll-animation-demo**  
-* **https\://github.com/mrdoob/three.js/**  
-* **https\://threejs.org/manual/**
+- **The page is black:** open the browser's console with F12. A red line there names the file and line to fix.
+- **Nothing scrolls:** add more sections, or check that `main` has `position: absolute`.
+- **The picture has white bars after you resize the window:** refresh the page. The size is only set when it loads.
+
+## What's next
+
+- [The three.js docs](https://threejs.org/docs/) list every shape and material.
+- [The three.js manual](https://threejs.org/manual/) explains lights, shadows and loading your own models.
+
+This guide was inspired by [Fireship's scroll animation demo](https://github.com/fireship-io/threejs-scroll-animation-demo).

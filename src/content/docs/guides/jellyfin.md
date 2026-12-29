@@ -1,6 +1,6 @@
 ---
 title: "Host your own media server with Jellyfin"
-description: "Jellyfin is a free and open-source media server and suite of multimedia applications designed to organize, manage, and share digital media files to networked devices."
+description: "Put your films, shows and music on your own server, and watch them on any device at home."
 type: guide
 authors:
   - { name: "Ad-archer", github: "AD-Archer" }
@@ -12,9 +12,9 @@ ysws: cloudfall
 topics: ["Web"]
 category: "Servers and self-hosting"
 languages: ["Bash"]
-difficulty: beginner
+difficulty: intermediate
 time: "1 hour"
-imported: true
+changed: improved
 ---
 
 
@@ -22,76 +22,107 @@ imported: true
 CloudFALL was a Hack Club program that has ended, so its points, tiers and prizes no longer apply. The guide itself still works.
 :::
 
-Jellyfin is a free and open-source media server and suite of multimedia applications designed to organize, manage, and share digital media files to networked devices. Jellyfin consists of a server application installed on a machine running Linux, Microsoft Windows, or macOS; and another application running on a client device such as a smartphone, tablet, smart TV, streaming media player, game console or in a web browser. Jellyfin also can serve media to DLNA and Chromecast-enabled devices. It is a fork of Emby.
+Jellyfin turns a computer at home into your own streaming service. You put your films, shows and music on it, and watch them on your phone, your TV or any browser in the house. It's free, it's open source, and nobody can take a film off it.
 
-## Quick Start
+## What you need
 
-Welcome to the Jellyfin quick start guide!
-Jellyfin is a powerful open-source media server that lets you organize, stream, and access your personal media collection—from movies and TV shows to music and photos—on any device.
-To get started, you'll need to set up the server application, which acts as the central hub for serving your media.
-This guide will give a quick overview of the steps required to install and configure Jellyfin to get your media server up and running.
+- [ ] A computer that stays on, like an old laptop or a mini PC, with [Docker](https://docs.docker.com/get-started/get-docker/) on it
+- [ ] A terminal, and the basics of using one
+- [ ] A video file that's yours, such as one you filmed
 
-### Get started
+New to Docker? Read [What is a container?](/guides/what-is-a-container/) first.
 
-1. [Install and launch Jellyfin](https://jellyfin.org/docs/general/installation) on the computer that will be your media server.
-2. [Complete the setup wizard](https://jellyfin.org/docs/general/post-install/setup-wizard) to create an admin account, add media, and adjust settings.
-3. Enjoy your media!
+## Steps
 
-#### (Optional) Extra credit
+### 1. Make the folders
 
-- [Install mobile, tv, or desktop clients.](https://jellyfin.org/downloads)
-- [Configure remote access.](https://jellyfin.org/docs/general/post-install/networking/#external-access)
+Jellyfin needs one folder for its settings, one for its cache and one for your media. On Linux and macOS:
 
-## Container
+```sh
+mkdir -p ~/jellyfin/config ~/jellyfin/cache ~/jellyfin/media/movies ~/jellyfin/media/shows
+cd ~/jellyfin
+```
 
-### Installation Instructions
+On Windows, make the same folders in the File Explorer and open a terminal in the `jellyfin` folder.
 
+### 2. Write the setup file
 
-Create a `docker-compose.yml` file like the following.
+Make a file called `docker-compose.yml` in the `jellyfin` folder:
 
-```yml
+```yml title="docker-compose.yml"
 services:
   jellyfin:
     image: jellyfin/jellyfin
     container_name: jellyfin
-    # Optional - specify the uid and gid you would like Jellyfin to use instead of root
-    user: uid:gid
     ports:
       - 8096:8096/tcp
       - 7359:7359/udp
     volumes:
-      - /path/to/config:/config
-      - /path/to/cache:/cache
-      - type: bind
-        source: /path/to/media
-        target: /media
-      - type: bind
-        source: /path/to/media2
-        target: /media2
-        read_only: true
-      # Optional - extra fonts to be used during transcoding with subtitle burn-in
-      - type: bind
-        source: /path/to/fonts
-        target: /usr/local/share/fonts/custom
-        read_only: true
-    restart: 'unless-stopped'
-    # Optional - alternative address used for autodiscovery
-    environment:
-      - JELLYFIN_PublishedServerUrl=http://example.com
-    # Optional - may be necessary for docker healthcheck to pass if running in host network mode
-    extra_hosts:
-      - 'host.docker.internal:host-gateway'
+      - ./config:/config
+      - ./cache:/cache
+      - ./media:/media:ro
+    restart: unless-stopped
 ```
 
-Then while in the same folder as the `docker-compose.yml` run:
+It works as it is. Here's what you may want to change:
+
+- **`./media`** is the folder with your films. Are they on another drive? Write that path instead, like `/mnt/films:/media:ro`. Leave the part after the colon alone. The `ro` means Jellyfin can read your files, but never change or delete them.
+- **The first `8096`** is the port you open in your browser. Change it only if something else uses that port already.
+
+### 3. Start it
+
+In the same folder, run:
 
 ```sh
-docker compose up
+docker compose up -d
 ```
 
-To run the container in background add `-d` to the above command.
+The first start downloads Jellyfin, so give it a few minutes. `-d` keeps it running in the background. If it doesn't start, `docker compose logs` tells you why.
 
-You can learn more about using Docker by [reading the official Docker documentation](https://docs.docker.com/).
+### 4. Open Jellyfin and make your account
+
+Open `http://localhost:8096` on the same computer. From another device in your home, use the computer's own address instead of `localhost`, like `http://192.168.1.20:8096`.
+
+A setup wizard opens:
+
+1. Pick your language.
+2. Create the administrator account. Use a strong password, because this account can change everything.
+3. Click **Next** when it asks for media libraries. We'll add one after the next step.
+4. Pick the language and country for film titles and descriptions.
+5. On the network page, leave automatic port mapping off, because it can open your server to the internet.
+6. Finish the wizard and sign in with the account you just made.
+
+### 5. Add your first movie
+
+Make a folder for the movie inside `media/movies`, and put the video in it with the same name:
+
+```txt
+media
+└── movies
+    └── My Holiday (2026)
+        └── My Holiday (2026).mp4
+```
+
+Then tell Jellyfin where to look:
+
+1. Open the menu, go to **Dashboard** and then **Libraries**.
+2. Add a media library and set **Content type** to **Movies**.
+3. Click the **+** next to **Folders** and pick `/media/movies`.
+4. Save it.
+
+Jellyfin scans the folder, and your movie shows up on the home page. Click it and press play!
+
+Do the same with **Shows** and `/media/shows` for TV shows.
+
+## Test it
+
+- **The page doesn't open:** run `docker compose ps`. If it doesn't say the container is up, look at `docker compose logs`.
+- **It opens here but not on your phone:** both devices have to be on the same Wi-Fi, and your computer's firewall has to allow port 8096.
+- **The library is empty:** check that the folder you picked starts with `/media`, and that the file is inside its own folder.
+
+There are [Jellyfin apps](https://jellyfin.org/downloads) for phones and TVs too. Want to watch away from home? Don't open the port to the internet. [Self-hosting basics](/guides/cloudfall-self-hosting-basics/) shows a safer way with Tailscale.
+
+The rest of this page is for looking things up: how Jellyfin wants your files to be named.
 
 ## Movies
 
@@ -184,7 +215,7 @@ Series Name (year) [metadata provider id]
 
 The `year` and `metadata provider id` fields are optional, but they will help identify media more reliably.
 
-- Example with name only: `Jellyfin Documentary.mkv`
+- Example with name only: `Jellyfin Documentary`
 - Example with year: `Jellyfin Documentary (2030)`
 - Example with metadata provider id: `Jellyfin Documentary [imdbid-tt00000000]`
 - Example with both year and metadata provider id: `Jellyfin Documentary (2030) [imdbid-tt00000000]`

@@ -10,10 +10,10 @@ category: "How computers work"
 order: 15
 languages: ["Assembly"]
 difficulty: intermediate
-time: "1 hour"
+time: "1.5 hours"
 finish: false
-imported: true
 license: "CC BY-SA 4.0, code MIT"
+changed: improved
 ---
 
 # 6502

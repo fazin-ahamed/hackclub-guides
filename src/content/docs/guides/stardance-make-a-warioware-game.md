@@ -13,7 +13,7 @@ languages: ["GDScript"]
 difficulty: intermediate
 time: "5 hours"
 finish: false
-imported: true
+changed: improved
 ---
 
 ## How to Make Your First WarioWare-style Game

@@ -10,7 +10,7 @@ languages: ["Verilog"]
 difficulty: beginner
 time: "45 minutes"
 finish: false
-imported: true
+changed: improved
 ---
 
 Follow along in the [Bitstream editor](https://editor.bitstream.hackclub.com/), a browser editor that simulates VGA output. It provides the `hvsync_generator` module used below.

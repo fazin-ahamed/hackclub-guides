@@ -8,11 +8,11 @@ source: "https://workshops.hackclub.com/collaborative_sketch/"
 license: "CC BY-SA 4.0"
 topics: [Web]
 languages: ["JavaScript", "HTML"]
-difficulty: beginner
-time: "1 hour"
+difficulty: intermediate
+time: "1.5 hours"
 thumbnail: "https://cdn.hackclub.com/01a28fe8-cc89-790d-8fdf-46aadd6238c2/0demo.png"
-imported: true
 last_checked: "2026-12-19"
+changed: improved
 ---
 
 | What you'll build       |

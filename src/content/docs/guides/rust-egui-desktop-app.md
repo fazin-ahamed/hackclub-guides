@@ -11,7 +11,7 @@ languages: ["Rust"]
 difficulty: intermediate
 time: "3 hours"
 finish: false
-imported: true
+changed: improved
 ---
 
 Make a desktop app with egui, then ship it on GitHub Releases using a workflow.

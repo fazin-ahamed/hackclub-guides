@@ -5,12 +5,13 @@ topics: [Games]
 category: "Game engines"
 languages: [Luau]
 difficulty: beginner
-time: "2 hours"
+time: "1 hour"
 source: https://github.com/hackclub/pixl/blob/main/docs/270-roblox.md
 license: MIT
 ysws: pixl
 credits:
   - { name: "Pixl", for: "original guide and MIT copyright holder (2026)", url: "https://github.com/hackclub/pixl" }
+changed: improved
 ---
 
 ^ Roblox hands you multiplayer networking, server hosting and cross-platform clients for free, which is most of the hard part of a multiplayer game.

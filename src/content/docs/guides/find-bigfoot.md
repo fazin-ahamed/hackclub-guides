@@ -13,8 +13,8 @@ languages: ["HTML", "JavaScript", "CSS"]
 difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fea-a4d2-7064-832e-32c9708f007a/0demo.png"
-imported: true
 last_checked: 2026-12-19
+changed: improved
 ---
 
 In this workshop, you will make a game about finding Bigfoot. It will look like this:

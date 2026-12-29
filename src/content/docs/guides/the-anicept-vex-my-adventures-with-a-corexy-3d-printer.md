@@ -11,9 +11,9 @@ license: MIT
 ysws: highway
 topics: [CAD]
 category: "3D printing"
-difficulty: intermediate
-time: "30-45 minutes"
-imported: true
+difficulty: advanced
+time: "45 minutes"
+changed: improved
 ---
 
 
