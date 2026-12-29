@@ -1,238 +1,198 @@
 ---
 title: "Web Scraper"
-description: "Build a simple web scraping application with Typescript, Axios, and Cheerio."
+description: "Write a small Node.js program that reads a website, picks out what you want and saves it as a file."
 type: workshop
 authors:
   - { name: "CaelinSutch", github: "CaelinSutch" }
 source: "https://workshops.hackclub.com/web_scraping/"
 license: "CC BY-SA 4.0"
 topics: [Web]
-languages: ["TypeScript", "Bash"]
+languages: ["JavaScript"]
 difficulty: intermediate
 time: "45 minutes"
-last_checked: 2026-12-19
 changed: rewritten
 ---
 
-You can find the source code for this project [here](https://github.com/CometCode-io/web-scraper).
-Web scraping refers to the process of gather information from a website through automated scripts. With web scraping, one can gather large amounts of data from websites where no official API exists.
+Some websites have an API, so your code can ask them for data. Most don't. The data is right there on the page, but only for people to read. A **web scraper** is a program that reads the page for you and picks out the parts you want.
 
-Web scraping can be broken down into two simple steps:
+It works in two steps:
 
-1. Fetching the HTML source code of a website via an HTTP request or a headless browser
-2. Parsing the raw HMTL data to get the information that matters
+1. Fetch the page's HTML, the same text your browser gets.
+2. Search that HTML for the information that matters.
 
-We'll look at both of these steps during this tutorial and writing our web scraper in TypeScript.
+We'll build one that collects quotes, their authors and their tags from [Quotes to Scrape](https://quotes.toscrape.com), and saves them all in a file. That site was made for practicing this, so you can't bother anyone with it.
 
-**Why Typescript?**
-We'll be writing this in Typescript because the typed nature of TypeScript makes it easier to catch bugs and write cleaner code.
+## What you need
 
-# Prerequisites
+- [ ] [Node.js](https://nodejs.org/en/download) 22 or newer
+- [ ] Basic JavaScript: variables, arrays, functions and loops
+- [ ] A code editor and a terminal
 
-To complete this tutorial, install Node.js 22 or later and npm. Use a currently supported Node.js LTS release; see the [Node.js download page](https://nodejs.org/en/download).
+## Steps
 
-# Getting Started
+### 1. Set up the project
 
-Let's create a new `scraper` directory for this project and initialize it as an NPM package by running `npm init -y` in the project root.
+Open a terminal and run these one by one:
 
-## Setting up TypeScript
-
-Lets setup TypeScript:
-
-```bash
-npm i -D typescript # Typescript compiles to plain JS
-npm i -D ts-node # ts-node to run typescript code without compiling to JS
-npm i -D nodemon # Automatically restarts the application whenever file changes are detected
+```sh
+mkdir scraper
+cd scraper
+npm init -y
+npm pkg set type=module
+npm install cheerio
 ```
 
-### Setting up TSConfig
+`npm init` makes a `package.json` file, and `type=module` lets us use `import`. **Cheerio** is the only package we need. It searches through HTML with the same selectors you know from CSS.
 
-Now lets setup the Typescript config file. Create a new file `tsconfig.json` and add the following code:
+### 2. Fetch a page
 
-```json
-{
-  "compilerOptions": {
-    "target": "es6",
-    "module": "commonjs",
-    "rootDir": "src",
-    "outDir": "dist",
-    "sourceMap": true,
-    "resolveJsonModule": true,
-    "lib": ["es6", "dom"],
-    "esModuleInterop": true
-  },
-  "include": ["src/**/*.ts"],
-  "exclude": ["node_modules"]
-}
+Create a file called `index.js`:
+
+```js title="index.js"
+const url = 'https://quotes.toscrape.com/'
+
+const response = await fetch(url)
+if (!response.ok) throw new Error(`The site answered with ${response.status}`)
+
+const html = await response.text()
+console.log(html)
 ```
 
-We won't go into depth about what all these options do, but you can read the [typescript documentation](https://www.typescriptlang.org/docs/handbook/compiler-options.html) to learn more.
+Run it:
 
-### Adding a Start Script
-
-Now, lets add some scripts to make it easier to run our code. Add the following to the `package.json` file.
-
-```json
-
-{
-  ...
-  "scripts": {
-    "start": "tsc && node dist/index.js",
-    "dev": "nodemon --watch 'src/**/*.ts' --exec 'ts-node' src/index.ts"
-  },
- ...
-}
+```sh
+node index.js
 ```
 
-The start script compiles and runs our code, while the dev script will run the code and then rerun it every time you change it.
+Your terminal fills up with HTML. The quotes are somewhere in there, between lots of tags we don't care about.
 
-### Installing other dependencies
+### 3. Find out where the data is
 
-Let's install the dependencies we'll be using to build the web scraper:
+Open [quotes.toscrape.com](https://quotes.toscrape.com) in your browser, right-click a quote and choose **Inspect**. You'll see something like this:
 
-```bash
-npm install axios cheerio
-npm i -D @types/axios @types/cheerio
+```html
+<div class="quote">
+  <span class="text">“The world as we have created it is a process of our thinking.”</span>
+  <span>by <small class="author">Albert Einstein</small></span>
+  <div class="tags">
+    <a class="tag" href="/tag/change/page/1/">change</a>
+    <a class="tag" href="/tag/world/page/1/">world</a>
+  </div>
+</div>
 ```
 
-## Setup the folder structure
+Every quote sits in a `div` with the class `quote`. Inside, the words have the class `text`, the author has `author` and each tag has `tag`. Those class names are all we need.
 
-Create a new folder `src` in your root directory, and a file called `index.ts` in the `src` folder. Your folder structure should now look like this:
+This is the real work of scraping. On every new site, you look for the pattern first.
 
-```
-scraper
-│   package.json
-│   tsconfig.json
-└───src
-│   │   index.ts
-└───node_modules
-```
+### 4. Pick out the quotes
 
-## Test Everything
+Replace everything in `index.js` with this:
 
-Lets make sure everything was setup properly.
+```js title="index.js"
+import * as cheerio from 'cheerio'
 
-Open `index.ts` and add the following.
+const url = 'https://quotes.toscrape.com/'
 
-```typescript
-// index.ts
+const response = await fetch(url)
+if (!response.ok) throw new Error(`The site answered with ${response.status}`)
 
-console.log('Project setup correctly!')
-```
+const $ = cheerio.load(await response.text())
 
-Then run `npm run dev`, and you should see `Project setup correctly!` appear in the console!
+const quotes = $('.quote')
+  .map((i, element) => ({
+    text: $(element).find('.text').text(),
+    author: $(element).find('.author').text(),
+    tags: $(element).find('.tag').map((i, tag) => $(tag).text()).get(),
+  }))
+  .get()
 
-# Scrape a website with Axios and Cheerio
-
-we're going to set up a script to scrape the [Premier League website](https://premierleague.com/) for some player stats.
-Specifically, we'll scrape the website for the [top 20 goalscorers in Premier League history](https://www.premierleague.com/stats/top/players/goals?se=-1&cl=-1&iso=-1&po=-1?se=-1) and organize the data as JSON.
-
-Open up index.ts again and add the following code:
-
-```typescript
-// index.ts
-
-import axios from 'axios'
-
-const url =
-  'https://www.premierleague.com/stats/top/players/goals?se=-1&cl=-1&iso=-1&po=-1?se=-1' // URL we're scraping
-const AxiosInstance = axios.create() // Create a new Axios Instance
-
-// Send an async HTTP Get request to the url
-AxiosInstance.get(url)
-  .then(
-    // Once we have data returned ...
-    (response) => {
-      const html = response.data // Get the HTML from the HTTP request
-      console.log(html)
-    }
-  )
-  .catch(console.error) // Error handling
+console.log(quotes)
 ```
 
-If you don't have the `npm run dev` command running already, make sure it's running, and you should see a bunch of HTML output.
+What's going on here?
 
-You'll see this HTML contains a lot of stuff we don't need, like scripts and links to CSS, so how do we parse the HTML to get information we need?
+- `cheerio.load` reads the HTML and gives us a function called `$`.
+- `$('.quote')` finds every element with the class `quote`, just like a CSS selector.
+- `.map` runs once for each of them and makes an object. `.find` only looks inside that one quote, so every author stays with their own words.
+- `.get()` turns Cheerio's list into a normal JavaScript array.
 
-This is where cheerio comes in. Cheerio allows us to use jQuery methods to parse an HTML string to extract information.
+Run it again. You should see 10 quotes, neatly sorted into objects.
 
-Open [this link](https://www.premierleague.com/stats/top/players/goals?se=-1&cl=-1&iso=-1&po=-1?se=-1) in your browser, and open the dev tools on that page. Use the inspector tool to highlight the body of the table listing the top goalscorers in Premier League history.
+### 5. Read all the pages
 
-As you an see, the table body that holds the players has a class of `.statsTableContainer`. We can select all the rows using cheerio like this: `$('.statsTableContainer > tr')`. Go ahead and update the index.ts file to look like this:
+The site has 10 pages, with a **Next** button at the bottom. Inspect that button, and you'll find a link inside a `li` with the class `next`. The last page doesn't have one. So we follow that link until there is none:
 
-```typescript
-import axios from 'axios'
-import cheerio from 'cheerio'
+```js title="index.js"
+import * as cheerio from 'cheerio'
 
-const url =
-  'https://www.premierleague.com/stats/top/players/goals?se=-1&cl=-1&iso=-1&po=-1?se=-1' // URL we're scraping
-const AxiosInstance = axios.create() // Create a new Axios Instance
+const wait = (ms) => new Promise((done) => setTimeout(done, ms))
 
-// Send an async HTTP Get request to the url
-AxiosInstance.get(url)
-  .then(
-    // Once we have data returned ...
-    (response) => {
-      const html = response.data // Get the HTML from the HTTP request
-      const $ = cheerio.load(html) // Load the HTML string into cheerio
-      const statsTable: Cheerio = $('.statsTableContainer > tr') // Parse the HTML and extract just whatever code contains .statsTableContainer and has tr inside
-      console.log(statsTable) // Log the number of captured elements
-    }
-  )
-  .catch(console.error) // Error handling
-```
+const quotes = []
+let url = 'https://quotes.toscrape.com/'
 
-You should see the number of players, 20, logged in your console.
+while (url) {
+  console.log('Reading', url)
 
-The next step is to extract the rank, player name, nationality, and number of goals from each row. We can do that with the following script:
+  const response = await fetch(url)
+  if (!response.ok) throw new Error(`The site answered with ${response.status}`)
 
-```typescript
-import axios from 'axios'
-import cheerio from 'cheerio'
+  const $ = cheerio.load(await response.text())
 
-const url =
-  'https://www.premierleague.com/stats/top/players/goals?se=-1&cl=-1&iso=-1&po=-1?se=-1' // URL we're scraping
-const AxiosInstance = axios.create() // Create a new Axios Instance
+  $('.quote').each((i, element) => {
+    quotes.push({
+      text: $(element).find('.text').text(),
+      author: $(element).find('.author').text(),
+      tags: $(element).find('.tag').map((i, tag) => $(tag).text()).get(),
+    })
+  })
 
-// This is the structure of the player data we recieve
-interface PlayerData {
-  rank: number // 1 - 20 rank
-  name: string
-  nationality: string
-  goals: number
+  const next = $('.next a').attr('href')
+  url = next ? new URL(next, url).href : null
+
+  await wait(1000)
 }
 
-// Send an async HTTP Get request to the url
-AxiosInstance.get(url)
-  .then(
-    // Once we have data returned ...
-    (response) => {
-      const html = response.data // Get the HTML from the HTTP request
-      const $ = cheerio.load(html) // Load the HTML string into cheerio
-      const statsTable: Cheerio = $('.statsTableContainer > tr') // Parse the HTML and extract just whatever code contains .statsTableContainer and has tr inside
-      const topScorers: PlayerData[] = []
-
-      statsTable.each((i, elem) => {
-        const rank: number = parseInt($(elem).find('.rank > strong').text()) // Parse the rank
-        const name: string = $(elem).find('.playerName > strong').text() // Parse the name
-        const nationality: string = $(elem).find('.playerCountry').text() // Parse the country
-        const goals: number = parseInt($(elem).find('.mainStat').text()) // Parse the number of goals
-        topScorers.push({
-          rank,
-          name,
-          nationality,
-          goals
-        })
-      })
-
-      console.log(topScorers)
-    }
-  )
-  .catch(console.error) // Error handling
+console.log(`Found ${quotes.length} quotes`)
 ```
 
-We created an interface, `PlayerData` that represents the structure of the data we're parsing. We then parse this information from the HTML we recieve from the webpage, and create an array of objects with that data.
+The link on the page is short, like `/page/2/`. `new URL(next, url)` turns it into a whole address.
 
-After saving your code, you should see an array being printed in your console with the information on each player. Pretty awesome, right! Plus, all the code is typesafe!
+And why do we wait a second after each page? Your program is much faster than a person. A site that gets hundreds of requests at once can slow down for everyone else, so good scrapers take breaks.
 
-You can find the source code for this tutorial [here](https://github.com/CometCode-io/web-scraper).
+Run it. After about 10 seconds it says `Found 100 quotes`.
+
+### 6. Save them
+
+Add this line to the top of the file:
+
+```js title="index.js"
+import { writeFile } from 'node:fs/promises'
+```
+
+And this one to the end:
+
+```js title="index.js"
+await writeFile('quotes.json', JSON.stringify(quotes, null, 2))
+```
+
+Run it once more and open `quotes.json`. There are all your quotes, ready for a website, a bot or a chart.
+
+## Test it
+
+- **You get an empty list:** the class names in your code don't match the page. Inspect the page again and check each letter.
+- **"Cannot use import statement outside a module":** run `npm pkg set type=module` in your project folder.
+- **"fetch failed":** check your internet connection, and that the address is right.
+
+## Before you scrape another site
+
+- Look for an API first. It's easier, and it doesn't break when the page gets a new design.
+- Read the site's terms and its `robots.txt`, such as `example.com/robots.txt`. They say what programs may do there.
+- Leave personal data alone, like names, email addresses and photos of people.
+- Some pages build themselves with JavaScript, so their HTML is nearly empty when you fetch it. Those need a real browser. [Selenium](/guides/selenium-cookie-clicker/) shows how to control one.
+
+## What's next
+
+- Print the author with the most quotes.
+- Count how often each tag is used, and list the top 10.
+- Practice on [Books to Scrape](https://books.toscrape.com), where you can collect prices.
