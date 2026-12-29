@@ -61,8 +61,8 @@ For example, a 16-bit value `#$1011` at address `$1000` would be stored like thi
 
 ```
 Address     Data
-$1000       #$10 ;since #$10 is smaller than #$11
-$1001       #$11
+$1000       #$11 ;the low byte comes first
+$1001       #$10
 ```
 
 Before we get into the nitty gritty of 6502, here's a few things you should know:
@@ -82,7 +82,7 @@ The 6502 processor has over 50 instructions that are either arithmetic in nature
 | STX *       | Store data at Register X to memory address * (STY for Y and STA for A)            |
 | CPX         | Compare argument with data in Register X (CPY for Y and CMP for A)                |
 | INC         | Increment argument by 1 (INX and INY increment Register X and Y by 1)             |
-| DNC         | Decrement argument by 1 (DNX and DNY decrement Register X and Y by 1)             |
+| DEC         | Decrement argument by 1 (DEX and DEY decrement Register X and Y by 1)             |
 | BNE         | Branch on not equal (zero flag is set at 0)                                       |
 | BEQ         | Branch on equal (zero flag is set at 1)                                           |
 | JMP *       | Jump to memory address * by setting program counter                               |
@@ -91,7 +91,7 @@ Check out the [full instruction set](https://www.masswerk.at/6502/6502_instructi
 
 Arguments can be a numerical number or a memory address.
 
-The processor status register is a special register that tells the CPU something very specific about the current state. It does this by way of setting flags to either `1` or `0`. For example, when the Z-flag is set to `1`, it indicates that the operation that set the flag produced `0`, which is very important for comparison instructions such as `CMP`.Find out more about flags [here](https://www.nesdev.org/wiki/Status_flags).
+The processor status register is a special register that tells the CPU something very specific about the current state. It does this by way of setting flags to either `1` or `0`. For example, when the Z-flag is set to `1`, it indicates that the operation that set the flag produced `0`, which is very important for comparison instructions such as `CMP`. Find out more about flags [here](https://www.nesdev.org/wiki/Status_flags).
 
 ## Writing programs
 _Before heading into this section, you might be interested in checking out the [guide on writing instructions](https://github.com/hackclub/some-assembly-required/blob/main/guide/writing-code/instructions/mov.md)_
@@ -255,13 +255,13 @@ LDA $0000,X
 
 **Indirect Addressing**
 
-Indirect addressing is when you use an absolute address to look up another absolute address. `JMP` in the only instruction that uses this addressing mode. **Whatever number is retrieved becomes the absolute address used**. Here's an example:
+Indirect addressing is when you use an absolute address to look up another absolute address. `JMP` is the only instruction that uses this addressing mode. **Whatever number is retrieved becomes the absolute address used**. Here's an example:
 
 At memory location `$0010` there is the value `#$01` and at memory location `$0011`there is the value `#$02`.
 ```
 JMP ($0010)
 ```
-_At the end of the example, we are jumping to memory location $0102_
+_At the end of the example, we are jumping to memory location $0201_
 
 In this instance, we do 2 things:
 1. Retrive the data at memory location $0010. However, instead of only retrieving data at memory location $0010, we also want to retrieve data at memory location $0011 (as absolute addresses need 16-bit numbers). Remember the part under [Registers and Ram](#registers-and-ram) where we mentioned using multiple memory locations? So here, we retrieve the number #$01 and #$02 from memory location $0010 and $0011 respectively. As 6502 is a little-endian processor, it stores the least significant byte (lower value) first. This means two byte data (like memory locations) store the least significant byte in the first memory address ($0010) and the most significant byte in the second address ($0011) . For example, the following hexadecimal number #$0201, the 01 is the least significant byte and 02 is the most significant byte. (Using a decimal example, 1030, the 30 which refers to thirty is smaller than the 10 which refers to one thousand.)
@@ -276,13 +276,13 @@ JMP ($0040)
 <summary><i>What do you think this does?</i></summary>
 
 <br />
-<i>Changes stack pointer and jumps to memory address <code>$0203</code>.</i>
+<i>Changes the program counter and jumps to memory address <code>$0203</code>.</i>
 <br />
 Here, we:
 <ul>
 <li>Retrieved the values at memory location <code>$0040</code> and <code>$0041</code> to get the values <code>$03</code> and <code>$02</code></li>
-<li>Since 6502 is a little-endia processor, the least significant byte (`$03`) is stored first and the most significant byte (`$02`) is stored lastso the retrieved memory adddress <code>$0203</code></li>
-<li>Change stack pointer and jump to memory address <code>$0203</code></li>
+<li>Since 6502 is a little-endian processor, the least significant byte (<code>$03</code>) is stored first and the most significant byte (<code>$02</code>) is stored last, so the retrieved memory address is <code>$0203</code></li>
+<li>Change the program counter and jump to memory address <code>$0203</code></li>
 </ul>
 </details>
 

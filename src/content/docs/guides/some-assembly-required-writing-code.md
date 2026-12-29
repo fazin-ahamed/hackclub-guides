@@ -412,16 +412,18 @@ _In JavaScript, we're multiplying the contents of `b` with the contents of `a`. 
 mov rax, 2;
 mov rbx, 3;
 
-mul rax, rbx;
+imul rax, rbx;
 ```
 
 <details>
-<summary><i>In assembly, we're multiplying the contents of <code>rbx</code> with the contents of <code>rax</code>. At the end of this, <code>rax</code> will contain the value <code>6</code>. Can you guess how the <code>mul</code> instruction works?</i></summary>
+<summary><i>In assembly, we're multiplying the contents of <code>rbx</code> with the contents of <code>rax</code>. At the end of this, <code>rax</code> will contain the value <code>6</code>. Can you guess how the <code>imul</code> instruction works?</i></summary>
 
 <br />
-<i>The <code>mul</code> instruction multiplies the contents of the register (<code>rbx</code>, which contains <code>3</code>) on the right side to the contents of the register on the left side (<code>rax</code>, which contains <code>2</code>). It then takes the product of these two numbers and stores the value into the register on the left side (<code>rax</code>).</i>
+<i>The <code>imul</code> instruction multiplies the contents of the register (<code>rbx</code>, which contains <code>3</code>) on the right side to the contents of the register on the left side (<code>rax</code>, which contains <code>2</code>). It then takes the product of these two numbers and stores the value into the register on the left side (<code>rax</code>).</i>
 
 </details>
+
+There's also an instruction called `mul`. It takes only one register, like `mul rbx`, and always multiplies it with `rax`. `imul` lets you choose both registers, so we'll use that one.
 
 ### Putting it together
 
@@ -459,7 +461,7 @@ mov rax, 2 ; rax will contain m
 mov rbx, 3 ; rbx will contain x
 mov rcx, 4 ; rcx will contain b
 
-mul rax, rbx ; m * x, store in rax
+imul rax, rbx ; m * x, store in rax
 add rax, rcx ; m * x + b, store in rax. rax now contains y!
 ```
 
@@ -738,7 +740,7 @@ mov rcx, 1 ; our result. since our counter is starting at 0, we start our result
 mov rdx, 0 ; our counter
 
 .calculatePower
-  mul rcx, rbx       ; multiply our result by our base, save into rcx
+  imul rcx, rbx       ; multiply our result by our base, save into rcx
   inc rdx            ; increment counter
   cmp rdx, rax       ; compare our counter with our exponent
   jl .calculatePower ; jump to the beginning of the loop if rdx < rax, since we still have more iterations to go
@@ -804,7 +806,7 @@ pop rax
 
 <br />
 
-So now that we know what the stack is, let's talk about how it's working underneath. We have a special area of the memory sectioned off just for the values in the stack. The stack is accessed through a special register called the **stack pointer** (`%rsp`), which keeps track of the memory address that points to the top of the stack. So every time we `push` onto the stack, it automatically increments the pointer. Every time we `pop` off of the stack, it automatically decrements it.
+So now that we know what the stack is, let's talk about how it's working underneath. We have a special area of the memory sectioned off just for the values in the stack. The stack is accessed through a special register called the **stack pointer** (`rsp`), which keeps track of the memory address that points to the top of the stack. Here's the strange part: the stack grows downwards in memory. Every time we `push` a value, the stack pointer goes down by 8, because the value takes up 8 bytes. Every time we `pop` one off, it goes back up by 8.
 
 The purpose of the stack is to store things for later. Now you might say, hey wait a minute, we use registers for that! And you'd be correct! However, we have a limited number of registers. Let's say we are doing some complicated math, and we need to store a few values away for a while while we work through a problem that uses different values. We can just `push` those values to save on the stack, and then when we're done with that math, we can `pop` them off and continue like nothing ever happened. Like this:
 
@@ -1004,20 +1006,30 @@ push 2 ; b
 call .getSlopeIntercept ; after this call, rax will contain our return value (17)
 
 .getSlopeIntercept:
+  ; call put the address to go back to on top of our arguments,
+  ; so we take that off first and keep it safe
+  pop r11
+
   ; arguments are popped in reverse order they were pushed on
   pop r8 ; b
   pop r9 ; x
   pop r10 ; m
-  ; registers r8-r10 are "callee-owned"
+  ; registers r8-r11 are "callee-owned"
 
-  mul r10, r9
+  imul r10, r9
   add r10, r8
 
   ; return values go into rax
   mov rax, r10
 
+  ; put the address back on the stack, because ret looks for it there
+  push r11
   ret
 ```
+
+Remember that `call` pushes the address of the next instruction onto the stack? That's why it sits on top of our three arguments when the "function" starts. If we popped our arguments right away, `r8` would get that address instead of `b`.
+
+> Real programs on Linux and macOS pass the first six arguments in registers (`rdi`, `rsi`, `rdx`, `rcx`, `r8` and `r9`) and only use the stack for the rest. We use the stack here because it shows you well how `call`, `push` and `pop` work together.
 
 <br />
 

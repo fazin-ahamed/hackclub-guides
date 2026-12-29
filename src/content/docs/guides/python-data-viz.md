@@ -40,6 +40,7 @@ ax.set_xlabel('Time') #adds X axis label
 ax.set_ylabel('Years') #adds Y axis label
 ax.set_title("Chicken Little's Plot") #adds a title
 ax.legend() #adds a key of the graph
+plt.show()
 ```
    
 # Getting started!
@@ -62,11 +63,17 @@ You should see a new untitled Juypter notebook.
 
 ![An untitled Juypter notebook](https://cdn.hackclub.com/01a28fef-3a64-7cab-86f4-c855c97ef72a/0image_from_ios.jpg)
 
-**Never used Jupyter? [Here's a quick introduction/tutorial to Jupyter](https://www.wevideo.com/view/1849208046)!** 
+**Never used Jupyter? Here's all you need to know:**
 
-# Uploading Libraries!
+- A notebook is made of boxes called **cells**. You write code in a cell.
+- Press **Shift + Enter** to run the cell you're in, or click the play button at the top. The result shows up right under it.
+- Click the **+** button at the top of the notebook to add a new cell.
+- Cells remember each other. If you import something in the first cell and run it, the cells below can use it too.
+- If something is stuck, choose **Kernel > Restart Kernel** in the menu, then run your cells again from the top.
 
-First, we need to upload the [libraries](https://docs.python.org/3/library/) we will be using for this project. Every programming language has different “classes” that you need to use to access specific variables. The same thing occurs in Python, but instead they are known as libraries.
+# Importing Libraries!
+
+First, we need to import the [libraries](https://docs.python.org/3/library/) we will be using for this project. Every programming language has different “classes” that you need to use to access specific variables. The same thing occurs in Python, but instead they are known as libraries.
 
 ![Princess Belle in her wonderful library](https://cdn.hackclub.com/01a28fef-3ec2-79df-a392-52d8688fdc6d/0file_from_ios.gif)
 
@@ -269,6 +276,7 @@ Finishing touches!
    ax.set_ylabel('Years') #adds Y axis label
    ax.set_title("Chicken Little's Plot") #adds a title
    ax.legend() #adds a key of the graph
+   plt.show()
    ```
 
 You could possibly get something that looks like this...
@@ -295,28 +303,53 @@ You could possibly get something that looks like this...
    ax.set_ylabel('Years')#add Y axis lable
    ax.set_title("Chicken Little's Plot") #adds a title
    ax.legend() #adds a key of the graph
+   plt.show()
 ```
 PS. If you have never watched [Chicken Little](https://youtu.be/PPuk2JQgMkU), you must do that asap, you are missing out on an animated masterpiece.
 
 ![Chicken Little!](https://cdn.hackclub.com/01a28fef-6170-7bcd-837f-af9127ea2ed2/0file_from_ios.gif)
-# Share Your Project! 
-How can I save my project with Jupyter?
-[Click here for video!](https://www.wevideo.com/view/1886850494)
-1) Press File in the upper right hand corner 
-2) Press "Save Notebook As"
-3) Save the Notebook as a .ipynb file
-4) Then if you ever wanted to come back to this code you can upload the .ipynb file back into Jupyter and edit it! 
+
+# Now With Real Data!
+
+So far we made up our numbers. Now let's draw something real: how much CO2 is in the air. Scientists have measured it on a volcano in Hawaii since 1958. These are the yearly averages from [NOAA](https://gml.noaa.gov/ccgg/trends/data.html), the US agency that looks after the weather and the oceans. The unit is ppm, so 316.91 means that out of a million bits of air, about 317 are CO2.
+
+In a new cell, add:
+
+```python
+import matplotlib.pyplot as plt
+
+years = [1960, 1965, 1970, 1975, 1980, 1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020]
+co2 = [316.91, 320.04, 325.68, 331.13, 338.76, 346.35, 354.45, 360.97, 369.71, 379.98, 390.10, 401.01, 414.21]
+
+fig, ax = plt.subplots()
+ax.plot(years, co2, marker='o', label='CO2 at Mauna Loa')
+ax.set_xlabel('Year')
+ax.set_ylabel('CO2 (ppm)')
+ax.set_title('CO2 in the air keeps going up')
+ax.legend()
+plt.show()
+```
+
+Run it. You should see a line that climbs from 317 to 414, and it gets steeper towards the end.
+
+Two things to try:
+
+- Add `ax.set_ylim(0, 450)` before `plt.show()`. The line looks a lot flatter now, though the data is the same! Always check where an axis starts when someone shows you a graph.
+- Swap `ax.plot(...)` for `ax.bar(years, co2, width=3)`. Which one shows the change better?
+
+# Save Your Project!
+
+Jupyter runs in your browser, so save a copy on your computer:
+
+1. Choose **File > Save Notebook**.
+2. Find your notebook in the list of files on the left. Its name ends in `.ipynb`.
+3. Right-click it and choose **Download**.
+
+To go on later, open Jupyter again and drag the `.ipynb` file into the list of files.
+
+To save only a graph as a picture, add `plt.savefig('my-graph.png')` right before `plt.show()`. The picture shows up in the list of files, and you can download it the same way.
 
 # Hacking!
-
-[Add raw data from the web into your graphs](https://youtu.be/Ercd-Ip5PfQ).
-
-**[Demo Code](https://gist.githubusercontent.com/datagy/a96789e1a6547cc25c234b6ebf7bf077/raw/25aa94e3a8de7a2a1250c07f74a7584467517721/covid-datagy1.py)**
-
-**OR** Follow full workshop using that covid-19 data with  Visualizing Covid-19 Data
-By: Nic Piepenbreier!!!
-
----
 
 **Heavily personalize your graph (like I did with Chicken Little)!
     \-Google code for different kinds of graphs (dot plot, pie charts, etc.)**
@@ -357,32 +390,28 @@ plt.show()
 
 ---
 
-**Look up how to import [Google Trends](https://trends.google.com/trends/?geo=US) into your graph!**
+**Graph what people search for with [Google Trends](https://trends.google.com/trends/?geo=US)!**
 
-Demo Code: 
-```python 
+1. Search for a word on Google Trends, like TikTok.
+2. Above the graph "Interest over time", click the download arrow. You get a file called `multiTimeline.csv`.
+3. Drag that file into the list of files on the left in Jupyter.
+4. Run this in a new cell:
+
+```python
 import pandas as pd
 import matplotlib.pyplot as plt
-import numpy as np 
-import random
 
-tiktok=pd.read_csv('multiTimeline (7).csv', header=1)
+# The first lines of the file only describe it, so the table starts at header=1
+data = pd.read_csv('multiTimeline.csv', header=1, index_col=0, parse_dates=True)
 
-#for the csv file you need to download the graph off of google trends than uploaed it into jupyter notebook, than you copy the path and put it were multiTimeline (7).csv is. 
+# Google writes "<1" for very small values, so we count those as 0
+data = data.replace('<1', 0).astype(float)
 
-cols = tiktok.columns 
-cols = [x.split()[0].lower() if len(x.split())>2 else x.lower() for x in cols]
-tiktok.columns=cols
-
-tiktok['week']= pd.to_datetime(tiktok['week'])
-tiktok = tiktok.replace('<1', 1)
-    
-tiktok.set_index('week', inplace=True)
-
-tiktok.plot(figsize=(14,6))
-
-plt.title('Interest in Tik Tok over time');
+data.plot(figsize=(14, 6))
+plt.title('Interest in TikTok over time')
+plt.show()
 ```
-Need help adding the Google trends data? [Click here!](https://www.wevideo.com/view/1850050637)
+
+If Python says it can't find the file, check that the name matches. A second download is often called `multiTimeline (1).csv`.
 
 **![A line graph of the interest in TikTok over a year](https://cdn.hackclub.com/01a28fef-6677-7230-9019-2a53a379bd33/0image_from_ios.jpg)**
