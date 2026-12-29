@@ -11,6 +11,7 @@ difficulty: beginner
 time: "30-45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28fed-c4ab-74ac-9dc8-44b537ede360/0particle-physics-summary.png"
 imported: true
+changed: improved
 ---
 
 In this workshop, you're going to use p5.js, along with 🌟 PHYSICS 🌟, to animate colorful particles. Along the way, you'll learn a little bit about:

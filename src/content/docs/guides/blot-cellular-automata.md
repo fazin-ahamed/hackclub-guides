@@ -15,6 +15,7 @@ difficulty: intermediate
 time: "20 minutes"
 finish: false
 imported: true
+changed: improved
 ---
 
 [Elementary Cellular Automata](https://en.wikipedia.org/wiki/Elementary_cellular_automaton) is one of the simplest classes of [Cellular Automata](https://en.wikipedia.org/wiki/Cellular_automaton).

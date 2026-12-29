@@ -13,6 +13,7 @@ time: "15 minutes"
 finish: false
 imported: true
 license: "CC BY-SA 4.0"
+changed: improved
 ---
 
 We adapted this guide from a talk we gave at the 2019 Flagship Summit. Here’s how we plan an event for younger students and help them keep going when their code doesn’t work.

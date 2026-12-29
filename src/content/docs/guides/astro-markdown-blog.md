@@ -11,6 +11,7 @@ difficulty: beginner
 time: "2-3 hours"
 finish: false
 imported: true
+changed: improved
 ---
 
 This workshop will _hopefully_ teach you how to make a simple blog using [Astro](https://astro.build) in about 2 to 3 hours :3

@@ -11,6 +11,7 @@ difficulty: beginner
 time: "30-45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28ff1-5243-764b-9668-cd79d0fd5dd3/1final-demo.png"
 imported: true
+changed: improved
 ---
 
 One of the most common myths about coding among people who are first learning to code is that coding mostly consists of sitting in a dark room all day writing algorithms in a black terminal window with green text, solving complex mathematical equations, and generally being a genius.

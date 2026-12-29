@@ -12,6 +12,7 @@ time: "10 minutes"
 finish: false
 imported: true
 license: "CC BY-SA 4.0"
+changed: rewritten
 ---
 
 Before you make a poster, write down the one thing someone will get to **make** at your next meeting. Then add the time, room and what to bring. Try reading it aloud to a friend who’s never been to Hack Club. Can they tell you where to go and what they’ll do there?

@@ -11,6 +11,7 @@ difficulty: beginner
 time: "30-45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28fe8-d7af-7777-8545-c217eb390683/0demo.png"
 imported: true
+changed: improved
 ---
 
 Converting words to colors is a difficult concept to wrap your head around when you first think about it, but that’s exactly what you’re going to do in this workshop. You’re going to build a website that allows you to type all over the screen and watch the color of your screen change based on the number of verbs, nouns, adjectives, and adverbs in the text.

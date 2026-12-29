@@ -12,6 +12,7 @@ difficulty: intermediate
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fec-506c-77df-b69d-1357fc2b3da2/0image.png"
 imported: true
+changed: improved
 ---
 
 Databases are often used in projects to persist and store data associated with certain users. In this workshop, you'll be building your very own database with the power of JavaScript!

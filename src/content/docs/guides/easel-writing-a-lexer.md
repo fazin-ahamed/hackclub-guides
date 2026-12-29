@@ -5,6 +5,7 @@ type: guide
 authors:
   - { name: "Hack Club" }
 source: "https://easel.hackclub.com/orpheus-writes-lexer"
+ysws: easel
 topics: [Software]
 category: "Build a language or engine"
 order: 2
@@ -12,6 +13,7 @@ languages: ["JavaScript"]
 difficulty: intermediate
 time: "2 hours"
 imported: true
+changed: improved
 ---
 
 This chapter carries on from [Create Your Own Programming Language](/guides/create-your-own-programming-language/). Do the setup there first: you need the `easel` folder with `package.json`, `easel.js`, `stdlib.js` and `test.easel` in it.

@@ -15,6 +15,7 @@ last_checked: "2026-12-19"
 slides: "https://www.figma.com/proto/erQf158AHyOtwmEqWUyI1p/Building-your-own-social-media-app?node-id=2-4&scaling=contain&page-id=2%3A2"
 slides_source: "https://www.figma.com/file/erQf158AHyOtwmEqWUyI1p/Building-your-own-social-media-app?node-id=2%3A2"
 slides_pdf: "https://cdn.hackclub.com/01a2b69c-9acb-7ae0-a49b-f57ee737a766/building_your_own_social_media_app.pdf"
+changed: improved
 ---
 
 At the end of this workshop, we'll create a social media app that handles users and posts.

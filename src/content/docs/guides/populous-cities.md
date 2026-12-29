@@ -13,6 +13,7 @@ difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fee-93b5-7159-a41f-179ebf8ed469/0image.png"
 imported: true
+changed: improved
 ---
 
 Today, We'll be creating a simple bubbles map using a popular JavaScript library [`Leaflet`](https://leafletjs.com/). In fact the React version of it - [`React-Leaflet`](https://react-leaflet.js.org/).

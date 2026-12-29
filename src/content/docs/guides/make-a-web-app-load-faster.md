@@ -14,6 +14,7 @@ tags: [performance, bundle size, optimization]
 difficulty: intermediate
 time: "30 minutes"
 finish: false
+changed: improved
 ---
 
 A smaller page often loads sooner, especially on a slow connection. There is no single byte limit that makes every site fast. First find what is actually taking time, then trim the parts that do not help the people using your page.

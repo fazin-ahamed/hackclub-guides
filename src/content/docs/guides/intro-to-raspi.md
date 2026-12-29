@@ -13,6 +13,7 @@ order: 1
 difficulty: beginner
 time: "1.5 hours"
 imported: true
+changed: rewritten
 ---
 
 ![Raspberry Pi](https://cdn.hackclub.com/01a2b49a-578c-716e-ba64-bd979071a659/pi.png)

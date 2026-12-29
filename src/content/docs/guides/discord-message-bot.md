@@ -12,6 +12,7 @@ difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fea-0d89-7663-89a5-d347202d31b4/examplebot.png"
 imported: true
+changed: improved
 ---
 
 In this workshop, we're going to create a Discord bot that allows users to save custom messages that they can have the bot send at any time. By the end you will have programmed a sweet bot to add to your Discord server!

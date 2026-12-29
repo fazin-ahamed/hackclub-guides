@@ -12,6 +12,7 @@ difficulty: beginner
 time: "10 minutes plus test runs"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 Throughout the build process, it is _very important_ to test your payload! Finding a loose connector on the bench is much easier than tracking down a gap in your data after a flight.

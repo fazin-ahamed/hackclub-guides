@@ -15,6 +15,7 @@ languages: ["Bash"]
 difficulty: beginner
 time: "30 minutes"
 imported: true
+changed: rewritten
 ---
 
 

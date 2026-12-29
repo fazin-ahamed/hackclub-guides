@@ -9,6 +9,7 @@ difficulty: beginner
 time: "1 hour"
 source: https://github.com/hackclub/jolts/blob/main/content/guides/keeb/04-footprints.mdx
 license: none
+changed: rewritten
 ---
 
 This series uses a Raspberry Pi Pico (RP2040) as its controller.

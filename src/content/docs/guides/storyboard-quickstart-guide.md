@@ -13,6 +13,7 @@ category: "Visual novels"
 difficulty: beginner
 time: "1 hour"
 imported: true
+changed: rewritten
 ---
 
 This quickstart by @lilyn walks through setting up Ren'Py and GitHub, writing a short branching story, and exporting a visual novel. You can also use it as a reference while building your own project.

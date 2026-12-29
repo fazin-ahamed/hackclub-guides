@@ -9,6 +9,7 @@ difficulty: beginner
 time: "1 hour"
 source: https://github.com/hackclub/jolts/blob/main/content/guides/keeb/01-planning.mdx
 license: none
+changed: improved
 ---
 
 This series uses the original [Raspberry Pi Pico](https://www.raspberrypi.com/products/raspberry-pi-pico/) (RP2040) as its controller.

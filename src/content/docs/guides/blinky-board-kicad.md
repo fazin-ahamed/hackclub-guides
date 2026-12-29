@@ -17,6 +17,7 @@ difficulty: beginner
 time: "2 hours"
 build_next: [twisted-docs-blinky-assembly]
 imported: true
+changed: rewritten
 ---
 
 Made by @Tanishq Goyal

@@ -14,6 +14,7 @@ difficulty: beginner
 time: "45 minutes"
 imported: true
 last_checked: "2026-12-19"
+changed: rewritten
 ---
 
 ![VNC Thumbnail](https://cdn.hackclub.com/01a28ff0-024b-70b0-bad1-3eca168f67d1/3thumbnail.png)

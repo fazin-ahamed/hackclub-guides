@@ -16,6 +16,7 @@ difficulty: intermediate
 time: "30 minutes"
 build_next: [fallen-firmware-match-the-pins-to-your-schematic]
 imported: true
+changed: improved
 ---
 
 First, install the [Arduino IDE](https://www.arduino.cc/en/software/).

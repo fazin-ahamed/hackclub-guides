@@ -16,6 +16,7 @@ difficulty: intermediate
 time: "1 hour"
 build_next: [fallen-firmware-draw-it-and-run-it]
 imported: true
+changed: improved
 ---
 
 ## Game Update Logic

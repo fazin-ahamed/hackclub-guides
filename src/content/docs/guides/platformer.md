@@ -13,6 +13,7 @@ difficulty: beginner
 time: "2-3 hours"
 thumbnail: "https://cdn.hackclub.com/019e0326-aff8-7fc2-ac7e-f39f0d740786/unknown-8__1_.png"
 imported: true
+changed: improved
 ---
 
 What you'll build:

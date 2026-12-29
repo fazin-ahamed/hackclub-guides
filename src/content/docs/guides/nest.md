@@ -15,6 +15,7 @@ languages: ["Bash", "Python"]
 difficulty: beginner
 time: "30 minutes"
 imported: true
+changed: improved
 ---
 
 > **Note:** Nest is free and doesn't promise that it will always be up. If something seems broken, check the [Nest status page](https://status.hackclub.app/). Read the [Acceptable Use Policy](https://guides.hackclub.app/index.php/Acceptable_Use_Policy) before you start.

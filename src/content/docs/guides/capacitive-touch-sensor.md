@@ -14,6 +14,7 @@ difficulty: beginner
 time: "10 minutes"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 A capacitive touch sensor allows you to sense the presence of fingers near a large copper area in the PCB.

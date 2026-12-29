@@ -16,6 +16,7 @@ slides: "https://www.figma.com/proto/ZZtBSywMbFgI8T3NWVWXP7/Online-Store-Odyssey
 slides_source: "https://www.figma.com/file/ZZtBSywMbFgI8T3NWVWXP7/Online-Store-Odyssey?node-id=8%3A2"
 slides_pdf: "https://cdn.hackclub.com/019c5a62-e382-72d2-8855-0c511b82481e/online_store_odyssey-min.pdf"
 poster: "https://cdn.hackclub.com/019c5a65-9632-7fe6-8610-47f8a1227166/online-store-poster.pdf"
+changed: improved
 ---
 
 <video controls style="width: 400px"> <source src="https://cdn.hackclub.com/019c5a70-6b6c-7f5d-9d32-d0685d8b70fa/store_preview.mp4" type="video/mp4" /></video>

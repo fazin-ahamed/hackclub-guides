@@ -14,6 +14,7 @@ difficulty: beginner
 time: "45 minutes"
 last_checked: 2026-12-19
 imported: true
+changed: improved
 ---
 
 - Reference: [Arduino language reference](https://docs.arduino.cc/language-reference/)

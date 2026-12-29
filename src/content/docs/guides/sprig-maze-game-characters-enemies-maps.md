@@ -14,6 +14,7 @@ difficulty: beginner
 time: "1 hour 30 minutes"
 finish: false
 imported: true
+changed: improved
 ---
 
 Open [Sprig](https://sprig.hackclub.com/) and start a new game. Clear the starter code in your new file. You’ll get a player through two mazes, then make the game restartable.

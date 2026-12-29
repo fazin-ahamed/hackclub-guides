@@ -14,6 +14,7 @@ time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28fea-7dbf-7fc5-9918-c715c912bd75/0fibonacci-test2.png"
 imported: true
 last_checked: 2026-12-19
+changed: improved
 ---
 
 In this workshop, we will walk through how to build **a Fibonacci graph generator!**

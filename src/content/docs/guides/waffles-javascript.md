@@ -11,6 +11,7 @@ difficulty: beginner
 time: "1 hour"
 finish: false
 imported: true
+changed: improved
 ---
 
 You know HTML and CSS. HTML builds the page. CSS styles the page. JavaScript makes the page do things.

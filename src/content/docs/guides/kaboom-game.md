@@ -11,6 +11,7 @@ difficulty: intermediate
 time: "30 minutes"
 thumbnail: "https://cdn.hackclub.com/01a29d47-f458-753b-959e-7a2d8e2aeb2f/0kaboom.gif"
 imported: true
+changed: improved
 ---
 
 Hello!! In this Jam, you will be designing and building a web game. When you're all done, it'll look a bit like this:

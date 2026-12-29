@@ -14,6 +14,7 @@ time: "20 minutes"
 imported: true
 finish: false
 last_checked: 2026-12-19
+changed: rewritten
 ---
 
 - Reference: [Arduino Uno Rev3](https://docs.arduino.cc/hardware/uno-rev3/)

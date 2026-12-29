@@ -15,6 +15,7 @@ languages: ["Python", "Bash"]
 difficulty: beginner
 time: "30 minutes"
 imported: true
+changed: improved
 ---
 
 Let's build a simple API with **FastAPI** with Python! Before we get started, make sure you have `uv` [installed](https://docs.astral.sh/uv/getting-started/installation/). This lets us use **virtual environments**, which keeps each project in its own isolated space.

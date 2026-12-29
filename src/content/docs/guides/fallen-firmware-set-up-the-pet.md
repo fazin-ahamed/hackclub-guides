@@ -16,6 +16,7 @@ difficulty: intermediate
 time: "1 hour"
 build_next: [fallen-firmware-make-it-react]
 imported: true
+changed: improved
 ---
 
 ## Includes and Hardware Configuration

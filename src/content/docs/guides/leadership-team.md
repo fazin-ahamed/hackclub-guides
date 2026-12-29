@@ -14,6 +14,7 @@ time: "15 minutes"
 last_checked: "2026-12-19"
 imported: true
 finish: false
+changed: rewritten
 ---
 
 Start with your next meeting. If you were away that day, who could open the room, welcome a new member and help someone whose code won’t run? Those are good people to invite onto your leadership team.

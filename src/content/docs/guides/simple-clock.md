@@ -13,6 +13,7 @@ difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/019e02ff-fd17-7f05-8b52-a74814961a7d/unknown-2.png"
 imported: true
+changed: improved
 ---
 
 Have you ever wondered how to build a clock? Have you ever wanted to build your own clock but didn't because it was hard? Well, today I'm going to show you how to build one and you know what? It's very simple!

@@ -12,6 +12,7 @@ difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fef-f4f5-7eac-9e4f-87fa4387cbc8/0image.png"
 imported: true
+changed: improved
 ---
 
 You probably must have heard about [React](https://react.dev/) more often these days. React is the most popular JavaScript Framework through which you can build  powerful websites easily. Today, we'll be looking at some basics of React and we'll also build a simple mini calendar as we go!

@@ -12,6 +12,7 @@ difficulty: beginner
 time: "20 minutes"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 If you've never used Git before, don't worry. Git is just a giant save button for your projects.

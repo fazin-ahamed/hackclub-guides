@@ -14,6 +14,7 @@ time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28ff1-109f-74ba-8623-0c3eeceaab5c/0screenshot__1446_.png"
 imported: true
 last_checked: 2026-12-19
+changed: rewritten
 ---
 
 We all love spamming the space bar, so let's make two games based on it. In the first, try to press it 100 times as fast as possible. In the second, try to squeeze as many presses as you can into five seconds.

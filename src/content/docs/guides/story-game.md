@@ -16,6 +16,7 @@ slides_pdf: "https://cdn.hackclub.com/01a2b69c-a3ef-7b28-bf68-023ffaab0c3c/cyoa_
 poster: "https://cdn.hackclub.com/019c5a65-0aee-7186-ba44-5cf0782dcf8d/build_a_choose_your_own_adventure_game_.pdf"
 video: "https://cdn.hackclub.com/01a2b69c-ad0d-7bf4-835c-ce88a0a98712/0coose_your_own_adventure_game.mp4"
 imported: true
+changed: improved
 ---
 
 Let's make a story where the player chooses what happens next! In Level 1 you'll build a pizza shop in the terminal. In Level 2 you can add a soundtrack and effects. In Level 3 we'll take the same ideas to a new setting, a summer camp with buttons and a scoreboard.

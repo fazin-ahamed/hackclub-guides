@@ -14,6 +14,7 @@ difficulty: beginner
 time: "30 minutes"
 finish: false
 imported: true
+changed: improved
 ---
 
 A good project is something you **genuinely want to build**, executed well enough that you'd proudly show it off anywhere.

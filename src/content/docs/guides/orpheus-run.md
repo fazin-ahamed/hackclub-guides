@@ -13,6 +13,7 @@ difficulty: beginner
 time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28fed-7572-7a04-b50f-e2fd758c32cb/0image.png"
 imported: true
+changed: improved
 ---
 
 How long can you keep Orpheus running? Let's build a game where you click to jump over obstacles. All you need is HTML, CSS and JavaScript!

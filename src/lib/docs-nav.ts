@@ -7,6 +7,7 @@ export const docsNav: { label: string; items: { label: string; href: string }[] 
     items: [
       { label: 'Workshops docs', href: '/docs/' },
       { label: 'Set up a place to code', href: '/docs/place-to-code/' },
+      { label: 'Learning resources', href: '/docs/learning-resources/' },
     ],
   },
   {

@@ -17,6 +17,7 @@ languages: [CircuitPython]
 difficulty: intermediate
 time: "10-15 hours"
 finish: false
+changed: improved
 ---
 
 Let's build the smallest playable part of this instrument first. We'll wire four switches to an original Raspberry Pi Pico, turn that circuit into a PCB and send MIDI note-on and note-off messages to a computer. You can try the circuit on a breadboard before ordering a board.

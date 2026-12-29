@@ -13,6 +13,7 @@ difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28ff3-5d30-799f-8da3-b97e1c516f2e/0screen_shot_2021-01-19_at_9.58.49_pm.png"
 imported: true
+changed: improved
 ---
 
 Creating mockups for websites manually can be pretty time-consuming. In this workshop, we're going to make it easy by writing our own website mockup generator with HTML, CSS, and JavaScript!

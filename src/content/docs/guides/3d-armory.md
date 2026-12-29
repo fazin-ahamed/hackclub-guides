@@ -23,6 +23,7 @@ parts:
     slides_source: "https://www.figma.com/file/tjUONBV4t7nCGpdYqXHfe0/Forge-of-Legends-Part-2-Presentation?node-id=0%3A1"
     slides_pdf: "https://cdn.hackclub.com/01a2b69c-9943-71e5-b639-81eb35522647/forge_of_legends_part_2_presentation__1.pdf"
     notes: "https://docs.google.com/document/d/1MsnPHKdCjI5Qz-b-30BlTOcyaVMjJLMo8Am--FTmLgA/edit"
+changed: improved
 ---
 
 

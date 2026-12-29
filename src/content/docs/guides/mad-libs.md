@@ -13,6 +13,7 @@ difficulty: beginner
 time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28fec-6a96-720d-843b-75042991a217/0screenshot__1420_.png"
 imported: true
+changed: improved
 ---
 
 <img src="https://cdn.hackclub.com/01a28fec-6a96-720d-843b-75042991a217/0screenshot__1420_.png" width="380" alt="Mad Libs Example">

@@ -14,6 +14,7 @@ difficulty: beginner
 time: "1.5 hours"
 imported: true
 last_checked: 2026-12-19
+changed: rewritten
 ---
 
 Enter an angle in a web page and watch a servo turn. The browser will send the angle to a local Node.js server. Node will pass it over USB to an Arduino Uno, which will move the servo. You'll need a little JavaScript and Arduino experience.

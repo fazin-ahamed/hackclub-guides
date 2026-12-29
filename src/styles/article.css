@@ -68,7 +68,7 @@ section.next .plate { width: 1.1rem; height: 1.1rem; border-radius: 0.25rem; pad
 .page-body .sl-markdown-content > table, .page-body .sl-markdown-content > pre, .page-body .sl-markdown-content > .expressive-code, .page-body .sl-markdown-content > aside, .page-body .sl-markdown-content > blockquote, .page-body .sl-markdown-content > figure, .page-body .sl-markdown-content > details, .page-body .sl-markdown-content > .embed { margin-inline-start: 0.75rem; }
 /* Tables in the text: a card with a shaded header row and a rule between rows, so they read as tables. */
 /* Scrolls sideways on a narrow screen, as Starlight tables do; the card corners clip the scroll. */
-.page-body .sl-markdown-content > table { display: block; overflow-x: auto; width: calc(100% - 0.75rem); margin-inline-start: 0.75rem; margin-block: 1.25rem; border-collapse: separate; border-spacing: 0; font-size: 0.95rem; line-height: 1.5; border: 1px solid var(--g-rule); border-radius: 0.75rem; }
+.page-body .sl-markdown-content > table { display: block; overflow-x: auto; width: max-content; max-width: calc(100% - 0.75rem); margin-inline-start: 0.75rem; margin-block: 1.25rem; border-collapse: separate; border-spacing: 0; font-size: 0.95rem; line-height: 1.5; border: 1px solid var(--g-rule); border-radius: 0.75rem; }
 .page-body .sl-markdown-content > table th { background: var(--g-fill); color: var(--g-ink); font-weight: 700; text-align: start; }
 .page-body .sl-markdown-content > table th, .page-body .sl-markdown-content > table td { padding: 0.6rem 0.9rem; vertical-align: top; border-bottom: 1px solid var(--g-rule); border-inline-start: 0; border-inline-end: 0; }
 .page-body .sl-markdown-content > table tr:last-child > * { border-bottom: 0; }

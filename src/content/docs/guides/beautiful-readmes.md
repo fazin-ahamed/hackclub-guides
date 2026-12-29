@@ -5,6 +5,7 @@ type: guide
 authors:
   - { name: "Anicetus" }
 source: "https://highway.hackclub.com/guides/beautiful-readmes"
+ysws: highway
 topics: ["Tools"]
 category: "Software"
 languages: ["Markdown", "HTML"]

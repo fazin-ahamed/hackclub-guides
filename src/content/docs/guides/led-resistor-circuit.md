@@ -13,6 +13,7 @@ difficulty: beginner
 time: "10 minutes"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 ## A single LED

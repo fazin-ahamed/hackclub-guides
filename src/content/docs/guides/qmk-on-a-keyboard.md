@@ -18,6 +18,7 @@ languages: [C]
 difficulty: beginner
 time: "2-3 hours"
 imported: true
+changed: rewritten
 ---
 
 We'll build firmware for a six-key example, then adapt it to your own keyboard or macropad. You can do the first compile without hardware. Before you flash, you'll need your schematic and the pinout of your actual board. This example uses the original RP2040 Raspberry Pi Pico.

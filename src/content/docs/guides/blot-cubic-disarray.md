@@ -15,6 +15,7 @@ difficulty: beginner
 time: "20 minutes"
 finish: false
 imported: true
+changed: improved
 ---
 
 **_Georg Nees_** was a pioneer of digital art, responsible for interesting works like Cubic Disarray.

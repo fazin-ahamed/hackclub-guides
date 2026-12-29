@@ -8,6 +8,7 @@ time: "90 minutes"
 source: https://github.com/hackclub/guide/blob/main/docs/meetings/workshop_day.md
 license: MIT
 finish: false
+changed: rewritten
 ---
 
 Here's our suggested schedule:

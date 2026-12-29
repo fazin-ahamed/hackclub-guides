@@ -16,6 +16,7 @@ slides_source: "https://www.figma.com/file/ImHTihOiCSxpcpS2AC7zYy/Voxel-Animatio
 slides_pdf: "https://cdn.hackclub.com/01a2b69c-a720-7f6c-b577-8dd32de85a40/voxel_animation_-_slides__1.pdf"
 notes: "https://cdn.hackclub.com/01a2b69c-a8e9-74d3-9242-18533714fdbb/three.js_ultimate_geometry_guide__1.pdf"
 last_checked: "2026-12-27"
+changed: rewritten
 ---
 
 You need basic JavaScript and HTML knowledge.

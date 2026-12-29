@@ -41,6 +41,7 @@ parts:
     slides: "https://docs.google.com/presentation/d/e/2PACX-1vQEpKgVJrdNELwuw0aKsybsVr3wqiwLfYXtCyF4UG6DgZNNvDQRQx21ArDxOezNMvz70wOvyul5jQkc/pub?start=true&loop=false&delayms=30000"
     slides_source: "https://docs.google.com/presentation/d/1RaRz1FgwdmI8gWgqsin43zvOVKRINS00O1hmpGoY6EA/edit?usp=sharing"
     slides_pdf: "https://cdn.hackclub.com/01a2b5be-7301-7a72-8f22-b03e2ab84929/7.pdf"
+changed: improved
 ---
 
 

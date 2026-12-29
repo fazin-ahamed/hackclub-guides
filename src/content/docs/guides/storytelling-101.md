@@ -13,6 +13,7 @@ difficulty: beginner
 time: "1 hour"
 imported: true
 finish: false
+changed: improved
 ---
 
 ![Storyboard: 101 to Storytelling](https://cdn.hackclub.com/01a2b496-3584-74ba-8234-d775eaf37c57/opening.png)

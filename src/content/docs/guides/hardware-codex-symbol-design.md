@@ -13,6 +13,7 @@ category: "Learn PCB design"
 difficulty: beginner
 time: "30 minutes"
 imported: true
+changed: rewritten
 ---
 
 by @espcaa

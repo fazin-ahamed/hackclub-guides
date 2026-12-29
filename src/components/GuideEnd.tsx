@@ -106,6 +106,8 @@ const Credit = ({ icon, name, children }: { icon: KubaiIconData; name: string; c
 function Credits({ entry, program }: { entry: Entry; program?: Program }) {
   const d = entry.data;
   const authors = authorsOf(d);
+  // How far this copy is from the original.
+  const how = d.changed === 'rewritten' ? 'rewritten in large parts for this site' : d.changed === 'improved' ? 'with fixes and new steps for this site' : 'with small changes for this site (layout, links and pictures)';
   return (
     <section className="credits not-content" aria-labelledby="credits-title" data-pagefind-ignore="">
       <h2 id="credits-title">Credits</h2>
@@ -132,13 +134,12 @@ function Credits({ entry, program }: { entry: Entry; program?: Program }) {
           <Credit icon={Certificate} name="Licence">
             {d.license === 'none' ? (
               <>
-                None. The original has no open licence, so this copy stays its authors' work. It is here, with small changes for this site
-                (layout, links and pictures), so you can read it alongside the other guides{d.source && <>; the original is on <a href={d.source}>{host(d.source)}</a></>}.
+                None. The original has no open licence, so this copy stays its authors' work. It is here, {how}, so you can read it alongside the other guides{d.source && <>; the original is on <a href={d.source}>{host(d.source)}</a></>}.
               </>
             ) : (
               <>
                 {licenseText(d.license, d.source) ? <a href={licenseText(d.license, d.source)}>{d.license}</a> : d.license}
-                {d.source && ', moved here from the original with small changes for this site (layout, links and pictures)'}. This page is shared
+                {d.source && `, moved here from the original, ${how}`}. This page is shared
                 under the same licence.
               </>
             )}

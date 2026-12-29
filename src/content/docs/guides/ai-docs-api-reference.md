@@ -11,6 +11,7 @@ difficulty: intermediate
 time: "30 minutes"
 finish: false
 imported: true
+changed: improved
 ---
 
 Start with [Get started with Hack Club AI](/guides/ai-docs-getting-started/) to create a key. The examples use `YOUR_API_KEY` as a placeholder. Read the key from an environment variable in your server code and keep it out of the browser. Replace example file URLs and local paths with files you have permission to share.

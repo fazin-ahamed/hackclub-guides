@@ -13,6 +13,7 @@ difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fe9-97fc-7c28-8f72-c3db4e9ab140/0screenshot__1424_.png"
 imported: true
+changed: rewritten
 ---
 
 Create the dice rolling simulation of your dreams with this workshop by using Python and the turtle library. It's cool even if you don't play DND! Maybe you just like rolling dice?

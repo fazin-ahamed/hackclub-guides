@@ -14,6 +14,7 @@ time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28fef-9125-76e5-b256-bd6000e9e262/0snake.png"
 imported: true
 last_checked: "2026-12-19"
+changed: rewritten
 ---
 
 :::caution[Terminal requirements]

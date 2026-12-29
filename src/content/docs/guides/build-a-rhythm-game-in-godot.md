@@ -12,6 +12,7 @@ category: "Music and sound"
 difficulty: intermediate
 time: "2-3 hours"
 imported: true
+changed: improved
 ---
 
 Let's make a rhythm game with Godot!

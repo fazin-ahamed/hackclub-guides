@@ -16,6 +16,7 @@ slides_source: "https://www.figma.com/slides/j0xld5JL1PLVmndZPV6YSi/Godot-Platfo
 slides_pdf: "https://cdn.hackclub.com/01a2b5be-52f0-766c-9267-980b5cfc12cc/uc"
 video: "https://www.youtube.com/embed/G7iZHazD4wo"
 imported: true
+changed: improved
 ---
 
 I'm Estella Gu, a Hack Clubber from Massachusetts. I spent 100 hours building my first game, a space platformer called [Signal Lost](https://themagicfrog.itch.io/signal-lost). I’ll show you how to make a 2D character run and jump, and how to publish a playable game on [itch.io](https://itch.io/). You can follow along with the slides and video, too.

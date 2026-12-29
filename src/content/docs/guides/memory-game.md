@@ -13,6 +13,7 @@ difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/019e0335-b171-7622-9cc4-209aaadda0f3/unknown-9.png"
 imported: true
+changed: improved
 ---
 
 Memory Game, also known as Matching Game, is a simple card game where you need to match pairs by turning over two cards at a time. In this workshop, we are going to build a simple memory game using JavaScript.

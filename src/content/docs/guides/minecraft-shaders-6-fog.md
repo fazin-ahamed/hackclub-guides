@@ -14,6 +14,7 @@ difficulty: intermediate
 time: "30 minutes"
 finish: false
 imported: true
+changed: improved
 ---
 
 **Fog** gives the appearance of distant objects fading out into the distance. Fog is quite easy to implement, as we have **depth** information for all on-screen pixels! With that, we can change the color of a pixel depending on the distance from the player.

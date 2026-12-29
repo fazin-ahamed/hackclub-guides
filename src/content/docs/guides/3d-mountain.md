@@ -14,6 +14,7 @@ time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a29d45-cb57-78a8-87b7-59b81d1d8faf/0workshop1.gif"
 imported: true
 last_checked: "2026-12-27"
+changed: improved
 ---
 Mountains are fun! Here, check out this mountain on Google Maps:
 

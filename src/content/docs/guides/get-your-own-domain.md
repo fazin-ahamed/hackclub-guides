@@ -9,6 +9,7 @@ topics: [Web]
 difficulty: beginner
 time: "30 minutes"
 source: "https://macondo.hackclub.com/docs/pull-request-guide"
+changed: rewritten
 ---
 
 Want a custom domain like `yourname.dino.icu` for your project? [Hack Club's DNS repo](https://github.com/hackclub/dns) accepts requests for free `dino.icu` subdomains. All you need is a [GitHub account](https://github.com) and a site you've already deployed.

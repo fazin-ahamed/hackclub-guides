@@ -11,6 +11,7 @@ difficulty: beginner
 time: "45 minutes"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 Tailwind CSS is a set of ready-made style classes that you use in your HTML, so you don't need a separate CSS file. A styled button that would take several lines of CSS takes one line of classes.

@@ -17,6 +17,7 @@ slides_source: "https://www.figma.com/file/irzmIKLAgp2DC0Op6LL46d/Snowglobe"
 slides_pdf: "https://cdn.hackclub.com/019c5a68-41b3-717e-9702-c4880a45d761/snowglobe-compressed.pdf"
 notes: "https://cdn.hackclub.com/019c5a66-ff83-7ecc-9dda-0b1dd23d7f27/presentation_notes.pdf"
 poster: "https://cdn.hackclub.com/019c5a66-bb8e-7e0a-ae8d-fdd7f23af68c/poster.pdf"
+changed: improved
 ---
 
 # Introduction

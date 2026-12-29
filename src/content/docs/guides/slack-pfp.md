@@ -12,6 +12,7 @@ difficulty: intermediate
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28ff1-0946-7098-bb75-e3cf773470e3/0screen_shot_2020-12-08_at_9.38.36_am.png"
 imported: true
+changed: rewritten
 ---
 
 What if your Slack profile picture changed from a sunrise to a night sky as the day went on? We'll write a Node.js program, deploy it as a [Vercel](https://vercel.com) function and trigger it with [cron-job.org](https://cron-job.org/en/).

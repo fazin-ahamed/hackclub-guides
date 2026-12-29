@@ -11,6 +11,7 @@ difficulty: intermediate
 time: "1 hour"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 Set up a Rust project, publish it to crates.io and release binaries. Write a README that shows how to use it before you publish. For an application, doing both lets people either download it or build it with cargo.

@@ -58,10 +58,6 @@ const moved = {
   '/guides/jolts-guides-flight-controller-02-lcsc-script': '/guides/flight-controller',
   '/guides/jolts-guides-flight-controller-08-footprints': '/guides/flight-controller',
   '/guides/jolts-guides-flight-controller-06-stm32cubemx': '/guides/flight-controller',
-  '/guides/jolts-guides-split-keyboard-01-libraries': '/guides/split-keyboard',
-  '/guides/jolts-guides-split-keyboard-02-schematic': '/guides/split-keyboard',
-  '/guides/jolts-guides-split-keyboard-03-footprints': '/guides/split-keyboard',
-  '/guides/jolts-guides-split-keyboard-index': '/guides/split-keyboard',
   '/guides/twisted-docs-flightcontroller': '/guides/flight-controller',
   '/guides/embassy-flask': '/guides/make-a-web-app-with-flask',
   '/guides/flask-quote-generator': '/guides/kanye-rest-quote-generator',
@@ -152,170 +148,189 @@ const moved = {
 // The files are in the git history.
 const REVIEWED = {
   '/?topic=AI#guides': `
-    toolsmith-javascript-mcp toolsmith-python-mcp web-ai-comic`,
+    web-ai-comic`,
   '/?topic=CAD#guides': `
-    jus-study-stationery-organiser shipfinity-onshape squeak`,
+    squeak`,
   '/?topic=Clubs#guides': `
-    club-fundraising rick-roll-leader`,
+    rick-roll-leader`,
   '/?topic=Games#guides': `
-    asset-libraries-sprites-backgrounds-etc circuitpython-pet-game find-bigfoot rock-paper-scissors
-    unreal-engine-2d-game wizard-orpheus`,
+    save-hack-club-bank wizard-orpheus`,
   '/?topic=Hardware#guides': `
-    balloon-payload-build bluetooth-messenger-display fabricate-blare-firmware hackxpansion-first-app
-    hackxpansion-first-driver spotify-display-a-tutorial stasis-hermes-i2c-sensor-board temperature-monitor
-    twisted-docs-split-keyboard verilog-vga-stripes`,
+    balloon-payload-build hackxpansion-first-app hackxpansion-first-driver`,
   '/?topic=PCB#guides': `
-    components-in-a-cap create-your-own-efidget hackxpansion-first-module solder-advanced-tutorial
-    solder-getting-started solder-parts sparkletilt-pcb`,
+    components-in-a-cap hackxpansion-first-module`,
   '/?topic=Software#guides': `
-    arm-assembly-with-armlite bootos-global-descriptor-table bootos-x86-cpu-modes braize-browser-engine
-    braize-browser-engine-dom-css braize-browser-engine-layout-paint easel-decoding-a-program easel-writing-a-parser
-    easel-writing-an-interpreter erc-20-token krita-plugin program-in-a-qr-code read-the-internet shared-clipboard`,
-  '/?topic=Terminal#guides': `
-    linux-on-a-stick riceathon-part-1-en-us riceathon-part-2-en-us riceathon-part-3-en-us ssh-app`,
+    braize-browser-engine braize-browser-engine-dom-css braize-browser-engine-layout-paint erc-20-token krita-plugin
+    program-in-a-qr-code shared-clipboard`,
   '/?topic=Tools#guides': `
     bittorrent hardware-codex-troubleshooting the-checklist-for-making-mass-produced-pcbs`,
   '/?topic=Web#guides': `
-    bitex color-scheme-generator contact-form-serverless dashboard dawgshop dockerfile-react-express express-backend
-    interactive-christmas-tree painting-app pixel-art-pad rick-roll tribute web-scraping webos webos/el-gr`,
+    express-backend rick-roll webos webos/el-gr`,
+  '/docs/learning-resources/': `
+    learning-resources preface`,
   '/docs/place-to-code/': `
     place-to-code`,
   '/docs/write/': `
     project-ysws-guide-writing`,
-  '/guides/': `
-    learning-resources preface`,
   '/guides/3d-website': `
-    polygon-3d-website vr-worlds vr-worlds/pt-br web-ar`,
+    vr-worlds vr-worlds/pt-br web-ar`,
   '/guides/ai-docs-getting-started': `
-    ai-docs-replicate ai-docs-using-with-vercel-ai-sdk ai-docs-web-search artificial-intelligence`,
-  '/guides/api-canvas': `
-    collaborative-sketch`,
-  '/guides/blink': `
-    coffin-dance-arduino coffin-dance-arduino/pt-br`,
+    ai-docs-replicate ai-docs-using-with-vercel-ai-sdk`,
+  '/guides/bakebuild': `
+    jus-study-stationery-organiser`,
+  '/guides/bash-conditionals': `
+    how-to-fish`,
   '/guides/blinky-board-kicad': `
-    timer-555-circuit`,
-  '/guides/christmas-ornament-pcb': `
-    sleepover-first-pcb-heart`,
-  '/guides/chrome-extension': `
-    popup-chrome-extension ship-docs-browser-extensions-firefox`,
+    sleepover-first-pcb-heart solder-advanced-tutorial timer-555-circuit`,
+  '/guides/bootos-make-a-bootloader': `
+    bootos-global-descriptor-table bootos-x86-cpu-modes`,
+  '/guides/braize-browser-extension': `
+    popup-chrome-extension`,
   '/guides/clicker-game': `
     react-christmas-clicker`,
+  '/guides/cloudfall-self-hosting-basics': `
+    self-hosting`,
+  '/guides/cloudflare-tunnels-selfhosted': `
+    ngrok-selfhosted`,
   '/guides/club-marketing': `
-    club-fairs club-growing-attendance`,
-  '/guides/club-teaching-kids-to-code': `
-    club-explaining-hacking`,
+    club-fairs club-growing-attendance guide-student-signups`,
+  '/guides/coffin-dance-arduino': `
+    coffin-dance-arduino/pt-br`,
   '/guides/coral-starting-a-hardware-project': `
     highway-designing-your-own-project`,
+  '/guides/create-your-own-programming-language': `
+    easel-decoding-a-program`,
   '/guides/custom-devboard': `
-    fabricate-devboard`,
+    fabricate-devboard sparkletilt-pcb`,
+  '/guides/dashboard': `
+    nextjs-dashboard`,
   '/guides/designing-for-3d-printing': `
-    decorative-cad plan-a-3d-printer`,
+    decorative-cad`,
   '/guides/discord-message-bot': `
     pyramid-discord-bot`,
   '/guides/drawing-shapes': `
     python-turtle`,
   '/guides/fallen-tamagotchi-how-to-make-your-own-tamagotchi-pet': `
     fallen-tamagotchi-tutorial jolts-guides-tamagotchi-01-getting-started jolts-guides-tamagotchi-02-schematic
-    jolts-guides-tamagotchi-03-pcb-layout jolts-guides-tamagotchi-04-footprint-fixes jolts-guides-tamagotchi-05-routing
-    jolts-guides-tamagotchi-06-order-your-board jolts-guides-tamagotchi-07-enclosure jolts-guides-tamagotchi-index`,
-  '/guides/functional-programming-2': `
-    functional-programming-1`,
+    jolts-guides-tamagotchi-03-pcb-layout jolts-guides-tamagotchi-04-footprint-fixes
+    jolts-guides-tamagotchi-05-routing jolts-guides-tamagotchi-06-order-your-board
+    jolts-guides-tamagotchi-07-enclosure jolts-guides-tamagotchi-index`,
+  '/guides/flask-login': `
+    passwordcracker`,
   '/guides/guide-first-meeting': `
-    club-first-meeting-prep club-first-meeting-talk guide-student-signups`,
+    club-first-meeting-prep club-first-meeting-talk`,
   '/guides/guide-second-meeting': `
-    club-discussion-meetings club-hardware-meetings guide-events-readme guide-meetings-readme
-    slash-z-guide-2-scheduled-meetings`,
+    club-discussion-meetings club-hardware-meetings guide-events-readme slash-z-guide-2-scheduled-meetings`,
   '/guides/guide-teacher-sponsor': `
     guide-venue`,
   '/guides/guide-to-web-dev-02-css-basics': `
     scrapbook-css scrapbook-css/pt-br`,
+  '/guides/guide-to-web-dev-03-javascript-basics': `
+    dawgshop functional-programming-1 functional-programming-2 functional-programming-3`,
+  '/guides/guide-to-web-dev-04-git-and-github': `
+    club-git-meeting`,
+  '/guides/guide-workshop-day': `
+    guide-meetings-readme`,
   '/guides/hackcraft-first-mod': `
     change-minecraft-with-mixins`,
   '/guides/hackpad': `
-    hackpad-adding-components hackpad-macropad`,
-  '/guides/hardware-codex-design-tips': `
-    stasis-design-resources`,
+    create-your-own-efidget hackpad-adding-components hackpad-macropad`,
+  '/guides/jellyfin': `
+    dvd-and-blu-ray-ripping`,
   '/guides/jolts-guides-keeb-01-planning': `
-    mechanical-keyboard`,
+    keyboard mechanical-keyboard`,
+  '/guides/jolts-guides-split-keyboard-index': `
+    split-keyboard twisted-docs-split-keyboard`,
   '/guides/kaboom-game': `
     kaboom`,
-  '/guides/keyboard-design-resources': `
-    jolts-guides-keeb-06-case split-keyboard`,
+  '/guides/kicad-tutorial': `
+    solder-getting-started`,
   '/guides/lora-puck': `
     stasis-meshtastic-lora`,
   '/guides/macondo-docs-en-usb-hub-index': `
     usb-hub`,
+  '/guides/macondo-hardware-tools-and-software': `
+    stasis-design-resources`,
   '/guides/make-a-bom': `
     hardware-codex-part-sourcing`,
   '/guides/make-a-web-app-load-faster': `
     shrink-setting-up-data-uri-app`,
-  '/guides/nest': `
-    linux-basics`,
-  '/guides/nextjs-starter': `
-    nextjs-dashboard`,
+  '/guides/oled-screens-guide': `
+    stasis-hermes-i2c-sensor-board`,
   '/guides/ordering-your-pcb': `
     hardware-codex-ordering`,
-  '/guides/oscillart': `
-    make-your-own-music-visualizer`,
   '/guides/persisting-container-data': `
-    docker-basics how-compose-works tube-archivist`,
+    how-compose-works`,
   '/guides/pico-8-maze': `
     pacman-game`,
   '/guides/pixl-130-first-site': `
-    boba-drops stardance-personal-site`,
+    boba-drops stardance-personal-site tribute`,
   '/guides/pixl-280-react-native': `
     dicegamereactnative`,
   '/guides/pixl-300-hackatime': `
     twisted-docs-hackatime`,
-  '/guides/python-password-generator': `
-    passwordcracker save-hack-club-bank`,
-  '/guides/python-stock-viewer': `
-    python-data-viz python-data-viz/pt-br`,
-  '/guides/react-calculator': `
-    smart-calculator`,
+  '/guides/python-data-viz': `
+    python-data-viz/pt-br`,
+  '/guides/python-snake': `
+    circuitpython-pet-game`,
   '/guides/react-calendar': `
     getting-started-with-react`,
-  '/guides/rust-getting-started': `
-    rust-egui-desktop-app rust-ratatui-tui`,
-  '/guides/seven-segment-guide': `
-    seven-segment-display`,
-  '/guides/some-assembly-required-how-a-cpu-works': `
-    some-assembly-required-6502 some-assembly-required-uppercaser some-assembly-required-writing-code`,
+  '/guides/react-hooks': `
+    color-scheme-generator`,
+  '/guides/robot-emails': `
+    contact-form-serverless`,
+  '/guides/set-up-bash-on-windows-with-wsl': `
+    linux-on-a-stick`,
+  '/guides/shipfinity-freecad': `
+    shipfinity-onshape`,
+  '/guides/software-setup': `
+    coral-starting-a-software-project`,
+  '/guides/some-assembly-required-6502': `
+    arm-assembly-with-armlite`,
+  '/guides/some-assembly-required-writing-code': `
+    some-assembly-required-uppercaser`,
   '/guides/sound-galaxy': `
     muse muse/es-xl`,
   '/guides/sprig-first-game': `
-    sprig sprig-how-to-grow-a-sprig sprig-maze-game-mechanics`,
-  '/guides/stardance-github-repository': `
-    club-git-meeting`,
+    sprig`,
   '/guides/stardance-good-git-commits': `
     a-guide-to-git-commits`,
   '/guides/stardance-make-a-slack-bot': `
     ship-docs-chat-bots-slack`,
+  '/guides/storyboard-quickstart-guide': `
+    asset-libraries-sprites-backgrounds-etc`,
   '/guides/teachable-machine': `
-    catch-fraud-with-machine-learning image-classifier-website`,
-  '/guides/weather-app': `
-    weather-grapher`,
+    artificial-intelligence image-classifier-website`,
+  '/guides/the-anicept-vex-my-adventures-with-a-corexy-3d-printer': `
+    plan-a-3d-printer`,
+  '/guides/tic-tac-toe': `
+    rock-paper-scissors`,
+  '/guides/tty-bubbletea': `
+    ssh-app`,
+  '/guides/unreal-engine-getting-started': `
+    unreal-engine-2d-game`,
   '/guides/web-chat': `
     local-first-collaborative-app`,
+  '/guides/web-scraping': `
+    read-the-internet`,
+  '/guides/what-is-a-container': `
+    docker-basics`,
   '/guides/widget-rust-improvement-engine': `
     widget-page-color-picker`,
-  '/ysws/bashed/': `
-    how-to-fish`,
   '/ysws/cloudfall/': `
-    cloudfall-self-hosting-basics dvd-and-blu-ray-ripping hardlinks-and-instant-moves-atomic-moves jellyfin
-    minecraft-server self-hosting stern-docs-syncthing`,
-  '/ysws/coral/': `
-    coral-starting-a-software-project`,
+    hardlinks-and-instant-moves-atomic-moves`,
   '/ysws/fallen/': `
     fallen-cad-design-the-case`,
+  '/ysws/haggle/': `
+    catch-fraud-with-machine-learning`,
   '/ysws/highway/': `
-    double-row-keyboards keyboard the-anicept-vex-my-adventures-with-a-corexy-3d-printer`,
+    double-row-keyboards`,
   '/ysws/pixl/': `
-    pixl-270-roblox pixl-290-pixel-art pixl-building pixl-getting-unstuck`,
+    pixl-building pixl-getting-unstuck`,
   '/ysws/raspapi/': `
-    cloudflare-tunnels-selfhosted codespaces ngrok-selfhosted`,
-  '/ysws/stardance/': `
-    stardance-blare-alarm-clock stardance-make-a-warioware-game`,
+    codespaces`,
+  '/ysws/riceathon/': `
+    riceathon-part-1-en-us riceathon-part-2-en-us riceathon-part-3-en-us`,
 };
 const reviewed = Object.fromEntries(
   Object.entries(REVIEWED).flatMap(([to, names]) => names.trim().split(/\s+/).map((name) => [`/guides/${name}`, to])),

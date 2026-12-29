@@ -12,6 +12,7 @@ difficulty: beginner
 time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28ff1-e50c-759a-8aa9-59ce0ee2c994/0demo.png"
 imported: true
+changed: improved
 ---
 
 Today let’s try to make this stressed out little ball.

@@ -13,6 +13,7 @@ tags: ["rp2040", "lora"]
 difficulty: advanced
 time: "6-8 hours"
 imported: true
+changed: improved
 ---
 
 *note: this guide assumes some previous knowledge about KiCAD / basic electronics!*

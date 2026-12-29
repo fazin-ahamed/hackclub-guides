@@ -12,6 +12,7 @@ difficulty: intermediate
 time: "1 hour"
 finish: false
 imported: true
+changed: improved
 ---
 
 VS Code Extensions can be made available to the public by publishing them through the VS Code Marketplace, the Open VSX Registry, or distributing them manually via GitHub Releases.

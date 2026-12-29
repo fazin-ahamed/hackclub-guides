@@ -13,6 +13,7 @@ time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28ff1-2d01-7cbd-b07b-f8d86979bf61/0image.png"
 imported: true
 last_checked: 2026-12-19
+changed: improved
 ---
 
 In this workshop, you'll learn how to make a speech recognition app: speak and your words appear in a text box, then press PLAY to hear them read back. Follow along with me and see how easy it is 🚀

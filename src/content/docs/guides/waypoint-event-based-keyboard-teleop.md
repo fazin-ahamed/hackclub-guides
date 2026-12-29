@@ -15,6 +15,7 @@ difficulty: intermediate
 time: "1 hour"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 Try [standard keyboard teleop](/guides/waypoint-add-teleop-and-autonomy/#use-standard-teleop-first) first if you already have a robot. Here we’ll write a small GUI that can tell when you let go of a key. You can build and test the whole thing without a robot.

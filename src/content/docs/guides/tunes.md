@@ -12,6 +12,7 @@ difficulty: beginner
 time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28ff2-436f-770b-9cd2-244c77857461/0screenshot_2020-10-10_at_6.17.58_am.png"
 imported: true
+changed: improved
 ---
 
 We've all mashed our fingers on a piano, thinking we're creating something amazing (of course you are!). Ok, maybe that's just me. Today, I thought it'd be cool if we created a piano using HTML & JS all with the help of a great library called [Tone.js](https://tonejs.github.io/)!

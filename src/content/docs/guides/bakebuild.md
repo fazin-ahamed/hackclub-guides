@@ -13,6 +13,7 @@ time: "1-2 hours"
 thumbnail: "https://cdn.hackclub.com/01a28fe8-06d1-77cd-82bd-804fe686c3dd/0slide1.jpg"
 video: "https://youtu.be/-7EXgKwnPW8"
 imported: true
+changed: improved
 ---
 
 Let's turn a doodle into a 3D model of a cookie cutter! You'll learn the basics of CAD in Onshape and end up with a STEP file you can open in another CAD program.

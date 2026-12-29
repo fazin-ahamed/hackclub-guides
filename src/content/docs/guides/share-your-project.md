@@ -12,6 +12,7 @@ difficulty: beginner
 time: "20 minutes"
 finish: false
 imported: true
+changed: improved
 ---
 
 Sharing your projects on platforms like Reddit, Hacker News, and creating a refined GitHub repository is a really hard skill. Your first ship might not be perfect, but you'll learn a TON from doing it.

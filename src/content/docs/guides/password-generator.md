@@ -13,6 +13,7 @@ difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fed-c717-77df-b485-d8905bb2cb9f/0sample-demo.png"
 imported: true
+changed: improved
 ---
 
 In this workshop, you’ll make a button that generates a fresh 20-character password every time you press it. 🤩

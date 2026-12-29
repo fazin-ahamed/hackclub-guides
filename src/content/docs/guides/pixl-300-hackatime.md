@@ -10,6 +10,7 @@ license: MIT
 ysws: pixl
 credits:
   - { name: "Pixl", for: "original guide and MIT copyright holder (2026)", url: "https://github.com/hackclub/pixl" }
+changed: rewritten
 ---
 
 Curious how long you've spent coding a project? Hackatime records activity in your editor. Let's connect it and check that your edits show up.

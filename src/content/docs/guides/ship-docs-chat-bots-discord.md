@@ -12,6 +12,7 @@ difficulty: beginner
 time: "1-2 hours"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 Discord bots are automated programs that run inside Discord servers, responding to commands, moderating chats, playing music, or doing just about anything you can imagine. 

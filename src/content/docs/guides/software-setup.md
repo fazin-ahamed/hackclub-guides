@@ -10,6 +10,7 @@ category: "Software"
 difficulty: beginner
 time: "1 hour"
 source: "https://macondo.hackclub.com/docs/environment"
+changed: improved
 ---
 
 Have you ever ended up with a folder called `project-final-final`? Let's save different versions of the same project with Git instead. You'll need a Windows or macOS computer for [GitHub Desktop](https://desktop.github.com) and a GitHub account.

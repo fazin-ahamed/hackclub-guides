@@ -14,6 +14,7 @@ time: "3 hours"
 finish: false
 imported: true
 license: MIT
+changed: improved
 ---
 
 In this guide you will build your own Jekyll theme, from a starter repository to a published site. It starts from the [tonic-starter](https://github.com/hackclub/tonic-starter) template.

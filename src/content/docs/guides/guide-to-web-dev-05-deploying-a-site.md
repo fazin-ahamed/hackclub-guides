@@ -10,6 +10,7 @@ difficulty: beginner
 time: "30 minutes"
 source: https://github.com/hackclub/guide-to-web-dev/blob/main/guide/05-deploying-a-site.md
 license: none
+changed: rewritten
 ---
 Once your site works locally, *deploying* it means putting the files somewhere the public internet can reach. *Hosting* means keeping them on a server that visitors can reach even when your computer is off.
 

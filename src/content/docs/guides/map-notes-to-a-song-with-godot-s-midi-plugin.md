@@ -12,6 +12,7 @@ category: "Music and sound"
 difficulty: intermediate
 time: "2-3 hours"
 imported: true
+changed: improved
 ---
 
 This guide will teach you to make a script that turns a .mid file into a level, which makes charting easier! You just tell it the lowest and highest notes in your song. By the end you'll have a 4-lane rhythm game: notes fall toward a hit line in time with a song, you press 1 / 2 / 3 / 4 to hit them, and you get Perfect / Good / Miss plus a score and combo. The note chart is a MIDI file, so you can make levels in any music editor.

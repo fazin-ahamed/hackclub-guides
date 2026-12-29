@@ -14,6 +14,7 @@ languages: ["Python"]
 difficulty: beginner
 time: "5-8 hours"
 imported: true
+changed: improved
 ---
 
 Hey! Want to make your own macropad but have absolutely no clue where to start? You found the right place! In this tutorial, we're going to make a 4-key macropad as an example. Once you understand it, make it your own (add extra keys?? a knob?? OLED screen? up to you!)

@@ -11,6 +11,7 @@ ysws: pixl
 credits:
   - { name: "Pixl", for: "original guide and MIT copyright holder (2026)", url: "https://github.com/hackclub/pixl" }
 last_checked: "2026-12-19"
+changed: rewritten
 ---
 
 React Native plus Expo lets you try a screen on your phone as you build it. We'll make a tap counter, then teach it to remember your score.

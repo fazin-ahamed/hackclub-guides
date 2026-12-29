@@ -13,6 +13,7 @@ difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fea-5e31-7169-8a5f-412b4e0bb5a0/0screenshot__1430_.png"
 imported: true
+changed: improved
 ---
 
 Dungeon crawlers are cool, so let's make our own. You can even make your own custom map! In this workshop, we will be creating a dungeon crawler overworld with Python and the turtle library.

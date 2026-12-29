@@ -14,13 +14,14 @@ difficulty: intermediate
 time: "3 hours"
 finish: false
 imported: true
+changed: improved
 ---
 
 ## Introduction
 
 hi! in this guide we'll build a page that fetches NASA's Astronomy Picture of the Day (APOD) and displays the title, media and explanation. we'll use vite to develop locally and github pages to put it online. there's a practice example too, so you can finish even if the API is down.
 
-if you're new to html and css, try [Build a website](/guides/embassy-website/) first.
+if you're new to html and css, try [Build a website](/guides/pixl-130-first-site/) first.
 
 i have divided this guide into small stages so nothing gets tangled.
 
@@ -221,7 +222,7 @@ the fields we care about are:
 })
 ```
 
-![The page with the title Thackeray's Globules](https://cdn.hackclub.com/019e7aa8-536a-74b8-b855-08d3c291ee1b/2026-05-25%20(7)
+![The page with the title Thackeray's Globules](https://cdn.hackclub.com/019e7aa8-536a-74b8-b855-08d3c291ee1b/2026-05-25%20(7).png)
 
 **task 6:** try creating an `h1`, an `img` and a `p` inside the same callback. use `document.createElement`, set the image's `src` and give the paragraph some text.
 

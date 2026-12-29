@@ -12,6 +12,7 @@ difficulty: beginner
 time: "2 to 3 hours"
 finish: false
 imported: true
+changed: improved
 ---
 
 In this guide, you will write your own text adventure using Ren'Py, a free tool made for exactly this. You do not need any coding experience or any art skills to start. By the end (about 2-3 hours), you will have a real, playable story with choices that change what happens, saved safely on GitHub the whole way through.

@@ -13,6 +13,7 @@ languages: ["TypeScript", "Bash"]
 difficulty: beginner
 time: "30 minutes"
 imported: true
+changed: improved
 ---
 
 I first came across OpenTUI while looking at how OpenCode builds its terminal interface. If you know a little React, you can use the same ideas to build a todo list right in your terminal!

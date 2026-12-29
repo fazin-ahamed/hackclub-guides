@@ -15,6 +15,7 @@ difficulty: intermediate
 time: "30 minutes"
 finish: false
 imported: true
+changed: improved
 ---
 
 Use this page when a guide step mentions a message field you do not recognize. You’ll need [ROS 2 Jazzy](/guides/ros2-workspace-setup/) for the terminal exercises. The Python snippets below are excerpts from nodes, with values like `stamp` and sensor readings supplied by the surrounding code.

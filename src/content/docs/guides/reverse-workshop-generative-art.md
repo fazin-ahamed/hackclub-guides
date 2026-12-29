@@ -11,6 +11,7 @@ languages: ["HTML", "JavaScript"]
 difficulty: beginner
 time: "45 minutes"
 imported: true
+changed: rewritten
 ---
 
 Let's create something like this:

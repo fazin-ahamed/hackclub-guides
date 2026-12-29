@@ -12,6 +12,7 @@ time: "30 minutes"
 finish: false
 imported: true
 license: "CC BY-SA 4.0"
+changed: rewritten
 ---
 
 Docker lets you run an app with its own runtime and libraries. We'll start a small web server with Docker Compose, check its logs and shut it down again.

@@ -12,6 +12,7 @@ difficulty: beginner
 time: "30 minutes"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 A pegboard hook has two jobs. The arm holds your item, and the clips catch behind the board so the arm doesn’t pull out. We’ll model them separately and join them into a single part.

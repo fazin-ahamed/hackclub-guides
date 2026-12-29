@@ -9,6 +9,7 @@ difficulty: intermediate
 time: "2 hours"
 source: https://github.com/hackclub/jolts/blob/main/content/guides/keeb/03-schematic.mdx
 license: none
+changed: improved
 ---
 
 This series uses a Raspberry Pi Pico (RP2040) as its controller.

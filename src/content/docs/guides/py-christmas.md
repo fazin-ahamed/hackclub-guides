@@ -13,6 +13,7 @@ difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fef-249d-7d89-ad19-fc5699cb3e45/0image.png"
 imported: true
+changed: improved
 ---
 
 In this workshop, we make a Christmas greeting using a Python library called [turtle](https://docs.python.org/3/library/turtle.html)!

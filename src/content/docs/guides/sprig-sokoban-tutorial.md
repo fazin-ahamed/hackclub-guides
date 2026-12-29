@@ -13,6 +13,7 @@ difficulty: beginner
 time: "1 hour"
 finish: false
 imported: true
+changed: improved
 ---
 
 You found the tutorial! 🎉

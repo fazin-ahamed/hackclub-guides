@@ -11,6 +11,7 @@ difficulty: beginner
 time: "30-45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28ff1-2ac3-787a-b73b-f1a2ab3fbe5a/0screen_shot_2022-01-24_at_1.04.09_pm.png"
 imported: true
+changed: improved
 ---
 
 _Note: this workshop requires Google Chrome or another browser [supporting the Web Speech API](https://caniuse.com/mdn-api_speechrecognition)._

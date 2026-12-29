@@ -12,6 +12,7 @@ difficulty: beginner
 time: "20 minutes"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 Git saves versions of your code. GitHub is where those versions live so other people can open them and so you do not lose the project when your laptop dies.

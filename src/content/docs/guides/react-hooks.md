@@ -13,6 +13,7 @@ difficulty: beginner
 time: "45 minutes"
 imported: true
 last_checked: "2026-12-19"
+changed: improved
 ---
 
 ## Before You Start

@@ -12,6 +12,7 @@ difficulty: beginner
 time: "1 hour"
 finish: false
 imported: true
+changed: improved
 ---
 
 Make a folder for your site and save your page as `index.html`. Open it in a browser. **Save and refresh** after each change. Try the full-page examples in a separate file called `practice.html` so you don't overwrite your own work. You'll need an internet connection to load Tailwind.

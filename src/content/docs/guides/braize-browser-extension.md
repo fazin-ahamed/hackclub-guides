@@ -12,6 +12,7 @@ difficulty: beginner
 time: "1 hour"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 Your first extension needs one job. Let's save the current page's title and address in Chrome and highlight its headings so you can see what you've saved. Close the popup, open it again, and your last bookmark should still be there.

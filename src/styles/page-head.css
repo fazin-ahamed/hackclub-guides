@@ -62,6 +62,9 @@
 :where(.hero, .guide-head, .program-head) .stale { display: flex; align-items: flex-start; gap: 0.45rem; margin: 0.6rem 0 0; font-size: 0.85rem; line-height: 1.4; color: var(--g-muted); }
 :where(.hero, .guide-head, .program-head) .stale svg { flex: none; width: 1rem; height: 1rem; margin-top: 0.05rem; color: color-mix(in srgb, var(--hc-orange) 85%, var(--g-ink)); }
 .guide-head h1#_top { font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: 1.05; letter-spacing: -0.025em; text-wrap: balance; }
+.guide-head .origin { margin: 0.6rem 0 0; font-size: 0.9rem; line-height: 1.5; color: var(--g-muted); }
+.guide-head .origin a { color: var(--g-ink); font-weight: 600; text-underline-offset: 0.2em; }
+.guide-head .origin a:hover { color: var(--g-red-text); }
 .guide-head .lede { max-width: 40rem; font-size: 1.2rem; color: var(--g-soft); text-wrap: pretty; }
 :where(.hero, .guide-head, .program-head) .guide-by { margin-top: 1rem; }
 :where(.hero, .guide-head, .program-head) .guide-by .facts { font-size: 0.95rem; }

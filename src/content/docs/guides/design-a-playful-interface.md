@@ -15,6 +15,7 @@ tags: [UI, visual design, accessibility, responsive design]
 difficulty: beginner
 time: "1 hour"
 finish: false
+changed: improved
 ---
 
 A playful interface can feel friendly and lively without making every part compete for attention. Start with a clear task, then use a small set of consistent visual rules to make the page easy to understand. After the six steps, you'll build a small page that puts them all to work. It helps to know a little HTML and CSS first.

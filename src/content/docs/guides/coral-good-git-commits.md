@@ -12,6 +12,7 @@ difficulty: beginner
 time: "10 minutes"
 finish: false
 imported: true
+changed: improved
 ---
 
 A Git commit is a saved checkpoint of your project. Good commits make it easier to see how your work developed and track down the change that caused a bug.

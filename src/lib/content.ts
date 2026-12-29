@@ -51,6 +51,9 @@ const fields = z.object({
   ...lesson.shape,
   // For a workshop in parts: the materials of each part. "part: 2" belongs to the heading "## Part 2: ...".
   parts: z.array(lesson.extend({ part: z.number().int().positive() })).optional(),
+  // Set when this copy isn't the author's own version any more: the page says so under its title and links the original.
+  // "improved" has fixes and new steps; "rewritten" is mostly new text.
+  changed: z.enum(['improved', 'rewritten']).optional(),
   imported: z.boolean().optional(), // made by scripts/import-guides.mjs, which may rewrite it
   // Set to false on guides that are not a build (reference, tips, process, links): hides the "You built it!" card.
   finish: z.boolean().optional(),

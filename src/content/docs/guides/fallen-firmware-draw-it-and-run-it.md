@@ -16,6 +16,7 @@ difficulty: intermediate
 time: "1 hour"
 build_next: [markdown-files]
 imported: true
+changed: rewritten
 ---
 
 ## Pet Sprites

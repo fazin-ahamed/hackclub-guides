@@ -12,6 +12,7 @@ difficulty: beginner
 time: "1 hour"
 finish: false
 imported: true
+changed: improved
 ---
 
 Extensions allow you to add extra features to Raycast. Let's build your first Raycast extension to check the weather!

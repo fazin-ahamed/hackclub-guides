@@ -14,6 +14,7 @@ imported: true
 slides: "https://www.figma.com/proto/mxwZ1xrkPSWKDvU3VTX9Au/Hackaccino-Slides?page-id=0%3A1&node-id=1-2&scaling=contain&content-scaling=fixed"
 slides_source: "https://www.figma.com/design/mxwZ1xrkPSWKDvU3VTX9Au/Hackaccino-Slides?node-id=1-2"
 slides_pdf: "https://cdn.hackclub.com/01a2b69c-9fb0-7b38-a78f-4fe92683b886/hackaccino_slides.pdf"
+changed: improved
 ---
 
 Hey there 👋

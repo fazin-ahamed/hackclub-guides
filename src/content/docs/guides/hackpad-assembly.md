@@ -14,6 +14,7 @@ order: 12
 difficulty: beginner
 time: 1 hour
 last_checked: 2026-12-19
+changed: rewritten
 ---
 
 Here's a short guide on actually assembling your macropad in real life once you have designed it and your parts have arrived. It goes with [the hackpad design guide](/guides/hackpad/).

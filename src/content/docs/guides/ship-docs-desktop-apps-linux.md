@@ -12,6 +12,7 @@ difficulty: intermediate
 time: "30 minutes"
 finish: false
 imported: true
+changed: improved
 ---
 
 Linux apps are desktop applications that run on various Linux distributions (like Ubuntu, Fedora, or Arch). The goal is that people can download and launch your app without compiling the source code themselves.

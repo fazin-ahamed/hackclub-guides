@@ -12,6 +12,7 @@ difficulty: beginner
 time: "1 hour"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 Chrome Extensions can be made available to the public by publishing them in the Chrome Web Store.

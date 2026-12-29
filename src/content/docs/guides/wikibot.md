@@ -12,6 +12,7 @@ difficulty: beginner
 time: "30 minutes"
 imported: true
 last_checked: "2026-12-27"
+changed: rewritten
 ---
 Let’s build a WhatsApp bot that looks up a topic and texts you back a short summary. Ask it about raccoons 🦝
 

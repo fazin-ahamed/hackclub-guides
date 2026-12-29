@@ -13,6 +13,7 @@ difficulty: advanced
 time: "2 hours"
 finish: false
 imported: true
+changed: improved
 ---
 
 > **Disclaimer:** This guide is meant for people with very little experience. This isn't telling you how exactly to make a bootloader, it is teaching you the concepts associated. If you follow along and have a curious mind, this will not just teach you how to make a bootloader, but extremely important concepts in osdev.

@@ -12,6 +12,7 @@ difficulty: intermediate
 time: "1 hour"
 finish: false
 imported: true
+changed: improved
 ---
 
 Command Line Interfaces (CLIs) are powerful tools that run entirely in the terminal. The goal is that people can download, install and try your CLI as easily as possible without manual compilation.

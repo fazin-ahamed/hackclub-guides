@@ -15,6 +15,7 @@ slides: "https://www.figma.com/proto/0ucrvtjExgBSEJ6WkTvegZ/hacker-card-jam?node
 slides_pdf: "https://cdn.hackclub.com/019d2a9b-c6f1-75e3-8e1b-1f4fbe630250/0hacker_card_jam-min.pdf"
 video: "https://cdn.hackclub.com/019d2a9d-4afc-7eb9-9d6d-a6337d1795e0/Build%20a%20Circuit%20Board%20with%20Maggie.mp4"
 imported: true
+changed: improved
 ---
 
 In this workshop you'll design a business card that lights up and shares a link when someone taps it with a phone. Check out the slides for inspiration!

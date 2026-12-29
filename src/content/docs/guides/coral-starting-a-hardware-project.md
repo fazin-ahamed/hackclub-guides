@@ -6,6 +6,7 @@ authors:
   - name: "Hack Club"
 source: "https://coral.hackclub.com/docs/building/starting-a-hardware-project"
 license: none
+ysws: coral
 topics: ["Hardware"]
 category: "Start here"
 languages: []
@@ -13,6 +14,7 @@ difficulty: beginner
 time: "1 hour"
 finish: false
 imported: true
+changed: improved
 ---
 
 ## 1\. Come up with an idea

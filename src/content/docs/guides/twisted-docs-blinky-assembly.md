@@ -10,6 +10,7 @@ time: "1 hour"
 source: https://github.com/hackclub/twisted-docs/blob/main/content/Hardware/Resources/blinky-assembly.md
 license: none
 ysws: twisted
+changed: improved
 ---
 
 This is for the 9 V Blinky Board kit pictured below with a 555 timer and a 4017 counter. Check that the labels on your board match the pictures and the kit schematic. Leave the battery disconnected until the final test.

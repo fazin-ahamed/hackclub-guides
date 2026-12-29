@@ -11,6 +11,7 @@ languages: ["JavaScript"]
 difficulty: beginner
 time: "30 minutes"
 imported: true
+changed: improved
 ---
 If you've ever used Discord it's very likely you've come across a bot. This workshop will help guide you on how to create your own.
 

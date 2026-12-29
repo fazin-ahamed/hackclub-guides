@@ -14,6 +14,7 @@ time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a2b495-17e4-7746-b782-c47202862429/photo-1605979257913-1704eb7b6246"
 imported: true
 last_checked: "2026-12-19"
+changed: improved
 ---
 
 Have you ever wanted to play a Pokemon game in your terminal? In this workshop, we'll learn about file and exception handling, random sampling, and code organization!

@@ -15,6 +15,7 @@ difficulty: beginner
 time: "20 minutes"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 This guide is based on a tutorial on _[generativeartistry](https://generativeartistry.com/tutorials/triangular-mesh/)_ by [maxwellito](https://maxwellito.com/)

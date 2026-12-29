@@ -16,6 +16,7 @@ difficulty: beginner
 time: "15 minutes"
 build_next: [fallen-firmware-set-up-the-arduino-ide]
 imported: true
+changed: rewritten
 ---
 
 These finishing steps apply to the Seeed XIAO ESP32-C3 Tamagotchi PCB. Do them after [designing the board](/guides/fallen-tamagotchi-design-the-board/). They are optional for the electronics, but they make the board yours.

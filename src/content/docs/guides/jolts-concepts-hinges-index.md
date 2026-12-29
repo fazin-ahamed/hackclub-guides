@@ -7,6 +7,7 @@ difficulty: beginner
 time: "1 hour"
 source: https://github.com/hackclub/jolts/blob/main/content/concepts/hinges/index.mdx
 license: none
+changed: rewritten
 ---
 Let’s make a butt hinge for a little box. I’m using Shapr3D, but you can follow the same steps in other CAD tools.
 

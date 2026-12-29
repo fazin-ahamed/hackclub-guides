@@ -6,6 +6,7 @@ authors:
   - { name: "Hack Club", github: "hackclub" }
 source: "https://easel.hackclub.com/orpheus-finds-easel"
 license: none
+ysws: easel
 topics: ["Software"]
 category: "Build a language or engine"
 order: 1
@@ -15,6 +16,7 @@ time: "30 minutes"
 imported: true
 build_next: [easel-writing-a-lexer]
 last_checked: "2026-12-19"
+changed: improved
 ---
 
 ## What you'll build

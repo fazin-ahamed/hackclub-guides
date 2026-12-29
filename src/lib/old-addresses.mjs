@@ -73,65 +73,64 @@ const REVIEWED = {
   '/?topic=Clubs#guides': `
     /rick_roll_leader`,
   '/?topic=Games#guides': `
-    /find_bigfoot /jam/wizard-orpheus /rock_paper_scissors`,
-  '/?topic=Hardware#guides': `
-    /temperature_monitor`,
+    /jam/wizard-orpheus /save_hack_club_bank`,
   '/?topic=PCB#guides': `
-    /batch/sparkletilt-pcb /batch/sparkletilt-pcb/part-1 /batch/sparkletilt-pcb/part-2 /batch/sparkletilt-pcb/part-3
-    /batch/sparkletilt-pcb/part-4 /jam/components-in-a-cap`,
+    /jam/components-in-a-cap`,
   '/?topic=Software#guides': `
-    /jam/erc-20-token /read_the_internet /shared_clipboard`,
-  '/?topic=Terminal#guides': `
-    /linux_on_a_stick`,
+    /jam/erc-20-token /shared_clipboard`,
   '/?topic=Web#guides': `
     /batch/webOS /batch/webOS/part-1 /batch/webOS/part-2 /batch/webOS/part-3 /batch/webOS/part-4 /batch/webOS/part-5
-    /bitex /color_scheme_generator /contact_form_serverless /dashboard /dawgshop /painting_app /pixel_art_pad /rick_roll
-    /web_scraping`,
+    /rick_roll`,
   '/guides/3d-website/': `
     /jam/web-ar /vr_worlds /vr_worlds/pt-br`,
-  '/guides/ai-docs-getting-started/': `
-    /batch/artificial-intelligence /batch/artificial-intelligence/part-1 /batch/artificial-intelligence/part-2
-    /batch/artificial-intelligence/part-3 /batch/artificial-intelligence/part-4`,
-  '/guides/api-canvas/': `
-    /collaborative_sketch`,
-  '/guides/blink/': `
-    /coffin_dance_arduino /coffin_dance_arduino/pt-br`,
-  '/guides/chrome-extension/': `
+  '/guides/braize-browser-extension/': `
     /popup_chrome_extension`,
+  '/guides/coffin-dance-arduino/': `
+    /coffin_dance_arduino/pt-br`,
+  '/guides/custom-devboard/': `
+    /batch/sparkletilt-pcb /batch/sparkletilt-pcb/part-1 /batch/sparkletilt-pcb/part-2 /batch/sparkletilt-pcb/part-3
+    /batch/sparkletilt-pcb/part-4`,
+  '/guides/dashboard/': `
+    /nextjs_dashboard`,
   '/guides/discord-message-bot/': `
     /pyramid_discord_bot`,
   '/guides/drawing-shapes/': `
     /python_turtle`,
-  '/guides/functional-programming-2/': `
-    /functional_programming_1`,
+  '/guides/flask-login/': `
+    /passwordcracker`,
   '/guides/guide-to-web-dev-02-css-basics/': `
     /scrapbook_css /scrapbook_css/pt-br`,
+  '/guides/guide-to-web-dev-03-javascript-basics/': `
+    /dawgshop /functional_programming_1`,
   '/guides/kaboom-game/': `
     /kaboom`,
   '/guides/macondo-docs-en-usb-hub-index/': `
     /batch/usb-hub /batch/usb-hub/part-1 /batch/usb-hub/part-2`,
-  '/guides/nextjs-starter/': `
-    /nextjs_dashboard`,
   '/guides/pico-8-maze/': `
     /pacman_game`,
   '/guides/pixl-280-react-native/': `
     /dicegamereactnative`,
-  '/guides/python-password-generator/': `
-    /passwordcracker /save_hack_club_bank`,
-  '/guides/python-stock-viewer/': `
-    /python_data_viz /python_data_viz/pt-br`,
-  '/guides/react-calculator/': `
-    /smart_calculator`,
+  '/guides/python-data-viz/': `
+    /python_data_viz/pt-br`,
   '/guides/react-calendar/': `
     /getting_started_with_react`,
-  '/guides/seven-segment-guide/': `
-    /seven_segment_display`,
+  '/guides/react-hooks/': `
+    /color_scheme_generator`,
+  '/guides/robot-emails/': `
+    /contact_form_serverless`,
+  '/guides/set-up-bash-on-windows-with-wsl/': `
+    /linux_on_a_stick`,
   '/guides/sound-galaxy/': `
     /muse /muse/es-xl`,
   '/guides/sprig-first-game/': `
     /batch/sprig /batch/sprig/part-1 /batch/sprig/part-2 /batch/sprig/part-3 /batch/sprig/part-4`,
-  '/guides/weather-app/': `
-    /weather_grapher`,
+  '/guides/teachable-machine/': `
+    /batch/artificial-intelligence /batch/artificial-intelligence/part-1 /batch/artificial-intelligence/part-2
+    /batch/artificial-intelligence/part-3 /batch/artificial-intelligence/part-4`,
+  '/guides/tic-tac-toe/': `
+    /rock_paper_scissors`,
+  '/guides/web-scraping/': `
+    /read_the_internet`,
 };
 
 /** The id each "## Part 2: ..." heading of a guide gets on its page (src/lib/markdown.ts makes them the same way). */

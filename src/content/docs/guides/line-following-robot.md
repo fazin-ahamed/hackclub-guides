@@ -15,6 +15,7 @@ time: "4-6 hours"
 last_checked: "2026-12-19"
 thumbnail: "https://cdn.hackclub.com/01a28fec-5e1f-7f9e-a377-d5a66fa21868/4youtube_thumbnail.png"
 imported: true
+changed: rewritten
 ---
 
 How does a robot know when to turn? We'll put eight light sensors under a two-wheel chassis and use their readings to steer along a strip of black tape. You'll need some experience uploading Arduino sketches and wiring a motor driver.

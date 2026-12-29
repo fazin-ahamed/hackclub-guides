@@ -15,6 +15,7 @@ difficulty: beginner
 time: "45 minutes"
 imported: true
 last_checked: "2026-12-19"
+changed: improved
 ---
 
 Prophet Orpheus, our mascot, is here to guide you through making your own personal website.

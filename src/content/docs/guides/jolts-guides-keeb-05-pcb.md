@@ -8,6 +8,7 @@ difficulty: advanced
 time: "3 hours"
 source: https://github.com/hackclub/jolts/blob/main/content/guides/keeb/05-pcb.mdx
 license: none
+changed: improved
 ---
 
 This series uses a Raspberry Pi Pico (RP2040) as its controller.

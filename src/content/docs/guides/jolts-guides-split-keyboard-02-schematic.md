@@ -173,3 +173,5 @@ Here is how mine looks:
 
 ![Author's schematic](https://cdn.hackclub.com/01a2b495-0c66-7a29-ad09-de1e9f7121e3/ee8f02e3d22dab1d87f76df884054d016a0411cf_image.webp)
 :::
+
+Next: [Footprints](/guides/jolts-guides-split-keyboard-03-footprints/)

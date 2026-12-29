@@ -11,6 +11,7 @@ languages: [Python]
 difficulty: advanced
 time: "6-10 hours"
 imported: true
+changed: improved
 ---
 
 ## Start Caught Slacking

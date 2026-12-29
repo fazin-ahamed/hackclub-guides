@@ -14,6 +14,7 @@ time: "2-3 hours"
 last_checked: "2026-12-19"
 license: MIT
 source: "https://github.com/purestellenium/phantom"
+changed: improved
 ---
 
 In this guide, we'll make a little top-down game called the Legend of Heidi! Reach the flag before a slime catches you. We'll draw our own sprites, so all you need is GameMaker.

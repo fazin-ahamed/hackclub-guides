@@ -12,6 +12,7 @@ difficulty: beginner
 time: "1 hour"
 finish: false
 imported: true
+changed: improved
 ---
 
 Set up a JavaScript package, publish it to npm and update it later. Write a README that shows how to use it before you publish.

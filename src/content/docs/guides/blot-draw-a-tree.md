@@ -15,6 +15,7 @@ difficulty: beginner
 time: "30 minutes"
 finish: false
 imported: true
+changed: improved
 ---
 
 Open a blank [Blot editor](https://blot.hackclub.com/editor). Run each example as you go. There’s a complete tree at the end.

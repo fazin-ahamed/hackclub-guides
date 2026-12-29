@@ -14,6 +14,7 @@ difficulty: beginner
 time: "1-2 hours"
 imported: true
 last_checked: 2026-12-19
+changed: improved
 ---
 
 Does programming and/or Rust intrigue you, yet you have no idea how to get started? Do you want to treat the nostalgia for a period that you most likely didn't get to live in?

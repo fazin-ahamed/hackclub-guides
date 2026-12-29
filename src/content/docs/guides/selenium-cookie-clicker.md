@@ -11,6 +11,7 @@ difficulty: beginner
 time: "30-60 minutes"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 Hello! I’m Aditya. We’ll use [Selenium](https://www.selenium.dev/) to open Chrome, click the big cookie, and spend those cookies on buildings. Watch for a little cursor that starts earning cookies on its own.

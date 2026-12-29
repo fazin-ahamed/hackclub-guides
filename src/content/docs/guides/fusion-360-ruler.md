@@ -11,6 +11,7 @@ difficulty: beginner
 time: "2 hours"
 finish: false
 imported: true
+changed: improved
 ---
 
 Hello, I’m William! We’ll start with a 150 mm ruler in Autodesk Fusion, cut one mark and let Fusion copy it along the edge. After that, it’s yours to customise :3

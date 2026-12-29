@@ -11,7 +11,7 @@ One guide and one kind of change per pull request. A typo fix and a rewrite of s
 
 Title it `Update <guide file name>: <what you changed>`, like `Update blink: use the new Arduino IDE screenshots`. For the body, use the [update template](https://github.com/fazin-ahamed/hackclub-guides/blob/main/.github/PULL_REQUEST_TEMPLATE/update-guide.md). It asks which guide, what changed, why, and how you checked.
 
-In the front matter, add yourself to `credits` with what you did. Set `last_checked` to today only if you followed the entire guide and got the promised result. Leave `authors` and `source` alone. They credit the people who wrote the guide first.
+In the front matter, add yourself to `credits` with what you did. Set `last_checked` to today only if you followed the entire guide and got the promised result. If you fixed or added steps in someone else's guide, set `changed: improved`, or `changed: rewritten` when most of the text is new. Leave `authors` and `source` alone. They credit the people who wrote the guide first.
 
 ## Quick fix in your browser
 

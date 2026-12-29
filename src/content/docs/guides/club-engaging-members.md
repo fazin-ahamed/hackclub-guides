@@ -12,6 +12,7 @@ time: "5 minutes"
 finish: false
 imported: true
 license: "CC BY-SA 4.0"
+changed: rewritten
 ---
 
 A quick game can help people get comfortable talking before you ask them to share unfinished code. Pick one activity and set a five-minute timer. Explain the rules, show one turn and give everyone the option to pass. If your club is big, split into groups of four to six so everyone gets a turn.

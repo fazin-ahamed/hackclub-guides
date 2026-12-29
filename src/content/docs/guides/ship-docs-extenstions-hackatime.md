@@ -7,6 +7,7 @@ difficulty: advanced
 time: "3-5 hours"
 source: https://github.com/hackclub/ship/blob/main/content/docs/extenstions/hackatime.mdx
 license: none
+changed: improved
 ---
 
 [Hackatime](https://hackatime.hackclub.com/) is a free, open-source, WakaTime-compatible coding time tracker built by the Hack Club community. It tracks how long you spend coding, which languages you use, and what projects you work on - all displayed on a clean dashboard. In this guide you will learn how to build an editor extension that sends time-tracking data ("heartbeats") to the Hackatime API.

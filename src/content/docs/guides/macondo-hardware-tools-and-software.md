@@ -6,6 +6,7 @@ authors:
   - name: "Hack Club"
 source: "https://github.com/hackclub/macondo/blob/main/content/docs/en/hardware-setup.md"
 license: none
+ysws: macondo
 topics: ["Tools", "Hardware"]
 category: "Hardware"
 languages: []
@@ -13,6 +14,7 @@ difficulty: beginner
 time: "15 minutes"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 Designing a case? You'll need **CAD** software. Laying out a custom circuit board? You'll need a **PCB editor**. If you’re doing both, let’s make sure the two tools agree about the size of your board.

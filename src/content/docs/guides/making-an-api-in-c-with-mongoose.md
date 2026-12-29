@@ -16,6 +16,7 @@ difficulty: beginner
 time: "1 hour"
 last_checked: "2026-12-19"
 imported: true
+changed: improved
 ---
 
 This guide is aimed towards people who want to build their **own API in C**!

@@ -12,6 +12,7 @@ difficulty: beginner
 time: "15 minutes"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 Here are the resources I use when designing a macropad. Let's put them to work by checking a tiny four-key layout before ordering a PCB.

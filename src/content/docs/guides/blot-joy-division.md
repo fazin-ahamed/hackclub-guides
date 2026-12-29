@@ -15,6 +15,7 @@ difficulty: intermediate
 time: "30 minutes"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 Here's the cover to Joy Division's first album. The image is based on [real data](https://www.scientificamerican.com/blog/sa-visual/pop-culture-pulsar-origin-story-of-joy-division-s-unknown-pleasures-album-cover-video/), but we'll try to make a simpler version.

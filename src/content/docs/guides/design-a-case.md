@@ -10,6 +10,7 @@ category: "Cases and enclosures"
 difficulty: intermediate
 time: "2 hours"
 source: "https://fabricate.hackclub.com/docs/guides-case"
+changed: improved
 ---
 
 ### Planning

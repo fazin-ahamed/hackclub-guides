@@ -14,6 +14,7 @@ time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a294f2-945d-78a1-8bfb-ebffd539599b/192053140-3bf9cc19-0aa4-4cdb-9845-e4fdf04f2286.jpg"
 imported: true
 finish: false
+changed: rewritten
 ---
 
 <img width="500" alt="A room full of people with laptops watching a presentation" src="https://cdn.hackclub.com/01a294f2-945d-78a1-8bfb-ebffd539599b/192053140-3bf9cc19-0aa4-4cdb-9845-e4fdf04f2286.jpg">

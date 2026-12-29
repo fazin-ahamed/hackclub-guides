@@ -14,6 +14,7 @@ time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28fef-7ad2-70ab-b8b1-c03e559d3418/068747470733a2f2f636c6f75642d6f763636733978726c2e76657263656c2e6170702f30616e73695f73616d706c655f70726f6772616d5f6f75747075742e706e67.png"
 imported: true
 last_checked: "2026-12-19"
+changed: improved
 ---
 
 :::note[Setup]

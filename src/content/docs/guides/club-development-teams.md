@@ -12,6 +12,7 @@ time: "8 minutes"
 finish: false
 imported: true
 license: "CC BY-SA 4.0"
+changed: improved
 ---
 
 _Meetings can be tough to run, so here’s what Jack chose to do with his meetings outside of the typical workshop structure!_

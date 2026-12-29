@@ -12,6 +12,7 @@ time: "15 minutes"
 finish: false
 imported: true
 license: "CC BY-SA 4.0"
+changed: rewritten
 ---
 
 Building a Discord or Slack bot? PM2 can keep it running after you close the terminal, restart it if it crashes and restore it when your Linux server boots.

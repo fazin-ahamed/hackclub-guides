@@ -14,6 +14,7 @@ difficulty: beginner
 time: "10 minutes"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 This example powers a small 5 V circuit from a USB-C receptacle. It assumes USB is your only power source. If you have a battery or another supply, you'll need a power circuit that prevents current from flowing back into the USB port.

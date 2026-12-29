@@ -16,6 +16,7 @@ difficulty: intermediate
 time: "30 minutes"
 build_next: [fallen-firmware-set-up-the-pet]
 imported: true
+changed: rewritten
 ---
 
 After [setting up the Arduino IDE](/guides/fallen-firmware-set-up-the-arduino-ide/), open your `.kicad_sch` and confirm each component's connections to the MCU. Your pin mappings in firmware must match the schematic.

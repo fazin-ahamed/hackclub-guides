@@ -14,6 +14,7 @@ difficulty: intermediate
 time: "1 hour"
 finish: false
 imported: true
+changed: improved
 ---
 
 Start with the [ROS 2 workspace](/guides/ros2-workspace-setup/) and your Python package. The examples use ROS 2 Jazzy on Ubuntu and the package name `cool_rover`. Your package is ready when it builds, ROS can discover its executables and assets from `install/`, the safety behavior is documented, and the remaining hardware choices are visible.

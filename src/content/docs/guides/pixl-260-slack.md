@@ -10,6 +10,7 @@ ysws: pixl
 credits:
   - { name: "Pixl", for: "original guide and MIT copyright holder (2026)", url: "https://github.com/hackclub/pixl" }
 last_checked: "2026-12-19"
+changed: rewritten
 ---
 
 Hack Club runs on Slack, so a bot or integration is one of the more useful things you can build here. You'll actually use it.

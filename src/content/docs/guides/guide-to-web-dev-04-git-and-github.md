@@ -9,6 +9,7 @@ difficulty: beginner
 time: "45 minutes"
 source: https://github.com/hackclub/guide-to-web-dev/blob/main/guide/04-git-and-github.md
 license: none
+changed: rewritten
 ---
 
 Git tracks changes to your code over time. GitHub hosts your Git projects online so others (and future you) can see and collaborate on them.

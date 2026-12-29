@@ -12,6 +12,7 @@ difficulty: intermediate
 time: "1 hour"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 We'll build a small command line tool you can install with pip. Pick **one** of the two setups. The source files and the publishing steps are the same either way.

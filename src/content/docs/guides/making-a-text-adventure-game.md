@@ -14,6 +14,7 @@ difficulty: beginner
 time: "2 hours"
 last_checked: "2026-12-19"
 imported: true
+changed: improved
 ---
 
 This guide is self-contained. It has two parts: first, the Python basics you need, then a text adventure game built one room at a time. You don't need any other guide or channel to follow along.

@@ -13,6 +13,7 @@ difficulty: beginner
 time: "1 hour"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 Want to see your own code run inside Minecraft? We're going to add a `/hello` command that replies in chat. A little Java helps. If methods and imports are new to you, here's a [quick overview by example](https://learnxinyminutes.com/java/).

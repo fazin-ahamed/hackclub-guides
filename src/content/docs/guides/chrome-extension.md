@@ -12,6 +12,7 @@ difficulty: beginner
 time: "45 minutes"
 imported: true
 last_checked: "2026-12-18"
+changed: rewritten
 ---
 
 We'll build a little notepad in a Chrome popup. Type a note, close the popup and open it again to get your text back.

@@ -12,6 +12,7 @@ difficulty: intermediate
 time: "5 hours"
 finish: false
 imported: true
+changed: improved
 ---
 
 For this guide we're going to make a **USB LED Dongle**: when plugged into a device, it will light up in different patterns!
@@ -330,7 +331,7 @@ The board arrives empty, so also order the parts from an electronics supplier, w
 
 ### Solder the parts
 
-You'll need a fine-tipped soldering iron, thin solder, flux and tweezers. If surface-mount soldering is new to you, read the technique in this [hand-soldering guide](/guides/jolts-guides-devboard-10-hand-soldering/) first. There's nothing to solder on the USB plug: it's part of the board.
+You'll need a fine-tipped soldering iron, thin solder, flux and tweezers. If surface-mount soldering is new to you, watch a video on hand-soldering small parts first. There's nothing to solder on the USB plug: it's part of the board.
 
 1. **CH552G first.** Line up the dot that marks pin 1 with pin 1 on the footprint. Solder one corner pin, check the chip is straight, then solder the rest. If two pins get joined by solder, add flux and drag the iron away from the chip.
 2. **Capacitors and resistors.** Put solder on one pad, hold the part in place with tweezers while you melt it, then solder the other end.

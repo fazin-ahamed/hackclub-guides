@@ -12,6 +12,7 @@ difficulty: beginner
 time: "1-2 hours"
 finish: false
 imported: true
+changed: improved
 ---
 
 Telegram bots are automated accounts on Telegram that can respond to messages, handle commands, send media, run inline queries, and interact with users through buttons and menus. 

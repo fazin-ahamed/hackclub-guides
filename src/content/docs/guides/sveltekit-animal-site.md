@@ -11,6 +11,7 @@ difficulty: intermediate
 time: "2 hours"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 You will build a small website about an animal you like, with a picture, a panel of facts you can click through and a second page, and put it online. You should know the basics of HTML, CSS and JavaScript.

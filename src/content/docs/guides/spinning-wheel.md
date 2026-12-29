@@ -13,6 +13,7 @@ difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28ff1-5013-772f-8ce9-b8cf363b3fec/0image.png"
 imported: true
+changed: improved
 ---
 
 In this workshop, you're going to make a colorful spinning wheel with your own custom content!

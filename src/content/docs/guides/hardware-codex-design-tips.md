@@ -14,6 +14,7 @@ difficulty: beginner
 time: "30 minutes"
 imported: true
 finish: false
+changed: rewritten
 ---
 
 Ever designed a perfectly fitting case on your computer, only to find you can't plug the cable in? Grab your KiCad board, a ruler and the parts you have on hand. Let’s catch those surprises before you order anything.

@@ -14,6 +14,7 @@ difficulty: beginner
 time: "20 minutes"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 First time ordering from JLCPCB, or PCBs in general? Or do you just need a refresher on ordering PCBs? Either way, you're in the right place!

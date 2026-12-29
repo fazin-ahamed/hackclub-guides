@@ -13,6 +13,7 @@ difficulty: beginner
 time: "1 hour"
 imported: true
 last_checked: 2026-12-19
+changed: improved
 ---
 
 In this workshop, we will be creating your first npm package and then we will be publishing it. This workshop will be a quick read and will be fun to do 🤠 So let’s get started!

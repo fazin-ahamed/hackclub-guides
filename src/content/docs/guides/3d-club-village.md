@@ -15,6 +15,7 @@ imported: true
 slides: "https://www.figma.com/proto/DYnMTevG5DWxHDcVstUzIE/Jam-Presentation---3D-Club-Village?node-id=1-2&scaling=contain&page-id=0%3A1"
 slides_source: "https://www.figma.com/file/DYnMTevG5DWxHDcVstUzIE/Jam-Presentation---3D-Club-Village?node-id=0%3A1"
 slides_pdf: "https://cdn.hackclub.com/01a2b69c-9814-75db-adbe-c0ba9afba6b6/jam_presentation_-_3d_club_village__1.pdf"
+changed: improved
 ---
 
 Imagine a world where you have the power to shape the landscape and design your dream buildings. **Today, we'll dive into the fundamentals of 3D modeling by building our own sky islands and collaborate by merging them into a community sky village.**

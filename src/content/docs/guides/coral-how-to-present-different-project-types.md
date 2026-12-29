@@ -14,6 +14,7 @@ difficulty: beginner
 time: "30 minutes"
 finish: false
 imported: true
+changed: improved
 ---
 
 Pick the section that matches your project. Draft three lines at the top of your README explaining what you made, what to try first and what should happen.

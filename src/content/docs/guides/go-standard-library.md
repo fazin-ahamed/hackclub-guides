@@ -15,6 +15,7 @@ difficulty: beginner
 time: "30 minutes"
 imported: true
 last_checked: 2026-12-19
+changed: improved
 ---
 
 Alright, let's build an API with Go with just the standard library! To start, go install `go` from [the site](https://go.dev/dl/) and check that it's working with `go version`. You should see something like the following:

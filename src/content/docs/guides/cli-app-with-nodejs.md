@@ -13,6 +13,7 @@ difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fe8-9e56-757e-8e25-86ffdbd40902/0image.png"
 imported: true
+changed: improved
 ---
 
 Ever wondered how commands in terminal (like `cd` or `ls` ) are written?
