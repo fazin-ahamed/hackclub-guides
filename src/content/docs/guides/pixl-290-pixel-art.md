@@ -46,7 +46,7 @@ Open [Piskel](https://www.piskelapp.com/), choose **Create Sprite**, and set the
 
 Pick the pen and a dark colour, like `#331C36`. A dark purple looks softer than pure black. Copy this shape, square by square:
 
-![The dark outline of a heart on a grid of 16 by 16 squares](./pixl-290-pixel-art/heart-1-outline.png)
+![The dark outline of a heart on a grid of 16 by 16 squares](https://cdn.hackclub.com/01a2c693-3750-743f-98f4-e4f0bd4617e4/heart-1-outline.png)
 
 Tip: draw only the left half, and turn on the **vertical mirror pen**. It draws the right half for you.
 
@@ -54,7 +54,7 @@ Tip: draw only the left half, and turn on the **vertical mirror pen**. It draws 
 
 Use the paint bucket and a red, like `#E43B44`:
 
-![The same heart, filled with red](./pixl-290-pixel-art/heart-2-colour.png)
+![The same heart, filled with red](https://cdn.hackclub.com/01a2c693-37db-7faf-b00f-2f8578c53f07/heart-2-colour.png)
 
 It already reads as a heart, and you've used two colours.
 
@@ -62,13 +62,13 @@ It already reads as a heart, and you've used two colours.
 
 Our light comes from the top left, so the shadow goes on the right and at the bottom. Turn the mirror off, take a darker red, like `#9E2835`, and draw along the inside of the outline:
 
-![The heart with a darker red along its right edge and at the bottom](./pixl-290-pixel-art/heart-3-shadow.png)
+![The heart with a darker red along its right edge and at the bottom](https://cdn.hackclub.com/01a2c693-3850-713a-9dd1-402bae3493ef/heart-3-shadow.png)
 
 ### 4. Add the light
 
 Now three pixels of a very light pink, like `#FFD6D0`, where the light hits the heart first:
 
-![The finished heart with three light pixels at the top left](./pixl-290-pixel-art/heart-4-light.png)
+![The finished heart with three light pixels at the top left](https://cdn.hackclub.com/01a2c693-394e-7ea7-8052-fe7f680b6c95/heart-4-light.png)
 
 That's a finished sprite with only four colours. Zoom out until it's as small as it will be in your game. Can you still tell what it is? If not, change the outline first, because the shape matters more than the shading.
 

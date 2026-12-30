@@ -16,7 +16,7 @@ changed: improved
 
 You need no chip and no parts for this guide, because everything runs in your browser. You write Verilog, the language that describes chips, and see the picture that your chip would send to a screen.
 
-![The editor with the Verilog code on the left and coloured stripes under VGA Output on the right](./verilog-vga-stripes/editor.png)
+![The editor with the Verilog code on the left and coloured stripes under VGA Output on the right](https://cdn.hackclub.com/01a2c693-39df-7953-a91a-fda0087c0a62/editor.png)
 
 Follow along in the [Bitstream editor](https://editor.bitstream.hackclub.com/), a browser editor that simulates VGA output. It already has the `hvsync_generator` module used below, in its own tab.
 
@@ -427,7 +427,7 @@ endmodule
 
 When the last line is in, the stripes appear on the right and move sideways. If they don't, compare your code with the finished file below.
 
-![Red, green, blue and white vertical stripes with thin dark lines across them](./verilog-vga-stripes/stripes.png)
+![Red, green, blue and white vertical stripes with thin dark lines across them](https://cdn.hackclub.com/01a2c693-3a80-77c8-be74-4f2689181b3a/stripes.png)
 
 Now change something and see what happens:
 
