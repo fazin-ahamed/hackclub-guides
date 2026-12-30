@@ -14,13 +14,12 @@ difficulty: beginner
 time: "30 minutes"
 finish: false
 imported: true
+changed: improved
 ---
 
-## What Makes a Good Project?
+A good project is something you **genuinely want to build**, executed well enough that you'd proudly show it off anywhere.
 
-A good project is something you **genuinely wanted to build**, executed well enough that you would proudly show it off anywhere. That is what makes a good project.
-
-By the time you ship, your project should feel intentional, functional, and uniquely yours.
+## Start with a reason
 
 The strongest hardware projects start with genuine curiosity or a concrete frustration:
 
@@ -30,9 +29,7 @@ The strongest hardware projects start with genuine curiosity or a concrete frust
 
 *"I saw an inverted pendulum on YouTube and wanted to tune my own PID control loop."*
 
-If someone searches your name two years from now and finds your build log, repository, and demo video, you should be proud of it.
-
-The best builds come from wanting the physical mechanism to exist in the real world.
+## Compare your idea
 
 | Quality | What stands out | What falls short |
 | --- | --- | --- |
@@ -41,7 +38,9 @@ The best builds come from wanting the physical mechanism to exist in the real wo
 | **Identity** | Distinct name, documented purpose, real demo | Vague concepts ("smart car", "IoT motor") |
 | **Scope** | Small, dialed-in mechanism with polish | Massive sci-fi concept that barely turns on |
 
-Broad ideas lead to half-baked projects. Specific constraints make engineering fun:
+## Make it specific
+
+Specific constraints make engineering fun. Here are two ways to narrow down an idea.
 
 **Vague:** *"A smart motorized lock."*
 
@@ -51,12 +50,14 @@ Broad ideas lead to half-baked projects. Specific constraints make engineering f
 
 **Specific:** *"A dual-motor differential drive rover using a custom laser-cut chassis to map my hallway."*
 
-Hardware doesn't need to look factory-molded, but it must look **intentional**:
+## Plan the build
 
-**Route your wiring:** Secure wire runs with zip ties, heat shrink, or 3D-printed clips. Loose jumper wires rattling next to rotating pinions cause short circuits and just don't look good.
+- **Route your wiring.** Keep loose wires out of moving gears. Plan where you'll put clips, ties or heat shrink.
+- **Think about mounting.** Sketch how you'll attach a motor and what will stop it twisting when it runs.
+- **Credit the parts you reuse.** You don't need to invent brushless motors or write PID algorithms from scratch. Link to any reference designs and libraries in your README and explain **what you engineered yourself**.
 
-**Rigid mounting:** Design brackets or print mounts. Motors exert real torque—double-sided tape and hot glue won't hold under stall loads. Your Project should last.
+## Write your first test
 
-You do not need to invent brushless motors or write PID algorithms from scratch. However:
+Finish this sentence before you order parts. *“I'm building ___ because ___. I'll know it works when ___.”*
 
-Downloading someone else's complete CAD assembly and 3D printing it is **not** a good project. If you rely heavily on reference designs or libraries, give explicit credit in your README and clearly explain **what parts you engineered yourself**.
+For the rover, my first test would be to drive the length of the hallway, turn around and get back to the start without a wire catching in a wheel. Mapping can come next. What's the smallest thing you can build to try your test?

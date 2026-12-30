@@ -1,6 +1,6 @@
 ---
 title: "Event-Based Keyboard Teleop"
-description: "Reuse a Tk keyboard teleop node that publishes while keys are held and stops on release."
+description: "Build a Tk keyboard controller that publishes ROS 2 Twist messages while keys are held and stops on release."
 type: guide
 authors:
   - name: "Hack Club"
@@ -15,21 +15,12 @@ difficulty: intermediate
 time: "1 hour"
 finish: false
 imported: true
+changed: rewritten
 ---
 
-Standard `teleop_twist_keyboard` is the required first teleop tool for this guide. Use this extra only if you want a small GUI window that publishes movement while a key is physically held and sends stop commands when it is released.
+Try [standard keyboard teleop](/guides/waypoint-add-teleop-and-autonomy/#use-standard-teleop-first) first if you already have a robot. Here we’ll write a small GUI that can tell when you let go of a key. You can build and test the whole thing without a robot.
 
-This is optional reused utility code.
-
-## What You Will Reuse
-
-The OrphBot package includes a Tk teleop node at:
-
-```text
-orphbot/orphbot/keyboard_teleop.py
-```
-
-That file publishes `geometry_msgs/msg/Twist` on `cmd_vel`, uses W/S/A/D for movement, Space or X for stop, plus/minus for speed changes, and Q to quit. The repository is MIT licensed, so include the license notice or attribution required by that license if you reuse the file.
+Use a desktop with a [ROS 2 Jazzy Python workspace](/guides/ros2-workspace-setup/). The examples use `~/cool_rover_ws` and a package named `cool_rover`. Substitute your names throughout.
 
 ## Install Tk
 
@@ -42,43 +33,97 @@ sudo apt install -y python3-tk
 
 On WSL, this also needs a working GUI display such as WSLg.
 
-## Copy Only the Teleop File
+## Keep track of the keys
 
-Use a separate example folder so your robot package stays yours.
+Create `src/cool_rover/cool_rover/keyboard_teleop.py` inside your workspace. Start with a function that turns a set of held keys into a [Twist](/guides/waypoint-ros2-message-types/) message.
 
-```bash
-WORKSPACE_NAME="cool_rover_ws"
-PACKAGE_NAME="cool_rover"
+```python
+import tkinter as tk
 
-cd ~
-git clone https://github.com/SharKingStudios/orphbot-package.git orphbot-example
-cp \
-  ~/orphbot-example/orphbot/orphbot/keyboard_teleop.py \
-  ~/"$WORKSPACE_NAME"/src/"$PACKAGE_NAME"/"$PACKAGE_NAME"/keyboard_teleop.py
+import rclpy
+from geometry_msgs.msg import Twist
+
+
+def command(keys):
+    msg = Twist()
+    msg.linear.x = 0.10 * (('w' in keys) - ('s' in keys))
+    msg.angular.z = 0.30 * (('a' in keys) - ('d' in keys))
+    return msg
 ```
 
-This guide is only about reusing one desktop teleop utility.
+Python treats `True` as 1 and `False` as 0 in subtraction. Hold W and A together and you get both forward motion and a left turn. Let go of W and only the turn remains. Opposite keys cancel, and an empty set gives a stop command. The numbers here are example speeds in meters and radians per second for testing.
 
-## Review Before Running
+## Listen for presses and releases
 
-Open your copied `keyboard_teleop.py` and check:
+Add this below `command`. The publisher uses a separate preview topic so you can inspect the messages before connecting anything to motors.
 
-- the node name is `keyboard_teleop`
-- it creates a publisher for `cmd_vel`
-- `W`, `S`, `A`, and `D` set `linear.x` and `angular.z`
-- the stop function publishes zero motion
-- the window title can be changed if you want it to show your robot name
+```python
+def main(args=None):
+    rclpy.init(args=args)
+    node = rclpy.create_node('keyboard_teleop')
+    publisher = node.create_publisher(Twist, 'teleop_preview', 1)
+    window = tk.Tk()
+    window.title('Rover controls')
+    tk.Label(window, text='W/S: drive   A/D: turn   Q: stop and quit',
+             padx=20, pady=20).pack()
+    held = set()
+
+    def publish():
+        if rclpy.ok():
+            publisher.publish(command(held))
+
+    def stop(event=None):
+        held.clear()
+        publish()
+
+    def press(event):
+        key = event.keysym.lower()
+        if key == 'q':
+            window.destroy()
+        elif key in {'w', 'a', 's', 'd'} and key not in held:
+            held.add(key)
+            publish()
+
+    def release(event):
+        key = event.keysym.lower()
+        if key in held:
+            held.discard(key)
+            publish()
+
+    def tick():
+        if not rclpy.ok():
+            window.destroy()
+            return
+        rclpy.spin_once(node, timeout_sec=0.0)
+        publish()
+        window.after(100, tick)
+
+    window.bind('<KeyPress>', press)
+    window.bind('<KeyRelease>', release)
+    window.bind('<FocusOut>', stop)
+    window.after(100, tick)
+    try:
+        window.mainloop()
+    finally:
+        stop()
+        node.destroy_node()
+        rclpy.try_shutdown()
+
+
+if __name__ == '__main__':
+    main()
+```
+
+A set stores each key once, so repeated press events don’t build up speed. Each release updates the command immediately. Losing focus clears the whole set in case a release goes to another window.
+
+`window.after` schedules another update in about 100 ms. That keeps fresh commands flowing even if the operating system never repeats a key. The zero timeout lets ROS process work without holding up Tk. The final stop is best effort. A dropped connection or a crashed process can prevent it from arriving, so a motor controller still needs its own watchdog.
 
 ## Add the Executable
 
-Add a `console_scripts` entry in your `setup.py`.
+Make sure `package.xml` lists `rclpy` and `geometry_msgs` as dependencies. Add this line to the existing `console_scripts` list in `setup.py`, keeping your other executables.
 
 ```python
-entry_points={
-    'console_scripts': [
-        'event_teleop = cool_rover.keyboard_teleop:main',
-    ],
-},
+'event_teleop = cool_rover.keyboard_teleop:main',
 ```
 
 Build and source the workspace:
@@ -96,22 +141,31 @@ ros2 pkg executables "$PACKAGE_NAME"
 
 Expected result: the executable list includes `cool_rover event_teleop` if you used the example names.
 
-## Run It
+## Test without motors
 
-Use this after your robot-side motor node and watchdog are working.
-
-```bash
-PACKAGE_NAME="cool_rover"
-ros2 run "$PACKAGE_NAME" event_teleop
-```
-
-Focus the small window. Hold `W`, `S`, `A`, or `D` to publish movement. Release keys to stop that direction. Press Space or X for an immediate stop burst. Press Q to quit.
-
-Before driving on the floor, inspect the command stream:
+With the robot disconnected, run the controller in the terminal you just used.
 
 ```bash
-ros2 topic info /cmd_vel --verbose
-ros2 topic echo /cmd_vel
+ros2 run cool_rover event_teleop
 ```
 
-Only one command publisher should be active during normal driving unless you wrote a command arbiter or mux. Keep the robot-side watchdog enabled even when this teleop works perfectly.
+Open a second terminal and watch the preview.
+
+```bash
+source /opt/ros/jazzy/setup.bash
+ros2 topic echo /teleop_preview
+```
+
+Focus the Tk window. Hold W and A. Look for `linear.x` near `0.10` and `angular.z` near `0.30`. Release W and check that only `linear.x` drops to zero. Switch to another window while holding A. Both values should drop to zero and stay there. Return to the controls and press Q to quit. If your desktop generates alternating press and release events during key repeat, you may see extra zeros. Resolve that before driving.
+
+## Connect a robot only after testing
+
+Follow the [robot bringup checks](/guides/waypoint-ros2-robot-bringup/) first. Verify that the motor node stops on stale commands, choose speeds suitable for your machine and secure the robot on a stand with the wheels clear. Stop other teleop and autonomy publishers. Keep a physical way to cut motor power within reach.
+
+When the motor node expects `Twist` on `/cmd_vel`, you can remap the preview topic for a supervised stand test.
+
+```bash
+ros2 run cool_rover event_teleop --ros-args -r teleop_preview:=/cmd_vel
+```
+
+Check `ros2 topic info /cmd_vel --verbose` for just one publisher. Verify that releasing the keys, changing focus and quitting all stop the wheels. Keep the watchdog enabled.

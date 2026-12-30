@@ -66,6 +66,69 @@ const RETIRED = {
   wishlist: 'workshop-wishlist',
 };
 
+// Old addresses of guides taken off the site in the quality review (src/lib/redirects.mjs), by where each goes now.
+const REVIEWED = {
+  '/?topic=AI#guides': `
+    /jam/web-ai-comic`,
+  '/?topic=Clubs#guides': `
+    /rick_roll_leader`,
+  '/?topic=Games#guides': `
+    /jam/wizard-orpheus /save_hack_club_bank`,
+  '/?topic=PCB#guides': `
+    /jam/components-in-a-cap`,
+  '/?topic=Software#guides': `
+    /jam/erc-20-token /shared_clipboard`,
+  '/?topic=Web#guides': `
+    /batch/webOS /batch/webOS/part-1 /batch/webOS/part-2 /batch/webOS/part-3 /batch/webOS/part-4 /batch/webOS/part-5
+    /rick_roll`,
+  '/guides/3d-website/': `
+    /jam/web-ar /vr_worlds /vr_worlds/pt-br`,
+  '/guides/braize-browser-extension/': `
+    /popup_chrome_extension`,
+  '/guides/custom-devboard/': `
+    /batch/sparkletilt-pcb /batch/sparkletilt-pcb/part-1 /batch/sparkletilt-pcb/part-2 /batch/sparkletilt-pcb/part-3
+    /batch/sparkletilt-pcb/part-4`,
+  '/guides/dashboard/': `
+    /nextjs_dashboard`,
+  '/guides/discord-message-bot/': `
+    /pyramid_discord_bot`,
+  '/guides/drawing-shapes/': `
+    /python_turtle`,
+  '/guides/flask-login/': `
+    /passwordcracker`,
+  '/guides/guide-to-web-dev-02-css-basics/': `
+    /scrapbook_css /scrapbook_css/pt-br`,
+  '/guides/guide-to-web-dev-03-javascript-basics/': `
+    /dawgshop /functional_programming_1`,
+  '/guides/kaboom-game/': `
+    /kaboom`,
+  '/guides/macondo-docs-en-usb-hub-index/': `
+    /batch/usb-hub /batch/usb-hub/part-1 /batch/usb-hub/part-2`,
+  '/guides/pico-8-maze/': `
+    /pacman_game`,
+  '/guides/pixl-280-react-native/': `
+    /dicegamereactnative`,
+  '/guides/react-calendar/': `
+    /getting_started_with_react`,
+  '/guides/react-hooks/': `
+    /color_scheme_generator`,
+  '/guides/robot-emails/': `
+    /contact_form_serverless`,
+  '/guides/set-up-bash-on-windows-with-wsl/': `
+    /linux_on_a_stick`,
+  '/guides/sound-galaxy/': `
+    /muse /muse/es-xl`,
+  '/guides/sprig-first-game/': `
+    /batch/sprig /batch/sprig/part-1 /batch/sprig/part-2 /batch/sprig/part-3 /batch/sprig/part-4`,
+  '/guides/teachable-machine/': `
+    /batch/artificial-intelligence /batch/artificial-intelligence/part-1 /batch/artificial-intelligence/part-2
+    /batch/artificial-intelligence/part-3 /batch/artificial-intelligence/part-4`,
+  '/guides/tic-tac-toe/': `
+    /rock_paper_scissors`,
+  '/guides/web-scraping/': `
+    /read_the_internet`,
+};
+
 /** The id each "## Part 2: ..." heading of a guide gets on its page (src/lib/markdown.ts makes them the same way). */
 function partIds(body) {
   const slugger = new GithubSlugger();
@@ -103,6 +166,7 @@ export function oldAddresses() {
   }
   for (const [path, to] of Object.entries(MOVED)) found.set(path, to);
   for (const [path, part] of Object.entries(RETIRED)) found.set(`/${path}`, `/retired/#${part}`);
+  for (const [to, paths] of Object.entries(REVIEWED)) for (const path of paths.trim().split(/\s+/)) found.set(path, to);
   // A guide that has moved since: go straight to where it is now.
   return [...found].map(([source, destination]) => ({ source, destination: redirects[destination.replace(/\/$/, '')] ?? destination }));
 }

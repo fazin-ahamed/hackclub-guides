@@ -12,91 +12,45 @@ time: "10 minutes"
 finish: false
 imported: true
 license: "CC BY-SA 4.0"
+changed: rewritten
 ---
 
-[Youtube link](https://youtu.be/j86_TxXIDwM)
+Before you make a poster, write down the one thing someone will get to **make** at your next meeting. Then add the time, room and what to bring. Try reading it aloud to a friend who’s never been to Hack Club. Can they tell you where to go and what they’ll do there?
 
-- Marketing is one of the most important parts of preparing for your meetings, which is why this is a separate video from running your club meetings. If you haven't started your first meeting yet, watch this video first, and move on to the "running your first meeting" video.
-- By the end of this video, you should be well equipped to establish your own marketing strategies tailored for your own school. You should be ready to kick off your first (or next) meeting with high attendance!
+## Find your pitch
 
-## Creating a narrative
+A first-time programmer might want to know whether they’ll be able to keep up. Someone who’s been coding for years might want a teammate. Prepare an invitation for each.
 
-In order to create an effective narrative, you should consider a few factors.
+- **For a beginner**, try “Come make a one-page site about your favourite book. We’ll start with a blank file and write the first line together.”
+- **For someone with experience**, show a project with a real question. “We’re building the concert page for the music club. Can you help us get the schedule working on phones?”
 
-### 1\. Average skill level of students in your school
+If another club already runs similar events, ask about a joint meeting. The robotics team might want a site to show off their robots, for example.
 
-- General surrounding area
-- Existence and quality of CS courses
-  - If great CS education, make sure you tell students about how Hack Club will let them apply their learning to build incredible and impactful things
-  - If no CS education, tell them about all the amazing workshops that Hack Club has that are easy to get started in. Emphasize that your club will teach them to program even if they have NO experience, and you don't have to be good at STEM to be an amazing programmer
+## Get the word out
 
-### 2\. Competitors
-
-You'll have to create a nuanced pitch based on the types of competitors you have.
-
-#### Other tech clubs
-
-Organizations like ACM, Robotics, and Girls Who Code.
-
-- Your org is different because you're focused on building amazing things with code that impact others
-- Participating in these two orgs are not mutually exclusive, realize that these other orgs are really cool as well
-- Inclusive of all skill levels and genders at Hack Club — we'll teach you how to code from 0 experience
-- Over 300 clubs world wide and more than 4000 members
-- Run amazing events like free coding competitions called hackathons
-
-#### Competitive orgs
-
-- Not mutually exclusive
-- You get to pursue things for your own sake
-- No pressure to be the best while developing important coding and potentially organizing skills
-- Uniquely likely to get development internship opportunities!
-- Just give it a shot. We'll make it worth it!
-
-### 3\. Your resources and opportunities
-
-If you have amazing resources, you should definitely let people know about them.
-
-- Tons of free, amazingly awesome swag!
-- Connections with local companies
-- Priority registration at events
-- A huge community
-- Amazing alumni network
-- Volunteering opportunities
-- Etc.
-
-## Doing the marketing
-
-Three tips:
-
-- Be aggressive (in the most polite way you can) — don't be afraid to ask people to come to meetings personally, even if you don't know them too well.
-- Be shameless — don't worry about potentially being seen as weird or uncool. Hack Club wasn't cool at Mason until we ran some big events, raised a lot of money, and passed out tons of free lanyards, bracelets, stickers, and shirts.
-- Be proud — make sure people know that you're proud to be a part of your Hack Club. It's contagious!
-
-Here are a few good ways to market.
+Pick two places where students already spend time. Give one person the job of updating each announcement if the room or date changes.
 
 #### Club Fair
 
-Many schools have club or extracurricular activity fairs. If your school has one, MAKE SURE you get involved!! Make a bright, colorful poster, and have multiple representatives at your poster to present to multiple people at once. You could also lay swag out on your table, encouraging people to come get some free stuff while learning about your club at the same time.
+Reserve a table, bring a working demo and put the meeting details somewhere people can photograph them. Have one person greet visitors while another lets them try the project. Save a short recording in case the Wi-Fi goes out.
 
 Make sure you engage these people the right way. I always made sure that I asked about their skill level and interests, then I geared the conversation to align with both of those. For example, if they've never coded before, I'd let them know that our club ran beginner-friendly workshops. If they were experienced programmers, I told them about the Development Teams that our club also had to connect students to real-world programming.
 
 #### Announcements
 
-Make sure you get your first few club meetings announced on your school announcements. This could be through morning announcements through the entire school, but it could also just be a post on your school's network (Schoology, Edline, Blackboard, etc.).
+Ask your school to include your invitation in the morning announcements or on the student message board.
 
 In the announcements, you want to make sure your message has your meeting time, date, and location. You should also have a 1-2 sentence description of Hack Club and what the first meeting may entail.
 
-Mason used this:
+Here’s an example to adapt. Replace the details with your own before posting.
 
-> Are you interested in coding? Do you want to learn how to make a game or learn a new programming language? Join Mason Hack Club! All skill levels are welcome. The 2nd semester kickoff meeting is Tuesday the 29th right after school in room B112. This will be a short meeting about our new meeting structure and opportunities. Free pizza will be served.
+> Want to make a game? Come to Hack Club this Tuesday, September 15, at 3:30 pm in room B112. We’ll make a character jump over obstacles. Beginners are welcome. Bring a laptop or work with a partner.
 
 Announcements should happen before every major meeting, such as your first meeting of the semester/quarter/trimester.
 
 #### Posters
 
-Hang posters EVERYWHERE.
-
-Hang posters in
+Ask for permission to put posters where students can stop and read them. Try these spots.
 
 *   Classrooms
 *   Hallways
@@ -110,28 +64,6 @@ Make sure these posters are colorful, clear, but concise. Good graphics/pictures
 
 ![A red Hack Club poster that says A place for Makers, with the meeting time and a link](https://cdn.hackclub.com/01a29d47-cedd-73b0-b558-892fac4941d7/0untitled.png)
 
-#### Swag
+## Check what worked
 
-Swag is the best way to spread your Hack Club brand.
-
-On top of stickers, if you have the budget, you can consider investing in these kinds of swag items.
-
-- Custom lanyards
-- Custom wristbands
-- Custom club stickers
-
-You could also pass out:
-
-- Old hackathon or camp swag
-
-The best part about marketing through swag is that a lot of this swag is enduring. Stickers will be stuck to respective laptops until someone puts in the focus and effort to take it off their laptop. Shirts will be worn again. Wristbands are fun accessories. Lanyards have a lot of functionality.
-
-One of the most prominent ways that Mason Hack Club's brand spread through our high school was through one of our extremely charismatic and friendly leaders. He approached people one on one and politely yet firmly gave them random Hack Club swag. After that, stickers started appearing on laptops all around the school, especially on the laptops of people I didn't know.
-
-I **definitely** recommend this style of marketing.
-
-Though it takes a bit of confidence, you should also keep in mind that you're giving them free stuff and hopefully also giving them an opportunity to explore technology in a way they've never done so before.
-
-## Conclusion
-
-Thanks for watching! I hope you feel confident and equipped to get more people into your awesome meetings. Check out other videos on this channel & other articles in the Help Center. More details can be found in the video description. DM me if you have any questions. Happy hacking!
+At the next meeting, ask newcomers how they heard about it. Count the answers for each channel. If lots of people saw the poster but couldn’t find the room, add a map. If a personal invitation brought most of them in, give members a minute to invite a friend before the next meeting.

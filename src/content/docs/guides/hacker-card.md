@@ -15,28 +15,18 @@ slides: "https://www.figma.com/proto/0ucrvtjExgBSEJ6WkTvegZ/hacker-card-jam?node
 slides_pdf: "https://cdn.hackclub.com/019d2a9b-c6f1-75e3-8e1b-1f4fbe630250/0hacker_card_jam-min.pdf"
 video: "https://cdn.hackclub.com/019d2a9d-4afc-7eb9-9d6d-a6337d1795e0/Build%20a%20Circuit%20Board%20with%20Maggie.mp4"
 imported: true
+changed: improved
 ---
 
-Reva went through this workshop & the components in a hat workshop and ended up making a custom pcb project for her club! For a bit of inspiration: check it out the slides.
+In this workshop you'll design a business card that lights up and shares a link when someone taps it with a phone. Check out the slides for inspiration!
 
-> This workshop will take about 60 minutes to design. After that, in a separate 60 minute session you can order your board from a PCB maker such as JLCPCB.
-
-Printed Circuit Boards - PCBs -  are in nearly all electronics, from phones to cars! It's super easy to make your own, and make them not just functional, but also you can get creative with how they look.
-
-In this jam, you'll design your own business card -- but with a twist -- it can transmit a URL on tap and light up! You'll learn the basics of designing a PCB, and you can order the cards from a PCB maker. Hack Club's OnBoard grant used to pay for them, but OnBoard has ended. With these skills, you'll be able to tackle even more complex boards, such as a custom macropad or fidget toy.
+> Allow about an hour for the design. You can finish with a set of manufacturing files. Ordering an assembled board is optional and costs money.
 
 ## Schematic
 
 The first step is creating a schematic for your PCB design. A schematic shows the components that will be used in the circuit, as well as how each of these components connect to each other. An important thing to note -- a schematic is only a diagram of what connects to what, not where the components are actually placed on the board, so don't worry about placement at this stage!
 
-First, let's open up [EasyEDA](https://easyeda.com), which is a browser-based (and free) PCB design tool. 
-It can be a little bit tricky to get used to, so we made a [very short video](https://youtu.be/lEcN3JnTge4).
-
-When you go to the website, you should see a screen like this. Click `Sign Up` to create an account, if you don't already have one.
-
-![EasyEDA's start page with the New Project menu open](https://cdn.hackclub.com/01a28feb-7c3e-72ba-8d5a-21ad1b6dc599/8new-project.png)
-
-Click on the `EasyEDA Designer` button in the Navbar to open up the schematic editor.
+Open [EasyEDA Standard](https://easyeda.com/editor) in your browser and sign in to save your project. The screenshots use the Standard editor. EasyEDA Pro has different menus.
 
 Once you've logged in, select `File` > `New` > `Project` to create a new project.
 ![EasyEDA's start page with the New Project menu open](https://cdn.hackclub.com/01a28feb-7c3e-72ba-8d5a-21ad1b6dc599/8new-project.png)
@@ -73,7 +63,7 @@ The NFC chip needs an antenna to work. We'll be using a PCB trace (a line of cop
 
 Note: this is not an actual part, so it doesn't need to be assembled onto the board -- it's formed by the copper traces on the PCB.
 
-To add the antenna, search for `25X48MM_NFC_ANTENNA` in the Library, and instead of `JLCPCB Assembled`, select `User Contributed`. Select one of the options (check the preview to make sure it looks similar to the one I used here, but most of them should work), and place it on your schematic.
+To add the antenna, search for `25X48MM_NFC_ANTENNA` in the Library, and instead of `JLCPCB Assembled`, select `User Contributed`. Select one of the options with a matching two-terminal schematic symbol and a continuous antenna trace. Inspect the footprint before using it, then place the antenna on your schematic.
 
 ![Choosing an NFC antenna from the User Contributed parts in the library](https://cdn.hackclub.com/01a28feb-86c4-7133-a269-3e9a127cc02c/5selecting-antenna.png)
 
@@ -107,7 +97,7 @@ Your schematic should look something like this when completed:
 
 ![The finished schematic of the card with the antenna, chip, LED and resistor](https://cdn.hackclub.com/01a28feb-8960-71f7-a1c7-71072f054450/3completed-schematic.png)
 
-> Friendly reminder to save (`command + s` or `control + s`) your work! You can also click `Project` > `Save Project` to save your schematic. 
+> Friendly reminder to save (`command + s` or `control + s`) your work! You can also click `Project` > `Save Project` to save your schematic.
 
 # Designing the PCB
 
@@ -115,7 +105,7 @@ Now that the schematic is complete, we can start designing the actual PCB. In th
 
 ## Converting the schematic to a PCB
 
-To convert the schematic into a PCB design file, click `Design` > `Convert Schematic to PCB`. You may get a warning about unfinished nets -- this is fine, just click "No, Keep Going."
+Choose **Design → Convert to PCB**. If EasyEDA warns about unfinished nets, go back and check each one. Remember that the antenna needs both connections. Only mark a pin as unused after checking its purpose in the chip datasheet.
 
 ![The Design menu with Convert Schematic to PCB selected](https://cdn.hackclub.com/01a28feb-8bf8-7245-9739-03889dba0c73/5convert-schematic-to-pcb.png)
 
@@ -155,9 +145,9 @@ Some helpful tips:
 
 - You can hit the `R` key to rotate a component 90 degrees.
 - The thin blue lines indicate where electrical connections need to be made; so try to rotate components so that the lines do not cross
-- Don't worry if the yellow marks cross (that's just silkscreen), but the red parts should not be touching! (That's the copper layer, and if they touch, it will cause a short circuit.)
+- Leave clearance between copper on different nets and make sure the text on the silkscreen doesn't cover any pads.
 
-Drag the components around until you're happy with the placement. Here's what mine looks like, but don't copy it directly; almost anything will work!
+Drag the components around until you're happy with the placement. Here's what mine looks like, but your design may look different. Keep the antenna clear of other copper and place the capacitor close to the chip.
 
 ![The parts placed on the card, with the antenna on the right](https://cdn.hackclub.com/01a28feb-9859-7746-8a71-b159997bca14/4components-placed.png)
 
@@ -169,76 +159,25 @@ It's best practice to manually route your traces, using the first button in the 
 
 ![The PCB Tools panel with the Track tool and the Text tool outlined](https://cdn.hackclub.com/01a28feb-9b2b-76e9-acfa-69d0791d9219/2pcb-tools.png)
 
-However, to speed up the jam a bit, we'll be using EasyEDA's auto-router. Select `Route` > `Auto Route...` and click `Run` to watch the magic happen...
+Select a pad and follow its thin blue line to the pad at the other end. Click to place corners, then finish on the destination pad. Repeat for each connection. Don't turn off collision checking. If you're stuck, try moving or rotating the parts before routing again.
 
-![EasyEDA's Route menu with Auto Route selected](https://cdn.hackclub.com/01a28feb-9e0f-7d0d-9ffe-fe14ab3ef2cf/0auto-router.png)
-
-...Except, it seems like the magical autorouter 🪄 wasn't 100% successful :(. We'll finish up the last bit with some manual routing.
-
-![The autorouter's result: 15 of 17 connections completed](https://cdn.hackclub.com/01a28feb-a09c-7a26-82d8-50e57176ad4c/1autorouter-results.png)
-
-In my case, the autorouter was able to connect most of the components, but there's still one thin blue line (representing an unrouted connection). Can you find it?
-
-Zooooming in, we see that it's between the antenna loop and pin #8 on the NFC chip. Here's how to route it:
-
-1. Click the `Track` tool in the PCB Tools panel
-2. On the right sidebar, set `Routing Conflict` to `Ignore`. This step is generally not needed (for normal manual routing), but there's a small issue with the footprints that makes it necessary here.
-3. Click between the two pads that need to be connected. The thin blue line should disappear, and a red trace should connect the two pads.
-
-<video src="https://cdn.hackclub.com/019c5905-28fc-7469-b7e1-baef94eea8bc/manual-routing.mp4" controls="controls" style="max-width: 480px"></video>
-
-Now, your PCB card is functional. Woooo! 🎉
-
-_WARNING: Make sure your design has no short circuits_
 <details>
-<summary>Hey, what's a short circuit and how can I prevent it?</summary>
-  
-           Short circuits is a circuits that allow current to travel along an unintended path. 
+<summary>What’s a short circuit?</summary>
 
-          Heres a simple example:
-          ![A coin battery and an LED with an extra wire that causes a short circuit](https://cdn.hackclub.com/01a28feb-a350-75f7-a348-bdaa87d39c05/0image.png)
-          In this circuit, the path of least resistance is the path in red. It flows through the led and the battery, thus the LED will light up
+A short is an unintended electrical connection. If a trace crosses another net on the same copper layer, the two become connected. A short between the power and ground nets can prevent the chip from working.
 
-          However, in this circuit:
-          ![A coin battery and an LED wired correctly](https://cdn.hackclub.com/01a28feb-a611-7387-8bf0-89a37e7f5196/0image.png)
-          The wires cross paths and make a new path of least resistance, that does not go through the LED. This causes the led to not light up.
-        
+![Two traces that cross each other, circled in red](https://cdn.hackclub.com/01a28feb-a93a-7758-94e4-f8782203b976/0image.png) ![A trace that runs into another trace, circled in red](https://cdn.hackclub.com/01a28feb-abc6-795b-8917-42f81dc8faf3/0image.png)
 
 </details>
- <details>
-<summary>We don't want that! How can I see if I have a short circuit?</summary>
-  
-          The first thing to check for is if you have any traces(wires) that intersect or overlap, such as these 2 examples
-          ![Two traces that cross each other, circled in red](https://cdn.hackclub.com/01a28feb-a93a-7758-94e4-f8782203b976/0image.png) ![A trace that runs into another trace, circled in red](https://cdn.hackclub.com/01a28feb-abc6-795b-8917-42f81dc8faf3/0image.png)
-          If you don't see any of these, you should be fine. However, if you want to be extra careful, do a Design Rule Check, by going to Design -> Check DRC
-          
-          Most of the errors are not actual issues, but if you click through them and find something that unsure of, consider asking around on the Hack Club Slack.
 
-</details>
 <details>
-<summary>I have a short circuit! How do I get rid of it?</summary>
-  
-  You should check to see if there is a different path the wire could take so it doesn't intersect, kind of like the battery and led example from above. If this is not   possible, then don't worry. This is why our board as multiple layers!
+<summary>What if two traces have to cross?</summary>
 
-The PCB below has many shorts
-![A board with traces that cross the antenna](https://cdn.hackclub.com/01a28feb-ae9a-768d-8d9d-19d31edb21bb/0image.png)
-The solution is to move the wire from the top layer to the bottom layer!
-First, select the wire you want to move
-![A trace selected on the board, with its properties on the right](https://cdn.hackclub.com/01a28feb-b107-785c-ae48-f1f5da727d83/0image.png)
-Next, in the top right, select TopLayer, and change it to BottomLayer
-![The Layer menu in the track properties with TopLayer selected](https://cdn.hackclub.com/01a28feb-b370-773c-b443-aca5392d45ac/0image.png)
-The wire should turn blue, or another color.
-
-The last step is to change the pads to multilayer. First select the area where the wire and component intersect
-![The place where the blue wire meets the antenna, circled](https://cdn.hackclub.com/01a28feb-b5b8-7c7a-88ab-4b3751bbc437/0image.png)
-
-Select top layer, and change it to multilayer
-![The Layer menu in the pad properties with Multi-Layer selected](https://cdn.hackclub.com/01a28feb-b80d-7f02-808e-33508fe8c839/0image.png)
-
-Finnally, repeat for the other pad. 
-
+Try another route first. If you need the underside of the board, use a via to carry the track down to the bottom copper layer. Route past the obstruction and add a second via to return to the top. Don't change a surface-mount pad into a through-hole pad. Keep other tracks away from the antenna turns.
 
 </details>
+
+Run [**Design → Check DRC**](https://docs.easyeda.com/en/PCB/Design-Rule-Check/). Select each warning to find the problem on the board. Fix shorts, clearance errors and any missing connections before you continue. Check that the two antenna terminals go to `LA` and `LB` and the LED has its resistor in series.
 
 Remember to save your progress! We can check out a preview by clicking the `3D` button in the top toolbar. Hmmm... doesn't look like a business card yet. Let's add some personality to it!
 
@@ -281,14 +220,16 @@ Here are some examples -- try incorporating these techniques into your board.
 
 ![How the layers look on a real board: white silkscreen, shiny copper, a subtle texture under the soldermask and translucent yellow](https://cdn.hackclub.com/01a28feb-c4ee-7119-8298-3fa6eb5a102a/7layer-effects.png)
 
-## Turn your design... into an actual card!
+## Export and check your card
 
-Now that you've got an amazing design, you can actually get your card manufactured and have it in your hands in a few weeks!
+Save the project, run the design rule check again after adding the artwork, and check the board outline and text in the 3D preview.
 
-[Hack Club's](https://hackclub.com/) got tons of hardware programs that'll give you funding to get your board manufactured if you're a highschooler!
+1. In the PCB editor, choose [**Fabrication → PCB Fabrication File (Gerber)**](https://docs.easyeda.com/en/PCB/Gerber-Generate/). Download the ZIP with the layer and drill files.
+2. Inspect the ZIP in a Gerber viewer. Check the outline, the antenna turns and the orientation of the text on both faces. Make sure any copper artwork stays clear of the circuit.
+3. A bare board comes without components. For assembly, export a bill of materials (BOM) and a pick-and-place file (CPL) too. The BOM lists what to buy and the CPL tells the assembler where to put each part. Check the four components against your schematic. The antenna is already on the copper layer, so exclude it from assembly.
 
-## After receiving your PCB...
-Test out your NFC card by flashing a URL to your personal website, or your personal phone number, or even create your own NFC scavenger hunt game by encoding text to NFC.
+You now have the design files even if you never order a card. To [request a quote](https://docs.easyeda.com/en/PCB/Order-PCB/), upload the Gerber ZIP to a board maker and check the detected size and two copper layers. For assembly, add the BOM and CPL and inspect the part placements, including LED polarity and chip pin 1. Review quantities, availability, fees and shipping before deciding whether to order.
 
-### Flashing data to NFC
-Some NFC RFID readers, such as the ones on iPhones, may have trouble reading or writing the card - this is because the card hasn't been initialized from the factory yet. To initialize the chip, start off by installing an app with the capability to use custom NFC commands, such as [NFC Tools IOS](https://apps.apple.com/us/app/nfc-tools/id1252962749) or [NFC Tools Android](https://play.google.com/store/apps/details?id=com.wakdev.wdnfc&hl=en_CA&pli=1). Then, flash the NFC card with this Advanced NFC command, `A2:03:E1:10:6D:00,A2:04:03:04:D8:00,A2:05:00:00:FE:00` . This will format the chip and allow it to be written to. You can find more information about the flashing process here on [GitHub](https://github.com/Hugoyhu/NTAG-I2C-Eval-Board).
+## Test an assembled card
+
+Use an NFC writing app on a compatible phone to write a URL record pointing to a public page. Move the phone away and tap it again to check the address. If the app can't detect the tag, try repositioning the phone over the antenna. Check the assembly and consult the chip documentation before attempting low-level writes.

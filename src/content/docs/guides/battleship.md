@@ -13,17 +13,18 @@ difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fe8-09aa-7b91-b9f2-9222e9a150a9/0screenshot__1442_.png"
 imported: true
+changed: improved
 ---
 
 <img src="https://cdn.hackclub.com/01a28fe8-09aa-7b91-b9f2-9222e9a150a9/0screenshot__1442_.png" width="380" alt="Battleship Guessing Example">
 
-In this workshop, we're going to make a fully-functional implementation of the popular game Battleship, in C#! Ready to get started?
+In this workshop, we'll write a one-player guessing game in C#. The computer hides a ship three squares long on a six-by-six board. Can you find it?
 
 <img src="https://cdn.hackclub.com/01a2b487-4abe-7fdd-8d8e-4dca13ae7aca/tenor.gif" width="400" alt="Battleship Gif">
 
 ## Getting started
 
-We're writing this in C#. [Set up a C# project](/guides/place-to-code/#c) first: it takes a few minutes, and gives you a `Program.cs` file to write your code in.
+We're writing this in C#. [Set up a C# project](/docs/place-to-code/#c) first: it takes a few minutes, and gives you a `Program.cs` file to write your code in.
 
 Don't worry if you've never written C# before. As long as you've written code in most languages before, you'll be able to easily pick it up!
 
@@ -74,7 +75,7 @@ static void Main(string[] args)
 
 Inside these loops, we set the value of every piece of both boards to a dot. This represents an empty space (like the water in Battleship).
 
-Next, after both for loops complete, create a new [Random](https://docs.microsoft.com/en-us/dotnet/api/system.random?view=net-5.0) object.
+Next, after both for loops complete, create a new [Random](https://learn.microsoft.com/en-us/dotnet/api/system.random) object.
 
 ```csharp
 static void Main(string[] args)
@@ -83,7 +84,7 @@ static void Main(string[] args)
     Random random = new Random();
 }
 ```
-Random is a library built in to C# that lets us easily generate random values. Soon, we're going to use this for the random ship placement.
+`Random` is a class in .NET that lets us easily generate random values. Soon, we're going to use this for the random ship placement.
 
 ## Ship Placement
 
@@ -101,9 +102,9 @@ static void Main(string[] args)
 }
 ```
 
-Here, we're initializing an integer called `dir` that generates a random that's either 1 or 2. (The upper bound of a Random object is not included, so if we want to choose between 0 and 1, the upper limit needs to be 2). This will represent whether the ship will be vertical or horizontal.
+`random.Next(0, 2)` returns 0 or 1. The first number is included and the upper limit is excluded. We’ll use 0 for a vertical ship and 1 for a horizontal one.
 
-### Horizontal placement
+### Vertical placement
 
 Let's write some code that handles the random value we just generated.
 
@@ -112,10 +113,10 @@ static void Main(string[] args)
 {
     // The code we already wrote would be here.
 
-    // horizontal ship
+    // vertical ship
     if (dir == 0)
     {
-        int x = random.Next(0, 3);
+        int x = random.Next(0, 4);
         int y = random.Next(0, 6);
 
         actualBoard[x, y] = 'X';
@@ -125,31 +126,27 @@ static void Main(string[] args)
 }
 ```
 
-- If `dir` equals 0, then the ship will be placed horizontally.
-- We generate two random numbres to represent a random place on the board.
-- We set the random coordinates on the `actualBoard` to `X`, to represent the placement of a ship.
-- Then, we also set 2 additional x coordinates to an `X`, to give the ship some length.
-- The randomness specifies that it will stay within the bounds of the array so it will not cause an error.
+The first index is the row and the second is the column. A vertical ship stays in column `y` and occupies rows `x`, `x + 1` and `x + 2`. Starting at row 3 puts the last piece in row 5, the last row on the board. That’s why the upper limit for `x` is 4.
 
-### Vertical
+### Horizontal placement
 
-Now, let's handle vertical placement. Add an `else if` statement that checks if `dir` equals 1.
+Now handle the other value of `dir`.
 
 ```csharp
 static void Main(string[] args)
 {
     // The code we already wrote would be here.
 
-    //horizontal ship
+    // vertical ship
     if (dir == 0)
     {
         //Code we just wrote.
     }
-    //vertical ship
+    // horizontal ship
     else if (dir == 1)
     {
         int x = random.Next(0, 6);
-        int y = random.Next(0, 3);
+        int y = random.Next(0, 4);
 
         actualBoard[x, y] = 'X';
         actualBoard[x, y + 1] = 'X';
@@ -158,8 +155,7 @@ static void Main(string[] args)
 }
 ```
 
-- If `dir` equals 1, then the ship will be placed vertically.
-- Add the same code you added for the horizontal placement, except switch the random bounds for the x and y coordinates and increment 2 `y` values instead of 2 `x` values.
+A horizontal ship stays in row `x`. This time the column changes, so we limit `y` to starting positions 0 through 3.
 
 ### Ending Statements
 
@@ -212,7 +208,7 @@ while (true)
 }
 ```
 
-This try-catch block will catch and bad inputs that cause errors. If we don't include this, then our program will break if a user enters something invalid!
+This try-catch block will catch bad inputs that cause errors. If we don't include this, then our program will break if a user enters something invalid!
 
 ### User Input
 
@@ -234,8 +230,8 @@ try
 {
     drawBoard(board);
     Console.Write("Enter a letter: ");
-    string colLetter = Console.ReadLine();
-    colLetter = colLetter.ToUpper();
+    string rowLetter = Console.ReadLine();
+    rowLetter = rowLetter.ToUpper();
     int row = 0;
 }
 ```
@@ -245,7 +241,7 @@ This code:
 - Prompts the user for input
 - Uses `Console.ReadLine()` to accept user input
 - Converts their letter to uppercase
-- Initializes an intege variable called `row` and sets it to 0. We'll use this variable in a moment.
+- Initializes an integer variable called `row` and sets it to 0. We'll use this variable in a moment.
 
 Next, add the following 3 lines:
 
@@ -254,13 +250,13 @@ try
 {
     drawBoard(board);
     Console.Write("Enter a letter: ");
-    string colLetter = Console.ReadLine();
-    colLetter = colLetter.ToUpper();
+    string rowLetter = Console.ReadLine();
+    rowLetter = rowLetter.ToUpper();
     int row = 0;
 
     Console.Write("Enter a number: ");
-    string rowInput = Console.ReadLine();
-    int col = Int32.Parse(rowInput)-1;
+    string columnInput = Console.ReadLine();
+    int col = Int32.Parse(columnInput)-1;
 }
 ```
 
@@ -282,34 +278,38 @@ try
 {
     //What we just wrote is here.
 
-    if (colLetter == "A")
+    if (rowLetter == "A")
     {
         row = 0;
     }
-    else if (colLetter == "B")
+    else if (rowLetter == "B")
     {
         row = 1;
     }
-    else if (colLetter == "C")
+    else if (rowLetter == "C")
     {
         row = 2;
     }
-    else if (colLetter == "D")
+    else if (rowLetter == "D")
     {
         row = 3;
     }
-    else if (colLetter == "E")
+    else if (rowLetter == "E")
     {
         row = 4;
     }
-    else if (colLetter == "F")
+    else if (rowLetter == "F")
     {
         row = 5;
+    }
+    else
+    {
+        throw new FormatException();
     }
 }
 ```
 
-Now, rows A-F are converted to rows 1-5.
+Rows A–F map to indices 0–5. Any other letter triggers the `catch` block so it won’t be mistaken for A.
 
 ### Checking Guess
 
@@ -341,7 +341,7 @@ try
 - First, we increment the number of guesses by 1.
 - Then, we write an if/else statement to check if their guess is a hit on the answer key board.
 - If it's a hit, we set that spot on the user's board to `X` to indicate a hit. Then we tell the user they've hit.
-- If it's a miss, we set that spot on the user's board to `0` to indicate a miss. Then we tell the user they've missed.
+- If it's a miss, we set that spot on the user's board to `O` to indicate a miss. Then we tell the user they've missed.
 
 Next, inside the if statement that checks if it's a hit, add this second if statement, which compares the `shipHits` and `shipPieces` integers. If they're equal, then the user has guessed all of the pieces of ship, so we break out of the outer `while (true)` loop.
 
@@ -349,7 +349,7 @@ Next, inside the if statement that checks if it's a hit, add this second if stat
 if (actualBoard[row, col] == 'X')
 {
     board[row, col] = 'X';
-    //Console.WriteLine("Hit!");
+    Console.WriteLine("Hit!");
     shipHits++;
     if (shipHits == shipPieces)
     {
@@ -405,14 +405,13 @@ Inside the newly-created `drawBoard()` method, add this code:
 ```csharp
 public static void drawBoard(char[,] arr)
 {
-    Console.Clear();
     int asciiVal = 65;
 }
 ```
 
 This code:
 
-- Clears the console so we can redraw the board.
+- Leave earlier guesses on screen so the player can read the hit and miss messages.
 - Creates an integer value that's set to 65, the [ASCII](https://en.wikipedia.org/wiki/ASCII) value for "A".
 
 Next, add the following code:
@@ -420,7 +419,6 @@ Next, add the following code:
 ```csharp
 public static void drawBoard(char[,] arr)
 {
-    Console.Clear();
     int asciiVal = 65;
 
     Console.Write(" \t");
@@ -461,7 +459,7 @@ Here, we:
 - Loop through the board that was passed in
 - [Casts](https://www.w3schools.com/cs/cs_type_casting.asp) the ASCII value we set earlier to a character, and prints it, along with a tab at the end
 - Loops through the rest of the board 2D array
-- Prints the value of each square (remember, either `.`, `X`, or `0`), along with a tab at the end
+- Prints the value of each square (remember, either `.`, `X`, or `O`), along with a tab at the end
 - Prints an empty line (for readability)
 - Increments the ASCII value so that it increments the rows from A, to B, to C, etc. (if this doesn't make sense, you can see it for yourself in a moment)
 
@@ -505,7 +503,7 @@ class MainClass {
       //vertical ship
       if (dir == 0)
       {
-          int x = random.Next(0, 3);
+          int x = random.Next(0, 4);
           int y = random.Next(0, 6);
 
           actualBoard[x, y] = 'X';
@@ -517,7 +515,7 @@ class MainClass {
       else if (dir == 1)
       {
           int x = random.Next(0, 6);
-          int y = random.Next(0, 3);
+          int y = random.Next(0, 4);
 
           actualBoard[x, y] = 'X';
           actualBoard[x, y + 1] = 'X';
@@ -534,48 +532,50 @@ class MainClass {
         {
           drawBoard(board);
           Console.Write("Enter a letter: ");
-          string colLetter = Console.ReadLine();
-          colLetter = colLetter.ToUpper();
+          string rowLetter = Console.ReadLine();
+          rowLetter = rowLetter.ToUpper();
           int row = 0;
 
           Console.Write("Enter a number: ");
-          string rowInput = Console.ReadLine();
-          int col = Int32.Parse(rowInput)-1;
+          string columnInput = Console.ReadLine();
+          int col = Int32.Parse(columnInput)-1;
 
-          if (colLetter == "A")
+          if (rowLetter == "A")
           {
               row = 0;
           }
-          else if (colLetter == "B")
+          else if (rowLetter == "B")
           {
               row = 1;
           }
-          else if (colLetter == "C")
+          else if (rowLetter == "C")
           {
               row = 2;
           }
-          else if (colLetter == "D")
+          else if (rowLetter == "D")
           {
               row = 3;
           }
-          else if (colLetter == "E")
+          else if (rowLetter == "E")
           {
               row = 4;
           }
-          else if (colLetter == "F")
+          else if (rowLetter == "F")
           {
               row = 5;
           }
+          else
+          {
+              throw new FormatException();
+          }
 
-
-          
               if (board[row, col] == '.')
               {
                   guesses++;
                   if (actualBoard[row, col] == 'X')
                   {
                       board[row, col] = 'X';
-                      //Console.WriteLine("Hit!");
+                      Console.WriteLine("Hit!");
                       shipHits++;
                       if (shipHits == shipPieces)
                       {
@@ -585,7 +585,7 @@ class MainClass {
                   else
                   {
                       board[row, col] = 'O';
-                      //Console.WriteLine("Miss!");
+                      Console.WriteLine("Miss!");
                   }
               }
           }
@@ -604,7 +604,6 @@ class MainClass {
 
   public static void drawBoard(char[,] arr)
   {
-      Console.Clear();
       int asciiVal = 65;
 
       Console.Write(" \t");

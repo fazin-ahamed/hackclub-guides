@@ -14,9 +14,9 @@ Usaremos a [p5.js](https://p5js.org) e a biblioteca p5.speech para tornar o reco
 
 ## Configuração
 
-Você precisa de três arquivos: `index.html`, `style.css` e `script.js`. [Prepare uma página web](/guides/place-to-code/#a-web-page) (em inglês), no navegador ou no seu próprio computador, para ter os três.
+[Prepare uma página web](/docs/place-to-code/#a-web-page) e use `index.html` e `script.js`. Abra a página no Chrome com o Live Server ou abra a prévia do editor online em uma aba separada. Use `localhost` ou uma conexão HTTPS para acessar o microfone.
 
-Em seguida, precisamos importar as bibliotecas p5 e p5.speech. Como são URLs longos, basta substituir o arquivo `index.html`por este:
+Em seguida, precisamos importar as bibliotecas p5 e p5.speech. Como são URLs longos, basta substituir o arquivo `index.html` por este:
 
 ```html
 <!DOCTYPE html>
@@ -24,7 +24,7 @@ Em seguida, precisamos importar as bibliotecas p5 e p5.speech. Como são URLs lo
   <head>
     <meta charset="utf-8" />
     <title>Fale Cores</title>
-    <script src="https://cdn.jsdelivr.net/npm/p5@1.0.0/lib/p5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.13/lib/p5.min.js"></script>
     <script src="https://rawcdn.githack.com/IDMNYU/p5.js-speech/e7ae007d61f048fc2379971b0de7d5db8abb7eee/lib/p5.speech.js"></script>
   </head>
   <body>
@@ -63,7 +63,7 @@ A página ainda parece vazia, opa! Vamos adicionar algumas instruções iniciais
 
 ```js
 function setup() {
-  createCanvas(windowWidth, windowWidth)
+  createCanvas(windowWidth, windowHeight)
   background(255)
   fill(25)
 
@@ -75,13 +75,15 @@ function setup() {
 }
 ```
 
-Fantástico! Agoramos ajustaremos o reconhecimento de fala.
+Agora vamos configurar o reconhecimento de fala.
 
 ## Executando reconhecimento de fala
 
 A biblioteca p5.speech tem [um exemplo](https://github.com/IDMNYU/p5.js-speech/blob/master/examples/05continuousrecognition.html) de reconhecimento de voz "contínuo", ou seja, o microfone permanece ativo depois que você disse sua primeira frase, em vez de ser uma única vez.
 
-Vamos configurar o reconhecimento de fala contínuo e exibir um alerta quando uma nova fala for transcrita:
+Vamos adicionar um botão para começar a ouvir. Ao clicar em **Ouvir**, permita o uso do microfone e diga uma cor em inglês, como “blue”. O navegador [pode enviar o áudio para um serviço de reconhecimento de fala](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition). Diga apenas os nomes das cores. Se o reconhecimento parar, clique de novo. Feche a aba para encerrar.
+
+Mantenha as linhas que desenham o texto no lugar de `// …`. Coloque o botão no fim de `setup` e as novas variáveis e funções fora dela.
 
 ```js
 const fala = new p5.SpeechRec('en-US', mostraResultado)
@@ -91,7 +93,13 @@ fala.interimResults = false
 function setup() {
   // …
   text('FALE UMA COR', width / 2, height / 2)
-  fala.start()
+  const botao = createButton('Ouvir')
+  botao.position(10, 10)
+  botao.mousePressed(() => {
+    botao.elt.disabled = true
+    fala.start()
+  })
+  fala.onEnd = () => { botao.elt.disabled = false }
 }
 
 function draw() {
@@ -114,8 +122,8 @@ Como o HTML e o CSS oferecem suporte a uma grande variedade de [cores nomeadas](
 Para nosso projeto, ofereceremos suporte a cores de uma única palavra, porque é mais simples.
 
 - Estamos começando com `fala.resultString`, que usamos antes.
-- Para obter a última palavra:
-  - Usaremos [`.split ('')`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split), que converte o texto em um [array JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array) de palavras. Ex.: `'olá amigo'.split(' ')` se transforma em `['olá', 'amigo']`
+- Remova os espaços das pontas e a pontuação final com `.trim().replace(/[.!?]+$/, '')`. Depois, pegue a última palavra.
+  - Usaremos [`.split(' ')`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split), que converte o texto em um [array JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array) de palavras. Ex.: `'olá amigo'.split(' ')` se transforma em `['olá', 'amigo']`
   - `.pop()` então obtém o último item do array, que é a última palavra como uma string
 - Finalmente, porque queremos que todo o texto do site esteja em maiúsculas, adicionaremos `.toUpperCase()`
 - Essas chamadas de função podem ser encadeadas uma ao lado da outra!
@@ -124,18 +132,19 @@ Para nosso projeto, ofereceremos suporte a cores de uma única palavra, porque �
 // …
 function mostraResultado() {
   if (fala.resultValue) {
-    alert(fala.resultString.split(' ').pop().toUpperCase())
+    alert(fala.resultString.trim().replace(/[.!?]+$/, '').split(' ').pop().toUpperCase())
   }
 }
 ```
 
-Espetacular! Agora vamos definir a cor de fundo para a cor e escrever na tela.
+Agora vamos ignorar os resultados que o navegador não reconhece como cores com `CSS.supports`. Se a cor for válida, pintamos o fundo e escrevemos o nome na tela.
 
 ```js
 // …
 function mostraResultado() {
   if (fala.resultValue) {
-    const cor = fala.resultString.split(' ').pop().toUpperCase()
+    const cor = fala.resultString.trim().replace(/[.!?]+$/, '').split(' ').pop().toUpperCase()
+    if (!CSS.supports('color', cor)) return
     background(cor)
     text(cor, width / 2, height / 2)
     console.log(cor)
@@ -167,7 +176,13 @@ function setup() {
   textStyle(BOLDITALIC)
   textFont('"Avenir Next", system-ui, sans-serif')
   text('FALE UMA COR', width / 2, height / 2)
-  fala.start()
+  const botao = createButton('Ouvir')
+  botao.position(10, 10)
+  botao.mousePressed(() => {
+    botao.elt.disabled = true
+    fala.start()
+  })
+  fala.onEnd = () => { botao.elt.disabled = false }
 }
 
 function draw() {
@@ -176,7 +191,8 @@ function draw() {
 
 function mostraResultado() {
   if (fala.resultValue) {
-    const cor = fala.resultString.split(' ').pop().toUpperCase()
+    const cor = fala.resultString.trim().replace(/[.!?]+$/, '').split(' ').pop().toUpperCase()
+    if (!CSS.supports('color', cor)) return
     background(cor)
     text(cor, width / 2, height / 2)
     console.log(cor)
@@ -186,7 +202,7 @@ function mostraResultado() {
 
 Parabéns! Agora você consegue colorir o site que você acabou de criar com a sua voz!
 
-Ah! Não se esqueça que os nomes das cores são em inglês, tente 'Blue' ou 'Pink' por exemplo. :)
+Clique em **Ouvir** e diga “blue” e depois “pink”. A tela deve mudar de cor duas vezes.
 
 ## Hackeando
 
@@ -196,4 +212,4 @@ Algumas ideias para levar isso adiante:
 - Como mencionado anteriormente, use suas próprias cores. 👀
 - Tente acompanhar todas as cores, talvez mostrando elas simultaneamente?
 
-Agora que você terminou de construir este maravilhoso projeto, compartilhe sua bela criação com outras pessoas! Lembre-se, é só mandar a URL do seu projeto!
+Mostre a página a um amigo e vejam quantas cores diferentes conseguem usar.

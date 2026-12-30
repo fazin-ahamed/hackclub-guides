@@ -12,40 +12,23 @@ difficulty: beginner
 time: "30 minutes"
 imported: true
 last_checked: "2026-12-27"
+changed: rewritten
 ---
-A few months ago, I'd started making chatbots on [Telegram](https://t.me)—I'd seen APIs for WhatsApp but they were unofficial and there was a chance for getting your number blocked 📱 ❌
-
-A week ago, I saw that [Twilio](https://twilio.com) had an official WhatsApp API. 30 minutes later, I made a [Wikipedia bot on WhatsApp](https://wikibot.4ty2.fun) 👇
+Let’s build a WhatsApp bot that looks up a topic and texts you back a short summary. Ask it about raccoons 🦝
 
 ![Text message describing the term Wikipedia](https://cdn.hackclub.com/01a29d4e-22b6-786f-afb1-0b580c0d8f4b/4demo.png)
 
-This is a workshop to help you make a something like this, and make your own chatbots on WhatsApp, in just 30 minutes 🎓
+## 🔑 Set up WhatsApp
 
-## 🔑 Accounts and Keys
+You’ll need WhatsApp on a phone and a [Twilio account](https://www.twilio.com/try-twilio). Check the trial limits before you start. Test messages use your trial allowance or your account balance.
 
-First, Sign up for [Twilio](https://www.twilio.com/try-twilio)—it's free and you won't need a credit card 💳
-
-![Input fields for signing up for an account](https://cdn.hackclub.com/01a29d4e-2a7f-7ce4-918b-17fcf40e3d47/0twilio_signup.png)
-
-Once you're done verifying your phone number, select Products > Programmable SMS and then continue to name your project.
-
-![Project creation interface showing 4 boxes](https://cdn.hackclub.com/01a29d4e-321e-7ad5-82c6-a33d3b44fda1/1twilio_products.png)
-
-Feel free to skip steps for adding teammates—you won't need that for now.
-
-Your project has an Account SID and an Auth Token. You don't need them for this bot, because it only answers messages. If you want it to send messages on its own later, this is where they are. Never share the token 👇
-
-![Project dashbaord with authorization tokens highlighted](https://cdn.hackclub.com/01a29d4e-396c-7a78-aa98-e44109f72c7c/5auth_token.png)
-
-The final step—[set up your WhatsApp Sandbox](https://www.twilio.com/console/sms/whatsapp/sandbox)—choose any number, and join your sandbox following instructions on the page.
-
-![Settings page with information on setting up](https://cdn.hackclub.com/01a29d4e-2342-7e67-9b78-4780fb677d39/0image.png)
-
-…and you're done with credential setup! Don't worry, that was the toughest part of this tutorial 😛
+1. Follow Twilio’s [Try out WhatsApp](https://www.twilio.com/docs/usage/trials/try-out-whatsapp) steps to connect your verified number and send yourself the first test message.
+2. On **Try out WhatsApp**, select **Inbound** and send a message from your phone to the number shown. Once you see it arrive, keep this tab open. The bot will reply through **Auto-Reply settings → Custom**.
+3. If you have the legacy Console instead, use the [WhatsApp Sandbox](https://www.twilio.com/docs/whatsapp/sandbox) and send the displayed join code to its number. You’ll use **Sandbox settings → When a message comes in** for the same webhook step below.
 
 ## 🚀 Getting Started
 
-[Set up a Node.js project](/guides/place-to-code/#nodejs) on your own computer, and add the two packages we need:
+[Set up a Node.js project](/docs/place-to-code/#nodejs) on your own computer, and add the two packages we need:
 
 ```sh
 npm install express twilio
@@ -67,33 +50,37 @@ app.listen(3000, () => console.log('Listening on port 3000'))
 
 This is an `express` server, and it can read the messages Twilio sends. Run it with `node server.js`. When you change your code, stop it with <kbd>Ctrl</kbd>+<kbd>C</kbd> and run it again.
 
-We still need to give Twilio a URL to send incoming messages to, though 🔗
-
-Let's go back to the [WhatsApp Sandbox](https://www.twilio.com/console/sms/whatsapp/sandbox), and put in a webhook URL for incoming messages.
-
-![Image of a webhook URL](https://cdn.hackclub.com/01a29d4e-4506-7c8d-9eb5-81db05476ed1/2sandbox_webhook_url.png)
-
 Twilio can't reach your computer directly, so we need a tunnel: a public address that passes everything on to your server. [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/) makes one for free, without an account. Install it, and run this in a second terminal while your server is running:
 
 ```sh
 cloudflared tunnel --url http://localhost:3000
 ```
 
-It prints an address that ends in `trycloudflare.com`. The webhook URL is that address + `/incoming`. You get a new address every time you start the tunnel, so update it in the sandbox when that happens.
+Copy the HTTPS address ending in `trycloudflare.com` and add `/incoming`. Paste that full URL into the custom webhook field you found earlier in Twilio. Select **POST** and save. Whenever you restart the tunnel, update the address in Twilio and in the next step.
 
-We can now finally read messages that are sent to the bot. Add a webhook handler with a simple `console.log()` 👇
+Add `.env` to your project’s `.gitignore`. Create a private `.env` file with two lines, replacing the placeholders with your account’s Auth Token from the Twilio console and that exact webhook URL:
+
+```text title=".env"
+TWILIO_AUTH_TOKEN=your_auth_token
+TWILIO_WEBHOOK_URL=https://your-tunnel.trycloudflare.com/incoming
+```
+
+The tunnel is public. We’ll [check Twilio’s signature](https://www.twilio.com/docs/usage/webhooks/webhooks-security) before we accept each message. Replace the comment in `server.js` with this check and the echo handler below it:
 
 ```js
-app.post('/incoming', (req, res) => {
-  console.log(req.body)
+const { validateRequest } = require('twilio')
+app.use('/incoming', (req, res, next) => {
+  const valid = validateRequest(
+    process.env.TWILIO_AUTH_TOKEN,
+    req.get('X-Twilio-Signature') || '',
+    process.env.TWILIO_WEBHOOK_URL,
+    req.body
+  )
+  if (!valid) return res.sendStatus(403)
+  next()
 })
 ```
 
-When you send a message to your bot, you should be able to see something like this in your terminal 👨‍💻
-
-![Console output of a program running](https://cdn.hackclub.com/01a29d4e-56cb-7534-99c8-927167a43f4a/6app_running.png)
-
-Building an Echo bot would look something like this, using `twiml` to write a message 👇
 
 ```js
 app.post('/incoming', (req, res) => {
@@ -104,7 +91,7 @@ app.post('/incoming', (req, res) => {
 })
 ```
 
-But, since we're actually trying to build a useful bot—let's use informative APIs!
+Restart the app with `node --env-file=.env server.js` and send `Hello` from your phone. It should reply `Hello`. Use this command from now on so Node loads both settings.
 
 ## 🌐 Fetching Information
 
@@ -121,7 +108,7 @@ const base =
 async function lookUp(query) {
   const response = await fetch(base + encodeURIComponent(query))
   const body = await response.json()
-  const text = body.Abstract || body.RelatedTopics[0]?.Text
+  const text = body.Abstract || body.RelatedTopics?.[0]?.Text
   if (!text) return "Sorry, I couldn't find anything about that."
   return body.Heading + '\n\n' + text
 }
@@ -133,32 +120,23 @@ Pretty straight forward, right? 😄 `encodeURIComponent` makes sure that spaces
 
 ## 🛠️ Putting it all together
 
-To make our actual bot, copy `base` and the `lookUp` function into `server.js`. All we need to do now is get the query from our request, which we can get as `req.body.Body`, and use `twiml` to send back what `lookUp` found
+Copy `base` and `lookUp` into `server.js`. Keep the signature check. Replace the echo `app.post` with this one. Twilio puts the incoming text in `req.body.Body`. The bot sends that text to DuckDuckGo, so try a public topic without personal details.
 
 ```js
 app.post('/incoming', async (req, res) => {
   const twiml = new MessagingResponse()
-  twiml.message(await lookUp(req.body.Body))
+  try {
+    const answer = await lookUp(req.body.Body || '')
+    twiml.message(answer.slice(0, 1500))
+  } catch {
+    twiml.message('I couldn’t reach the search service. Try again later.')
+  }
   res.writeHead(200, { 'Content-Type': 'text/xml' })
   res.end(twiml.toString())
 })
 ```
 
-You now have a fully-functioning WhatsApp bot! Send anything you want to know about your bot 🤖 and you should see it respond super fast 💬 ⚡
-
-Adding welcome messages and a little formatting is quite simple, look at [my own bot](https://github.com/jajoosam/wikibot) to see how I did it 👨‍💻
-
-## 🔗 Sharing the bot
-
-For others to use this bot, they'll need to join your sandbox first—and send a message just like you did earlier 👉 `join <two-words>`
-
-You can create links with this text too. For example, this link lets you join my bot 👇
-
-    https://wa.me/14155238886?text=join ultramarine-tapir
-
-`14155238886` is my bot's number, while `ultramarine-tapir` is the sandbox phrase.
-
-Now, go ahead and share your bot on the `#ship` channel on the [Hack Club Slack](https://slack.hackclub.com)!
+Restart `server.js` and send `Raccoon`. You should get a short description in WhatsApp. If you get a 403 response in the tunnel, make sure the full HTTPS URL in `.env` matches Twilio’s webhook exactly, including `/incoming`. Stop the server and the tunnel with Ctrl+C when you’re done.
 
 ## ⚡ What's next?
 

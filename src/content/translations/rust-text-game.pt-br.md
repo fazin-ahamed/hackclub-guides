@@ -29,33 +29,34 @@ O código completo pode ser visto [no GitHub](https://github.com/hackropolis/sti
 
 ### Preparando seu projeto
 
-[Instale o Rust](/guides/place-to-code/#rust) (em inglês) no seu próprio computador. Depois, abra um terminal e crie o projeto:
+[Instale o Rust com o rustup](https://rustup.rs/). Abra um novo terminal e digite `rustc --version` e `cargo --version`. Quando os dois comandos mostrarem uma versão, crie o projeto e entre na pasta dele.
 
 ```sh
 cargo new app-texto-rust
 cd app-texto-rust
 ```
 
-## Parte 2: Estrutura de arquivos e o gerente de pacotes de carga 🏗
+## Parte 2: Estrutura de arquivos e o gerenciador de pacotes Cargo 🏗
 
 Seu projeto no Rust, no mínimo, deve ter este aspecto:
 
 ```
 Cargo.toml
-main.rs
+src/
+  main.rs
 ```
 
 [**Cargo**](https://doc.rust-lang.org/cargo/) é o [gestor de pacotes](https://pt.wikipedia.org/wiki/Sistema_gestor_de_pacotes) que é usado entre a grande maioria dos desenvolvedores do Rust (também conhecida como "Rustaceanos"). É uma ferramenta conveniente que lida com muitas coisas, incluindo, mas não se limitando às seguintes:
 
-- **Construir**: O processo que usamos para descrever o processo onde o [compilador](https://pt.wikipedia.org/wiki/Compilador) (neste caso, o **cargo**) traduz o código que você pode escrever e ler para um formato que seu computador possa entender.
+- **Compilar o código**. O Cargo chama o compilador `rustc` para transformar o código em um programa executável.
 
-- **Instalar bibliotecas de software ("caixas") e dependências**: O software depende de outras bibliotecas de software. O Cargo permite que você baixe bibliotecas de software que você encontrou na internet para seus projetos. Por exemplo, o Hack Clubber [@anirudhb](https://github.com/anirudhb) usou a biblioteca [Serenity](https://crates.io/crates/serenity) para interagir com o Discord de uma maneira muito mais fácil.
+- **Instalar bibliotecas de software (crates) e dependências**: O software depende de outras bibliotecas de software. O Cargo permite que você baixe bibliotecas de software que você encontrou na internet para seus projetos. Por exemplo, o Hack Clubber [@anirudhb](https://github.com/anirudhb) usou a biblioteca [Serenity](https://crates.io/crates/serenity) para interagir com o Discord de uma maneira muito mais fácil.
 
 - **Distribuir seus programas**: Compartilhar é cuidar! O **Cargo** também pode ajudá-lo a publicar seu código no [crates.io](https://crates.io) junto com alguns detalhes adicionais que explicarei daqui a pouco. É particularmente útil em situações em que você deseja ser creditado por seu trabalho ou se você quiser usar [versões](https://pt.wikipedia.org/wiki/Versionamento_de_software). Todos estes detalhes estão incluídos no arquivo `Cargo.toml`, que explicarei em pouco tempo.
 
 ### Parte 2.1: O Manifesto (Cargo.toml)
 
-O arquivo `cargo.toml` é o manifesto do seu projeto, que descreve seu projeto e suas dependências. Eis como seria um exemplo do arquivo `Cargo.toml`:
+O arquivo `Cargo.toml` é o manifesto do seu projeto, que descreve seu projeto e suas dependências. Eis como seria um exemplo do arquivo `Cargo.toml`:
 
 `Cargo.toml`:
 
@@ -63,20 +64,15 @@ O arquivo `cargo.toml` é o manifesto do seu projeto, que descreve seu projeto e
 [package]
 name = "app-texto-rust"
 version = "0.1.0"
-authors = ["João Silva <joao.silva@exemplo.com>"]
-edition = "2018"
+edition = "2024"
+
+[dependencies]
 ```
 
 - `name` define como seu programa é chamado.
 - `version` define a versão de seu programa. É particularmente útil se você quiser emitir atualizações para as pessoas que estão utilizando seu programa!
-- `authors` é onde você coloca os nomes das pessoas que escreveram o programa.
-- `edition` descreve a versão de Rust que você quer que este projeto utilize. Você deve mantê-la como `2018` para ter certeza de utilizar os recursos mais recentes.
-
-Se você quiser adicionar mais de um autor, você deve separar cada autor com uma vírgula e usar aspas:
-
-```toml
-authors = ["João Silva <joao.silva@exemplo.com>", "Maria Silva <maria.silva@exemplo.com>"]
-```
+- `edition` indica a edição da linguagem usada pelo projeto. Mantenha a que o Cargo gerou.
+- A seção `[dependencies]` lista os pacotes externos. Neste projeto, só usaremos a biblioteca padrão e podemos deixar a seção vazia.
 
 Há também alguns items adicionais como _tables_ e _keys_ que você deve dar uma olhada, tais como `license` ou `[[bin]]`. Você pode ler mais sobre o manifesto aqui: [https://doc.rust-lang.org/cargo/reference/manifest.html](https://doc.rust-lang.org/cargo/reference/manifest.html)
 
@@ -88,7 +84,7 @@ Para começar, vamos começar com algo simples para nos aconchegar escrevendo um
 
 Se você está familiarizado com o essencial da programação e do Rust, sinta-se à vontade para pular esta seção.
 
-- Abra o arquivo `main.rs`. Você verá o seguinte (ou algo semelhante):
+- Abra o arquivo `src/main.rs`. Você verá o seguinte (ou algo semelhante):
 
 ```rust
 fn main() {
@@ -102,15 +98,15 @@ Vamos fazer um rápido resumo do que está acontecendo aqui:
 
 Esta é uma função muito importante! Quando os programas são executados, eles geralmente fazem o que a função main() lhes diz para fazer.
 
-- `println!()` é uma função diferente que se destina a "imprimir" informações na tela do jogador.
+- `println!` é uma macro que exibe uma linha de texto no terminal.
 
 Essa operação é chamada de "imprimir" porque executar um programa nem sempre envolvia telas - ao invés disso, impressoras reais estavam envolvidas!
 
 - _Ponto-e-vírgula_ significa que a instrução termina aí. Eles estão lá para dar ordem e coerência ao nosso código.
 
-A fim de entender a importância dos ponto-e-vírgula, farei com que o computador imprima duas coisas diferentes em uma linha:
+Experimente imprimir duas mensagens, uma em cada linha.
 
-`main.rs`:
+`src/main.rs`:
 
 ```rust
 fn main() {
@@ -119,7 +115,7 @@ fn main() {
 }
 ```
 
-É possível perceber duas coisas a a partir daqui;
+Repare no que muda ao executar esse exemplo.
 
 - Os espaços não importam. (Mas eles fazem tudo parecer muito mais agradável, não é mesmo?)
 
@@ -127,14 +123,11 @@ fn main() {
 
 ---
 
-Agora, vamos executar o código que você escreveu. Abra um terminal na pasta em que seu projeto reside e execute os seguintes comandos:
+No terminal, dentro de `app-texto-rust`, execute o comando abaixo. O Cargo compila e executa o programa. Você deve ver as duas mensagens, uma em cada linha.
 
-```bash
-cargo build
-./target/debug/app-texto-rust
+```sh
+cargo run
 ```
-
-Se você tiver sorte o suficiente, agora você deve ver um pedaço de texto alegre dizendo `Hello World!`
 
 ## Parte 4: Escrevendo o jogo ✍
 
@@ -144,7 +137,7 @@ Vamos começar!
 
 ### Parte 4.1: Criando um pouco de texto
 
-Neste momento, nosso código se parece com isso.
+Volte ao primeiro exemplo em `src/main.rs`.
 
 ```rust
 fn main() {
@@ -154,7 +147,7 @@ fn main() {
 
 Porém, `Hello World!` não se parece como algo que se veria em um jogo, certo? Então, vamos mudar isso. Mude o texto dentro das citações para algo mais apropriado. Vamos mudá-lo para `Olá corajoso explorador! Quer embarcar em uma aventura?`.
 
-Agora execute seu programa novamente. Em vez de `Hello World!`, coloque o que você escreveu acima.
+Salve e execute `cargo run` novamente. A pergunta já deve aparecer no terminal.
 
 ### Parte 4.2: Entrada do usuário
 
@@ -162,9 +155,9 @@ Um jogo precisa dar a possibilidade de interagir com ele e modificar a aventura.
 
 Assim, vamos escrever uma nova função que aceitará ler a resposta do jogador e reagir de acordo.
 
-Para simplificar, o jogador só deverá responder com uma palavra começando com "S", que inclui palavras como "Sim", "Si", "SimSim", ou "Sanduíche" (como uma consequência engraçada não intencional), da mesma forma com a letra "N". Para isso, vamos criar um novo arquivo com o nome de `prompts.rs` e vamos escrever o seguinte nele:
+Para simplificar, qualquer palavra que comece com “s” ou “S” vale como “sim”. Isso inclui até “sanduíche”! Qualquer outra resposta vale como “não”. Em `src/main.rs`, adicione este trecho **antes** de `fn main()`. Mantenha a pergunta dentro de `main`.
 
-`main.rs`:
+`src/main.rs`:
 
 ```rust
 use std::io;
@@ -175,27 +168,25 @@ fn prompt() -> bool {
 
   return entrada.to_ascii_lowercase().starts_with("s");
 }
-
-fn main() {...}
 ```
 
 Eu sei que isto é bastante para absorver, mas não se preocupe! Vamos passar pelo que está acontecendo aqui mais uma vez, linha por linha:
 
 - `use std::io;`
 
-  A importação de bibliotecas nos permite utilizar código instalado pelo cargo, ou empacotado no Rust (biblioteca padrão). Ao importar `std::io` (onde `std` significa biblioteca padrão, também conhecida como Rust), ganhamos acesso a mais funções que nos permitem realizar operações de "entrada/saída" (como `println!()`, mas mais avançadas!).
+  Aqui, `std` é a biblioteca padrão do Rust. Importamos o módulo `io` para poder ler o que o jogador digitar no terminal.
 
 - `fn prompt() -> bool {`
 
-  Todas as funções destinam-se a devolver alguma saída, que é visível para o jogador, para outros programas ou partes do mesmo programa. Neste caso, definimos uma nova função chamada `prompt()`, que retornará um valor conhecido como `bool`, que significa "boolean" (booleano). Os tipos de dados booleanos só podem aceitar dois valores, que são denotados com as palavras `true` (verdadeiro) ou `false` (falso) na linguagem de programação Rust. Eles recebem o nome do matemático George Boole e são possivelmente a instância mais simples da [álgebra booliana](https://pt.wikipedia.org/wiki/%C3%81lgebra_booliana) no campo da ciência da computação.
+  O tipo de retorno `bool` indica que `prompt` devolve `true` ou `false`. Vamos usar esse valor para escolher o próximo passo da história.
 
 - `let mut entrada = String::new();`
 
-  Aqui, criamos um 'String' _mutável_. **Mutabilidade** define se você pode alterar o valor de uma variável. Já que estamos _inicializando_ uma nova string (o que significa que declaramos que a variável `entrada` existe e é uma `String`, mas ainda não houve nenhum valor que tenha sido _declarado_ a ela).
+  `String::new()` cria uma string vazia. A palavra `mut` permite alterar o conteúdo de `entrada` quando o jogador digitar uma resposta.
 
 - `io::stdin().read_line(&mut entrada).unwrap();`
 
-  Aqui, utilizando o módulo std `io` novamente, capturamos o que quer que o jogador esteja digitando até que ele aperte `Enter` dentro da variável `entrada`. A `&mut entrada` que você vê é a sintaxe de Rust para criar uma _referência_ mutável para uma variável. Neste caso, é assim que o método `read_line` é capaz de ler a partir de seu buffer de entrada padrão; ele coloca os bytes na memória referenciada pela referência mutável que é passada. Neste caso, você está passando uma referência mutável para `entrada`, então a linha resultante será colocada _diretamente_ naquela `String` sem que nenhuma nova "string" seja criada. Note que tivemos que adicionar explicitamente o especificador `mut` à nossa referência; as referências e variáveis no Rust são instanciadas como imutáveis, a menos que especifiquemos o contrário. Em nosso caso, estamos especificando-a como mutável para que possa ser, bem, mutada pelo método `read_line`.
+  `read_line` lê o que o jogador digita até apertar Enter. Com `&mut entrada`, passamos uma referência mutável para que o método grave a resposta diretamente na string que acabamos de criar. Se a leitura falhar, `unwrap()` interrompe o programa e mostra o erro.
 
 - `return entrada.to_ascii_lowercase().starts_with("s");`
 
@@ -203,21 +194,21 @@ Eu sei que isto é bastante para absorver, mas não se preocupe! Vamos passar pe
 
 ### Parte 4.3: Verificando a resposta!
 
-A fim de escrever uma história, faremos nosso programa reagir com base nas respostas que o jogador der. Em outras palavras, esta é a parte em que você escreve a lógica de seu próprio jogo! Dentro da função `main`, e em cima da macro `println!` (= uma função cujo nome termina com `!`), adicione o seguinte:
+Dentro de `main`, logo depois do `println!` que faz a pergunta, leia a resposta do jogador.
 
 ```rust
 let resposta = prompt();
 ```
 
-Agora você tem uma variável (imutável) chamada `resposta`, cujo tipo é um `bool`eano ( `verdadeiro` ou `falso`). Agora podemos verificar a resposta do jogador e tomar um curso de ação dependendo da situação:
+A variável `resposta` guarda o valor booleano devolvido pela função `prompt`.
 
-Vamos avaliar a resposta que o jogador nos deu!
+Acrescente esta condição logo depois da chamada a `prompt`.
 
 ```rust
 // Se a resposta do jogador for sim, imprima a mensagem
-if resposta == true {
+if resposta {
   println!("Êêê! Suas aspirações irão trazer coisas boas em sua vida.");
-// caso contrário, se a respota for não (ou qualquer outra coisa!)
+// caso contrário, se a resposta for não (ou qualquer outra coisa!)
 // imprima uma mensagem diferente, menos amigável
 } else {
   println!("Nãão, acho que deu ruim!");
@@ -228,51 +219,20 @@ Agora você pode criar um jogo adicionando, de forma semelhante, mais prompts, d
 
 ### Parte 4.4: Módulos do Rust
 
-Uau... já são muitas linhas escritas. Se acrescentássemos somente mais uma, isso já ficaria muito confuso! Já que estamos prestes a escrever muitas linhas diferentes que aparecerão dependendo das escolhas que o jogador fizer, pode valer a pena dividir nosso jogo em arquivos diferentes, em vez de apenas colocar tudo no `main.rs`!
+Uau... já são muitas linhas escritas. Se acrescentássemos somente mais uma, isso já ficaria muito confuso! Já que estamos prestes a escrever muitas linhas diferentes que aparecerão dependendo das escolhas que o jogador fizer, pode valer a pena dividir nosso jogo em arquivos diferentes, em vez de apenas colocar tudo no `src/main.rs`!
 
-Então, vamos criar um novo arquivo chamado `prompts.rs`! A estrutura de nosso diretório deve se parecer com esta:
+Crie o arquivo `src/prompts.rs` na mesma pasta de `src/main.rs`. Confira onde fica cada arquivo.
 
 ```
 Cargo.toml
-main.rs
-prompts.rs
+src/
+  main.rs
+  prompts.rs
 ```
 
-A fim de importar as funções que vamos escrever no `prompts.rs`, devemos acrescentar `mod prompts` na nossa primeira linha, para informar o compilador sobre a existência de nosso novo arquivo. Seu código deve agora estar assim:
+Mova `use std::io;` e a função `prompt` para `src/prompts.rs`. Nesse arquivo, crie uma função pública chamada `intro` com a pergunta e a decisão que antes estavam em `main`. Confira o arquivo completo.
 
-`main.rs`:
-
-```rust
-use std::io;
-mod prompts;
-
-fn prompt() -> bool {
-  let mut entrada = String::new();
-  io::stdin().read_line(&mut entrada).unwrap();
-
-  return entrada.to_ascii_lowercase().starts_with("s");
-}
-
-fn main() {
-  let resposta = prompt();
-  // Se a resposta do jogador for sim, imprima a mensagem
-  if resposta == true {
-    println!("Êêê! Suas aspirações irão trazer coisas boas em sua vida.");
-  // caso contrário, se a respota for não (ou qualquer outra coisa!)
-  // imprima uma mensagem diferente, menos amigável
-  } else {
-    println!("Nãão, acho que deu ruim!");
-  }
-}
-```
-
-Você pode ler mais sobre os módulos Rust aqui: [https://doc.rust-lang.org/rust-by-example/mod.html](https://doc.rust-lang.org/rust-by-example/mod.html)
-
-O Rust é instruído a executar a função chamada `intro`, que é exportada do `prompts`. Esta é uma função **associada**. Mas, atualmente, ela não existe. Vamos implementá-la agora?
-
-Abra o arquivo `prompts.rs`, e cole o seguinte:
-
-`prompts.rs`:
+`src/prompts.rs`:
 
 ```rust
 use std::io;
@@ -285,11 +245,12 @@ fn prompt() -> bool {
 }
 
 pub fn intro() {
+  println!("Olá, corajoso explorador! Quer embarcar em uma aventura?");
   let resposta = prompt();
   // Se a resposta do jogador for sim, imprima a mensagem
-  if resposta == true {
+  if resposta {
     println!("Êêê! Suas aspirações irão trazer coisas boas em sua vida.");
-  // caso contrário, se a respota for não (ou qualquer outra coisa!)
+  // caso contrário, se a resposta for não (ou qualquer outra coisa!)
   // imprima uma mensagem diferente, menos amigável
   } else {
     println!("Nãão, acho que deu ruim!");
@@ -297,15 +258,11 @@ pub fn intro() {
 }
 ```
 
-Você notará que o código é semelhante, mas ele tem algumas pequenas mudanças:
+O modificador `pub` permite que `main` chame `intro`. Já `prompt` só é usada dentro de `prompts`, então pode continuar privada.
 
-- Antes de mais nada, removemos `mod prompts;`. Não queremos utilizar o arquivo com o qual estamos trabalhando.
-- Renomeamos a função `main` para `intro`. Como a função `main` têm um nome especial para Rust, tivemos que mudar seu nome.
-- Também acrescentamos o modificador `pub` à nossa função, o que nos permite chamar essa função de outros arquivos (que importam `prompt.rs`).
+Substitua todo o conteúdo de `src/main.rs` por este trecho. A declaração `mod prompts;` faz o compilador procurar o módulo em `src/prompts.rs`.
 
-Vamos agora utilizar a função que escrevemos no `main.rs`. Substitua todo o código na função `main.rs` por apenas uma chamada para a função intro, como abaixo:
-
-`main.rs`:
+`src/main.rs`:
 
 ```rust
 mod prompts;
@@ -315,11 +272,13 @@ fn main() {
 }
 ```
 
-### Parte 4.4: Escrevendo um jogo completo
+Salve os dois arquivos, rode `cargo run` e teste tanto “sim” quanto “não”.
 
-A fim de tornar o jogo mais satisfatório, divertido e cativante, é preciso haver mais diálogo!
+### Parte 4.5: Escrevendo um jogo completo
 
-`main.rs`:
+Agora mantenha `src/main.rs` como está e substitua `src/prompts.rs` pelo exemplo abaixo. Veja como cada resposta leva a um desfecho ou à próxima pergunta.
+
+`src/main.rs`:
 
 ```rust
 mod prompts;
@@ -329,7 +288,7 @@ fn main() {
 }
 ```
 
-`prompts.rs`:
+`src/prompts.rs`:
 
 ```rust
 use std::io;
@@ -342,12 +301,12 @@ fn prompt() -> bool {
 }
 
 // primeiro prompt
-pub fn intro() -> () {
+pub fn intro() {
   println!("Alguém está te ligando, você atende?");
 
   // se prompt() retorna true (verdadeiro), é suficiente para o rust continuar!
   // algumas outras expressões que também são verdadeiras são 2 == 2,
-  // 1 > 0, ou apenas a palvara true.
+  // 1 > 0, ou apenas a palavra true.
   if prompt() {
     telefone_atendido();
   } else {
@@ -356,8 +315,8 @@ pub fn intro() -> () {
 }
 
 // segundo prompt
-pub fn telefone_atendido() -> () {
-  println! ("Você ouve uma voz do outro lado da linha: 'Já faz muito tempo, vamos se encontrar?'");
+pub fn telefone_atendido() {
+  println!("Você ouve uma voz do outro lado da linha: 'Já faz muito tempo, vamos nos encontrar?'");
   println!("Sua voz parece vagamente familiar, e ela soa um pouco angustiada. Você aceita?");
 
   if prompt() {
@@ -370,7 +329,7 @@ pub fn telefone_atendido() -> () {
 }
 
 // terceiro prompt
-pub fn desafio_aceito() -> () {
+pub fn desafio_aceito() {
   println!("Você se encontra com um velho amigo e ele lhe entrega uma bolsa cheia de dinheiro");
   println!("Seu amigo diz: 'Pegue a bolsa, não faça perguntas.");
   println!("Parabéns! Você agora é rico e já cobriu o suficiente suas necessidades materiais, mas será que isso representa a verdadeira felicidade? Você pode ter ganho o jogo, mas não ganhou na vida.");
@@ -378,7 +337,7 @@ pub fn desafio_aceito() -> () {
 }
 ```
 
-O que está acontecendo aqui é bastante simples: Se o jogador atender seu telefone (`telefone_atendido()`), ele prossegue. Se não atender, ele perde. Depois de ouvir o que o chamador tem a dizer, ele perderá se aceitar a proposta do chamador (`desafio_aceito()`), mas ele ganhará se não o fizer.
+Execute `cargo run` na pasta que contém `Cargo.toml`. Teste três caminhos. Recuse a chamada, atenda e recuse o convite ou aceite os dois. Qual função imprime cada final?
 
 Não apenas enganamos o jogador tomando as decisões mais óbvias, e depois jogando esta bomba nuclear moral na cara dele, mas também podemos preparar o terreno para uma sequência, caso eles decidam que receber muito dinheiro de graça é _muito bom para ser verdade!_
 

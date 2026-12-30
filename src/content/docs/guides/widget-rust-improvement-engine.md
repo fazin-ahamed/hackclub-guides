@@ -1,15 +1,16 @@
 ---
 title: "Rust Improvement Engine (JavaScript browser extension)"
-description: "Build a JavaScript Chrome extension content script that replaces every Rust mention on a page with Blazing Fast."
+description: "Build a Chrome extension that changes Rust to Blazing Fast in the text of a test page."
 topics: [Web]
 languages: ["JavaScript"]
 tags: ["JavaScript", "Chrome extension", "browser extension"]
+ysws: widget
 difficulty: beginner
 time: "1 hour"
 source: https://github.com/hackclub/widget/blob/main/docs/guides/rust-improvement-engine.md
 license: none
 ---
-Build a content script that changes text on a page: every "Rust" becomes "Blazing Fast".
+Build a content script that turns “Rust” into “Blazing Fast” on a test page.
 
 ## 1. Make the folder
 
@@ -19,7 +20,7 @@ Build a content script that changes text on a page: every "Rust" becomes "Blazin
 
 ## 2. Add manifest.json
 
-`manifest.json` tells Chrome the extension name, version, permissions, and which script should run on web pages. Use Manifest V3. The content script should run on http and https pages so it can look for the word Rust.
+`manifest.json` tells Chrome the extension name, version, permissions, and which script should run on web pages. Use Manifest V3. Start with just the Rust test page so the extension won't change other sites you visit.
 
 ```json
 {
@@ -29,7 +30,7 @@ Build a content script that changes text on a page: every "Rust" becomes "Blazin
   "description": "Changes every instance of Rust into Blazing Fast.",
   "content_scripts": [
     {
-      "matches": ["http://*/*", "https://*/*"],
+      "matches": ["https://widget.hackclub.com/rust-test/*"],
       "js": ["content.js"]
     }
   ]
@@ -38,7 +39,7 @@ Build a content script that changes text on a page: every "Rust" becomes "Blazin
 
 ## 3. Write content.js
 
-`content.js` runs inside each matching page. Use a TreeWalker to visit text nodes only. That avoids breaking buttons, links, images, scripts, and layout.
+`content.js` runs inside each matching page. Use a TreeWalker to visit text nodes. Some contain code, styles or text the reader is editing, so we'll skip those.
 
 ```js
 const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -46,7 +47,10 @@ const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 let textNode = walker.nextNode();
 
 while (textNode) {
-  textNode.nodeValue = textNode.nodeValue.replaceAll("Rust", "Blazing Fast");
+  const parent = textNode.parentElement;
+  if (!parent.isContentEditable && !parent.closest("script, style, textarea")) {
+    textNode.nodeValue = textNode.nodeValue.replaceAll("Rust", "Blazing Fast");
+  }
   textNode = walker.nextNode();
 }
 ```
@@ -66,7 +70,3 @@ Write a short title and description, plus a few lines on how to load it in Chrom
 1. Open https://widget.hackclub.com/rust-test/ and refresh after loading the extension.
 2. Confirm Rust becomes Blazing Fast while other page text still works.
 3. After editing `content.js`, click the reload button on the extension in `chrome://extensions` before testing again.
-
-## 7. Put your code on GitHub
-
-Create a public repository named `rust-improvement-engine`, upload the three files, and commit them.

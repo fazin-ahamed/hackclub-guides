@@ -45,3 +45,4 @@ assigner tool.
 - For the testpoints/battery pads, I used
   `TestPoint:TestPoint_Pad_D2.0mm`, but you can use larger.
 
+Next: [Layout and firmware](/guides/jolts-guides-split-keyboard-04-layout-and-firmware/)

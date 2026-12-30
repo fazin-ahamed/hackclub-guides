@@ -12,14 +12,18 @@ category: "Projects"
 languages: ["C++"]
 tags: ["esp32", "xiao", "kicad", "onshape", "alarm clock", "pcb", "cad", "xiao esp32-c3"]
 difficulty: intermediate
-time: "6 hours"
+time: "8 hours"
 finish: false
-imported: true
+changed: improved
 ---
 
 ## Getting started
 
-Welcome to **BLARE** - A [Hack Club](https://hackclub.com) you-ship-we-ship project where you'll learn to build your own alarm clock.
+In this guide you design and build your own alarm clock, from the first idea to the code that wakes you up. It was first written for BLARE, a Hack Club program that has ended, so you buy the parts yourself now.
+
+:::caution[The alarm code is new]
+The code in the Firmware section was added later, and nobody has tested it on a finished clock yet. If something doesn't work on yours, please [report it](https://github.com/fazin-ahamed/hackclub-guides/issues).
+:::
 
 ### What you'll build
 A fully functional alarm clock to help get you out of bed in the morning, including:
@@ -27,8 +31,9 @@ A fully functional alarm clock to help get you out of bed in the morning, includ
 - Custom case with a screen and controls
 - Code to get your alarm clock up and running
 
-### What you'll get
-A kit containing:
+### Shopping list
+This is what the clock in this guide uses. Compare a few shops, because prices differ a lot:
+
 - 1x [Seeed XIAO ESP32C3](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started)
 - 12x [MX-Style Keyboard Switches](https://cdn.shopify.com/s/files/1/0565/8070/2297/files/SPEC-KS-3Y10B050NW-X1-Yellow_Switch.pdf?v=1675841028)
 - 12x White Blank DSA Keycaps
@@ -46,7 +51,7 @@ A kit containing:
 If you ever get stuck, ask in the [#blare](https://hackclub.enterprise.slack.com/archives/C0BC47NPFT9) channel on the [Hack Club Slack](https://slack.hackclub.com/).
 
 ### Prerequisites
-**No prior experience required**. If you can use a computer, you can do this. The guide covers everything you need.
+You need a computer that runs KiCad, a soldering iron, and a 3D printer or someone who can print for you. The guide explains each step, but it's easier if you've soldered something small and changed an Arduino sketch before.
 
 ### Next Steps
 Start by planning out what you want to build. The Planning section below covers it.
@@ -57,7 +62,7 @@ In this step, we're going to get a vision of what you want to make: what feature
 
 Make it a weird shape, add a cool feature, or just make it really polished! The point is that you should know what you want to make ahead of time, you can always adjust this along the way.
 
-Start by writing down what you want your clock to do, display the time, use a code to turn off in the morning, play custom tunes, whatever! Once you have an idea of what features you want, lay out the parts you'll use to make it happen. Here are the parts that will be included with your kit:
+Start by writing down what you want your clock to do, display the time, use a code to turn off in the morning, play custom tunes, whatever! Once you have an idea of what features you want, lay out the parts you'll use to make it happen. These are the parts from the shopping list:
 - Seeed XIAO ESP32C3
 - 2.25in TFT display
 - 12 Keyboard Switches and Keycaps, with diodes if you need a matrix
@@ -66,7 +71,7 @@ Start by writing down what you want your clock to do, display the time, use a co
 - Some screws and heatset inserts for assembly
 
 
-You can always add some parts that aren't included in the kit, such as an actual speaker, light, touchscreen, whatever!
+You can always add other parts, such as an actual speaker, light, touchscreen, whatever!
 
 ### Budgeting GPIOs
 
@@ -78,7 +83,7 @@ Your ESP32 has 11 GPIO pins, that means you have 11 pins to use for input and ou
 - 4 for your screen (more info below)
 - Rest for your keyswitches
 
-After your buzzer and screen, you have 6 pins left for your keyswitches. This translates to 6 keys wired straight, or 9 keys in a matrix. (Your kit includes 12 keys, this is because the microcontroller I was using before had 12 GPIO pins, but that ran out of stock so here we are :sob. You can still technically get 12 keys working, even with the screen and buzzer, but I'm not gonna explain those techniques here, because they're somewhat advanced. If you really want more than 9 keys, do the research yourself!)
+After your buzzer and screen, you have 6 pins left for your keyswitches. This translates to 6 keys wired straight, or 9 keys in a matrix. The clock in this guide uses 4 keys, each wired straight to its own pin.
 
 Your screen is one place where you can make some optimizations, here's a rundown of the pins:
 
@@ -89,7 +94,7 @@ Your screen is one place where you can make some optimizations, here's a rundown
 - RST - Reset pin, pull to LOW to reset the display, to save a pin, just connect to 3.3V.
 - DC - Data/Command, tells the display if the incoming byte is a command or pixel data. Connect to a GPIO.
 - CS - Chip Select, enables the display on the SPI bus, and also necessary for some bootup stuff. Connect to GPIO.
-- BL - Backlight, powers the LED backlight this pin is active low (don't ask me why) so connecting it to GND means the backlight is powered. Connect to GND.
+- BL - Backlight, powers the LED backlight this pin is active low on this screen, so the light is on when the pin is connected to GND. Connect to a GPIO if you want to switch the light from code, or to GND to keep it on.
 
 ## Designing your PCB
 
@@ -127,6 +132,26 @@ After, your schematic should look something like this:
 Next, we need to actually wire these components together! To do so, press the `W` key on your keyboard. This should make a green wire start to appear.
 
 ![schematic-wired](https://cdn.hackclub.com/01a297aa-4ad8-73c0-b1f0-4cd8cf69e26a/schematic-wired.png)
+
+These are the same connections as a table. The code at the end of this guide uses exactly these pins:
+
+| XIAO pin | Connects to |
+| --- | --- |
+| D0 | Key 1, other side to GND |
+| D1 | Key 2, other side to GND |
+| D2 | Key 3, other side to GND |
+| D3 | Key 4, other side to GND |
+| D4 | Screen DC |
+| D5 | Screen CS |
+| D6 | Screen BL |
+| D7 | Buzzer +, other side to GND |
+| D8 | Screen RST |
+| D9 | Screen SCL |
+| D10 | Screen SDA |
+| 3V3 | Screen VCC |
+| GND | Screen GND |
+
+A few tips for drawing it:
 
 * To get the GND and +3V3 symbol, press `P` and search for it!
 * To get the labels, like SCL and SDA, press `L` and type what you want to name it! Labels are kinda like wireless connections, and they make it much easier to keep a clean schematic!
@@ -326,111 +351,36 @@ This opens a new part studio where you can see the screen and the PCB while you 
 
 ## Firmware
 
-This will be a very barebones guide on just how to get started with firmware.
+Time to make it an alarm clock. The code gets the time over Wi-Fi, shows it on the screen, and beeps when it's time to get up. We'll use the **Arduino IDE**, which you can [download here](https://www.arduino.cc/en/software/).
 
-We will be using **Arduino IDE**, download it [here](https://www.arduino.cc/en/software/)
+### Set up the Arduino IDE
 
-### What you'll need
+1. Follow the "Software Preparation" steps in the [Seeed docs](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/) to add the ESP32 boards.
+2. Choose **XIAO_ESP32C3** as the board, and the port your board is on.
+3. Open the Library Manager and install **Adafruit ST7735 and ST7789 Library** and **Adafruit GFX Library**. If it asks to install other libraries they need, choose **Install All**.
 
-Before we start, a few things need to be installed.
+### Test the screen first
 
-Follow the first few steps of the `Software Preperation` guide in the docs [here](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/) on how to install the ESP 32 board in Arduino IDE
+Start with only the screen, so you know the wiring is right before you add more. The screen is 284x76 pixels, which is an unusual size, so the code needs a small extra class to set the offsets.
 
-Install the following libraries:
-- Adafruit_ST7735 and ST7789
-- Adafruit_GFX
+Upload this sketch:
 
-Use the library manager to install these! Install all the pre-reqs when the pop-up shows after you click install.
-
-You're all done! In your new sketch, include the following:
-
-```
+```cpp title="screen-test.ino"
 #include <Adafruit_GFX.h>
 #include <Adafruit_ST7789.h>
 #include <SPI.h>
-```
 
-Inside `void setup()`, include the following:
+#define TFT_DC   D4
+#define TFT_CS   D5
+#define TFT_BL   D6
+#define TFT_RST  D8
+#define TFT_SCLK D9  // labeled SCL on the screen
+#define TFT_MOSI D10 // labeled SDA on the screen
 
-`Serial.begin(115200);`
-
-This makes sure that the ESP 32 can communicate with the computer over serial.
-
-As a general rule of thumb, if you would like to create a variable/object, it should go outside of any method, if you would like to setup something (e.g. it should only run once such as connecting to wifi), it should be in void setup(), if you would like something to run continuously, it should be in `void loop()`.
-
-### TFT Screen
-
-In this project, we will be using an ST7789 screen, but it has a bit of an unusual resolution, 284x76 as opposed to a traditional 240x320.
-
-We need to define the pin variables that we will be connecting our screen to! Refer to the hardware section of the tutorial for the proper pin assignments. Create the variables as such:
-
-```
-#define TFT_SCLK 0 // labeled SCL on the screen
-#define TFT_MOSI 1 // labeled SDA on the screen
-#define TFT_RST 2
-#define TFT_DC 3
-#define TFT_CS 4
-#define TFT_BL 5
-```
-
-The numbers 0-5 will be changed based on your pin assignments on the ESP 32.
-
-Create your screen object:
-
-`Adafruit_ST7789 tft = Adafruit_ST7789(TFT_CS, TFT_DC, TFT_MOSI, TFT_SCLK, TFT_RST);`
-
-You can change "tft" to anything you would like.
-
-In your setup, initiate the screen:
-
-```
-tft.init(76, 284); // Our panel size (portrait)
-tft.setOffsets(82, 18); // Offsets for the weird resolution
-tft.invertDisplay(false); // Invert the colors (This display is flipped from normal)
-tft.setRotation(1); // Landscape, if it's upside down use 3!
-tft.fillScreen(ST77XX_BLACK); // clear the screen
-Serial.println("TFT Initialized!");
-tft.setCursor(0,0); // make the cursor at the top left
-```
-
-### loop()
-Every sketch needs two functions to compile: `setup()`, which runs once when the board powers on, and `loop()`, which runs over and over, forever, the moment `setup()` finishes.
-```
-void loop() {
-  // Your code goes here. Anything in here repeats forever!
-}
-```
-This is where continuous behavior lives: checking a button, updating the screen, blinking an LED. You might want to put a `delay(ms)` to slow things down if your code is running too fast. (`delay(1000)` waits one second).
-
-### General Methods
-
-```
-tft.print("STRING HERE");  // prints out the string
-tft.setCursor(x,y);        // the screen is 284x76! Think of it as a x,y grid
-tft.fillScreen(ST77XX_COLOR); // most of the main colors are here!
-tft.drawRect(Cursorx, Cursory, RectWidth, RectHeight, ST77XX_color); // draws a rectangle
-tft.fillRect(Cursorx, Cursory, RectWidth, RectHeight, ST77XX_color); // fills in a rectangle
-tft.setTextSize(integer);  // try it out! Use 1,2,3, etc.
-```
-
-### Complete Example
-```
-#include <Adafruit_GFX.h> // graphics library
-#include <Adafruit_ST7789.h> // driver for the ST7789 screen
-#include <SPI.h> 
-
-// Defining pins for the display, change according to your setup!!! Uses the white numbers on the ESP
-#define TFT_SCLK 0 // labeled SCL on the screen
-#define TFT_MOSI 1 // labeled SDA on the screen
-#define TFT_RST 2
-#define TFT_DC 3
-#define TFT_CS 4
-#define TFT_BL 5
-
-// Fix setColRowStart() by exposing it via a subclass
-class MyST7789 : public Adafruit_ST7789 {
+// This screen has an unusual size, so we need to set its offsets ourselves
+class ClockScreen : public Adafruit_ST7789 {
 public:
-  MyST7789(int8_t cs, int8_t dc, int8_t mosi, int8_t sclk, int8_t rst)
+  ClockScreen(int8_t cs, int8_t dc, int8_t mosi, int8_t sclk, int8_t rst)
     : Adafruit_ST7789(cs, dc, mosi, sclk, rst) {}
   void setOffsets(uint8_t col, uint8_t row) {
     _colstart = _colstart2 = col;
@@ -438,31 +388,226 @@ public:
   }
 };
 
-MyST7789 tft(TFT_CS, TFT_DC, TFT_MOSI, TFT_SCLK, TFT_RST);
+ClockScreen tft(TFT_CS, TFT_DC, TFT_MOSI, TFT_SCLK, TFT_RST);
 
-// setup() runs ONCE when the board powers on
 void setup() {
-  Serial.begin(115200); // lets the board talk to your computer
+  pinMode(TFT_BL, OUTPUT);
+  digitalWrite(TFT_BL, LOW); // LOW turns the backlight on
 
-  pinMode(TFT_BL, OUTPUT); // Set the backlight pin mode, or just wire it to 3.3V
-  digitalWrite(TFT_BL, LOW); // Turns the backlight ON, for some reason this screen is active Low, so setting it to LOW is really HIGH
-
-  tft.init(76, 284); // Our panel size (portrait)
-  tft.setOffsets(82, 18); // Offsets for the weird resolution
-  tft.invertDisplay(false); // Invert the colors (This display is flipped from normal)
-  tft.setRotation(1); // Landscape, if it's upside down use 3!
-  Serial.println("TFT Initialized!");
-
-  tft.fillScreen(ST77XX_BLACK); // clear the screen
+  tft.init(76, 284);
+  tft.setOffsets(82, 18);
+  tft.invertDisplay(false);
+  tft.setRotation(1); // use 3 if the picture is upside down
+  tft.fillScreen(ST77XX_BLACK);
 
   tft.setTextColor(ST77XX_WHITE);
   tft.setTextSize(6);
-  tft.setCursor(0,0); // Where the text is drawn, 0,0 is top left
-  tft.print(42); // Show whatever you want! Draws from the top left of the text/number/shape 
+  tft.setCursor(0, 0);
+  tft.print("Hello");
 }
 
-// loop() runs OVER and OVER, forever
 void loop() {
-  // add your code here!
 }
 ```
+
+You should see "Hello" on the screen. If the screen stays dark, change `LOW` to `HIGH` in the backlight line, and check the wires against the table above.
+
+### Know the drawing functions
+
+These are the ones you'll use most when you design your own clock face:
+
+```cpp
+tft.print("text");                       // writes text at the cursor
+tft.setCursor(x, y);                     // 0, 0 is the top left corner
+tft.setTextSize(2);                      // try 1, 2, 3 and so on
+tft.fillScreen(ST77XX_BLACK);            // clears the whole screen
+tft.drawRect(x, y, width, height, ST77XX_WHITE); // an empty rectangle
+tft.fillRect(x, y, width, height, ST77XX_WHITE); // a filled one
+```
+
+### Write the alarm clock
+
+Here is the whole clock. Make a new sketch, paste it in, and change the three lines at the top: your Wi-Fi name, your Wi-Fi password and your time zone. You can find the text for your time zone in [this list](https://github.com/nayarsystems/posix_tz_db/blob/master/zones.csv).
+
+```cpp title="alarm-clock.ino"
+#include <Adafruit_GFX.h>
+#include <Adafruit_ST7789.h>
+#include <SPI.h>
+#include <WiFi.h>
+#include <time.h>
+
+const char* WIFI_NAME = "your Wi-Fi name";
+const char* WIFI_PASSWORD = "your Wi-Fi password";
+const char* TIME_ZONE = "EST5EDT,M3.2.0,M11.1.0"; // New York
+
+#define TFT_DC   D4
+#define TFT_CS   D5
+#define TFT_BL   D6
+#define BUZZER   D7
+#define TFT_RST  D8
+#define TFT_SCLK D9
+#define TFT_MOSI D10
+
+const int KEYS[4] = {D0, D1, D2, D3};
+
+class ClockScreen : public Adafruit_ST7789 {
+public:
+  ClockScreen(int8_t cs, int8_t dc, int8_t mosi, int8_t sclk, int8_t rst)
+    : Adafruit_ST7789(cs, dc, mosi, sclk, rst) {}
+  void setOffsets(uint8_t col, uint8_t row) {
+    _colstart = _colstart2 = col;
+    _rowstart = _rowstart2 = row;
+  }
+};
+
+ClockScreen tft(TFT_CS, TFT_DC, TFT_MOSI, TFT_SCLK, TFT_RST);
+
+int alarmHour = 7;
+int alarmMinute = 0;
+bool alarmOn = true;
+
+bool ringing = false;
+bool alreadyRang = false; // so it doesn't start again in the same minute
+bool beeping = false;
+
+bool keyDown[4] = {false, false, false, false};
+unsigned long keyChanged[4] = {0, 0, 0, 0};
+
+// True once each time a key is pressed down
+bool pressed(int i) {
+  bool down = digitalRead(KEYS[i]) == LOW;
+  if (down != keyDown[i] && millis() - keyChanged[i] > 30) {
+    keyDown[i] = down;
+    keyChanged[i] = millis();
+    return down;
+  }
+  return false;
+}
+
+void setBeep(bool on) {
+  if (on == beeping) return;
+  beeping = on;
+  if (on) {
+    tone(BUZZER, 2000);
+  } else {
+    noTone(BUZZER);
+  }
+}
+
+void draw(int hour, int minute) {
+  char text[24];
+
+  tft.setTextColor(ST77XX_WHITE, ST77XX_BLACK);
+  tft.setTextSize(6);
+  tft.setCursor(4, 2);
+  snprintf(text, sizeof(text), "%02d:%02d", hour, minute);
+  tft.print(text);
+
+  tft.setTextSize(2);
+  tft.setCursor(4, 56);
+  snprintf(text, sizeof(text), "Alarm %02d:%02d %s", alarmHour, alarmMinute, alarmOn ? "on " : "off");
+  tft.print(text);
+}
+
+void setup() {
+  Serial.begin(115200);
+
+  for (int i = 0; i < 4; i++) {
+    pinMode(KEYS[i], INPUT_PULLUP);
+  }
+  pinMode(BUZZER, OUTPUT);
+  pinMode(TFT_BL, OUTPUT);
+  digitalWrite(TFT_BL, LOW);
+
+  tft.init(76, 284);
+  tft.setOffsets(82, 18);
+  tft.invertDisplay(false);
+  tft.setRotation(1);
+  tft.fillScreen(ST77XX_BLACK);
+  tft.setTextColor(ST77XX_WHITE);
+  tft.setTextSize(2);
+  tft.setCursor(4, 4);
+  tft.print("Connecting...");
+
+  WiFi.begin(WIFI_NAME, WIFI_PASSWORD);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+
+  // Ask a time server for the time, and wait until it answers
+  configTzTime(TIME_ZONE, "pool.ntp.org");
+  struct tm now;
+  while (!getLocalTime(&now)) {
+    Serial.println("Waiting for the time...");
+  }
+
+  tft.fillScreen(ST77XX_BLACK);
+}
+
+void loop() {
+  static int shownMinute = -1;
+  bool redraw = false;
+
+  struct tm now;
+  if (!getLocalTime(&now, 10)) return;
+
+  if (pressed(0)) { alarmHour = (alarmHour + 1) % 24; redraw = true; }
+  if (pressed(1)) { alarmMinute = (alarmMinute + 1) % 60; redraw = true; }
+  if (pressed(2)) { alarmOn = !alarmOn; redraw = true; }
+  if (pressed(3)) { ringing = false; }
+
+  bool alarmTime = now.tm_hour == alarmHour && now.tm_min == alarmMinute;
+  if (!alarmTime) alreadyRang = false;
+
+  if (alarmOn && alarmTime && !alreadyRang) {
+    ringing = true;
+    alreadyRang = true;
+  }
+  if (!alarmOn) ringing = false;
+
+  // Beep on and off while the alarm rings, without stopping the loop
+  setBeep(ringing && (millis() / 400) % 2 == 0);
+
+  if (now.tm_min != shownMinute || redraw) {
+    shownMinute = now.tm_min;
+    draw(now.tm_hour, now.tm_min);
+  }
+
+  delay(5);
+}
+```
+
+This is what the main parts do:
+
+- **`setup()`** runs once. It gets the screen and the keys ready, connects to Wi-Fi and asks a time server for the time.
+- **`configTzTime()`** sets the clock and your time zone, summer time included. After that the board keeps the time by itself and checks it again now and then.
+- **`pressed()`** tells you when a key goes down. It ignores changes within 30 milliseconds, because a key bounces a little when you press it.
+- **`loop()`** runs over and over. It checks the keys, compares the time with the alarm and only draws the screen when something changed, so it doesn't flicker.
+
+The keys do this:
+
+| Key | What it does |
+| --- | --- |
+| 1, on D0 | Moves the alarm one hour later |
+| 2, on D1 | Moves the alarm one minute later |
+| 3, on D2 | Turns the alarm on or off |
+| 4, on D3 | Stops the alarm while it rings |
+
+:::caution
+The sketch holds your Wi-Fi password. Take it out before you put the code on GitHub.
+:::
+
+### Test it
+
+- [ ] The clock shows the right time. If it's off by full hours, check the time zone line.
+- [ ] Each key does what the table says.
+- [ ] Set the alarm one minute ahead. It should start beeping when the minute changes, and stop when you press key 4.
+- [ ] Unplug the clock and plug it back in. It should find the time again by itself. The alarm goes back to 7:00, because the code doesn't save it yet.
+
+### Make it yours
+
+- Save the alarm time with the `Preferences` library, so it survives a power cut.
+- Add a snooze key that lets it ring again after five minutes.
+- Play a melody instead of a beep, with a list of notes for `tone()`.
+- Hold a key down to move the time faster.

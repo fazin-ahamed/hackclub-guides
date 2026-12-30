@@ -10,17 +10,19 @@ topics: ["Games"]
 category: "Minecraft"
 order: 16
 languages: ["GLSL"]
+ysws: lumen
 difficulty: intermediate
 time: "30 minutes"
 finish: false
 imported: true
+changed: improved
 ---
 
-**Fog** gives the appeareance of distant objects fading out into the distance. Fog is quite easy to implement, as we have **depth** information for all on-screen pixels! With that, we can change the color of a pixel depending on the distance from the player.
+**Fog** gives the appearance of distant objects fading out into the distance. Fog is quite easy to implement, as we have **depth** information for all on-screen pixels! With that, we can change the color of a pixel depending on the distance from the player.
 
-But first - our `composite.fsh` file is getting a bit big. Let's create a new pair of files - `composite1.vsh` and `composite1.fsh`. These will run *after* `composite`!
+Carry on from [part 5](/guides/minecraft-shaders-5-shadows/). Our `composite.fsh` file is getting a bit big. Let's create a new pair of files - `composite1.vsh` and `composite1.fsh`. These will run *after* `composite`!
 
-Let's start fresh:
+Save these two files in your shader pack’s `shaders` folder. In the later examples, add the lines marked `+` and remove the ones marked `-`. Leave the marks themselves out of the files.
 
 ```glsl title="composite1.vsh"
 #version 330 compatibility
@@ -130,7 +132,7 @@ uniform float far;
 
 in vec2 texcoord;
 
-+ const int FOG_DENSITY = 5.0;
++ const float FOG_DENSITY = 5.0;
 
 vec3 projectAndDivide(mat4 projectionMatrix, vec3 position){
   vec4 homPos = projectionMatrix * vec4(position, 1.0);
@@ -161,7 +163,11 @@ void main() {
 
 <img alt="A Minecraft landscape with fog only in the far distance" src="https://cdn.hackclub.com/01a2b4a7-54d7-7a7e-a9b2-9f81e0bec9be/fog.png" />
 
-That looks about right!
+That looks about right! Reload the pack in Iris and compare nearby blocks with the horizon.
+
+`dist` is how far away the pixel is, from `0.0` at the camera to `1.0` at the render distance. The exponential keeps the fog faint for most of that range: halfway out it is only about 8%, at nine tenths of the way it is about 60%, and at `far` it is complete. `clamp` keeps the value between 0 and 1 for anything further than `far`.
+
+`FOG_DENSITY` is a `float`, because it holds a decimal number. Try changing it. Despite its name, a **bigger** value makes the curve stay low for longer, so you see *less* fog, and a smaller value such as `2.0` brings the fog much closer.
 
 ## Next steps
 

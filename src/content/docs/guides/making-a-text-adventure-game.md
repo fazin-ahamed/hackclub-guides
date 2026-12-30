@@ -14,15 +14,14 @@ difficulty: beginner
 time: "2 hours"
 last_checked: "2026-12-19"
 imported: true
+changed: improved
 ---
 
 This guide is self-contained. It has two parts: first, the Python basics you need, then a text adventure game built one room at a time. You don't need any other guide or channel to follow along.
 
-## Python basics
+## Run your first Python program
 
-Computers like following instructions. As such, this is the way programming languages like Python are designed: series of instructions.
-
-In Python, each new line is a new instruction. We'll look at a few of these instructions; the ones that are needed to make your text adventure game.
+Install [Python 3](https://www.python.org/downloads/) if you don't have it yet. On Linux you can also install `python3` with your package manager. In a text editor, create a file called `adventure.py`. Open a terminal in the folder where you saved it.
 
 Let's start with the classic first program.
 
@@ -30,9 +29,13 @@ Let's start with the classic first program.
 print("Hello, world!")
 ```
 
+Save that line and run `python3 adventure.py` on macOS or Linux, or `py adventure.py` on Windows. You should see `Hello, world!` in the terminal. As you try the examples below, replace the contents of the file unless we're adding to the previous example. Save and run the same command after each change.
+
+## Python basics
+
 There's only one instruction here - the `print` instruction. In Python, this prints out whatever text you feed in. But what are all these weird parentheses and quotes doing here?
 
-The fancy word for these is *parameters*. When you call `print`, Python needs to know what to print. There are a ton of cases where one of these instructions takes in parameters, and the parentheses tell the Python interpreter that everything contained within them are parameters for that particular instruction.
+The parentheses call the function and the quotes mark the text you want it to print. The value you pass in is called an *argument*. The name a function uses to receive an argument is called a *parameter*.
 
 If we had two of them:
 
@@ -41,9 +44,7 @@ print("Line 1")
 print("Line 2")
 ```
 
-The parentheses of the first instruction here grabs "Line 1" for itself, and "Line 2" is its own thing for the next instruction. If you run this code, you'll see that two separate lines get printed out, one for each of the instructions.
-
-Quick vocabulary nibble, "instruction" is technically the wrong word to use here. I was using it since I think it conveys the message better, but I will be calling these types of lines of code by the more accurate term "function" from here on out.
+Each line calls the same function, `print`, with a different argument. If you run this code, you'll see two separate lines get printed out.
 
 Looping back to those `print` functions there, I never went over what the quotes mean. Whenever you see quotes (single and double quotes are equivalent in Python), that means everything inside them is treated as one big chunk of text. If you didn't have them, the Python interpreter might not be sure if this is all part of one parameter or that it's not text at all.
 
@@ -106,12 +107,12 @@ x = y - 3
 # Reassign 'x' to whatever it already is plus one. This one is weird, but it's important
 x = x + 1
 # Make new variable 'a' that is based on user input
-a = int(input("Pick a number: "))
+a = int(input("Pick a whole number: "))
 ```
 
-Side note number one: The `int` function converts the text from the `input` function to a number that we can work with instead of text that we can't. There is a difference between `2` and `"2"`, the latter is text and doing math on it won't work the way we think it will.
+Enter a whole number like `2` here. The `int` function converts the digits to an integer. If you enter `two` or `2.5` you'll see a `ValueError`. There is a difference between `2` and `"2"`, the latter is text and doing math on it won't work the way we think it will.
 
-Side note number two: Those lines that are starting with hashtags are called comments. The Python interpreter ignores them completely, so they are useful for noting things down. As codebases grow more complex, they're vital for explaining why a bit of code exists and how it interacts with the rest of the program.
+Those lines that are starting with hashtags are called comments. The Python interpreter ignores them completely, so they are useful for noting things down. As codebases grow more complex, they're vital for explaining why a bit of code exists and how it interacts with the rest of the program.
 
 Alright, how to print out the name from the `input` function. We can just use the name of the variable in the place of where that function once was. It'll look like this:
 
@@ -126,7 +127,10 @@ We'll add on one more thing to this code - printing out whether or not the first
 
 First, we've got to get that first character. While round parentheses corresponded to the parameters of a function, to grab one of the characters of a bit of text, we use square brackets.
 
+Add these lines to the greeting above. `strip()` trims spaces around the name, and `or "Guest"` gives us a name even when the player just presses Enter.
+
 ```python
+answer = answer.strip() or "Guest"
 first_character = answer[0]
 ```
 
@@ -136,19 +140,19 @@ But now, we can check if it's a vowel or not. To do this, we use something calle
 
 ```python
 if first_character == "A":
-	print("It's A!")
+    print("It's A!")
 ```
 
 Few things to unpack here. For the `if` statement itself, it's pretty simple. We just check if the first character is equal to text containing "A", and if so the `print` function runs. Note that we use a double equals sign for checking equality, since the single equals sign is already taken for creating and reassigning variables.
 
 There are a few other symbols for comparison. There's a table at the end of this part.
 
-Now, you'll notice that the print statement is indented with a tab here. In Python, this tab means that these functions belong to the statement above it. If you had the following statement:
+Notice the four spaces before `print`. The indentation tells Python which lines belong to the `if` statement. Try replacing that last `if` block with this one.
 
 ```python
 if first_character == "A":
-	print("It's A!")
-	print("It's A again!")
+    print("It's A!")
+    print("It's A again!")
 print("This will always print")
 ```
 
@@ -158,13 +162,13 @@ With indenting, we can put `if` statements inside `if` statements like this:
 
 ```python
 if first_character == "A":
-	print("It's A!")
-	if answer[1] == "A":
-		print("The second character is also A!")
+    print("It's A!")
+    if len(answer) > 1 and answer[1] == "A":
+        print("The second character is also A!")
 print("This will always print")
 ```
 
-Though if you're getting too many `if` statements deep, you maybe should rethink the way you're writing the code. You won't need this for the game below, but [this](https://www.youtube.com/watch?v=CFRhGnuXG-4) video raises some interesting points for when you get more proficient with coding.
+Try entering just `A`. The `len(answer) > 1` check makes sure there's a second character before Python tries to read it.
 
 To check if any of them are vowels, we will need to be able to combine the expressions in the `if` statement. Two ways of doing this are the `and` and `or` statements. The `and` statement will combine two conditional statements into one, but **both** of the example inputs need to be true for the combination to fire. The `or` statement by contrast, will fire if just **one or the other** is true. Here's some examples:
 
@@ -173,22 +177,22 @@ number = 8
 
 # Both of these conditions are true. That means the 'and' statement connecting them will also be true, and the 'if' statement will fire
 if number == 8 and number / 4 == 2:
-	print("This will print")
+    print("This will print")
 
 # The second condition is true, but the first one isn't. However, the 'or' operator only needs one or the other to fire, so this 'if' statement will activate
 if number == 3 or number * 2 == 16:
-	print("This will print")
+    print("This will print")
 
 # Same two conditions as before, but with 'and' instead of 'or'. Since 'and' needs both of the conditions to be true and first one isn't, this 'if' statement will not activate
 if number == 3 and number * 2 == 16:
-	print("This will not print")
+    print("This will not print")
 ```
 
 So to check if that first character is a vowel, we can just check if it matches a, e, i, o, or u (we'll get to 'y'). This code can replace the `It's A!` code from before.
 
 ```python
 if first_character == "a" or first_character == "e" or first_character == "i" or first_character == "o" or first_character == "u":
-	print("It's a vowel!")
+    print("It's a vowel!")
 ```
 
 You might have noticed a problem here though. We're only checking if it's lowercase. What if it's uppercase? Well, there's a function for that, the `lower()` function. The `lower()` function converts `answer[0]` to lowercase, so we can compare it with the lowercase letters in the `if` statement. Go back to where you're defining `first_character`:
@@ -205,9 +209,9 @@ Now, we've got to check if it's a consonant. We could put another `if` statement
 
 ```python
 if first_character == "a" or first_character == "e" or first_character == "i" or first_character == "o" or first_character == "u":
-	print("It's a vowel!")
+    print("It's a vowel!")
 else:
-	print("It's a consonant!")
+    print("It's a consonant!")
 ```
 
 Pay special attention to the way this is indented. The `else` statement is a nice catch-all for anything that doesn't meet the `if` statement.
@@ -218,11 +222,11 @@ This basically just acts like an `if` statement, but has to attach to one and on
 
 ```python
 if first_character == "a" or first_character == "e" or first_character == "i" or first_character == "o" or first_character == "u":
-	print("It's a vowel!")
+    print("It's a vowel!")
 elif first_character == "y":
-	print("It's both!")
+    print("It's both!")
 else:
-	print("It's a consonant!")
+    print("It's a consonant!")
 ```
 
 Ok, so to recap what's happening here:
@@ -238,25 +242,25 @@ There's one last thing that you will need: `while` loops. These are sort of like
 ```python
 counter = 1
 while counter <= 10:
-	print(counter)
-	counter = counter + 1
+    print(counter)
+    counter = counter + 1
 ```
 
 First, we make a variable called `counter` set to 1. We then make a `while` loop that runs as long as the counter is less than or equal to ten. We reassign counter to itself plus one, incrementing it for the next iteration.
 
 Quick tip, you can rewrite `counter = counter + 1` as `counter += 1`. They are equivalent.
 
-Another quick tip, when you're developing with `while` loops, it's easy to accidentally make an infinite loop. You can press `Ctrl + C` or `Cmd + C` to exit out of the running program.
+Another quick tip, when you're developing with `while` loops, it's easy to accidentally make an infinite loop. You can press `Ctrl + C` in the terminal to exit out of the running program.
 
-Think about these conditions that we've been sticking into the `while` and `if` statements. We've been thinking about them in terms of making those statements go, but what actually happens under the hood? Well, Python has two statements, `True` and `False`. You could plug them into `if` and `while` statements to make kind of unhelpful statements:
+Think about these conditions that we've been sticking into the `while` and `if` statements. We've been thinking about them in terms of making those statements go, but what actually happens under the hood? Well, Python has two Boolean values, `True` and `False`. You could plug them into `if` and `while` statements to make kind of unhelpful statements:
 
 ```python
 if 4 == 4:
-	print("This will always run")
+    print("This will always run")
 if True:
-	print("This will always run")
+    print("This will always run")
 while False:
-	print("This will never run")
+    print("This will never run")
 ```
 
 But these unhelpful statements can become very helpful for certain kinds of loops. In particular, loops where we don't have a good condition to track. In the game we're about to make, we will be looping continuously. However, instead of a nice `counter` that we're waiting to reach 10 before we exit the loop, we're instead exiting the loop on some arbitrary win condition. We need a type of variable whose only purpose is controlling whether or not a `while` loop repeats. We can use the `True` and `False` from before!
@@ -272,12 +276,12 @@ counter = 1
 
 # loop_running is True, so this while loop starts off running
 while loop_running:
-	print(counter)
-	counter = counter + 1
+    print(counter)
+    counter = counter + 1
 
-	if counter > 10:
-		# This will cause the loop to exit next time it runs through
-		loop_running = False
+    if counter > 10:
+        # This will cause the loop to exit next time it runs through
+        loop_running = False
 ```
 
 With that, you now know everything that you need to get started on a text adventure game! Here's a quick recap of everything covered so far:
@@ -309,132 +313,228 @@ With that, you now know everything that you need to get started on a text advent
 
 This part is structured a little differently from the basics above. Instead of a list of instructions to follow, it's more of a story. I will walk through my thought process in making an adventure game, complete with code examples. Based on the snippets here, I'm super excited to see what you can come up with!
 
-Start a fresh file for your game.
+Clear `adventure.py` for your game. Add the following blocks in order, keeping each `elif room` lined up with `if room`. Wait until you've added all the rooms before you run it, or the loop can get stuck in a room with no code.
 
 Most projects start out with a plan. It doesn't have to be super advanced, but you should have some idea of what the project is going to look like before committing anything to code.
 
 I wanted my game to be pretty simple. There is a locked door that needs two coins to get through. There are two rooms, each gives a coin after a small challenge. One of the rooms has a little math puzzle, the other is an anagram. Here's a diagram of the paths:
 
 ```
-[Math Room] <- [Big Room] <- [Starting Room] -> [Winning Door (needs 2 coins)]
-                    |
-                    V
+[Math Room] <-> [Big Room] <-> [Starting Room] -> [Winning Door (needs 2 coins)]
+                     ^
+                     |
+                     v
               [Word Room]
 ```
 
-I started out by defining three variables, one to keep track of which room the player is in, one to keep track of how many coins they have, and one to keep the game running.
+I started out by defining three variables, one to keep track of which room the player is in, one to keep track of how many coins they have, and one to keep the game running. Then I realized someone could solve the same puzzle twice! I added two more variables to remember which coins the player has already collected.
 
 ```python
 room = 'starting'
 coins = 0
 game_running = True
+math_solved = False
+word_solved = False
 ```
 
 Then, I wrote a `while` loop that reruns over and over so long as the game is still running. Inside this loop, I wrote an `if` statement that runs some code that runs whenever the current room is the starting one. I print out two lines to explain the room, then I grab a 1 or a 2 based on where the user wants to go. I set the `room` variable to the next code for a room.
 
 ```python
 while game_running:
-	if room == 'starting':
-		print("You find yourself in a strange place. To your left, a giant door with two coin slots. To your right, a large, cavernous room")
-		print("If you want to try to unlock the door, enter '1'. To enter the big room, enter '2'")
+    if room == 'starting':
+        print("You find yourself in a strange place. To your left, a giant door with two coin slots. To your right, a large, cavernous room")
+        print("If you want to try to unlock the door, enter '1'. To enter the big room, enter '2'")
 
-		answer = input("1-2: ")
+        answer = input("1-2: ").strip()
 
-		if answer == "1":
-			room = "door"
-		elif answer == "2":
-			room = "big"
-		else:
-			print("Invalid input entered")
+        if answer == "1":
+            room = "door"
+        elif answer == "2":
+            room = "big"
+        else:
+            print("Invalid input entered")
 ```
 
 Next, I added the logic to handle the door. I put it inside the `while` loop as well, and the code will redirect back to the starter room if they don't have enough coins. I'm also telling the player how many coins they have, and I need to use the `str` function. This is because coins is being treated like a number, but we need to instead treat it like a block of text. The `str` function does this.
 
 ```python
-	elif room == "door":
-		if coins >= 2:
-			print("You win!")
-			game_running = False
-		else:
-			print("You need two coins to get through this door, but you only have " + str(coins) + "!")
-			room = 'starting'
+    elif room == "door":
+        if coins >= 2:
+            print("You win!")
+            game_running = False
+        else:
+            print("You need two coins to get through this door, but you only have " + str(coins) + "!")
+            room = 'starting'
 ```
 
-Afterwards, I added the `big` room logic. This will redirect between the `math`, `word`, and `starting` rooms depending on the user's input:
+Afterwards, I added the `big` room logic. This will redirect between the `math`, `word`, and `starting` rooms depending on the user's input. `not math_solved` is true until you solve the math puzzle. Once you've solved it, trying to enter that room just reminds you that you have its coin.
 
 ```python
-	elif room == "big":
-		print("You have entered the massive room. To your left, you see a math puzzle. To your right, you see a word puzzle.")
-		print("Enter '1' to do the math puzzle, enter '2' to do the word puzzle, enter '3' to go back to the starting room")
+    elif room == "big":
+        print("You have entered the massive room. To your left, you see a math puzzle. To your right, you see a word puzzle.")
+        print("Enter '1' to do the math puzzle, enter '2' to do the word puzzle, enter '3' to go back to the starting room")
 
-		answer = input("1-3: ")
+        answer = input("1-3: ").strip()
 
-		if answer == "1":
-			room = "math"
-		elif answer == "2":
-			room = "word"
-		elif answer == "3":
-			room = "starting"
-		else:
-			print("Invalid input entered")
+        if answer == "1" and not math_solved:
+            room = "math"
+        elif answer == "2" and not word_solved:
+            room = "word"
+        elif answer == "1" or answer == "2":
+            print("You already collected that coin!")
+        elif answer == "3":
+            room = "starting"
+        else:
+            print("Invalid input entered")
 ```
 
 Now for the math puzzle. There are four options here to choose from. Since I want the three incorrect answers to do the same thing, I'm using the `or` operator to do this. Upon the correct answer, I add one to `coins` and return the player to the `big` room. Remember that `coins += 1` is the exact same as `coins = coins + 1`. I'm using the `lower()` function so that the case doesn't matter:
 
 ```python
-	elif room == "math":
-		print("You see in front of you the following puzzle:")
-		print("3 + 4 * 2")
-		print("Choose your answer below:")
-		print("a: 8")
-		print("b: 11")
-		print("c: 14")
-		print("d: 18")
+    elif room == "math":
+        print("You see in front of you the following puzzle:")
+        print("3 + 4 * 2")
+        print("Choose your answer below:")
+        print("a: 8")
+        print("b: 11")
+        print("c: 14")
+        print("d: 18")
 
-		answer = input("a-d: ").lower()
+        answer = input("a-d: ").strip().lower()
 
-		if answer == "a" or answer == "c" or answer == "d":
-			print("Sorry, that is incorrect")
-		elif answer == "b":
-			print("That is correct! You have been awarded 1 coin")
-			coins += 1
-			room = "big"
-		else:
-			print("Invalid input entered")
+        if answer == "a" or answer == "c" or answer == "d":
+            print("Sorry, that is incorrect")
+        elif answer == "b":
+            math_solved = True
+            print("That is correct! You have been awarded 1 coin")
+            coins += 1
+            room = "big"
+        else:
+            print("Invalid input entered")
 ```
 
 The word puzzle is pretty similar to the math one, except the response is open ended this time.
 
 ```python
-	elif room == "word":
-		print("You see in front of you the following puzzle:")
-		print("Descramble the name of an animal: cnorcoa")
+    elif room == "word":
+        print("You see in front of you the following puzzle:")
+        print("Descramble the name of an animal: cnorcoa")
 
-		answer = input("Type out your answer: ").lower()
+        answer = input("Type out your answer: ").strip().lower()
 
-		if answer == "raccoon":
-			print("That's correct! One coin has been awarded")
-			coins += 1
-			room = "big"
-		else:
-			print("Sorry, that is incorrect")
+        if answer == "raccoon":
+            word_solved = True
+            print("That's correct! One coin has been awarded")
+            coins += 1
+            room = "big"
+        else:
+            print("Sorry, that is incorrect")
 ```
 
 And that's just about it! You don't have to close out with an `else` statement if it isn't needed. There's one more thing that I want to do. Just for the sake of aesthetics, I want to add a blank line of space each time this loop runs. I did this by adding the following to the end of the while loop:
 
 ```python
-	print("")
+    print("")
 ```
 
-Remember to get the amount of indentation right!
+That final `print` goes four spaces in, level with the first `if`.
 
-And there's the example. Now it's up to you. Build your own game of this style, and make it your own rather than copying the code above.
+## Play through the game
 
-Please read down to the bottom of this section first, though.
+<details>
+<summary>Compare your adventure.py with the complete game</summary>
 
-If you get any of the Python code rules wrong, the editor will sometimes underline it in red, and sometimes it'll give you an error when you try to run it.
+```python
+room = 'starting'
+coins = 0
+game_running = True
+math_solved = False
+word_solved = False
 
-Not all errors are from not following the rules, though. Sometimes the computer has no problem running the code, but what it does isn't what you're intending. These can be nasty to track down, because a computer will do _exactly_ what you **tell** it to, which doesn't always match up with what you **want** it to do. There's a few errors like this that I've left in this example code that might do something a little different than what was intended. See if you can find them!
+while game_running:
+    if room == 'starting':
+        print("You find yourself in a strange place. To your left, a giant door with two coin slots. To your right, a large, cavernous room")
+        print("If you want to try to unlock the door, enter '1'. To enter the big room, enter '2'")
+
+        answer = input("1-2: ").strip()
+
+        if answer == "1":
+            room = "door"
+        elif answer == "2":
+            room = "big"
+        else:
+            print("Invalid input entered")
+
+    elif room == "door":
+        if coins >= 2:
+            print("You win!")
+            game_running = False
+        else:
+            print("You need two coins to get through this door, but you only have " + str(coins) + "!")
+            room = 'starting'
+
+    elif room == "big":
+        print("You have entered the massive room. To your left, you see a math puzzle. To your right, you see a word puzzle.")
+        print("Enter '1' to do the math puzzle, enter '2' to do the word puzzle, enter '3' to go back to the starting room")
+
+        answer = input("1-3: ").strip()
+
+        if answer == "1" and not math_solved:
+            room = "math"
+        elif answer == "2" and not word_solved:
+            room = "word"
+        elif answer == "1" or answer == "2":
+            print("You already collected that coin!")
+        elif answer == "3":
+            room = "starting"
+        else:
+            print("Invalid input entered")
+
+    elif room == "math":
+        print("You see in front of you the following puzzle:")
+        print("3 + 4 * 2")
+        print("Choose your answer below:")
+        print("a: 8")
+        print("b: 11")
+        print("c: 14")
+        print("d: 18")
+
+        answer = input("a-d: ").strip().lower()
+
+        if answer == "a" or answer == "c" or answer == "d":
+            print("Sorry, that is incorrect")
+        elif answer == "b":
+            math_solved = True
+            print("That is correct! You have been awarded 1 coin")
+            coins += 1
+            room = "big"
+        else:
+            print("Invalid input entered")
+
+    elif room == "word":
+        print("You see in front of you the following puzzle:")
+        print("Descramble the name of an animal: cnorcoa")
+
+        answer = input("Type out your answer: ").strip().lower()
+
+        if answer == "raccoon":
+            word_solved = True
+            print("That's correct! One coin has been awarded")
+            coins += 1
+            room = "big"
+        else:
+            print("Sorry, that is incorrect")
+
+    print("")
+```
+
+</details>
+
+Save and run `python3 adventure.py` or `py adventure.py` again. Try the door with `1`. It should stay locked and tell you that you have zero coins.
+
+To try a full run, enter `2`, `1`, `b`, `2`, `raccoon`, `3`, then `1`, pressing Enter each time. You should see `You win!` and get your terminal prompt back. Play again and try a wrong answer, or revisit a puzzle you've solved. You should get another try after a mistake and only one coin per puzzle.
+
+Now make it yours! Try adding a third puzzle room. How many places will you need to change the number of coins the door asks for?
 
 If you're having trouble coming up with ideas, here's a few you could try:
 

@@ -17,32 +17,27 @@ La razón por la que te estoy mostrando esto, ¡es porque tú vas a crear tu pro
 
 ## Empezando
 
-[Prepara Python](/guides/place-to-code/#python) (en inglés) en tu propia computadora y crea un archivo llamado `main.py`. Descarga los datos y las librerías como explica la [versión en inglés](/guides/3d-mountain/#getting-started), y guarda `mountain.csv` en la misma carpeta que `main.py`.
+1. [Prepara Python](/docs/place-to-code/#python) en tu computadora y crea un archivo llamado `main.py`.
+2. [Descarga los datos del monte San Bruno](https://raw.githubusercontent.com/plotly/datasets/master/api_docs/mt_bruno_elevation.csv). Haz clic derecho, selecciona **Guardar como** y guarda el archivo como `mountain.csv` junto a `main.py`.
+3. [Activa un entorno virtual](/docs/place-to-code/#add-a-package) en esa carpeta y ejecuta `python -m pip install pandas matplotlib` en la terminal. Al terminar el taller, ejecuta `python main.py` en esa misma terminal.
 
 ---
 
-Para este taller vamos a utilizar 3 librerías de Python: `pandas`, `numpy`, `matplotlib`, y `mpl_toolkits`.
+Usaremos `pandas` para leer y organizar los datos y `matplotlib` para dibujar el relieve.
 
 Comienza por importar estas librerías en la parte superior del archivo `main.py`:
 ```python
 import pandas as pd
-import numpy as np
 import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
 ```
-
-- La librería `pandas` nos permite importar y trabajar conjuntos de datos. La vamos a usar para gestionar los datos almacenados en nuestro archivo `mountain.csv`.
-- La librería `numpy` es una librería que permite realizar fácilmente cálculos científicos. La vamos a utilizar para gestionar arrays (o matrices) en este taller.
-- La librería `matplotlib` es una librería para la visualización de datos empleando histogramas, gráficos de dispersión y gráficos de barra, etc. La utilizaremos para crear nuestra montaña 3D.
-- La librería `mpl_toolkits` es una colección de funciones que complementan a la librería `matplotlib`. Esta nos permitirá graficar en un plano 3D, en vez de un plano 2D.
 
 Una vez que hayas importado estas librerías, agrega una línea en blanco, luego escribe: 
 
 ```python
-DataFrame = pd.read_csv('mountain.csv')
+DataFrame = pd.read_csv('mountain.csv', index_col=0)
 ```
 
-Aquí, estamos creando una variable llamada `DataFrame`, la cual usa la librería `pandas` para leer el archivo `mountain.csv`.
+La primera columna solo numera las filas. Con `index_col=0` la usamos como índice para que esos números no se mezclen con las alturas. Nos queda una cuadrícula de 25 filas por 24 columnas.
 
 Debajo de esa línea, agrega:
 
@@ -50,9 +45,7 @@ Debajo de esa línea, agrega:
 DataFrame = DataFrame.unstack()
 ```
 
-La función `unstack()` desapila la fila a las columnas. Aquí hay un diagrama que muestra cómo funciona:
-
-![Imagen desapilar](https://cdn.hackclub.com/019c5a99-e2dc-7b51-9ed4-32c423752895/grafica_taller.jpg)
+`unstack()` recorre la cuadrícula columna por columna y reúne las alturas en una sola lista. El índice de cada altura guarda dos datos, la columna y la fila de origen.
 
 Debajo de eso, escribe:
 
@@ -60,9 +53,7 @@ Debajo de eso, escribe:
 DataFrame = DataFrame.reset_index()
 ```
 
-Cuando concatenas, ordenas, unes o haces algunos reordenamientos a los datos `DataFrame`, el índice se baraja o se desordena. Para restablecer el índice de los datos `DataFrame`, utilizamos `reset_index()` para reordenar los índices.
-
-![Restablecer índice](https://cdn.hackclub.com/019c5a99-e49b-710e-a3f7-d209b49143d6/0reshaping_unstack_.jpg)
+`reset_index()` convierte esas dos etiquetas en columnas normales junto a la altura. Así podremos usarlas como coordenadas.
 
 Debajo de eso, escribe:
 
@@ -70,28 +61,15 @@ Debajo de eso, escribe:
 DataFrame.columns = ['X', 'Y', 'Z']
 ```
 
-Tus datos `DataFrame` contiene 3 columnas sin etiquetas, entonces tenemos que asignarles etiquetas a esas columnas. `DataFrame.columns = ['X', 'Y', 'Z']` le asigna a la primera columna la etiqueta `X`, a la segunda columna la etiqueta `Y`, y a la tercera columna la etiqueta `Z`. En nuestra gráfica 3D, esto corresponderá a la latitud, longitud y altitud.
-
-Hecho divertido: Tenemos exactamente 552 coordenadas.
+`X` indica la columna de la cuadrícula, `Y` indica la fila y `Z` es la altura en ese punto. En total tenemos 25 × 24 = 600 puntos.
 
 Debajo de eso, escribe:
 
 ```python
-DataFrame['X'] = pd.Categorical(DataFrame['X'])
+DataFrame['X'] = DataFrame['X'].astype(int)
 ```
 
-`Categorical` es un tipo de datos de `pandas` el cual es usado para ahorrar espacio de memoria y acelerar el cálculo. Se puede convertir los datos utilizando la sintaxis `pd.Categorical()` con el parámetro `DataFrame['X']`.
-
-
-Luego, escribe:
-
-```python
-DataFrame['X'] = DataFrame['X'].cat.codes
-```
-
-Usando `cat.codes`, obtenemos números enteros únicos para cada valor de `X` en una matriz o arreglo. En pocas palabras, esta línea de código toma los datos de `DataFrame['X']` y les asigna a cada uno un número entero, sin importar si los datos tienen algún valor o no.
-
-Supongamos que tus datos contienen una columna llamada "Pájaros" con 100 filas, que solo tienen dos tipos de valores; loro y búho. Aunque únicamente tenemos dos tipos de valores en esta columna, tenemos 100 filas llenas de estos valores, por lo que el ordenador tratará cada valor como único, sin importar que esté repetido. Para ahorrar memoria, especificamos el conjunto de datos similares como una categoría, para que el computador no utilice mucha memoria cada vez que se encuentre con el dato repetido. En lugar de hacer eso, el computador solo asignará una referencia al dato. Si esto te suena a una algarabía, no te preocupes... Todo lo que necesitas saber es que estamos haciendo algunas cosas elegantes para ahorrar memoria en el ordenador. 
+Los nombres de las columnas llegan como texto. Si los ordenamos como palabras, `"10"` va antes que `"2"` y el relieve se deforma. Con `astype(int)` recuperamos las coordenadas numéricas. Los valores de `Y` ya son números.
 
 Debajo de esta línea, escribe:
 
@@ -104,10 +82,10 @@ Aquí estamos utilizando `plt.figure()` para crear una ventana de figura y asign
 Luego, escribe:
 
 ```python
-ax = fig.gca(projection='3d')
+ax = fig.add_subplot(projection='3d')
 ```
 
-`fig.gca()` con el argumento `projection=3d` devuelve las coordenadas tridimensionales asociadas con la ventana de figura. Esto es guardado en una variable llamada `ax`.
+`fig.add_subplot(projection='3d')` agrega un sistema de ejes tridimensionales a la figura. Lo guardamos en `ax`.
 
 Luego, escribe:
 
@@ -115,10 +93,10 @@ Luego, escribe:
 ax.plot_trisurf(DataFrame['X'], DataFrame['Y'], DataFrame['Z'], cmap=plt.cm.jet, linewidth=0.2)
 ```
 
-Esto crea una gráfica tridimensional.
+`plot_trisurf` une los puntos vecinos con triángulos para formar la superficie de la montaña.
 
 - `cmap` define el mapa de colores de la gráfica. Estamos usando el mapa de color `jet`. Aprende más acerca de los diferentes mapas de colores [aquí.](https://matplotlib.org/tutorials/colors/colormaps.html).
-- `linewidth=0.2` hace las curvas más suaves.
+- `linewidth=0.2` define el grosor de los bordes de esos triángulos.
 
 ![Lista de mapas de colores](https://cdn.hackclub.com/019c258c-3fbe-75a2-8824-bbc63828e5d1/0colormap.gif)
 
@@ -131,7 +109,7 @@ plt.ylabel("y axis")
 ```
 
 - `plt.title` agrega un título a la gráfica. 
-- `plot.xlabel` y `plot.ylabel` agrega etiquetas a las coordenadas X e Y de la gráfica.
+- `plt.xlabel` y `plt.ylabel` agregan etiquetas a las coordenadas X e Y de la gráfica.
 
 ¡Ahora vamos a visualizar la gráfica! 
 
@@ -139,7 +117,8 @@ plt.ylabel("y axis")
 plt.show()
 ```
 
-`plt.show` Abre una ventana interactiva que muestra tu gráfica. 
+`plt.show()` abre una ventana interactiva con la gráfica.
+
 ---
 
 <details>
@@ -148,14 +127,9 @@ plt.show()
 
 ```python
 import pandas as pd
-
-import numpy as np
-
 import matplotlib.pyplot as plt
 
-from mpl_toolkits.mplot3d import Axes3D
-
-DataFrame = pd.read_csv('mountain.csv')
+DataFrame = pd.read_csv('mountain.csv', index_col=0)
 
 DataFrame = DataFrame.unstack()
 
@@ -163,13 +137,11 @@ DataFrame = DataFrame.reset_index()
 
 DataFrame.columns = ['X', 'Y', 'Z']
 
-DataFrame['X'] = pd.Categorical(DataFrame['X'])
+DataFrame['X'] = DataFrame['X'].astype(int)
 
-DataFrame['X'] = DataFrame['X'].cat.codes
+fig = plt.figure(figsize=(6, 8))
 
-fig = plt.figure()
-
-ax = fig.gca(projection='3d')
+ax = fig.add_subplot(projection='3d')
 
 ax.plot_trisurf(DataFrame['X'], DataFrame['Y'], DataFrame['Z'], cmap=plt.cm.jet, linewidth=0.2)
 

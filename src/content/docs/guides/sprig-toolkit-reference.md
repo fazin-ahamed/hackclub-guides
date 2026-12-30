@@ -79,7 +79,7 @@ Designing a level is like drawing a bitmap:
 map`...`
 ```
 
-The characters in the map come from the order of your bitmap legend.
+Each character in the map is a key from your legend. For example, `p` places the player, `w` places a wall, and `.` leaves an empty tile.
 Levels don't have to be kept track of in a legend, you should store them in a variable yourself. 
 You can call `setMap` to clear the game and load a new level:
 
@@ -102,7 +102,7 @@ setMap(levels[0])
 setMap(levels[1])
 ```
 
-### setSolids(bitmapKey)
+### setSolids(bitmapKeys)
 
 Solid sprites can't overlap with each other. 
 This is useful for creating things like walls:
@@ -160,7 +160,8 @@ Runs after every input event has finished being handled. Useful for tasks like c
 
 ```js
 afterInput(() => {
-  if (getAll(block).length > 0) {
+  // In a game where you win by clearing all the blocks:
+  if (getAll(block).length === 0) {
     console.log("you win")
   }
 })
@@ -181,7 +182,7 @@ Sprites contain:
 
 You can move the sprite by setting `x` and `y`. 
 
-The `bitmapKey` can also be changed to update the rendered graphic and collision rules the sprite will follow.
+The sprite's `type` can also be changed to update the rendered graphic and collision rules the sprite will follow.
 
 ```js
 sprite.y += 1
@@ -202,10 +203,10 @@ Returns a list of the tiles that contain type.
 tilesWith(block)
 ```
 
-`tilesWith` accepts multiple sprite types.
+Pass several types to `tilesWith` to find tiles containing all of them.
 
 ```js
-tilesWith(block, player, ...)
+tilesWith(block, player)
 ```
 
 ### addSprite(x, y, spriteType)
@@ -276,16 +277,17 @@ playback.end()
 
 
 ## Infinite loop detection
-The Sprig editor will automatically insert a heuristic in your `for`, `while` and or `do-while` loops to detect potential infinite loops.
+The Sprig editor adds a check to `for`, `while` and `do-while` loops to detect potential infinite loops.
 Code looking like
 ```js
 while (condition) {
   // do stuff
 }
 ```
-will become
+works roughly like this inside the editor. You don't need to add the check yourself.
 ```js
-startTime = performance.now()
+let _loopIt = 0
+const startTime = performance.now()
 while (condition) {if (++_loopIt > 2000 && performance.now() - startTime > 1500) throw new RangeError("Potential infinite loop")
   // do stuff
 }

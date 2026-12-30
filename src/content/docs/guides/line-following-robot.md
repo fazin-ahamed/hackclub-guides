@@ -7,58 +7,42 @@ authors:
 source: "https://workshops.hackclub.com/line_following_robot/"
 license: "CC BY-SA 4.0"
 topics: [Hardware]
-tags: ["esp32"]
+tags: ["arduino nano", "QTR-8A"]
 category: "Robotics"
 languages: ["C++"]
-difficulty: beginner
+difficulty: intermediate
 time: "4-6 hours"
 last_checked: "2026-12-19"
 thumbnail: "https://cdn.hackclub.com/01a28fec-5e1f-7f9e-a377-d5a66fa21868/4youtube_thumbnail.png"
 imported: true
+changed: rewritten
 ---
 
-A Line Following Robot is a great way to enter the world of Robotics. Not only is it a fun to watch little robot, but it's also widely used from airport to even in [Tesla's factory](https://youtu.be/mr9kK0_7x08?t=404).
-And now, you can make one yourself at home! This workshop will guide you through the complete build and coding process so you can get started even without much experience with Arduino and programming voodoo stuff. So buckle up!
+How does a robot know when to turn? We'll put eight light sensors under a two-wheel chassis and use their readings to steer along a strip of black tape. You'll need some experience uploading Arduino sketches and wiring a motor driver.
 
 ## What you'll need:
 
-I added links to some products that are commonly not available. Others should be easy to find online or in your nearby electronics/hobby shop.
-
-- Chassis kit, something like [this](https://www.banggood.com/2WD-Mini-Round-Double-Deck-Smart-Robot-Chassis-Car-DIY-Kit-p-1147036.html?rmmds=search&cur_warehouse=CN) will work great.
-  **_or_**, if you decide to make your own chassis:
-  - 2x [Motors with gearbox](https://www.banggood.com/65-x-26mm-Plastic-Tire-Wheel-DC-3-6v-Gear-Motor-For-Arduino-Smart-Car-p-997113.html) or one of these [twin motor gearbox](https://www.pololu.com/product/61)
-  - 2x Wheels
-  - 1x [Ball Caste](https://www.banggood.com/KittenBot-2Pcs-Robot-Chassis-Universal-Wheels-With-M3-Screw-For-Arduino-Smart-Car-Kit-p-1280639.html)r
-  - Plywood, 4-5mm thickness works great.
-  - 4x Bolts and 12x Nuts
-  - Extra screws to mount all the hardware to the wood.
-- 1x board with at least eight analog inputs. A classic Arduino Nano has A0–A7; a classic Uno has only A0–A5 and cannot use this setup as written.
-- 1x L298n Motor driver module
-- 1x [QTR-8A](https://www.pololu.com/product/960) analog reflectance sensor array. The code below is configured for analog sensors; the [QTR-8RC](https://www.pololu.com/product/961) needs a different sensor type and pin setup.
-- 1x Half sized breadboard
-- Some [jumper wires](https://www.banggood.com/65pcs-Male-To-Male-Breadboard-Wires-Jumper-Cable-Dupont-Wire-Bread-Board-Wires-p-91799.html)
-- Battery (more about it later)
-- 1x [M5StickC](https://m5stack.com/products/stick-c) ESP32 module with display
-  or a [bluetooth module](https://www.banggood.com/search/hc-05.html) _(optional)_
-- 1x XL6009 votlage boost converter _(optional)_
-
-I will be explaining about some of the parts in later steps
+- A two-wheel robot chassis kit with two geared DC motors, wheels and a ball caster. To make your own chassis, add 4–5 mm plywood, bolts, nuts and screws.
+- A [classic Arduino Nano](https://docs.arduino.cc/hardware/nano/) with eight analogue inputs A0–A7 and a USB data cable. A classic Uno only has A0–A5.
+- An L298N dual motor driver module with ENA and ENB jumpers, an onboard logic regulator and a matching motor supply with a switch. See the power notes below.
+- A [QTR-8A](https://www.pololu.com/product/960) analogue reflectance sensor array. The QTR-8RC uses a different interface.
+- A half-sized breadboard and jumper wires for the signals.
+- USB power for the Nano, such as a USB power bank for the untethered run.
+- Matte black tape on a light, flat surface.
 
 ## Part 1: The build
 
 ### Check out the Build Video:
 
-I made a video summarizing the build and working mechanism, so that you can get an image of the whole process. Pardon my newbie video making skills. Click the image below to watch it.
+My original prototype had extra Bluetooth and power hardware. Use the video for the shape of the chassis. Follow the wiring table and Nano sketch below for this build.
 
-[![The Build Video - YouTube](https://cdn.hackclub.com/01a28fec-5e1f-7f9e-a377-d5a66fa21868/4youtube_thumbnail.png)](http://www.youtube.com/watch?v=kM0dcchr15E 'Line Following Robot Build')
+[![The Build Video - YouTube](https://cdn.hackclub.com/01a28fec-5e1f-7f9e-a377-d5a66fa21868/4youtube_thumbnail.png)](https://www.youtube.com/watch?v=kM0dcchr15E 'Line Following Robot Build')
 
-### Choosing the battery:
+### Choose the power supply
 
-Choosing the right battery matters. Check the voltage and current limits of the Arduino, motor driver, and motors separately; a battery that is suitable for the Arduino input may be too strong for the motors. A two-cell LiPo pack is 7.4V nominal and 8.4V when fully charged, so confirm every connected part supports that range and use a regulator where needed. Four rechargeable NiMH AA cells provide about 4.8V nominal, not 6V. For lithium batteries, use a commercially assembled pack with protection and its matching charger; do not dismantle laptop packs or combine loose 18650 cells for a beginner build.
+Use a motor supply specified for your kit. Check its full voltage range and the motors' stall current against the driver module, switch, wiring and motor ratings. The L298N also drops some voltage under load. Check the [driver module's regulator jumper](https://docs.sunfounder.com/projects/3in1-kit-v2/en/latest/components/component_l298n_module.html) against your own module's manual. This build assumes the onboard regulator can supply the driver's logic at your chosen motor voltage.
 
-### XL6009 voltage booster module (optional but recommended):
-
-I added a a voltage booster module to increase or _boost_ the battery voltage up to 9 volts. This supplies a stable 9V to the robot in spite of what the battery voltage is. So I don't have to worry about the lower voltages causing the motors to go slower and messing up your PID tuning.
+The Nano runs from its own USB supply. Keep the motor supply off while uploading or changing connections. If you're unsure whether your kit's motor supply and driver match, get the ratings checked before powering up.
 
 ### Making the chassis:
 
@@ -74,30 +58,28 @@ The robot consists of two round wooden plates held together with bolts and nuts.
 
 I copied the bottom plate drawing from Fusion 360 onto a sheet of plywood and cut out the round shape. Your design may vary depending on the motor and wheels that you use.![The Bottom Board Design](https://cdn.hackclub.com/01a28fec-62d7-7766-9e33-c811a2653f1a/3fusion.png)
 
-The cut doesn't have to be exactly round since we will next use a bolt and nut to connect it to a drill, in order to sand it down to a nice and round shape.
-
-![Sanding the wood down to a round shape](https://cdn.hackclub.com/01a2b492-b2e5-7a1d-bacf-c600aae3414c/giphy.gif)
+Secure the plywood and smooth rough edges with sandpaper.
 
 Then I cut out the top plate with the exact same diameter as the bottom one. For now it doesn't need any cutouts or holes.
 These plates will be held together later on using bolts and nuts. So I taped the two plates together and made 4 holes for M5 bolts to pass through later on. You _should do it in this step_ because drilling the holes later will make it hard to align the two plates and you will end up with an ugly looking robot.
 
 ### Populating the bottom plate:
 
-Next we will start populating the bottom plate. The _bottom plate holds the gearbox, ball caster, IR sensor array, battery and the optional XL6009 voltage booster module_.
+Next we will start populating the bottom plate. The _bottom plate holds the gearbox, ball caster, IR sensor array, battery_.
 The assembly is hopefully pretty easy to understand from the video. But I will just go over it adding some notes.
-First, start by mounting the gearbox and wheel set. I just used some M3 bolts and nuts to mount everything. You can then start mounting the infrared sensor array, the ball caster and the XL6009 voltage booster board (optional).
+First, start by mounting the gearbox and wheel set. I just used some M3 bolts and nuts to mount everything. You can then start mounting the infrared sensor array, the ball caster and the sensor array.
 ![Mounting the ball caster and QTR sensor](https://cdn.hackclub.com/01a28fec-6560-7a7f-bbb6-9b424450c86e/1bottom.png)
 
-_Note that the array of sensors should be mounted low so that they are really close to the ground._
+Mount the array across the front of the robot, facing the floor. [Pololu recommends a sensing distance of about 3 mm](https://www.pololu.com/docs/0J12/all). Check it with the robot resting on its wheels.
 
-So lastly we'll mount the battery right above where the ball caster is. This shifts the center of gravity of the robot backwards and therefore, the robot always stays on it's wheels and ball caster. Mounting the battery will depend on the type of battery you used. But generally it's never a good idea to hot glue batteries, since heat can damage them or even cause fire hazard. So I prefer using double sided tapes to mount the battery. You may want to use some velcros if you think you might need to take the battery out later to charge it.
+Secure the battery with a strap so it can't shift into the wheels or pull on the wires. Make sure the wheels and ball caster still touch the ground.
 
 ### Populating the top plate:
 
-The _top plate holds the Arduino on a breadboard, motor driver, the on/off switch and the optional M5StickC Module._
+The _top plate holds the Arduino on a breadboard, motor driver, and the on/off switch._
 Mark where the holes need to be and drill all the holes, in order to connect the parts with nuts and bolts. Using a powered hand drill makes the whole process really fast and clean. The breadboard can be mounted using the double sided tape that it comes with.
 
-I had to cut a hole on the plywood for the sliding switch. You can use any switch that you like or have lying around. Just make sure that it's rated to handle at least 2A of current or more. Once you are done with these, we can start putting the two plates together.
+Mount the switch where you can easily stop the robot.
 
 ### Connecting the two plates together:
 
@@ -105,23 +87,34 @@ I simply used four M5 bolts and three nuts for each of them to hold the two plat
 
 ### Wiring everything together:
 
-This part should be done with care. Doing something wrong will result in the release of magic smoke when you power the robot. I made a wiring diagram to make things easier.
-![Circuit Diagram](https://cdn.hackclub.com/01a28fec-680a-7c05-a6a4-b449b433bf67/2fritzing.png)
+Disconnect all power before wiring. When facing forward from the robot's point of view, the leftmost sensor connects to A0. That way, a smaller reading means the line is to the left.
 
-You can just use jumper wires to connect the digital circuitries. For wiring the battery, boost converter module and the motors, you will have to solder some wires yourself. You can connect your battery directly to the motor driver through a switch if you don't want to use the voltager booster board.
+| Component | Connection |
+| --- | --- |
+| QTR-8A outputs, left to right | Nano A0 through A7 in order |
+| QTR-8A LEDON | Nano D2 |
+| QTR-8A VCC and GND | Nano 5V and GND. Leave the sensor's 3.3V bypass open. |
+| L298N IN1 and IN2 | Nano D3 and D9 |
+| L298N IN3 and IN4 | Nano D10 and D11 |
+| L298N OUT1 and OUT2 | Left motor |
+| L298N OUT3 and OUT4 | Right motor |
+| L298N GND | Nano GND and motor supply negative |
+| L298N motor supply input | Motor supply positive through the switch |
+
+Leave ENA and ENB enabled with their jumpers. Use the module's onboard regulator for its logic supply as described above. Leave the module's 5V output disconnected from the Nano. The two supplies share ground. Route motor current directly through the driver and the rated power wiring, away from the breadboard.
 
 ## Part 2: How it works
 
 ![GIF of the robot following a line](https://cdn.hackclub.com/01a2b494-ad87-7f4a-a1a5-cb79f04fccf9/giphy.gif)
-The way this robot works is actually pretty simple. It is based on a PID controller, which is a mathematical equation in the code that takes an input value and spits out an output value. It then has a feedback which basically tells it how much the input value is off from what we set it to be, it's called the _error_. The PID controller will do whatever it can with the output to make sure the error stays at, or as close as possible, to 0.
+The sensor library estimates where the line is, from 0 on the left to 7000 on the right. Subtract 3500 and you get the steering error. If it's negative, the robot should turn left by slowing the left wheel. If it's positive, slow the right wheel.
 
-If we look at our robot, the input is coming from the 8 line sensors underneath the robot. The sensors gives us a value between 0 and 7000, 0 meaning the line is all way to the left of the robot and 7000 meaning it's on the right of the robot. The PID controllers work is to keep the value at 3500 while the robot is moving, which would mean the line is right in the middle of the robot. If it's not, the PID controllers output changes, which then changes the speed of the motors, turning the robot and bringing the line back to the middle of the robot.
+The proportional term responds to the current error. The integral term adds up past errors to help with a persistent drift. The derivative term reacts to how quickly the error changes. Together they form a PID controller. The loop measures the result of every adjustment and steers again.
 
 ## Part 3: Uploading the code
 
-This sketch uses the current v4 API from Pololu's [QTRSensors library](https://github.com/pololu/qtr-sensors-arduino); older examples using `QTRSensorsAnalog` need to be updated. Install the library through the Arduino Library Manager before compiling.
+In Arduino IDE, select **Arduino Nano** and the board's port. Install Pololu's [QTRSensors library](https://github.com/pololu/qtr-sensors-arduino) in Library Manager. This sketch uses the version 4 API.
 
-Here's the code. I added comment throughout the codes explaining every little thing that I thought might be a bit confusing. Take a look below.
+Leave the motor supply off for the first test. Upload this sketch, then follow the calibration steps below. The sketch runs on the Nano alone.
 
 ```cpp
 /* Line Following Robot Code
@@ -131,28 +124,23 @@ Here's the code. I added comment throughout the codes explaining every little th
    PID code inspired from Pololus 3Pi Robot code*/
 
 #include <QTRSensors.h>
-#include <SoftwareSerial.h>
-
-#define USE_BLUETOOTH_SERIAL    //simply comment out this line if you are not using Bluetooth Serial
-
 //-------------------Variables for the motors--------------------
 const int M1A = 3;   // Motor 1 direction pin A
 const int M1B = 9;   // Motor 1 direction pin B
 const int M2A = 10;  // Motor 2 direction pin A
 const int M2B = 11;  // Motor 2 direction pin B
 
-int maximum = 60;  // Maximum speed in 8 byte PWM value (0-255)
+int maximum = 60;  // Maximum 8-bit PWM value (0-255)
 // 60 is a good starting point when tuning the PID values
 
 //---------------Variable used in PID controller--------i-------
-int error = 0;
 int last_proportional = 0;
 long integral = 0;
 
 // Note: These are just values that worked for me. You will have to tune these for your robot
-float Kp = 1.9;        		 // proportional divider constant
+float Kp = 1.9;            // proportional divider constant
 float Ki = 10000.0;  // integral divider constant
-float Kd = 5.0;         	 // derivative multiplier constant
+float Kd = 5.0;            // derivative multiplier constant
 
 
 //-------------------Setting up the sensors--------------------
@@ -166,42 +154,35 @@ QTRSensors qtra;
 
 uint16_t sensorValues[NUM_SENSORS];
 
-//-------------Setting up software serial and timer------------
-unsigned long timer = 0;
-SoftwareSerial mySerial(4, 5); // RX, TX
-
 void setup() {
   Serial.begin(9600);
-  Serial.println("hello");
-
-  mySerial.begin(9600);
-  mySerial.println("hello");
-
   qtra.setTypeAnalog();
-  qtra.setSensorPins((const uint8_t[]){A0, A1, A2, A3, A4, A5, A6, A7}, NUM_SENSORS);
+  static const uint8_t pins[] = {A0, A1, A2, A3, A4, A5, A6, A7};
+  qtra.setSensorPins(pins, NUM_SENSORS);
   qtra.setEmitterPin(EMITTER_PIN);
   qtra.setSamplesPerSensor(NUM_SAMPLES_PER_SENSOR);
 
 
-  // initialize all the motor driver input pins as outuput in HIGH state.
+  // initialize all the motor driver input pins as outputs with both motors stopped.
   pinMode(M1A, OUTPUT);
   pinMode(M1B, OUTPUT);
   pinMode(M2A, OUTPUT);
   pinMode(M2B, OUTPUT);
-  digitalWrite(M1A, HIGH);
-  digitalWrite(M2A, HIGH);
-  digitalWrite(M1B, HIGH);
-  digitalWrite(M2B, HIGH);
+  digitalWrite(M1A, LOW);
+  digitalWrite(M2A, LOW);
+  digitalWrite(M1B, LOW);
+  digitalWrite(M2B, LOW);
 
   pinMode(LED_BUILTIN, OUTPUT);
   digitalWrite(LED_BUILTIN, HIGH);    // turn on Arduino's LED to indicate we are in calibration mode
-  for (int i = 0; i < 400; i++)  // make the calibration take about 10 seconds
+  unsigned long start = millis();
+  while (millis() - start < 10000UL)
   {
-    qtra.calibrate();       // reads all sensors 10 times at 2.5 ms per six sensors (i.e. ~25 ms per call)
+    qtra.calibrate();
   }
   digitalWrite(LED_BUILTIN, LOW);     // turn off Arduino's LED to indicate we are through with calibration
 
-  delay(1000);
+  delay(3000);  // put the robot back over the line
 }
 
 
@@ -209,84 +190,30 @@ void loop()
 {
   uint16_t position = qtra.readLineBlack(sensorValues);
 
-  //  Serial.println(position);
+  // Serial.println(position);  // enable for a sensor-only test
 
   // The "proportional" term should be 0 when we are on the line. This is the error
   int proportional = (int)position - 3500;
 
   // Compute the derivative (change) and integral (sum) of the position.
   int derivative = proportional - last_proportional;
-  integral += proportional;
+  integral = constrain(integral + proportional, -100000L, 100000L);
 
   // Remember the last error
   last_proportional = proportional;
 
   // This is where the magic happens. This equation below is the PID controller
-  int power_difference = proportional / Kp + integral / Ki + derivative * Kd;
-
-  // Make sure the difference is never above the maximum value or below the negative maximum value
-  if (power_difference > maximum)
-    power_difference = maximum;
-  if (power_difference < -maximum)
-    power_difference = -maximum;
-
+  float correction = proportional / Kp + integral / Ki + derivative * Kd;
+  int power_difference = constrain(correction, -maximum, maximum);
 
   if (power_difference < 0)
     set_motors(maximum + power_difference, maximum);
   else
     set_motors(maximum, maximum - power_difference);
-
-#ifdef USE_BLUETOOTH_SERIAL
-  // Print some values through the Bluetooth Serial module. In my case, the Bluetooth on the M5StickC
-  if ((millis() - timer) > 2000) {
-    mySerial.print(proportional);
-    mySerial.print(',');
-    mySerial.print(power_difference);
-    mySerial.print(' ');
-    mySerial.print(' ');
-    mySerial.print(Kp);
-    mySerial.print(',');
-    mySerial.print(Ki);
-    mySerial.print(',');
-    mySerial.print(Kd);
-    mySerial.print(',');
-    mySerial.println(maximum);
-
-    timer = millis();
-  }
-  // This let's us change the Kp, Ki, Kd or the maximum speed value over Bluetooth.
-  // For example, just type pValue to change Kp variable. For example p1.65 sets Kp to 1.65
-  if (mySerial.available() > 0) {
-    int yyy = mySerial.read();
-    mySerial.println(char(yyy));
-    switch (yyy) {
-      case 112:  //p
-        Kp = mySerial.parseFloat();
-        mySerial.print("Kp set to: ");
-        mySerial.println(Kp);
-        break;
-      case 105://i
-        Ki = mySerial.parseFloat();
-        mySerial.print("Ki set to: ");
-        mySerial.println(Ki);
-        break;
-      case 100://d
-        Kd = mySerial.parseFloat();
-        mySerial.print("Kd set to: ");
-        mySerial.println(Kd);
-        break;
-      case 109: //m
-        maximum = mySerial.parseInt();
-        mySerial.print("Speed set to: ");
-        mySerial.println(maximum);
-        break;
-    }
-  }
-#endif
 }
 
-// This function let's us drive the motors simply using two values between -255 and 255.
-// A negavtive value means the motor will go backward, and positive will make the motor go forward.
+// This function lets us drive the motors simply using two values between -255 and 255.
+// A negative value means the motor will go backward, and positive will make the motor go forward.
 // First value is for motor 1 or in my case, the left motor, and the second value is for the right motor.
 void set_motors(int speed1, int speed2) {
   byte M1ASpeed = speed1 > 0 ? speed1 : 0;
@@ -301,32 +228,32 @@ void set_motors(int speed1, int speed2) {
 }
 ```
 
-### Controlling it over Bluetooth:
+### Calibrate the sensors
 
-I added an ESP32 module that has Bluetooth built-in. It's running a simple code that just receives the Arduinos data, and sends it to my phone using Bluetooth. It also takes any input from the phone sends it to the Arduino. It made tuning the PID constants a lot easier, rather than having to upload a code everytime I want to change the values. Maybe storing the values in the built-in EEPROM would be a nice little update.
-I also explained the Bluetooth function at the end of the video.
+1. Keep the motor supply off. Remove the `//` before `Serial.println(position);` and upload again. Open the Serial Monitor at 9600 baud. Press Reset on the Nano.
+2. While the built-in LED is on, sweep the whole array across the black line several times. Keep it at its normal height. **Every sensor needs to see both the tape and the light background** during the ten-second calibration. [Pololu explains why this matters](https://www.pololu.com/docs/0J19?section=3).
+3. When the LED turns off, centre the array over the line. After three seconds, check the monitor. Look for a reading near 3500. Moving the line under the left end should bring it towards 0, and moving it under the right end should bring it towards 7000. If it's backwards, check the A0–A7 order with power disconnected.
+4. Comment out the print again and upload. Repeat the sweep after every reset or power-up, including when switching to the power bank.
 
-## Tuning the PID constants:
+### Test and tune
 
-Your robots performance will depend on how well you tune the P, I and D constants in the code. You can tune them in this part of the code:
+Support the robot with its wheels clear of the floor and the sensors over a strip of tape. After calibration, switch on the motor supply briefly and check that both wheels turn forward with the line centred. If a wheel is reversed, disconnect power and swap that motor's wires. With the tape to the left, the left wheel should slow down. Check the motor channels if the wrong wheel slows.
+
+Now try a gentle curve on the floor, starting at low speed. Keep the switch within reach. Stop the robot if it loses the line. Here's the part of the sketch to adjust between runs.
 
 ```cpp
-float Kp = 1.9;         	// proportional divider constant
-float Ki = 10000;   // integral divider constant
-float Kd = 5.0;         	// derivative multiplier constant
+float Kp = 1.9;
+float Ki = 10000.0;
+float Kd = 5.0;
 ```
 
-I recommend starting with a really large intergral divider constant, something like 100,000 to basically make sure it has no effects. Then tinker with the Kp and Kd variables. Kd should be bigger than Kp. First try to get the robot to follow the line with oscillation. Then eventually turn up the derivative value to kind of dampen the oscillation. Remember that increasing Kp makes the robot less responsive since it is dividing the error value and affecting the motor speeds directly. Increasing the Kd also makes the robot a little less responsive but it might act differently based on how much the robot is turning. Lastly you can slowly start reducing the integral divider to make your robot further responsive. Having more effect in the integral component means that you will probably need to increase the proportional constant a little bit or you will start oscillating.
-
-All and all, you will have to play around with the constants until you reach perfection. This is the most tiem consuming but probably the most fun part in the making of this robot. You can get the robot going really fast without ever losing track if you do a good job with the tuning.
+These are the values that worked for my robot. Change one at a time and upload again. This sketch divides by `Kp` and `Ki`, so keep both positive. Raising `Kp` weakens the steering response. A large `Ki` reduces the effect of accumulated error. `Kd` multiplies the change in error, so try increasing it a little if the robot swings from side to side. Test each change on the same curve.
 
 ## Next steps:
 
 Great job! Now you have a working line following robot!
 
 Now you can get creative and start adding more functions. Maybe have a grabbing arm and make it move obstacles on the way? Maybe make it controllable using a phone over Bluetooth? How about using faster motors to make it go faster? Maybe you can win a line following robot race in a maker fair somewhere! Making it solve a maze made out of black lines also sounds like a great idea. Your creativity is the limit.
-
-I myself am now working on making an app that will easily let me change the Kp, Ki and Kd values. I will eventually be adding a manual control function, and also connect the ESP32 to the internet using Wi-Fi to do more cool stuff later on.
 
 So I hope you enjoyed this workshop and learned something new as well. If you make this robot, be sure to share it on the internet to inspire more people to make the same.
 

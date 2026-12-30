@@ -9,22 +9,13 @@ topics: ["AI", "Web"]
 category: "Use AI in your apps"
 languages: [Python]
 difficulty: intermediate
-time: "1-2 hours"
+time: "1 hour"
+changed: improved
 ---
-
-# Let's Build a Weather Tool with FastMCP and an AI Client
 
 Want to teach an AI how to check the weather? You're in the right place. This guide walks you through building a simple tool using FastMCP, which makes it incredibly easy to create MCP (Model Context Protocol) servers that let your code talk directly to AI assistants.
 
-We'll use Claude Desktop as an example AI client in this guide because it has built-in support for MCP — but the tool you build can work with any AI that understands MCP, like ChatGPT Desktop or Raycast AI, for example.
-
----
-
-## Setup Hackatime
-
-You'll need to use Hackatime to track your coding time. Hackatime works on all major code editors.
-
-Set it up with the instructions here: [https://hackatime.hackclub.com](https://hackatime.hackclub.com)
+We'll test our tool with a free inspector that runs in your browser, so you don't need an account with any AI company. At the end, you can connect the tool to an AI app that supports MCP. This guide shows it with Claude Desktop. Prefer JavaScript? There's the [same guide for JavaScript](/guides/toolsmith-javascript-mcp/).
 
 ---
 
@@ -44,10 +35,10 @@ Here's how it works:
 
 We'll be writing this in Python. You can install Python from [https://python.org/](https://python.org/) (make sure to get Python 3.11 or higher).
 
-Install FastMCP, which makes building MCP servers much easier:
+Install FastMCP, which makes building MCP servers much easier, and `requests`, which fetches the weather:
 
 ```bash
-pip install fastmcp
+pip install fastmcp requests
 ```
 
 I'm going to call my project `mcp-weather-server`.
@@ -69,8 +60,6 @@ At the very top of your `mcp_weather_server.py` file, add this line:
 ```
 
 This tells the system how to run your script and makes it executable on all platforms.
-
-> **Note:** We use `python3` instead of `node` since this is a Python project. The shebang ensures your script runs with the correct Python interpreter.
 
 ### 2. Import the libraries
 
@@ -153,19 +142,27 @@ if __name__ == "__main__":
 
 ---
 
-## Testing it locally
+## Test it in the inspector
 
-MCP comes with a really cool inspector. To run it, simply enter the following command:
+MCP comes with a really cool inspector. It's free and needs no account, but it needs [Node.js](https://nodejs.org/). To run it, enter the following command:
 
 ```bash
 npx @modelcontextprotocol/inspector python3 mcp_weather_server.py
 ```
 
-You'll get a URL in the console that you can open. Simply click the connect button on the bottom left!
+It opens in your browser, or shows you an address to open. Then:
+
+1. Click **Connect**.
+2. Open the **Tools** tab and click **List Tools**. Your `get_weather` tool shows up.
+3. Click it, type a city like Berlin and click **Run Tool**.
+
+- [ ] You see the weather for your city as text, with things like `temp_C` in it.
 
 ---
 
-## Testing It in Claude Desktop
+## Use it in Claude Desktop
+
+You can skip this part if the inspector showed you the weather. Your tool works. Claude accounts are only for people who are 18 or older, so use another app that supports MCP if you're younger.
 
 FastMCP makes it incredibly easy to install your server in Claude Desktop. Just run this single command:
 
@@ -220,13 +217,20 @@ python3 -m build
 twine upload dist/*
 ```
 
-Once published, others can install it directly from PyPI:
+Once it's published, others can use it without downloading your code. They install [uv](https://docs.astral.sh/uv/) and add this to the config file of their AI app:
 
-```bash
-fastmcp install claude-desktop --from-pip mcp-weather-server
+```json
+{
+  "mcpServers": {
+    "weather": {
+      "command": "uvx",
+      "args": ["mcp-weather-server"]
+    }
+  }
+}
 ```
 
-This makes your tool easily installable by anyone!
+`uvx` downloads your package from PyPI and runs it.
 
 ---
 
@@ -234,7 +238,7 @@ This makes your tool easily installable by anyone!
 
 Now that you've got the basics, try branching out. Your AI client can use any tool — as long as you define inputs and return something usable.
 
-Here are some inspiration, but you should come up with something else!
+Here is some inspiration, but you should come up with something else!
 
 - Pull info from other APIs (Wikipedia, Crypto prices, NASA, anything)
 - Automate stuff locally (play a sound, take a screenshot, launch apps)
@@ -243,21 +247,3 @@ Here are some inspiration, but you should come up with something else!
 - Turn on your smart lights
 - Log thoughts to a text file
 - Update you on the most recent news stories
-
----
-
-## Submission requirements
-
-To submit you must:
-
-- Have all your code in a public GitHub repo
-- Publish your server to PyPI
-- Have a README in your GitHub repo with installation instructions using the FastMCP CLI
-
-Your README should include installation instructions like:
-
-```bash
-fastmcp install claude-desktop --from-pip your-package-name
-```
-
-Original: https://toolsmith.hackclub.com/guide-python.html

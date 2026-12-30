@@ -5,6 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { oldAddresses } from '../src/lib/old-addresses.mjs';
 import { redirects } from '../src/lib/redirects.mjs';
+import { readCutGuides } from '../scripts/cut-guides.mjs';
 
 const APP = '.next/server/app';
 const files = existsSync(APP) ? readdirSync(APP, { recursive: true }).map((f) => f.replaceAll('\\', '/')) : [];
@@ -30,6 +31,11 @@ test('the site is built', () => assert.ok(pages.length > 600, `only ${pages.leng
 test('every redirect to this site leads to a page', () => {
   const broken = [...moved].filter(([, to]) => to.startsWith('/') && !leads(to)).map(([from, to]) => `${from} -> ${to}`);
   assert.deepEqual(broken, []);
+});
+
+test('no redirect puts a slash after a #section', () => {
+  const { redirects: served } = JSON.parse(readFileSync('.next/routes-manifest.json', 'utf8'));
+  assert.deepEqual(served.map((r) => r.destination).filter((to) => /#.*\/$/.test(to)), []);
 });
 
 test('every link and picture on this site exists', () => {
@@ -82,6 +88,25 @@ test('/guides/ links to every guide', () => {
   assert.deepEqual(guides.filter((g) => g.type !== 'link' && !list.includes(`href="/${g.slug}/"`)).map((g) => g.slug), []);
 });
 
+test('no guide that was cut on purpose is back', () => {
+  const cut = readCutGuides('.');
+  assert.ok(cut.length > 300, `only ${cut.length} guides in docs/cut-guides.csv`);
+  const back = cut.filter(({ guide }) => ['md', 'mdx'].some((end) => existsSync(`src/content/docs/guides/${guide}.${end}`)));
+  assert.deepEqual(back.map(({ guide }) => guide), [], 'these are on the cut list: take them off docs/cut-guides.csv first if they should come back');
+});
+
+test('published workshops open directly and have no program submission forms', () => {
+  const { guides } = JSON.parse(readFileSync(path.join(APP, 'api/v1/guides.json.body'), 'utf8'));
+  for (const { slug, translations } of guides) {
+    assert.ok(!moved.has(`/${slug}`), slug);
+    for (const t of translations) assert.ok(!moved.has(new URL(t.url, 'https://here').pathname.replace(/\/$/, '')), t.url);
+  }
+  for (const page of pages.filter((f) => f.startsWith('guides/'))) {
+    const html = readFileSync(path.join(APP, page), 'utf8').replace(/<script\b[\s\S]*?<\/script>/g, '');
+    assert.doesNotMatch(html, /href="https?:\/\/forms\.hackclub\.com\/|>Submit to [^<]+<\/a>/i, page);
+  }
+});
+
 test('the pages kept from the old sites are built', () => {
   const count = (start) => pages.filter((f) => f.startsWith(start)).length;
   const translations = readdirSync('src/content/translations').filter((f) => f.endsWith('.md')).map((f) => f.replace(/^(.*)\.([^.]+)\.md$/, 'guides/$1/$2.html'));
@@ -102,7 +127,7 @@ test('pictures in guides say how big they are', () => {
   let sized = 0;
   for (const page of pages.filter((f) => f.startsWith('guides/'))) {
     for (const [img] of readFileSync(path.join(APP, page), 'utf8').replace(/<script\b[\s\S]*?<\/script>/g, '').matchAll(/<img\b[^>]*cdn\.hackclub\.com[^>]*>/g)) {
-      if (!img.includes('loading="lazy"')) continue; // covers, which the styles give a size
+      if (!img.includes('loading="lazy"') || img.includes('alt=""')) continue; // covers, which the styles give a size
       all += 1;
       if (/\bwidth=/.test(img) && /\bheight=|\baspect-ratio/.test(img)) sized += 1;
     }

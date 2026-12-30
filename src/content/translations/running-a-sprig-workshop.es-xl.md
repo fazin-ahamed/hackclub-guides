@@ -7,13 +7,11 @@ authors:
   - { name: "leomcelroy", github: "leomcelroy" }
 ---
 
-<img width="500" alt="A room full of people with laptops watching a presentation" src="https://cdn.hackclub.com/01a294f2-945d-78a1-8bfb-ebffd539599b/192053140-3bf9cc19-0aa4-4cdb-9845-e4fdf04f2286.jpg">
+<img width="500" alt="Un grupo con computadoras portátiles sigue una presentación" src="https://cdn.hackclub.com/01a294f2-945d-78a1-8bfb-ebffd539599b/192053140-3bf9cc19-0aa4-4cdb-9845-e4fdf04f2286.jpg">
 
-[Sprig](https://editor.sprig.hackclub.com/) es una herramienta desarrollada por Hack Club para ayudar a la gente a empezar rápidamente a crear interesantes juegos 2d usando [tilemaps](https://www.domestika.org/es/blog/7053-que-son-el-tileset-y-el-tilemap-en-el-desarrollo-de-videojuegos). Es un pequeño motor de juego integrado en un editor basado en la web con herramientas de arte y música integradas. ¡Si construyes un juego en Sprig y lo compartes en la galería de la comunidad, puedes conseguir una [Consola Sprig](https://sprig.hackclub.com)!
+[Sprig](https://sprig.hackclub.com/) es un motor de juegos 2D de Hack Club. Su editor incluye herramientas para dibujar y componer música. Solo necesitas un navegador y un teclado.
 
-> Este taller está diseñado para ayudar a los líderes de los clubes a utilizar Sprig en sus clubes. 
-> Si eres un hacker en solitario puedes saltar directamente al [editor de Sprig](https://editor.sprig.hackclub.com).
-> Sin embargo, es posible que pueda obtener algunos consejos útiles leyendo esto.
+> Si estás aprendiendo por tu cuenta, puedes ir directo al [tutorial de Sprig](https://sprig.hackclub.com/gallery/getting_started).
 
 <img width="500" alt="El editor de Sprig con el código a la izquierda y un juego a la derecha" src="https://cdn.hackclub.com/01a2b5ca-02f1-7895-b8a5-9d5bf836696b/192053241-51cd9891-2e13-482c-b5e0-2d285b87f62c.png">
 
@@ -27,93 +25,30 @@ Da una demostración rápida de un juego relativamente completo con código acce
 
 Aquí hay algunos juegos que cumplen los criterios:
 
-- [Sokoban](https://editor.sprig.hackclub.com/?file=https://raw.githubusercontent.com/hackclub/sprig/main/games/sokoban.js)
-- [Penguin Slide](https://editor.sprig.hackclub.com/?file=https://raw.githubusercontent.com/hackclub/sprig/main/games/penguin_slide.js)
-- [Nomis](https://editor.sprig.hackclub.com/?file=https://raw.githubusercontent.com/hackclub/sprig/main/games/nomis.js)
+- [Sokoban](https://sprig.hackclub.com/gallery/sokoban)
+- [Penguin Slide](https://sprig.hackclub.com/gallery/penguin_slide)
+- [Nomis](https://sprig.hackclub.com/gallery/nomis)
 
-## Kit de herramientas (3 minutos)
+## Preparación (2 minutos)
 
-Abre el kit de herramientas y describe rápidamente las diferentes cosas que puedes hacer con estas. No se trata de explicar todas las funciones. Es solo para dar a la gente una idea de lo que es posible y dónde buscar ayuda. Dedica solo unos minutos a esto. Echa un vistazo al [fragmento de abajo](#toolkit) para examinar esencialmente cada función en Sprig.
+Pide al grupo que abra el [juego de inicio](https://sprig.hackclub.com/gallery/getting_started), pulse **Run** y haga clic dentro del juego. Prueben las teclas W, A, S y D. Al principio solo funcionan S y D. ¿En qué direcciones falta moverse?
 
-Asegúrate de **decirle a la gente cómo guardar los archivos**.
+## Herramientas (3 minutos)
 
-Para guardar, añada un nombre así:
+Muestra dónde están el mapa, los dibujos de los personajes y los bloques `onInput` en el código. Enseña al grupo a consultar la pestaña **Toolkit** cuando tenga dudas.
 
-```js
-/*
-@title: my_game_name
-@author: leo_mcelroy
-*/
-```
+## ¡A programar! (28 minutos)
 
-Y luego pulsa `save`.
+Pídeles que sigan el tutorial junto al editor. El primer reto es moverse en las cuatro direcciones. Después de cada cambio, hay que pulsar **Run** y volver a hacer clic dentro del juego.
 
-Los archivos recientes están disponibles en el menú. Un asterisco junto al archivo significa que los cambios actuales no se han guardado. Los archivos se guardan en el almacenamiento local de su navegador. Solo serán accesibles en el ordenador y en el navegador que estés usando. **La forma más fiable de guardar es descargar el archivo `js`**.
+Si alguien se traba, comparen su código con el de las teclas S y D. ¿Qué coordenada cambia? ¿Aumenta o disminuye? A quienes terminen pronto, proponles diseñar un nivel que se resuelva de otra manera.
 
-## ¡Dile a la gente que se ponga a hackear! (en el resto del tiempo disponible del taller)
-
-Dígale a la gente que empiece por trabajar con el [tutorial](https://editor.sprig.hackclub.com/?file=https://raw.githubusercontent.com/hackclub/sprig/main/games/getting_started.js).
-
-Una vez que la gente haya completado el tutorial, anímala a que empiece a pensar en su propio juego. A menudo, una buena forma de crear un juego original es empezar con uno ya existente y añadirle una nueva mecánica. Echa un vistazo a los juegos etiquetados como "hackeables" para encontrar bases remezclables.
+Antes de cerrar el editor, pídele a cada participante que guarde una copia del código en un archivo `.js` que pueda abrir en la próxima reunión.
 
 ## Compartir las creaciones (10 minutos)
 
 Llama la atención de todos y pídeles que compartan sus juegos contigo. Pregunta si alguien quiere hacer una demostración de su juego al grupo. Celebra el trabajo de todos y aprovecha para que cada persona reciba comentarios, inspiración y afirmación.
 
-Si los juegos están completos, entonces puedes [hacer un Pull Request](https://sprig.hackclub.com/share) para presentarlos a la galería y [ganar una consola Sprig](https://sprig.hackclub.com). 
+Si un juego está a medio hacer, ¡también se puede probar! Intercambien teclados y pregunten qué parte fue más difícil. Cada persona puede elegir una cosa que quiera mejorar para la próxima reunión.
 
-Si los juegos no están completos, anima a la gente a seguir trabajando en ellos y planea seguir trabajando en estos en la próxima reunión del club.
-También puedes animar a la gente a compartir los juegos que tienen hasta ahora publicando enlaces a esos juegos en el [canal Sprig](https://hackclub.slack.com/archives/C02UN35M7LGs) en Slack.
-Puede generar un enlace navegando a la opción `share` -> `as link` en el menú de archivos, como se ve a continuación:
-
-<img width="500" alt="El menú de archivos de Sprig con las opciones share y as link" src="https://cdn.hackclub.com/01a2b5ca-0496-7c84-bf9a-ace1625b2ee8/192363738-35a5fa1e-d4e8-4b56-8ff1-878191ab8829.png" />
-
-Los miembros del club podrían dedicar fácilmente 3 o 4 reuniones a trabajar en los juegos.
-
-# Referencia
-
-<a name="toolkit">El kit de herramientas</a> contiene esencialmente cada función que añadimos a Sprig, por lo demás es solo JavaScript.
-Para más información sobre estas funciones, consulta el menú `help` del editor de Sprig.
-
-```js
-const player = "p";
-const wall = "w";
-
-setLegend(
-    [ player, bitmap`.` ],
-    [ wall, bitmap`.` ],
-);
-
-setBackground(wall);
-
-const level = map`.`
-setMap(level);
-
-setSolids([ player, wall ]);
-setPushables({
-  [player]: [wall]
-})
-
-getFirst(spriteType);
-getAll(spriteType);
-getTile(x, y);
-tilesWith(spriteType0, spriteType1, ...);
-addSprite(x, y, spriteType);
-clearTile(x, y);
-
-addText("string", { x, y, color: [r, g, b] });
-
-clearText();
-
-onInput("w", () => {});
-afterInput(() => {});
-
-const melody = tune`...`
-playTune(melody)
-playTune(melody, 5)
-const playback = playTune(melody, Infinity)
-playback.end()
-
-width();
-height();
-```
+El grupo podría dedicar tres o cuatro reuniones a trabajar en sus juegos.

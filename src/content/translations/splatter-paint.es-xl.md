@@ -16,9 +16,9 @@ Uno de los mitos más comunes sobre la codificación entre las personas que est�
 
 ## Empezando
 
-Necesitas tres archivos: `index.html`, `style.css` y `script.js`. [Prepara una página web](/guides/place-to-code/#a-web-page) (en inglés), en el navegador o en tu propia computadora, para tener los tres.
+Sigue las instrucciones para [preparar una página web](/docs/place-to-code/#a-web-page) y usa la plantilla con `index.html`, `style.css` y `script.js`. Si trabajas en tu computadora, abre la página con **Live Server**. Al abrir `index.html` con doble clic, el navegador puede impedir que Paper.js cargue `script.js`.
 
-Vamos a utilizar una biblioteca llamada [Paper.js](http://paperjs.org), lo que facilita la creación de efectos visuales geniales en un [canvas HTML](https://www.w3schools.com/html/html5_canvas.asp).
+Vamos a utilizar una biblioteca llamada [Paper.js](https://paperjs.org), lo que facilita la creación de efectos visuales geniales en un [canvas HTML](https://www.w3schools.com/html/html5_canvas.asp).
 
 Para importar una biblioteca de JavaScript en HTML, usamos la etiqueta `<script>`  e incluir un enlace a la biblioteca que queremos importar. Para Paper.js, esto se ve así:
 
@@ -32,7 +32,7 @@ Agrega una etiqueta de script que importe Paper.js en algún lugar del `<head>`.
 <script
   type="text/paperscript"
   canvas="splatterPaint"
-  src="/script.js"
+  src="script.js"
 ></script>
 ```
 
@@ -40,15 +40,30 @@ Repasemos lo que hace cada atributo de esta etiqueta:
 
 1. `type="text/paperscript"` le dice a Paper.js que el código en el script es código de Paper.js
 2. `canvas="splatterPaint"` hace referencia al ID del lienzo HTML en el que operará Paper.js (aún no hemos creado este lienzo, pero lo haremos en un segundo)
-3. `src="/script.js"` significa que el contenido de este script se encuentra en tu archivo `script.js` 
+3. `src="script.js"` significa que el contenido de este script se encuentra en tu archivo `script.js`
 
-¿Recuerdas cuando nos referíamos a un lienzo llamado `splatterPaint` que aún no se ha creado? Creemos ese lienzo. En el `<body>`, eliminar la línea que importa `script.js` y se reemplaza con
+En el `<body>`, reemplaza la etiqueta que carga `script.js` por el lienzo. Así solo Paper.js ejecutará el archivo. Revisa que el identificador del lienzo coincida con el atributo `canvas` y que `style.css` siga conectado.
 
-```html
-<canvas id="splatterPaint"></canvas>
+```html title="index.html"
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Salpicaduras de pintura</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://unpkg.com/paper@0.11.5/dist/paper-full.min.js"></script>
+    <script
+      type="text/paperscript"
+      canvas="splatterPaint"
+      src="script.js"
+    ></script>
+  </head>
+  <body>
+    <canvas id="splatterPaint"></canvas>
+  </body>
+</html>
 ```
-
-Increíble—¡tenemos un lienzo para nosotros!
 
 ## Dibujando algunos círculos
 
@@ -62,7 +77,7 @@ Navega hasta tu archivo `script.js` y crea una función llamada `onMouseMove`:
 function onMouseMove(event) {}
 ```
 
-Aunque normalmente puedes llamar a las funciones como quieras, es importante que esta función se llame `onMouseMove` y pasa en un `event`. Paper.js sabe lo que es `onMouseMove` cuando vea esta función, sabrá ejecutar el código que escribas dentro de ella cada vez que tu mouse se mueva, y que el `event` tú pasas es un [Evento del mouse Paper.js](https://paperjs.org/reference/mouseevent/). ¿Genial, verdad?
+Paper.js llama a `onMouseMove` cuando mueves el mouse sobre el lienzo. El parámetro `event` es un [ToolEvent](https://paperjs.org/reference/toolevent/). Su propiedad `middlePoint` es el punto medio entre la posición anterior y la actual del cursor.
 
 ¡Es hora de dibujar nuestro círculo! Dentro de la función que acabas de crear, agrega este fragmento de código, que crea un círculo en el cursor del mouse con un radio de 10px:
 
@@ -99,18 +114,19 @@ function onMouseMove(event) {
 }
 ```
 
-En lugar de usar los sistemas de color hexadecimal o RGB más comunes, Paper.js usa el sistema de color HSB, que usa ángulos en una rueda de color para describir el color. En el sistema de color HSB, 0 = 0° = rojo, y `360*n`° también es rojo.
+Paper.js acepta varios formatos de color. Aquí usamos HSB. El tono se mide en grados sobre una rueda de colores. Tanto 0° como 360° representan el rojo.
 
 ![Rueda de color en la que a cada color se le asigna un valor de grado](https://cdn.hackclub.com/01a28ff1-54f4-74a1-9baf-1ef6fff59783/0hsb-color-wheel.png)
 
 (Si estás interesado en obtener más información sobre el sistema de color HSB, consulta [esta fantástica explicación](https://learnui.design/blog/the-hsb-color-system-practicioners-primer.html))
 
-Con esto en mente, intenta actualizar la página ahora. Porque pusiste el `hue` en 0, ¡ahora estás dibujando círculos rojos! Pero tus círculos solo aparecen en la esquina superior izquierda de la pantalla. Esto se debe a que el ancho y la altura de su lienzo están configurados actualmente en los valores predeterminados de Paper.js. (300px por 150px).
+Con esto en mente, intenta actualizar la página ahora. Porque pusiste el `hue` en 0, ¡ahora estás dibujando círculos rojos! Pero tus círculos solo aparecen en la esquina superior izquierda de la pantalla. Esto se debe a que el ancho y la altura de su lienzo están configurados actualmente en los valores predeterminados del navegador. (300px por 150px).
 
 Hagamos que tu lienzo ocupe toda la pantalla. En tu archivo `style.css`, agrega lo siguiente:
 
 ```css
 canvas {
+  display: block;
   width: 100%;
   height: 100%;
 }
@@ -142,6 +158,7 @@ body {
   margin: 0;
 }
 canvas {
+  display: block;
   width: 100%;
   height: 100%;
 }
@@ -167,7 +184,21 @@ No está mal, pero se siente un poco aplastado, ¿no? Tal vez podamos hacer que 
 
 ![Surtido arcoiris de círculos de varios tamaños sobre un lienzo](https://cdn.hackclub.com/019c5ac3-f858-73b2-92b3-d7407247ff79/rainbow-colors.jpg)
 
-`event.count * 3` crea un efecto de arcoíris al establecer el tono en cada círculo en el número total de veces que se ha dibujado un círculo multiplicado por 3, lo que salta alrededor de la rueda de colores HSB. ¡Y luce genial!
+Cada vez que se ejecuta `onMouseMove`, `event.count` aumenta en uno. Al multiplicarlo por 3, el tono avanza 3° en cada paso. Así queda `script.js`.
+
+```js
+function onMouseMove(event) {
+  var path = new Path.Circle({
+    center: event.middlePoint,
+    radius: Math.round(Math.random() * 25) + 5
+  })
+  path.fillColor = {
+    hue: event.count * 3,
+    saturation: 1,
+    brightness: 1
+  }
+}
+```
 
 Enhorabuena, ahora puedes esparcir círculos de colores por toda la pantalla. Si usas un editor en línea, abre la vista previa en una nueva pestaña y disfruta de un lienzo más grande en el que volverse loco.
 
@@ -179,7 +210,7 @@ Tu viaje está lejos de terminar. Hay un sinfín de direcciones en las que puede
 2. Si encuentras que el arcoíris es demasiado predecible, puede establecer el tono en un número aleatorio entre 0 y 360 (recuerde, esto cubre todos los colores en el sistema HSB).
 3. ¿Quién dice que tu lienzo tiene que ser blanco? Intenta configurar el color de fondo de tu sitio web en algo personalizado: tu color favorito, una imagen o incluso un [gradiente](https://developer.mozilla.org/en-US/docs/Web/CSS/linear-gradient)—y/o cámbialo cada vez que se crea un nuevo círculo.
 4. ¿Quién dice que tienes que dibujar círculos? Intenta dibujar una mezcla aleatoria de círculos, óvalos de longitudes y anchos aleatorios y otras formas.
-5. La aleatoriedad es divertida, pero la aleatoriedad controlada es aún más divertida. Echa un vistazo a los [documentos de Paper.js sobre eventos de mouse](https://paperjs.org/reference/mouseevent/). ¿Cómo se pueden utilizar las propiedades de MouseEvent para jugar con el radio? (esto es lo que se me ocurrió: intenta establecer el radio a `event.delta.length` y ve qué sucede)
+5. La aleatoriedad es divertida, pero la aleatoriedad controlada es aún más divertida. Echa un vistazo a los [documentos de Paper.js sobre eventos de mouse](https://paperjs.org/reference/toolevent/). ¿Cómo se pueden utilizar las propiedades de ToolEvent para jugar con el radio? (esto es lo que se me ocurrió: intenta establecer el radio a `event.delta.length` y ve qué sucede)
 6. Si deseas lastimarte los ojos y los oídos, intenta usar la librería [Tone.js](https://tonejs.github.io) para reproducir un sonido de sintetizador de una frecuencia aleatoria cada vez que se crea un nuevo círculo.
 
 Ahora, tu tarea es pasar el resto de la reunión haciendo que este proyecto sea increíblemente genial y totalmente único.

@@ -1,6 +1,6 @@
 ---
 title: "BeepBox guide"
-description: "Use BeepBox to set up a song, edit patterns and notes, choose instruments, and listen."
+description: "Use BeepBox to set up a song, edit patterns and notes, choose instruments and export audio for a game."
 type: guide
 authors:
   - name: "Kibb"
@@ -14,6 +14,7 @@ difficulty: beginner
 time: "30 minutes"
 finish: false
 imported: true
+changed: improved
 ---
 
 ## BeepBox guide
@@ -39,14 +40,14 @@ You can also change the layout and theme to your liking.
 
 Above Preferences are the song settings:
 
-- **Scale:** the "easy :)" scale is the pentatonic scale from the [music theory guide](https://shredder.hackclub.com/guides/music/theory). The "normal :)" scale is C major / A minor.
+- **Scale:** the "easy :)" scale is the pentatonic scale from the [music theory guide](https://shredder.hackclub.com/guides/music/theory). With the key set to C, the "normal :)" scale uses the notes of C major.
 - **Tempo:** how fast the song is, in BPM. Change the number to change the speed. When you use the song in your rhythm game, keep the BPM in mind: it tells you how many beats happen each minute, which helps you line notes up with the song.
 
 To keep things simple, ignore the key and rhythm settings for now.
 
 ## Make your song
 
-BeepBox stores notes in **patterns**: the boxes at the bottom. Each row is an instrument and each column holds one pattern. To change which pattern is in a box, type a number or use the arrows that show up when you hover over it. To edit a pattern, click a box that has it and start adding notes.
+BeepBox stores notes in **patterns**: the boxes at the bottom. Each row is a channel and each column is a bar. Boxes with the same number in one row share a pattern, so editing one changes all of its repeats. To change which pattern is in a box, type a number or use the arrows that show up when you hover over it. To edit a pattern, click a box that has it and start adding notes.
 
 ![The pattern boxes: each row is an instrument, the numbers say which pattern plays, and the purple bar below sets the loop](https://cdn.hackclub.com/01a2b495-8953-701a-a03d-7e92901af14b/beepbox-patterns.png)
 
@@ -66,10 +67,26 @@ Under **Instrument Settings** on the right, you can change the instrument of the
 
 ## Listen to it
 
-When your song is done, go to **File > View in Song Player** in the top right to hear it all together. Here's a short demo: [watch the demo video](https://shredder.hackclub.com/guide-video/music/beepbox-demo.mov).
+When your song is done, go to **File > View in Song Player** in the top right to hear it all together. When you’re done listening, go back to the editor to save and export.
+
+## Save your song
+
+BeepBox keeps your whole song inside the page address, so there is no account and no save button. To keep an editable copy, choose **File > Copy Song URL** and paste the link somewhere safe, such as a notes file. Opening that link brings the song back. Copy it again after you make changes, because the old link still holds the old version. If you lose a song, try **File > Recover Recent Song**.
+
+## Export it for your game
+
+A link is not something a game can play. For that you need an audio file:
+
+1. Choose **File > Export Song** (or press Ctrl+S, Cmd+S on a Mac).
+2. Type a file name.
+3. Set **Loop Count** to how many times the looped part should play. **Intro** and **Outro** choose whether to include the bars before and after the loop.
+4. Under **File Type**, pick **.wav** (best quality, bigger file) or **.mp3** (much smaller).
+5. Click **Export**, wait for it to finish, then click **Save File** if the button appears.
+
+The **.mid** option saves the notes rather than the sound, which is useful if your game reads note timings. The **.json** option saves the song so you can load it back with **File > Import Song**.
+
+To use the audio in [Godot](https://godotengine.org/), drag the `.wav` or `.mp3` file into the **FileSystem** panel, then pick it as the **Stream** of an `AudioStreamPlayer` node. Turn on [Autoplay](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer.html#class-audiostreamplayer-property-autoplay) and run the scene. Listen through the end to check that you exported the right bars. Write down the tempo so you can line up your game’s notes with the beat.
 
 ## That's it!
 
 The internet has much more detailed music theory explanations (some taught by actual teachers!), and there are lots of BeepBox tutorials and communities you can ask too. Good luck, and have fun making music!
-
-

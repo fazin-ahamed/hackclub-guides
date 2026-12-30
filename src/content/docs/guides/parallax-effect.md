@@ -51,7 +51,7 @@ Practically a parallax is composed of more than one layer in parallel, moving al
 
 ### Setup
 
-You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/guides/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
+You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/docs/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
 
 We'll start with three `div` elements, with the classes `layer l1`, `layer l2` and `layer l3`. Put them in the `<body>` of your `index.html`, above the `<script>` line:
 
@@ -135,19 +135,17 @@ parallax('.l3', window.scrollY, -0.5)
 ```
 
 For faster speeds the `speed` will be positive and for slower speeds it should be negative. Anyhow we have to make sure that `translateY()` is negative for the faster layer and positive for slower layer.
-In the above code, we added faster speed to `l1` and slower to `l3`. That means if you scroll `100px` upwards, the faster layer scrolls `150px` upwards and the slower layer scrolls somewhat about `50px`.
+In the above code, we added faster speed to `l1` and slower to `l3`. That means if you scroll down `100px`, the faster layer moves up `150px` on the screen and the slower one moves up `50px`.
 
 So finally check the output and scroll.
 
 The red box runs ahead of the others, and the green one stays behind.
 
-Try changing the speed to `1`, observe what happens to each layer and think why it happens.
+Try `1` for `.l1` and `-1` for `.l3`. Watch what happens as you scroll down.
 
 ## Speed-1
 
-In vertical parallax, when the speed is `1` both upwards and downwards, that means the layer gets translated with speed of scrolling.
-
-The faster layer moves with double the speed of normal scrolling-speed. While, the slower layer will be fixed. Because while you are scrolling upwards it gets translated downwards with the same speed. So it appears as fixed in its position.
+At `1`, the transform moves the layer up by the same amount as the page, doubling its speed. At `-1`, the transform moves it down by exactly that amount, so it appears to stay still.
 
 That's it! You can add any number of layers for the document and call the `parallax` function. This is the _parallax effect_.
 These are the main basic principle of Parallax effect. You can modify the function `parallax` and get the result you want.
@@ -207,8 +205,8 @@ Make use of your creativity and make different parallax effects. Also customise 
 
 Two more effects to try:
 
-- _Zoom on scroll_ - In this example, width of elements changes as you scroll.
-- _Mouse-move parallax_ - As you move mouse-pointer, the `innerHeight` and the `innerWidth` of the elements changes.
+- _Zoom on scroll_ — try changing `scale()` as `window.scrollY` increases.
+- _Mouse-move parallax_ — listen for `pointermove` and use `event.clientX` and `event.clientY` to move each layer a different distance.
 
 Check [this article](https://www.awwwards.com/30-great-websites-with-parallax-scrolling.html) for awesome another-level parallax examples
 

@@ -26,7 +26,7 @@ You will be making an [API](https://en.wikipedia.org/wiki/API) that allows someo
 
 **Average time for completion:** You can complete this in <u>15-20 minutes</u>. You will need the following tools:
 
-- [Node.js](/guides/place-to-code/#nodejs) on your own computer
+- [Node.js](/docs/place-to-code/#nodejs) on your own computer
 - A custom domain (optional)
 
 **What we'll make:** Enter the short path you want and the long link it should lead to. Click submit, and it gives you your shortened link!
@@ -37,7 +37,7 @@ You will be making an [API](https://en.wikipedia.org/wiki/API) that allows someo
 
 ## First steps
 
-1. [Set up a Node.js project](/guides/place-to-code/#nodejs) on your own computer. NodeJS is essentially Javascript for servers. It will allow us to keep our links and serve our web pages.
+1. [Set up a Node.js project](/docs/place-to-code/#nodejs) on your own computer. NodeJS is essentially Javascript for servers. It will allow us to keep our links and serve our web pages.
 
 2. Add Express, the package that runs our server, by typing this in the terminal:
 
@@ -92,7 +92,7 @@ const links = new Map(
 const app = express();
 app.use(express.urlencoded({ extended: true })); 
 
-app.listen(3000, () => {
+app.listen(3000, 'localhost', () => {
   console.log('Open http://localhost:3000/new');
 });
 ```
@@ -111,10 +111,12 @@ Add this code, this is the first function. Try analyzing how the data is aligned
 ```javascript
 app.post('/link', (req, res) => {
 
-  let key = '' + req.body.key;
-  let value = '' + req.body.value;
+  const { key, value } = req.body ?? {};
+  if (typeof key !== 'string' || !/^[a-z0-9_-]+$/i.test(key) || key.toLowerCase() === 'new') {
+    return res.status(400).send('Use letters, numbers, dashes or underscores. The path new is taken.');
+  }
 
-  if (!/^https?:\/\//.test(value)) {
+  if (typeof value !== 'string' || !/^https?:\/\//i.test(value) || !URL.canParse(value)) {
     return res.status(400).send('The long link has to start with http:// or https://');
   }
 
@@ -129,7 +131,7 @@ app.post('/link', (req, res) => {
 **Let's go through this code**, after all, you should always know what you're coding!
 
 1. `app.post()` answers POST requests, the kind a form sends when it has data for the server. People will send theirs to `/link` (the path for this function).
-2. We are forcing the variables `key` and `value` to be strings by doing `'' + req.body...;`
+2. We read the short path and the long URL from the form. The path has to be a single name, and `/new` is reserved for the form.
 3. We check that the long link really is a web address, and stop there if it isn't.
 4. `links.set()` adds the pair, or replaces it if the short path was already taken.
 5. `fs.writeFileSync()` saves every link to `links.json`, so they're still there after you restart the server.
@@ -181,7 +183,7 @@ Lastly, we need to handle what happens when a user opens a new page. This would 
 ```javascript
 app.use((req, res) => {
 
-  const key = decodeURIComponent(req.path.substring(1));
+  const key = req.path.substring(1);
   const link = links.get(key);
 
   if (link) {
@@ -210,7 +212,7 @@ Start your server with `node index.js` and open `http://localhost:3000`. You sho
 
 1. Open `http://localhost:3000/new` and you should see your link creation form! Make a link, then try it.
 2. After you change your code, stop the server with <kbd>Ctrl</kbd>+<kbd>C</kbd> and start it again.
-3. Right now it only works on your computer. To share it, run it on a server, such as [Nest](/guides/nest/), Hack Club's free one. Anyone who finds your form can make links there, so read "Extending the shortener" first.
+3. Try your short link again after restarting. `links.json` keeps it around! Before sharing this app online, protect the form and the POST route so strangers can't create or overwrite links, and use your site's public HTTPS address in the result.
 4. Anytime you enter a link that has already been used, it will override it!
 
 ## Extending the shortener
@@ -221,6 +223,6 @@ The point of having these workshops is for you to be able to extend this project
 
    <img src="https://cdn.hackclub.com/01a29d47-d01d-7fa5-a7a5-0b7392b6a3ea/0image.png" alt="Updated styling for the form" style="zoom: 33%;" />
 
-2. Creating authentication for people to sign in using Netlify Identity or Firebase Authentication! People can have their own customized dashboards to view their links for your domain
+2. Creating authentication for people to sign in using Firebase Authentication! People can have their own customized dashboards to view their links for your domain
 
 3. Restrict people from creating new links on an existing path

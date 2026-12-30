@@ -12,6 +12,7 @@ credits:
   - { name: "cloudglides", for: "original README guide for Embassy and MIT copyright holder (2026)", url: "https://github.com/cloudglides" }
 source: "https://github.com/hackclub/highway/blob/main/app/views/guides/markdown.md"
 license: MIT
+ysws: highway
 topics: [Tools]
 languages: [Markdown]
 difficulty: beginner
@@ -20,10 +21,6 @@ last_checked: "2026-12-19"
 imported: true
 finish: false
 ---
-
-:::note[About the original source]
-Highway has ended, so its points, tiers and prizes no longer apply. The Markdown and README advice in this guide is still useful.
-:::
 
 A README is the front page of a project. It should help someone understand what the project does, see it in action, and run it without guessing. Project journals use the same Markdown syntax to record progress and decisions.
 
@@ -194,7 +191,7 @@ Start a quote with `>` and a horizontal divider with three or more hyphens on a 
 ---
 ```
 
-## Before you submit
+## Test your README
 
 - Read the README as someone who has never seen the project.
 - Follow the install and run steps from a fresh clone, and fix anything that fails.

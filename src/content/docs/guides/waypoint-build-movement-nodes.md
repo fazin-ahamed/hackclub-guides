@@ -216,8 +216,8 @@ class MotorChannel:
     def set_output(self, output: float) -> None:
         output = max(-1.0, min(1.0, float(output)))
         if output > 0.0:
-            self.forward.value = output
             self.reverse.value = 0.0
+            self.forward.value = output
         elif output < 0.0:
             self.forward.value = 0.0
             self.reverse.value = -output
@@ -368,7 +368,7 @@ class OpenLoopOdom(Node):
         # Create state, publishers, subscription, broadcaster, and timer here.
 ```
 
-The next two snippets belong inside `__init__`: put the parameter block under "Declare and read parameters here," then put the state, publisher, subscription, broadcaster, and timer block under the second comment.
+The parameter block and the block under “Keep state like this” belong inside `__init__`: put the parameter block under "Declare and read parameters here," then put the state, publisher, subscription, broadcaster, and timer block under the second comment.
 
 Declare and read its parameters first:
 
@@ -483,7 +483,7 @@ def tick(self) -> None:
 
 ## Build a Quaternion
 
-Do not teach yourself full 3D quaternion math today. For a flat robot yawing around the z axis:
+Do not teach yourself full 3D quaternion math today. For a flat robot yawing around the z axis, add this function at file level above `OpenLoopOdom`.
 
 ```python
 def yaw_to_quaternion(yaw: float) -> tuple[float, float, float, float]:
@@ -612,4 +612,4 @@ ros2 pkg executables "$PACKAGE_NAME"
 
 Expected result: the executable list includes `motor_driver` and `open_loop_odom`.
 
-When you can explain the motor conversion, watchdog, command-based odometry, quaternion, TF, and path, continue to [Publish IMU data](https://waypoint.hackclub.com/guides/ros2-package-guide/imu/).
+When you can explain the motor conversion, watchdog, command-based odometry, quaternion, TF, and path, continue to [Publish IMU data](/guides/waypoint-publish-imu-data/).

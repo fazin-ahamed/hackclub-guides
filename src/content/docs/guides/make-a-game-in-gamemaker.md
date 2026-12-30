@@ -14,9 +14,10 @@ time: "2-3 hours"
 last_checked: "2026-12-19"
 license: MIT
 source: "https://github.com/purestellenium/phantom"
+changed: improved
 ---
 
-In this guide, we will be making a top-down game using Gamemaker called the Legend of Heidi! We are going to use Gamemaker which is a popular, beginner-friendly 2D game engine! Assets for the tutorials are from Rishabh's [Overdrive Tutorial](https://overdrive.campfire.hackclub.com/top-down)
+In this guide, we'll make a little top-down game called the Legend of Heidi! Reach the flag before a slime catches you. We'll draw our own sprites, so all you need is GameMaker.
 
 ## Setup Gamemaker
 
@@ -48,14 +49,13 @@ and call it **Sprite**.
 Then **Right-Click** on that folder and click **Create > Sprite** and call it **sPlayer**.
 ![Assets](https://cdn.hackclub.com/01a2b495-0d44-77f9-a2da-2c34658c0a60/create-sprite.png)
 
-Now, you can import your Sprite! Making your own sprite is recommended, but you can also use this [Asset Pack](https://drive.google.com/file/d/1KkpG0I7GCsrUS6qMbJWTw0K3L5zbrgMA/view). Just hit **Import** and select the player sprite from the 
-asset pack ( or your own assets )!
-![Assets](https://cdn.hackclub.com/01a2b495-15fc-7e40-97fc-5a8564ca2427/sprites-import.png)
+Open **Edit Image** and resize the canvas to **16 × 16** pixels. Use the pencil to draw a little character looking left. A colored square with an eye on the left works just fine! Leave the rest transparent. Save the image, then repeat for three more sprites.
 
-Make sure to click **Yes** to the Popup!
-![Assets](https://cdn.hackclub.com/01a2b495-2014-7bb5-81ca-c2537b491ba5/yes.png)
+- **sSlime** can be a red blob.
+- **sTree** can be a green circle with a brown trunk.
+- **sFlag** can be a yellow triangle on a pole.
 
-You can notice that each of these sprites are 16x16 pixels or 32x32 pixels, because pixel art is done on a square grid which makes everything look neat and super easy to work with!
+Give the slime, tree and flag a **Middle Centre** origin. Keep the player's origin at **Top Left** for now. We'll see why that matters when we flip the sprite.
 
 ***Make sure to hit CTRL + S or CMD + S to save your project!***
 
@@ -66,7 +66,8 @@ Lets make some objects now! Since Sprites are the images for your game, they can
 Create a new folder for **Objects**, and **Right-Click** on the folder and select **Create > Object** and call it **oPlayer** and assign the **sPlayer** sprite to it.
 ![Assets](https://cdn.hackclub.com/01a2b495-27a2-7a55-9951-31abcdb0b302/objects.png)
 
-Finally, go back and do it again for the player, slime and tree. Create sprites and their objects for each one. Make sure to import the Sprites and attach them to the objects! It should look like the following when everything is done correctly!
+In the same folder create **oSlime**, **oTree** and **oFlag**. In each object's **Sprite** field pick its matching sprite. The screenshot shows the first few objects. You should have four, including the flag.
+
 ![Assets](https://cdn.hackclub.com/01a2b495-308f-796b-8333-1437ce58f98c/all-objects.png)
 
 ***Tip: Double Click on an Object/Sprite in the asset browser to open it***
@@ -88,12 +89,12 @@ Also change the grid size in the top right corner of the room editor to 16x16 so
 Now is the time to make your level! Switch back to the **Instances** layer and add objects. Drag in the objects from the **Asset Browser** into the Room, or after selecting an object, you can hold **ALT+Click** and **Click > Drag** to paint an object into the room. This is an example!
 ![Assets](https://cdn.hackclub.com/01a2b495-5e37-7e0f-bdf1-91300c0000df/level.png)
 
+Place one **oPlayer** near the left, one **oFlag** near the right, and one **oSlime** in a different corner. Leave a path through the trees. Leave at least one empty grid square between each object and the edge.
+
 ### 4. Testing
 
-Switch to an **HTML5** Build(Web Build) in the Top-Right corner. It will prompt you to *sign-in* and *download* the HTML5 Module. Switch to HTML5 again after signing in.
-![Assets](https://cdn.hackclub.com/01a2b495-68a9-70d9-ba38-3be9a30706bf/html.png)
+Click **Run** on your local target. Check that all four kinds of objects are visible. They won't move yet!
 
-Hit Play and hope that your game works!
 ![Assets](https://cdn.hackclub.com/01a2b495-725e-7a29-ab63-6c900df23b0b/play.png)
 
 
@@ -107,23 +108,23 @@ Events can add code to your objects! First open the **oPlayer** object ( Double-
 #### Create Event
 Next, add the following code to the **Create** event:
 
-```java
+```text
     movement_speed = 1
 ```
 
 This creates a variable which sets Heidi's movement speed.
 
-The **Create** event only runs when an Object is created, so *x* and *y* speeds start off at **0** since Heidi is initially still. The **movement_speed** refers to the overall speed Heidi can move when the player presses the Arrow Keys.
+The **Create** event runs once for each instance. A speed of 1 means one pixel per step along each pressed axis.
 
 ***TIP: Don't forget to save your game often***
 
 #### Step Event
 
-The Step event runs every step (60/second), so any code here will be constantly running!
+The Step event runs once per game step, so any code here will be constantly running!
 
 Let us first check for keyboard input, add this code to the **Step** event.
 
-```java
+```text
 x_speed = 0 
 y_speed = 0 
 
@@ -150,7 +151,7 @@ This creates a variable for movement in the *x* and *y* axes and uses keypresses
 
 Now we can do our movement:
 
-```java
+```text
 x += x_speed 
 y += y_speed
 ```
@@ -165,9 +166,9 @@ Now that our Heidi can move, you might find that it still feels a little weird t
 
 You can change the movement speed in the **Create** event to something of your comfort if you prefer!
 
-Let us make Heidi face the direction she moves. Add this to your code!
+Let us make Heidi face the direction she moves. Add this to the end of **oPlayer → Step**.
 
-```java
+```text
 if(x_speed < 0) { // if heidi is moving to the left
     image_xscale = 1 // make the sprite normal, what heidi already looks like
 } else if (x_speed > 0) { // but if shes moving to the right
@@ -185,59 +186,84 @@ Now it should be working as intended!
 
 ### 7. Solids
 
-Now when you playtest, you may have noticed that Heidi fell straight through the floor, so let us fix that!
+Heidi walks straight through the trees. Let's fix that!
 
 First create a new object called **oSolid**. This will function as a parent object for all of our solid objects that Heidi can collide with.
 
-Then, go to **Parent** and add **oTree** as a child object.
+Open **oTree** and set its **Parent** to **oSolid**. Leave **oSolid** itself without a sprite.
 
 ![Assets](https://cdn.hackclub.com/01a2b495-8ef6-7ba9-a5ce-1023ae12787a/parent.png)
 
 This will serve as a parent object for all our Solid Objects, meaning we could add all sorts of things to its children like rocks and buildings. If we check that Heidi collides with **oSolid**, it will include collisions with all of its children.
 
 Go to your **Step** event and replace this:
-```java
+```text
 x += x_speed 
 y += y_speed
 ```
 with this:
-```java
-move_and_collide(x_speed, y_speed, oSolid)
+```text
+move_and_collide(x_speed, y_speed, oSolid);
+x = clamp(x, 8, room_width - 8);
+y = clamp(y, 8, room_height - 8);
 ```
 
-Now try it out!
+Try walking into a tree. The collision check stops you. The two `clamp` calls keep the center of your 16-pixel sprite at least 8 pixels from the edge of the room.
 
 ### 8. Enemies
-Now it is time to make the slimes move towards Heidi. I think you can try this out by yourself this time. Go ahead and make a **Create** and **Step** in **oSlime** and create a variable for movement speed in the create event ( Same thing you did for oPlayer ).
 
-***You cannot just call the variable "speed" is a different variable that is built into gamemaker. If you try it, you'll see that the variable name turns green, and if that ever happens, you should choose a different variable name.***
+Give **oSlime** a **Create** event and set its movement speed. Let's make it slower than Heidi.
 
-Next the function we use for enemy behaviour is really simple!
-```java
-mp_potential_step(oPlayer.x, oPlayer.y, (your movement speed variable), true)
+```text
+chase_speed = 0.5;
 ```
 
-This is a super cool gamemaker function that can automatically pick a path for you enemies to move in. You just need the X and Y locations that it should try to move towards and the movement speed.
+Add a **Step** event to **oSlime**. Each step, work out the direction to the player and split that movement into horizontal and vertical parts.
 
-Don't worry about the last parameter for now, always put **true** there.
+```text
+var aim = point_direction(x, y, oPlayer.x, oPlayer.y);
+move_and_collide(lengthdir_x(chase_speed, aim), lengthdir_y(chase_speed, aim), oSolid);
+```
 
-Now the enemies will follow you!
-## Next Steps
+This slime heads straight for you, so a tree can get in its way. Use that to your advantage!
 
-So now what will happen when the player reaches the Flag?
+### 9. Reach the flag
 
-A win screen? Another level? or a Super Epic Cutscene?
+Append this to **oPlayer → Step**, below the movement code.
 
-There are so many possibilities and this guide was meant as a short introduction to gamemaker.
+```text
+if (place_meeting(x, y, oSlime)) {
+    room_restart();
+} else if (place_meeting(x, y, oFlag)) {
+    room_goto(rmWin);
+}
+```
+
+In the Asset Browser, choose **Create → Room** and name it **rmWin**. Keep **Room1** first in the Room Manager. Make a new object called **oWin** without a sprite, place it in the new room's Instances layer, and add a **Draw → Draw GUI** event.
+
+```text
+draw_text(16, 16, "You win! Press R to play again.");
+```
+
+Give **oWin** a **Step** event too. Use your starting room's exact name.
+
+```text
+if (keyboard_check_pressed(ord("R"))) room_goto(Room1);
+```
+
+Run the game. Let the slime catch you to check the level restarts. Then use WASD to reach the flag and press R on the win screen. How would you make the next level harder?
 
 ![Assets](https://cdn.hackclub.com/01a2b495-966c-7db1-bf4b-fc91e9d12d0a/game.gif)
-## Publish on Itch.io
 
-Go to [itch.io](https://itch.io) and create an account. And then head over to your [Dashboard](https://itch.io/dashboard).
+## Optional browser build
+
+If your GameMaker installation includes an HTML5 target, select it and run the game in a browser first. Check that the game still restarts and the win screen fits.
+
+Sign in or create an account on [itch.io](https://itch.io), then click **Dashboard** in the top bar.
 
 Click on **Create new project** and customize your page! 
 
-Once you're done, go back to GameMaker and click **Build** in the top left corner, and click **Create Executable > Package as Zip** and save the zip file anywhere you'd like.
+Once you're done, go back to GameMaker and click **Build** in the top left corner, and click **Create Executable > Package as Zip** and check that the ZIP contains `index.html` at its top level along with the game files.
 
 Then on itch.io, click **Upload Files** and upload the zip folder you just created. Next, change the **Kind of Project** on itch.io to **HTML** and under the folder you uploaded, check **This file will be played in the browser**.
 
@@ -245,9 +271,7 @@ Change the **Viewport Dimensions** to the **Viewport Properties** of your viewpo
 
 You can now click **Save and View Page** to see your game's website.
 
-Once you have everything ready, click **Draft** at the top and change **Visibility and Access** to **Public** and save.
-
-Now you can share the game link to anyone!
+Play through the [itch.io HTML game](https://itch.io/docs/creators/html5) in draft mode before deciding whether to make it public.
 
 ---
 

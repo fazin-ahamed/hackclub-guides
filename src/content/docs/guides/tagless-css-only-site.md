@@ -50,13 +50,9 @@ Now all of these can render:
 - `script`, `script::before`, `script::after`
 - `body::before` and `body::after`
 
-Important
-
 `head` has to be `display: block` (or anything not `none`) for its children to show up. If a child is missing, check that first.
 
-Warning
-
-`style` and `script` also render their own contents, which means your raw CSS shows up on the page. Hide it with `style { font-size: 0; line-height: 0; }` and then set a real `font-size` on `style::before` and `style::after`, because pseudo-elements inherit.
+`style` and `script` also render their own contents, which means your raw CSS shows up on the page. Hide it with `style, script { font-size: 0; line-height: 0; }` and then set a real `font-size` and `line-height` on their pseudo-elements, because they inherit both.
 
 Order on the page follows the document: `html::before`, then `head::before`, then whatever is inside head in the order you wrote it, then `head::after`, then `body::before`, `body::after`, and last `html::after`.
 
@@ -73,7 +69,7 @@ body::before {
 }
 ```
 
-Remember `display: block`. Pseudo-elements are `inline` by default, so margin, width, and height do nothing until you change it.
+Remember `display: block`. Pseudo-elements are `inline` by default, so vertical margins, width, and height have no effect on an inline text box until you change it.
 
 ### line breaks and spacing
 
@@ -101,7 +97,7 @@ body::after {
 
 ### attr(): pull text from attributes
 
-The rules restrict tags, not attributes, so you can hang data on `<body>` or `<html>` and read it back in CSS.
+You can hang data on `<body>` or `<html>` and read it back in CSS.
 
 ```html
 <body data-name="alex"></body>
@@ -112,8 +108,6 @@ body::before {
   content: "hi, i'm " attr(data-name);
 }
 ```
-
-Note
 
 This is handy if you want your content in one obvious place instead of scattered across a stylesheet.
 
@@ -146,7 +140,7 @@ body::before {
 
 ### use the title for real text
 
-Text inside `content` cannot be selected, copied, or searched with ctrl+f in most browsers. The `<title>` is real text, so once you make it `display: block` you get a heading that people can actually select, and screen readers see it. Put your most important text there.
+Text inside `content` cannot be selected, copied, or searched with ctrl+f in most browsers. Displaying `<title>` gives you selectable text. It still names the document, so screen reader users can't navigate to it as a heading. For a real site, put important content in the body and use a heading like `<h1>`.
 
 ```css
 title {
@@ -154,8 +148,6 @@ title {
   font: 800 4rem/1 system-ui, sans-serif;
 }
 ```
-
-Tip
 
 The catch is that the visible text is always the same as the tab title.
 
@@ -193,15 +185,11 @@ body::first-line { letter-spacing: 0.1em; }
 ::selection { background: #ff6b4a; color: black; }
 ```
 
-Note
-
 `::first-letter` and `::first-line` do not work on `::before` or `::after` (you cannot nest pseudo-elements), so apply them to `title`, `body`, or `html`.
 
 ### fonts
 
 `@import` is CSS, not a tag, so it works for web fonts.
-
-Important
 
 `@import` has to be the very first thing in your stylesheet, before any other rule.
 
@@ -358,7 +346,7 @@ html:has(title:hover) body::before { transform: translateX(1rem); }
 
 ### a little JavaScript
 
-`<script>` is allowed, so you can toggle a class on `document.body` or `document.documentElement` and let CSS react to it. Since pseudo-elements cannot receive events, put the listener on `body` or `window`, and use the click position if you need to know where it landed.
+If you add a `<script>`, you can toggle a class on `document.body` or `document.documentElement` and let CSS react to it. Since pseudo-elements cannot receive events, put the listener on `body` or `window`, and use the click position if you need to know where it landed.
 
 ```js
 addEventListener("click", () => {
@@ -433,8 +421,6 @@ body::before {
 ### scroll progress bar
 
 Scroll-driven animations tie an animation to scrolling instead of time.
-
-Note
 
 Support is good in Chromium and newer Safari, so wrap it in `@supports` and let it fail quietly elsewhere.
 
@@ -558,7 +544,7 @@ This is a full page using the whole box budget: a nav in `head::before`, the pag
 ## gotchas
 
 - **Nothing shows up.** Shapes need `content: ""`. A pseudo-element with no `content` property does not exist.
-- **Margin or width does nothing.** The box is still `inline`. Add `display: block` or `flex`.
+- **Vertical margin or width does nothing.** The box is still `inline`. Add `display: block` or `flex`.
 - **Spaces or newlines vanish.** Whitespace collapses. Use `white-space: pre`, `pre-line`, or `pre-wrap`.
 - **Your raw CSS is on the page.** You made `style` visible. Set `style { font-size: 0; line-height: 0; }`.
 - **A head child is missing.** `head` itself needs to be non-`none`, not just the child.

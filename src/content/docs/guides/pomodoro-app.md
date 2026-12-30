@@ -1,6 +1,6 @@
 ---
 title: "Pomodoro App"
-description: "I'm sure you've used a timer before, whether for work or just for fun!"
+description: "Build a timer that alternates between focus sessions and breaks, with your own task list."
 type: workshop
 authors:
   - { name: "Hack Club", github: "hackclub" }
@@ -12,6 +12,7 @@ difficulty: beginner
 time: "45 minutes"
 imported: true
 last_checked: "2026-12-19"
+changed: rewritten
 ---
 
 ## Introduction
@@ -27,45 +28,14 @@ You should have a beginner understanding of:
 
 [Live demo](/demos/pomodoro-app/) · [Final code](https://github.com/fazin-ahamed/hackclub-guides/tree/main/examples/pomodoro-app/final)
 
-# Setting up Your Coding Environment with VS Code
+## Building the Project
 
-VS Code is a powerful and popular code editor developed by Microsoft. It's highly recommended for its user-friendly interface and extensive capabilities.
+### 1. Create the files
 
-## Installation
-
-To get started with VS Code, follow these steps:
-
-1. **Download VS Code:**
-   - Visit [VS Code Download Page](https://code.visualstudio.com/download).
-   - Download the installer for your operating system.
-   
-2. **Install VS Code:**
-   - Run the installer you downloaded.
-   - Follow the setup instructions to install VS Code on your computer.
-
-## Accessing the Starter Code
-
-I've prepared a starter code for you to begin with:
-
-- Fork the starter code repository from [GitHub](https://github.com/shyakachaste/Pomodoro-App/tree/main/starter_codes).
-
-## Getting Started
-
-Once you have installed VS Code and forked the starter code repository:
-
-1. Open VS Code.
-2. Click on the "FORK" button on the top right corner of the repository page.
-3. You're all set up and ready to start coding!
-
-![vscode](https://cdn.hackclub.com/01a28fee-8e16-77ae-8889-43edd7aeb976/0vscode.png)
-### Building the Project
-
-#### 1. Starter Code
-- Let's start with the provided code. In our `index.html` file, we have a container `div` with an `<h1>` tag inside it.
-- Next, in our `style.css` file, all the styles have been pre-written for you! However, you can modify any styles if you wish.
+Make a new folder and open it in your editor. Add three empty files named `index.html`, `style.css` and `app.js`. We’ll write all three here. Open `index.html` in a browser and refresh after saving each change.
 
 ### 2. HTML
-We need to add some more HTML lines to build our Pomodoro App. We will write all our HTML code inside the container div. Define a `<div>` tag with a class of `timer` below the `<h1>` tag.
+Start a container in `index.html`. We’ll put the timer below the heading and add controls inside the container. The full HTML follows these short examples.
 
 ```html
 <div class="container">
@@ -75,7 +45,7 @@ We need to add some more HTML lines to build our Pomodoro App. We will write all
 </div>
 </div>
 ```
-Inside the container `div`, we will add some buttons for the functioning of our Pomodoro App. Create a `<div>` tag below our timer div and add 3 buttons inside it with the text and the class of start, stop, and reset respectively.
+Inside the container `div`, we will add some buttons for the functioning of our Pomodoro App. Create a `<div>` tag below our timer div and add 3 buttons inside it with the text and the IDs of start, stop, and reset respectively.
 
 ```html
 <div class="controls">
@@ -166,7 +136,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
     margin: 0;
     background: var(--background);
     color: var(--secondary-color);
@@ -208,7 +178,7 @@ h1 {
     background-color: var(--button-hover-color);
 }
 
-.settings, .tasks, .progress {
+.settings, .tasks {
     margin-top: 20px;
 }
 
@@ -245,21 +215,8 @@ h1 {
     padding: 10px;
     border-radius: 5px;
 }
-
-.progress {
-    position: relative;
-    height: 20px;
-    background: var(--button-hover-color);
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-#progress-bar {
-    height: 100%;
-    width: 0;
-    background: #007BFF;
-}
 ```
+
 ### 4. JavaScript
 Navigate to your `app.js` file and let's start writing JavaScript!
 First, we will link the timer elements and buttons in our HTML with JavaScript variables.
@@ -275,7 +232,7 @@ const newTaskInput = document.getElementById('new-task');
 const taskList = document.getElementById('task-list');
 ```
 
-Next, we define some variables for the timer functionality.
+The settings are in minutes. Multiplying by 60 gives us seconds, so each tick can subtract one. `isWorkTime` tells us which duration to use when a session ends.
 
 ``` js
 let timer;
@@ -285,7 +242,7 @@ let breakDuration = 5 * 60;
 let timeRemaining = workDuration;
 let isWorkTime = true;
 ```
-Now, we will define a function to start the timer.
+`setInterval` calls `updateTimer` about once per second. We keep its ID in `timer` so Stop can cancel it. Checking `isRunning` first prevents a second click from starting another interval.
 
 ``` js
 function startTimer() {
@@ -310,21 +267,20 @@ function resetTimer() {
   updateDisplay();
 }
 ```
-We will define a function to update the timer display.
+Each tick subtracts one second. When the countdown reaches zero, flip `isWorkTime` and load the other duration. Update the display after both of those steps.
 
 ``` js
 function updateTimer() {
-  if (timeRemaining > 0) {
-    timeRemaining--;
-    updateDisplay();
-  } else {
+  timeRemaining--;
+  if (timeRemaining === 0) {
     isWorkTime = !isWorkTime;
     timeRemaining = isWorkTime ? workDuration : breakDuration;
     alert(isWorkTime ? 'Time to work!' : 'Take a break!');
   }
+  updateDisplay();
 }
-````
-Finally, we will define a function to update the display.
+```
+To display 95 seconds as `1:35`, divide by 60 and round down for the minutes. The remainder (`% 60`) gives us the seconds. Add a leading zero for values below 10.
 
 ```js
 function updateDisplay() {
@@ -333,7 +289,35 @@ function updateDisplay() {
   timeDisplay.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
 }
 ```
-Add event listeners to the buttons and duration fields. The duration handlers below update the matching phase in seconds; if the timer is stopped in that phase, they also refresh the display.
+Add these handlers so changes to a duration update the matching phase. Only reset the displayed time if we’re in that phase and stopped, or editing the next break would interrupt a work session.
+
+```js
+function updateWorkDuration() {
+  const minutes = Number(workInput.value);
+  if (Number.isSafeInteger(minutes) && minutes >= 1) {
+    workDuration = minutes * 60;
+    if (isWorkTime && !isRunning) {
+      timeRemaining = workDuration;
+      updateDisplay();
+    }
+  }
+}
+
+function updateBreakDuration() {
+  const minutes = Number(breakInput.value);
+  if (Number.isSafeInteger(minutes) && minutes >= 1) {
+    breakDuration = minutes * 60;
+    if (!isWorkTime && !isRunning) {
+      timeRemaining = breakDuration;
+      updateDisplay();
+    }
+  }
+}
+```
+
+Define `addTask` below before testing the listeners. It ignores blank tasks and uses `textContent` so the browser treats what you type as text.
+
+Add event listeners to the buttons and duration fields.
 
 ```js
 startButton.addEventListener('click', startTimer);
@@ -404,14 +388,13 @@ function resetTimer() {
 }
 
 function updateTimer() {
-  if (timeRemaining > 0) {
-    timeRemaining--;
-    updateDisplay();
-  } else {
+  timeRemaining--;
+  if (timeRemaining === 0) {
     isWorkTime = !isWorkTime;
     timeRemaining = isWorkTime ? workDuration : breakDuration;
     alert(isWorkTime ? 'Time to work!' : 'Take a break!');
   }
+  updateDisplay();
 }
 
 function updateDisplay() {
@@ -422,7 +405,7 @@ function updateDisplay() {
 
 function updateWorkDuration() {
   const minutes = Number(workInput.value);
-  if (Number.isFinite(minutes) && minutes >= 1) {
+  if (Number.isSafeInteger(minutes) && minutes >= 1) {
     workDuration = minutes * 60;
     if (isWorkTime && !isRunning) {
       timeRemaining = workDuration;
@@ -433,7 +416,7 @@ function updateWorkDuration() {
 
 function updateBreakDuration() {
   const minutes = Number(breakInput.value);
-  if (Number.isFinite(minutes) && minutes >= 1) {
+  if (Number.isSafeInteger(minutes) && minutes >= 1) {
     breakDuration = minutes * 60;
     if (!isWorkTime && !isRunning) {
       timeRemaining = breakDuration;
@@ -452,10 +435,8 @@ function addTask() {
   }
 }
 ```
-Here is how it will be:
-[video link](https://cdn.hackclub.com/019c5893-e9fc-78a0-8270-9f3071c0df5f/video.mp4)
+Set work to one minute, add a task and click Start twice. The countdown should keep the same pace. Try Stop and Reset, then run a full minute and check that the break starts. This timer counts browser ticks, so keep the tab active while testing.
 
-## Conclusion
-The Pomodoro App was built using HTML, CSS, and JavaScript. HTML was used to create the structure of the app, defining elements like the timer display, control buttons, settings for work and break durations, and a task list. CSS was applied to style the app, including fonts from Google Fonts, setting the background color and layout of the app, styling the timer display, buttons, and input fields. JavaScript provided the interactivity, implementing functionalities such as starting, stopping, and resetting the timer, updating the timer display dynamically, and adding tasks to the task list. Together, these technologies enabled the creation of a fully functional Pomodoro App that helps users manage their work time effectively.
+[Watch the timer in action](https://cdn.hackclub.com/019c5893-e9fc-78a0-8270-9f3071c0df5f/video.mp4)
 
-**You have now built your very own Pomodoro App! You can customize it further and add more features as you like. Happy coding!**
+Can you let someone cross off a task when they finish it?

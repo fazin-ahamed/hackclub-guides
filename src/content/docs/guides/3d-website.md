@@ -14,6 +14,7 @@ imported: true
 slides: "https://www.figma.com/proto/mxwZ1xrkPSWKDvU3VTX9Au/Hackaccino-Slides?page-id=0%3A1&node-id=1-2&scaling=contain&content-scaling=fixed"
 slides_source: "https://www.figma.com/design/mxwZ1xrkPSWKDvU3VTX9Au/Hackaccino-Slides?node-id=1-2"
 slides_pdf: "https://cdn.hackclub.com/01a2b69c-9fb0-7b38-a78f-4fe92683b886/hackaccino_slides.pdf"
+changed: improved
 ---
 
 Hey there 👋
@@ -32,7 +33,7 @@ If you've ever wanted to make your own immersive and expansive 3D worlds, you've
 9. Wrapping up
 ## Setting up your files
 
-You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/guides/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
+[Set up a web page](/docs/place-to-code/#a-web-page). We’ll work in `index.html`. You can leave `style.css` and `script.js` empty.
 
 ## What's A-Frame?
 
@@ -45,15 +46,12 @@ Here are some of the amazing things people have made with A-Frame:
 ![a-blast ui](https://cdn.hackclub.com/01a28fe7-1a0d-70c9-b73c-e578c0c52f17/0image.png)
 2. [Access Mars](https://accessmars.withgoogle.com/)
 ![access mars preview](https://cdn.hackclub.com/01a28fe7-1d40-75eb-abfb-b17130bd860f/0image.png)
-3. [Moonrider](https://moonrider.xyz/)
-![moonrider ui](https://cdn.hackclub.com/01a28fe7-20c6-7c65-ac60-95fd8613445f/0image.png)
-
 ## Adding A-Frame
 
 Hey, do you notice the `<head>` tag in our HTML? Yeah, we can add a script via the  `<script>` tag to give our website A-Frame's superpowers! Put this within the `<head>`
 
-```js
-<script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+```html
+<script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
 ```
 ![instructions of putting script within head tag](https://cdn.hackclub.com/01a28fe7-2379-7081-8fcb-706517f52d2b/0image.png)
 
@@ -78,36 +76,45 @@ Here are all the different kinds of elements (use `<a-[ELEMENT-NAME]>` to use th
 
 ![visual map of entities in a scene](https://cdn.hackclub.com/01a28fe7-287b-7b49-87ab-98d362f0c121/0image.png)
 
-Within your `<a-scene>`, add a box:
+Add a box inside the scene. Your whole scene should now look like this.
 
 ```html
 <a-scene>
-	<a-box></a-box>
+	<a-box position="0 0.5 -4"></a-box>
 </a-scene>
 ```
 
-Click on the panel on the right and use your WASD keys + mouse to move around. You should see a box after you move around (click the run button at the top of the page if nothing shows up):
+Save the page and refresh your browser preview. You should see a white box ahead. Click and drag to look around, then use the WASD keys to move. If the box disappears behind you, reload the page to reset the camera.
+
 ![demo of white box ](https://cdn.hackclub.com/01a28fe7-2b23-7d09-adc3-f07740ad3ebd/0screen_recording_june_17.gif)
 
 Hmm, we should probably have some color. After all, things are much better with colors!
 
-To do this you can add the `color` attribute to `<a-box>`! For example, you can do `<a-box color="blue"></a-box>` to get a blue cube.
+To do this you can add the `color` attribute to `<a-box>`! For example, you can do `<a-box position="0 0.5 -4" color="blue"></a-box>` to get a blue cube.
 
 Choose any color you want, you can put a [CSS color keyword](https://www.w3.org/wiki/CSS/Properties/color/keywords) or a hex code (like `#000`) as a color. 
 
 ## Attributes
 
-There are lots of attributes (A-Frame calls them components) that you can add to your objects. For example, there is the `position` attribute that allows you to put your object in a certain position in space (e.g. `position="1 0 3"` correlates to the x, y, and z positions respectively).
-
-Experiment with these attributes (Google for more!) and build something amazing.
-
-Some example props you can play around with are:
-1. `animation`: animates the objects (you can use these to move your object)
-2. `rotation`: rotate your object, allows for fun designs
+`position` takes three numbers in metres. The first moves the cube left or right, the second sets its height and the last moves it toward or away from the camera. The camera starts facing down the negative Z axis. Our cube is a metre tall and centred half a metre above the ground, so its base sits at zero.
 
 ## Customization
 
-While you probably just have a cube right now, you can add so much more!
+Let's turn that cube into a tiny floating sculpture! Replace just your `<a-scene>` block with this one.
+
+```html
+<a-scene>
+  <a-sky color="#f5cca6"></a-sky>
+  <a-plane rotation="-90 0 0" position="0 0 -4"
+           width="16" height="16" color="#477664"></a-plane>
+  <a-box position="0 0.5 -4" rotation="0 30 0" color="#17456c"></a-box>
+  <a-sphere position="0 1.6 -4" radius="0.4" color="#f79923"
+            animation="property: position; to: 0 2.3 -4; dur: 1400; dir: alternate; loop: true">
+  </a-sphere>
+</a-scene>
+```
+
+The plane starts upright. Rotating it −90° around X lays it flat. The cube turns 30° around Y, which lets us see two faces. The [animation](https://aframe.io/docs/1.7.0/components/animation.html) moves the sphere up in 1,400 milliseconds and then reverses. Walk around the box and check the sphere still floats above it. Try changing the duration or adding a second sculpture two metres to the right.
 
 Want to add physics? There's [a library](https://github.com/c-frame/aframe-physics-system/blob/master/CannonDriver.md#installation) for that. Want to create a cool environment? Check out [this](https://github.com/supermedium/aframe-environment-component) environment component!
 
@@ -115,21 +122,21 @@ The possibilities are truly endless with A-Frame, and it's super easy to share y
 
 ## Deploying your site
 
-Put your three files in one folder, open [Netlify Drop](https://app.netlify.com/drop) and drag the folder onto the page. Your site gets an address you can share. Make a free account to keep it online.
+Put your site files in one folder with `index.html` at the top level, open [Netlify Drop](https://app.netlify.com/drop) and drag the folder onto the page. Your site gets an address you can share. Make a free account to keep it online.
 
 After it uploads, click "Open production deploy" to see your live site!
 
 ![image of opening deploy](https://cdn.hackclub.com/01a28fe7-3093-7b00-b7c3-5c7ab75929a8/0image.png)
 
 ## Wrapping up
-Awesome work on this site! To wrap up, we suggest sharing your site in our [Slack](https://hackclub.com/slack), it's where a bunch of cool teen coders are shipping projects daily and having fun with projects like these! Head over to the `#ship` channel and post about your project!
+Open your live URL on another device. You should see your sculpture moving against the sky.
 
 Here's some cool stuff that Hack Clubbers have made:
 
 1. [Adrian De Gendt](https://github.com/Space1415/) made an amazing solar system model 
 ![solar system example from adrian de gendt](https://cdn.hackclub.com/01a28fe7-3338-7af5-8101-537971c6b5b8/0image.png)
 
-2. [Aayan Rahman](https://github.com/aayanrahman/) made [Bloxy](https://aayanrahman.github.io/HackaccinoGrant.github.io/), a block-game demo inspired by Minecraft 
+2. [Aayan Rahman](https://github.com/aayanrahman/) made Bloxy, a block-game demo inspired by Minecraft
 ![bloxy demo](https://cdn.hackclub.com/01a28fe7-35cc-7dd9-9029-32bb5a579277/0image.png)
 
 3. [Dieter Schoening](https://github.com/Deetschoe) made [Aurality](https://aurality.vercel.app/), a webapp that displays your Spotify top songs in 3D!

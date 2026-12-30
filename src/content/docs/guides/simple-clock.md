@@ -13,6 +13,7 @@ difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/019e02ff-fd17-7f05-8b52-a74814961a7d/unknown-2.png"
 imported: true
+changed: improved
 ---
 
 Have you ever wondered how to build a clock? Have you ever wanted to build your own clock but didn't because it was hard? Well, today I'm going to show you how to build one and you know what? It's very simple!
@@ -34,11 +35,7 @@ You should have a beginner understanding of:
 
 ### Setting up your code environment
 
-You can use any code editor that runs in your browser, such as [vscode.dev](https://vscode.dev) or [CodeSandbox](https://codesandbox.io). Create a new HTML project to get started.
-
-You should see something like the following:
-
-![A new HTML project with its files on the left and an empty page on the right](https://cdn.hackclub.com/01a28ff0-2cf4-7693-9cde-8672cf3ad7b2/image.png)
+Create a folder with `index.html`, `style.css` and `script.js`. Copy the [starter HTML](/docs/place-to-code/#the-starter) into `index.html` and open it in your browser. Save and refresh after each change.
 
 ## Part 3: Inspecting The Default Files
 
@@ -50,9 +47,7 @@ Let us first take a look at the HTML file (`index.html`).
 
 At line 1 we have `<!DOCTYPE html>` This declares that this file is an HTML file. If we take a look in the `<html>` tag, we will find a `<body>` tag. Here's where we will write the code. Make sure that all the code you write is included between the opening and closing body tags. (`<body></body>`).
 
-Make sure to remove line 5 (`<meta name="viewport" content="width=device-width">`) which may cause some weird responsiveness issues for our workshop.
-
-![The HTML file with the viewport line selected](https://cdn.hackclub.com/01a28ff0-be00-7482-8273-705d54a27f0b/metagif.gif)
+Keep the viewport tag in the head so the clock fits on small screens.
 
 ### 2) The CSS file
 
@@ -89,6 +84,7 @@ This is what your code should look like so far:
 <html>
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>JavaScript Clock</title>
     <link href="style.css" rel="stylesheet" type="text/css" />
   </head>
@@ -109,7 +105,7 @@ And that's it! We have completed writing our HTML.
 
 ### 2) CSS
 
-After we have done writing the HTML, you'll notice that when we click `RUN`, you just see a white screen. Let's now add some styles to our elements!
+After we have done writing the HTML, you'll notice that when you refresh the page, you just see a white screen. Let's now add some styles to our elements!
 
 Go to `style.css` in your project folder. Let's start by adding some styles to our body! uhh... I meant `<body>`! Add the following code to your CSS:
 
@@ -134,13 +130,11 @@ body {
 
 We start by giving our website a soothing green color. Go ahead and try changing it to the color of your own choice!
 
-Then we removed the default margin and padding from all the elements in our website (some elements have a default value for their margin and padding such as 2.4, 3, etc). We changed the default display `display: block` to `display: flex`.
-
-A very good reason for this is because `flex` enables you to align your items perfectly to the center! And that's what we have done in the next two lines. The `align-items` property aligns all your children elements to center, but horizontally. The `justify-content` property aligns all your children elements to center, but vertically.
+We reset the margin and padding on the body and made it a flex container. With the default row direction, `justify-content: center` centers the clock horizontally and `align-items: center` centers it vertically.
 
 Next, we have the `min-height` property which sets a minimum height of `100vh` (viewport height) to your `<body>`. The `min-height` property works together with the `align-items` property and helps the children to align properly at the center.
 
-Learn more about [viewport heights](https://www.sitepoint.com/css-viewport-units-quick-start/).
+Learn more about [viewport heights](https://developer.mozilla.org/en-US/docs/Web/CSS/length#relative_length_units_based_on_viewport).
 
 Next, we'll need to add some styles to our clock! Following the 3 main steps given above, let's accomplish this task!
 
@@ -156,12 +150,12 @@ Next, we'll need to add some styles to our clock! Following the 3 main steps giv
 
 ```css
 .clock {
-  width: 25rem;
-  height: 25rem;
+  width: min(25rem, 80vmin);
+  height: min(25rem, 80vmin);
   border: 20px solid whitesmoke;
   border-radius: 50px;
   background: blanchedalmond;
-  background-image: url(https://bit.ly/2RcERUw);
+  background-image: url(https://user-cdn.hackclub-assets.com/019c258d-a1df-71d0-ab1f-3ebf85db5660/clock.png);
   background-size: cover;
   box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.1), inset 0 0 0 3px #efefef,
     inset 0 0 10px black, 0 0 10px rgba(0, 0, 0, 0.2);
@@ -174,14 +168,14 @@ We gave the width and height to our clock. Next, we gave it a border and the rad
 Similarly, there's this line:
 
 ```css
-background-image: url(https://bit.ly/2RcERUw);
+background-image: url(https://user-cdn.hackclub-assets.com/019c258d-a1df-71d0-ab1f-3ebf85db5660/clock.png);
 ```
 
 That image is the face of the clock. we need to add `background-size: cover;` property, in order to show our image properly on the website screen.
 
 Also, we have added some shadows to the element. We gave multiple shadows so as to get a cool effect on our clock. Also, the `inset` property changes the shadow from an outer shadow (`outset`) to an inner shadow.
 
-Now let's test our code! Click on the **RUN** button and Voila! Here's the basic background for our clock! (if it doesn't look like this, make sure you crosscheck every single line of code).
+Now let's test our code! Save and refresh the page and Voila! Here's the basic background for our clock! (if it doesn't look like this, make sure you crosscheck every single line of code).
 
 ![A clock face without hands on a green background](https://cdn.hackclub.com/01a28ff0-c6ab-78f6-9774-d9dcf363880a/image.png)
 
@@ -202,12 +196,12 @@ body {
 }
 
 .clock {
-  width: 25rem;
-  height: 25rem;
+  width: min(25rem, 80vmin);
+  height: min(25rem, 80vmin);
   border: 20px solid whitesmoke;
   border-radius: 50px;
   background: blanchedalmond;
-  background-image: url(https://bit.ly/2RcERUw);
+  background-image: url(https://user-cdn.hackclub-assets.com/019c258d-a1df-71d0-ab1f-3ebf85db5660/clock.png);
   background-size: cover;
   box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.1), inset 0 0 0 3px #efefef,
     inset 0 0 10px black, 0 0 10px rgba(0, 0, 0, 0.2);
@@ -227,7 +221,7 @@ Similarly, add more styles to your CSS code:
   background: black;
   height: 6px;
   position: absolute;
-  top: 50%;
+  top: calc(50% - 3px);
   transform-origin: 100%;
   transform: rotate(90deg);
   transition: all 0.05s;
@@ -252,7 +246,7 @@ Similarly, add more styles to your CSS code:
 
 **Explanation:** We give the clock hands a black color. We specify the clock hands' height and position.
 
-Next, we give it a property of `top` to `50%`, basically it aligns the clock hands in the very center of our clock. To ensure that our clock rotates properly, we give the clock hands a `transform-origin: 100%;`. The transformation origin is the point around which a transformation is applied.
+Since each hand is 6 pixels thick, we place the top edge 3 pixels above halfway down the face so the center of each hand lines up with the center of the clock. To ensure that our clock rotates properly, we give the clock hands a `transform-origin: 100%;`. The transformation origin is the point around which a transformation is applied.
 
 ![A line that rotates around its middle with transform-origin 50%, and around its end with 100%](https://cdn.hackclub.com/01a28ff0-c962-72ab-944e-41f0d8df933b/image.png)
 
@@ -266,7 +260,7 @@ transition-timing-function: cubic-bezier(0.1, 2.7, 0.58, 1);
 The `transition: all 0.05s;` property sets a 0.05s animation duration. The `transition-timing-function: cubic-bezier(0.1, 2.7, 0.58, 1);` property is just a transition effect applied to the clock!
 
 Learn more about [transform-origin](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-origin).  
-Learn more about [cubic-bezier](https://www.w3schools.com/cssref/func_cubic-bezier.asp).
+Learn more about [cubic-bezier](https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function/cubic-bezier).
 
 **Note:** The `.hand` class was given to 3 `<div>` tags which means this styling will affect all the 3 `<div>` tags. To give some extra classes to the hour hand, minute hand, and the second hand specifically, we also gave those 3 `<div>` tags a unique class name.
 
@@ -343,7 +337,7 @@ function setDate() {
 ```
 
 **Explanation:**
-We have the current seconds between 1 - 60 stored in the `seconds` variable. We then create a new variable (`secondDeg`) in which we use an equation to convert the current seconds into degrees. In the next line, we add the transform style property to the `secondHand` which will rotate the hand according to the value of `secondDeg`.
+`getSeconds()` returns 0 through 59. The hand starts out pointing left, so adding 90 degrees makes it point up at 0 seconds. We then create a new variable (`secondDeg`) in which we use an equation to convert the current seconds into degrees. In the next line, we add the transform style property to the `secondHand` which will rotate the hand according to the value of `secondDeg`.
 
 **Note:** Here, we used backticks (``) instead of quotes (" "). This is an [ES6](https://www.javascripttutorial.net/es6/) syntax. It helps us to write variables inside of strings.
 
@@ -374,47 +368,17 @@ function setDate() {
   const minsDeg = (mins / 60) * 360 + 90
   minHand.style.transform = `rotate(${minsDeg}deg)`
 
-  const hours = currentTime.getHours()
+  const hours = (currentTime.getHours() % 12) + mins / 60
   const hoursDeg = (hours / 12) * 360 + 90
   hourHand.style.transform = `rotate(${hoursDeg}deg)`
 }
 ```
 
+Taking the remainder after division by 12 turns 15:00 into 3 o’clock. Adding `mins / 60` puts the hour hand halfway between 3 and 4 at 15:30.
+
 Our clock is almost finished! We now just need to call that function repeatedly.
 
-This is going to be a bit complex task, so let's do it step by step.
-
-1. Call a `requestAnimationFrame()` function inside of our main function `setDate()`.
-
-```js
-function setDate() {
-... // all the previous code
-requestAnimationFrame();
-}
-```
-
-2. Pass `setDate` to `requestAnimationFrame()`.
-
-```js
-function setDate() {
-... // all the previous code
-requestAnimationFrame(setDate);
-}
-```
-
-3. Call the function `setDate()` at the very end of our JavaScript file.
-
-**What is `requestAnimationFrame()`?** There used to be just one way to do a timed loop in JavaScript which was `setInterval()`. For the purpose of animation to appear smooth, (sixty frames per second) `requestAnimationFrame()` was introduced.
-
-**Benefits of using `requestAnimationFrame()`:**
-
-1. The browser can optimize it, so animations will be smoother.
-2. Animations in inactive tabs will stop, allowing the CPU to chill.
-3. More battery-friendly.
-
-Learn more on [requestAnimationFrame()](https://css-tricks.com/using-requestanimationframe/).
-
-Let us now try to run our code. And Voila! Our clock is ready!
+At the bottom of `setDate`, add `requestAnimationFrame(setDate)` to ask the browser to run it again before the next repaint. Outside the function, call `setDate()` once to start. Each frame reads the current time, so if the browser pauses the animation while you’re in another tab, the clock catches up when you return.
 
 Our code so far:
 
@@ -434,7 +398,7 @@ function setDate() {
   const minsDeg = (mins / 60) * 360 + 90
   minHand.style.transform = `rotate(${minsDeg}deg)`
 
-  const hours = currentTime.getHours()
+  const hours = (currentTime.getHours() % 12) + mins / 60
   const hoursDeg = (hours / 12) * 360 + 90
   hourHand.style.transform = `rotate(${hoursDeg}deg)`
 
@@ -447,7 +411,7 @@ setDate()
 But let's wait for a minute to pass and see if its working correctly. Did you see a glitch which just happened for a millisecond? Let's fix it by adding this code inside our function before the `requestAnimationFrame(setDate)`:
 
 ```js
-if (seconds == 0) {
+if (seconds === 0) {
   secondHand.style.transitionDuration = '0s'
   minHand.style.transitionDuration = '0s'
   hourHand.style.transitionDuration = '0s'
@@ -464,7 +428,7 @@ Remember this code snippet which we wrote in our CSS file?
 
 ```css
 .hand {
-... // all the above code
+  /* other styles from above */
   transition: all 0.05s; /* check near line 38. */
 }
 ```
@@ -485,7 +449,7 @@ The Final Code:
 
 ```js
 const secondHand = document.querySelector('.second-hand')
-const minsHand = document.querySelector('.min-hand')
+const minHand = document.querySelector('.min-hand')
 const hourHand = document.querySelector('.hour-hand')
 
 function setDate() {
@@ -497,19 +461,19 @@ function setDate() {
 
   const mins = currentTime.getMinutes()
   const minsDeg = (mins / 60) * 360 + 90
-  minsHand.style.transform = `rotate(${minsDeg}deg)`
+  minHand.style.transform = `rotate(${minsDeg}deg)`
 
-  const hours = currentTime.getHours()
+  const hours = (currentTime.getHours() % 12) + mins / 60
   const hoursDeg = (hours / 12) * 360 + 90
   hourHand.style.transform = `rotate(${hoursDeg}deg)`
 
-  if (seconds == 0) {
+  if (seconds === 0) {
     secondHand.style.transitionDuration = '0s'
-    minsHand.style.transitionDuration = '0s'
+    minHand.style.transitionDuration = '0s'
     hourHand.style.transitionDuration = '0s'
   } else {
     secondHand.style.transitionDuration = '0.05s'
-    minsHand.style.transitionDuration = '0.05s'
+    minHand.style.transitionDuration = '0.05s'
     hourHand.style.transitionDuration = '0.05s'
   }
 
@@ -524,9 +488,7 @@ setDate()
 
 ## Part 5: The End
 
-To share your clock, [put it online](/guides/place-to-code/#put-your-page-online).
-
-If you still face difficulties in signing up watch [this](https://www.youtube.com/watch?v=Mtqp4CUepk0).
+To share your clock, [put it online](/docs/place-to-code/#put-your-page-online).
 
 Here are some things which you can do:
 
@@ -534,19 +496,3 @@ Here are some things which you can do:
 2. Try to make the clock circular!
 3. Try to make it have a dark theme!
 4. Try to think of more unique ideas on how you can add more features (displaying the date etc).
-
-**Examples on how people have customized it:**
-
-- HumanChalk
-- Adrian
-- Tanishq
-- Aaryan Porwal
-
-Now that you have finished building this wonderful clock, you should share your beautiful creation with other people! Remember, it's as easy as giving them your URL!
-
-You probably know the best ways to get in touch with your friends and family, but if you want to share your project with the worldwide Hack Club community there is no better place to do that than on Slack.
-
-1. In a new tab, open and follow [these directions][slack] to signup for our Slack.
-2. Then, post the link to the [`#scrapbook`](https://hackclub.slack.com/messages/scrapbook) channel to share it with everyone!
-
-[slack]: https://slack.hackclub.com/

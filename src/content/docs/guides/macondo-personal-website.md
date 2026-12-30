@@ -1,5 +1,5 @@
 ---
-title: "Build your first personal website"
+title: "Build a personal website with Tailwind"
 description: "Write a personal page with HTML, style it with Tailwind and describe it in a README."
 type: guide
 authors:
@@ -12,9 +12,10 @@ difficulty: beginner
 time: "1 hour"
 finish: false
 imported: true
+changed: improved
 ---
 
-You only need a text editor and a web browser. Save the code in a file called `index.html`, open it in your browser, and refresh after each change.
+Make a folder for your site and save your page as `index.html`. Open it in a browser. **Save and refresh** after each change. Try the full-page examples in a separate file called `practice.html` so you don't overwrite your own work. You'll need an internet connection to load Tailwind.
 
 ## HTML structure
 
@@ -36,12 +37,10 @@ Start with this:
 </html>
 ```
 
-1. Try deleting the `<p>...</p>` line. What disappears from the preview?
+1. Try deleting the `<p>...</p>` line. Save and refresh. What disappears?
 2. Now add a `<p>` tag back between `<body>` and `</body>` with some text. For example: `<p>Hello, I like building things!</p>`
 
-When you deleted the `<p>` line, the text vanished from the preview. Everything inside `<body>` is what the visitor sees. Remove the content, and there's nothing to show.
-
-When you typed it back with different text, the preview updated instantly. The browser reads your HTML and displays whatever it finds inside the `<body>`.
+The paragraph disappears, but the heading and image stay put. Everything inside `<body>` is what the visitor sees. When you put the paragraph back and refresh, the browser reads and displays the new text.
 
 ### HTML pages are made up of tags like these:
 
@@ -55,15 +54,19 @@ When you typed it back with different text, the preview updated instantly. The b
 
 ### Now on your own page
 
-On the empty line after `</head>`, add `<body>` and `</body>`. Then **inside** the body (between `<body>` and `</body>`), add a paragraph like: `<p>Hello world!</p>`
+Start `index.html` with this page. Change the text inside the paragraph to something about you.
 
 ```html
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>My Page</title>
   </head>
-
+  <body>
+    <p>Hello world!</p>
+  </body>
 </html>
 ```
 
@@ -94,7 +97,7 @@ Start with this:
 </html>
 ```
 
-1. Change the `<h1>` tag to `<h5>`. Compare how the sizes change.
+1. Change `<h1>` and `</h1>` to `<h5>` and `</h5>`. Compare how the sizes change.
 2. Change one of the `<p>` tags into any heading size (`<h1>` through `<h6>`).
 
 When you changed `<h1>` to `<h5>`, the heading got much smaller. HTML has six heading levels; the number tells the browser how important the heading is:
@@ -114,7 +117,7 @@ Every tag that wraps text needs both an opening tag (like `<h1>`) and a closing 
 
 ### Now on your own page
 
-Add an `<h1>` with your name **inside** `<body>`, like: `<h1>Your Name</h1>`. Then add a `<p>` about yourself below it.
+Add `<h1>Your Name</h1>` above your paragraph. Put your chosen name inside it.
 
 Learn more:
 
@@ -140,12 +143,8 @@ Start with this:
 </html>
 ```
 
-1. Delete the src="..." part from the `<img>` tag. What happens to the image?
-2. The image is broken! Add alt to the `<img>` tag, like: `<img alt="A cute cat" />`. This text shows when the image can't load.
-
-When you deleted the `src` attribute, the image disappeared; the browser had no address to fetch. But the `alt` text showed up in its place, letting visitors know what was supposed to be there.
-
-When you added a new URL, the image came back. The `src` is the address of the image file, and `alt` is the backup description.
+1. Add `alt="A cute cat"` to the image. Change the `src` to a missing file like `missing.jpg`, save and refresh. The browser should show your description in place of the picture.
+2. Restore the original address, save and refresh again. The picture should come back.
 
 ### How the `<img>` tag works
 
@@ -155,7 +154,7 @@ When you added a new URL, the image came back. The `src` is the address of the i
 
 ### Now on your own page
 
-Add an `<img src="..." />` tag between `<body>` and `</body>`. Use a real image URL. Right-click any image online and copy its address.
+Put a picture you own in the same folder as `index.html`. Add `<img src="photo.jpg" alt="My latest project" width="300">` below your paragraph, changing the filename and description to match your picture.
 
 Learn more:
 
@@ -181,12 +180,12 @@ Start with this:
 </html>
 ```
 
-1. Add the Tailwind loader inside the `<head>`: `<script src="https://cdn.tailwindcss.com"></script>`
+1. Add the Tailwind loader inside the `<head>`: `<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>`
 2. Tailwind is loaded. Now add `class="text-blue-500"` to the `<h1>` and watch the heading turn blue.
 
 ### The `<script>` tag
 
-The `<script src="https://cdn.tailwindcss.com">` line loads the Tailwind Play CDN, a small JavaScript library. Once loaded, it watches your HTML for class names and generates the matching CSS on the fly, so styles show up instantly without you writing a stylesheet.
+The [Tailwind Play CDN](https://tailwindcss.com/docs/installation/play-cdn) lets you try Tailwind in your browser while you're developing. Use a compiled stylesheet for a production site. Notice how the heading also shrinks? Tailwind resets the browser's default heading styles. Try `class="text-3xl font-bold text-blue-500"` to give it some weight again.
 
 ### What Tailwind replaces
 
@@ -194,13 +193,13 @@ Normally, to style an element you'd create a `style.css` file, link it with `<li
 
 ### The class you just used
 
-- `text-blue-500` is `color: #3b82f6;`: that's the blue you see on the heading.
+- `text-blue-500` sets the text to one shade of blue.
 
 You'll stack a few more of these in the next step.
 
 ### Now on your own page
 
-Inside `<head>`, add `<script src="https://cdn.tailwindcss.com"></script>`. Then give one of your elements a Tailwind class, like `class="text-blue-500"` on the `<h1>`.
+Inside `<head>`, add `<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>`. Then give one of your elements a Tailwind class, like `class="text-blue-500"` on the `<h1>`.
 
 Learn more:
 
@@ -217,7 +216,7 @@ Start with this:
 <html>
   <head>
     <title>My Page</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   </head>
   <body>
     <h1 class="text-blue-500">Cat Cattington</h1>
@@ -229,14 +228,14 @@ Start with this:
 
 1. Start by adding `class="text-center"` to the `<body>` tag. Watch the text jump to the center of the page.
 2. Now add `bg-pink-100` to the same `class` on the `<body>`. Keep the existing `text-center`, just append the new class with a space: `class="text-center bg-pink-100"`.
-3. That cat is huge. Add a `class="w-64"` to the `<img>` so Tailwind shrinks it. The `width="600"` attribute sets the default, and your Tailwind label overrides it.
+3. That cat is huge. Add a `class="w-64 mx-auto"` to the `<img>` so Tailwind shrinks it and centers it. The `width="600"` attribute sets the default, and your Tailwind label overrides it.
 
 You stacked two Tailwind classes on the `<body>` at once. Each class is a standalone shortcut for a single CSS rule, and Tailwind merges them without conflict: `class="text-center bg-pink-100"` gives you centered text AND a pink background, with no stylesheet in sight.
 
 ### The classes you just used
 
 - `text-center` is `text-align: center;`
-- `bg-pink-100` is `background-color: #fce7f3;`
+- `bg-pink-100` gives the page a light pink background.
 
 ### A few more to try
 
@@ -267,7 +266,7 @@ Learn more:
 
 A README is a short file that tells people what your project is. It's written in Markdown, a plain-text format with a couple of simple symbols for formatting.
 
-```markdown
+```text title="README.md"
 # My Portfolio
 
 A personal website I built during the Hack Club tutorial.
@@ -285,7 +284,7 @@ Markdown is just plain text with a few symbols that the renderer turns into form
 
 That's the whole syntax you need for a first README. Next, write one for your site.
 
-Write a short README for your site. Include a `#` heading on the first line, then a sentence or two below it. A bullet list with `-` is optional.
+Save `README.md` next to `index.html`. Include a `#` heading, a sentence about your site and instructions to open it. Close and reopen `index.html`. Check that you can see your name, bio, photo and styles. If the text appears without the colors, check your connection and the script in `<head>`.
 
 Learn more:
 

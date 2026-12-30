@@ -10,25 +10,22 @@ license: MIT
 ysws: pixl
 credits:
   - { name: "Pixl", for: "original guide and MIT copyright holder (2026)", url: "https://github.com/hackclub/pixl" }
+changed: rewritten
 ---
 
-^ Hackatime logs the time you spend coding in your editor, and that's what becomes pixels. Set it up before you start a project, not after.
+Curious how long you've spent coding a project? Hackatime records activity in your editor. Let's connect it and check that your edits show up.
 
 ## Installing it
 
-1. Create a Hackatime account at [hackatime.hackclub.com](https://hackatime.hackclub.com) if you don't already have one.
-2. Install your editor's plugin. VS Code has its own **Hackatime Time Tracker** extension in the marketplace, install that one, not the "Hackatime" extension (that one's unofficial and won't work). Every other editor - Cursor, Neovim, JetBrains and 70+ others - uses the same WakaTime-compatible plugin Hackatime has always run on; see [Hackatime's editor guides](https://hackatime.hackclub.com/docs#editor-guides) for yours.
-3. Run [Hackatime's setup wizard](https://hackatime.hackclub.com/setup). It generates your API key and endpoint and drops them straight into supported plugins, so you're not copying an API URL in by hand anymore.
-4. Back in Pixl, hit **Connect Hackatime** on your Projects page. The plugin tracks your time either way, but Pixl never sees it until your Hackatime account is linked here.
+1. Sign in or make an account at [Hackatime](https://hackatime.hackclub.com). Open the [setup wizard](https://hackatime.hackclub.com/setup) on the computer you code on and follow the steps for your editor. Keep your API key private.
+2. In VS Code, open **Extensions** (the squares in the sidebar). If the wizard hasn't installed it, search for **Hackatime Time Tracker** and click **Install**. Check the full name. The similarly named “Hackatime” extension is unofficial. [Hackatime's VS Code instructions](https://hackatime.hackclub.com/docs/editors/vs-code) cover both installation methods.
+3. Using another editor? Find it in [Hackatime's editor guides](https://hackatime.hackclub.com/docs) and install the plugin listed there. Some editors use a WakaTime plugin configured to send activity to Hackatime.
+4. Restart your editor and open the whole folder for one of your projects.
 
 ## Checking it works
 
-Write code for five minutes, then open your Hackatime dashboard. Your time should show up under your project's folder name.
+Edit and save a file, then spend a few minutes coding. Open your [Hackatime dashboard](https://hackatime.hackclub.com) and check today's activity. Look for your project and the language you used. If you have several projects, keeping each in its own folder with a distinct name helps tell them apart.
 
-If nothing appears, first check that the folder is an actual git repository (`git init` or `git clone` it), Hackatime only tracks time inside one. Still nothing? Re-run the setup wizard, a stale key or endpoint from before you set it up is the next most common cause.
-
-## Folder naming
-
-Hackatime identifies projects by your local folder name, so keep each build in its own directory. Two projects in one folder means their hours land on the same submission.
+If the dashboard stays empty, check that the extension is enabled in the editor you're using. Run setup again with the same account and restart your editor. Make a fresh edit before checking again. If you need help, share the editor name and error message in **#hackatime-help** on Hack Club Slack. Leave out API keys and private file paths.
 
 Adapted from the original guide by Pixl ([source](https://github.com/hackclub/pixl/blob/main/docs/300-hackatime.md)), copyright (c) 2026 Pixl. The source [MIT License](/licenses/pixl-MIT.txt) is included here.

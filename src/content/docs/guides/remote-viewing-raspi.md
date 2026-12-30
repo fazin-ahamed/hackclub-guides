@@ -14,67 +14,22 @@ difficulty: beginner
 time: "45 minutes"
 imported: true
 last_checked: "2026-12-19"
+changed: rewritten
 ---
 
 ![VNC Thumbnail](https://cdn.hackclub.com/01a28ff0-024b-70b0-bad1-3eca168f67d1/3thumbnail.png)
 
-While building a project with Raspberry Pi, a monitor may not always be accessible. VNC lets you view or control the Raspberry Pi OS desktop from another device on the same network. Avoid exposing VNC directly to the public internet; use a trusted local network or VPN.
+A project might end up across the room from your keyboard. VNC lets you see the Raspberry Pi desktop and use it from a second computer. We'll set it up on a trusted local network. Keep VNC off the public internet.
 
-## Setting Up a VNC server on Raspberry Pi
+## Set up the Pi
 
-- Raspberry Pi setup with monitor, keyboard & mouse
-- A PC or smartphone on the same local network as the Pi
-- A VNC viewer on your computer or phone. The current Raspberry Pi documentation demonstrates [TigerVNC](https://tigervnc.org/).
+Use a Pi running [Raspberry Pi OS with a desktop](/guides/intro-to-raspi/). The Lite image doesn't include a desktop to share. Keep a monitor, mouse and keyboard connected for this first test.
 
-:::note[Current Raspberry Pi OS]
-Recent Raspberry Pi OS versions include the `wayvnc` server. The screenshots below are from an older setup and may not match the current menus.
-:::
-
-Open "Terminal" (usually located on the task bar of Raspberry Pi OS) and enter the following command:
-
-```bash
-sudo apt-get update
-```
-
-![Terminal with apt-get update](https://cdn.hackclub.com/01a28ff0-04f6-77ac-8983-a3c393347c92/2terminal.png)
-
-This command makes sure Raspberry Pi OS and pieces of software installed are up to date. Wait until the command finishes executing.
-
-After it is done, enter the command below.
-
-```bash
-sudo raspi-config
-```
-
-This command opens this configuration window in the terminal.
-
-![raspi-config](https://cdn.hackclub.com/01a28ff0-0765-720e-b240-34bbb2be3fbd/1raspi_config.png)
-
-The VNC server is disabled by default. To enable it in the current Raspberry Pi OS desktop, open **Preferences > Control Centre**, select **Interfaces**, switch **VNC** on, and save the change. From a terminal, run `sudo raspi-config`, then select **Interface Options > VNC** and enable it.
-
-The menu names in older releases differ:
-
-- Navigate to Interfacing Options.
-
-![raspi-config Options](https://cdn.hackclub.com/01a28ff0-09d1-7796-ae92-5e1c65064c05/0raspi_config_options.png)
-
-![raspi-config Interfacing](https://cdn.hackclub.com/01a28ff0-0cbf-779f-880e-a9359c467ffd/7raspi_config_interfacing.png)
-
-- Scroll down and select VNC > Yes, and select "finish" when done.
-
-![Enable Graphical Remote](https://cdn.hackclub.com/01a28ff0-0f63-7322-8d03-4a351903c8bf/5enable_graphical_remote.png)
-
-![Confirm](https://cdn.hackclub.com/01a28ff0-1193-7335-9317-8565014d6ecb/4confirm.png)
-
-That's it! You have enabled the VNC server on your Pi.
+1. Connect the Pi and your computer to the same local network. Use Ethernet or choose your Wi-Fi network from the network icon on the Pi’s desktop.
+2. Open the Raspberry Pi menu and choose **Preferences → Control Centre → Interfaces**.
+3. Turn on **VNC** and select **OK** to save. This enables the built-in server. The [Raspberry Pi remote access guide](https://www.raspberrypi.com/documentation/computers/remote-access.html#vnc) also includes screenshots and a terminal method.
 
 ## Find the IP address of your Pi
-
-To connect to your Pi, you need to first find its IP address.
-
-An Internet Protocol, or IP, is a set of rules that govern Internet activity and facilitate completion of a variety of actions on the World Wide Web. Therefore, an Internet Protocol address, or IP address, is basically your address on the world wide web.
-
-Before we find the IP address, please make sure your ethernet cable is properly connected. If you would like to connect your Pi to a wireless network, please follow [this guide](https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md) from the Raspberry Pi documentation as it might require additional purchases of hardware as well as steps to set it up.
 
 To list the IP addresses assigned to your Pi, open the terminal and run:
 
@@ -84,34 +39,14 @@ hostname -I
 
 Choose the address for the same local network as your viewer. The output may contain more than one address, and it can change when the Pi reconnects to the network.
 
-Remember! If your IP address starts with `192.168.` or `10.0.`, it's an internal address - that means you can get OUT to the Internet but you cannot have someone outside your home or network reach your Pi via the IP address. This is important if you want to have a webserver running on a Pi that outside people can reach. In general, its much safer to keep your Pi on an internal network.
+For example, if the Pi reports `192.168.1.23`, that's the address to enter on the other computer. Use the value from your Pi.
 
-## Setting up VNC viewer on a PC/smartphone
+## Connect from the other computer
 
-Install a VNC viewer on your computer or phone. The official Raspberry Pi instructions use [TigerVNC](https://tigervnc.org/); other viewers may use different screens.
+1. Install [TigerVNC Viewer](https://tigervnc.org/) on your computer. The Pi already has the server.
+2. Open the viewer, enter the Pi’s local IP address in the server field and choose **Connect**. Verify the address against the Pi before signing in. If you see an unexpected identity or certificate change, stop and check which device you reached.
+3. Enter the username and password you set up on the Pi. Open a text editor in the viewer and type a few words. You should see them on the Pi's monitor too.
 
-We have provided a general example of the steps performed to connect from an Android device using RealVNC Viewer. Steps on other software or operating systems may be different, but they will ask for the same set of information.
+If the connection times out, check `hostname -I` again and make sure VNC is still enabled. Some guest Wi-Fi networks isolate devices from one another. Try a trusted network where the two computers can communicate.
 
-_Note: Your PC/smartphone needs to be on the same network that you Pi is connected to._
-
-1. Open the VNC app and click the **+** icon. Type in the IP address of your Pi.
-
-![Android Connect Step 1](https://cdn.hackclub.com/01a28ff0-13d5-745c-9a48-1397fdf9ce85/0android_connect_1.png)
-
-![Android Connect Step 2](https://cdn.hackclub.com/01a28ff0-15f9-7bef-958e-73c285cc9213/1android_connect_2.png)
-
-![Android Connect Step 3](https://cdn.hackclub.com/01a28ff0-1818-7d22-b607-ff72bf91e2e8/2android_connect_3.png)
-
-![Android Connect Step 4](https://cdn.hackclub.com/01a28ff0-1a19-708c-9281-1467f37bc85b/3android_connect_4.png)
-
-2. Click connect, and you will be prompted to confirm your connection. After confirming, simply enter your identity to log into your Pi.
-
-Use the username and password for the account you created during Raspberry Pi OS setup. Recent Raspberry Pi OS images do not use a shared default `pi` / `raspberry` login.
-
-Then click "Continue".
-
-![VNC View](https://cdn.hackclub.com/01a28ff0-1c54-7c01-a816-f770fe499eb2/4vnc_view.png)
-
-You will be welcomed with the fascinating UI of Raspberry Pi OS.
-
-That's it! Time to explore your Pi from your own device!
+Close the viewer when you're finished. To stop sharing the desktop, switch **VNC** off again in **Control Centre**.

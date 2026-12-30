@@ -1,6 +1,6 @@
 ---
 title: "Setting up Spaces and Python"
-description: "Create a Hack Club Spaces coding environment and set up Python in its browser-based VS Code editor."
+description: "Check Python in a browser-based VS Code workspace and run your first Python file."
 type: guide
 authors:
   - name: "Hack Club"
@@ -14,6 +14,7 @@ difficulty: beginner
 time: "45 minutes"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 ## Setting up Spaces and Python
@@ -22,80 +23,48 @@ Before you can get started on your project, you've got to set up the spot where 
 
 Code is just text with a bunch of fancy rules telling a computer what to do. Since it's just text though, we have to have a special piece of software that reads that text and turns it into instructions that a computer can understand. Hack Club has a browser-based tool called Spaces that lets you set up this special piece of software without having to worry about downloading anything.
 
-Click the big "Get Started" button on the homepage of [spaces.hackclub.com](https://spaces.hackclub.com). Choose the "Continue with Hack Club" signup option, which will prompt you to sign in and authorize with the Hack Club Auth account that you just created.
+## Open a place to code
 
-![Hack Club Spaces login](https://cdn.hackclub.com/01a2b496-6d1d-7a5f-b54a-4551769e82a8/7-space-login.png)
+Go to [Hack Club Spaces](https://spaces.hackclub.com) and sign in. **Continue with HCA** uses your Hack Club account. If Spaces asks you to verify your identity before you can create or start a Space, you can work locally while you wait. Follow [the Python setup steps](/docs/place-to-code/#python), open a new file in IDLE and skip down to [your first program](#your-first-program).
 
-Now, you should be in the Spaces dashboard. It's time to make our coding environment!
+1. On the dashboard, click **New space** and choose **VS Code**.
+2. Give it a name like `my-game`. Leave the optional GitHub repository blank and click **Create VS Code space**.
+3. Once it's running, open it from the dashboard. If you come back later and it's stopped, start the same Space again to get back to your files.
 
-Click the "+ Create New Space" button. Set the three fields there like this:
-
-- **Space Type**: Make sure this is set to VS Code Server
-- **Password**: Pick a password that you can remember
-- **Home Directory**: Setting this will let you pick the name of your project. This field should be set to `/config/PROJECTNAME`, but swap out PROJECTNAME here with whatever you'll want to call your project.
-
-![Create a new Space](https://cdn.hackclub.com/01a2b496-753b-7358-a690-14530c47ed37/11-create-space.png)
-
-If your identity is successfully verified in Hack Club Auth, Spaces should let you click the big "Create Space" button!
-
-![Verify your identity](https://cdn.hackclub.com/01a2b496-7c56-7c2f-86ac-1e71319628eb/6-idv.png)
-
-![Open the new Space](https://cdn.hackclub.com/01a2b496-8548-751c-82e7-3e4b6bf2f1c3/13-open-space.png)
-
-If all goes well, you should see a card with a blue "Open" button. Click it!
-
-After entering your password, you'll be brought to an instance of Visual Studio Code. This is one of the most popular code editors out there, but it can look a bit intimidating to get into.
-
-First, close out a bit of the clutter. I would X out of the notification at the top complaining about restricted mode (if there is one).
-
-Look in the bottom left corner. You might see a "Restricted Mode" card there. If you click it, it'll open up a window where you can trust the folder. You'll need to do this to access needed features.
-
-![Trust the folder](https://cdn.hackclub.com/01a2b496-8d54-7085-bfb4-91a4611da9aa/14-trust-folder.png)
+You should now see the VS Code editor. If it opens in Restricted Mode, only trust a folder if you created it yourself or know what's in it.
 
 If you don't like light theme, you can switch to dark. First open the Command Palette (this lets you run special editor commands) by either pressing F1 or clicking the three-lines (☰) and going to View > Command Palette. Search "Toggle theme" and select the option that reads "Preferences: Toggle between Light/Dark Themes".
 
 ![Open the Command Palette](https://cdn.hackclub.com/01a2b496-9440-736d-bccf-0a1cd3fea563/17-open-cmd.png)
 ![Change the theme](https://cdn.hackclub.com/01a2b496-9cc4-7beb-816e-1f15e808c68a/18-change-theme.png)
 
-At some point, you might get some reconnection errors with the instance popping up on your screen. Go back to the Hack Club Spaces dashboard, click "Start", and then click "Open".
+## Check for Python
 
-![Start the Space again](https://cdn.hackclub.com/01a2b496-a592-7daa-9798-6fcffc3bf72b/12-start-space.png)
-
-Now, think back to earlier in this section when we were learning about the special software that turns our rules-based text into something that a computer can understand. We'll actually set that up now. I'm going to throw a few definitions at you:
+Remember the special software that reads your code? Let’s give it a name.
 
 - **Python**: This is the programming language that we will be using. Programming languages are the rules that our text has to be able to follow in order for a computer to be able to understand it. Python is known to be one of the easier programming languages to pick up because its rules are more forgiving.
 - **Python code**: Text that follows Python's rules, so it can be turned into something a computer can understand.
 - **The Python interpreter**: This is the piece of software that looks at your Python code, makes sure it follows Python's rules, then tells the computer what to do based on the code you gave it.
 
-Thankfully, the Visual Studio Code instance you're looking at right now in Hack Club Spaces makes it really easy to install and use the Python interpreter. To install it:
+Open **☰ → Terminal → New Terminal**. In the panel that opens, type this and press Enter.
 
-1. Go to the Extensions tab by clicking the button in the sidebar with four squares but one is rotated, or doing Ctrl + Shift + X.
+```sh
+python3 --version
+```
 
-   ![Open the Extensions tab](https://cdn.hackclub.com/01a2b496-aed0-7602-9c46-a1ace58ad2d0/19-extensions-tab.png)
+If the reply starts with `Python 3.`, you’re good to go! If the command is missing, try `python --version`. If that reports Python 3, use `python` instead of `python3` below. If neither command finds Python 3, [set up Python locally](/docs/place-to-code/#python) and use IDLE for the rest of this guide.
 
-2. Search "python" and install the Python extension by ms-python.
+You can also install the [Python extension for VS Code](https://code.visualstudio.com/docs/python/python-tutorial) from **Extensions**. It adds editor tools like a play button. The terminal command works without the extension.
 
-   ![Install the Python extension](https://cdn.hackclub.com/01a2b496-b76f-7633-b4a4-51ab7a00a81c/20-install-python.png)
-
-3. Click back to the Explorer tab that you started on by clicking the two pieces of paper icon in the sidebar.
-
-   ![Return to Explorer](https://cdn.hackclub.com/01a2b496-be14-7250-954c-e1cdd9440d04/21-back-to-explorer.png)
-
-4. All done! You might see a yellow warning in the bottom right corner saying something like `Select Interpreter`. You might be able to ignore this. If not, the path you should enter is `/bin/python3`.
-
-**If Step 4 Fails**
-
-For some people, step 4 has not been working and Python has not be available. If this happens, first try stopping then restarting the Space. If this doesn't work, then that means that for whatever reason, your Space failed to install Python when it was created. The only solution at the moment is unfortunately to make a brand new Space following the same steps.
-
-We've now set up the Python interpreter. Let's test it out!
+## Your first program
 
 ![Create a new file](https://cdn.hackclub.com/01a2b496-c742-75e9-9a1d-1ab90e4763f6/22-new-file.png)
 
-Hover over your project's name in the Explorer tab. There should be a few buttons that pop up. The one furthest on the left lets you create a new file, click it. Name your file `game.py`.
+In VS Code's Explorer, hover over your project's name, click the new file icon and name the file `game.py`. In IDLE, use **File → New File** and save it as `game.py`.
 
 ![Name the file](https://cdn.hackclub.com/01a2b496-d07a-75a1-b8e0-03e7491e06ef/23-rename-file.png)
 
-Let's put some code in there. This will follow Python's rules and correspond to a specific instruction the computer will handle. We'll look at this in more detail in the next chapter, so for now, just type out this code to make sure everything's working:
+Let's put some code in there. This will follow Python's rules and correspond to a specific instruction the computer will handle. `print` shows whatever is between the quotes, so it's a quick way to make sure everything's working. Type out this code:
 
 ```python
 print("Hello, world!")
@@ -103,8 +72,16 @@ print("Hello, world!")
 
 For all code snippets in this guide, I would encourage you to type them out yourself rather than copy-pasting. This will help you retain the Python code better.
 
-![Run the Python file](https://cdn.hackclub.com/01a2b496-d776-7763-8a2e-932eec2c23d7/24-run-file.png)
+Save the file. In the terminal you opened in your project folder, run:
 
-Visual Studio Code also makes it pretty easy to run the Python interpreter on this bit of code. Click the triangular play button in the top right corner, and you should see the words "Hello, world!" be printed out in the window that popped up at the bottom of your screen. There will be some other scary looking text, this is the command that the play button ran. Just focus on the "Hello World" bit, that's the important one.
+```sh
+python3 game.py
+```
+
+If you're using IDLE, choose **Run → Run Module** instead. Either way, you should see `Hello, world!`.
+
+Now change the text between the quotes, save and run it again. If the new message appears, your setup works and you're ready to build your project. If you get a `SyntaxError`, check that both quotes and both brackets are there.
 
 ![Hello world output](https://cdn.hackclub.com/01a2b496-e076-7862-b828-5b55b1967dfd/25-helloworld-output.png)
+
+Ready to do something with your new file? Try [making a text adventure game](/guides/making-a-text-adventure-game/).

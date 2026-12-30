@@ -16,7 +16,7 @@ By [Nico](mailto:nico@resolution.hackclub.com)
 
 ## TL;DR
 
-**What you'll build:** a single static page that reads three different APIs to make a custom homepage you can set as your browser's new-tab background. NASA picks the picture, JavaScript runs the clock, and Open-Meteo pulls live weather for wherever you're sitting.
+**What you'll build:** a single static page that reads two web APIs to make a custom homepage you can set as your browser's new-tab background. NASA picks the picture, JavaScript runs the clock, and Open-Meteo pulls live weather for wherever you're sitting.
 
 **What you need:** the HTML and JavaScript basics, a code editor, and any modern browser. No Node, no build tools, just three files in a folder.
 
@@ -26,7 +26,7 @@ New to APIs? That's exactly who this guide is for. We'll explain each piece as i
 
 ## What you'll build
 
-A single static page that reads three different APIs to make a custom homepage you can set as your browser's new-tab background. NASA picks the picture, JavaScript handles the clock, and Open-Meteo pulls live weather for wherever you're sitting.
+A single static page that reads two web APIs to make a custom homepage you can set as your browser's new-tab background. NASA picks the picture, JavaScript handles the clock, and Open-Meteo pulls live weather for wherever you're sitting.
 
 ![Example homepage with NASA star-trails background and a glass-effect time and weather overlay](https://cdn.hackclub.com/019d2ac3-f9c8-7c88-8d6a-ae6302c9cb15/example.jpg)
 
@@ -41,12 +41,10 @@ A single static page that reads three different APIs to make a custom homepage y
 
 ## Prerequisites
 
-- The basics from weeks 1 and 2 of Resolution Coding (writing HTML and JavaScript).
+- Basic HTML and JavaScript.
 - A code editor. VS Code is fine, anything works.
 - Any modern browser (Chrome, Firefox, Safari, Edge).
 - No Node, no build tools. Just three files in a folder.
-
-If anything in this guide gets stuck, ask in the **#macondo-help** Slack channel or email Nico at [nico@resolution.hackclub.com](mailto:nico@resolution.hackclub.com).
 
 ## What's an API?
 
@@ -218,7 +216,7 @@ window.onload = function () {
 
 That's it for the background. Open `index.html` in your browser and you should see today's APOD filling the screen.
 
-Some browser features (especially geolocation, which we'll use later) only work over `http://` or `https://`. Don't double-click `index.html` in Finder/Explorer; use a tiny dev server instead. The fastest options are the **Live Server** extension in VS Code, or running `bunx serve` (or `npx serve`) inside your project folder.
+For [geolocation](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/getCurrentPosition), use HTTPS or a local server on `localhost`. Don't double-click `index.html` in Finder/Explorer; use a tiny dev server instead. The fastest options are the **Live Server** extension in VS Code, or running `bunx serve` (or `npx serve`) inside your project folder.
 
 ## Part 2: The clock
 
@@ -341,7 +339,24 @@ const time = document.getElementById("time");
 time.innerText = `Some nice text. Here's a ${variable}!`;
 ```
 
-That's everything you need to make the clock work. Lock in.
+<details>
+<summary>Check your clock</summary>
+
+Add this after your background code. The first call fills the paragraph immediately. Each later call reads the current time again so the clock catches up after the tab goes to sleep.
+
+```js
+function updateClock() {
+  const now = new Date();
+  const parts = [now.getHours(), now.getMinutes(), now.getSeconds()];
+  document.getElementById("time").textContent =
+    parts.map(part => String(part).padStart(2, "0")).join(":");
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+```
+
+</details>
 
 ## Part 3: The weather
 
@@ -381,7 +396,7 @@ Once you've picked your fields, write a function that calls it the same way `get
 
 The one new thing is getting the user's location. JavaScript has `navigator.geolocation.getCurrentPosition()`, which takes a callback that receives a `GeolocationPosition`. You can read coordinates off `position.coords.latitude` and `position.coords.longitude` and stitch them into the Open-Meteo URL.
 
-`navigator.geolocation` won't prompt the user if the page is opened from a `file://` URL. Run a dev server (Live Server in VS Code, or `bunx serve`), or push the project to GitHub Pages, before testing this part.
+Test over HTTPS or localhost. Ask for permission before using location, and offer the example coordinates if the reader declines.
 
 Once the call returns, pick the values you want out of the JSON and stuff them into `#weather` with `.innerText`. You're free to format it any way you like, the example is `0% 50.2°F 8.2 MPH`.
 
@@ -391,7 +406,7 @@ A few things that go wrong with this exact project, and the fixes:
 
 - **Background never appears, the page is just black.** Open the DevTools console. If you see a `403`, your NASA key is rate-limited (every IP gets a small daily allowance on `DEMO_KEY`); register your own at [api.nasa.gov](https://api.nasa.gov/) and paste it into `getBackground`.
 - **APOD returned a non-image media type.** APOD is sometimes a YouTube video. The `if (result.media_type !== "image")` check we wrote handles this, but it means today's response just has nothing for you to render. Wait a day, or fall back to `result.hdurl` from a previous date.
-- **Geolocation prompt never shows up.** You're on `file://`. See the warning above.
+- **Geolocation prompt never shows up.** Check the site’s location permission and use HTTPS or localhost. You can test with the sample coordinates if you prefer to keep your location private.
 - **CORS error in the console.** Open-Meteo and APOD both allow browser CORS, so this usually means you typo'd the URL or accidentally called a different endpoint. Double-check by pasting the URL straight into a browser tab.
 - **`Uncaught ReferenceError: background is not defined`.** Your `<script>` tag ran before the `#background` div existed. Either keep `defer` on the script tag, or move the script tag below the div in the HTML.
 
@@ -401,15 +416,11 @@ Once the homepage works, add your own twist. Some ideas with public, no-key APIs
 
 - A daily cat fact strip from [catfact.ninja](https://catfact.ninja/).
 - A trivia question from the [Open Trivia Database](https://opentdb.com/).
-- A tiny chat box backed by [ai.hackclub.com](https://ai.hackclub.com), Hack Club's free Llama proxy.
-- Your currently-playing song (Spotify's API, but heads-up, it does need OAuth).
 
-Macondo has ended, so its review rules no longer apply. Use this guide to learn the moves, then ship something that's recognisably yours.
+## Share your project
 
-## Don't forget the README
-
-Before you ship, add a `README.md` in the root of your repo that explains what your project is, how you built it, and how someone else can try it. Without one your project won't be marked as shipped.
+Add a `README.md` explaining how to start the page, what each web API supplies and how to test the weather display without sharing a location.
 
 ---
 
-*First published on [macondo.hackclub.com](https://macondo.hackclub.com/docs/api-homepage). Moved here with small layout changes.*
+*First published on [macondo.hackclub.com](https://macondo.hackclub.com/docs/api-homepage).*

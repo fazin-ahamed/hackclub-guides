@@ -24,15 +24,25 @@ Você deve ter um conhecimento básico de:
 
 ### Configurando seu ambiente de código
 
-Você precisa de três arquivos: `index.html`, `style.css` e `script.js`. [Prepare uma página web](/guides/place-to-code/#a-web-page) (em inglês), no navegador ou no seu próprio computador, para ter os três. O código inicial está na [versão em inglês](/guides/stopwatch/#1-starter-code).
+Você precisa de três arquivos: `index.html`, `style.css` e `script.js`. [Prepare uma página web](/docs/place-to-code/#a-web-page) (em inglês), no navegador ou no seu próprio computador, para ter os três.
 
 ## Parte 3: Construindo o projeto
 
 ### 1) Código inicial
 
-Vamos primeiro dar uma olhada em nosso código inicial. Em nosso arquivo `index.html`, temos um `container` div e uma tag `<h1>` dentro dele.
+No `<body>` de `index.html`, adicione `<div class="container"></div>` antes de `<script src="script.js"></script>`. Vamos colocar o cronômetro dentro dessa div.
 
-Em seguida, se dermos uma olhada em nosso arquivo `style.css`, todos os estilos estão pré-escritos para você! Mas se você quiser mudar qualquer estilo, sinta-se à vontade!
+Em `style.css`, adicione os estilos abaixo. Depois, experimente trocar as cores!
+
+```css
+body { margin: 0; font-family: sans-serif; text-align: center; }
+.container { padding: 2rem 0; }
+.tempo { font: 3rem monospace; }
+button { padding: 0.75rem; border: 0; color: white; cursor: pointer; }
+.iniciar { background: #13734b; }
+.parar { background: #bd2348; }
+.resetar { background: #37537a; }
+```
 
 ### 2) HTML
 
@@ -43,11 +53,11 @@ Precisamos adicionar mais algumas linhas HTML para construir nosso cronômetro. 
 <div class="principal"></div>
 ```
 
-Dentro da div `principal`, adicionaremos uma tag `<p>` com uma classe de `tempo` e tags separadas `<span>` para minutos, segundos e milissegundos, respectivamente. Confuso?  Dá uma olhada no código abaixo:
+Dentro da div `principal`, adicionaremos uma tag `<p>` com uma classe de `tempo` e tags separadas `<span>` para minutos, segundos e centésimos de segundo, respectivamente. Confuso?  Dá uma olhada no código abaixo:
 
 ```html
 <p class="tempo">
-  <span class="minutos">00</span>:<span class="segundos">00</span>:<span class="milissegundos">00</span>
+  <span class="minutos">00</span>:<span class="segundos">00</span>:<span class="centesimos">00</span>
 </p>
 ```
 
@@ -74,7 +84,7 @@ Este é nosso código até agora:
     <h1>CRONÔMETRO</h1>
     <div class="principal">
       <p class="tempo">
-        <span class="minutos">00</span>:<span class="segundos">00</span>:<span class="milissegundos">00</span>
+        <span class="minutos">00</span>:<span class="segundos">00</span>:<span class="centesimos">00</span>
       </p>
       <div>
         <button class="iniciar">INICIAR</button>
@@ -90,25 +100,25 @@ Este é nosso código até agora:
 
 E isto é o que você verá quando atualizar a página.
 
-![Saída esperada após escriver todo o código html](https://cdn.hackclub.com/01a2b5ca-0670-754c-8671-3bdd52df6491/2image.png)
+![Saída esperada após escrever todo o código html](https://cdn.hackclub.com/01a2b5ca-0670-754c-8671-3bdd52df6491/2image.png)
 
 Aqui está uma curiosidade engraçada: Você acabou de terminar de escrever o HTML!
 
-Como o arquivo `style.css` foi pré-escrito para você, agora vamos diretamente para o JavaScript.
+Já temos um mostrador e três botões. Vamos fazer o tempo correr!
 
 ## 3) JavaScript
 
 Navegue até seu arquivo `script.js` e vamos começar a escrever JavaScript!
 
-Primeiro vamos ligar os milissegundos, segundos e minutos em nosso HTML com algumas variáveis.
+Primeiro vamos ligar os centésimos, segundos e minutos em nosso HTML com algumas variáveis.
 
 ```js
-const miliseg = document.querySelector('.milissegundos')
+const cent = document.querySelector('.centesimos')
 const seg = document.querySelector('.segundos')
 const min = document.querySelector('.minutos')
 ```
 
-Explicação: Definimos 3 variáveis `miliseg`, `seg` e `min` utilizando `const` e definimos seu valor para o primeiro elemento que corresponde a uma classe(s) CSS especificada(s) no documento. Em nosso caso, esses seletores de CSS são `.milissegundos` , `.segundos` , `.minutos` respectivamente.
+Explicação: Definimos 3 variáveis `cent`, `seg` e `min` utilizando `const` e definimos seu valor para o primeiro elemento que corresponde a uma classe(s) CSS especificada(s) no documento. Em nosso caso, esses seletores de CSS são `.centesimos` , `.segundos` , `.minutos` respectivamente.
 
 Agora, se você está se perguntando o que é um `const` e o que é um `querySelector()`, deixe-me esclarecer todas as suas dúvidas!
 
@@ -125,309 +135,119 @@ Vamos ignorar o `var` por enquanto, pois não vamos utilizá-lo. Se definirmos u
 Saiba mais sobre [query selector](https://developer.mozilla.org/pt-BR/docs/Web/API/Document/querySelector).  
 Saiba mais sobre os [tipos de variáveis (inglês)](https://www.freecodecamp.org/news/var-let-and-const-whats-the-difference/).
 
-Agora, vamos definir mais 4 variáveis, mas desta vez, utilizando `let`.
+Vamos guardar o instante em que o cronômetro começou, o tempo acumulado antes da última pausa e o identificador do intervalo que atualiza a tela. Enquanto o cronômetro estiver parado, `inicio` vale `null`.
 
 ```js
-let miliNum = 0
-let segNum = 0
-let minNum = 0
-let INTERVALO
+let inicio = null
+let acumulado = 0
+let intervalo
 ```
 
-Explicação: Vamos incrementar as variáveis `miliNum`, `segNum` e `minNum` e exibi-las na tela quando o usuário iniciar o cronômetro. A variável `INTERVALO` será utilizada para limpar ou definir os intervalos.
+### Como mostrar o tempo
 
-A seguir, definiremos algumas funções para incrementar milissegundos, segundos e minutos cada uma e as adicionaremos ao nosso HTML.
+Um segundo tem 1.000 milissegundos. O último campo mostra centésimos de segundo, então dividimos o tempo em milissegundos por 10 e descartamos a parte decimal com `Math.floor`.
 
 ```js
-function milissegundos() {
-  miliNum++
-  miliseg.innerHTML = miliNum
-}
-
-function segundos() {
-  segNum++
-  seg.innerHTML = segNum
-}
-
-function minutos() {
-  minNum++
-  min.innerHTML = minNum
+function mostrar(ms) {
+  const total = Math.floor(ms / 10)
+  cent.textContent = String(total % 100).padStart(2, '0')
+  seg.textContent = String(Math.floor(total / 100) % 60).padStart(2, '0')
+  min.textContent = String(Math.floor(total / 6000)).padStart(2, '0')
 }
 ```
 
-Agora, as funções abaixo serão chamadas quando alguém aperta o botão INICIAR. Para isso, criaremos também uma função `iniciar()`.
+O operador `%` dá o resto da divisão. Os centésimos vão de 00 a 99 e os segundos, de 00 a 59. Cada minuto tem 6.000 centésimos. O `padStart` completa os números de um dígito com um zero à esquerda.
+
+Faça um teste. Adicione `mostrar(59990)` ao fim do arquivo e atualize a página. Apareceu `00:59:99`? Agora troque o valor por `60000`. O resultado deve ser `01:00:00`. Apague a chamada de teste antes de continuar.
+
+### Iniciar, pausar e zerar
+
+`performance.now()` nos dá uma medida de tempo em milissegundos. Para descobrir quanto tempo passou, subtraímos a leitura inicial da leitura atual.
 
 ```js
 function iniciar() {
-  clearInterval(INTERVALO)
-  INTERVALO = setInterval(() => {
-    milissegundos()
+  if (inicio !== null) return
+  inicio = performance.now()
+  intervalo = setInterval(() => {
+    mostrar(acumulado + performance.now() - inicio)
   }, 10)
 }
 ```
 
-Explicação: Na função `iniciar()`, podemos utilizar as propriedades `setInterval` e `clearInterval` para o funcionamento de nosso cronômetro. Mas antes de mais nada, limparemos todos os intervalos, se houver, antes de estabelecer um novo intervalo. Definimos a variável `INTERVALO` pra isso.
+O segundo argumento de `setInterval` é um intervalo em **milissegundos**. Pedimos uma atualização a cada 10 ms. Mesmo se o navegador atrasar uma chamada, calculamos o tempo pelo relógio. A primeira linha impede que dois cliques em INICIAR criem dois intervalos.
 
-Após limparmos todos os intervalos anteriores, definimos um novo intervalo de 0,010 segundos e chamaremos a função `milissegundos()` a cada 0,010 segundos.
-
-**NOTA:** 0,010 segundos = 1 milissegundo
-
-Agora, a sintaxe da função "SetInterval" parece um pouco estranha, certo? Vamos entendê-la.
-
-```js
-setInterval(funcao, intervaloDeTempo)
-```
-
-O `setInterval` pega uma função e um tempo de intervalo em segundos. Ele chamará a função repetidamente após o `intervaloDeTempo` em segundos. Assim, utilizando essa sintaxe, passamos uma função de seta (=>) que chama a função `milissegundos()` a cada 1 milissegundo.
-
-Aprenda mais sobre [`setInterval() (em inglês)`](https://www.w3schools.com/js/js_timing.asp).
-
-Seu código até agora:
-
-```js
-const miliseg = document.querySelector('.milissegundos')
-const seg = document.querySelector('.segundos')
-const min = document.querySelector('.minutos')
-
-let miliNum = 0
-let segNum = 0
-let minNum = 0
-let INTERVALO
-
-function milissegundos() {
-  miliNum++
-  miliseg.innerHTML = miliNum
-}
-
-function segundos() {
-  segNum++
-  seg.innerHTML = segNum
-}
-
-function minutos() {
-  minNum++
-  min.innerHTML = minNum
-}
-
-function iniciar() {
-  clearInterval(INTERVALO)
-  INTERVALO = setInterval(() => {
-    milissegundos()
-  }, 10)
-}
-```
-
-Agora se você atualizar a página e pressionar o botão `INICIAR`, nada acontece porque não chamamos essa função.
-
-Para isso, voltaremos ao nosso arquivo `index.html`. Adicionaremos um atributo `onclick` a nossos botões para chamar nossas funções.
-
-```html
-<button onclick="iniciar()" class="iniciar">INICIAR</button>
-<button onclick="parar()" class="parar">PARAR</button>
-<button onclick="resetar()" class="resetar">RESETAR</button>
-```
-
-Explicação: Embora não tenhamos definido a função `parar()` e a função `resetar()`, ainda assim vamos adicioná-las ao `onclick` e as definiremos mais tarde.
-
-Agora, sempre que alguém clicar no botão (iniciar), a função `iniciar()`será chamada!
-
-Vamos voltar ao nosso arquivo JavaScript e testá-lo!
-
-![Teste](https://cdn.hackclub.com/01a2b5ca-0708-719f-a47f-baefc9a9e06a/0test.gif)
-
-Hmm... Funciona, mas não como esperado. Existem 2 falhas.
-
-1. Se você olhar de perto, não aparece como '01' '02' etc., mas aparece como '1' '2' etc. e isso é muito ruim.
-2. Os milissegundos continuam aumentando e mesmo acima de 100, mas os segundos nunca aumentam.
-
-Bora consertar?
-
-Dentro da nossa função `milissegundos()`, vamos escrever algumas declarações `if-else`. Assim, se os milissegundos forem inferiores a 10, acrescentaremos um 0 e se os milissegundos forem iguais a 99, colocaremos os milissegundos em 0 novamente e chamaremos a função `segundos()`.
-
-Sua função `milissegundos()` ficará assim:
-
-```js
-function milissegundos() {
-  miliNum++
-  if (miliNum < 10) {
-    miliseg.innerHTML = '0' + miliNum
-  } else {
-    miliseg.innerHTML = miliNum
-  }
-
-  if (miliNum == 99) {
-    miliNum = 0
-    segundos()
-  }
-}
-```
-
-Da mesma forma, faremos isso durante os segundos e minutos também!
-
-**Desafio:** Tente implementar as declarações `if-else` dentro da função `segundos()` e `minutos()`.  
-**Dicas:**
-
-1. Os segundos não devem exceder 60 e devem chamar a função `minutos()`.
-2. Os minutos não precisam ser verificados se excedem ou não porque as horas estão ausentes em nosso cronômetro.
-
-SPOILER: Resposta abaixo!
-
-```js
-function milissegundos() {
-  miliNum++
-  if (miliNum < 10) {
-    miliseg.innerHTML = '0' + miliNum
-  } else {
-    miliseg.innerHTML = miliNum
-  }
-
-  if (miliNum == 99) {
-    miliNum = 0
-    segundos()
-  }
-}
-
-function segundos() {
-  segNum++
-  if (segNum < 10) {
-    seg.innerHTML = '0' + segNum
-  } else {
-    seg.innerHTML = segNum
-  }
-
-  if (segNum == 59) {
-    segNum = 0
-    minutos()
-  }
-}
-
-function minutos() {
-  minNum++
-  if (minNum < 10) {
-    min.innerHTML = '0' + minNum
-  } else {
-    min.innerHTML = minNum
-  }
-}
-```
-
-Agora atualize a página, clique no botão INICIAR e voilà! 
-
-Agora, temos apenas 2 últimas funções para implementar e estamos prontos! Elas são a função `parar()` e a função `resetar()`.
-
-A função `parar()` é praticamente um código de uma linha. Você pode escrevê-la de duas maneiras diferentes, como quiser.
-
-Seja desta maneira:
+Ao parar, somamos o tempo da última rodada ao acumulado e cancelamos as atualizações. Para zerar, paramos o cronômetro e limpamos o acumulado.
 
 ```js
 function parar() {
-  clearInterval(INTERVALO)
+  if (inicio === null) return
+  acumulado += performance.now() - inicio
+  inicio = null
+  clearInterval(intervalo)
+  mostrar(acumulado)
 }
-```
 
-Ou:
-
-```js
-const stop = () => clearInterval(INTERVALO)
-```
-
-Só temos que "limpar o intervalo" e nosso cronômetro vai parar! Também as duas funções funcionam exatamente da mesma maneira!
-
-**NOTA:** Escreva apenas 1 das 2 funções acima.
-
-Para reiniciar o cronômetro, implementaremos a função `resetar()` que será assim:
-
-1. Limpar todos os intervalos.
-2. Defina todas as variáveis para 0.
-3. Defina o `innerHTML` para "00".
-
-```js
 function resetar() {
-  clearInterval(INTERVALO)
-  miliNum = 0
-  segNum = 0
-  minNum = 0
-  miliseg.innerHTML = '00'
-  seg.innerHTML = '00'
-  min.innerHTML = '00'
+  parar()
+  acumulado = 0
+  mostrar(0)
 }
 ```
 
-Depois que terminarmos de implementar estas 2 funções, tenho o prazer de dizer que você completou o desenvolvimento do cronômetro!
+Por último, vamos ligar cada botão à sua função em `script.js`.
 
+```js
+document.querySelector('.iniciar').addEventListener('click', iniciar)
+document.querySelector('.parar').addEventListener('click', parar)
+document.querySelector('.resetar').addEventListener('click', resetar)
+```
 
 Aqui está o código final do JavaScript:
 
 ```js
-const miliseg = document.querySelector('.milissegundos')
+const cent = document.querySelector('.centesimos')
 const seg = document.querySelector('.segundos')
 const min = document.querySelector('.minutos')
 
-let miliNum = 0
-let segNum = 0
-let minNum = 0
-let INTERVALO
+let inicio = null
+let acumulado = 0
+let intervalo
 
-function milissegundos() {
-  miliNum++
-  if (miliNum < 10) {
-    miliseg.innerHTML = '0' + miliNum
-  } else {
-    miliseg.innerHTML = miliNum
-  }
-
-  if (miliNum == 99) {
-    miliNum = 0
-    segundos()
-  }
-}
-
-function segundos() {
-  segNum++
-  if (segNum < 10) {
-    seg.innerHTML = '0' + segNum
-  } else {
-    seg.innerHTML = segNum
-  }
-
-  if (segNum == 59) {
-    segNum = 0
-    minutos()
-  }
-}
-
-function minutos() {
-  minNum++
-  if (minNum < 10) {
-    min.innerHTML = '0' + minNum
-  } else {
-    min.innerHTML = minNum
-  }
+function mostrar(ms) {
+  const total = Math.floor(ms / 10)
+  cent.textContent = String(total % 100).padStart(2, '0')
+  seg.textContent = String(Math.floor(total / 100) % 60).padStart(2, '0')
+  min.textContent = String(Math.floor(total / 6000)).padStart(2, '0')
 }
 
 function iniciar() {
-  clearInterval(INTERVALO)
-  INTERVALO = setInterval(() => {
-    milissegundos()
+  if (inicio !== null) return
+  inicio = performance.now()
+  intervalo = setInterval(() => {
+    mostrar(acumulado + performance.now() - inicio)
   }, 10)
 }
 
 function parar() {
-  clearInterval(INTERVALO)
+  if (inicio === null) return
+  acumulado += performance.now() - inicio
+  inicio = null
+  clearInterval(intervalo)
+  mostrar(acumulado)
 }
 
 function resetar() {
-  clearInterval(INTERVALO)
-  miliNum = 0
-  segNum = 0
-  minNum = 0
-  miliseg.innerHTML = '00'
-  seg.innerHTML = '00'
-  min.innerHTML = '00'
+  parar()
+  acumulado = 0
+  mostrar(0)
 }
+
+document.querySelector('.iniciar').addEventListener('click', iniciar)
+document.querySelector('.parar').addEventListener('click', parar)
+document.querySelector('.resetar').addEventListener('click', resetar)
 ```
 
-Aqui está o projeto finalizado:
+Clique em INICIAR duas vezes. O tempo deve correr normalmente. Clique em PARAR, espere alguns segundos e clique em INICIAR de novo. O tempo deve continuar de onde parou. Por último, clique em RESETAR e confira se voltou para `00:00:00`.
 
 ![GIF do projeto finalizado](https://cdn.hackclub.com/01a2b5ca-07d9-7597-9e63-1e3e755522ce/1final.gif)
 
@@ -437,7 +257,7 @@ Aqui estão algumas coisas que você pode fazer:
 
 1. Tente acrescentar horas em nosso cronômetro.
 2. Tente mudar o botão INICIAR para exibir RESUMIR/VOLTAR sempre que alguém clicar em PARAR.
-3. Faça os milissegundos como 3 dígitos em vez de 2!
+3. Mostre os milissegundos com três dígitos. Experimente usar `Math.floor(ms) % 1000`.
 4. Tente adicionar voltas em nosso cronômetro que serão exibidas quando alguém clicar em PARAR.
 
 Agora que você terminou de construir este maravilhoso projeto, compartilhe sua bela criação com outras pessoas! Lembre-se, é só mandar a URL do seu projeto!

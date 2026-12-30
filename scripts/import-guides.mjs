@@ -9,10 +9,12 @@
 //
 // Every guide keeps its authors, a link to where it first lived and its licence. Guides that appear on
 // more than one site are kept once (see "Duplicates" in the log). Running it again rewrites the files it
-// made before (they carry `imported: true`) and leaves hand-written guides alone.
+// made before (they carry `imported: true`) and leaves hand-written guides alone. Guides listed in
+// docs/cut-guides.csv were cut on purpose, so it skips them.
 import { readdirSync, readFileSync, writeFileSync, existsSync, statSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readCutGuides } from './cut-guides.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'src/content/docs/guides');
@@ -281,7 +283,30 @@ const retired = {
   'make-the-case': 'its page is a two-line intro to steps the repo never added',
 };
 
+// Guides that were taken off the site on purpose (docs/cut-guides.csv, with the reason for each). They're found by
+// their file name or by the address they first had, so a guide that was cut is never brought in again.
+// To bring one back, take its line out of that file first.
+const cutBySlug = new Map();
+const cutByUrl = new Map();
+// Some guides that stay came from the same address as one that was cut, so that address can't tell them apart.
+const guidesDir = join(root, 'src/content/docs/guides');
+const keptUrls = new Set(
+  readdirSync(guidesDir)
+    .filter((f) => /\.mdx?$/.test(f))
+    .map((f) => normUrl(readFileSync(join(guidesDir, f), 'utf8').match(/^source: *["']?([^"'\n]+)/m)?.[1])),
+);
+for (const c of readCutGuides(root)) {
+  cutBySlug.set(c.guide, c);
+  const url = normUrl(c.original_address);
+  if (url && !keptUrls.has(url)) cutByUrl.set(url, c);
+}
+
 function add(g) {
+  const cut = cutBySlug.get(slugify(g.slug || g.title)) ?? [g.source, g.url].filter(Boolean).map((u) => cutByUrl.get(normUrl(u))).find(Boolean);
+  if (cut) {
+    log.removed.push(`${g.title}: cut on ${cut.cut_on}. ${cut.reason}`);
+    return;
+  }
   const gone = retired[slugify(g.slug || g.title)];
   if (gone) {
     log.removed.push(`${g.title}: ${gone}`);

@@ -7,37 +7,19 @@ authors:
 source: "https://github.com/hackclub/haxmas/blob/main/src/content/day-6.md"
 topics: ["CAD"]
 languages: []
+ysws: haxmas
 difficulty: beginner
 time: "2 hours"
 finish: false
 imported: true
+changed: improved
 ---
 
-:::note
-First written for Haxmas, a December 2025 event that has ended, so its prizes and submission steps no longer apply.
-:::
-
-*Some screenshots from the original are no longer available, so they have been left out here.*
-
-Hello, i'm William! 
-
-Ive put together what i hope is a follow-able guide on how to make a ruler in fusion 360
-
-Good luck and have fun!
-
-This will take ~2 hours.
+Hello, I’m William! We’ll start with a 150 mm ruler in Autodesk Fusion, cut one mark and let Fusion copy it along the edge. After that, it’s yours to customise :3
 
 <img src="https://cdn.hackclub.com/01a2b496-e9d1-77cd-a2ea-2d6373761184/d0917dbd29c0218a_527321254-671ef482-5fce-4c28-94b9-5f2684285427.avif" alt="A black 3D-printed ruler with numbers from 1 to 14" />
 
----
-**Note for CAD nerds:**
-
-I know there will be people saying [insert-cad-here] is better and whatnot, however fusion is what im most comfortable with, if you’re more familiar with other CAD software you’re more than welcome to use that. I’m not saying fusion is the perfect or the best, because it's neither.
-But even if you do know other CAD, why not try something new, try fusion :3 
-
-## 1). an introduction
-
-this is just a plain ruler (like the one pictured near the top), most rulers will start off looking something like that, however i encourage and expect that you will customise them to your hearts content to make your ruler uniquely yours :3
+## 1. Find your way around Fusion
 
 ### Fusion 360 UI
 
@@ -57,32 +39,13 @@ it’s also cool because if you’re looking for a feature in fusion you can jus
 - zoom - scroll mouse wheel
 - orbit - hold shift + middle mouse button
 
-**IMPORTANT NOTE:**
-**unlike onshape, fusion does not auto save, make sure you regularly save to avoid accidents**
+Save your design regularly with Ctrl+S (Cmd+S on a Mac).
 
-and like almost all software
+## 2. Sketch the ruler
 
-- save - ctrl+S
+Start a new design. In the browser, expand **Document Settings** and set the units to millimetres. Choose **Create Sketch** and select the XY plane. You should now be looking down at a flat grid.
 
-## 2). beginnings of the ruler
-
-now for making the ruler
-
-keep your ruler within this max size:
-#### 200mm long, 70mm wide, 4mm tall
-(i made it big so you don’t skip past it)
-
-We want to start by drawing out an overhead outline of our ruler
-
-then we need to select a plane to start drawing on 
-you can click any of the orange squares and it will work
-
-now we can use the 2-point rectangle tool to draw a rectangle that will define how big our ruler is!
-
-with the 2-point rectangle tool:
-- you click on the canvas to start or stop drawing
-- you can type in numbers to set the size
-  - you press tab to switch between them
+Choose **2-Point Rectangle** and click the origin for the first corner. Move up and to the right. Type 150 mm for the length and 25 mm for the width, pressing Tab to move between the dimensions. Check that the long edge runs horizontally and press Enter.
 
 now we can press finish sketch to finish the sketch
 
@@ -104,55 +67,20 @@ and you can press ok now
 well done! 
 you’ve made the start for our ruler
 
-## 3). adding the gradations
+## 3. Add the marks
 
-don’t be scared by the word gradations, it’s not some fancy fusion thing, it’s just the name for the marks on a ruler. 
+I want short marks every 5 mm and longer ones every centimetre. I’m using the left end of the ruler as zero. The trick is to measure to the **centre** of each mark, or all of them will be off by half their width.
 
-to do this we are going to draw and make one mark
-and then use the "rectangular pattern" tool to copy it across the ruler without drawing it a bunch
+1. Choose **Create Sketch** and click the top face of the ruler. Zoom in on the lower left corner.
+2. Draw a small rectangle extending in from the long bottom edge. Press **D** for Sketch Dimension. Set its width to 0.4 mm and its length into the ruler to 5 mm.
+3. Dimension the distance between the ruler’s left end and the left side of your mark to **4.8 mm**. The centre is now at 4.8 + 0.2 = 5 mm.
+4. Finish the sketch. Press **E** and click inside the little rectangle. Drag the arrow **into** the ruler by 0.5 mm and choose **Cut**. The preview should show a shallow groove. Click OK. If the entire ruler disappears, undo and select only the small rectangle.
 
-#### how big to make the gradations?
-gradations smaller than 1mm probably won’t print due to the 0.4mm nozzles that are common on 3d printers
-
-you could mark every 5mm or every 1mm
-personally, i think the 5mm ones are clearer to read
-
-for my ruler I want short marks every 5mm
-and big marks every 10mm
-
-so let’s start on the smaller ones
-
-we want to start by making 1 mark in the ruler
-
-to do that we now  draw a sketch of what the marks look like
-so we click the new sketch button
-and click the top of our ruler where we want the mark
-
-my preferred method for doing it goes something like this:
-drawing a line how far apart the marks should be from the edge
-so, for me 5mm
-
-i want my markings to be 5mm long, and 0.4mm wide
-i also want them to be centred on the point we just marked
-
-so, we can draw two 0.2mm x 5mm rectangles, one on either side
-
-next we finish the sketch
-and then extrude into the ruler to make the marking! :yay:
-
-now we are going to use a pattern to make the pattern continue down the ruler!
-
-we are trying to pattern the cut we made, which is a feature
-so we need to change from bodies to feature
+Press **S**, find **Rectangular Pattern**, and set the object type to **Features**. We want copies of the cut, so choose the feature instead of the whole body.
 <img src="https://cdn.hackclub.com/01a2b496-f1d2-7403-8a34-42d270b7db4c/a82e4a1bbe391615_527764991-00b7c656-4b8e-4206-8592-651d153c355a.avif" alt="An arrow to the cut in Fusion's timeline, with the Rectangular Pattern window open">
 <img src="https://cdn.hackclub.com/01a2b496-f92d-7cfc-8b34-ce35c393a8d3/d64f6fc0837d6ed5_527764533-1b68468f-8836-42f8-9914-62ff2d45e4fa.webp" alt="Fusion's Rectangular Pattern window with the object type set to Features">
 
-now we need to select the feature
-to do this we can either  
-
-try hovering over the indent and hope it works
-or 
-we can click the extrude feature we made in the timeline (I prefer this method)
+Select the **Extrude** that made the groove in the timeline at the bottom of the screen.
 <img src="https://cdn.hackclub.com/01a2b497-035f-7e76-a910-978ecace9ac7/2cb8a7ede3ffb941_527766526-037ade76-efbc-466e-9bb7-172ae4d22c0a.webp" alt="The Rectangular Pattern window with an object and an axis selected">
 
 next we need to pick the "axis" this is just the direction that fusion makes the pattern in
@@ -166,24 +94,14 @@ i want them to be 5mm apart so i put 5mm in
 <img src="https://cdn.hackclub.com/01a2b497-035f-7e76-a910-978ecace9ac7/2cb8a7ede3ffb941_527766526-037ade76-efbc-466e-9bb7-172ae4d22c0a.webp" alt="The Rectangular Pattern window with an object and an axis selected">
 <img src="https://cdn.hackclub.com/01a2b497-1517-7758-8a84-166b4792eca7/c4d4066edfb9c4d5_527774386-c13902ce-cb05-46e2-b15f-4f1a356d5f94.avif" alt="The pattern with a distance of 5 mm and only a few marks">
 
-now we can see a preview
-
-we just need to increase the quantity, 
+Set the quantity to **29**, including the original, and leave the second direction at 1. The last mark should be 145 mm from the left edge. If the copies run off the left end, flip the direction before clicking OK.
 <img src="https://cdn.hackclub.com/01a2b497-1dd6-7fc1-80cf-981fbe23446b/329f1b37e9fc9906_527775052-d26f7833-6e5c-4cb4-b8ef-adc377aaa356.avif" alt="The ruler with marks along its whole edge">
 
-boop
-now we have the markings :yay:
-<img src="https://cdn.hackclub.com/01a2b497-1dd6-7fc1-80cf-981fbe23446b/329f1b37e9fc9906_527775052-d26f7833-6e5c-4cb4-b8ef-adc377aaa356.avif" alt="The ruler with marks along its whole edge">
-
----
-we can repeat that process for centimetre markings 
-
-if you did simple rectangle marking like I did
-you could just extrude every other one deeper
+For the centimetre marks, select the short vertical end face inside every second groove, starting at 10 mm. Use **Press Pull** to move those faces 3 mm farther into the ruler so each long groove is 8 mm long.
 <img src="https://cdn.hackclub.com/01a2b497-241e-76cd-9622-34e68f0aeed0/097b07f9704542ce_527776700-15e55195-83c3-4bdb-951a-1708519fbdb6.avif" alt="Every second mark selected in the Extrude window">
 <img src="https://cdn.hackclub.com/01a2b497-2d5d-74b7-ad7d-edf132ecc107/3fe58958d0c70db3_527776953-fe09b1be-66d9-408e-815b-cbfd75a0fa7f.avif" alt="Every second mark made longer">
 
-the other way would be repeating the process for the first markings, but you make them bigger / a different shape, and set the spacing to 10mm
+If you prefer, sketch an extension to the mark at 10 mm, cut it to the same depth, and pattern that cut with a spacing of 10 mm and a quantity of 14.
 
 ## 4). adding the numbers (optional)
 
@@ -246,17 +164,11 @@ a bit of clicking later you should have something like this
 ---
 <img src="https://cdn.hackclub.com/01a2b497-a2cc-7440-b857-673b023b5a31/b303602093cce918_527783022-805cd3b0-71ed-42bc-9576-3bddbbc1f3ae.avif" alt="The finished ruler with its marks">
 
-hopefully you are at a point that looks something like this!
+Finish the sketch. Select the text and extrude it 0.5 mm into the ruler with **Cut**, just as you did for the first groove. Hide the sketch and check the numbers are still visible.
 
 ---
 
-## finish adding the rest of ruler
-
-Now you should have a ruler!
-however, you’re not quite done yet
-for the next part you’re on your own
-
-the last part of this is customising your ruler
+## 5. Customise your ruler
 
 **here are some ideas:**
 - perhaps make it a cool shape, in the first step we made our ruler a rectangle, why not make one of the sides wavy
@@ -287,3 +199,9 @@ example of some things you could do to the edge of the ruler
 a cool wavy pattern in the ruler
 i just clicked around with "split point spline" in the sketch to make it, looking forward to the cool things you guys come up with!
 <img src="https://cdn.hackclub.com/01a2b497-c144-7f21-bb6f-c3ca3f378a78/3272f934c83b4ca0_527880973-cb6e2c0d-ccba-42cf-b1f9-e4e7ac208e2d.avif" alt="A ruler with a wavy line under the numbers">
+
+## 6. Export and print
+
+Right-click the ruler body in Fusion’s browser and select [Save As Mesh](https://help.autodesk.com/view/fusion360/ENU/?contextId=MESH-SAVE-AS-MESH). Choose STL and millimetres. Import the file into your printer’s slicer, select the profile for your printer and material, and lay the ruler flat with the marks facing up.
+
+Check the model is 150 mm long. Slice and look at the top layers in the preview. If the marks vanish, widen them in Fusion, keeping their centres fixed, then export and slice again. Print using your printer’s instructions. Compare the 10 cm mark with a known ruler to see how closely your print matches the model.

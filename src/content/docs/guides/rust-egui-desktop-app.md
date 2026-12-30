@@ -11,7 +11,7 @@ languages: ["Rust"]
 difficulty: intermediate
 time: "3 hours"
 finish: false
-imported: true
+changed: improved
 ---
 
 Make a desktop app with egui, then ship it on GitHub Releases using a workflow.
@@ -70,10 +70,10 @@ cargo add eframe
 
 ```toml
 [dependencies]
-eframe = "0.33.3"
+eframe = "0.38.1"
 ```
 
-Your version number might be slightly different, and that's fine.
+Your version number might be slightly different. This guide was written for 0.38. If you have a much newer one and something doesn't compile, run `cargo add eframe@0.38` to get the version used here.
 
 ### 2. The bare minimum eframe app
 
@@ -91,8 +91,8 @@ impl TodoApp {
 }
 
 impl eframe::App for TodoApp {
-    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        egui::CentralPanel::default().show(ctx, |ui| {
+    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        egui::CentralPanel::default().show(ui, |ui| {
             ui.heading("My To-Do List");
         });
     }
@@ -128,19 +128,19 @@ Every eframe app needs a struct that holds your app's state. Right now ours is e
 
 ```rust
 impl eframe::App for TodoApp {
-    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        egui::CentralPanel::default().show(ctx, |ui| {
+    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        egui::CentralPanel::default().show(ui, |ui| {
             ui.heading("My To-Do List");
         });
     }
 }
 ```
 
-The `eframe::App` trait has one required method: `update`. This is where all your UI code goes. Remember the immediate mode model? This function is called **every frame**. Each time it runs, you draw your entire UI from scratch.
+The `eframe::App` trait has one required method: `ui`. This is where all your UI code goes. Remember the immediate mode model? This function is called **every frame**. Each time it runs, you draw your entire UI from scratch.
 
 A *trait* in Rust is a bit like an interface in other languages. By implementing `eframe::App` for our struct, we're telling eframe "here's how to draw my app". If you want to learn a bit more about traits, check out the [Rust book](https://doc.rust-lang.org/book/ch10-02-traits.html) or this snazzy [explainer](https://rust.resolution.hackclub.com/reference/lazy-generics-and-raii) (which I would highly recommend reading! It'll make your life a lot easier)
 
-Inside `update`, we use `egui::CentralPanel` to create a panel that fills the whole window. The `.show()` method takes a closure (an inline function) that receives a `ui` handle. You use this `ui` handle to add widgets.
+Inside `ui`, we use `egui::CentralPanel` to create a panel that fills the whole window. The `.show()` method takes a closure (an inline function) that receives a `ui` handle. You use this `ui` handle to add widgets. Older tutorials call this method `update` and give it a `ctx` instead of a `ui`, because it got a new name in newer versions of eframe.
 
 *"What's a closure?"* It's the `|ui| { ... }` bit. Think of it as an anonymous function. The `|ui|` part is the parameter list (like `(ui)` in a regular function), and the `{ ... }` is the body. Closures are used heavily in egui because each container widget (panels, layouts, scroll areas) needs to know what to draw inside it.
 
@@ -201,12 +201,12 @@ We've added two structs:
 
 ### 4. Building the UI
 
-Now for the fun part. Let's update the `update` method to draw our actual to-do list interface. Replace the entire `impl eframe::App for TodoApp` block:
+Now for the fun part. Let's change the `ui` method to draw our actual to-do list interface. Replace the entire `impl eframe::App for TodoApp` block:
 
 ```rust
 impl eframe::App for TodoApp {
-    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        egui::CentralPanel::default().show(ctx, |ui| {
+    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        egui::CentralPanel::default().show(ui, |ui| {
             // Let's add a heading for our app!
             ui.heading("My To-Do List");
 
@@ -426,8 +426,8 @@ impl TodoApp {
 }
 
 impl eframe::App for TodoApp {
-    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        egui::CentralPanel::default().show(ctx, |ui| {
+    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        egui::CentralPanel::default().show(ui, |ui| {
             ui.heading("My To-Do List");
 
             ui.add_space(10.0);
@@ -507,33 +507,110 @@ fn main() -> eframe::Result {
 
 Let's recap what was covered:
 
-- **Immediate mode UI**: your `update` function runs every frame and draws the entire UI from scratch. No retained widget tree, no callbacks.
-- **The eframe app structure**: a struct for state, `impl eframe::App` with an `update` method, and `eframe::run_native` to launch it.
+- **Immediate mode UI**: your `ui` function runs every frame and draws the entire UI from scratch. No retained widget tree, no callbacks.
+- **The eframe app structure**: a struct for state, `impl eframe::App` with a `ui` method, and `eframe::run_native` to launch it.
 - **egui widgets**: `heading`, `label`, `button`, `text_edit_singleline`, `checkbox` and `RichText` for styled text.
 - **Layouts**: `ui.horizontal()` to lay out widgets in a row, `ui.add_space()` for spacing and `ui.separator()` for visual dividers.
 - **Mutable references in UI**: passing `&mut` to widgets like `text_edit_singleline` and `checkbox` so egui can read and write your state directly.
 - **The `.clicked()` pattern**: drawing a widget and checking for interaction in one expression.
 - **Iterator methods**: `.filter()`, `.count()`, `.any()` and `.retain()` for working with collections.
 
-### Publish on GitHub Releases
+## Publish on GitHub Releases
 
-To share your app:
+Now let other people download your app. GitHub can build it for Windows, macOS and Linux for you, each time you publish a new version. You describe that in a **workflow**, a file that tells GitHub what to run.
 
-- Push your code to a GitHub repository
-- Create a GitHub Actions workflow that builds your app and uploads the binary to a GitHub Release
-- Your workflow should ideally build for at least your own platform (macOS, Linux or Windows), but bonus points for cross-compilation
+### 1. Put your code on GitHub
 
-Useful links:
+Create an empty repository on GitHub, then push your project to it:
 
-- 📖 [GitHub Actions quickstart](https://docs.github.com/en/actions/writing-workflows/quickstart)
-- 📖 [`actions/upload-artifact`](https://github.com/actions/upload-artifact) for uploading build outputs
-- 📖 [`softprops/action-gh-release`](https://github.com/softprops/action-gh-release) for creating releases with attached binaries
-- 📖 [Rust CI with GitHub Actions](https://blog.logrocket.com/optimizing-ci-cd-pipelines-rust-projects/) for general Rust CI tips
-- 📖 [Some optimization tips for Rust CI](https://blog.logrocket.com/optimizing-ci-cd-pipelines-rust-projects/)
+```bash
+git add .
+git commit -m "My to-do app"
+git branch -M main
+git remote add origin https://github.com/YOUR_NAME/todo_app.git
+git push -u origin main
+```
 
-A basic workflow looks something like: on push to a tag (e.g. `v*`), run `cargo build --release`, then upload the resulting binary from `target/release/`.
+### 2. Add the workflow
 
-Workflows can be *annoying* to set up, but they're worth it in the long run. They automate your build process and make it easy to release new versions. But if you're having trouble figuring out how to set one up, ask for help in the Hack Club Slack.
+Make the folders `.github/workflows` in your project, and in there a file called `release.yml`:
+
+```yaml title=".github/workflows/release.yml"
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create the release
+        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
+
+  build:
+    needs: create
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            built: todo_app.exe
+            download: todo-app-windows.exe
+          - os: macos-latest
+            built: todo_app
+            download: todo-app-macos
+          - os: ubuntu-latest
+            built: todo_app
+            download: todo-app-linux
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the app
+        run: cargo build --release
+      - name: Add the app to the release
+        run: |
+          cp "target/release/${{ matrix.built }}" "${{ matrix.download }}"
+          gh release upload "$GITHUB_REF_NAME" "${{ matrix.download }}"
+```
+
+If your project isn't called `todo_app`, change the three `built` lines to your project's name.
+
+This is what it does:
+
+- **`on: push: tags`** starts the workflow when you push a tag that begins with `v`, like `v0.1.0`.
+- **`permissions`** lets the workflow write to your repository, because it has to create a release.
+- **`create`** makes an empty release first.
+- **`build`** then runs three times, once on each system, and adds the finished app to the release.
+
+### 3. Publish a version
+
+Push the workflow, then make a tag and push that too:
+
+```bash
+git add .github
+git commit -m "Build releases"
+git push
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+Open the **Actions** tab of your repository to watch it work. When all jobs have a green tick, your app is under **Releases** on the front page of your repository.
+
+- [ ] The release has three files, one for each system.
+- [ ] You can download the one for your system and start it. On macOS and Linux, run `chmod +x` on the file first.
+
+Windows and macOS will warn people that they don't know who made the app. That's normal for an app that isn't signed. If a job has a red cross, click it to see the message, fix the problem and publish `v0.1.1`.
 
 Another cool resource is [hello-egui](https://github.com/lucasmerlin/hello_egui), a list of crates for things like animations, icons, forms, routing, webviews and more!
 
@@ -541,7 +618,7 @@ Another cool resource is [hello-egui](https://github.com/lucasmerlin/hello_egui)
 
 If you finish early and want to stretch:
 
-- Add a menu bar with `egui::TopBottomPanel`
+- Add a menu bar with `egui::Panel::top`
 - Persist your app's state between sessions using `eframe::Storage` or by saving to a file with `serde_json`
 - Add keyboard shortcuts
 - Style your app with custom fonts or a different `egui::Visuals` theme (dark mode, custom colours, etc.)

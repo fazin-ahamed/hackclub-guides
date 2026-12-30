@@ -11,66 +11,70 @@ languages: []
 difficulty: beginner
 time: "1 hour"
 imported: true
+changed: rewritten
 ---
 
-Did you make a hardware project? Here's a small guide on how to prepare your project to be shipped!
+Did you make a hardware project? Let's put the pieces in one place so a friend (or future you!) can find the source, see what to buy and build it again.
 
 ## 1. Getting your project files
 
-This is probably the most important part of the guide. Make sure all of your project's files are in your Github repository! This usually includes:
-
-- firmware
-- PCB source files (.kicad_pro, .kicad_pcb, .kicad_sch)
-- and a full CAD assembly (.step, .f3d, .stl, .3mf, etc)
+Create a project folder on your computer. Gather the files for the parts you actually built.
 
 ### Firmware
 
-Does your project have custom firmware? Upload it to your Github repo! The firmware should do more than blinking an LED and utilize each of the hardware components.
+Include the source, dependencies and board configuration. Remove passwords, network details and private keys. If the code needs a configuration file, add an example with placeholders.
 
 ### PCB
 
-If you made a PCB, you'll need the PCB source files and the Gerber files. Projects with schematics but no PCBs (ex. hand-wired keyboards) need a PDF or screenshot of the schematic!
+Save the editable schematic and board, including any custom symbols or footprints. For a hand-wired project, include a wiring diagram or schematic PDF.
 
-For KiCad, upload the .kicad_pro, .kicad_pcb, and .kicad_sch files. To get the Gerber files, open your .kicad_pcb project in the PCB editor and go to File -> Plot. To get a schematic PDF, open your .kicad_sch file in the Schematic editor and go to File -> Print.
-
-On EasyEDA, go to File -> Export -> EasyEDA. To get the Gerber files, go to File -> Generate PCB Fabrication File (Gerber). To get a schematic PDF, go to File -> Export -> PDF.
+- **KiCad**. Keep the `.kicad_pro`, `.kicad_pcb` and `.kicad_sch` files together. In the PCB Editor, open **File > Plot**, choose Gerber and select the copper, mask, silkscreen and outline layers. Choose a clean output folder, click **Plot**, then **Generate Drill Files** and generate the drill files in that same folder. Check the layers and holes together in Gerber Viewer.
+- **EasyEDA Standard**. Save the editable source for both drawings. In the PCB editor choose **File > Generate PCB Fabrication File (Gerber)**. Check the downloaded ZIP for the Gerbers and `.DRL` drill files.
 
 ### CAD
 
-If your project has 3D-printed parts, you need a .step file for them. An STL on its own isn't enough. Your Github repository needs to have:
-
-- The native file from your CAD software (like an .f3d or an Onshape link)
-- A .step file for your 3D-printed parts, if your project has any
-- A slicer-ready file (like .stl or .3mf) for those parts
+Keep the native CAD file or a link to the shared design. A STEP export is useful for opening the model in another CAD tool. For printed parts, include an STL or 3MF for the slicer too.
 
 ## 2. Organizing the files
 
-Now that all your files are in your repository, it's time to organize them into different folders! Make 3 folders named "CAD", "Firmware", and "PCB", then drop each of your project files in their respective folder.
+Use a folder for each part of your build. For example, here's a layout for a project with all three.
+
+```text
+my-project/
+  README.md
+  BOM.csv
+  CAD/
+  Firmware/
+  PCB/
+    fabrication/
+```
+
+Keep the editable drawings in `PCB/` and the exported files in `PCB/fabrication/` so you can replace them when the board changes.
 
 ## 3. Make a BOM
 
-The Bill of Materials (BOM) is a list of all the items you used in your project. Every BOM should include the item name, quantity, cost, description, and a purchase link. Here's an example BOM.csv you can copy and paste!
+The Bill of Materials (BOM) is a list of all the items you used in your project. For each part, list the name, quantity, cost, description and a purchase link. Here's an example BOM.csv you can copy and paste!
 
 ```csv
 Item,Qty,Unit cost,Description,Link
-RP2040 Pico,1,$4.00,Microcontroller,https://example-shop.com/pico
-0.96 inch OLED,1,$3.50,"I2C display, 128x64",https://example-shop.com/oled
-Tactile switch,4,$0.20,Buttons,https://example-shop.com/switch
-M3 x 8 screw,6,$0.05,Case screws,https://example-shop.com/m3
+RP2040 Pico,1,$4.00,Microcontroller,REPLACE_WITH_PICO_URL
+0.96 inch OLED,1,$3.50,"I2C display, 128x64",REPLACE_WITH_DISPLAY_URL
+Tactile switch,4,$0.20,Buttons,REPLACE_WITH_SWITCH_URL
+M3 x 8 screw,6,$0.05,Case screws,REPLACE_WITH_SCREW_URL
 ```
 
-The BOM is for your self-reference- local currencies are A-OK as long as you've added costs and links to each item.
+These prices are examples. Replace them and the sample links with your own parts and note the currency.
 
 ## 4. Write a README
 
-Your hardware project needs a well-written README! It should have:
+Write a README that answers a builder's first questions. Include
 
 - your project's name and a short description
-- 2-3 screenshots/pictures of your project (this can be a render, or an IRL picture if you built it)
+- a photo or screenshot of your project (this can be a render, or an IRL picture if you built it)
 
 For projects with PCBs, include a PDF or screenshot of the schematic. For projects with custom firmware, include instructions on how to build and flash the firmware. For projects with CAD, include:
 
-- 2-3 screenshots/pictures of your CAD file
+- a view of your CAD assembly
 - print settings for your slicer-ready files (material, layer height, infill, etc)
 
 If your hardware project has hazardous materials, write about how you handled them in your README. Some basic examples include:
@@ -81,3 +85,13 @@ If your hardware project has hazardous materials, write about how you handled th
 - Battlebots
 
 If your project is unable to be built (design-only), leave a note in the README explaining why you couldn't build your project.
+
+
+## 5. Put it on GitHub
+
+1. Sign in to [GitHub](https://github.com/), click **+ > New repository**, name it and choose who can see it. Leave the README option off because you've already made one. Click **Create repository**.
+2. On the empty repository page, choose **uploading an existing file**. For later updates use **Add file > Upload files**.
+3. Drag the contents of `my-project` into the upload area, including the folders. Check that `README.md` is at the top level and no secrets or temporary files are included. For files over the browser's 25 MiB limit, use Git or link to a shared CAD export.
+4. Enter a short summary such as “Add board files and assembly instructions” and click **Commit changes**.
+
+Open the repository home page. Check that your README renders and its links open. Download the project with **Code > Download ZIP**, unzip it somewhere new and try opening the board or building the firmware from that copy. If it needs a file that only exists on your machine, now's the time to add it!

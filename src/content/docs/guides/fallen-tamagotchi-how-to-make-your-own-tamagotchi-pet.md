@@ -41,8 +41,8 @@ Let's get started!
 
 <small>
   <em>
-    This guide was originally written by{' '}
-    <a href="https://hackclub.enterprise.slack.com/team/U08R4Q9H8EB">@Tanuki</a> and modified by{' '}
+    This guide was originally written by
+    <a href="https://hackclub.enterprise.slack.com/team/U08R4Q9H8EB">@Tanuki</a> and modified by
     <a href="https://hackclub.enterprise.slack.com/team/U083PK90X4G">@sophia</a>.
   </em>
 </small>

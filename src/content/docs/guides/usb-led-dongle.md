@@ -8,10 +8,12 @@ source: "https://dongle.hackclub.com/guide"
 topics: ["PCB", "Hardware"]
 category: "Boards to build"
 languages: ["C++"]
+ysws: dongle
 difficulty: intermediate
 time: "5 hours"
 finish: false
 imported: true
+changed: improved
 ---
 
 For this guide we're going to make a **USB LED Dongle**: when plugged into a device, it will light up in different patterns!
@@ -44,21 +46,20 @@ A schematic describes which components are to be connected (like a wiring diagra
 
 Press "a" to open your symbol library, which contains the icons that represent electronic components to be used in the schematic.
 
-In the search bar, type "USB\_A" and select the first option. This is the symbol for a USB Type-A trace plug. We'll be using USB Type-A for this guide, as it is the simplest to work with, but Micro USB is also a good option!
-
-![The USB Type-A symbol in the empty schematic](https://cdn.hackclub.com/01a2b496-240e-73ea-bbdc-34797939d0d7/Pasted-20image-2020260825090024.png)
+The pictures show `USB_A`, a USB Type-A symbol with a shield pin. Our trace plug is just four copper contacts with no metal shield. To match its four pads, choose `Connector_Generic:Conn_01x04` and set its value to `USB_A`. Use the **pin numbers** below even if your symbol looks different.
 
 Press "p" to open the Power Symbol Library (pressing "a" opens the entire symbol library, which includes power symbols, but is slower). Search for `VBUS`.
 
-Press "w" or click on the node to start drawing wires connecting the VBUS pin on our USB Type-A symbol.
+Press "w" or click on the node to start drawing wires connecting pin 1 (VBUS) on our connector to that power symbol.
 
 Here we are defining that the VBUS pin is connected to the VBUS net. This net will power the rest of the board!
 
 ![The VBUS symbol connected to the USB plug](https://cdn.hackclub.com/01a2b496-302a-7940-b714-ada38c6113b3/Pasted-20image-2020260825090639.png)
 
-Next we are going to connect Pins 4&5 on the USB\_A symbol (Shield & GND), to a ground symbol. Press "p" and type "GND".
+Connect pin 4 to a ground symbol. Ignore the extra shield connection in the picture. Press "p" and type "GND".
 
-What is Ground?
+**What is Ground?**
+
 Ground is the **common** reference point of a circuit. We call it 0 V, and the voltage of other circuit nodes is normally described relative to it. Ground is one large net, connected to any component that requires a return path (i.e. electrical)
 
 GND is a net name, meaning anything connected to the GND symbol will be connected to the ground net.
@@ -69,7 +70,7 @@ Next, it's time to add our microcontroller (a.k.a. MCU)! We'll be using the **CH
 
 You can read its [datasheet](https://cdn-learn.adafruit.com/assets/assets/000/129/847/original/CH552DS1.PDF?1715004485) for more info, but everything you need for this project will be covered here.
 
-This MCU isn't native to KiCAD's libraries, so we'll be importing the symbol and footprint (we'll revisit the 3D model soon) ourselves.
+To follow the pictures, import the CH552G symbol I used.
 
 - [Symbol - CH552G.kicad\_sym](https://cdn.hackclub.com/01a03b74-3c10-7f39-8e8c-29b16d6152e9/ch552g.kicad_sym)
   - **Preferences -> Manage Symbol Libraries -> Global Libraries -> Click the +**
@@ -87,7 +88,7 @@ I've added a **decoupling capacitor**, connecting one end to the VBUS rail, and 
 
 Decoupling caps filter out high frequency noise and can supply stored power suddenly, preventing voltage drops. We are using a 100nF capacitor because small-value ceramic capacitors respond almost immediately to fast voltage spikes and filter out high-frequency noise. (Larger capacitors are better at handling slower, larger power draws, but react too slowly for this use case)
 
-Let's do the same for +3v3! The +3v3 pin outputs 3.3V from the microcontroller, we won't be using it here, but it still needs a decoupling capacitor to stay stable.
+Let's do the same for `+3V3`! Connect a second 100nF capacitor between the MCU's 3.3V pin and GND. We'll use the `+3V3` net again for the boot button.
 
 ![A second decoupling capacitor on the 3.3V pin](https://cdn.hackclub.com/01a2b496-5847-71e9-88f7-47b99a7df665/Pasted-20image-2020260825143325.png)
 
@@ -95,20 +96,20 @@ Next we are going to connect our USB data lines to our MCU, this will be how our
 
 Press "L" to create a net label, and create one each for D+ and D-. (electrically, using wires is no different, I'm just using net labels to keep organized)
 
-It's crucial that D+ and D- are connected to P3.6 and P3.7 respectively, as those are the pins on our microcontroller that interact with USB data.
+Put the `D+` label on both USB pin 3 and P3.6, and `D-` on both USB pin 2 and P3.7. These are the pins that talk to the computer.
 
 ![The D+ and D- pins of the microcontroller connected to the USB plug](https://cdn.hackclub.com/01a2b496-60d8-7fd2-af85-21787975a719/Pasted-20image-2020260825143552.png)
 
 Next we are adding a button to the D+ to enter the bootloader (i.e programming mode). Otherwise, our board doesn't know whether to communicate with the laptop for flashing new code versus running code.
 
-When the button is pushed down, D+ is pulled up through a 10k resistor to enter the bootloader (as specified in the datasheet).
+Wire a normally open pushbutton and a 10kΩ resistor in series between D+ and the 3V3 net shown below. Holding it down as you plug in the board pulls D+ high.
 
 ![A button and a 10k resistor on the D+ line](https://cdn.hackclub.com/01a2b496-6881-7285-8f32-7b3fc69ef0de/Pasted-20image-2020260825143812.png)
 
 Now it's time to add the LEDs!  
-I've used net labels again, and used each of my extra pins to drive an LED.
+I've used net labels again. My nine LEDs use P1.1, P1.4–P1.7 and P3.0–P3.3. Leave P3.4 and RST unused as shown.
 
-For each LED I've placed a 330Ω resistor in series to limit the current going into the LED (to protect it!). This will be fairly bright and is approaching the MCU's pins limits.
+For each LED I've placed a 330Ω resistor in series to limit the current going into the LED (to protect it!). Connect the pin to the resistor, the resistor to the LED's anode, and its cathode to GND.
 
 > Here's where you could get especially creative, you can use these pins for so much more than just LEDs! I'm sticking with LEDs for simplicity and fun :)
 
@@ -120,7 +121,7 @@ Footprints define the "land pattern" of an electronic component, meaning all its
 
 Click on the `Assign Footprints` button on the top bar, and a window will pop up.
 
-For each item, search then select the correct footprint.
+Import the USB footprint using the steps below the table first, then search for each part and select its footprint. If the connector is filtered out, clear the footprint filters.
 
 | **Part** | **Footprint** |
 | --- | --- |
@@ -129,8 +130,17 @@ For each item, search then select the correct footprint.
 | Resistor | Resistor\_SMD:R\_0603\_1608Metric |
 | LED | LED\_SMD:LED\_0805\_2012Metric |
 | Button | SW\_SPST\_TS-1088-xR020 |
-| USB Type-A Trace | [USB Type-A Trace](https://cdn.hackclub.com/01a03a68-baaa-7f39-a5ba-93c74dc27232/usb-a-trace.pretty.zip) - Unzip the folder - **Preferences -> Manage Footprint Libraries -> Global Libraries -> Click the +** - Enter `CH552G` as the Nickname - Click the empty Library Path section then press the folder icon that just appeared, and find the downloaded `CH552G.pretty` - CH552G:CH552G is your footprint! |
-| These packages (sizes) are specific to my project, feel free to adapt them to yours! Though, since our capacitors are for decoupling, I would not make them any larger. |  |
+| USB Type-A Trace | `usb-a-trace:USB-A` (imported below) |
+
+These packages (sizes) are specific to my project, feel free to adapt them to yours! Though, since our capacitors are for decoupling, I would not make them any larger.
+
+The USB plug is just copper on your board, and its footprint needs to be imported:
+
+1. Download the [USB Type-A Trace footprint](https://cdn.hackclub.com/01a03a68-baaa-7f39-a5ba-93c74dc27232/usb-a-trace.pretty.zip).
+2. Make a folder called `usb-a-trace.pretty` and unzip the file into it. You should end up with `USB-A.kicad_mod` inside that folder.
+3. Go to **Preferences -> Manage Footprint Libraries -> Global Libraries -> Click the +**.
+4. Enter `usb-a-trace` as the Nickname.
+5. Click the empty Library Path section, press the folder icon that just appeared, and choose your `usb-a-trace.pretty` folder.
 
 ## Laying out the PCB
 
@@ -143,20 +153,20 @@ Here is where we turn the circuit we've defined in our schematic into a physical
 
 ### Increasing the board thickness
 
-The default board thickness is 1.6mm, at this height, it will be too loose when plugged in! We need to increase the overall board thickness to fix this --in total your board needs to be 2.0mm thick.
+The default board thickness is 1.6mm, at this height, it will be too loose when plugged in! We need to increase the overall thickness to fix this: in total, the part that goes into the port needs to be 2.0mm thick.
 
 There are two ways to go about this:
 
 1. Model a case --> 3D print it
 2. Increase the PCB's thickness
 
-The latter *greatly* increases production costs and I would *strongly* advise against it unless your project complexity and polish and justify it.
+The latter *greatly* increases production costs and I would *strongly* advise against it unless your project's complexity and polish can justify it.
 
 **Option 1: Model a case --> 3D print it**  
 In total your board thickness must add up to 2.0mm. Here are two ways I recommend:
 
 1. Total PCB thickness of 1.0mm + 3D print a 1.0mm board
-   - Learn to change the thickness here, just replace the Dielectric 1 value with 0.91mm
+   - To change the thickness, follow the steps under Option 2 below, but adjust the dielectric until the total reads 1.0mm
 2. Total PCB thickness of 1.6mm + 3D print a 0.4mm board
 
 Learn how to do this in **Adding a Case** (scroll down!)
@@ -166,12 +176,11 @@ Learn how to do this in **Adding a Case** (scroll down!)
 
 We are going to update our board thickness to 2.0mm, this ensures that the board will fit snugly in the USB-A port.
 
-**File -> Board Stackup -> Physical Stack up -> Update Dielectric1 to 1.91mm**  
-This will make the overall board thickness add up to 2.0mm
+Open **File -> Board Setup -> Board Stackup -> Physical Stackup**. Adjust the dielectric until the displayed total is 2.0mm. The exact value depends on your stackup.
 
 ![The Physical Stackup page with a total board thickness of 2 mm](https://cdn.hackclub.com/01a2b496-8914-7880-b3b6-4cf37402e8ae/Pasted-20image-2020260825202140.png)
 
-Now, back to our layout! It's currently looking empty so let's click "F8" to bring the footprints into the editor.
+Now, back to our layout! It's currently looking empty, so press "F8" (Update PCB from Schematic), then click **Update PCB** to bring the footprints into the editor.
 
 ![All the footprints in one pile after the import](https://cdn.hackclub.com/01a2b496-9281-72bc-94f3-b53c7cda44d6/Pasted-20image-2020260825181843.png)
 
@@ -205,11 +214,11 @@ Press "X" to begin routing (drawing connections). Click on a pad to start and dr
 
 #### Power
 
-For the VBUS net we need to increase the trace width to accommodate the higher current it carries compared to our signal traces (like D+/D- or the LED pins). You can edit the trace width by pressing "e" while drawing a trace. Change the trace width from the default (0.2mm) to 0.5mm.
+For the VBUS net we need to increase the trace width to accommodate the higher current it carries compared to our signal traces (like D+/D- or the LED pins). You can set the trace width by pressing "q" while drawing a trace. Change the trace width from the default (0.2mm) to 0.5mm.
 
 This isn't critical for such a short connection, but it is a good habit!
 
-Rather than routing GND as a bunch of individual traces, you draw a zone using the zone tool on the right bar. Select the layers you want the pour to fill: F.Cu (top) and/or B.Cu (bottom).
+Rather than routing GND as a bunch of individual traces, you draw a zone using the zone tool on the right bar. Select the layers you want the pour to fill: F.Cu (top) and/or B.Cu (bottom), and pick `GND` as the zone's net. Draw the zone around your whole board, then press "b" to fill it.
 
 ![The board with copper zones on both layers](https://cdn.hackclub.com/01a2b496-a9c2-715b-87b2-275189d02fb4/Pasted-20image-2020260825200522.png)
 
@@ -217,7 +226,7 @@ Rather than routing GND as a bunch of individual traces, you draw a zone using t
 
 You may have noticed that I have two ratsnests left! Those are special, as they carry data to and from the device (often a laptop) it's connected to. Data is sent on both traces, and must arrive at the receiving end at the same time to avoid a mismatch; therefore, the length of the traces must be the same.
 
-Select a D+/D- pad, and then press "6", this will force traces to be the same length, and it'll route both traces at once.  
+Select a D+/D- pad, and then press "6" (Route Differential Pair). It routes both traces at once, side by side, which keeps their lengths close.
 ![The board with all its traces and zones](https://cdn.hackclub.com/01a2b496-b370-7583-9464-95ca5a96cb53/Pasted-20image-2020260825201719.png)
 
 ### Final Checks!
@@ -265,7 +274,7 @@ This model is the bare minimum! It's just enough so that the board fits snugly, 
 
 ![A flat base in the shape of the board](https://cdn.hackclub.com/01a2b496-e58c-7e51-ac0e-f724b9df5915/Pasted-20image-2020260826173307.png)
 
-**File --> Export --> Choose `STEP Files (*.step)` --> Export**, repeat this for `.f3d` and add these to your repository!
+**File --> Export --> Choose `STEP Files (*.step)` --> Export**, repeat this for `.f3d` and save both files with your project.
 
 You can make something much cooler than the above, here's what I ended up with:  
 ![A case with raised walls around the board](https://cdn.hackclub.com/01a2b496-ef13-7a9d-9e92-9529e338fdce/Pasted-20image-2020260826172506.png)
@@ -302,6 +311,38 @@ This is what it looks like with the PCB inside -- and **now we're done with the 
 
 ![The board inside its 3D-printed case](https://cdn.hackclub.com/01a2b496-1a36-7694-be1f-95cc0be5bbb7/Pasted-20image-2020260826173235.png)
 
+## Ordering and Soldering
+
+Time to turn your design into a real board.
+
+### Export the manufacturing files
+
+A board factory needs Gerber files (the shapes on each layer) and drill files (where the holes go). In KiCad's PCB Editor:
+
+1. Go back to **File -> Plot**, change the format from DXF to **Gerber** and choose an empty output folder.
+2. Check that `F.Cu`, `B.Cu`, `F.Silkscreen`, `B.Silkscreen`, `F.Mask`, `B.Mask` and `Edge.Cuts` are ticked, then click **Plot**.
+3. Click **Generate Drill Files**, then **Generate Drill File** to save the drill data in the same folder.
+4. Open the layers and drills in KiCad’s Gerber Viewer. Check that the outline is closed, the four contacts are exposed and the holes line up, then zip the folder.
+
+### Order the board and parts
+
+Upload the zip to a board factory such as [JLCPCB](https://jlcpcb.com/). Choose a two-layer bare board and match **PCB Thickness** to your KiCad stackup. Check the preview, especially the plug, and confirm the finish is suitable for exposed contacts with the manufacturer. Check the total cost before ordering.
+
+The board arrives empty, so also order the parts from an electronics supplier, with a few spares. For my design that's one CH552G, two 100nF capacitors, one 10k resistor, nine 330Ω resistors, nine LEDs and one button. Make sure each part's size matches the footprint you assigned.
+
+### Solder the parts
+
+You'll need a fine-tipped soldering iron, thin solder, flux and tweezers. If surface-mount soldering is new to you, watch a video on hand-soldering small parts first. There's nothing to solder on the USB plug: it's part of the board.
+
+1. **CH552G first.** Line up the dot that marks pin 1 with pin 1 on the footprint. Solder one corner pin, check the chip is straight, then solder the rest. If two pins get joined by solder, add flux and drag the iron away from the chip.
+2. **Capacitors and resistors.** Put solder on one pad, hold the part in place with tweezers while you melt it, then solder the other end.
+3. **LEDs.** These only work one way round. Pad 1 of KiCad's footprint is the cathode (negative side), so check your LED's datasheet to find which end that is.
+4. **The button.** Tack down one terminal, check the button sits flat and solder the other terminals. With the board unpowered, use a multimeter to check that the switch closes only while pressed.
+
+Before plugging it in, set a multimeter to continuity mode and check that `VBUS` and `GND` are not connected to each other. A short there could upset your computer's USB port.
+
+If you made a case, print it and attach it beneath the board, keeping adhesive off the contacts. Check the assembled thickness and orientation before inserting the plug. Never force it into the port.
+
 ## Programming Your Board
 
 We'll be using the [CH55xduino](https://github.com/DeqingSun/ch55xduino/tree/ch55xduino) as it is one of the simplest ways to program our MCU. It simplifies the complicated set up for our MCU and lets us flash the chip (upload the code) with one click.
@@ -334,28 +375,33 @@ Change the pin number in Blink example. For example, if you have an LED you want
 #define LED_BUILTIN 11 // pin P1.1
 // the setup function runs once when you press reset or power the board
 void setup() {
-// initialize digital pin LED_BUILTIN as an output.
-pinMode(LED_BUILTIN, OUTPUT);
+  // initialize digital pin LED_BUILTIN as an output.
+  pinMode(LED_BUILTIN, OUTPUT);
 }
 // the loop function runs over and over again forever
 void loop() {
-digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)
-delay(1000);   // wait for a second
-digitalWrite(LED_BUILTIN, LOW);  // turn the LED off by making the voltage LOW
-delay(1000); // wait for a second
+  digitalWrite(LED_BUILTIN, HIGH);
+  delay(1000);
+  digitalWrite(LED_BUILTIN, LOW);
+  delay(1000);
 }
-
 ```
 
-Once you receive your board:
+With your board soldered:
 
-- Compile it by hitting Verify
-- Hold the button down, then plug in the USB cable while still holding it. Release the button once it's plugged in. This puts the board in bootloader (a.k.a. programming) mode.
-- The CH552 uses the same USB connection for both running your program and uploading new code. Thus, if your code causes and odd bug, the chip and lose it's connection to your computer --> you'll crash the USB system. If this happens, fix the code and repeat the step above
+1. Compile the sketch by hitting **Verify**.
+2. Hold the button down, then plug the board into your computer while still holding it. Release the button once it's plugged in. This puts the board in bootloader (a.k.a. programming) mode.
+3. Press **Upload** straight away. The chip only waits in bootloader mode for a short time, so if the upload can't find it, unplug the board and repeat step 2.
+
+The LED on P1.1 should now blink for a second on and a second off. Try changing the delays to `250` and uploading again.
+
+After the first upload, pressing **Upload** is usually enough, because CH55xduino puts the chip into bootloader mode for you. The CH552 uses the same USB connection for both running your program and uploading new code, so if your code has a bad bug it can crash the USB system and your computer loses the chip. If this happens, fix the code and upload it with the button again.
+
+If your computer can't see the board at all, the [CH55xduino README](https://github.com/DeqingSun/ch55xduino/tree/ch55xduino) explains the Windows driver and the extra rule file Linux needs.
 
 If you're not sure how to continue programming your board, check out the following resources:
 
 - [CH55xduino](https://github.com/DeqingSun/ch55xduino/tree/ch55xduino)
-- CH55xduino examples - We used "Blink", but there are plenty more!
+- The CH55xduino examples under **File -> Examples**: we used "Blink", but there are plenty more!
 - [Arduino Programming Language Docs](https://docs.arduino.cc/language-reference/)
 - [Paul McWhorter's Arduino Lessons Playlist](https://www.youtube.com/watch?v=d8_xXNcGYgo&list=PLGs0VKk2DiYx6CMdOQR_hmJ2NbB4mZQn-)

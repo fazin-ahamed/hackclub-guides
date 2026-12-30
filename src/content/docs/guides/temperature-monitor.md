@@ -12,23 +12,18 @@ category: "Arduino and microcontrollers"
 languages: ["C++"]
 difficulty: beginner
 time: "45 minutes"
-imported: true
+changed: improved
 ---
 
-- Reference [www.arduino.cc](http://www.arduino.cc)
+This is a simple project that connects a DHT22 sensor to an Arduino Uno, so you can measure the temperature and humidity of your room and read them on your computer. The Humidity Range of the DHT22 is 0-100% and Temperature range is -40 - 125°C (the reason why I like DHT22 over DHT11).
 
-**ABOUT THIS PROJECT**
-
-This is very simple project which hooks the DHT22 Temperature and Humidity sensor to the Arduino Uno & lets you measure your room Temperature & Humidity
-
-Here, we are using the DHT22 Temperature and Humidity sensor with Arduino Uno R3 and getting it's data from the Arduino Serial Monitor. The Humidity Range of the DHT22 is 0-100% and Temperature range is -40 - 125°C (the reason why I like DHT22 over DHT11).
-
-**Hardware Required:**
+## What you'll need
 
 - 1x Arduino/Genuino Uno
 - 1x DHT22 Sensor
 - 1x Bread Board
 - 3x Jumper Wires
+- 1x 10k resistor, only if your sensor is bare. A bare sensor has four legs and no small circuit board under it
 
 ## DHT22 Pin Configuration
 
@@ -39,6 +34,7 @@ Here, we are using the DHT22 Temperature and Humidity sensor with Arduino Uno R3
 1. Pin `1` is `VCC`, connect it to `5V`.
 1. Pin `2` is for data, connect it to digital Pin `7`.
 1. And finally connect Pin `4` to `GND`
+1. If your sensor is bare, put the 10k resistor between `DATA` and `5V`. It keeps the signal steady. A sensor on a small board already has one
 
 ![A photo with an Arduino and the above PIN layout](https://cdn.hackclub.com/01a28ff2-0e22-71c6-a718-7448991da3fb/0arduino.jpg)
 
@@ -46,7 +42,7 @@ Here, we are using the DHT22 Temperature and Humidity sensor with Arduino Uno R3
 
 Before you upload the sketch, install the **DHT sensor library** by Adafruit in the Arduino IDE: open **Sketch > Include Library > Manage Libraries**, search for `DHT sensor library`, and click **Install**. This provides the `DHT.h` header the sketch includes.
 
-[Click here](https://halckemy.s3.amazonaws.com/uploads/document/file/143452/DHT-22.ino) to download the sketch in `.ino` format
+Then make a new sketch and paste this in:
 
 ```cpp
 /* How to use the DHT-22 sensor with Arduino uno
@@ -54,7 +50,7 @@ Before you upload the sketch, install the **DHT sensor library** by Adafruit in 
 */
 
 //Libraries
-#include <DHT.h>;
+#include <DHT.h>
 
 //Constants
 #define DHTPIN 7     // the pin its connected to
@@ -63,7 +59,6 @@ DHT dht(DHTPIN, DHTTYPE); //// Initialize DHT sensor for normal 16mhz Arduino
 
 
 //Variables
-int chk;
 float hum;  //Stores humidity value
 float temp; //Stores temperature value
 
@@ -75,7 +70,6 @@ void setup()
 
 void loop()
 {
-    delay(2000);
     //Read data and store it to variables hum and temp
     hum = dht.readHumidity();
     temp= dht.readTemperature();
@@ -85,16 +79,24 @@ void loop()
     Serial.print(" %, Temp: ");
     Serial.print(temp);
     Serial.println(" Celsius");
-    delay(10000); //Delay 2 sec.
+    delay(10000); //Wait 10 seconds
 }
 ```
 
+This is what the main lines do:
+
+- **`DHT dht(DHTPIN, DHTTYPE);`** tells the library which pin the sensor is on and which kind it is.
+- **`Serial.begin(9600);`** opens the connection to your computer. The Serial Monitor has to use the same number, 9600.
+- **`dht.begin();`** gets the sensor ready.
+- **`dht.readHumidity()`** and **`dht.readTemperature()`** ask the sensor for a value. The temperature is in Celsius, and `dht.readTemperature(true)` gives you Fahrenheit.
+- **`delay(10000);`** waits 10,000 milliseconds, so 10 seconds, before it measures again. Don't go below 2 seconds, because the DHT22 can't measure faster.
+
 ## Now upload the code to the Arduino
 
-Open the Serial Monitor to see the output
+Open the Serial Monitor to see the output. If it says `nan`, the Arduino can't read the sensor, so check the wires and the resistor.
 
 ![Serial Monitor is in the tools menu](https://cdn.hackclub.com/01a28ff2-1093-759e-b033-bf34a4b1af31/2serial_monitor.png)
 
 ## Here's how my output screen looks like :)
 
-![Serial monitor with output of temperature and ](https://cdn.hackclub.com/01a28ff2-12dc-7de8-bf7c-0d6de25c194a/1dht-22_output.jpg)
+![Serial Monitor with lines that show the humidity and the temperature](https://cdn.hackclub.com/01a28ff2-12dc-7de8-bf7c-0d6de25c194a/1dht-22_output.jpg)

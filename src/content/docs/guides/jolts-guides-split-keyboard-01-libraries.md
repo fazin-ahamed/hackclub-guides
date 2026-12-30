@@ -46,3 +46,4 @@ accessible if we use the official footprints.
   [panelization.pretty](https://github.com/madworm/Panelization.pretty)
   for mousebites.
 
+Next: [Schematic and matrix](/guides/jolts-guides-split-keyboard-02-schematic/)

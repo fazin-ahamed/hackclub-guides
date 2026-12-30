@@ -21,9 +21,11 @@ This is a guide to build a feature extractor - something that can get a video st
 
 ## 🍴 Setting up the frontend
 
+You'll need a webcam. Open the page over HTTPS or on `localhost`, and allow camera access when prompted. If you’re using an online editor, open the preview in its own tab. Use the p5.js and ml5.js versions below because this workshop uses the older `featureExtractor` API.
+
 I don't want to waste too much of your time with the frontend I used for this app - I think it'd be much better if I skipped right to the JavaScript, and logic.
 
-You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/guides/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer. Copy these two into them. It's essentially just a few `div`s for holding the video and some other text, along with some buttons to control our app!
+You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/docs/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer. Copy these two into them. It's essentially just a few `div`s for holding the video and some other text, along with some buttons to control our app!
 
 ```html title="index.html"
 <!DOCTYPE html>
@@ -141,8 +143,8 @@ Here's all the code we write for the `setupButtons()` function 👇
 ```javascript
 // A function to create the buttons
 function setupButtons() {
-  buttonA = select('#red')
-  buttonB = select('#blue')
+  const buttonA = select('#red')
+  const buttonB = select('#blue')
   buttonA.mousePressed(function () {
     redCount++
     classifier.addImage('red')
@@ -154,12 +156,12 @@ function setupButtons() {
     select('#blueCount').html(blueCount)
   })
 
-  train = select('#train')
+  const train = select('#train')
   train.mousePressed(function () {
     classifier.train(function (lossValue) {
       // This is where we're actually training our model
 
-      if (lossValue) {
+      if (lossValue !== null) {
         loss = lossValue
         select('#info').html('Loss: ' + loss)
       } else {
@@ -171,7 +173,7 @@ function setupButtons() {
   })
 
   // Predict Button
-  buttonPredict = select('#predict')
+  const buttonPredict = select('#predict')
   buttonPredict.mousePressed(classify)
 }
 ```
@@ -185,8 +187,8 @@ DON'T PANIC.
 Let's start off with this block:
 
 ```javascript
-buttonA = select('#red')
-buttonB = select('#blue')
+const buttonA = select('#red')
+const buttonB = select('#blue')
 
 buttonA.mousePressed(function () {
   redCount++
@@ -214,12 +216,12 @@ With `.mousePressed()` we're defining what happens when any of these buttons are
 Next up, we have this whole block - where we train the classifier itself:
 
 ```javascript
-train = select('#train')
+const train = select('#train')
 train.mousePressed(function () {
   classifier.train(function (lossValue) {
     // This is where we're actually training our model
 
-    if (lossValue) {
+    if (lossValue !== null) {
       loss = lossValue
       select('#info').html('Loss: ' + loss)
     } else {
@@ -235,12 +237,12 @@ When the `Train 🚋` button on our app is pressed, we call `classifier.train()`
 
 ![The loss value changing while the model trains](https://cdn.hackclub.com/01a29d47-f6cd-7ef4-99cd-e1ebc86647ed/4training.gif)
 
-When the _Loss_ value is `0`, then we hid the `Train 🚋` button, and show the previously hidden `Predict 🔮` button!
+When training finishes, ml5 calls our function with `null`. That's when we hide the `Train 🚋` button and show `Predict 🔮`. A loss of `0` is still a number!
 
 The last 2 lines of the `setupButtons()` function are about the predict button:
 
 ```javascript
-buttonPredict = select('#predict')
+const buttonPredict = select('#predict')
 buttonPredict.mousePressed(classify)
 ```
 
@@ -250,7 +252,7 @@ Keep going, we're almost done 💯
 
 ## 🔮 Predictions, and showing results
 
-Our `classifier()` function is pretty straightforward - this is all we do:
+Our `classify()` function is pretty straightforward - this is all we do:
 
 ```javascript
 function classify() {
@@ -266,6 +268,7 @@ As long as the classifier doesn't send us an error, we change the entire page's 
 function gotResults(err, result) {
   if (err) {
     console.log(err)
+    return
   }
   select('body').style('background', result[0].label) // set background to most likely color
   classify()
@@ -299,6 +302,6 @@ ml5.js can do crazy things! You can integrate image classification into your own
 
 ![mepaint](https://cdn.hackclub.com/01a29d48-0098-7635-9151-fc4600b8283e/2painted-sam.png)
 
-You should take a look at the many [examples on the ml5.js website](https://ml5js.org/docs/quick-start) - or take a look at [Dan Shiffman's videos on ml5.js](https://www.youtube.com/playlist?list=PLRqwX-V7Uu6YPSwT06y_AEYTqIwbeam3y), he covers loads of things you can do with it - and explains everything with a ton of energy. I highly recommend watching his videos on the [Coding Train](https://www.youtube.com/user/shiffman) YouTube!
+You should take a look at the many [feature extractor examples for this version of ml5.js](https://github.com/ml5js/ml5-library/tree/0.12.2/examples/p5js/FeatureExtractor) - or take a look at [Dan Shiffman's videos on ml5.js](https://www.youtube.com/playlist?list=PLRqwX-V7Uu6YPSwT06y_AEYTqIwbeam3y), he covers loads of things you can do with it - and explains everything with a ton of energy. I highly recommend watching his videos on the [Coding Train](https://www.youtube.com/user/shiffman) YouTube!
 
 If you have any questions or need any help with a project you're building, feel free to ping @jajoosam on the hackclub slack :)

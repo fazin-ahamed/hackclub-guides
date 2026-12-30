@@ -6,7 +6,7 @@ authors:
   - { name: "InternetRamen" }
 source: "https://jams.hackclub.com/jam/building-social-media-apps"
 topics: [Web]
-languages: ["HTML & JS", "JavaScript", "HTML"]
+languages: ["JavaScript", "HTML"]
 difficulty: intermediate
 time: "2 hours"
 thumbnail: "https://cdn.hackclub.com/01a28fe8-5564-741f-8b6f-21eb51df2b93/0000slide_16_9_-_3__1__50.webp"
@@ -15,6 +15,7 @@ last_checked: "2026-12-19"
 slides: "https://www.figma.com/proto/erQf158AHyOtwmEqWUyI1p/Building-your-own-social-media-app?node-id=2-4&scaling=contain&page-id=2%3A2"
 slides_source: "https://www.figma.com/file/erQf158AHyOtwmEqWUyI1p/Building-your-own-social-media-app?node-id=2%3A2"
 slides_pdf: "https://cdn.hackclub.com/01a2b69c-9acb-7ae0-a49b-f57ee737a766/building_your_own_social_media_app.pdf"
+changed: improved
 ---
 
 At the end of this workshop, we'll create a social media app that handles users and posts.
@@ -51,7 +52,7 @@ The foundation of any social media app is creating and loading some sort of post
 
 ## Setting up
 
-[Set up a web page](/guides/place-to-code/#a-web-page) on your own computer, then make a second page called `create.html` with the same starter in it. You can delete `style.css` and `script.js`.
+[Set up a web page](/docs/place-to-code/#a-web-page) on your own computer, then make a second page called `create.html` with the same starter in it. Remove the starter's stylesheet link and script tag from both files. Open the folder with a local web server, for example by running `python -m http.server 8000 --bind 127.0.0.1` in that folder, then visit `http://localhost:8000/`.
 
 ```
 index.html
@@ -75,7 +76,7 @@ Then, click and enable `Authentication` and `Firestore Database`.
 2. Click `Sign-in method` and enable `Google`
 3. Enable and save
 
-Once your app is online, add its address under **Settings > Authorized Domains**. Until you do, the sign-in pop-up closes instantly there. `localhost` is already on the list. If you use Live Server, open your page at `http://localhost:5500` rather than `http://127.0.0.1:5500`, which isn't.
+Under **Authentication → Settings → Authorized domains**, add `localhost` for this practice project if it's missing. [New projects don't include it by default](https://firebase.google.com/docs/auth/faq-and-troubleshooting). Use the same host and port for both pages. If you deploy later, authorize the deployed hostname too.
 
 **Firestore**
 
@@ -86,10 +87,10 @@ Sharks...do not have bones
 
 </details>
 
-1. Choose production mode. Avoid leaving the database in test mode, which can allow broad public access.
-2. Click `Next` and choose `nam5` as the location
+1. Create a Firestore database in Standard edition and choose the location that suits your project.
+2. Choose production mode so access starts out locked down.
 
-After the database is created, open **Firestore Database → Rules** and use rules that allow public reads and restrict creating, updating, and deleting posts to the signed-in author:
+After creating the database, open **Firestore Database → Rules**. In this new practice project, replace the rules with these and click **Publish**. Everyone can read the posts, including the author label and user ID, so use made-up examples and no private information. Only signed-in users can add posts. Updates and deletions stay disabled.
 
 ```js
 rules_version = '2';
@@ -98,13 +99,22 @@ service cloud.firestore {
     match /posts/{postId} {
       allow read: if true;
       allow create: if request.auth != null
-        && request.resource.data.authorUid == request.auth.uid;
-      allow update, delete: if request.auth != null
-        && resource.data.authorUid == request.auth.uid;
+        && request.resource.data.keys().hasOnly(['name', 'description', 'author', 'authorUid'])
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.description is string
+        && request.resource.data.description.size() > 0
+        && request.resource.data.description.size() <= 500
+        && request.resource.data.author is string
+        && request.resource.data.author.size() <= 100;
     }
   }
 }
 ```
+
+The [rules check the fields](https://firebase.google.com/docs/firestore/security/rules-fields) and tie `authorUid` to the signed-in account. The sample uses “Dog fan” as the author label. You can change it to a nickname. Keep the collection name `posts` in both pages and in the rules.
 
 ### Creating an app in Firebase
 
@@ -119,12 +129,11 @@ Here is what the code snippet looks like and what each line does:
 
 ```html
 <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js"; // imports the initializeApp function from the Firebase SDK
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js"; // imports the initializeApp function from the Firebase SDK
     const firebaseConfig = {
         apiKey: "YOUR_FIREBASE_API_KEY",
         authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
         projectId: "YOUR_PROJECT_ID",
-        storageBucket: "YOUR_PROJECT_ID.appspot.com",
         messagingSenderId: "YOUR_SENDER_ID",
         appId: "YOUR_APP_ID",
     }; // specific details unique to your web app. This lets Firebase know that you want to access your services and not someone else's
@@ -132,7 +141,7 @@ Here is what the code snippet looks like and what each line does:
 </script>
 ```
 
-> Use your own code snippet! This code snippet won't work for you.
+> Copy your own `firebaseConfig` object from Firebase into both pages. Keep the same SDK version throughout. Each page should have one module script and call `initializeApp` just once.
 
 ## Logging in
 
@@ -148,7 +157,7 @@ First, create a button with `Sign in with Google`. We'll use the id `login` to a
 
 Firebase gives us a really useful `signInWithPopup` and `GoogleAuthProvider` to handle user authentication.
 
-First, add your **Firebase code snippet** from before to the script tag.
+In your existing module script, add just the contents between the Firebase snippet’s script tags. Put the rest of this page’s JavaScript in that same script.
 
 Then, import these Firebase functions. This lets us use pre-written functions in our code. Specifically, we want to use `getAuth` to load the authentication, `signInWithPopup` to prompt the user with a popup to log in, and `GoogleAuthProvider` to tell Firebase that we want to use Google.
 
@@ -157,7 +166,7 @@ import {
     getAuth,
     signInWithPopup,
     GoogleAuthProvider,
-} from "https://www.gstatic.com/firebasejs/10.0.0/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 ```
 
 Initialize `getAuth` and the `GoogleAuthProvider`.
@@ -176,7 +185,7 @@ Now, we can add an event listener to the `login` button. Try making it so that w
 ```js
 document.getElementById("login").addEventListener("click", () => {
     signInWithPopup(auth, provider).then(() => {
-        window.location.replace("/"); // redirect to home page after logged in
+        window.location.href = "./create.html";
     });
 });
 ```
@@ -191,17 +200,16 @@ document.getElementById("login").addEventListener("click", () => {
 ```html
 <button id="login">Sign in with Google</button>
 <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import {
         getAuth,
         signInWithPopup,
         GoogleAuthProvider,
-    } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-auth.js";
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
     const firebaseConfig = {
         apiKey: "YOUR_FIREBASE_API_KEY",
         authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
         projectId: "YOUR_PROJECT_ID",
-        storageBucket: "YOUR_PROJECT_ID.appspot.com",
         messagingSenderId: "YOUR_SENDER_ID",
         appId: "YOUR_APP_ID",
     };
@@ -212,7 +220,7 @@ document.getElementById("login").addEventListener("click", () => {
     const login = document.getElementById("login");
     login.addEventListener("click", () => {
         signInWithPopup(auth, provider).then(() =>
-            window.location.replace("/")
+            window.location.href = "./create.html"
         );
     });
 </script>
@@ -222,7 +230,7 @@ document.getElementById("login").addEventListener("click", () => {
 </details>
 
 ![Login button](https://cdn.hackclub.com/01a28fe8-46b2-7ead-a212-77717c2cd3db/7image-5.png)
-Test it out! You should receive a prompt to login. <small>[Need help?](https://firebase.google.com/docs/auth/web/google-signin)</small>
+Test it out! After the sign-in popup you should land on the still-empty `create.html` page. <small>[Need help?](https://firebase.google.com/docs/auth/web/google-signin)</small>
 
 ## Creating a post
 
@@ -235,112 +243,30 @@ Whales can get SUNBURNS
 
 </details>
 
-Head over to `create.html`. This is where we'll let users create posts. I'll have to leave these fields up to you, but I'll give you a starting point. Please add fields that are relevant to your idea!
-
-**From now on, your code will depend on the idea you came up with.** For me, I'm going with your average dog personality-sharing app.
+Head over to `create.html`. I'm going with your average dog personality-sharing app. Use `name` for the dog and `description` for its personality. Start with those exact field names so our rules and the feed agree.
 
 First, create a form for users to enter their information.
 
 ```html
 <form id="form">
-    <input id="name" type="text" placeholder="Name" />
-    <input id="description" type="text" placeholder="Description" />
+    <input id="name" type="text" placeholder="Name" maxlength="80" required />
+    <input id="description" type="text" placeholder="Description" maxlength="500" required />
     <button type="submit">Submit</button>
 </form>
 ```
 
-> The fields `name` and `description` can be anything you want. Add fields that make sense for your app! For example, a recipe app may have an estimated time to make, and a club directory app may have meeting times.
-
 This is just a basic form with 2 inputs and a submit button. Adding IDs to each input allows us to access the values on submit. Adding an ID to the form allows us to add an event listener to it.
 
-To add these fields to the database, we have to import some new packages! First, add the **Firebase code snippet** from before to the `<script>`. Then, import both the **authentication functions from before** and the `getFirestore`, `addDoc`, and `collection` functions from **Firestore** as follows.
+Put the form before the module script. In the script, initialize Firebase with the same config as on the home page. `getAuth()` restores the sign-in for this site and `getFirestore()` connects to the database.
 
-```js
-import {
-    getAuth,
-    signInWithPopup,
-    GoogleAuthProvider,
-} from "https://www.gstatic.com/firebasejs/10.0.0/firebase-auth.js";
-import {
-    getFirestore,
-    addDoc,
-    collection,
-} from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
-```
+The submit handler needs to do four things.
 
-Importing `getFirestore`, `addDoc`, and `collection` allows us to load Firestore, add documents, and reference the collection to add them to.
+1. Call `e.preventDefault()` so the browser doesn't reload before the write finishes.
+2. Wait for `auth.authStateReady()` before reading `auth.currentUser`. If there's no user, send them back to sign in. The database rules enforce this even if somebody skips the form.
+3. Read the two fields and pass them to `addDoc` with the signed-in user's ID. Firestore creates `posts` on the first write, so there's no need to make sample documents in the console.
+4. Wait for the write to succeed before going home. If it fails, keep the form open so you can fix the problem.
 
-Load each package.
-
-```js
-const auth = getAuth();
-const db = getFirestore();
-```
-
-Then, access the form element, and add an event listener to listen for form submissions.
-
-```js
-form.addEventListener("submit", (e) => {
-    e.preventDefault();
-});
-```
-
-By default, forms will refresh the page on submit. We don't want this because we won't be able to execute code if the page is refreshing, so we'll add `e.preventDefault()` to prevent the page from refreshing.
-
-We don't want just anyone to add posts, just users! So, we'll add a check to see if the user is logged in. If they are, we'll add the post to the database. If not, we'll alert them to log in.
-
-Add the following after the `e.preventDefault()`.
-
-If I can get the current user by using `auth.currentUser`, how would I check if there is no current user?
-
-<details>
-<summary>Solution!</summary>
-
-
-```js
-const currentUser = auth.currentUser;
-if (!currentUser) {
-    alert("Please login first");
-    return;
-}
-```
-
-
-</details>
-
-`auth.currentUser` lets us access the current user. If there is no current user, the variable will be `null`, so we can alert the user and not add anything. `return` will stop the function from executing any more code.
-
-Then, create a collection in Firestore. A collection holds all your documents. It's like a bucket for all your data.
-![A blue bucket between two banana-shaped wet floor signs](https://cdn.hackclub.com/01a28fe8-4d74-7d27-97d2-00b2158b17b1/4image-8.png)
-![The Cloud Firestore page in Firebase with Start collection outlined in red](https://cdn.hackclub.com/01a28fe8-4fb9-736b-a3b4-68b1c102dc45/5image-9.png)
-
-> Choose a collection name that makes sense for your app! It doesn't have to be posts if that doesn't make sense. Maybe something like `recipes` or `clubs` would make more sense for your idea
-
-When you're prompted to create the first document, add sample data for the fields you've already created above. You can just click auto-ID for the document ID.
-_For example, in my case I'll add `name` and `description`._
-![Firestore's Start a collection window with a name field and a description field](https://cdn.hackclub.com/01a28fe8-52dd-7191-a395-8e95a2aa1ff2/6image-10.png)
-
-Now, we can access the values of each input and add them to the database. We'll use `addDoc` to add a document to the database. `addDoc` takes in 2 parameters: the reference to the collection and the data to add. We'll use `collection` to reference the collection we want to add to, `name.value` to get the value of the first input, and `description.value` to get the value of the second input. We can also use `currentUser.displayName` to grab the name of the author to display.
-
-```js
-const form = document.getElementById("form");
-const name = document.getElementById("name");
-const description = document.getElementById("description");
-addDoc(collection(db, "posts"), {
-    name: name.value,
-    description: description.value,
-    author: currentUser.displayName,
-    authorUid: currentUser.uid,
-});
-```
-
-> Your `name` and `description` variables will vary based on the fields you set. Be sure to change them to match this format: `const <field> = document.getElementById("<field>")`. Also, the key/values in the data we're adding will vary.
-
-Finally, we'll let the user know that they've successfully submitted a post.
-
-```js
-alert("Successfully submitted post!");
-```
+Here's my complete `create.html` body. Replace the example config as before.
 
 <details>
 <summary>Your HTML Body should look something like this when finished.</summary>
@@ -348,27 +274,24 @@ alert("Successfully submitted post!");
 
 ```html
 <form id="form">
-    <input id="name" type="text" placeholder="Name" />
-    <input id="description" type="text" placeholder="Description" />
+    <input id="name" type="text" placeholder="Name" maxlength="80" required />
+    <input id="description" type="text" placeholder="Description" maxlength="500" required />
     <button type="submit">Submit</button>
 </form>
 <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import {
         getAuth,
-        signInWithPopup,
-        GoogleAuthProvider,
-    } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-auth.js";
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
     import {
         getFirestore,
         addDoc,
         collection,
-    } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
     const firebaseConfig = {
         apiKey: "YOUR_FIREBASE_API_KEY",
         authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
         projectId: "YOUR_PROJECT_ID",
-        storageBucket: "YOUR_PROJECT_ID.appspot.com",
         messagingSenderId: "YOUR_SENDER_ID",
         appId: "YOUR_APP_ID",
     };
@@ -376,22 +299,35 @@ alert("Successfully submitted post!");
     const auth = getAuth();
     const db = getFirestore();
     const form = document.getElementById("form");
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
         e.preventDefault();
+        await auth.authStateReady();
         const currentUser = auth.currentUser;
         if (!currentUser) {
-            alert("Please login first");
+            alert("Please sign in first");
+            window.location.href = "./index.html";
             return;
         }
-        const name = document.getElementById("name").value;
-        const description = document.getElementById("description").value;
-        addDoc(collection(db, "posts"), {
-            name: name,
-            description: description,
-            author: currentUser.displayName,
-            authorUid: currentUser.uid,
-        });
-        alert("Successfully submitted post!");
+
+        const name = document.getElementById("name").value.trim();
+        const description = document.getElementById("description").value.trim();
+        if (!name || !description) {
+            alert("Fill in both fields.");
+            return;
+        }
+
+        try {
+            await addDoc(collection(db, "posts"), {
+                name,
+                description,
+                author: "Dog fan",
+                authorUid: currentUser.uid,
+            });
+            window.location.href = "./index.html";
+        } catch (error) {
+            console.error(error);
+            alert("Couldn't save your post. Check your sign-in and Firestore rules.");
+        }
     });
 </script>
 ```
@@ -403,66 +339,47 @@ alert("Successfully submitted post!");
 
 This is where it gets good. We'll be loading posts from the database and displaying them on the home page. Head over to `index.html`.
 
-> I'll leave this implementation up to you, but I'll give you some steps to get started.
-
-Add a container for the posts to the body of `index.html`:
+Above the home page's existing module script, add a link for returning users and a container for the posts.
 
 ```html
-<div id="posts"></div>
+<a href="./create.html">Create a post</a>
+<div id="posts">Loading posts…</div>
 ```
 
-After the code from the login, import the Firestore from before into the file.
+At the end of that **same module script**, after the login code and before `</script>`, add the following block once.
 
 ```js
-// snippet
-
 import {
     getFirestore,
     getDocs,
     collection,
-} from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
-const db = getFirestore();
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const db = getFirestore(app);
+const feed = document.getElementById("posts");
+
+try {
+    const posts = await getDocs(collection(db, "posts"));
+    feed.textContent = posts.empty ? "No posts yet!" : "";
+    posts.forEach((doc) => {
+        const post = doc.data();
+        const card = document.createElement("article");
+        const heading = document.createElement("h2");
+        const description = document.createElement("p");
+        heading.textContent = post.name + " • " + post.author;
+        description.textContent = post.description;
+        card.append(heading, description);
+        feed.append(card);
+    });
+} catch (error) {
+    console.error(error);
+    feed.textContent = "Couldn't load posts. Check the console and Firestore rules.";
+}
 ```
 
-To create an element for each post, we'll need to get each post and run a function for each. We'll need `getDocs`. `getDocs` returns a [Promise](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Asynchronous/Promises#async_and_await), and we can use `await` to turn that into a value, but we won't get into that in this workshop (think of it as a black box).
+`getDocs` reads the collection once when the page loads. `await` waits for that snapshot. `forEach` visits each document and `textContent` displays what someone wrote as plain text, even if they typed HTML.
 
-Here's an example of how to use `getDocs` to get all the posts.
-
-```js
-const posts = await getDocs(collection(db, "posts"));
-```
-
-Now, we can use [`.forEach`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach) to [create elements](https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement).
-
-<details>
-<summary>Solution!</summary>
-
-
-```js
-const db = getFirestore();
-const div = document.getElementById("posts");
-const posts = await getDocs(collection(db, "posts"));
-posts.forEach((doc) => {
-    const element = document.createElement("div");
-    const name = document.createElement("h1");
-    name.innerText =
-        doc.data().name +
-        " • " +
-        doc.data().author;
-    element.appendChild(name);
-    const description = document.createElement("p");
-    description.innerText = doc.data().description;
-    element.appendChild(description);
-    div.appendChild(element);
-});
-```
-
-> Your code will look different depending on your fields
-
-
-</details>
-
-That's it! Now you have a working social media app. It's your job to add CSS, more fields, and more features to make it your own.
+Try it! Sign in, add a dog's name and a funny description, then submit. Your post should show up on the home page and stay there after a refresh. To change the fields for your own idea, update the form, write handler, rules and feed together.
 
 ## Not-so-full list of customizations
  - Change the styling

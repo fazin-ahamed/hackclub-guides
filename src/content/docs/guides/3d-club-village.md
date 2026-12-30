@@ -15,6 +15,7 @@ imported: true
 slides: "https://www.figma.com/proto/DYnMTevG5DWxHDcVstUzIE/Jam-Presentation---3D-Club-Village?node-id=1-2&scaling=contain&page-id=0%3A1"
 slides_source: "https://www.figma.com/file/DYnMTevG5DWxHDcVstUzIE/Jam-Presentation---3D-Club-Village?node-id=0%3A1"
 slides_pdf: "https://cdn.hackclub.com/01a2b69c-9814-75db-adbe-c0ba9afba6b6/jam_presentation_-_3d_club_village__1.pdf"
+changed: improved
 ---
 
 Imagine a world where you have the power to shape the landscape and design your dream buildings. **Today, we'll dive into the fundamentals of 3D modeling by building our own sky islands and collaborate by merging them into a community sky village.**
@@ -79,8 +80,7 @@ Start thinking about what you want on your own island: your dream mansion on a m
 </div>
 <div>
 
-Select (single-click) the square.
-Rotate the square flat and change the size to 500x500.
+Select the square in the scene. If your scene is empty, use the **Rectangle** tool to draw one. In the right sidebar, rotate it flat and set its dimensions.
 - Rotation: X90
 - Size: X500, Y500
 
@@ -142,8 +142,7 @@ Adjust settings:
 </div>
 <div>
 
-Select (single-click) the cube. Adjust settings:
-- Click “Smooth & Edit”
+Select the cube and choose [Smooth & Edit](https://docs.spline.design/designing-in-3-d/modeling/3d-modeling-tools) in the Shape panel on the right.
 - Subdivision Modifier > Level: 0
 
 <aside class="jam-comment">
@@ -156,8 +155,8 @@ Select (single-click) the cube. Adjust settings:
 Double-click the cube.
 In the toolbar, select the `Loop Cut (C)` tool. Make a vertical subdivision.
 In the toolbar, select the `Vertex (V)` select tool.
-- Select the 4 vertices of the top face (shift + drag)
-- Drag the vertices down to form an angled roof shape.
+- Leave the two new top vertices in the middle in place. Select the four original top corners, including the ones at the back.
+- Drag those corners down together. The two middle vertices form the high ridge of your roof. Orbit around the cube to check both slopes.
 
 </div>
 
@@ -173,10 +172,7 @@ In the toolbar, select the `Vertex (V)` select tool.
 Duplicate the cube and drag the copy up.
 - `Ctrl`/`⌘`+`D` OR right-click > Duplicate
 
-In the toolbar, select the `Vertex (V)` select tool.
-
-- Arrange the vertices to form a roof.  
-Exit (”X”) out and drag the roof down. Repeat the above steps until the roof sits flush on the house.
+In vertex mode, move the bottom vertices of the copy up toward the ridge and the eaves to make a thin roof. Add a loop cut through the bottom face if you need a middle edge to lift. Leave a little thickness between the inner and outer slopes. Exit edit mode, widen the copy slightly to make an overhang and lower it onto the walls.
 
 </div>
 
@@ -256,7 +252,7 @@ The **Depth** material type creates a gradient of color along an axis. In "Ramp"
 > Now, let’s make the ground look like grass and dirt.
 
 Select (single-click) the ground. Adjust settings:
-- Material > &lt;strike>Color&lt;/strike> Depth
+- Material > Depth
 - Type: Linear
 - Direction: X0 Y0 Z1
 
@@ -292,11 +288,9 @@ Repeat for the walls and the roof. Make it your own!
 </div>
 <div>
 
-> You’re on your own for this one. You got this!
-
-In the toolbar, use the `Rectangle (R)` and `Ellipse (O)` tools to draw doors and windows on the house.
-Add rounding and color to them as well.
-> 💡 **Hint:** To add rounding to specific corners, click the "⛶” icon in Shape > Corner.
+1. Face the front wall. Choose **Rectangle** and drag from the foot of the wall upward to draw a door. Give it a contrasting colour and a little extrusion so it stands out.
+2. Draw a smaller rectangle beside the door for a window. Duplicate it with Ctrl+D or Cmd+D, then drag the copy to the other side. Change their material to a pale blue.
+3. Draw a small **Ellipse** on the door near its outer edge. Extrude it slightly for a knob. Orbit the house to make sure the details sit on the wall. If a shape flickers, move it a little farther out.
 
 </div>
 
@@ -316,10 +310,9 @@ Add rounding and color to them as well.
 </div>
 <div>
 
-> You’re on your own for this one. You got this!
-
-In the toolbar, add cubes and cylinders with the “+” icon to form trees.
-Add rounding and color to them as well. Try using a Depth material for a gradient effect.
+1. Add a **Cylinder** on a patch of ground beside the house. Make it narrow and tall, colour it brown, and move its base onto the ground. That’s the trunk.
+2. Add a **Cube** above it. Make the cube wider than the trunk, round the corners, and turn it green. Check from the front and the side that the trunk meets the leaves.
+3. Select both shapes, duplicate them and move the copy across the island. Vary the height or the shade of green for a second tree.
 
 </div>
 
@@ -350,7 +343,7 @@ Materials can consist of multiple layers! See how the **Depth** layer adds a gre
 
 Select (left-click) the body of the house. In Material:
 - Click the “+” icon to add a new layer.
-- Select &lt;strike>Color&lt;/strike> Depth
+- Select Depth
 
 Drag the origin of the layer to the tree and adjust the end position.
 - In “Ramp”, set the left slider to the tree color and the right slider to white.
@@ -395,7 +388,7 @@ In the toolbar, select the `Vector` tool. Draw the vertices to form a stone step
 ## Optional activity: making assets! 📦
 If you're working in a group and have extra time, this could be really fun to spice up the collaboration: making custom assets to use in each of your islands!
 ### The Task
-Each person will create a single asset from scratch—it could be anything from a funny-looking lawn chair to a giant Among Us crewmate statue! The assets that everyone makes will be available for others to use to customize their islands in the following steps.
+Each person will create a single asset from scratch—it could be anything from a funny-looking lawn chair to a giant mushroom sculpture! The assets that everyone makes will be available for others to use to customize their islands in the following steps.
 
 ## Customizing your island 🎀
 Now you know the basics of Spline, **it's time to start making the island your own**. Transform this basic house into your dream mansion, expand your island with more structures, or start from scratch to build something unique!
@@ -419,7 +412,7 @@ Collaboration is one of the most fun and fulfilling aspects of design and making
 <aside class="jam-comment">
 <p class="jam-comment-by">A note from @linkai101</p>
 
-Note: Spline's free tier currently only has 2 additional editor seats. (file owner + 2 other editors) You could still make it work if everyone sends their islands to you, and you link them together.
+If your group runs out of editor seats, have one person collect the islands in a single file while everyone else suggests where the bridges should go.
 
 </aside>
 
@@ -434,7 +427,7 @@ Note: Spline's free tier currently only has 2 additional editor seats. (file own
 - Visualize and manipulate 3D models in HTML with [three.js](https://threejs.org/)
 - 3D printing and inventing
 - Use them in Unity, Unreal Engine, or other 3D game development applications
-- Augmented/visual reality (AR/VR)
+- Augmented/virtual reality (AR/VR)
 - Just for fun or for the sake of art—create and showcase a portfolio!
 
 I wonder what you'll build next with 3D! 😁
@@ -452,11 +445,6 @@ Keep in mind that some export options are only available to the paid tiers. 😐
 1. In the toolbar, click on "Export". There will be options on the left-hand side for various file formats to export to.
 ![Exporting](https://cdn.hackclub.com/01a28fe6-e05d-723d-b499-40bd57a181e9/0image.png)
 
-### Jams to do next
-> Looking for more 3D jams? I gotchu!
+### Another project to try
 
-**[Mastering the Matrix: Crafting Your Own Web-based AR App](https://code-jams.hackclub.dev/jam/web-ar)**  
-Deploy your 3D models into the metaverse! Learn how to make a web-based AR app in which you can display and manipulate your 3D models from Spline.
-
-**[Crafting Weapons, Shields, and Armor in TinkerCAD](../3d-armory/)**  
-TinkerCAD is a great web-based beginner CAD software. Computer-aided design (CAD) is often used for designing 3D models for engineering purposes!
+[Model a fantasy sword in Tinkercad](/guides/3d-armory/) by combining and subtracting simple 3D shapes.

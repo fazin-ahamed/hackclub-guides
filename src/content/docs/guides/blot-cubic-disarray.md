@@ -1,6 +1,6 @@
 ---
 title: "Cubic Disarray"
-description: "Recreate Georg Nees' grid of squares that falls into disorder."
+description: "Use sine and cosine to rotate each corner of a square around its center."
 type: guide
 authors:
   - { name: "Henry Bass", github: "henrybass" }
@@ -15,93 +15,35 @@ difficulty: beginner
 time: "20 minutes"
 finish: false
 imported: true
+changed: improved
 ---
-
-:::note
-This guide uses Blot's old turtle functions, such as `drawTurtles`, which the current [Blot editor](https://blot.hackclub.com/editor) no longer includes. Paste the setup code below at the very top of your program, write the guide's code under it, and keep `drawTurtles` or `renderTurtles` as the last line.
-
-<details>
-<summary>Setup code</summary>
-
-```js
-// Old Blot turtle functions, rebuilt on the current toolkit (bt)
-const rand = bt.rand;
-const randInRange = bt.randInRange;
-const noise = bt.noise;
-const lerp = (a, b, t) => a + (b - a) * t;
-
-class Turtle extends bt.Turtle {
-  constructor(start) {
-    super();
-    if (start) this.jump(start);
-  }
-  get end() { return this.path.at(-1).at(-1); }
-  get ct() { return bt.bounds(this.path).ct; }
-  join(other) { this.path.push(...other.path); return this; }
-  resample(step) { bt.resample(this.path, step); return this; }
-  iteratePath(fn) { bt.iteratePoints(this.path, fn); return this; }
-  interpolate(t) { return [...bt.getPoint(this.path, t)]; }
-  getAngle(t) { return bt.getAngle(this.path, t); }
-  getNormal(t) { return bt.getNormal(this.path, t); }
-  rotate(angle, origin) { bt.rotate(this.path, angle, origin); return this; }
-  translate(offset) { bt.translate(this.path, offset); return this; }
-}
-const createTurtle = (start) => new Turtle(start);
-
-// Draws the turtles, scaled to fit Blot's 125 x 125 mm page
-function drawTurtles(turtles) {
-  const lines = [turtles].flat().flatMap((turtle) => turtle.lines());
-  if (lines.length === 0) return;
-  const { width, height, cc } = bt.bounds(lines);
-  bt.scale(lines, 115 / Math.max(width, height), cc);
-  bt.translate(lines, [62.5, 62.5], cc);
-  setDocDimensions(125, 125);
-  drawLines(lines);
-}
-const renderTurtles = drawTurtles;
-```
-
-</details>
-:::
 
 **_Georg Nees_** was a pioneer of digital art, responsible for interesting works like Cubic Disarray.
 
 <img alt="cubic disarray" src="https://cdn.hackclub.com/01a2b487-7d5b-7576-a8b8-6de06348b084/0im.webp" width="512"/>
 
-Let's try to recreate this in the Blot editor. A good first step to reverse engineering any artwork is to break it down into the obvious components. There's a grid of squares, and the squares closer to the bottom seem to be rotated more and more.
+Let's try to recreate this in the [Blot editor](https://blot.hackclub.com/editor). A good first step to reverse engineering any artwork is to break it down into the obvious components. There's a grid of squares, and the squares closer to the bottom seem to be rotated more and more.
 
-We can get started by setting up a turtle, and define some constants:
+Start with a blank editor and add the blocks in order. We'll lay out ten rows of 10 mm squares. Each square is one line that ends back at its first corner.
 
 ```js
-const t = createTurtle()
-
+setDocDimensions(125, 125)
 const size = 10
-const squareSize = 1
+const squareSize = 10
+const lines = []
 
-// ... other code goes here ...
-
-drawTurtles([ t ])
-```
-
-Obviously we'll need a way to draw these rotated squares, so let's define a function for that:
-
-```js
 function draw(x, y, width, height, theta) {
-  t.up()
-  let startX = x - height / 2
-  let startY = y - height / 2
-
-  t.goTo(rotatePoints(x, y, startX, startY, theta))
-  t.down()
-  t.goTo(rotatePoints(x, y, startX + width, startY, theta))
-  t.goTo(rotatePoints(x, y, startX + width, startY + height, theta))
-  t.goTo(rotatePoints(x, y, startX, startY + height, theta))
-  t.goTo(rotatePoints(x, y, startX, startY, theta))
-  t.up()
+  const x0 = x - width / 2
+  const y0 = y - height / 2
+  const corners = [
+    [x0, y0], [x0 + width, y0], [x0 + width, y0 + height],
+    [x0, y0 + height], [x0, y0]
+  ]
+  lines.push(corners.map(([px, py]) => rotatePoints(x, y, px, py, theta)))
 }
 ```
 
-This function takes in a `x`, `y` position, along with a `width` and `height` for the square. Lastly, we'll want a `theta` to rotate the points by. The function works by creating a square path, and rotating it around the center by a given amount. We still need to define how to do this rotation, though.
+This function takes in an `x`, `y` position, along with a `width` and `height` for the square. Lastly, we'll want a `theta` to rotate the points by. The function works by creating a square path, and rotating it around the center by a given amount. We still need to define how to do this rotation, though.
 
 This can be done using the sine and cosine functions. They decompose a given angle into an x and y component, which we can use to perform the rotation. The function takes in:
 
@@ -109,7 +51,7 @@ This can be done using the sine and cosine functions. They decompose a given ang
 - The x and y to rotate
 - The angle to rotate by
 
-It then returns the rotated points as an array.
+Subtracting the center puts it at the origin. Now a quarter turn (π/2 radians) sends `[dx, dy]` to `[-dy, dx]`. Try plugging in cosine 0 and sine 1 below to see why. Adding the center back puts our corner in the grid again.
 
 ```js
 function rotatePoints(ox, oy, x, y, theta) {
@@ -126,10 +68,15 @@ Great, we're almost done! Now it's down to simply drawing the grid. Loop over ev
 ```js
 for (let x = 0; x < size; x++) {
   for (let y = 0; y < size; y++) {
-    draw(x, y, squareSize, squareSize, (Math.random() - 0.5) * ((10 - y) / 10))
+    const disorder = 1 - y / (size - 1)
+    const theta = bt.randInRange(-0.5, 0.5) * disorder
+    draw(17.5 + x * squareSize, 17.5 + y * squareSize, squareSize, squareSize, theta)
   }
 }
+drawLines(lines)
 ```
+
+Run it once with `theta` set to zero for a neat grid. Restore the random angle. At the top, `disorder` is zero, so only the rows below it move.
 
 And, you're done! The final result should look something like this in the editor:
 

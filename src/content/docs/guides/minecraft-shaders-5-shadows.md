@@ -10,6 +10,7 @@ topics: ["Games"]
 category: "Minecraft"
 order: 15
 languages: ["GLSL"]
+ysws: lumen
 difficulty: intermediate
 time: "1-2 hours"
 finish: false
@@ -70,7 +71,7 @@ layout(location = 0) out vec4 color;
 
 void main() {
 +  // This will show the raw shadow-map texture!
-+  color.rgb = texture(shadowtex0, texcoord).rgb;
++  color = vec4(vec3(texture(shadowtex0, texcoord).r), 1.0);
 +  return;
 
 	color = texture(colortex0, texcoord);
@@ -80,7 +81,7 @@ void main() {
 
 <img alt="The shadow map: a grayscale picture of the world seen from the sun" src="https://cdn.hackclub.com/01a2b4a7-0598-7c29-a142-50ed46388fcf/shadowmap.png" />
 
-What you're seeing here are trees! On the left, we see what's closest to the sun, going further away as we go to the right of the map. White pixels mean "near", black pixels mean "far". If something is further away from the sun, it must be in shadow!
+What you're seeing here are trees! The darker a pixel is, the closer it is to the light's camera. To tell if a point is in shadow, compare its depth with the depth stored at the same spot in this map. If the point is farther away, something else is blocking the light.
 
 ```diff title="final.fsh"
 #version 330 compatibility
@@ -93,7 +94,7 @@ in vec2 texcoord;
 layout(location = 0) out vec4 color;
 
 void main() {
--  color.rgb = texture(shadowtex0, texcoord).rgb;
+-  color = vec4(vec3(texture(shadowtex0, texcoord).r), 1.0);
 -  return;
 
 	color = texture(colortex0, texcoord);
@@ -205,6 +206,9 @@ const int colortex0Format = RGB16;
 
 uniform vec3 shadowLightPosition;
 uniform mat4 gbufferModelViewInverse;
+uniform mat4 gbufferProjectionInverse;
+uniform mat4 shadowModelView;
+uniform mat4 shadowProjection;
 
 const vec3 blocklightColor = vec3(1.0, 0.5, 0.08);
 const vec3 skylightColor = vec3(0.05, 0.15, 0.3);
@@ -278,6 +282,9 @@ const int colortex0Format = RGB16;
 
 uniform vec3 shadowLightPosition;
 uniform mat4 gbufferModelViewInverse;
+uniform mat4 gbufferProjectionInverse;
+uniform mat4 shadowModelView;
+uniform mat4 shadowProjection;
 
 const vec3 blocklightColor = vec3(1.0, 0.5, 0.08);
 const vec3 skylightColor = vec3(0.05, 0.15, 0.3);
@@ -435,7 +442,7 @@ layout(location = 0) out vec4 color;
 
 void main() {
 +  // This will show the raw shadow-map texture!
-+  color.rgb = texture(shadowtex0, texcoord).rgb;
++  color = vec4(vec3(texture(shadowtex0, texcoord).r), 1.0);
 +  return;
 
 	color = texture(colortex0, texcoord);
@@ -459,7 +466,7 @@ layout(location = 0) out vec4 color;
 
 void main() {
 -  // This will show the raw shadow-map texture!
--  color.rgb = texture(shadowtex0, texcoord).rgb;
+-  color = vec4(vec3(texture(shadowtex0, texcoord).r), 1.0);
 -  return;
 
 	color = texture(colortex0, texcoord);
@@ -487,6 +494,9 @@ const int colortex0Format = RGB16;
 
 uniform vec3 shadowLightPosition;
 uniform mat4 gbufferModelViewInverse;
+uniform mat4 gbufferProjectionInverse;
+uniform mat4 shadowModelView;
+uniform mat4 shadowProjection;
 
 const vec3 blocklightColor = vec3(1.0, 0.5, 0.08);
 const vec3 skylightColor = vec3(0.05, 0.15, 0.3);
@@ -579,6 +589,9 @@ const int colortex0Format = RGB16;
 
 uniform vec3 shadowLightPosition;
 uniform mat4 gbufferModelViewInverse;
+uniform mat4 gbufferProjectionInverse;
+uniform mat4 shadowModelView;
+uniform mat4 shadowProjection;
 
 const vec3 blocklightColor = vec3(1.0, 0.5, 0.08);
 const vec3 skylightColor = vec3(0.05, 0.15, 0.3);
@@ -658,6 +671,6 @@ void main() {
 
 <img alt="The stained glass now lets light through and casts a lighter shadow" src="https://cdn.hackclub.com/01a2b4a7-3ce6-7daf-b179-08e86debf538/stained-glass-translucent.png" />
 
-That looks about right! In the next chapter, we'll implement **fog**.
+That looks about right! Try swapping the glass for a different color and see how the shadow changes.
 
 Next: [Minecraft shaders 6: fog](/guides/minecraft-shaders-6-fog/)

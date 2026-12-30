@@ -235,8 +235,8 @@ A parte difícil foi feita, vamos fazer um pouco de música agora! Referindo-se 
 ```c
 void loop() {
 
-  tocar(329, 200); // F-4
-  tocar(329, 70);  // F-4
+  tocar(329, 200); // E-4
+  tocar(329, 70);  // E-4
   tocar(493, 100); // B-4
   tocar(440, 200); // A-4
   tocar(392, 200); // G-4
@@ -246,7 +246,7 @@ void loop() {
   tocar(440, 150); // A-4
   tocar(392, 80); // G-4
   tocar(369.99, 100); // F#-4
-  tocar(329, 150); // F-4
+  tocar(329, 150); // E-4
   tocar(246.94, 150); // B-3
   
   
@@ -257,7 +257,7 @@ void loop() {
   tocar(392, 70); // G-4
   
   
-  tocar(329, 150); // F-4
+  tocar(329, 150); // E-4
   tocar(246.94, 150); // B-3
   
   
@@ -277,7 +277,7 @@ O código final está disponível na demonstração no topo desta página. Se vo
 
 ![yay](https://cdn.hackclub.com/019c258d-0832-7959-9745-8ef2d849f7e3/tenor.gif)
 
-Este workshop passou por cima do básico de como fazer música com Arduino, mas há muito a ser mudado! Veja se você consegue mexer nas durações das notas para criar acordes (já que o Arduino não suporta tocar várias notas ao mesmo tempo), arranje suas próprias canções, etc. Se você acha quer sua criação está épica, compartilhe-a com a comunidade brasileira do Hack Club!
+Este workshop passou por cima do básico de como fazer música com Arduino, mas há muito a ser mudado! Veja se você consegue mexer nas durações das notas para criar algo que soe como um acorde (um Arduino Uno só consegue tocar um tom de cada vez), arranje suas próprias canções, etc. Se você acha quer sua criação está épica, compartilhe-a com a comunidade brasileira do Hack Club!
 
 Aqui estão alguns ramos do projeto que se baseiam no código escrito nesta oficina:
 

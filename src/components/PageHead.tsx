@@ -13,7 +13,7 @@ import type { Entry } from '../lib/content';
 import { authorsOf, getGuides, getPrograms } from '../lib/guides';
 import { sized } from '../lib/images';
 import { translationsOf, type Translation } from '../lib/pages';
-import { editUrl, NAME, reportUrl } from '../lib/site';
+import { editUrl, historyUrl, NAME, reportUrl } from '../lib/site';
 import { sortTopics, topicLabel } from '../lib/topics';
 import { Avatar } from './Avatar';
 import { Icon } from './Icon';
@@ -45,6 +45,7 @@ export async function GuideHead({ entry, translation }: { entry: Entry; translat
   // the filters spell them (so "JS" and "JavaScript" show once, as JavaScript).
   const card = (await getGuides()).find((g) => g.slug === entry.id)!;
   const program = card.program;
+  const ended = (await getPrograms()).some((p) => p.slug === program?.slug && p.status === 'ended');
   const topic = card.sectionTopic;
   const query = `/?topic=${encodeURIComponent(topic)}`;
   const crumbs = [
@@ -108,6 +109,17 @@ export async function GuideHead({ entry, translation }: { entry: Entry; translat
         </a>
         <a className="edit report" href={report}><Icon icon={MessageCircleQuestion} size={16} />Report a problem</a>
       </div>
+      {(d.changed || program) && (
+        <p className="origin" data-pagefind-ignore="">
+          {program && <>{ended ? 'First made for' : 'Made for'} <Link href={`/ysws/${program.slug}/`}>{program.name}</Link>. </>}
+          {d.changed && (
+            <>
+              {d.changed === 'rewritten' ? 'This guide was rewritten for this site.' : 'This guide was improved for this site.'}{' '}
+              <a href={d.source ?? historyUrl(entry.filePath)}>{d.source ? 'See the original' : 'See what changed'}</a>.
+            </>
+          )}
+        </p>
+      )}
       {translations.length > 0 && (
         <Languages
           here={translation?.href ?? `/${entry.id}/`}

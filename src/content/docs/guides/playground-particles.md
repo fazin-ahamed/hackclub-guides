@@ -57,6 +57,8 @@ Amount is how many particles you get, I’m using 8.
 
 turn One Shot on (it’s under Time), so you get one burst instead of a never ending fountain.
 
+One Shot runs one cycle. To get all the hearts at once, set Explosiveness to `1`. Try a Lifetime of `0.6` seconds, Direction `(0, -1)`, Spread `60` degrees, Initial Velocity Min `80` and Max `140`, and Gravity `(0, 200)`. That sends the hearts up in a fan before they fall back down.
+
 Emitting is on by default, so you’ll see your particles the moment the game starts. I turned it off so mine waits for the drop.
 
 ![The Inspector for CPUParticles2D, with Emitting, Amount and Texture highlighted, and One Shot highlighted under Time.](https://cdn.hackclub.com/01a2b4a9-b333-76be-97c6-d0ff2a58ea5d/3-the-settings.png)

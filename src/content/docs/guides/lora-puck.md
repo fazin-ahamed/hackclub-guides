@@ -13,18 +13,16 @@ tags: ["rp2040", "lora"]
 difficulty: advanced
 time: "6-8 hours"
 imported: true
+changed: improved
 ---
 
 *note: this guide assumes some previous knowledge about KiCAD / basic electronics!*
 
-How does your smartphone send and receive signals? How can a car receive broadcasts? How does GPS work? Well, they answer to all these questions lies in one word: RADIO! Radio lies on the high-frequency end of the electromagnetic spectrum. The radio spectrum encompasses systems like amateur radio, satellite systems, and FM radio stations, each having their own **frequency**. In this guide, we'll learn how to leverage one section of frequencies, called the **ISM Band**, to send and receive our own signals.
+How does your smartphone send and receive signals? How can a car receive broadcasts? How does GPS work? Well, the answer to all these questions lies in one word: RADIO! Radio waves sit at the low-frequency end of the electromagnetic spectrum. Different systems use different bands of frequencies. We'll build a 915 MHz LoRa board and try sending a packet between two radios.
 
-There are two main ISM bands:
-- 915MHz - United States
-- 868MHz - Most European countries
-Be sure to check your local regulation for license-free ISM band use. This guide is primarily built for 915MHz, but much of the same hardware should work.
+Before transmitting, check which frequencies, output power, bandwidth, duty cycle and other conditions your local rules allow. The example hardware is designed for 915 MHz. If you need another band, check the RF network and antenna as well as the firmware.
 
-The final product will be a 4-layer board with an SX1262 radio module, an RP2040 microcontroller, and pins broken out for development.
+The final product will be a 4-layer board with an SX1262 transceiver IC, an RP2040 microcontroller, and pins broken out for development.
 
 # Table of Contents
 1. [Setting Up a Project](#setting-up-a-project)
@@ -34,8 +32,10 @@ The final product will be a 4-layer board with an SX1262 radio module, an RP2040
 5. [Layout](#general-layout)
 6. [Routing](#routing)
 7. [Guidelines for Routing RF Traces](#guidelines-for-routing-rf-traces)
-8. [Calculating Transmission Lines](#calculating-transmission-lines)
-9. [Appendix](#appendix)
+8. [Ordering the Board](#ordering-the-board)
+9. [Firmware](#firmware)
+10. [Calculating Transmission Lines](#calculating-transmission-lines)
+11. [Appendix](#appendix)
 
 
 # Setting Up a Project
@@ -48,9 +48,9 @@ Fire up whatever KiCAD version you prefer (I'll be using 9.0.0), and create a ne
 Start by opening up the Schematic Editor in KiCAD!
 
 ## The SX1262
-In this example, we'll be using the [SX1262 radio module](https://www.semtech.com/products/wireless-rf/lora-connect/sx1262) by Semtech. Transceiver modules like these are designed to take in a digital signal (in this case, by writing packets into registers over SPI), and send it out over the air waves. Properties like frequency, spreading factor, and power are set as configuration options in software.
+In this example, we'll be using the [SX1262 transceiver IC](https://www.semtech.com/products/wireless-rf/lora-connect/sx1262) by Semtech. Transceiver modules like these are designed to take in a digital signal (in this case, by writing packets into registers over SPI), and send it out over the air waves. Properties like frequency, spreading factor, and power are set as configuration options in software.
 
-To get started, using the Place Symbol tool, place an SX1262 module into your schematic. You may also place down an RP2040 microcontroller.
+To get started, using the Place Symbol tool, place `RF:SX1262IMLTRT` into your schematic. You may also place down an RP2040 microcontroller.
 
 ![Schematic with both modules](https://cdn.hackclub.com/01a2b49f-310e-7943-ab4a-d8eb2706618c/4d063832a98bcc4567e9c982522c239c58267b09_image.webp)
 
@@ -78,9 +78,9 @@ Time to connect it to the RP2040! This module uses SPI, which luckily we broke o
 
 `SX_NSS` (chip select) -> `GPIO21`
 
-The SX1262 has 3 configurable GPIO pins. DIO1 defaults to TX/RX control, which is what we're using it for here. There's also some additional digital pins to hook up:
+The SX1262 has 3 configurable pins, DIO1 to DIO3. DIO1 is the interrupt pin: the radio raises it to tell the microcontroller that a packet has been sent or received. DIO2 will control the RF switch (more on that below), and we leave DIO3 unused because this board uses a crystal. Mark it no-connect instead of adding a dangling label. There's also some additional digital pins to hook up:
 
-`DIO1` (lets us select TX or RX) -> `GPIO17`
+`DIO1` (interrupt) -> `GPIO17`
 
 `BUSY` -> `GPIO22`
 
@@ -114,34 +114,44 @@ This is just the opposition to current flow caused by resistors. This also means
 **Reactance**:
 Reactance is the part of impedance that comes from reactive components like inductors and capacitors. It describes how these components resist *changes* to AC current flow. Inductive reactance increases w.r.t frequency, and capacitive reactance decreases with frequency.
 
-The goal of impedance matching is to keep the impedance of the source, load, and the characteristic impedance of the feedline are all equal. This minimizes reflections and power loss. On a PCB, this often means designing traces and selecting component values to match a target impedance, which we often use 50 ohms.
+The goal of impedance matching is to make the impedance of the source, the load, and the characteristic impedance of the feedline all equal. This minimizes reflections and power loss. On a PCB, this often means designing traces and selecting component values to match a target impedance, which we often use 50 ohms.
 
 ### Filtering
 The last step of this process is **filtering**. This weeds out unwanted **harmonics** and other spurious emissions.
 
-A sine wave is mathematically the perfect waveform. It contains just one fundamental frequency. However, since ideal sine waves are impossible in real life, every signal has harmonics. These harmonics occur at each whole-number multiples of a fundamental frequency. [Here's a nice visualization](https://www.desmos.com/calculator/uocla9yrrf)!
+A pure sine wave has one frequency. Nonlinearities in a transmitter can produce signals at whole-number multiples of that frequency. These are **harmonics**. A low-pass filter reduces them while passing the band we want. Real filters have some loss even in their passband.
 
-If we neglected these harmonics and just hooked up the output (transmit node) of the SX1262 through matching to the antenna, it will not only emit the desired signal at the desired frequency, but also the signal at undesired harmonics. Hence, we use a low-pass filter. Since harmonics only occur at frequencies higher than the fundamental frequency, we can effectively chop off frequencies above our desired frequency. This can be achieved with a low-pass filter! The drawback is it will introduce some amount of signal loss, even at the desired frequency. 
-
-Filters like a low-pass filter are defined by the **cutoff frequency**, which is the frequency at which the filter starts attenuating. Similarly, band-pass filters (which attenuate frequencies both above and below the desired frequency) are defined by a **passband**. Since we just need to reject higher frequencies, we can just use a low-pass filter. The simplest version of this would be either an RC (resistor-capacitor) filter, or an LC (inductor-capacitor) filter. LC filters achieve much sharper rolloff! 
-
+Here's an LC filter, built from an inductor and a capacitor.
 ![Example of LC filter](https://cdn.hackclub.com/01a2b49f-62b8-7153-8a90-c3fbbbfe7445/8e4e11c02357bdd9539c789462600126596047c6_rlc_low-pass.svg.webp)
 
-Passive filters like these are also defined by the **order**. The above image is a first-order filter. As you add more orders, you'll get a better (flatter passband and sharper rolloff) transfer function!
+The number of independent energy-storage elements determines the filter order. Increasing the order can give a steeper roll-off, but the actual response depends on component values and the load.
 
 In summary, our frontend should look something like this:
 ![Drawing of balun + LPF + matching](https://cdn.hackclub.com/01a2b49f-6b0c-7b6f-a966-5b3dd480c84f/2ef06b246b753ec3e60eaf626143f57f254d6974_image.webp)
 
 ## Applying these Concepts
-Now here's the fun part: there's a part that does almost all of this for us! The [0900FM15D0039](https://www.digikey.com/en/products/detail/johanson-technology-inc/0900FM15D0039001E/13182545) is an IPD (integrated passive device) by Johanson which contains the balun and filtering ([868-915MHz, slightly different footprint](https://www.digikey.com/en/products/detail/johanson-technology-inc/0900FM15K0039001E/16639329) [check the datasheet for this, some components may be different!])! We still get to do the pi match ourselves though. To switch between TX and RX, we'll also use an RF switch, controlled by `DIO2`.
+Now here's the fun part! Johanson's [0900FM15D0039](https://www.johansontechnology.com/docs/1916/0900FM15D0039_Im5GEYT.pdf) integrates the balun, matching and filtering for this 915 MHz design. Use its terminal drawing and [application circuit](https://www.johansontechnology.com/docs/2424/oldjti-an100_kC6DtU1.pdf) to check the links to RFO, RFI_P and RFI_N. The KiCad library has a similarly named K0039. Compare every pad and dimension against your actual part before reusing a symbol or footprint. The pi network at the antenna is specific to the antenna and board. Its pictured values are a starting point for measurement, not a guaranteed match.
 
 Here's the final frontend schematic. Note the pi network at the end!
 ![Final frontend schematic](https://cdn.hackclub.com/01a2b49f-7367-74ec-a458-7033dbb0e53c/06c409bbc0d555a4e94f70a9087b621e3e12b5d3_image.webp)
 
-[Here's the symbol for the PE4259](https://blueprint.hackclub.com/old-cdn/48b5b2347d8813ecea3e724b2366a884b0436fe5_rf_switch_extended.zip)!
+You can make the switch symbol right in KiCad. In **Symbol Editor → File → New Library**, create a project library. Add a new symbol named `PE4259`, draw a rectangle and press **P** to place each pin. Use the [manufacturer's pinout and single-pin control table](https://www.psemi.com/pdf/datasheets/pe4259ds.pdf).
+
+| Pin | Name | Connection |
+| --- | --- | --- |
+| 1 | RF1 | Filter's transmit output, SW_RFO |
+| 2 | GND | Ground |
+| 3 | RF2 | Filter's receive path, SW_RFI |
+| 4 | CTRL | DIO2 via the 100 Ω resistor, with 1 nF from CTRL to ground |
+| 5 | RFC | Common antenna path, labeled RFIN in the picture |
+| 6 | VDD | +3.3 V for single-pin control |
+
+Set RF pins to passive, CTRL to input, and GND and VDD to power input. Save and place the symbol. For the SC70-6 package, check `Package_TO_SOT_SMD:SOT-363_SC-70-6` against the package drawing. A high on CTRL selects RF1 for transmit, a low selects RF2 for receive.
 
 ## The RP2040
-I'm going to speed up this section a bit since many of you may be using different microcontrollers, and tutorials with this microcontroller have been featured several times previously.
+Follow [Raspberry Pi's RP2040 hardware guide](https://datasheets.raspberrypi.com/rp2040/hardware-design-with-rp2040.pdf) alongside the schematic. **Connect TESTEN (pin 19) to ground** even though the picture marks it unused. Use the same ground net everywhere, including the exposed pads. The pictures name this net `Earth`.
+
+Check the physical supply pins, including the ones stacked in the KiCad symbol. Give all six IOVDD pins, USB_VDD and ADC_AVDD their own nearby 100 nF capacitors. That's eight on 3.3 V, one more than in the picture. Connect VREG_VOUT to both DVDD pins on 1.1 V and fit the regulator and core capacitors as shown in the reference design.
 
 *Protip: select all pins you want to no-connect, right-click > Pin Helpers > No Connect!*
 
@@ -149,32 +159,32 @@ I'm going to speed up this section a bit since many of you may be using differen
 
 Note that it's good practice to add a small stub of wire in the schematic to make clear that there's a connection. Note the use of decoupling capacitors here again! The values used for the loading capacitors will need to be adjusted per-crystal.
 
-For the USB receptacle, I'll keep it simple for this guide for the sake of brevity, but feel free to add ESD and fuses if desired. I used the AP211K-3.3 as it gives us a lot of current to work with!
+For the USB receptacle, I'll keep it simple for this guide for the sake of brevity, but feel free to add ESD and fuses if desired. I used the AP2112K-3.3 as it gives us a lot of current to work with!
 ![USB receptacle](https://cdn.hackclub.com/01a2b49f-877f-73f1-8fbc-558311b66509/e406aaae1c72739b32046960329dff01b2a580de_image.webp)
 
-Note the ferrite bead here. The general purpose of this device is to pass DC currents and act as an inductive resistor at higher frequencies. I used the BLM15AX102SN1D, which has low DC resistance, and high **inductance** at frequencies from 10 MHz to 1 GHz. (this is just the `FerriteBead_Small` symbol renamed).
+Note the ferrite bead here. The general purpose of this device is to pass DC currents and act as an inductive resistor at higher frequencies. I used the BLM15AX102SN1D, which has low DC resistance, and high **impedance** at frequencies from 10 MHz to 1 GHz. (this is just the `FerriteBead_Small` symbol renamed).
 
-When you attach an antenna, there's never a single node. The board ground will act as the other radial. If we simply connected the USB shield to ground, the USB shield itself will resonate, bringing that RF directly into your host device!
+In this design the board ground is part of the antenna's return path. A connected USB cable can change the antenna response. Measure performance in the configuration you'll actually use.
 ![Dipole antenna, showing the ground node](https://cdn.hackclub.com/01a2b49f-9171-7854-95d8-74dd9b95e6f0/754d829b4cde50e2315e8121d9931605582f9934_dipole_receiving_antenna_animation_6_300ms.gif)
 
 ## Add Footprints!
 The last step in the schematic, adding footprints. 
 
-Feel free to use whatever package size you're most comfortable with. The general rule-of-thumb is that smaller and "thinner" packages are more efficient at higher frequencies. I'll be using 0402 components, but feel free to vary. There's several ways to assign footprints in KiCAD, I'll be using the footprint assignment tool here:
+I used 0402 parts in the RF section. Stick to the RF reference layout and check the passive components' high-frequency specifications. Run the electrical rules checker and resolve power and pin warnings before using **Tools → Assign Footprints**.
 ![Footprint assigner](https://cdn.hackclub.com/01a2b49f-9b74-753c-8130-e4da5cfdb547/ef7dc6f6ec9d2c6f660310a2d6f38f4f783efcd3_image.webp)
 
 Here are my assignments:
 ![My footprint assignments](https://cdn.hackclub.com/01a2b49f-a704-73f7-8535-82d3fbe808ca/447f3abc670c13152212c49aae57e20cdd48e715_image.webp)
 
 Here's the final schematic design:
-![dm @mpk on slack if you see this :D](https://cdn.hackclub.com/01a2b49f-b197-75d5-a46f-b26ccce1c858/4c5370322f5c075f604dfd91f9c0280cdbfa61ea_image.webp)
+![Full schematic of the radio, antenna network, RP2040, power and USB](https://cdn.hackclub.com/01a2b49f-b197-75d5-a46f-b26ccce1c858/4c5370322f5c075f604dfd91f9c0280cdbfa61ea_image.webp)
 
 # PCB Design
 Woah, great job getting through the first part! Now we get to (in my opinion) the fun part: the PCB design!
 
 Please consult the [Guidelines for Routing RF Traces](#guidelines-for-routing-rf-traces) section when necessary!
 
-First, head over to Board Setup -> Physical Stackup -> then select 4 copper layers. A dedicated ground reference layer under the RF and other section helps a lot with shielding, and we're left with allowance for a power plane! (note: for more complex boards, power planes should generally be avoided as it's not a good reference).
+First, head to **Board Setup → Physical Stackup** and select four copper layers. Choose a stackup your board house can actually make. Use layer 2 as a continuous ground reference under the top RF traces and layer 3 for 3.3 V. Before routing, [calculate the 50 Ω feed width and ground gap](#calculating-transmission-lines) for that stackup.
 
 ![Board setup](https://cdn.hackclub.com/01a2b49f-bc55-71f4-a84c-921248185b40/a2a9ab590726d1dbf6f73bf7957011d746602493_image.webp)
 
@@ -200,10 +210,10 @@ Here's how my MCU ended up:
 
 Note the placement of the decoupling capacitors!
 
-Lastly, here's the USB section layed out:
+Lastly, here's the USB section laid out:
 ![USB section](https://cdn.hackclub.com/01a2b49f-e4ef-7fa9-9bd9-5c54ecf92940/135969f087a7b634d72bcaaf230dcee2d189b4b2_image.webp)
 
-Here are all of the subsections layed out together! Make sure to give the RF some isolation.
+Here are all of the subsections laid out together! Make sure to give the RF some isolation.
 ![Full layout](https://cdn.hackclub.com/01a2b49f-ef25-726e-a2ce-fe6fc51a599d/a9947bb13700f4db88f84dc5d74c62bc12de360b_image.webp)
 
 ## Routing
@@ -213,12 +223,21 @@ The premise is to go from most sensitive -> least sensitive. For this reason, I'
 Let's also set up our board outline (rectangle on Edge.Cuts) and zone fill. For zone fill, layers 1,2, and 4 should be filled with ground, and pad connections should be set to solid for better signal integrity. **You can always hit `B` to refill all zones as you're working!**
 ![Zone fill settings](https://cdn.hackclub.com/01a2b49f-f966-7199-b03b-cf91aae1af01/08dd0579fa032f5503d8becfdab9b26d9fec9b1a_image.webp)
 
+Place the SX1262, filter, switch and antenna connection in signal order. Route the short connections between them on the top layer following the reference layout. Use the calculated width and gap on the 50 Ω feed and keep the ground directly beneath it intact. After pressing **B**, measure the actual gap to the copper pour. Zone clearance rules can make it wider than you intended.
+
 Here's the RF section routed:
 ![RF routing](https://cdn.hackclub.com/01a2b4a0-0667-7dea-9430-baa2e9ae18ce/7e3035547063d6bcb3c729a5f76001a0d8ce6531_image.webp)
 
 Note the use of thick traces on the top for the DC regulator!
 
-I'll skim over the rest of the routing. The final result before power routing is shown below! Don't worry about power quite yet, as we're gonna use specially-placed ground and power vias to connect!
+For the rest of the routing:
+
+- **USB D+ and D-:** route them as a pair with **Route → Route Differential Pair**, side by side and the same length, from the connector through the two 27.4 ohm resistors to the RP2040. Keep them over unbroken ground.
+- **Crystals:** keep both crystals and their traces as short as possible, with ground around them, and don't run other signals underneath.
+- **Flash:** the six QSPI traces are fast, so keep them short and direct, ideally on the top layer.
+- **SPI and control lines to the SX1262:** these are slow by comparison, so they can change layers. Keep them away from the RF traces and the antenna.
+
+The final result before power routing is shown below! Don't worry about power quite yet, as we're gonna use specially-placed ground and power vias to connect!
 
 ![Routing before power](https://cdn.hackclub.com/01a2b4a0-1165-7e62-949a-1b7a9bd6b189/979aa349ec59f8ce84c5b71c301208605f540c1f_image.webp)
 
@@ -234,16 +253,16 @@ In essence, just add vias as close as possible to the pad. Generally, avoid via-
 
 ![Completed power delivery vias](https://cdn.hackclub.com/01a2b4a0-2703-767c-84b8-b1d133e4be23/b54941a2ef42c68b15cca099f01559d93909f742_image.webp)
 
-For the RF power, we'll also combine this with via fences. The goal of via fences is to isolate the noise created by the module to it's own section on the ground plane with the use of grounding vias. This also keeps all the grounds equal, eliminating potential grounds. As a general rule of thumb, use 3 ground vias per shunt node!
+Connect shunt components to the ground plane with short paths and nearby ground vias. Put stitching vias along the grounded copper beside the feed, following the reference layout. Keep them outside the calculated coplanar gap. Refill the zones and check for breaks under both the feed and the USB pair.
 
 ![RF fences](https://cdn.hackclub.com/01a2b4a0-2ff0-7d2f-a824-83025a32a56f/b2f06b874ac05638c7c0d6cda158174af39beb0a_image.webp)
 
-Finally, let's finish via stitching on the rest of our board and fences along the edges (to prevent harmful effects from the skin effect!). Over large, unconnected regions, or flaps, of ground planes, add a via to keep potential grounds away. Then, add a series of closely-packed vias along the edge!
+Finally, let's check the rest of the ground pours. Connect isolated ground pads to the ground plane with nearby vias. Remove any floating copper islands. Refill the zones and highlight the ground net to check your work.
 
 Here's the completed routing:
 ![Completed routing](https://cdn.hackclub.com/01a2b4a0-3a53-718c-af9e-1b06a384f7ac/9c9c350366441a56639e3803e0853b0ad0bc2ef6_image.webp)
 
-Make sure to check DRC, as we're done routing now! The 4 errors are just from the USB footprint.
+Run **Inspect → Design Rules Checker**. Those four errors in my screenshot are real hole-to-pad clearance violations at J1. Compare the non-plated locating holes and nearby copper to the connector drawing and your manufacturer's limits. Fix the footprint or choose a compatible connector if the spacing can't be made. Run the check again and clear all errors and unconnected items before exporting.
 ![DRC check](https://cdn.hackclub.com/01a2b4a0-445e-709a-ab1e-9f6bd2722cd0/1c7e222358ed09be141a103efcbfed629068b9d2_image.webp)
 
 ## Silkscreen and Decor!
@@ -264,12 +283,85 @@ And...
 
 Done!
 
+# Ordering the Board
+
+1. In the PCB editor, choose **File → Plot** and select **Gerber**. Plot all four copper layers, both solder masks, the silkscreen layers you use and `Edge.Cuts`. Generate Excellon drill files in the same folder, check them against the layers in Gerber Viewer and zip the files.
+2. Upload the ZIP to the [quote page](https://cart.jlcpcb.com/quote). Verify four layers, the outline, hole positions and the exact stackup used in your impedance calculation. Confirm the 50 Ω feed geometry with the manufacturer before ordering. If the stackup changes, recalculate and reroute first.
+3. Decide how to solder. The RP2040 and SX1262 have pads underneath them and most other parts are 0402, so either have JLCPCB assemble the board (it needs a parts list and a position file) or use a reflow process suited to your parts. For assembly, follow the [BOM and placement file steps](/guides/jlcpcb-order-settings/#if-you-want-assembly-too) and check the position and rotation of every chip in the preview.
+
+# Firmware
+
+First check for supply shorts with power disconnected. Check your 3.3 V and 1.1 V rails on the bench. With one board you can verify communication with the SX1262. To receive a packet, use two boards with the same radio settings.
+
+**Fit a suitable antenna before transmitting.** The wire length alone doesn't establish a good RF match. Verify your antenna and matching network for this band and board.
+
+1. Install Arduino IDE and follow the [Arduino-Pico Boards Manager instructions](https://arduino-pico.readthedocs.io/en/latest/install.html).
+2. Install **RadioLib 8.0.0** in Library Manager. This sketch uses [its configuration API](https://github.com/jgromes/RadioLib/blob/8.0.0/examples/SX126x/SX126x_Transmit_Blocking/SX126x_Transmit_Blocking.ino).
+3. Select **Generic RP2040** and set 16 MB of flash for the pictured W25Q128. Connect the board by USB, hold BOOTSEL, tap RESET, release BOOTSEL and select the UF2 upload port.
+4. Upload the sketch as written for the receiver. Look for `radio ready` at 115200 baud. For a permitted transmit test, change `TRANSMITTER` to `true` on the second board. Send a single `t` in its serial monitor to request one packet.
+
+```cpp
+#include <RadioLib.h>
+#include <SPI.h>
+
+const bool TRANSMITTER = false;
+
+// NSS, DIO1, NRST, BUSY, as wired in the schematic
+SX1262 radio = new Module(21, 17, 23, 22);
+
+int count = 0;
+
+void setup() {
+  Serial.begin(115200);
+  delay(3000); // time to open the serial monitor
+
+  SPI.setSCK(18);
+  SPI.setTX(19); // MOSI
+  SPI.setRX(20); // MISO
+  SPI.begin();
+
+  // this board uses a plain crystal, not a TCXO
+  radio.tcxoVoltage = RadioLibTCXOVoltage_t::VoltageNone;
+
+  ConfigLoRa_t config;
+  config.frequency = RADIOLIB_UNIT_MEGA(915); // match the hardware and local rules
+  config.power = 0; // dBm
+
+  int state = radio.begin(config);
+  if (state != RADIOLIB_ERR_NONE) {
+    while (true) {
+      Serial.print("radio failed to start, code ");
+      Serial.println(state);
+      delay(2000);
+    }
+  }
+  Serial.println("radio ready");
+}
+
+void loop() {
+  if (TRANSMITTER) {
+    if (Serial.read() != 't') return;
+    String message = "hello " + String(count++);
+    int state = radio.transmit(message);
+    Serial.println(state == RADIOLIB_ERR_NONE ? "sent " + message : "send failed");
+  } else {
+    String message;
+    int state = radio.receive(message);
+    if (state == RADIOLIB_ERR_NONE) {
+      Serial.println("got " + message + ", RSSI " + String(radio.getRSSI()) + " dBm");
+    }
+  }
+}
+```
+
+Open the serial monitor on each board. The transmitter prints what it sends, and the receiver prints it with the signal strength (RSSI), where a number closer to zero is stronger. RadioLib switches `DIO2` for you, so the RF switch follows along. If the radio doesn't start, check the SPI, BUSY and NRST traces and the 32MHz crystal.
+
 # Guidelines for Routing RF Traces
 Since these signals are relatively high frequency (approaching 1GHz), we need to pay *very* special attention to how we route the traces carrying these signals. Below is an oversimplification of some quite complex rules, but these should provide a general guide to follow.
 
 - Ensure traces are impedance-matched
 - Distances are as short as possible
-- No right-angles. Use curved or milled bends if needed
+- Keep the feed straight where possible. Use curves or mitered bends when you need to turn.
 - Every trace has a reference. Control the return path with vias. The goal is to keep the return path as short as possible
 - Any sensitive signal going through a via should have at least 2 surrounding ground vias to minimize parasitic inductance
 
@@ -280,33 +372,20 @@ KiCAD actually has a built-in calculator tool with all sorts of calculations! We
 
 CPWG with Ground is the type of trace we're using. Co-planar just means that there is filled copper surrounding it. With ground just means there's a filled ground plane **under** the trace.
 
-The dielectric constant can be found on the manufacturer's website, but it doesn't have a big effect on the result. I'll use 4.2 as that's JLCPCB's default.
+Enter your manufacturer's dielectric constant, loss tangent, finished copper thickness and the dielectric height H from the top copper to the ground plane on layer 2. Select copper as the conductor. The values in the screenshot belong to one stackup.
 
-Dielectric loss can be kept at 0.02 as FR-4.
+Set the frequency to 915 MHz. For S, enter the actual gap from the feed to the adjacent top-layer ground. Set that same gap in your PCB's zone and clearance rules.
 
-The next setting, DC resistance, is attributed to the type of metal. Since we're using copper, click the 3 dots and select copper.
-
-H is the height of the prepreg. We'll use 0.099, as that's JLCPCB's 3313 stackup setting.
-
-The frequency is 915 MHz!
-
-Finally, for S, we'll use 0.5mm, as that's the KiCAD default for zone fill clearance.
-
-Next, we're targeting 50 ohms, so we can just hit Synthesize! This finallly gives us our trace width to use while routing the RF traces.
+Next, we're targeting 50 ohms, so we can just hit Synthesize! This finally gives us our trace width to use while routing the RF traces.
 
 ![Calculator settings](https://cdn.hackclub.com/01a2b4a0-8202-741b-b724-5971efb6ee1d/72da9fb33151feef3b6083da65eff5379137b407_image.webp)
 
-Let's add this to out KiCAD trace widths:
+Let's add this to our KiCAD trace widths:
 ![Default trace widths](https://cdn.hackclub.com/01a2b4a0-8c61-7fce-a566-4dfcfdb97bbc/460dc292790da11476eaf871edbf2a4ba920a55c_image.webp)
 
 # Appendix
-**frequency** - how often a signal oscillates, often denoted with the unit of hertz, which measures oscillations per second. Each radio transmission happens on a specific frequency, and as long as two signals are on different frequencies, they wont interfere. **this is oversimplified. for additional info, look online!*
+**Frequency** measures oscillations per second in hertz. Nearby channels can still interfere.
 
-**ISM Band** - a license-free section of frequencies for "Industrial, Scientific, and Medical". We'll be using the one between 902-928 MHz.
+**ISM** stands for industrial, scientific and medical. Radio use in these bands is regulated.
 
-**differential** - data values are determined by the difference of two nodes.
-
-**single-ended** - opposite of differential, value is interpreted absolutely as opposed to relatively.
-
-
-[Back to Starter Projects](https://blueprint.hackclub.com/starter-projects)
+**Differential** signals are measured between two conductors. **Single-ended** signals are measured relative to a shared reference, usually ground.

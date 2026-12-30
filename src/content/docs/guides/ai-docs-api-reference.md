@@ -4,14 +4,19 @@ description: "Every endpoint: chat, embeddings, images, OCR, moderation and more
 type: guide
 authors:
   - { name: "Hack Club" }
-source: "https://docs.ai.hackclub.com/api/chat-completions"
+source: "https://docs.ai.hackclub.com/api/chat-completions.html"
 topics: [AI]
 languages: ["Python", "JavaScript"]
 difficulty: intermediate
 time: "30 minutes"
 finish: false
 imported: true
+changed: improved
 ---
+
+Start with [Get started with Hack Club AI](/guides/ai-docs-getting-started/) to create a key. The examples use `YOUR_API_KEY` as a placeholder. Read the key from an environment variable in your server code and keep it out of the browser. Replace example file URLs and local paths with files you have permission to share.
+
+The SDK examples use `npm install @openrouter/sdk` for JavaScript or `python -m pip install openrouter` for Python. The Python HTTP examples use `requests`. You can also run the curl examples without an SDK.
 
 ## Chat Completions
 
@@ -43,9 +48,9 @@ POST /proxy/v1/chat/completions
 
 ### Example Request
 
-::: code-group
+**cURL**
 
-```bash [cURL]
+```bash
 curl https://ai.hackclub.com/proxy/v1/chat/completions \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
@@ -57,26 +62,32 @@ curl https://ai.hackclub.com/proxy/v1/chat/completions \
   }'
 ```
 
-```javascript [JavaScript]
+**JavaScript**
+
+```javascript
 import { OpenRouter } from "@openrouter/sdk";
 
 const client = new OpenRouter({
   apiKey: "YOUR_API_KEY",
-  baseURL: "https://ai.hackclub.com/proxy/v1",
+  serverURL: "https://ai.hackclub.com/proxy/v1",
 });
 
 const response = await client.chat.send({
-  model: "qwen/qwen3-32b",
-  messages: [
-    { role: "user", content: "Tell me a joke." },
-  ],
-  stream: false,
+  chatRequest: {
+    model: "qwen/qwen3-32b",
+    messages: [
+      { role: "user", content: "Tell me a joke." },
+    ],
+    stream: false,
+  },
 });
 
 console.log(response.choices[0].message.content);
 ```
 
-```python [Python]
+**Python**
+
+```python
 from openrouter import OpenRouter
 
 client = OpenRouter(
@@ -94,8 +105,6 @@ response = client.chat.send(
 
 print(response.choices[0].message.content)
 ```
-
-:::
 
 ### Example Response
 
@@ -146,9 +155,9 @@ POST /proxy/v1/embeddings
 
 ### Example Request
 
-::: code-group
+**cURL**
 
-```bash [cURL]
+```bash
 curl https://ai.hackclub.com/proxy/v1/embeddings \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
@@ -158,11 +167,14 @@ curl https://ai.hackclub.com/proxy/v1/embeddings \
   }'
 ```
 
-```python [Python]
+**Python**
+
+```python
 from openrouter import OpenRouter
 
 client = OpenRouter(
     api_key="YOUR_API_KEY",
+    server_url="https://ai.hackclub.com/proxy/v1",
 )
 
 response = client.embeddings.generate(
@@ -174,9 +186,9 @@ embedding_vector = response.data[0].embedding
 print(len(embedding_vector), "dimensions")
 ```
 
-:::
-
 ### Example Response
+
+The vector is shortened here for readability.
 
 ```json
 {
@@ -185,7 +197,7 @@ print(len(embedding_vector), "dimensions")
     {
       "object": "embedding",
       "index": 0,
-      "embedding": [0.0023, -0.0134, 0.0421, ...]
+      "embedding": [0.0023, -0.0134, 0.0421]
     }
   ],
   "model": "qwen/qwen3-embedding-8b",
@@ -432,13 +444,7 @@ Generate images using AI models via the chat completions endpoint.
 
 ### Supported Models
 
-Any model that can output images works, for example:
-
-* `google/gemini-2.5-flash-image` (aka Nano Banana) - fast and cheap
-* `google/gemini-3.1-flash-image` - newer, better quality
-* `google/gemini-3-pro-image` (aka Nano Banana Pro) - highest quality output, but also slower
-
-See the [models list](https://docs.ai.hackclub.com/models-list) for every model with image output.
+Choose a model whose `architecture.output_modalities` includes `image`. For example, the requests below use `google/gemini-2.5-flash-image`. Check the [live models list](https://docs.ai.hackclub.com/models-list.html) if a model is unavailable.
 
 ### Request Parameters
 
@@ -469,9 +475,9 @@ For Gemini image-generation models:
 
 ### Example Request
 
-::: code-group
+**cURL**
 
-```bash [cURL]
+```bash
 curl https://ai.hackclub.com/proxy/v1/chat/completions \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
@@ -491,7 +497,9 @@ curl https://ai.hackclub.com/proxy/v1/chat/completions \
   }'
 ```
 
-```python [Python]
+**Python**
+
+```python
 import base64
 import requests
 
@@ -535,8 +543,6 @@ if result.get("choices"):
         image_bytes = base64.b64decode(base64_data)
         # Save or process image_bytes as needed
 ```
-
-:::
 
 ### Response Format
 
@@ -587,14 +593,14 @@ Send images to vision-capable models for analysis and understanding.
 
 ### Example: Image via URL
 
-::: code-group
+**cURL**
 
-```bash [cURL]
+```bash
 curl https://ai.hackclub.com/proxy/v1/chat/completions \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "google/gemini-2.5-flash",
+    "model": "google/gemini-2.5-flash-lite",
     "messages": [
       {
         "role": "user",
@@ -612,7 +618,9 @@ curl https://ai.hackclub.com/proxy/v1/chat/completions \
   }'
 ```
 
-```javascript [JavaScript]
+**JavaScript**
+
+```javascript
 const response = await fetch('https://ai.hackclub.com/proxy/v1/chat/completions', {
   method: 'POST',
   headers: {
@@ -620,7 +628,7 @@ const response = await fetch('https://ai.hackclub.com/proxy/v1/chat/completions'
     'Content-Type': 'application/json',
   },
   body: JSON.stringify({
-    model: 'google/gemini-2.5-flash',
+    model: 'google/gemini-2.5-flash-lite',
     messages: [
       {
         role: 'user',
@@ -645,7 +653,9 @@ const data = await response.json();
 console.log(data.choices[0].message.content);
 ```
 
-```python [Python]
+**Python**
+
+```python
 import requests
 
 response = requests.post(
@@ -655,7 +665,7 @@ response = requests.post(
         "Content-Type": "application/json"
     },
     json={
-        "model": "google/gemini-2.5-flash",
+        "model": "google/gemini-2.5-flash-lite",
         "messages": [{
             "role": "user",
             "content": [
@@ -675,13 +685,11 @@ result = response.json()
 print(result["choices"][0]["message"]["content"])
 ```
 
-:::
-
 ### Example: Base64-encoded Image
 
-::: code-group
+**JavaScript**
 
-```javascript [JavaScript]
+```javascript
 // Convert image to base64
 const imageBuffer = await fetch('https://example.com/image.jpg').then(r => r.arrayBuffer());
 const base64Image = Buffer.from(imageBuffer).toString('base64');
@@ -693,7 +701,7 @@ const response = await fetch('https://ai.hackclub.com/proxy/v1/chat/completions'
     'Content-Type': 'application/json',
   },
   body: JSON.stringify({
-    model: 'google/gemini-2.5-flash',
+    model: 'google/gemini-2.5-flash-lite',
     messages: [
       {
         role: 'user',
@@ -718,7 +726,9 @@ const data = await response.json();
 console.log(data.choices[0].message.content);
 ```
 
-```python [Python]
+**Python**
+
+```python
 import base64
 import requests
 
@@ -735,7 +745,7 @@ response = requests.post(
         "Content-Type": "application/json"
     },
     json={
-        "model": "google/gemini-2.5-flash",
+        "model": "google/gemini-2.5-flash-lite",
         "messages": [{
             "role": "user",
             "content": [
@@ -755,15 +765,13 @@ result = response.json()
 print(result["choices"][0]["message"]["content"])
 ```
 
-:::
-
 ### Response Format
 
 ```json
 {
   "id": "chatcmpl-123",
   "object": "chat.completion",
-  "model": "google/gemini-2.5-flash",
+  "model": "google/gemini-2.5-flash-lite",
   "choices": [
     {
       "index": 0,
@@ -792,8 +800,6 @@ These proxy TypeSafe's API. Send the same JSON body you would send to TypeSafe, 
 
 ::: tip Using the official SDKs
 The proxy also serves `/proxy/v1/jev/v1/systemone` and `/proxy/v1/jev/v1/models`, which mirror TypeSafe's own paths. Point the [TypeSafe JavaScript or Python SDK](https://docs.typesafe.ai/sdk) at `https://ai.hackclub.com/proxy/v1/jev` as the base URL and everything works unchanged. See the examples below.
-:::
-
 ### Authentication
 
 ```bash
@@ -805,7 +811,7 @@ Content-Type: application/json
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `state` | string | object | array | Yes | The content to evaluate. A plain string for text, or structured data. |
+| `state` | string, object or array | Yes | The content to evaluate. A plain string for text, or structured data. |
 | `questions` | object | Yes | A map of question id to question. Each question is a `noul`, `choice` or `score` (see below). |
 | `model` | string | No | Model to use. Default: `jev-latest`. |
 
@@ -852,9 +858,9 @@ All three question types share `type` and `instructions`. Each adds its own `cri
 
 ### Example
 
-::: code-group
+**cURL**
 
-```bash [cURL]
+```bash
 curl https://ai.hackclub.com/proxy/v1/jev/systemone \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
@@ -884,7 +890,9 @@ curl https://ai.hackclub.com/proxy/v1/jev/systemone \
   }'
 ```
 
-```javascript [JavaScript]
+**JavaScript**
+
+```javascript
 import { TypeSafeClient, noul, choice, score } from "@typesafe-ai/sdk";
 
 const client = new TypeSafeClient({
@@ -914,7 +922,9 @@ console.log(result.answers.department.choice); // "technical"
 console.log(result.answers.frustration.score); // 1.6
 ```
 
-```python [Python]
+**Python**
+
+```python
 from typesafe_sdk import TypeSafeClient, Noul, Choice, Score
 
 client = TypeSafeClient(
@@ -945,8 +955,6 @@ print(response.nouls["is_urgent"].noul)        # 0.92
 print(response.choices["department"].choice)   # "technical"
 print(response.scores["frustration"].score)    # 1.6
 ```
-
-:::
 
 ### Response
 
@@ -1010,7 +1018,14 @@ For all supported request and response fields, question types, and design patter
 
 ## Models List
 
-Browse all available models on Hack Club AI. This list is updated whenever the docs are deployed; for the live list, call [`GET /proxy/v1/models`](https://docs.ai.hackclub.com/api/get-models).
+| Task | Example model ID |
+| --- | --- |
+| Chat | `qwen/qwen3-32b` |
+| Embeddings | `qwen/qwen3-embedding-8b` |
+| Image input | `google/gemini-2.5-flash-lite` |
+| Image generation | `google/gemini-2.5-flash-image` |
+
+For the current selection, [browse the catalog](https://docs.ai.hackclub.com/models-list.html) or use [Get Models](#get-models). Copy an `id` from `data` into your request's `model` field. Check each model's input and output modalities before sending a file.
 
 ## Moderations
 
@@ -1180,8 +1195,6 @@ POST /proxy/v1/ocr
 
 ::: tip
 To process a local file, send it as a base64 data URI, e.g. `"document_url": "data:application/pdf;base64,..."` or `"image_url": "data:image/png;base64,..."`. Requests are capped at 20 MB, so for larger files, upload them to a public HTTPS URL instead.
-:::
-
 ### Response Formats
 
 Use these for `document_annotation_format` or `bbox_annotation_format`:
@@ -1440,9 +1453,9 @@ POST /proxy/v1/responses
 
 The simplest way to use the API:
 
-::: code-group
+**cURL**
 
-```bash [cURL]
+```bash
 curl https://ai.hackclub.com/proxy/v1/responses \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
@@ -1453,7 +1466,9 @@ curl https://ai.hackclub.com/proxy/v1/responses \
   }'
 ```
 
-```javascript [JavaScript]
+**JavaScript**
+
+```javascript
 const response = await fetch('https://ai.hackclub.com/proxy/v1/responses', {
   method: 'POST',
   headers: {
@@ -1471,7 +1486,9 @@ const result = await response.json();
 console.log(result);
 ```
 
-```python [Python]
+**Python**
+
+```python
 import requests
 
 response = requests.post(
@@ -1491,15 +1508,13 @@ result = response.json()
 print(result)
 ```
 
-:::
-
 ### Structured Message Input
 
 For more complex conversations, use the message array format:
 
-::: code-group
+**cURL**
 
-```bash [cURL]
+```bash
 curl https://ai.hackclub.com/proxy/v1/responses \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
@@ -1521,7 +1536,9 @@ curl https://ai.hackclub.com/proxy/v1/responses \
   }'
 ```
 
-```javascript [JavaScript]
+**JavaScript**
+
+```javascript
 const response = await fetch('https://ai.hackclub.com/proxy/v1/responses', {
   method: 'POST',
   headers: {
@@ -1549,7 +1566,9 @@ const response = await fetch('https://ai.hackclub.com/proxy/v1/responses', {
 const result = await response.json();
 ```
 
-```python [Python]
+**Python**
+
+```python
 import requests
 
 response = requests.post(
@@ -1578,8 +1597,6 @@ response = requests.post(
 
 result = response.json()
 ```
-
-:::
 
 ### Example Response
 
@@ -1617,9 +1634,12 @@ result = response.json()
 
 Set `stream: true` to receive responses as server-sent events (SSE):
 
-::: code-group
+**JavaScript (Node.js, save as `stream.mjs`)**
 
-```javascript [JavaScript]
+```javascript
+import { createInterface } from 'node:readline';
+import { Readable } from 'node:stream';
+
 const response = await fetch('https://ai.hackclub.com/proxy/v1/responses', {
   method: 'POST',
   headers: {
@@ -1634,33 +1654,21 @@ const response = await fetch('https://ai.hackclub.com/proxy/v1/responses', {
   }),
 });
 
-const reader = response.body?.getReader();
-const decoder = new TextDecoder();
+if (!response.ok || !response.body) throw new Error("HTTP " + response.status);
 
-while (true) {
-  const { done, value } = await reader.read();
-  if (done) break;
-
-  const chunk = decoder.decode(value);
-  const lines = chunk.split('\n');
-
-  for (const line of lines) {
-    if (line.startsWith('data: ')) {
-      const data = line.slice(6);
-      if (data === '[DONE]') return;
-
-      try {
-        const parsed = JSON.parse(data);
-        console.log(parsed);
-      } catch (e) {
-        // Skip invalid JSON
-      }
-    }
-  }
+// An event can span several network chunks. Read complete lines.
+const lines = createInterface({ input: Readable.fromWeb(response.body) });
+for await (const line of lines) {
+  if (!line.startsWith('data:')) continue;
+  const data = line.slice(5).trim();
+  if (data === '[DONE]') break;
+  if (data) console.log(JSON.parse(data));
 }
 ```
 
-```python [Python]
+**Python**
+
+```python
 import requests
 import json
 
@@ -1692,8 +1700,6 @@ for line in response.iter_lines():
             except json.JSONDecodeError:
                 continue
 ```
-
-:::
 
 ### Multi-Turn Conversations
 
@@ -1734,8 +1740,6 @@ const response = await fetch('https://ai.hackclub.com/proxy/v1/responses', {
 
 ::: info
 The `id` and `status` fields are required for any `assistant` role messages in conversation history.
-:::
-
 ## Token Stats
 
 Get token usage statistics for your account.

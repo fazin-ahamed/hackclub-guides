@@ -12,105 +12,61 @@ time: "30 minutes"
 finish: false
 imported: true
 license: "CC BY-SA 4.0"
+changed: rewritten
 ---
 
-Docker keeps projects contained and bundles all python/node versions, dependencies, and OS libraries into one image! This is best for web apps, projects with databases, etc. If you're hosting a Discord/Slack bot or a simple script, you might want to consider using [PM2](/guides/nest-pm2/) or [Systemd](/guides/nest-systemd/) instead.
+Docker lets you run an app with its own runtime and libraries. We'll start a small web server with Docker Compose, check its logs and shut it down again.
 
 ### 1. Installation
 
-Run this command to update and install docker and its dependencies on your container.
+On a Linux server you administer, run `docker compose version` first. If the plugin is already installed and your account has access to Docker, skip to step 2. On a managed host, check whether Docker is available to your account. Installing the engine needs administrator privileges.
 
-**Debian**
-
-```bash
-apt update
-apt install ca-certificates curl gnupg -y
-
-install -m 0755 -d /etc/apt/keyrings
-curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
-chmod a+r /etc/apt/keyrings/docker.asc
-
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/debian bookworm stable" | tee /etc/apt/sources.list.d/docker.list
-
-apt update
-apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
-docker run hello-world
-```
-
-**Ubuntu**
+Check your distribution with `cat /etc/os-release`. On a fresh server, follow Docker's apt repository instructions for [Debian](https://docs.docker.com/engine/install/debian/) or [Ubuntu](https://docs.docker.com/engine/install/ubuntu/). They read the release codename from that file. Install the engine and the Compose plugin, then test them.
 
 ```bash
-apt update
-apt install ca-certificates curl gnupg -y
-
-install -m 0755 -d /etc/apt/keyrings
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
-chmod a+r /etc/apt/keyrings/docker.asc
-
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu noble stable" | tee /etc/apt/sources.list.d/docker.list
-
-apt update
-apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
-docker run hello-world
+sudo docker run --rm hello-world
+sudo docker compose version
 ```
 
-If you see a "Hello from Docker!" message, you're good.
+If you see “Hello from Docker!” and a Compose version, you're good. The examples below use `sudo`. Leave it off if your account already has Docker access.
 
-### 2. Project Setup
+### 2. Project setup
 
-Create a `docker-compose.yml` . You can use a dockerfile, but the docker compose file is simpler for beginners and scales more easily! Below is a template.
+Make a fresh folder and open a terminal inside it. Create `public/index.html` with a line like `<h1>Hello from Docker!</h1>`. Alongside the `public` folder, save this as `compose.yaml`.
 
 ```yaml
 services:
-   web:
-     image: <image>          # base image for your language, see table below
-     container_name: myapp
-     restart: unless-stopped
-     working_dir: /app
-     volumes:
-       - .:/app
-     command: sh -c "<install command> && <run command>"
-     env_file:
-       - .env
+  web:
+    image: python:3-slim
+    working_dir: /app
+    volumes:
+      - ./public:/app:ro
+    command: python -m http.server 8000
+    ports:
+      - "127.0.0.1:8080:8000"
+    restart: unless-stopped
 ```
 
-Swap `<image>` and `<install command> && <run command>` for your language:
-| Language | `image` | `command` |
-| --- | --- | --- |
-| Python | `python:3.12-slim` | `pip install -r requirements.txt && python3 app.py` |
-| Node.js | `node:20-slim` | `npm install && node index.js` |
-| Bun | `oven/bun:slim` | `bun install && bun run index.ts` |
-| Go | `golang:1.22-alpine` | `go mod download && go run main.go` |
-| Rust | `rust:slim` | `cargo build --release && ./target/release/app` |
-If your language isn't listed, just search it up! Docker has hundreds of compatible images!
-
-Then, setup your environment variables and secrets in the same directory as the `docker-compose.yml`, and add `.env` to `.gitignore` so you don't accidentally leak them to GitHub.
-
-Finally, run your code!
+Compose downloads the Python image and starts the `web` service in `/app`. The volume makes just your `public` folder visible there, read-only. Port 8080 on the server loops back to port 8000 in the container, so this demo stays local to the server. `unless-stopped` restarts the service if it exits unexpectedly.
 
 ```bash
-docker compose up -d
+sudo docker compose up -d
+sudo docker compose ps
+curl http://127.0.0.1:8080/
 ```
 
-Check to make sure it's running:
+`-d` runs the container in the background. Look for a running `web` service and the HTML you wrote. Change the heading, save and run `curl` again. A mounted file updates immediately. For changes to `compose.yaml`, run `sudo docker compose up -d` again to apply them.
 
-```bash
-docker compose ps
-```
-
-When you edit your code, you can easily restart your docker container!
-
-```bash
-docker compose restart web
-```
+For your own app, choose its runtime image, point `command` at your start command and match the container port to the one your app listens on. Serve only public files with the demo server. Never put secrets in `public/`.
 
 ### 3. Helpful Commands
 
 | Command | What it does |
 | --- | --- |
-| `docker compose ps` | List your project's containers |
-| `docker compose logs -f <service>` | Live-tail a service's logs |
-| `docker compose restart <service>` | Restart one service |
-| `docker compose down` | Stop everything |
-| `docker exec -it <name> bash` | Get a shell inside a running container |
-| `docker system prune -af` | Clean up unused images/cache |
+| `sudo docker compose ps` | List this project's containers |
+| `sudo docker compose logs -f web` | Watch requests as they arrive. Ctrl+C leaves the log viewer. |
+| `sudo docker compose restart web` | Restart the web service |
+| `sudo docker compose exec web sh` | Open a shell in the running container |
+| `sudo docker compose down` | Stop and remove this project's containers and default network |
+
+Run `sudo docker compose down` when you're done. `sudo docker compose ps` should now show no running services.

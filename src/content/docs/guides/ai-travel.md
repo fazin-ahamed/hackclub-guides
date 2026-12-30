@@ -30,13 +30,11 @@ However, you might have run into a problem: you can't think of things to do! For
 This is where we can use AI and code to solve our problem by making an AI travel itinerary planner:
 ![Live Demo Gif](https://cdn.hackclub.com/01a28fe7-3e22-713e-8b50-76e6b0a6c3a5/0plantripwithaigif.gif)
 
-There is no verified live demo link for this guide.
-
 ## What you'll build
 
 The page collects a destination and two dates. A small Node server checks those values, asks an AI provider for an itinerary, checks the returned data, and sends a simple JSON response back to the page. The browser then adds each event to the page using DOM methods, so model text is treated as text and never as HTML.
 
-You need Node.js 20.6 or newer. [Set up a Node.js project](/guides/place-to-code/#nodejs) on your computer if you don't have it yet. The examples use Node's built-in HTTP server and `fetch`, so no extra packages are needed. The API key must be provided in a `.env` file.
+You need Node.js 20.6 or newer. [Set up a Node.js project](/docs/place-to-code/#nodejs) on your computer if you don't have it yet. The examples use Node's built-in HTTP server and `fetch`, so no extra packages are needed. The API key must be provided in a `.env` file.
 
 ## 1. Create the page
 
@@ -117,7 +115,7 @@ The browser-to-server body will look like this:
 }
 ```
 
-The server creates a different request for the provider. The API key is sent only in the server's `Authorization` header. The example uses the Chat Completions API with JSON mode. Choose a model available to your API account and set its name in `OPENAI_MODEL`; see [OpenAI's model documentation](https://platform.openai.com/docs/models). A model's answer is still untrusted input, so the server validates it before returning anything.
+The server creates a different request for the provider. The API key is sent only in the server's `Authorization` header. The example uses the Chat Completions API with JSON mode. Choose a model that supports Chat Completions with JSON mode in [OpenAI's model documentation](https://developers.openai.com/api/docs/models) and set its name in `OPENAI_MODEL`. A model's answer is still untrusted input, so the server validates it before returning anything.
 
 ## 4. Configure the server
 
@@ -127,7 +125,7 @@ Create `package.json`:
 {
   "type": "module",
   "scripts": {
-    "start": "node server.mjs"
+    "start": "node --env-file=.env server.mjs"
   }
 }
 ```
@@ -143,7 +141,7 @@ For local development, create `.env`:
 
 ```dotenv
 OPENAI_API_KEY=put_your_secret_key_here
-OPENAI_MODEL=gpt-4o-mini
+OPENAI_MODEL=gpt-6-luna
 PORT=3000
 ```
 
@@ -227,7 +225,7 @@ async function handleItinerary(req, res) {
     return;
   }
 
-  const prompt = `Suggest 2 or 3 realistic activities per day for a club trip to ${location.trim()} from ${startDate} through ${endDate}. Return an object with an "events" array. Each event must have exactly these fields: "date" (YYYY-MM-DD), "eventTitle" (string), "startTime" (24-hour HH:MM), and "endTime" (24-hour HH:MM). Use dates inside the trip range. Do not include markdown.`;
+  const prompt = `Suggest 2 or 3 realistic activities per day for a club trip to ${location.trim()} from ${startDate} through ${endDate}. Return a JSON object with an "events" array. Each event must have exactly these fields: "date" (YYYY-MM-DD), "eventTitle" (string), "startTime" (24-hour HH:MM), and "endTime" (24-hour HH:MM). Use dates inside the trip range. Do not include markdown.`;
 
   try {
     const upstream = await fetch("https://api.openai.com/v1/chat/completions", {
@@ -285,7 +283,7 @@ export const server = createServer(async (req, res) => {
 });
 
 if (process.env.NODE_ENV !== "test") {
-  server.listen(port, () => console.log(`Trip planner running at http://localhost:${port}`));
+  server.listen(port, "localhost", () => console.log(`Trip planner running at http://localhost:${port}`));
 }
 ```
 
@@ -348,7 +346,7 @@ form.addEventListener("submit", async (event) => {
 For local development, load `.env` and start the server from the project folder:
 
 ```sh
-node --env-file=.env server.mjs
+npm start
 ```
 
 Open `http://localhost:3000`, enter a destination and dates, and submit. The server and page must use the same origin so `/api/itinerary` reaches this server.

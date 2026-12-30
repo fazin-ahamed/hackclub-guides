@@ -7,21 +7,17 @@ authors:
 source: "https://github.com/hackclub/haxmas/blob/main/src/content/day-11.md"
 topics: ["Web"]
 languages: ["TypeScript", "CSS"]
+ysws: haxmas
 difficulty: beginner
 time: "2-3 hours"
 finish: false
 imported: true
+changed: improved
 ---
-
-:::note
-First written for Haxmas, a December 2025 event that has ended, so its prizes and submission steps no longer apply.
-:::
 
 This workshop will _hopefully_ teach you how to make a simple blog using [Astro](https://astro.build) in about 2 to 3 hours :3
 
 The example project for this workshop can be found here: [https://haxmas-day-11.shymike.dev](https://haxmas-day-11.shymike.dev)
-
-#### You can follow the guide [on the github repository](https://github.com/ImShyMike/haxmas-day-11) if you want syntax highlighting on the code blocks!
 
 Have fun!
 
@@ -31,53 +27,40 @@ Have fun!
 
 ## Prerequisites
 
-Before starting this workshop, make sure you have the following installed on your machine:
-
-- [Bun](https://bun.sh) ([npm](https://www.npmjs.com/package/npm) also works but I will be using Bun)
-- A [GitHub](https://github.com) account
-- An IDE (I will be using [VSCode](https://code.visualstudio.com))
-- A [Cloudflare](https://cloudflare.com) account (or any other hosting provider that supports Astro, the guide will use Cloudflare)
-
-#### Cloudflare will be used in this guide to host the blog but you can use any other hosting provider that supports Astro! (Vercel, Netlify, etc)
+Install a current [Node.js LTS release](https://nodejs.org/en/download/) with npm and [Git](https://git-scm.com/downloads/). I'll use [VS Code](https://code.visualstudio.com/) as my editor. For the optional deployment, you'll need [GitHub](https://github.com/) and [Cloudflare](https://cloudflare.com/) accounts.
 
 ## 1) Create a new Astro project
 
 To start, set up a new Astro project by running the following command in your terminal:
 
 ```bash
-bun create astro@latest -- --template minimal
+npm create astro@latest -- --template minimal
 ```
 
-Give your project a name (e.g., `haxmas-day-11`) and navigate into the project's directory:
+Name the folder `my-blog`. Say yes to installing dependencies and initializing Git. Then go into that folder and start the development server.
 
 ```bash
-cd haxmas-day-11
-```
-
-Then install the base dependencies with:
-
-```bash
-bun i
-```
-
-Woah! That was easy! :D
-
-Now start the development server with:
-
-```bash
-bun dev
+cd my-blog
+npm run dev
 ```
 
 You should now be able to head over to `http://localhost:4321` and see your new Astro project running!
 
 ![astro dev server](https://cdn.hackclub.com/01a2b487-543a-7217-b43e-3f56f073c233/setup.png)
 
-## 2) Installing dependencies
+## 2) Prepare the stylesheets
 
-No extra dependencies are required but if you are familiar with [tailwindcss](https://tailwindcss.com), you can install it by running:
+Open the `my-blog` folder in your editor. Create `src/styles/global.css` and `src/styles/post.css` now. Our pages import both files, so they need to exist even if you're saving the styling for later.
 
-```bash
-bun astro add tailwind
+```css title="src/styles/global.css"
+body { font: 1.1rem/1.6 system-ui, sans-serif; margin: 0; }
+.page-shell { max-width: 42rem; margin: 3rem auto; padding: 0 1rem; }
+img { max-width: 100%; height: auto; }
+```
+
+```css title="src/styles/post.css"
+.post header { border-bottom: 1px solid currentColor; }
+.post .date { font-size: 0.9rem; }
 ```
 
 ## 3) The structure
@@ -104,7 +87,7 @@ src
 └── content.config.ts
 ```
 
-If you want a starting point for styling, you can copy the CSS files in [this folder](https://github.com/ImShyMike/haxmas-day-11/tree/main/haxmas-day-11/src/styles). **(I'll be using this styling throughout the workshop)**
+Create the remaining folders as you go. I'm using extra styling in the screenshots, so your pages may look simpler.
 
 Don't worry about the contents of each file yet, that will be done later :P
 
@@ -113,7 +96,8 @@ Don't worry about the contents of each file yet, that will be done later :P
 Astro will need to read and parse our markdown files, for that we will need to configure stuff in `content.config.ts` so the posts in `src/content/posts` can be read properly.
 
 ```ts
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 const blog = defineCollection({
@@ -133,7 +117,7 @@ const blog = defineCollection({
 export const collections = { blog };
 ```
 
-Astro can now read and parse our markdown files! Let's create some blog posts! :3
+The `glob` loader finds Markdown files, even in subfolders. The [collection schema](https://docs.astro.build/en/guides/content-collections/) checks their frontmatter. `z.coerce.date()` turns the publication date into a `Date` so we can sort the posts. The collection is named `blog`, which is what we'll pass to `getCollection` later. Let's write a post! :3
 
 ## 5) Creating blog posts
 
@@ -141,11 +125,11 @@ To create a blog post, create a new markdown file in the `src/content/posts` dir
 
 I will be using the following markdown file as an example: `hello-world.md`
 
-```md
+```text
 ---
 title: Hello, World!
 description: This is a very cool workshop
-pubDate: Aug 08 2025
+pubDate: 2025-08-08
 ---
 
 # This is a title
@@ -156,7 +140,7 @@ This is a very cool blog post that was made using markdown :3
 
 You can make stuff __bold__, *italic*, or even ~~strikethrough~~ like in regular markdown!
 
-![image from lorem picsum](https://picsum.photos/800/400)
+
 ```
 
 ## 6) Making the homepage
@@ -270,6 +254,8 @@ const { Content } = await render(post);
 </BlogPost>
 ```
 
+For `hello-world.md`, `post.id` is `hello-world`. `getStaticPaths()` asks Astro to build `/posts/hello-world` and passes that post into the page. `render(post)` turns the Markdown into a `Content` component, and the layout’s `<slot />` is where it appears.
+
 Oh no! We're missing a `FormattedDate` component!
 
 _Wait, what's a component?_ It's a reusable piece of code that can be used in many different places on your website.
@@ -288,6 +274,7 @@ const { date } = Astro.props;
 <time datetime={date.toISOString()}>
     {
         date.toLocaleDateString('en-us', {
+            timeZone: 'UTC',
             year: 'numeric',
             month: 'short',
             day: 'numeric',
@@ -300,7 +287,7 @@ const { date } = Astro.props;
 
 You can now head over to `http://localhost:4321/posts/hello-world` (or whatever you named your markdown file) to see your blog post live!
 
-_(if you see an error about missing content or incorrect types, stop the dev server and start it again with `bun dev`)_
+_(if you see an error about missing content or incorrect types, stop the dev server and start it again with `npm run dev`)_
 
 ![blog post](https://cdn.hackclub.com/01a2b487-68d3-70b8-af19-51d545588cde/post.png)
 
@@ -370,9 +357,20 @@ Want to implement more features into your blog? Check out [Astro's official blog
 
 ## 11) Deploying to Cloudflare Pages
 
-#### You can use any hosting provider that supports Astro if you know how to use it!
+First stop the development server with Ctrl+C. Run `npm run build` and check that the output in `dist/` contains your homepage, post list and post. With `npm run preview`, open the address printed in the terminal and follow **See Posts** to your article. Stop the preview with Ctrl+C.
 
-To deploy your very amazing blog to Cloudflare Pages:
+Create an **empty** repository called `my-blog` on GitHub. Leave its README, licence and gitignore options unchecked. From your project folder, check `git status`. Make sure the generated `.gitignore` excludes `node_modules/` and `dist/`, and leave out any secrets. Replace `YOUR-USERNAME` below.
+
+```bash
+git add .
+git diff --cached --stat
+git commit -m "Build my Markdown blog"
+git branch -M main
+git remote add origin https://github.com/YOUR-USERNAME/my-blog.git
+git push -u origin main
+```
+
+Refresh GitHub and check that `package.json` and `src` are at the top level. Now [connect the repository to Cloudflare Pages](https://developers.cloudflare.com/pages/get-started/git-integration/).
 
 - Go to the [Cloudflare Pages](https://pages.cloudflare.com) website and log in to your Cloudflare account.
 
@@ -387,12 +385,14 @@ To deploy your very amazing blog to Cloudflare Pages:
 - Edit the following settings:
   - **Project name**: Your project name
   - **Framework preset**: `Astro`
-  - **Build command**: `bun run build`
+  - **Production branch**: `main`
+  - **Build command**: `npm run build`
+  - **Build output directory**: `dist`
 
 ![cloudflare pages deployment](https://cdn.hackclub.com/01a2b487-8864-7851-981e-6de8c9edda23/create-deployment.png)
 
 - Click `Save and Deploy`.
 
-You're done! After a few seconds, your blog should be live on Cloudflare Pages!
+Once the build succeeds, open the Pages URL and follow the link to your first post. To add another post, save a new Markdown file with its own frontmatter, commit it and push to `main`. Pages will rebuild your site!
 
 ![cloudflare pages deployed](https://cdn.hackclub.com/01a2b487-8fa2-711c-bf8c-07499e3d3f14/success.png)

@@ -8,11 +8,17 @@ authors:
 source: "https://github.com/hackclub/printboard/blob/main/guides/onshape.html"
 topics: [CAD]
 languages: []
+ysws: printboard
 difficulty: beginner
 time: "30 minutes"
 finish: false
 imported: true
+changed: rewritten
 ---
+
+A pegboard hook has two jobs. The arm holds your item, and the clips catch behind the board so the arm doesn’t pull out. We’ll model them separately and join them into a single part.
+
+Before opening Onshape, measure a slot’s width and height, the thickness of your board and the distance between the **centres** of two slots in the same row. Check there’s space for the clips behind the board. The screenshots show an example sketch. Use your own measurements for the fit.
 
 ## Step 1: Create a New Document
 
@@ -28,9 +34,11 @@ In your new project, select the Top Plane in the workspace. Click on the Sketch 
 
 ![Looking straight down at the Top plane](https://cdn.hackclub.com/01a2b4aa-1dbf-7971-933c-1cdeb78b15c8/sketch2.png)
 
-## Step 3: Creating the Hooks
+## Step 3: Sketch the base
 
-Draw two circles, each 4.5mm in diameter (use the dimension tool which looks like a arrow between 2 lines to set exact diameters), spaced 25mm apart center-to-center. You can ensure they are spaced the right distance by creating a line between them (make sure it is touching the sides of both of them) and then using the dimension tool to set the line to 25mm. after doing this, you may delete the line. Draw a rectangle connecting the two circles to form the base of your hook. Use the dimension tool on the rectangle and set the thickness to 3mm or more (depending on what you want it to hold)
+Think of the Top plane as the front of your pegboard. Draw two 4 mm circles on the horizontal axis, equally far from the origin, one on either side. Use **Dimension** and click both centre points. Enter the centre spacing you measured, including `mm` if your document uses inches.
+
+Draw a rectangle between the centres, 3 mm high and centred on the axis. Its ends should overlap the circles. The circles mark where you’ll attach the clips.
 
 ![Two circles of 0.157 inch, 0.984 inch apart, joined by a line](https://cdn.hackclub.com/01a2b4aa-2437-7433-bec2-267f74357192/circles.png)
 
@@ -38,24 +46,29 @@ Draw two circles, each 4.5mm in diameter (use the dimension tool which looks lik
 
 ## Step 4: Extruding the Base
 
-Exit the sketch by clicking the Finish Sketch button in the window that popped up earlier. Use the Extrude tool to give the base thickness, Extrude it to 5mm using the tool that looks like a gray square in front of a white one.
+Finish the sketch with the check mark. Choose **Extrude → New**. Select all the shaded regions of the base, including both round ends, and set the depth to 5 mm. The parts list should show one part. The broad face on the Top plane is the back and the opposite face is the front.
 
 ![Extruding the base by 5 mm](https://cdn.hackclub.com/01a2b4aa-359c-7bce-8bfe-75d04d27d1db/extrude.png)
 
 ## Step 5: Design the Hook Arm
 
-Create a new sketch on the front face of the base you just created (change to the front face using the square in the top right corner). Draw a curved/angled line representing the hook arm extending downward from the base using the tool that looks like a bendy line (the spline tool). Use the Offset tool (looks like a tilted heart) to create a profile for the hook arm (around 3mm wide). Use the line tool to create a line connecting the two bendy lines you should now have (make sure to create lines connecting both ends, even the ends that are touching the object you made earlier). Click the finish sketch button.
+Start a sketch on the **Right** plane, which cuts through the middle of the base. View the sketch straight on. From the front edge of the base, draw a line projecting out from the board, then a short line turning up at the tip. This lip keeps things from sliding off. Choose the reach to suit what you want to hang.
+
+Offset both lines by 3 mm to form the inside of the hook. Connect the two tips and close the other end just inside the base. Look for a shaded L shape. If it isn’t shaded, zoom in and connect any loose endpoints.
 
 ## Step 6: Extrude the Hook Arm
 
-Use the Extrude tool to give the hook arm thickness. Extrude it to 10mm to create a sturdy hook.
+Finish the sketch. Select the L shape and choose **Extrude → Add**. Use **Symmetric** with a 10 mm total width so the arm straddles the centre of the base. Check the preview from above before accepting.
 
 ## Step 7: Add Pegboard Clips
 
-Go back to the base sketch, Draw small extensions that act as clips to fit securely into the Skådis holes. These clips should be slightly smaller than 4.5mm to ensure a snug fit. You should extrude these clips by 5mm outward from the back of the base.
+1. Start a new sketch on the back of the base. Draw a small rectangle centred on each circle. Make the rectangles narrower than the slots, and short enough that each will fit through a slot with room to slide down.
+2. Select both rectangles and use **Extrude → Add** toward the back. Extend them a little beyond the thickness of your board. Those two stems pass through the slots.
+3. Sketch a rectangle on each stem’s end face. Match the stem’s width, but extend the lower edge downward to form a lip. Make sure the total height of the rectangle is still smaller than the slot height. Extrude both rectangles outward with **Add**, leaving enough space behind the board.
+4. From the side, check for a gap between each lip and the base slightly wider than your board. The lips should point down while the hook points up. After insertion, sliding the base down lets the lips catch behind the board.
 
 ## Step 8: Fillet Edges
 
-Use the Fillet tool to round the edges of the hook and the clips. This makes it look better and makes it more flexible.
+Round the exposed arm edges with a small **Fillet**. Leave the clip contact faces flat. The parts list should still show a single part.
 
-Thank you for following the guide!
+Right-click the part and choose **Export**. For a test print, select STL in millimetres. Check that both clips go through the slots together and catch when you slide the base down. If they bind, change the clip sketch or the stem length before printing another.

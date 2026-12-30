@@ -1,6 +1,6 @@
 ---
 title: "Block ads on your network with Pi-hole"
-description: "Block ads and trackers for every device on your home network."
+description: "Run Pi-hole in Docker and test DNS blocking on one device before changing your network."
 type: guide
 authors:
   - { name: "Ad-archer", github: "AD-Archer" }
@@ -15,122 +15,67 @@ languages: ["Bash"]
 difficulty: beginner
 time: "30 minutes"
 imported: true
+changed: rewritten
 ---
 
 
-:::note[First written for CloudFALL]
-CloudFALL was a Hack Club program that has ended, so its points, tiers and prizes no longer apply. The guide itself still works.
-:::
-
-Pi-hole is a Linux network-level advertisement and Internet tracker blocking application which acts as a DNS sinkhole and optionally a DHCP server, intended for use on a private network. It is designed for low-power embedded devices with network capability, such as the Raspberry Pi, but can be installed on almost any Linux system. As well as importing externally prepared blocklists, Pi-hole can be configured to block specific websites or apply parental controls.
+Pi-hole blocks ads and trackers by answering DNS requests. When a device asks for the address of a domain on your blocklist, Pi-hole can block that lookup. Let's try it on one device before changing anything for the rest of the house.
 
 ## Prerequisites
 
-### Hardware
+- A Linux computer on a private network you manage. A Raspberry Pi works, but isn't required. Check [Pi-hole's prerequisites](https://docs.pi-hole.net/main/prerequisites/) for supported systems.
+- A stable LAN address for the computer. A DHCP reservation in your router is fine. We'll use `192.168.1.50` as an example. Replace it everywhere with your computer's LAN address.
+- [Docker Engine and Compose](https://docs.docker.com/compose/install/). Check that `docker compose version` works.
 
-Pi-hole is very lightweight and does not require much processing power
+### Check the ports
 
-- Min. 2GB free space, 4GB recommended
-- 512MB RAM
+Run `sudo ss -lntup 'sport = :53'` on the host. DNS uses port 53 over both TCP and UDP. On Ubuntu, `systemd-resolved` often listens on the loopback address `127.0.0.53`. We'll bind Docker to the LAN address specifically so those two listeners can coexist.
 
-> [!NOTE]
-> A Pi-hole branded kit, including everything you need to get started, can be purchased from The Pi Hut, [here](https://thepihut.com/products/official-pi-hole-raspberry-pi-4-kit).
+If port 53 is busy on the LAN address or on all interfaces, identify the service before continuing. For a conflict with `systemd-resolved`, read [Pi-hole's port 53 guidance](https://docs.pi-hole.net/docker/tips-and-tricks/). Don't stop your host's DNS service without a working replacement.
 
-Despite the name, you are not limited to running Pi-hole on a Raspberry Pi.
-Any hardware that runs one of the supported operating systems will do!
+## Start Pi-hole
 
-### IP Addressing
-
-Pi-hole needs a static IP address to properly function (a DHCP reservation is just fine).
-
-### Ports
-
-| Service | Port | Protocol | Notes |
-| -------------------- | ------------- | --------- | -------------------- |
-| pihole-FTL | 53  (DNS) | TCP/UDP | If you happen to have another DNS server running, such as BIND, you will need to turn it off in order for Pi-hole to respond to DNS queries. |
-| pihole-FTL | 67  (DHCP) | IPv4 UDP | The DHCP server is an optional feature that requires additional ports. |
-| pihole-FTL | 547 (DHCPv6) | IPv6 UDP | The DHCP server is an optional feature that requires additional ports. |
-| pihole-FTL | 80  (HTTP)<br/>443   (HTTPS) | TCP | If you have another webserver already listening on port `80`/`443`, then `pihole-FTL` will attempt to bind to `8080`/`8443` instead. If neither of these ports are available, `pihole-FTL`'s webserver will be unavailable until ports are configured manually (see configuration option `webserver.port`) |
-| pihole-FTL | 123 (NTP) | UDP | The NTP server is an optional feature that requires an additional port. |
-
-> [!NOTE]
-> The use of pihole-FTL on ports _67_ or _547_ is optional, but required if you use the DHCP functions of Pi-hole.
-> The use of port _123_ is required when using pihole-FTL as NTP-Server.
-
-## Docker
-
-The easiest way to get up and running with Pi-hole on Docker is to use our quick-start `docker-compose.yml` template.
-
-Copy the below [Docker Compose](https://docs.docker.com/compose/) example and customize as needed
+In a new folder, create `compose.yaml` with this [Docker setup](https://docs.pi-hole.net/docker/). Replace the three IP addresses and set your time zone. We only need DNS and the web interface. Keep these ports on your private network and don't forward them from the internet.
 
 ```yaml
-# More info at https://github.com/pi-hole/docker-pi-hole/ and https://docs.pi-hole.net/
 services:
   pihole:
-    container_name: pihole
     image: pihole/pihole:latest
     ports:
-      # DNS Ports
-      - "53:53/tcp"
-      - "53:53/udp"
-      # Default HTTP Port
-      - "80:80/tcp"
-      # Default HTTPs Port. FTL will generate a self-signed certificate
-      - "443:443/tcp"
-      # Uncomment the below if using Pi-hole as your DHCP Server
-      #- "67:67/udp"
-      # Uncomment the line below if you are using Pi-hole as your NTP server
-      #- "123:123/udp"
+      - "192.168.1.50:53:53/tcp"
+      - "192.168.1.50:53:53/udp"
+      - "192.168.1.50:8080:80/tcp"
     environment:
-      # Set the appropriate timezone for your location from
-      # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones, e.g:
       TZ: 'Europe/London'
-      # Set a password to access the web interface. Not setting one will result in a random password being assigned
-      FTLCONF_webserver_api_password: 'correct horse battery staple'
-      # If using Docker's default `bridge` network setting the dns listening mode should be set to 'ALL'
+      FTLCONF_webserver_api_password: "${PIHOLE_PASSWORD:?Set PIHOLE_PASSWORD in .env}"
       FTLCONF_dns_listeningMode: 'ALL'
-    # Volumes store your data between container upgrades
     volumes:
-      # For persisting Pi-hole's databases and common configuration file
       - './etc-pihole:/etc/pihole'
-      # Uncomment the below if you have custom dnsmasq config files that you want to persist. Not needed for most starting fresh with Pi-hole v6. If you're upgrading from v5 you and have used this directory before, you should keep it enabled for the first v6 container start to allow for a complete migration. It can be removed afterwards. Needs environment variable FTLCONF_misc_etc_dnsmasq_d: 'true'
-      #- './etc-dnsmasq.d:/etc/dnsmasq.d'
-    cap_add:
-      # See https://docs.pi-hole.net/docker/configuration/#note-on-capabilities
-      # Required if you are using Pi-hole as your DHCP server, else not needed
-      - NET_ADMIN
-      # Required if you are using Pi-hole as your NTP client to be able to set the host's system time
-      - SYS_TIME
-      # Optional, if Pi-hole should get some more processing time
-      - SYS_NICE
     restart: unless-stopped
 ```
 
-Run `docker compose up -d` to build and start Pi-hole (on older systems, the syntax here may be `docker-compose up -d`)
+In the same folder, create a private file called `.env`. Type `PIHOLE_PASSWORD=` followed by a unique password. Keep that file out of version control. The `ALL` setting lets Pi-hole answer requests through Docker's bridge network. The port mappings above choose which host address accepts them.
 
-The equivalent command for `docker run` would be:
-
-```bash
-docker run --name pihole -p 53:53/tcp -p 53:53/udp -p 80:80/tcp -p 443:443/tcp -e TZ=Europe/London -e FTLCONF_webserver_api_password="correct horse battery staple" -e FTLCONF_dns_listeningMode=all -v ./etc-pihole:/etc/pihole -v ./etc-dnsmasq.d:/etc/dnsmasq.d --cap-add NET_ADMIN --restart unless-stopped pihole/pihole:latest
+```sh
+docker compose up -d
+docker compose ps
 ```
 
-## One-Step Automated Install
+When the service is ready, open `http://192.168.1.50:8080/admin/` with your own LAN address. Sign in with the password you set. If the page doesn't load, check `docker compose logs pihole` and confirm that port 8080 is available.
 
-Those who want to get started quickly and conveniently may install Pi-hole using the following command:
+## Test a blocked lookup
 
-```bash
-curl -sSL https://install.pi-hole.net | bash
+On a computer on the same network with `nslookup` installed, run the following. The second argument tells the command to ask Pi-hole directly, so you don't have to change your device settings yet.
+
+```sh
+nslookup example.org 192.168.1.50
+nslookup api.mixpanel.com 192.168.1.50
 ```
 
-> [!NOTE]
-> [Piping to `bash` is a controversial topic](https://pi-hole.net/2016/07/25/curling-and-piping-to-bash/), as it prevents you from [reading code that is about to run](https://github.com/pi-hole/pi-hole/blob/master/automated%20install/basic-install.sh) on your system.
->
-> If you would prefer to review the code before installation, we provide these alternative installation methods.
+Check **Query Log** in the dashboard. The first lookup should get an address. Look for a blocked entry for the second one. Lists change, so if that domain is allowed, repeat the test with a domain on your active blocklist. If neither query appears, check the server address and whether your LAN can reach both DNS ports.
 
-## Making your network take advantage of Pi-hole
+## Use it on your network
 
-Once the installer has been run, you will need to [configure your router to have **DHCP clients use Pi-hole as their DNS server**](https://discourse.pi-hole.net/t/how-do-i-configure-my-devices-to-use-pi-hole-as-their-dns-server/245) which ensures all devices connected to your network will have content blocked without any further intervention.
+Write down your original DNS settings. Set one device's DNS server to Pi-hole's LAN address and repeat the tests without the IP argument. Check the log again. If the device can't resolve names, restore its previous settings.
 
-If your router does not support setting the DNS server, you can [use Pi-hole's built-in DHCP server](https://discourse.pi-hole.net/t/how-do-i-use-pi-holes-built-in-dhcp-server-and-why-would-i-want-to/3026); just be sure to disable DHCP on your router first (if it has that feature available).
-
-As a last resort, you can manually set each device to use Pi-hole as its DNS server.
+Once that works, you can [configure your router to advertise Pi-hole as the DNS server](https://discourse.pi-hole.net/t/how-do-i-configure-my-devices-to-use-pi-hole-as-their-dns-server/245). Reconnect a device and check its queries. Leave the server running while devices depend on it and restore the old DNS settings before shutting it down.

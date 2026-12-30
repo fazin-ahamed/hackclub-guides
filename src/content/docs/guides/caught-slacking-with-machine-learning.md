@@ -11,20 +11,54 @@ languages: [Python]
 difficulty: advanced
 time: "6-10 hours"
 imported: true
+changed: improved
 ---
 
 ## Start Caught Slacking
 
-Caught Slacking gives you timelapses of people coding and asks one question: when did they stop working? This guide gets you the data and a feel for it. Then [What's an embedding?](#whats-an-embedding) turns it into a table, and [Your first Week 2 ship](#your-first-week-2-ship) ships a model. Set up VS Code and Hackatime first ([setup guide](https://haggle.hackclub.com/guides/setup/)): hours it didn't track don't count.
+Caught Slacking asks a slippery question. Given a coding timelapse, which stretches did a reviewer label as unfocused? An editor, a browser and a game might all be part of the same project. We're predicting labels, not measuring anyone's work ethic.
+
+You'll turn one row of numbers per second into a CSV of stretches and measure the overlap with the labels. You can do the whole exercise locally, without a competition account or a GPU.
 
 ### 1. Get the data
 
-From the [Data tab](https://haggle.hackclub.com/competitions/caught-slacking/data/):
+Make a new project folder. Use a Python 3 virtual environment, and run `python -m pip install numpy pandas scipy scikit-learn`. Run the examples from the project folder. Pick **one** of these datasets.
 
-1. `train.json`, about 1 MB. You need to be signed in. It's the labels and a link to each video, not the videos.
-2. The train embeddings, `embeddings.npz`, about 385 MB, no sign-in needed. Every train video is already turned into numbers, one set per second (step 3). You can start with no video download at all.
-3. Make a project folder with a `train` folder inside, and put both files in it. The box lays your code's `train` folder out the same way.
-4. Add a `.gitignore` with `train/` and `videos/`, so none of it reaches GitHub ([how](https://docs.github.com/en/get-started/git-basics/ignoring-files)).
+**Practice data.** Save this as `practice.py` and run `python practice.py` once. It creates a new `train` folder. It deliberately stops if that folder already exists.
+
+```python
+import json
+from pathlib import Path
+import numpy as np
+
+folder = Path("train")
+folder.mkdir()
+rng = np.random.default_rng(42)
+videos, arrays = [], {}
+for i in range(160):
+    name = f"clip{i:03d}"
+    x = rng.normal(size=(48, 512))
+    segments = []
+    if i % 4 == 0:
+        start = int(rng.integers(5, 34))
+        end = start + int(rng.integers(4, 11))
+        segments = [[start, end]]
+        x[start:end] *= 0.4
+        x[start:end, 0] += 3.5
+        x[start:end] += rng.normal(size=512)
+    x /= np.linalg.norm(x, axis=1, keepdims=True)
+    arrays[name] = x.astype(np.float16)
+    videos.append(dict(id=name, person=f"p{i // 8:02d}", duration=len(x), segments=segments))
+
+(folder / "train.json").write_text(json.dumps(videos))
+np.savez(folder / "embeddings.npz", **arrays)
+```
+
+These are made-up unit vectors with the same shape as the real embeddings. Each marked stretch shares a random pattern, a bit like a screen standing still. Column zero gets an extra nudge so even our first model has a clue. There are 20 fictional people and 160 clips. Your scores here test your code. They say nothing about how it works on real videos.
+
+**Original data, if you have access.** Get `train.json` and `embeddings.npz` from the [Haggle data page](https://haggle.hackclub.com/competitions/caught-slacking/data/) and put both inside `train/`. The labels require sign-in. Keep the two files from the same dataset together. Add `train/`, `test/`, `videos/` and `predictions.csv` to `.gitignore`. Leave real people's data private.
+
+The example outputs and scores below are from the original data. With the practice data you'll get different numbers. You can skip the optional video and caption experiments.
 
 ### 2. Look before you build
 
@@ -41,60 +75,38 @@ print(videos.duration.describe())  # how long the videos are, in seconds
 print(videos.person.value_counts().describe())  # how many videos each person has
 ```
 
+On the original data, the authors found the following.
+
 - **How many timelapses have any unfocused time?** About 1 in 6.
 - **How much of all the video is unfocused?** About 4 seconds in 100.
 - **How long are the videos?** Half are under 45 seconds, most under 2 minutes, a few run past 20 minutes.
+On the original data, the authors found the following.
+
 - **How many timelapses does each `person` have?** Half have 5 or fewer, some have over 100. There are 424 people.
 
-The second answer is the whole challenge. A model that says "focused" for every second is right 96 times in 100 and scores 0.
+The second answer is the whole challenge on these original clips. A model that says "focused" for every second is right 96 times in 100 and scores 0.
 
 ### 3. Pick your route
 
-Your `predict.py` will get every hidden timelapse as one picture per second, plus a CLIP embedding of each picture: 512 numbers that describe what's on screen ([what's in the box](https://haggle.hackclub.com/guides/slacking-ship/)). So build for 1 frame per second.
+Both datasets have a row of 512 numbers per second, so you can go straight to [What's an embedding?](#whats-an-embedding). With practice data there's no actual video. Use the rows to test the model and the scoring code.
 
-- **Embeddings: a laptop and an evening.** One array per video, row `k` is second `k`. The hidden videos are made the same way, so a model trained on these works on them. [What's an embedding?](#whats-an-embedding) shows how to use them.
-- **Frames: bring your own vision model.** You make frames from the videos (step 5), train on your own machine, and ship the weights. [Find the unfocused seconds](#find-the-unfocused-seconds) starts you off.
+### 4. Optional video inspection
 
-Not sure? Start with embeddings: our best example score uses only those. Add frames later.
+Only use videos you have permission to inspect. For the original data, compare a few videos with labels to some without. Jump to the marked times and note changes on screen. Keep clips and frames private. Times are seconds of the timelapse, and the reviewer's labels may be wrong.
 
-### 4. Watch a few
+### 5. Optional frame extraction
 
-1. Download about 10 timelapses, half with segments. Do it one at a time with `requests`, streaming each one to a file ([how](https://requests.readthedocs.io/en/latest/user/quickstart/#raw-response-content)). Name each file after its `id` and skip files you already have, so you can stop and pick up later.
-2. Open five that have segments in any video player and jump to each `start`. Then watch a few with none. Write down what changes on screen when someone drifts off: another app, a game or video filling the screen, nothing moving at all. Every item on that list is a feature to try later.
-
-All 6,060 videos come to about 67 GB, served by Hack Club's own servers. They aren't a download site, so only get what you need.
-
-Keep three things in mind:
-
-- These are timelapses. Times are seconds of video, not real time, and many segments last only a few seconds.
-- Hack Club projects aren't only code. CAD, circuit design, a design tool or docs in a browser can all be focused work.
-- Each video was marked by one reviewer, so some labels are wrong. Don't chase every one.
-
-These are real people's screens. Don't share clips or frames from them, keep them out of your ship's screenshot, and don't try to find out who they are.
-
-### 5. Make frames (frames route only)
-
-The box gives your code frames made with one exact command. Use it, so your frames match.
-
-1. Download about 200 timelapses the same way as step 4: half with segments, from as many different people as you can. That's a few gigabytes.
-2. Install FFmpeg ([download](https://ffmpeg.org/download.html)), make a folder per video, and run this on each video. The `fps` filter does the 1 a second ([docs](https://ffmpeg.org/ffmpeg-filters.html#fps)):
+If you want to try your own vision model, install [FFmpeg](https://ffmpeg.org/download.html). Make a separate output folder for each video. Replace `VIDEO` with the file path and `OUT` with that folder in this terminal command.
 
 ```text
 ffmpeg -nostdin -loglevel error -i VIDEO -vf fps=1,scale=448:-2 -start_number 0 -q:v 3 OUT/%06d.jpg
 ```
 
-1. `000000.jpg` is second 0, `000001.jpg` is second 1, and so on, each 448 pixels wide. A video FFmpeg can't read makes no frames, in the box too: skip it.
-2. Save whatever your model computes from the frames with `numpy.save`, so you decode and embed each video once, not every time you rerun your notebook.
-
-To match the embeddings in `embeddings.npz`, embed a saved JPEG with open_clip's `ViT-B-32` (`laion2b_s34b_b79k`), the model's own preprocessing, and L2-normalise the result.
-
-### 6. Next
-
-[What's an embedding?](#whats-an-embedding) loads the embeddings, labels every second, and builds the table a model learns from.
+`000000.jpg` is second 0 and `000001.jpg` is second 1. Use the same settings for train and test. To compare with the original embeddings, use OpenCLIP's `ViT-B-32` with `laion2b_s34b_b79k` weights, its preprocessing and L2 normalization.
 
 ## What's an embedding?
 
-An embedding is a list of numbers that describes a picture. For every second of every video, we saved one, so you can train a model without opening a single video. This guide shows what they are, how to load them, and how to label them. [Your first Week 2 ship](#your-first-week-2-ship) is next.
+An embedding is a list of numbers that describes a picture. For every second of every video, we saved one, so you can train a model without opening a single video. This guide shows what they are, how to load them, and how to label them. [Train a first model](#train-a-first-model) is next.
 
 ### What's in a row
 
@@ -103,19 +115,6 @@ For each second we took one frame, the picture on screen. We showed it to CLIP, 
 - Pictures that look alike get numbers that are close.
 - A code editor and another code editor: close. A code editor and a game: far.
 - You never need to know what number 37 means. You compare rows with each other.
-
-### Get the files
-
-1. `train.json`, from the [Data tab](https://haggle.hackclub.com/competitions/caught-slacking/data/). You need to be signed in.
-2. `embeddings.npz`, about 385 MB, no sign-in: [download it](https://github.com/ThisisShashwat/haggle-data/releases/download/caught-slacking/embeddings.npz). Or in a terminal (on Windows PowerShell, type `curl.exe`):
-
-```text
-curl -L -o train/embeddings.npz https://github.com/ThisisShashwat/haggle-data/releases/download/caught-slacking/embeddings.npz
-```
-
-1. Make a project folder with a `train` folder inside, and put both files in it. The box lays your code's `train` folder out the same way, so the code you write here runs there unchanged.
-2. Add a `.gitignore` with one line, `train/`, so they never reach GitHub.
-3. Install the libraries: `uv add numpy scikit-learn`, or `pip install numpy scikit-learn`.
 
 ### Open them
 
@@ -141,7 +140,7 @@ A video FFmpeg couldn't read has `(0, 512)`. Skip it.
 
 ### Compare two seconds
 
-Every row is scaled to length 1 (the box's are the same). That makes a dot product the **cosine similarity**: 1 means the same picture, lower means more different.
+Every row is scaled to length 1. That makes a dot product the **cosine similarity**. A value near 1 means the vectors are very similar.
 
 ```python
 x = x.astype(np.float32)
@@ -152,7 +151,7 @@ print(same.round(2))
 print(same.argmin())
 ```
 
-Most numbers sit between 0.5 and 1: near 1 when the screen hardly moves, lower when it changes. The lowest here is at `20`: seconds 20 and 21 look the least alike, right where the stretch ends. Not every drop is slacking, though: people switch windows to work too. That's why a model needs many examples.
+On the original example, the lowest value is at `20`. Seconds 20 and 21 look the least alike, right where the stretch ends. With practice data, the first marked interval is `[29, 35]`. Look for the **high** values within the marked stretch. People switch windows to work too, so a change alone isn't a reliable label.
 
 ### Label every second
 
@@ -173,11 +172,11 @@ print(np.flatnonzero(y))
 [19 20]
 ```
 
-Use the number of rows in the array for `seconds`, not `duration`: they can differ by a second.
+With the practice data, you should get `[29 30 31 32 33 34]`. Use the number of rows in the array for `seconds`. The clip duration can differ by a second.
 
 ### One table for everything
 
-Put this in a file called `data.py`. The next guides use it, and so can your `predict.py`.
+Put this in a file called `data.py`. The rest of this guide uses it.
 
 ```python
 import json
@@ -209,6 +208,7 @@ def load_train(skip=()):
 Try it:
 
 ```python
+import numpy as np
 from data import load_train
 
 videos, xs, ys = load_train()
@@ -220,33 +220,11 @@ print(x_all.shape, y_all.mean().round(4))
 (375033, 512) 0.0478
 ```
 
-That's a table: **375,033 rows** (seconds) and 512 columns, plus a 0 or 1 for each row. About 1 second in 20 is unfocused, so a model that always says "focused" is right 95% of the time and scores 0.
+The original data has **375,033 rows** (seconds) and 512 columns, plus a 0 or 1 for each row. The practice data prints `(7680, 512) 0.0371`. About 1 second in 20 is unfocused, so a model that always says "focused" is right 95% of the time and scores 0.
 
-Next: [Your first Week 2 ship](#your-first-week-2-ship) trains a model on this table and ships it.
+## Train a first model
 
-## Your first Week 2 ship
-
-One small model, one file, one ship. You can have a scored ship today, then use the other guides to beat it. This one trains a logistic regression on the embeddings: it takes under a minute and needs no GPU and no video.
-
-You need the `train/` folder and `data.py` from [What's an embedding?](#whats-an-embedding). The libraries are already in the box, so you need no `requirements.txt`.
-
-### The repo
-
-```text
-my-ship/
-  predict.py
-  data.py
-  README.md
-  .gitignore
-```
-
-`.gitignore`:
-
-```text
-train/
-test/
-predictions.csv
-```
+One small model, one CSV. We'll train a logistic regression using the rows in `train/` and the helper in `data.py`. Save each named Python file beside that folder. Use a notebook or a separate scratch script for the short experiments.
 
 ### data.py: add shrink
 
@@ -257,7 +235,8 @@ def shrink(x, y):
     """Every unfocused second plus three times as many focused ones, picked at random."""
     rng = np.random.default_rng(0)
     unfocused = np.flatnonzero(y == 1)
-    focused = rng.choice(np.flatnonzero(y == 0), 3 * len(unfocused), replace=False)
+    pool = np.flatnonzero(y == 0)
+    focused = rng.choice(pool, min(len(pool), 3 * len(unfocused)), replace=False)
     keep = np.concatenate([unfocused, focused])
     return x[keep], y[keep]
 ```
@@ -292,7 +271,7 @@ def stretches(chance):
 test = np.load("test/embeddings.npz")
 videos = list(csv.DictReader(open("test/videos.csv")))
 
-# The demo run's videos are also in train. Leave them out, so the demo score is honest.
+# Leave out every video from the people in our local test set.
 _, xs, ys = load_train(skip={row["id"] for row in videos})
 x, y = shrink(np.concatenate(xs), np.concatenate(ys))
 model = LogisticRegression(max_iter=300).fit(x, y)
@@ -315,7 +294,7 @@ How it works, top to bottom:
 
 ### Try it on your laptop
 
-The box gives your code a `test/` folder. Make a small one from 100 train videos. Run this once as `make_test.py`, and don't commit it:
+Make a small `test/` set from entire people so no screen appears on both sides of the split. Save this as `make_test.py`.
 
 ```python
 import csv
@@ -325,7 +304,9 @@ import os
 import numpy as np
 
 os.makedirs("test", exist_ok=True)
-videos = json.load(open("train/train.json"))[:100]  # any 100 train videos will do
+all_videos = json.load(open("train/train.json"))
+held_out = set(sorted({v["person"] for v in all_videos})[::5])
+videos = [v for v in all_videos if v["person"] in held_out]
 embeddings = np.load("train/embeddings.npz")
 
 np.savez("test/embeddings.npz", **{v["id"]: embeddings[v["id"]] for v in videos})
@@ -336,7 +317,7 @@ with open("test/videos.csv", "w", newline="") as f:
         out.writerow([v["id"], v["duration"], len(embeddings[v["id"]])])
 ```
 
-Run `python make_test.py`, then `python predict.py`. It takes about 15 seconds, and `predictions.csv` has rows like this:
+Run `python make_test.py`, then `python predict.py`. Open `predictions.csv`. Each row after the header gives a clip ID, a start second and an exclusive end. The original data gives rows like these.
 
 ```text
 id,start,end
@@ -344,7 +325,7 @@ id,start,end
 580e0de5,25,28
 ```
 
-Few rows are normal: unfocused time is rare. It's the same file the box reads. To see how good it is, score it: [From seconds to stretches](#from-seconds-to-stretches) shows how, and a fair score for this model is about 0.34. Flagging every second scores about 0.08.
+A header with no rows means no run cleared both thresholds. Print a few chances or lower `MIN_SECONDS` and try again. Next you'll compare predictions with the labels across five sets of people.
 
 ### README.md
 
@@ -359,18 +340,9 @@ then joins runs of high-chance seconds into stretches.
 Run: `python predict.py` (needs `train/` and `test/` next to it).
 ```
 
-### Ship
-
-1. Make a **public** GitHub repo and push ([how](https://code.visualstudio.com/docs/sourcecontrol/overview)). Commit every 30 minutes or so while you work.
-2. Open the Ship tab. Connect Hackatime and pick your project: your first ship each week needs at least 30 minutes tracked. [Your first ship](https://haggle.hackclub.com/guides/first-ship/) explains all four things a ship needs.
-3. Press the button. We install, then run `predict.py` twice: on 20 public videos (10 minutes), then on the hidden ones (60 minutes). The first run's score is only 20 videos, so it jumps around. Don't tune to it.
-4. You get a Slack DM when it's scored.
-
-What the box gives your code, and its time limits, is in [Ship Caught Slacking](https://haggle.hackclub.com/guides/slacking-ship/). Next, make it better: [Beat the baseline](#beat-the-baseline).
-
 ## From seconds to stretches
 
-Your model gives every second a chance of being unfocused. The score wants stretches: `[start, end]` pairs. This guide covers the step in between, and how to score yourself fairly on your laptop before you ship. You need `data.py` from [Your first Week 2 ship](#your-first-week-2-ship).
+Your model gives each second a score. Now we'll turn those scores into stretches and evaluate them on your laptop.
 
 ### Seconds to stretches
 
@@ -409,11 +381,30 @@ A stretch from second 8 to second 11 is seconds 8, 9 and 10. In `predict.py`, re
 
 ### Score yourself
 
-You can't see the hidden score, so build one. Three rules:
+Save this local version of the [time-overlap F1 score](https://haggle.hackclub.com/competitions/caught-slacking/) as `scoring.py`. The numerator is twice the seconds predicted correctly as unfocused. Divide by the total labeled time plus the total predicted time. Clip predictions to the video's duration and join overlaps so a second can't count twice.
 
-1. **Use the real score.** Copy the code block from the [Overview](https://haggle.hackclub.com/competitions/caught-slacking/) into `scoring.py`. It has `f1`, and it's exactly how you're ranked.
-2. **Hold out whole people.** The hidden videos come from 120 people who aren't in `train.json`. If one person's videos are on both sides of your split, your model learns their screen, not slacking, and your score lies. `GroupKFold` with `groups` set to `person` keeps each person on one side ([how](https://scikit-learn.org/stable/modules/cross_validation.html#group-k-fold)). Never split random seconds.
-3. **Score stretches, not seconds.** Turn each video's chances into stretches first, then call `f1`.
+```python
+def f1(actual, predicted, durations):
+    matched = labeled = flagged = 0.0
+    for truth, guesses, duration in zip(actual, predicted, durations):
+        labeled += sum(stop - start for start, stop in truth)
+        cursor = 0
+        for left, right in sorted(guesses):
+            start, stop = max(cursor, left), min(duration, right)
+            if stop <= start:
+                continue
+            flagged += stop - start
+            for a, b in truth:
+                matched += max(0, min(stop, b) - max(start, a))
+            cursor = stop
+    total = labeled + flagged
+    return 2 * matched / total if total else 1.0
+
+
+assert f1([[[1, 3]]], [[(2, 4)]], [5]) == 0.5
+```
+
+In the check above we predicted two seconds and got one of the two labeled seconds right. Now **hold out whole people**. If one person's videos appear on both sides, the model might learn their screen. [GroupKFold](https://scikit-learn.org/stable/modules/cross_validation.html#group-k-fold) with `groups=people` keeps each person on one side per fold.
 
 Save this as `cv.py`:
 
@@ -449,7 +440,7 @@ def score(chances, which=None, **settings):
     return f1(actual, predicted, [videos[i]["duration"] for i in which])
 ```
 
-Try it in a notebook or a new file. It takes under a minute:
+Try it in a notebook or a new file. Keep using the same session for the tuning examples.
 
 ```python
 from cv import *
@@ -464,7 +455,7 @@ default 0.337
 everything 0.082
 ```
 
-Every number you try is compared with the first: flagging every second scores 0.08, and flagging nothing scores 0. The logistic regression from the first ship scores about 0.34.
+On the original dataset, flagging every second scores 0.08, and flagging nothing scores 0. The logistic regression from the first model scores about 0.34.
 
 ### Tune one setting at a time
 
@@ -515,18 +506,18 @@ same settings, other people 0.266
 default settings, other people 0.281
 ```
 
-The settings that looked best (0.43) did worse on other people (0.27) than the plain defaults (0.28). People differ a lot and a few long stretches decide the score, so any one number is noisy. Trust a setting only if it helps on both halves. Don't expect your hidden score to match your local one: expect it to be close.
+On the original clips, the settings that looked best (0.43) did worse on other people (0.27) than the plain defaults (0.28). People differ a lot and a few long stretches decide the score, so any one number is noisy. Trust a setting only if it helps on both halves. For a final estimate, reserve a separate group of people before any tuning. The folds here reuse the full dataset, including the local CSV test clips.
 
 Next: [Beat the baseline](#beat-the-baseline).
 
 ## Beat the baseline
 
-The first ship scores about 0.34. This guide has the ideas that moved the score, in order of payoff, and the ones that didn't. Every score here is from the person-grouped test in [From seconds to stretches](#from-seconds-to-stretches), so you can run each one and get the same number.
+On the real timelapses the first model scored about 0.34. This guide has the ideas that moved the score, in order of payoff, and the ones that didn't. Every score here is from the person-grouped test in [From seconds to stretches](#from-seconds-to-stretches). Expect different results with the practice data.
 
 | Idea | Score |
 | --- | --- |
 | Flag every second | 0.08 |
-| Logistic regression on the embeddings (first ship) | 0.34 |
+| Logistic regression on the embeddings (first model) | 0.34 |
 | Gradient boosting on the embeddings | 0.35 |
 | CLIP captions, no training at all | 0.21 |
 | **How much the screen changes, gradient boosting** | **0.59** |
@@ -534,7 +525,7 @@ The first ship scores about 0.34. This guide has the ideas that moved the score,
 
 ### Set up
 
-LightGBM is already in the box; on your laptop, install it with `pip install lightgbm`. Save the helper as `better.py`. It reuses `cv.py`, and it trains on any table with one row per second:
+Install LightGBM with `python -m pip install lightgbm`. Save the helper as `better.py`. It reuses `cv.py`, and it trains on any table with one row per second:
 
 ```python
 import numpy as np
@@ -557,7 +548,7 @@ def out_of_fold(tables, make_model):
 
 
 def boost():
-    return LGBMClassifier(n_estimators=200, learning_rate=0.05, verbose=-1)  # LightGBM is already in the box
+    return LGBMClassifier(n_estimators=200, learning_rate=0.05, verbose=-1)
 ```
 
 ### 1. How much does the screen change?
@@ -603,32 +594,17 @@ for threshold in (0.5, 0.6, 0.7):
 Two things to know:
 
 - Boosting matters. A logistic regression on the same 10 columns scores about 0.2: "very still" is a pattern a straight line can't draw, and trees can.
-- Pasting the neighbours' 512 numbers next to each second instead (1,536 columns) scores 0.33, a little *worse* than the first ship. More columns isn't more information.
+- Pasting the neighbours' 512 numbers next to each second instead (1,536 columns) scores 0.33, a little *worse* than the first model. More columns isn't more information.
 
 The best threshold is higher than before (0.6, not 0.4): a stronger model needs less coaxing. Smoothing with `width=5` helps a little now, as the last guide hinted.
 
 ### 2. What's on screen
 
-`change` says how much the screen moves, not what it shows. Add a few numbers for that. `PCA` squeezes the 512 into 16 that keep most of what differs between seconds:
+`change` describes how much the screen moves. If you want extra information about what's on screen, try fitting a PCA model on the **training rows inside each fold** and transforming both sets with that model. Fitting PCA on all the videos before splitting would let validation data influence the features.
 
-```python
-from sklearn.decomposition import PCA
+### 3. Ask CLIP in words (real embeddings only)
 
-pca = PCA(16, random_state=0).fit(np.concatenate(xs)[::10])  # every 10th second is plenty
-tables = [np.hstack([change(x), pca.transform(x)]) for x in xs]
-chances = out_of_fold(tables, boost)
-print(round(score(chances, threshold=0.6, width=5), 3))
-```
-
-```text
-0.593
-```
-
-A small gain: 0.593 against 0.588, so don't count on it. In `predict.py` you would fit the PCA on the train embeddings each run.
-
-### 3. Ask CLIP in words
-
-The embeddings come from CLIP, a model that matches pictures to captions ([how it works](https://openai.com/index/clip/)). So you can embed captions with its **text** side, and compare them with every second. Run this once on your laptop (`pip install open_clip_torch`) and save the result. The box has the same model, but you don't need it there:
+The embeddings come from CLIP, a model that matches pictures to captions ([how it works](https://openai.com/index/clip/)). So you can embed captions with its **text** side, and compare them with every second. Run this once on your laptop (`pip install open_clip_torch`) and save the result. Skip this step for practice data because random vectors have no relationship to the captions.
 
 ```python
 import numpy as np
@@ -649,7 +625,7 @@ def text_embeddings(prompts):
         return torch.nn.functional.normalize(model.encode_text(tokens), dim=-1).numpy()
 
 
-np.save("prompts.npy", text_embeddings(FOCUSED + UNFOCUSED))  # 10 rows of 512, about 20 KB: commit it
+np.save("prompts.npy", text_embeddings(FOCUSED + UNFOCUSED))  # 10 rows of 512
 ```
 
 Now every second has 10 similarities, one per caption. Use them with no training, as a rough guess, or as features:
@@ -683,9 +659,9 @@ print(round(score(out_of_fold([np.hstack([change(x), x @ texts.T]) for x in xs],
 - **10 caption columns score as well as 512 raw ones** (0.345 against 0.337), so captions are a good way to say what's on screen.
 - Next to `change` they add almost nothing (0.583 against 0.578). Write better captions, and try more of them: people don't only slack on phones.
 
-### 4. Look at the frames yourself
+### 4. Look at the frames yourself (optional)
 
-The embeddings are CLIP's view. A different model sees different things. The box gives you the frames of every test video (`test/frames/<id>/000000.jpg`...) and these models with no download: MobileNet V3 Small, ResNet-50, EfficientNet-B0 and DINOv2-small ([what's installed](https://haggle.hackclub.com/guides/slacking-ship/)):
+For videos you can inspect, use the FFmpeg command in step 5 above to make frames. Install `torch`, `torchvision` and `pillow` using pip. The first run downloads pretrained weights.
 
 ```python
 from pathlib import Path
@@ -712,24 +688,7 @@ def embed_frames(folder, batch=64):
     return np.concatenate(rows) if rows else np.zeros((0, 576), dtype=np.float32)
 ```
 
-The catch: train videos don't come with frames. To train on these numbers, make frames for the train videos you want ([Start Caught Slacking](#start-caught-slacking), step 5), run `embed_frames` on them once, and `np.save` the results. Then `predict.py` runs the same function on `test/frames`. Gains here are unproven: our best score so far uses only the given embeddings. Try it when you've run out of cheaper ideas.
-
-### 5. The 60-minute budget
-
-The hidden run is 60 minutes on 8 CPUs, with no GPU, for about 1,555 videos and 90,000 frames. Divide: 3,600 seconds over 90,000 frames is **40 milliseconds a frame** for everything, with all 8 CPUs. Plan around that:
-
-- **The given embeddings cost nothing.** `change` and LightGBM on them take seconds. That's the whole of this guide's best score.
-- **A model on every frame costs what it costs.** MobileNet V3 Small took 21 ms a frame on 2 laptop threads. CLIP-sized models are about 20 minutes for the hidden set, DINOv2-small about 35. Time yours on 20 videos before you build on it.
-- **Training runs inside your `predict.py`, every time.** The demo run gets only 10 minutes. If training takes more than a few minutes, train on your laptop, save the model, and load it in `predict.py`:
-
-```python
-import joblib
-
-joblib.dump(model, "model.joblib")  # on your laptop, then commit it (GitHub's limit is 100 MB)
-model = joblib.load("model.joblib")  # in predict.py
-```
-
-Use the same LightGBM and scikit-learn versions as the box: the Ship tab lists them, and you pin yours in `requirements.txt` if they differ.
+Pass the folder for one video to `embed_frames`, then save the results with `np.save`. Use the same preprocessing for each clip. Make sure the frame counts match before combining features.
 
 ### Things that didn't work
 
@@ -741,7 +700,7 @@ Each of these looked clever and lost. We saved you the time:
 
 ### Your new predict.py
 
-Save `features.py` and `stretches.py` as above, and this is the whole program. The first ship's `data.py` is unchanged.
+Save `features.py` and `stretches.py` as above, and this is the whole program. The first model's `data.py` is unchanged.
 
 ```python
 import csv
@@ -756,7 +715,7 @@ from stretches import stretches
 test = np.load("test/embeddings.npz")
 videos = list(csv.DictReader(open("test/videos.csv")))
 
-# The demo run's videos are also in train. Leave them out, so the demo score is honest.
+# Leave out every video from the people in our local test set.
 _, xs, ys = load_train(skip={row["id"] for row in videos})
 x, y = shrink(np.concatenate([change(x) for x in xs]), np.concatenate(ys))
 model = LGBMClassifier(n_estimators=200, learning_rate=0.05, verbose=-1).fit(x, y)
@@ -772,15 +731,13 @@ with open("predictions.csv", "w", newline="") as f:
                 out.writerow([row["id"], start, min(end, float(row["duration"]))])
 ```
 
-Run it the same way as the first ship: `make_test.py`, then `python predict.py`. Training takes about 10 seconds. Commit, push and ship again.
-
-What the box gives your code is in [Ship Caught Slacking](https://haggle.hackclub.com/guides/slacking-ship/). To go past the given embeddings, [Find the unfocused seconds](#find-the-unfocused-seconds) covers your own model on the frames, and how to learn from your mistakes.
+Run `python make_test.py` and `python predict.py` again. Check the new CSV for stretches that end at or before each clip's duration. Use the grouped scores to decide whether these features help.
 
 ## Find the unfocused seconds
 
 This guide is for going past the given embeddings: your own numbers from the frames, and learning from where your model is wrong. Do these first, because they have the model, the scoring and the settings:
 
-1. [Your first Week 2 ship](#your-first-week-2-ship)
+1. [Train a first model](#train-a-first-model)
 2. [From seconds to stretches](#from-seconds-to-stretches)
 3. [Beat the baseline](#beat-the-baseline)
 
@@ -817,7 +774,7 @@ That's 3 in 4 videos with slacking, and the score is still 0.59. The reason: the
 
 ### 2. Plain numbers from the frames
 
-The box gives every test video as frames ([what's in the box](https://haggle.hackclub.com/guides/slacking-ship/)). Here are three cheap numbers per frame: how bright it is, how varied, and how much it changed since the frame before. It's the same idea as `change`, from the pixels. Install OpenCV with `pip install opencv-python-headless`.
+If you have real frames, try a simpler model too. Here are three cheap numbers per frame: how bright it is, how varied, and how much it changed since the frame before. It's the same idea as `change`, from the pixels. Install OpenCV with `pip install opencv-python-headless`.
 
 ```python
 from pathlib import Path
@@ -837,16 +794,10 @@ def frame_numbers(folder):
     return np.array(rows)
 ```
 
-`frame_numbers("test/frames/<id>")` gives one row per second. Train videos don't come with frames. Make them for the videos you want, with the FFmpeg command in [Start Caught Slacking](#start-caught-slacking) (step 5), run `frame_numbers` once on each, and `np.save` the results so you never redo it. Then stack them next to the `change` columns and train as in [Beat the baseline](#beat-the-baseline). It's cheap in the box too: about 8 milliseconds a frame on my laptop.
+`frame_numbers("test/frames/<id>")` gives one row per second. Train videos don't come with frames. Make them for the videos you want, with the FFmpeg command in [Start Caught Slacking](#start-caught-slacking) (step 5), run `frame_numbers` once on each, and `np.save` the results so you never redo it. Then stack them next to the `change` columns and train as in [Beat the baseline](#beat-the-baseline). Check that each table has the same number of rows as the corresponding labels.
 
 Try other things a frame can tell you: how much of it is dark (a dark-theme editor against a bright game), how many sharp edges it has (text), the color histogram.
 
-### 3. A bigger model on the frames
+## Finish your experiment
 
-A pretrained vision model turns each frame into hundreds of numbers, like CLIP did. [Beat the baseline](#beat-the-baseline), step 4, has the code, and the 60-minute math that decides what's affordable. Use it only after you've used up the cheaper ideas: a bigger model is slower, and it needs frames for your training videos.
-
-### What to read
-
-The [Guides page](https://haggle.hackclub.com/guides/) lists a short course or doc for each step: pandas, scikit-learn, CLIP, timm and more. They are the links at the bottom, picked for what this week uses.
-
-When you're ready, [Ship Caught Slacking](https://haggle.hackclub.com/guides/slacking-ship/) has what the box gives `predict.py` and its time limits.
+Keep your `predictions.csv` and write the grouped F1 for the first model, the always-flag baseline and the new model in your README. Say which dataset you used. Find one prediction that missed a labeled stretch or flagged a clean clip and describe what you would try next. If your practice model got them all, shorten the fake stretches and see when it starts making mistakes.

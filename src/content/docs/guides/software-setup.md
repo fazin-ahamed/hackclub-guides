@@ -1,6 +1,6 @@
 ---
 title: "Software setup"
-description: "Get your computer ready to build, install GitHub Desktop, VS Code, and connect Hackatime, all from scratch."
+description: "Install GitHub Desktop and VS Code, edit a README, and publish your first commit."
 type: guide
 authors:
   - { name: "Macondo" }
@@ -10,27 +10,16 @@ category: "Software"
 difficulty: beginner
 time: "1 hour"
 source: "https://macondo.hackclub.com/docs/environment"
+changed: improved
 ---
 
-:::caution[Macondo has ended]
-Macondo has finished, so the review and submission rules in this guide may no longer apply. Check current Hack Club guidance before you submit.
-:::
-
-**You need two free apps on your computer before you write any code: GitHub Desktop (to save and share your project) and VS Code (to write code in).** This page walks you through installing both from scratch, then links you to the Hackatime page so your hours get tracked. If you have never done this before, you are in the right place, follow the steps in order and you will be ready to build.
-
-> ### **You MUST use Hackatime for every software project.**
->
-> **Hackatime is how we track the hours you spent coding. Without it, your software project cannot be submitted for review and you will not get credit for the work you did.** Set it up on the next page before you start writing any code.
->
-> Hackatime only tracks editor time. Art, UI design, music, and other non-coding work for a software project go in a **journal entry** (or a [Lapse](https://lapse.hackclub.com) timelapse). [More on that here.](https://macondo.hackclub.com/docs/hackatime)
-
-HC AI and other AI tools are fine for help. They are **not** fine for dumping a generated project on us. Your submission must be code you understand, with obvious polish, testing, and your own iteration on top. **Heavy unpolished AI usage will be rejected. That includes unreviewed generated code, copy-pasted output, and AI-written journals.** When in doubt, rewrite it in your own words. Journals must always be written by you, never by AI.
+Have you ever ended up with a folder called `project-final-final`? Let's save different versions of the same project with Git instead. You'll need a Windows or macOS computer for [GitHub Desktop](https://desktop.github.com) and a GitHub account.
 
 ## What am I setting up, and why?
 
 Two things, and they work as a pair:
 
-- **Git and GitHub** save versions of your code and put it online so reviewers can see it. Think of it like a save system for your project, except every save is permanent and you can go back to any previous version whenever you want. GitHub is the website your code lives on, and **GitHub Desktop** is an app that makes Git easy without touching the command line.
+- **Git and GitHub** let you save versions of your code and share them online. You can go back and see what changed between two saves. GitHub is the website your code lives on, and **GitHub Desktop** is an app that makes Git easy without touching the command line.
 - **VS Code** is the editor you actually write code in.
 
 You will install GitHub Desktop first, then VS Code, then open your project in both. The rest of this page is just that, one click at a time.
@@ -77,7 +66,7 @@ Go to [code.visualstudio.com](https://code.visualstudio.com) and click the big d
 
 ### 2. Open your repo in VS Code
 
-Back in GitHub Desktop, click **Repository -> Open in Visual Studio Code** (or the "Open in Visual Studio Code" button). This opens the folder you just created directly in VS Code.
+Back in GitHub Desktop, click **Repository -> Open in Visual Studio Code** (or the "Open in Visual Studio Code" button). If you see a different editor, open VS Code and use **File → Open Folder** to pick your repository.
 
 ![GitHub Desktop open in editor button](https://cdn.hackclub.com/01a2b495-6e18-7702-892e-fc3f84dff2e8/open-in-editor.webp)
 
@@ -85,7 +74,7 @@ Back in GitHub Desktop, click **Repository -> Open in Visual Studio Code** (or t
 
 ### 3. Get familiar with the layout
 
-On the left you'll see a file explorer showing all the files in your folder. Click any file to open it in the editor. The bottom panel has a built-in terminal, you can open it with \`Ctrl+\`\` (backtick key, top-left of your keyboard). This terminal is the same as your system terminal, just embedded inside VS Code.
+On the left you'll see a file explorer. Click `README.md`, add a sentence about what you want to build, and save with Ctrl+S (Cmd+S on Mac). You can also open the built-in terminal with **View → Terminal** or Ctrl plus the backtick key (`` ` ``).
 
 ---
 
@@ -93,7 +82,7 @@ On the left you'll see a file explorer showing all the files in your folder. Cli
 
 Click the squares icon on the left sidebar (or press `Ctrl+Shift+X`) to open the Extensions panel. Search for and install anything relevant to your project. If you're building a website, look for "Live Server" (lets you preview your site in the browser). If you're using Python, grab the "Python" extension.
 
-> You'll also want to install the **WakaTime** extension here if you're working on a software project. That's what connects to Hackatime to track your coding time. See the [Hackatime page](https://macondo.hackclub.com/docs/hackatime) for details.
+Want to see how much time you spend in your editor? You can [set up Hackatime](/guides/pixl-300-hackatime/) if you like.
 
 ---
 
@@ -115,27 +104,14 @@ At the bottom left, there's a "Summary" text field. Type a short description of 
 
 ### Pushing to GitHub
 
-After committing, click **Push origin** at the top. This uploads your code to GitHub so it's saved online and reviewers can see it. If it's your first time pushing, it'll ask you to publish the repository first, just click the button and it'll handle everything.
+For a new local repository, click **Publish repository**. Check the name and keep the repository private unless you want to share it publicly. Review your files for passwords or keys before publishing. Confirm with **Publish repository**. On later commits, click **Push origin** to send your changes to GitHub.
 
 ![GitHub Desktop push origin button](https://cdn.hackclub.com/01a2b495-91e5-7bcb-ad83-18313b3a301c/push-to-origin.webp)
 
-> **The workflow is:** write code in VS Code -\> switch to GitHub Desktop -\> write a short commit message -\> click Commit -\> click Push. Do this regularly as you work so your progress is always saved.
+Open the repository on GitHub in your browser. Can you see the sentence you added to the README? If you only see it on your computer, check that you've saved the file, committed the change, and pushed the commit.
 
-Don't save all your work for one giant commit at the end. Commit each small, working change as you go (a few times an hour is healthy). Your commit history is the clearest proof that you built the project yourself, step by step, so a steady stream of real commits is your best protection if a reviewer ever questions your hours. It also means you never lose more than a few minutes of work.
-
----
+Don't save all your work for one giant commit at the end. Commit each small, working change as you go so you can easily find it later.
 
 ## What if I already have a repo on GitHub?
 
 If you already have a repo on GitHub (or someone shared one with you), you can download it with GitHub Desktop. Click **File -> Clone Repository**, find the repo in the list (or paste the URL), pick where to save it, and click **Clone**. Then open it in VS Code the same way as before.
-
-## See also
-
-- [Hackatime](https://macondo.hackclub.com/docs/hackatime) , connect the time tracker so your coding hours count
-- [What is shipping?](https://macondo.hackclub.com/docs/what-is-shipping) , how reviews and approvals work
-- [Journals](https://macondo.hackclub.com/docs/journals) , how to log non-coding work like art and design
-- [Still stuck?](https://macondo.hackclub.com/docs/still-stuck) , where to get help in #macondo-help on Slack
-
----
-
-*First published on [macondo.hackclub.com](https://macondo.hackclub.com/docs/environment). Moved here with small layout changes.*

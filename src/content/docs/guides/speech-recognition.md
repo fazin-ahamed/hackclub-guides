@@ -13,26 +13,27 @@ time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28ff1-2d01-7cbd-b07b-f8d86979bf61/0image.png"
 imported: true
 last_checked: 2026-12-19
+changed: improved
 ---
 
-In this workshop, you'll learn how to make a speech recognition app in just 20 minutes! Follow along with me and see how easy it is 🚀
+In this workshop, you'll learn how to make a speech recognition app: speak and your words appear in a text box, then press PLAY to hear them read back. Follow along with me and see how easy it is 🚀
 
 ![Speech recognition app](https://cdn.hackclub.com/01a28ff1-2d01-7cbd-b07b-f8d86979bf61/0image.png)
 
 
-*Note: This workshop only works for Google Chrome at the moment. You'll also need a computer that has a microphone.*
+*Note: Use Google Chrome for this workshop, because speech recognition support is patchy in other browsers. You'll also need a computer that has a microphone, and an internet connection: Chrome may send audio to an online service to turn it into text. Stick to a harmless test phrase.*
 
 ## Setup
 
 This workshop requires a very basic knowledge of HTML and JavaScript. Don’t worry if you get stuck at some point in the workshop, everything is explained the best way for you to understand!
 
-For this workshop we will use a free, online code editor, such as [vscode.dev](https://vscode.dev). Create a new HTML project to get started.
+You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/docs/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer. Its starter `index.html` already links `style.css` in the `<head>` and `script.js` at the bottom of the `<body>`.
 
 ## HTML
 
 Start in the `index.html` file.
 
-The first thing we need to do is create a `div` container with the class `main-container` with 2 more `div` elements inside. The first `div` container will have 3 `button` elements in, and the second one will have a `textarea` element. Put all of this in between the `<body>` `</body>` tags.
+The first thing we need to do is create a `div` container with the class `main-container` with 2 more `div` elements inside. The first `div` container will have 3 `button` elements in, and the second one will have a `textarea` element. Put all of this in between the `<body>` `</body>` tags, above the `<script>` line, and leave the `<head>` as it is.
 
 Here's what your HTML body will look like once you've done this:
 
@@ -54,9 +55,9 @@ Here's what your HTML body will look like once you've done this:
 ```
 
 - Using the `<div>` tag, we are creating a container, in which the `START`, `STOP` and `PLAY` buttons are going to be in.
-- Each button will have an `id` that will let us work with our buttons later in JavaScript. 
+- Each button will have an `id` that will let us work with our buttons later in JavaScript.
 - We are creating a `<textarea>` element, in which all the text will be in.
-- The `<script>` element is linking our JavaScript file with our HTML document.   
+- The `<script>` element is linking our JavaScript file with our HTML document.
 
 This is the result of the code above:
 
@@ -72,6 +73,7 @@ First, we'll give to our website a background color:
 
 ```css
 body {
+  margin: 0;
   background: #c5c5c5;
 }
 ```
@@ -89,10 +91,11 @@ Then, we want to center the `main-container` vertically and horizontally on the 
 ```
 
 Let's break this down:
-- The `display` property sets whether an element is treated as a block or inline element and the layout used for its children, such as flow layout, grid or flex.
-- The `flex-direction` property sets how flex items are placed in the flex container defining the main axis and the direction (normal or reversed).
-- The `justify-content` defines how the browser distributes space between and around content items along the main-axis of a flex container, and the inline axis of a grid container.
-- The `align-items` property sets the align-self value on all direct children as a group.
+- `display: flex` turns the container into a flex box, which lets us line up the elements inside it.
+- `flex-direction: column` stacks those elements from top to bottom, so the buttons sit above the text box.
+- `justify-content: center` centers them along that column, which means vertically.
+- `align-items: center` centers them across it, which means horizontally.
+- `height: 100vh` makes the container as tall as the window. Without it there would be no spare room to center anything in vertically.
 
 Here's how our website looks so far:
 
@@ -122,12 +125,12 @@ button {
 Let's break this down:
 
 - The `background-color`, `color` and `font-size` properties give the buttons a background color, a color to the text and a size to the text respectively.
-- The `padding` and `margin` properties are part of the [CSS box model](https://www.w3schools.com/css/css_boxmodel.asp).
+- The `padding` and `margin` properties are part of the [CSS box model](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction).
 - The `border` and `border-radius` allow you to specify the style, width, and color of an element's border and define the radius of the element's corners respectively.
 - The `cursor` property sets the type of mouse cursor, if any, to show when the mouse pointer is over the buttons.
 - The `overflow-y` property sets what shows when content overflows a block-level element's top and bottom edges. This may be nothing, a scroll bar, or the overflow content.
 
-Finally, this is how our website looks like:
+Finally, this is what our website looks like:
 
 ![CSS Final result](https://cdn.hackclub.com/01a28ff1-35c7-7b3e-8c36-4b80d2522607/0image.png)
 
@@ -140,14 +143,14 @@ First, we'll need to take the buttons from our HTML document and then assign the
 ```js
 const btnStartRecord = document.getElementById('btnStartRecord');
 const btnStopRecord = document.getElementById('btnStopRecord');
-const btnPlayText = document.getElementById('playText');  
+const btnPlayText = document.getElementById('playText');
 const text = document.getElementById('text');
 ```
 
 Let's break this down:
 - Using the method `document.getElementById()`, we are getting the elements in the document that have the corresponding IDs.
-- We are holding those elements that we got in [constant](https://www.w3schools.com/js/js_const.asp) variables.
-    
+- We are holding those elements that we got in [constant](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const) variables.
+
 Speech recognition is not supported in every browser. Use the standard `SpeechRecognition` name when available, with `webkitSpeechRecognition` as a compatibility fallback. If neither exists, disable the recording buttons and let the user know that typing and text-to-speech are still available.
 
 ```js
@@ -173,10 +176,10 @@ if (recognition) {
 }
 ```
 
-- `recognition.lang` is used to set a language for the speech recognition. [Here](http://www.lingoes.net/en/translator/langcode.htm), you can find a table that contains language codes.
-- `recognition.continuous` is used to define whether the microphone records continuous or not.
-- `recognition.interimResults` is used to define if the speech recognition shows the results immediately or once the speech recognition recognize an entire sentence. We can leave it as false, because it's more precise.
-    
+- `recognition.lang` is used to set a language for the speech recognition. For example, use `en-US` for US English or `es-ES` for Spanish as spoken in Spain.
+- `recognition.continuous` sets whether the microphone keeps listening after your first phrase. With `true` it carries on until you press STOP or you stay quiet for too long.
+- `recognition.interimResults` sets whether you get rough guesses while you are still talking. We leave it as `false`, so we only get each phrase once the browser has settled on it and nothing is added to the text twice.
+
 The next thing we want to do is return the results that the speech recognition app got:
 
 ```js
@@ -190,15 +193,16 @@ if (recognition) {
 ```
 
 - The `onresult` property of the SpeechRecognition interface represents an event handler that will run when the speech recognition service returns a result — a word or phrase has been positively recognized and this has been communicated back to the app.
-- The `results` variable contains the returned values, it has a getter so it can be accessed like an array.
-- The `sentence` variable takes the `result` variable and access the items [result.length - 1] and [0], and then it transcripts those items.
-- Finally, `text.value += sentence;` gets the value of the element text and then using the assignment operator `+=`, we add the gotten result to the current text.
+- The `results` variable holds every result since you pressed START. You can read it like an array.
+- `results[results.length - 1]` is the newest result, and `[0]` is the browser's best guess for it. Its `transcript` is the text, which we store in `sentence`.
+- Finally, `text.value += sentence;` adds that text to the end of whatever is already in the text box, using the `+=` operator.
 
 Now, we'll create an event that shows a message when the speech recognition ends.
 
 ```js
 if (recognition) {
   recognition.onend = () => {
+    btnStartRecord.disabled = false;
     console.log('the microphone stops listening');
   };
 }
@@ -224,10 +228,13 @@ Now, we'll make the buttons work when they are clicked.
 
 ```js
 btnStartRecord.addEventListener('click', () => {
-  if (recognition) recognition.start();
+  if (recognition) {
+    recognition.start();
+    btnStartRecord.disabled = true;
+  }
 });
 btnStopRecord.addEventListener('click', () => {
-  if (recognition) recognition.abort();
+  if (recognition) recognition.stop();
 });
 btnPlayText.addEventListener('click', () => {
   readText(text.value);
@@ -235,8 +242,8 @@ btnPlayText.addEventListener('click', () => {
 ```
 
 - The method **`addEventListener()`** sets up a function that will be called whenever the `click` event is delivered to the buttons.
-- The `recognition.start()` event starts the speech recognition app.
-- The `recognition.abort();` even stops the speech recognition app.
+- The `recognition.start()` method starts listening. We disable START until `onend` so a second click can't start it twice.
+- The `recognition.stop()` method stops listening and still turns what you just said into text. (There is also `recognition.abort()`, which stops and throws that last bit away.)
 - In the third event listener we are calling the function `readText()` that we'll create.
 
 The last thing we'll do is to create a function that reads the text gotten from the speech recognition app.
@@ -263,9 +270,9 @@ Let's break this down:
 
 ### Running the program
 
-Alright, let's test it out! Save, and open your page in a tab of its own in Google Chrome. If all goes well, Google Chrome will prompt you to allow microphone access. Give it access to your microphone. Then, speak into your computer!
+Alright, let's test it out! Save, and open your page in a tab of its own in Google Chrome. Click **START**, allow microphone access and say “Hello, Hack Club!” Press **STOP**. Check that your words appear, correct any mistakes in the box and click **PLAY** to hear the edited version.
 
-If it doesn't work, go through your code line by line and try to see if you can find what went wrong. If you're stuck, ask your club leader.
+If it doesn't work, press <kbd>F12</kbd> (<kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>I</kbd> on a Mac) and open **Console**. A message such as `not-allowed` means the browser was not given the microphone, and `no-speech` means it didn't hear anything. Otherwise, go through your code line by line and try to see if you can find what went wrong. If you're stuck, ask your club leader.
 
 <details>
 
@@ -300,6 +307,7 @@ if (recognition) {
   };
 
   recognition.onend = () => {
+    btnStartRecord.disabled = false;
     console.log('the microphone stops listening');
   };
 
@@ -309,11 +317,14 @@ if (recognition) {
 }
 
 btnStartRecord.addEventListener('click', () => {
-  if (recognition) recognition.start();
+  if (recognition) {
+    recognition.start();
+    btnStartRecord.disabled = true;
+  }
 });
 
 btnStopRecord.addEventListener('click', () => {
-  if (recognition) recognition.abort();
+  if (recognition) recognition.stop();
 });
 
 btnPlayText.addEventListener('click', () => {
@@ -336,12 +347,11 @@ function readText(text) {
 ## Hack it
 Yay! you made it to the end of this workshop. I know this was a pretty simple workshop, but you can still make pretty complex stuff... Let me give you some ideas:
 
-- Use [if statatements](https://www.w3schools.com/js/js_if_else.asp) to do certaing thing when the speech recognition app returns text.
-- Create an app that play, stop and skip songs.
+- Use [if statements](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else) to do certain things when the speech recognition app returns text.
+- Create an app that plays, stops and skips songs.
 - Style your app to make it look cool.
 
 Here are some demos made by other people:
 
-- [An app that takes you to certaing link depending on the word said.](https://codepen.io/Rumyra/pen/bCphe)
-- [Phrase matcher app](https://mdn.github.io/web-speech-api/phrase-matcher/)
-- [This demo changes the background color of the website when a color is recognized](https://mdn.github.io/web-speech-api/speech-color-changer/)
+- [Phrase matcher app](https://mdn.github.io/dom-examples/web-speech-api/phrase-matcher/)
+- [This demo changes the background color of the website when a color is recognized](https://mdn.github.io/dom-examples/web-speech-api/speech-color-changer/)

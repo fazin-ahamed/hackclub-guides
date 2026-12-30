@@ -22,7 +22,7 @@ Si tienes problemas para resolver algo, pregunta también a la gente que te rode
 
 ## Plantilla
 
-Para empezar, dirígete a este [editor en vivo](https://hackclub.github.io/live-editor/) (utiliza un navegador Chrome o Chromium) y pega el siguiente bloque de código en el editor. Esto creará un lienzo (canvas) para que nuestro círculo este ahí.
+Pega este bloque en el [editor en vivo](https://hackclub.github.io/live-editor/) o guárdalo como `index.html` y ábrelo en tu navegador. Deberías ver un lienzo en blanco.
 
 ```html
 <style>
@@ -41,7 +41,7 @@ Para empezar, dirígete a este [editor en vivo](https://hackclub.github.io/live-
 </style>
 
 <div id="root">
-  <canvas width="300px" height="300px"></canvas>
+  <canvas width="300" height="300"></canvas>
 </div>
 
 <script type="module">
@@ -87,14 +87,14 @@ Para ayudarte a avanzar te daré algunos objetivos que desglosan el proyecto, y 
 **Tips:**
 
 - **Busca fragmentos de código cortos.** Es mejor encontrar algo que se pueda copiar, ejecutar y luego entender en lugar de leer sobre sus especificaciones.
-- **Sea explícito.** Dígase a sí mismo en voz alta lo que quiere hacer en Español antes de hacerlo en código. Todo buen código comienza con buenos pensamientos.
-- **Usa las herramientas del navegador.** Abra las Herramientas de desarrollo para utilizar la consola de JavaScript y el inspector de HTML. Los mensajes de error útiles se registrarán en la consola. Puede hacer uso de estas herramientas haciendo clic con el botón derecho y pulsando inspeccionar elemento.
-- **Juega con el código** Si tienes curiosidad por saber qué hace algo, prueba a cambiarlo y mira qué pasa. Todos los números se pueden pulsar y arrastrar.
+- **Explica tu idea en voz alta.** ¿Qué tendría que hacer el círculo en cada cuadro?
+- **Usa las herramientas del navegador.** Haz clic derecho en la página, selecciona **Inspeccionar** y abre la pestaña **Consola** para ver los errores.
+- **Juega con el código.** Cambia un número a la vez y observa el resultado.
 - **Pregunta en internet** A continuación, encontrarás una serie de sugerencias para las preguntas. Estas sugerencias están `escritas así`, prueba a buscarlas en Google.
 
 ## Puntos de referencia
 
-### Dibuja un circulo
+### Dibuja un círculo
 
 ![Contorno del círculo](https://cdn.hackclub.com/019c5ac0-07ad-79af-b6a3-6c96b487681c/screen_shot_2021-11-02_at_12.21.50_pm.png)
 
@@ -142,23 +142,23 @@ Querrás usar variables, como esta:
 - `¿Cómo puedo incrementar el valor de una variable en JavaScript?`
 - `¿Cuál es la diferencia entre declarar y asignar una variable en JavaScript?`
 
-### Haciendo frente al abandono
+### Haz que la pelota rebote
 
-Detengamos el balón para que no salga de la pantalla. Entonces, cómo llegamos desde este
+¿Cómo harías para que el círculo vuelva a la pantalla? Compara este movimiento…
 
 <video 
        src="https://user-images.githubusercontent.com/27078897/140573529-2d6162e7-d1ad-44e4-8e7b-768d92282258.mov"
        width="80%" controls>
 </video>
 
-a este
+…con este…
 
 <video 
        src="https://user-images.githubusercontent.com/27078897/140573601-f42c7904-df40-4733-9b95-c7b38d3ca5c2.mov"
        width="80%" controls>
 </video>
 
-o este
+…o con este otro.
 
 <video 
        src="https://user-images.githubusercontent.com/27078897/140573643-b69d0b8f-4bfd-455d-9289-1bbe74cb3f9d.mov"
@@ -169,8 +169,8 @@ o este
 
 - `¿Qué valores corresponden a la izquierda, derecha, arriba y abajo de la pantalla?`
 - `¿Cómo controlamos la dirección del movimiento?`
-- `¿Cómo utilizar los condicionales en JavaScripts?`
-- `¿Cómo utilizar el operador modulo en js?`
+- `¿Cómo utilizar los condicionales en JavaScript?`
+- `¿Cómo utilizar el operador de resto (%) en JavaScript?`
 
 ### Arréglalo
 
@@ -181,24 +181,39 @@ o este
 
 Añade algo de aleatoriedad a las coordenadas `x` e `y`
 
-- `¿Cómo puedo generar un número aleatorio en JavaScript`
+- `¿Cómo puedo generar un número aleatorio en JavaScript?`
 
-Haz que el color cambie con la posición, aquí tienes un sencillo ejemplo de interpolación de cadenas que te será útil
+Para cambiar el color según la posición, prueba usar `x` como el tono de un color HSL. ¿Qué pasa si multiplicas `x` por dos?
 
-```html
-`hsl(${number}, 60%, 80%)`
+<details>
+<summary>Una pista si te trabaste o si diriges el taller</summary>
+
+Reemplaza el bloque entre los comentarios `COMIENZA TU CÓDIGO` y `FINAL DE TU CÓDIGO`. Conserva la llamada a `setInterval` que viene después.
+
+```js
+const radio = 20
+let x = w / 2, y = h / 2
+let dx = 3, dy = 2
+
+function draw() {
+  ctx.fillStyle = "white"
+  ctx.fillRect(0, 0, w, h)
+  ctx.beginPath()
+  ctx.arc(x, y, radio, 0, 2 * Math.PI)
+  ctx.fillStyle = `hsl(${x}, 80%, 55%)`
+  ctx.fill()
+
+  if (x + dx < radio || x + dx > w - radio) dx = -dx
+  if (y + dy < radio || y + dy > h - radio) dy = -dy
+  x += dx
+  y += dy
+}
 ```
-**Questions**
 
-- `string interpolation in js`
-- `hsl coloring`
+Las variables están fuera de `draw` para que conserven su valor entre cuadros. Antes de mover la pelota, comprobamos si el siguiente paso la sacaría del lienzo. Al invertir el signo de la velocidad, la pelota rebota. ¿Por qué hay que tener en cuenta el radio?
 
-Notas sobre las operaciones matemáticas
-
-- División y multiplicación cambian las tasas
-- Los signos negativos/positivos corresponden a la dirección
+</details>
 
 ## Compartir
 
-
-Deja 15 minutos al final del taller para que la gente comparta su trabajo. Puedes pulsar el enlace para compartir que se encuentra en el editor en vivo para generar un enlace. Compárte tu creación con Hack Club pegando el enlace en el cuadro de texto  al final de [esta](https://workshops.hackclub.com/stressed_ball/) página.
+Reserva los últimos 15 minutos para mostrar las creaciones. Pídele a cada pareja que cambie una variable en vivo y deje que el grupo adivine qué pasará. Pueden compartir el archivo `index.html` para seguir jugando con el código.

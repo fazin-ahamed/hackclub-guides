@@ -13,10 +13,10 @@ topics: ["Hardware"]
 languages: ["C++"]
 tags: ["esp32"]
 category: "Projects"
-difficulty: beginner
-time: "1 hour"
-imported: true
+difficulty: intermediate
+time: "2.5 hours"
 last_checked: "2026-12-19"
+changed: improved
 ---
 
 
@@ -27,14 +27,16 @@ Stasis was a Hack Club program that has ended, so its points, tiers and prizes n
 ## What You'll Need
 
 **Programs**
-- [KiCad](https://www.kicad.org/) — for PCB design
-- CAD software ([Onshape](https://www.onshape.com/), [Fusion 360](https://www.autodesk.com/products/fusion-360/), or Solidworks) — for 3D modeling
-- [Arduino IDE](https://www.arduino.cc/en/software) — for firmware
+- [KiCad](https://www.kicad.org/) for the circuit board
+- CAD software ([Onshape](https://www.onshape.com/), [Fusion 360](https://www.autodesk.com/products/fusion-360/), or Solidworks) for a case, if you want one
+- [Arduino IDE](https://www.arduino.cc/en/software) for the code
 
 **Components**
 - SSD1306 OLED Display
-- WeMos D1 Mini (or any board of your choosing)
-- Custom PCB
+- WEMOS D1 Mini ESP32. Check that the name says **ESP32**, because the older D1 Mini with an ESP8266 has no Bluetooth, and the newer ESP32-S3 and C3 boards don't have the kind this guide uses
+- Custom PCB, which you design in this guide
+- Soldering iron and solder
+- An Android phone or a computer with Bluetooth. An iPhone doesn't work here, because it can't use this kind of Bluetooth connection
 
 **Optional (for portability)**
 - Lithium Coin Battery (×2)
@@ -154,7 +156,18 @@ This is perfectly functional, but you can go further! Add your name, graphics, o
 
 ---
 
-## Step 3: Firmware
+## Step 3: Order and solder the board
+
+1. Export the board files and order it. [Ordering your PCB](/guides/ordering-your-pcb/) shows every click.
+2. When it arrives, put the pin headers into the board first, then the WEMOS and the display on top. Check that each part is the right way round before you solder.
+3. Solder one pin of each part, check that it sits flat, then do the rest. Each pin should look like a small shiny cone.
+4. Look for blobs that touch two pins, and remove them before you plug the board in.
+
+New to soldering? Practice on a few spare pin headers first.
+
+---
+
+## Step 4: Firmware
 
 This walkthrough requires an ESP32-based D1 Mini variant. The original WeMos D1 Mini uses an ESP8266 and does not support `BluetoothSerial`; check the board markings before buying parts. This example uses the **WEMOS D1 MINI ESP32** board and its D1/D2 pin labels.
 
@@ -210,9 +223,9 @@ Pair your phone with the device named `BlueText` and send a message ending with 
 
 ---
 
-## Step 4: Taking It Further
+## Step 5: Taking It Further
 
-This project is relatively simple to build, but there's plenty more you can do to earn more bits:
+This project is relatively simple to build, but there's plenty more you can do:
 
 - Design a 3D printed case
 - Add a motor, sensor, or other peripheral and display live values on the screen

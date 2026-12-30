@@ -20,7 +20,7 @@ Love [Kahoot](https://kahoot.com/)? I do! Today we're making a Kahoot clone—Ku
 - [Socket.io](https://socket.io/), a [WebSocket protocol](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) library which lets our webpage maintain a persistent connection with the server, 
 - and [Node.js](https://nodejs.org/).
 
-Here's the [final code](https://github.com/khrj/hackclub-workshops/tree/main/showcase/Kuizzy). Kuizzy needs a Node.js server for its game rooms, so there's no live demo: to try the finished game, download that folder, run `npm install` and then `node app.js` in it, and open `http://localhost:3000`.
+To try the [original Kuizzy demo](https://github.com/khrj/hackclub-workshops/tree/main/showcase/Kuizzy) locally, download that folder, run `npm install` and then `node app.js` in it, and open `http://localhost:3000`. The workshop below adds a host password. Start with the starter code in Part 2 to follow along.
 
 If you get stuck anywhere in this workshop, I'm @KhushrajRathod -- feel free to ping me.
 
@@ -33,12 +33,12 @@ Although you should still be able to follow along event with no / little underst
 
 ## Part 1: Preparing Node.js
 
-Install Node.js on your own computer and get a code editor: [Set up a Node.js project](/guides/place-to-code/#nodejs) has the steps. Come back when you have both. The starter code is already a project, so you can skip `npm init`.
+Install Node.js on your own computer and get a code editor: [Set up a Node.js project](/docs/place-to-code/#nodejs) has the steps. Come back when you have both. The starter code is already a project, so you can skip `npm init`.
 
 ## Part 2: The Starter Code
 
 We'll be focusing on JavaScript for this workshop, so I've already done the HTML and CSS for you.
-Download the [starter code](https://github.com/khrj/hackclub-workshops/tree/main/showcase/Kuizzy-starter): open the [whole repository](https://github.com/khrj/hackclub-workshops), choose **Code > Download ZIP**, unzip it and open the `showcase/Kuizzy-starter` folder in your editor. Open a terminal in that folder and run `npm install`.
+Download the [starter code](https://github.com/khrj/hackclub-workshops/tree/main/showcase/Kuizzy-starter): open the [whole repository](https://github.com/khrj/hackclub-workshops), choose **Code > Download ZIP**, unzip it and open the `showcase/Kuizzy-starter` folder in your editor. Open a terminal in that folder and run `npm install socket.io@4`. That installs the dependencies and updates the starter to the version that provides `socket.data`.
 
 If you take a look at the starter code, you'll see the following:
 
@@ -47,7 +47,7 @@ If you take a look at the starter code, you'll see the following:
     - an `index.html` file -- This is what anyone will see when they visit your Kuizzy, at `http://localhost:3000`
     - a `styles.css` file -- Styles for the `index.html` above
     - an `index.js` file -- This is the JavaScript that'll run when someone joins your Kuizzy (I'll be referring to this as "Client JavaScript for `/`")
-    - a `hosts` directory, containing:
+    - a `host` directory, containing:
         - an `index.html` file -- This is what you will see when hosting your Kuizzy at `http://localhost:3000/host`
         - a `styles.css` file -- Styles for your `/host` page
         - an `index.js` file -- JavaScript that'll run when you host your Kuizzy (I'll be referring to this as "Client JavaScript for `/host`")
@@ -130,7 +130,7 @@ http.listen(3000, () => {
 Explanation:
 
 * We're printing "A user connected!" every time a user connects to our WebSocket.
-* `app.use(express.static('public'))` serves all files in the public directory. This automatically sends the `index.html` file to whoever visits your Kuizzy, and sends the `index.html` inside `host` to whoever visits `https://your-repl-link/host`. It also serves the CSS and JS files present inside public which are referenced by the `index.html` files.
+* `app.use(express.static('public'))` serves all files in the public directory. This automatically sends the `index.html` file to whoever visits your Kuizzy, and sends the `index.html` inside `host` to whoever visits `http://localhost:3000/host/`. It also serves the CSS and JS files present inside public which are referenced by the `index.html` files.
 
 Next, let's setup the data. Below the `require` statements, add your questions (The one's you'll use for your Kuizzy) in the following format:
 
@@ -275,7 +275,7 @@ Next, in your Client JavaScript for `/` , add
 const socket = io()
 ```
 
-If you run your code now, you should see "A user connected!" in your terminal. In your Server Javascript in `io.on('connection', (socket) => {` , add
+Run `node --env-file=.env app.js` and open `http://localhost:3000/` to see "A user connected!" in your terminal. Restart the server and reload the page after each server change. In your Server Javascript in `io.on('connection', (socket) => {` , add
 
 ``` js
 socket.emit('connected')
@@ -431,7 +431,6 @@ socket.once("start", async () => {
 
     const sortedValues = Object.values(userPointsMap).sort(([, a], [, b]) => b - a)
     io.emit("gameover", sortedValues)
-    process.exit(0)
 })
 ```
 
@@ -440,7 +439,7 @@ Explanation:
 * When the host starts the game:
     - We loop over every question, one by one. We'll add code to send the questions below
     - Once every question is done, we sort the players according to their ranks like before and emit "gameover" with the sorted values
-    - After that, we can stop the server
+    - Leave the server running so the clients receive the final scores. Stop it with Ctrl+C when you're done.
 
 Inside the for loop in the previous code block, add
 
@@ -536,7 +535,8 @@ socket.on("answer", answer => {
     attempt = answer
 })
 
-timeUpEvent.on("timeUp", (correctAnswer) => {
+function scoreAttempt(correctAnswer) {
+    if (!userPointsMap[socket.id]) return
     if (attempt) {
         if (attempt === correctAnswer) {
             userPointsMap[socket.id][1]++
@@ -548,6 +548,12 @@ timeUpEvent.on("timeUp", (correctAnswer) => {
     } else {
         socket.emit("noAnswer")
     }
+}
+
+timeUpEvent.on("timeUp", scoreAttempt)
+socket.on("disconnect", () => {
+    timeUpEvent.off("timeUp", scoreAttempt)
+    delete userPointsMap[socket.id]
 })
 ```
 
@@ -704,7 +710,7 @@ socket.on("gameover", async (leaderboard) => {
 })
 ```
 
-You should have a fully functional Kahoot clone, Kuizzy, ready!
+Ready to try Kuizzy? Restart the server, open `http://localhost:3000/host/` first and sign in. Then open `http://localhost:3000/` in another tab and enter a name. Click **Start** in the host tab, answer in the player tab, and click **Next** on each leaderboard. Restart the server and reload both tabs for another game.
 
 
 ## What's next?

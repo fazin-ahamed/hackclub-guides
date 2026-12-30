@@ -15,6 +15,7 @@ difficulty: beginner
 time: "45 minutes"
 imported: true
 last_checked: "2026-12-19"
+changed: improved
 ---
 
 Prophet Orpheus, our mascot, is here to guide you through making your own personal website.
@@ -34,13 +35,13 @@ This workshop should take around 45 minutes.
 
 ### Getting ready to code it on Codespaces
 
-[Github Codespaces](https://github.com/features/codespaces) is an online code editor. It's similar to Google Docs, but has some important features that make it much better for typing code than a regular text editor.
+[GitHub Codespaces](https://github.com/features/codespaces) is an online code editor. It's similar to Google Docs, but has some important features that make it much better for typing code than a regular text editor.
 
-To get started, make a Github account (or login if you have one) at [https://github.com/signup](https://github.com/signup).
+To get started, make a GitHub account (or login if you have one) at [https://github.com/signup](https://github.com/signup).
 
 Then, go to [https://github.com/new](https://github.com/new). 
 
-Enter a name, select "MIT License" underneath "Choose a license", and then click "Create repository"
+Name your repository `my-site` and set its visibility to **Public** so you can use GitHub Pages for free. Add a README to create the first branch, then click **Create repository**. Anyone will be able to see what you put here, so leave personal details like your home address out.
 
 ![Input fields for creating a repository](https://cdn.hackclub.com/01a28fee-0298-7197-9d49-50567c87bb95/0image.png)
 
@@ -48,7 +49,7 @@ Next, go to [https://github.com/codespaces/new](https://github.com/codespaces/ne
 
 ![Create codespace](https://cdn.hackclub.com/01a28fee-05ab-7573-a3b4-c088e275590f/0image.png)
 
-Select the repository that you just created, and then then click "Create codespace"
+Select the repository that you just created, and then click "Create codespace"
 
 Wait a bit for the codespace to load and then you should see this:
 
@@ -56,15 +57,13 @@ Wait a bit for the codespace to load and then you should see this:
 
 Congrats! You created a codespace. This is where you will write the code for your website.
 
-If you are using Firefox, you may have to disable Enhanced Tracking Protection.
-
 ## Part II: The HTML File
 
 ### 1) The HTML file
 
 HTML stands for Hypertext Markup Language. Every website from the New York Times to Twitch uses HTML to display content on the web.
 
-Create a `index.html` file by clicking the + button in the top and writing `index.html`
+In the Explorer, click **New File** and name it `index.html`. It should sit alongside your README.
 
 ![Create index.html](https://cdn.hackclub.com/01a28fee-0ab1-7246-9cfc-542dc799bc21/0screenshot_new_file.png)
 
@@ -126,7 +125,7 @@ You should now have the preview alongside the editor!
 
 As you can see, the page is blank. This is because we haven't added anything to the `body` section yet. Let's add some content!
 
-As mentioned before, all information is wrapped in tags. Tags are predefined in the language; think of them as the words in the language. For text, HTML provides a number of tags to store text. We'll be using two of the most basic ones: the h1 tag (`<h1>`) and the paragraph tag (`<p>`). The h1 tag is the first in a series of heading tags, with `h1` being the highest ranking, and `h6` being the lowest ranking. Just as with the other tags, you can place information within the these tags by surrounding your content with an opening and closing tag.
+As mentioned before, all information is wrapped in tags. Tags are predefined in the language; think of them as the words in the language. For text, HTML provides a number of tags to store text. We'll be using two of the most basic ones: the h1 tag (`<h1>`) and the paragraph tag (`<p>`). The h1 tag is the first in a series of heading tags, with `h1` being the highest ranking, and `h6` being the lowest ranking. Just as with the other tags, you can place information within these tags by surrounding your content with an opening and closing tag.
 
 Go ahead and add your name in a heading tag, and your description in a paragraph tag, in between the opening (`<body>`) and closing (`</body>`) tags. Here is Prophet Orpheus's name and description:
 
@@ -159,13 +158,14 @@ Save your `index.html` and look at the Live Preview. Yay!
 
 ### 4) Adding Images to the Body
 
-First, find an image you would like to include in your page. You can find something on Google Images, Facebook, or Imgur. We'll need the source URL of the image, so right click and select "Copy Image Address".
+Pick a picture you have permission to use. You can drag your own image into the Explorer and use its filename as the source, or follow along with Prophet Orpheus below. Use `alt` to describe the image for readers who can’t see it.
 
 Images are included in HTML via the image tag, or `<img>`. The image tag has an attribute called `src`, which will hold the _source_ URL of the image you want to display. As an example, if I were to add this picture of Prophet Orpheus, I would right click it and get the source URL, which in this case is https://github.com/hackclub/dinosaurs/raw/main/smart_dinosaur_docs.png, and put it in an image tag like so:
 
 ```html
 <img
   src="https://github.com/hackclub/dinosaurs/raw/main/smart_dinosaur_docs.png"
+  alt="Prophet Orpheus reading a book"
 />
 ```
 
@@ -180,6 +180,7 @@ Go ahead and add this into your `index.html` now. I put my picture before my hea
   <body>
     <img
       src="https://github.com/hackclub/dinosaurs/raw/main/smart_dinosaur_docs.png"
+      alt="Prophet Orpheus reading a book"
     />
     <h1>Prophet Orpheus</h1>
     <p>Coder Dino</p>
@@ -212,17 +213,21 @@ Although we have a CSS file now, until we explicitly tell the HTML file to use t
 
 `<link />` is the link tag, which describes relationships between the current file (in this case, `index.html`), and some external file (`style.css`). In our example, `rel="stylesheet"` specifies what this relationship is, i.e., that `style.css` is a stylesheet, and `href` (hypertext reference) specifies where the file can be found (in this case, it's just the filename `style.css`). The link tag, similar to the image tag, is a self-closing tag, once again denoted by the `/` that precedes the `>`.
 
-Our HTML file now looks like so:
+While you’re in the head, give your tab a title and set the viewport so the text is easy to read on phones. Our HTML file now looks like so:
 
 ```html
 <!DOCTYPE html>
 <html>
   <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prophet Orpheus</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <img
       src="https://github.com/hackclub/dinosaurs/raw/main/smart_dinosaur_docs.png"
+      alt="Prophet Orpheus reading a book"
     />
     <h1>Prophet Orpheus</h1>
     <p>Coder Dino</p>
@@ -291,7 +296,7 @@ body {
 }
 ```
 
-You can take this even further by adding a bit of color to the page! The attribute `color` **(spelled without a u)** allows you to set the text color, and `background-color` allows you to set a background color. You can find a list of supported color names over at [W3Schools](https://www.w3schools.com/colors/colors_names.asp). Keep in mind that it's a good idea to pick a combination of colors will keep the text readable.
+You can take this even further by adding a bit of color to the page! The attribute `color` **(spelled without a u)** allows you to set the text color, and `background-color` allows you to set a background color. You can find a list of supported color names over at [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/named-color). Keep in mind that it's a good idea to pick a combination of colors that will keep the text readable.
 
 ```css
 body {
@@ -310,39 +315,25 @@ Now be sure to **save** to get the most recent version of your website. Ah, it i
 
 Right now only you can see your website. Let's fix that!
 
-Click on the the "Git" tab on the left pane
+Save both files, then click **Source Control** (the branching icon) in the left sidebar.
 
 ![Left pane](https://cdn.hackclub.com/01a28fee-2096-78bd-898d-9265a9f6d737/0screenshot_git.png)
 
-Write a cool commit message at the top and then click `Commit`
+Under **Changes**, click the `+` beside `index.html` and `style.css` to stage them. Write a commit message like “Build my first website” and click **Commit**.
 
 ![Git panel](https://cdn.hackclub.com/01a28fee-22d8-76a2-ae17-57b7213443f3/0screenshot6.png)
 
-Then, click Always on the pop-up
+That saves a snapshot in your codespace. To send it to GitHub, click **Sync Changes** and confirm, or open the **…** menu in Source Control and choose **Push**.
 
-![pop-up](https://cdn.hackclub.com/01a28fee-2518-7d1a-a281-ffefaf350aa1/0screenshot7.png)
+Open the repository on GitHub and check that `index.html` and `style.css` appear on your branch. Under **Settings → Pages**, choose **Deploy from a branch** as the source. Pick that branch (usually `main`) and `/ (root)`, then click **Save**. [GitHub’s Pages instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) show where to find each setting.
 
-Now, we need to go to our GitHub account and open the repo we created at the start of this workshop. Once you have it open, follow the instructions in the below image:
+![GitHub settings](https://cdn.hackclub.com/01a28fee-277d-708c-871d-3f4b11bd08d9/0screenshot_2024-04-18_at_15.55.28.png)
 
-![Github settings](https://cdn.hackclub.com/01a28fee-277d-708c-871d-3f4b11bd08d9/0screenshot_2024-04-18_at_15.55.28.png)
-
-_Change deployment branch to "main"_
-
-Now everything is wired up! You can publish your site now, or any time in the future by following the steps below.
+Give GitHub a few minutes to build the site. Refresh **Settings → Pages** and click **Visit site**. If you named the repository `my-site`, your address will look like `https://USERNAME.github.io/my-site/`. Open it in a private window to check that your picture and styles load without signing in.
 
 ### Publishing changes
 
-**Commit your changes**
-
-Whenever you add a new feature or fix, you'll have to commit the lines of code that you changed.
-
-Go to the "Git" tab on the left of your codespace, fill out a "Commit message", and click "Commit"
-
-![Git tab](https://cdn.hackclub.com/01a28fee-29e4-7d58-bf4b-299069733378/0screenshot_update.png)
-
-And just like that, your new changes are now published at the URL `USERNAME.github.io/REPONAME` on the internet for all your friends to see!
-
-_Give it 2 minutes to deploy your changes the first time!_
+Change a line of text and save. Stage the changed file, **Commit**, then **Sync Changes** or **Push** again. GitHub Pages rebuilds automatically. You can follow the build in the repository’s **Actions** tab.
 
 ![Two people singing and moving side to side in a car](https://cdn.hackclub.com/01a28fee-2c45-7271-9e01-ca6322ed0242/1celebrate_rush_hour.gif)
 
@@ -358,7 +349,6 @@ A good way to get ideas for what to add to your website is to look at other peop
 
 **Websites Made by Other Hack Club Hackers:**
 
-- Zeyu (Peter) Yao
 - [Kognise](https://kognise.dev/)
 - [Celeste](https://celeste.exposed/)
 - [Sarthak Mohanty](https://sarthakmohanty.me/)
@@ -380,7 +370,6 @@ A good way to get ideas for what to add to your website is to look at other peop
 - [Tatiana Mac](https://tatianamac.com)
 - [Mina Markham](http://mina.codes/)
 - [Robb Owen](https://robbowen.digital)
-- [Yaron Schoen](http://yaronschoen.com)
 
 ### Additional Resources
 
@@ -388,16 +377,9 @@ These are some additional resources that you can use to make your site even bett
 
 - [HTML Dog](http://www.htmldog.com/guides/html/beginner/): _Very beginner focused. If you're not sure which one to choose, pick this one._
   - If you also want to learn more about how to style your website with CSS, check out their [CSS tutorial](https://www.htmldog.com/guides/css/beginner/).
-- [Free Code Camp](http://www.freecodecamp.com/map): _Interactive and very methodical._
+- [Free Code Camp](https://www.freecodecamp.org/learn/): _Interactive and very methodical._
 - [Treehouse](https://teamtreehouse.com/library/html/introduction/): _Their videos are extremely comprehensive and thorough._
 
 ## Part VI: Sharing with the Community
 
 Now that you have finished building a website, you should share your beautiful creation—because your site is on the internet, you can share it with anyone who is also online! Remember, it's as easy as giving them your URL!
-
-You probably know the best ways to get in touch with your friends and family, but if you want to share your project with the world wide Hack Club community there is no better place to do that than on Slack.
-
-1. In a new tab, open and follow [these directions][slack] to signup for our Slack.
-2. Then, post the link to the [`#ship`](https://hackclub.slack.com/messages/ship) channel to share it with everyone!
-
-[slack]: https://slack.hackclub.com/

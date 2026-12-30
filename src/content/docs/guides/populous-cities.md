@@ -1,6 +1,6 @@
 ---
 title: "Populous Cities"
-description: "Map the 50 most populous cities using React Leaflet."
+description: "Map the 50 largest city populations in the GeoNames dataset using React Leaflet."
 type: workshop
 authors:
   - { name: "faisalsayed10", github: "faisalsayed10" }
@@ -13,15 +13,14 @@ difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fee-93b5-7159-a41f-179ebf8ed469/0image.png"
 imported: true
+changed: improved
 ---
 
 Today, We'll be creating a simple bubbles map using a popular JavaScript library [`Leaflet`](https://leafletjs.com/). In fact the React version of it - [`React-Leaflet`](https://react-leaflet.js.org/).
 
 ![React Leaflet's Epic Logo](https://cdn.hackclub.com/01a28fee-90a1-72bc-a08b-dc186fb277d5/0image.png)
 
-[![Populous Cities](https://cdn.hackclub.com/01a28fee-93b5-7159-a41f-179ebf8ed469/0image.png)](https://9jq66.csb.app/)
-
-Here's the [source code](https://codesandbox.io/s/populous-cities-9jq66).
+![Populous Cities](https://cdn.hackclub.com/01a28fee-93b5-7159-a41f-179ebf8ed469/0image.png)
 
 ## Part 1: Prerequisites
 
@@ -29,23 +28,20 @@ You should know the basics of React. Before proceeding, work through the [Mini C
 
 ## Part 2: Setup
 
-For writing our code, we'll be using [CodeSandbox](https://codesandbox.io) which is the best online code editor for creating React apps.
+Install [Node.js](/docs/place-to-code/#nodejs) on your computer. Open a terminal and run the following lines in order. If Vite asks to install and start immediately, choose no. These versions of [React Leaflet](https://react-leaflet.js.org/docs/start-installation/) and Leaflet work with React 19.
 
-Go to this [starter code](https://react.new). Press **`ctrl+s`** / **`cmd+s`** and it will automatically fork it for you. Now, we have everything set up so let's get started!
+```sh
+npm create vite@latest cities -- --template react
+cd cities
+npm install react@19 react-dom@19 leaflet@1.9.4 react-leaflet@5
+npm run dev
+```
 
 ## Part 3: Building the project
 
 ### 1) Making a basic map
 
-First, delete the `styles.css` file from your project as we won't need much CSS in today's workshop and we'll make use of inline styles and also the default CSS which comes with `leaflet`.
-
-Now let's install the 2 dependencies, namely `leaflet` and `react-leaflet` into your project. To do this, simply search for those dependencies in the left column and install it by selecting it.
-
-![The dependency search, with leaflet and react-leaflet in the results](https://cdn.hackclub.com/01a2b656-b1a7-7bbc-84f1-ab1a6ed3b779/populous-cities-1image-d393.png)
-
-
-
-Let’s edit `App.js` by removing unnecessary lines of code and importing modules from `react-leaflet` that we just installed.
+Open the local URL that Vite prints. Empty `src/index.css` so the starter styles won’t restrict the map. Replace `src/App.jsx` with the following code, then save to check the heading.
 
 ```jsx
 import React, { useEffect, useState } from "react";
@@ -57,7 +53,7 @@ export default function App() {
   return (
     <div className="App">
       <h3 style={{ textAlign: "center" }}>
-        50 Most Populous Cities in the World
+        50 Largest Cities in GeoNames
       </h3>
     </div>
   );
@@ -75,7 +71,7 @@ export default function App() {
   return (
     <div className="App">
       <h3 style={{ textAlign: "center" }}>
-        50 Most Populous Cities in the World
+        50 Largest Cities in GeoNames
       </h3>
       <MapContainer
         center={[0, 0]}
@@ -105,11 +101,11 @@ Next we’ll add a TileLayer inside our `MapContainer`. It is used to load and d
   zoom={2}
   minZoom={1.5}
   style={{ height: "100vh", width: "100%" }}>
-  <TileLayer url="http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+  <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, cities from <a href="https://www.geonames.org/">GeoNames</a>' url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" />
 </MapContainer>
 ```
 
-Voila! We can see the map of the world rendered on the browser!
+Voila! We can see the map of the world rendered in the browser. Keep the attribution visible and follow the [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/tiles/) if you publish your map.
 
 Learn more about the [`TileLayer component`](https://react-leaflet.js.org/docs/api-components#tilelayer).
 
@@ -119,26 +115,12 @@ Here, we finish building a very basic map of the world using `react-leaflet`!
 
 ### 2) Fetching the data
 
-We now need the data of the populous cities and their population (ofcourse!). For this, we'll need to make use of (yeah, you guessed it!) an API endpoint.
+Open [the GeoNames query](https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/geonames-all-cities-with-a-population-1000/records?select=geoname_id,name,population,coordinates&order_by=population%20desc&limit=50) in a browser. We ask for the city ID, name, population and coordinates. `order_by=population%20desc` puts larger populations first and `limit=50` keeps the first 50 records. These are the figures in the dataset. City boundaries and census dates vary.
 
-For your comfort, I created an API for this using https://public.opendatasoft.com/explore which will return us those 50 cities!
-
-[Here's](https://public.opendatasoft.com/explore/dataset/geonames-all-cities-with-a-population-1000/table/?disjunctive.country&sort=population&rows=50) where I built it.
-
-<details><summary>We get the API URL as:</summary>
-
-https://public.opendatasoft.com/api/records/1.0/search/?dataset=geonames-all-cities-with-a-population-1000&q=&lang=EN&rows=50&sort=population&facet=timezone&facet=country
-
-</details>
-
-Now, its time to make the API request!
-
-**NOTE**: If you don't know what an API is or how do we make the requests, I recommend you to follow [this](https://workshops.hackclub.com/quotes_generator/) simple workshop to get yourself familiar with it!
-
-Let's create a `cities` state to store our data and as we want our app to make only 1 request to the API, we'll write it inside of the `useEffect` hook!
+Put `url` above your component. Inside `App`, put the state and effect before the existing `return`. Keep the map you already wrote.
 
 ```jsx
-const url = "https://public.opendatasoft.com/api/records/1.0/search/?dataset=geonames-all-cities-with-a-population-1000&q=&lang=EN&rows=50&sort=population&facet=timezone&facet=country"
+const url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/geonames-all-cities-with-a-population-1000/records?select=geoname_id,name,population,coordinates&order_by=population%20desc&limit=50"
 
 export default function App() {
   const [cities, setCities] = useState();
@@ -147,6 +129,7 @@ export default function App() {
     async function fetchCities() {
       try {
         const res = await fetch(url);
+        if (!res.ok) throw new Error(`City data: HTTP ${res.status}`);
         setCities(await res.json());
       } catch (err) {
         console.error(err);
@@ -157,13 +140,7 @@ export default function App() {
   }, []);
 ```
 
-Explanation: We create an async function `fetchCities` inside `useEffect` which makes an API call to the given url. Then, we store that response in the `res` variable. Then, after converting it to json format, all that data gets stored in the `cities` state. We pass the empty dependency array (`[]`) to `useEffect` to make sure it only runs once.
-
-Now, we can see our data stored inside the `cities` state!
-
-![data stored inside the cities state](https://cdn.hackclub.com/01a28fee-98dd-7525-a1c8-755030672c5a/0image.png)
-
-**NOTE:** This can be seen in the console.
+`fetchCities` requests the data, checks the status and saves the JSON in state. The empty dependency list tells React to run the effect on mount. In development, Strict Mode can run it twice. In your browser’s Network panel, inspect the response and find the `results` array.
 
 Learn more about [`useEffect`](https://react.dev/reference/react/useEffect).  
 Learn more about [`async-await`](https://javascript.info/async-await).
@@ -176,7 +153,7 @@ import { MapContainer, CircleMarker, TileLayer, Tooltip } from "react-leaflet";
 import Leaflet from "leaflet";
 import "leaflet/dist/leaflet.css";
 
-const url = "https://public.opendatasoft.com/api/records/1.0/search/?dataset=geonames-all-cities-with-a-population-1000&q=&lang=EN&rows=50&sort=population&facet=timezone&facet=country"
+const url = "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/geonames-all-cities-with-a-population-1000/records?select=geoname_id,name,population,coordinates&order_by=population%20desc&limit=50"
 
 export default function App() {
   const [cities, setCities] = useState();
@@ -185,6 +162,7 @@ export default function App() {
     async function fetchCities() {
       try {
         const res = await fetch(url);
+        if (!res.ok) throw new Error(`City data: HTTP ${res.status}`);
         setCities(await res.json());
       } catch (err) {
         console.error(err);
@@ -197,7 +175,7 @@ export default function App() {
   return (
     <div className="App">
       <h3 style={{ textAlign: "center" }}>
-        50 Most Populous Cities in the World
+        50 Largest Cities in GeoNames
       </h3>
       <MapContainer
         center={[0, 0]}
@@ -205,7 +183,7 @@ export default function App() {
         minZoom={1.5}
         style={{ height: "100vh", width: "100%" }}
       >
-        <TileLayer url="http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+        <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, cities from <a href="https://www.geonames.org/">GeoNames</a>' url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" />
       </MapContainer>
     </div>
   );
@@ -221,36 +199,34 @@ We can now use this data to locate those cities on the map and create bubbles on
 We need such bubbles at the location of each city and for this, we can simply use the JavaScript `map()` method!
 
 ```jsx
-<MapContainer {/* ... */}>
-  <TileLayer url="http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"/>
+<MapContainer center={[0, 0]} zoom={2} minZoom={1.5} style={{ height: "100vh", width: "100%" }}>
+  <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, cities from <a href="https://www.geonames.org/">GeoNames</a>' url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"/>
 
   {cities &&
-    cities.records.map((city, i) => {
+    cities.results.map((city, i) => {
       return (
         <CircleMarker
           center={[
-            city.fields["coordinates"][0],
-            city.fields["coordinates"][1]
+            city.coordinates.lat,
+            city.coordinates.lon
           ]}
-          radius={1.5 * (city.fields.population / 1000000)}
+          radius={1.5 * (city.population / 1000000)}
           fillOpacity={0.4}
           stroke={true}
-          key={city.recordid}>
+          key={city.geoname_id}>
         </CircleMarker>
       );
     })}
 </MapContainer>
 ```
 
-Explanation: By using `cities && cities.records.map`, we first make sure that `cities` isn't empty by any chance or our whole app might crash! Next, if we take a look into the data, we have an array `records` containing an object for each city. So, we map the `records` array.
+Explanation: By using `cities && cities.results.map`, we first make sure that `cities` isn't empty by any chance or our whole app might crash! Next, if we take a look into the data, we have an array `results` containing an object for each city. So, we map the `results` array.
 
 The `map()` method calls the provided function once for each element in an array, in order. Each element of that array is referred as a `city` at each iteration (you can name it anything else too). We also use a variable `i` to refer the index of an element.
 
 Next, by making the use of the `CircleMarker` component, we create those bubbles. `CircleMarker` takes in the props such as:
 
-1. `center` - This takes in an array of 2 values mainly the longitude and the latitude of that location.
-
-If we look inside our data, we'll find an array of co-ordinates inside the `fields` object inside each city record.
+1. `center` takes the latitude first and longitude second. These are `city.coordinates.lat` and `city.coordinates.lon`.
 
 2. `radius` - This takes in the radius of the circle as to how big it must be.
 
@@ -258,9 +234,9 @@ If we look inside our data, we'll find an array of co-ordinates inside the `fiel
 
 4. `stroke` - This is a boolean prop which determines whether the circle should have a stroke or not!
 
-5. `key` - The `key` prop is always necessary while mapping arrays. Also, it should always be a unique value for each element. Each city has a unique `recordid` and we use it as the key of that element.
+5. `key` - The `key` prop is always necessary while mapping arrays. Also, it should always be a unique value for each element. Each city has a unique `geoname_id` and we use it as the key of that element.
 
-Learn more about the [`map()`](https://www.w3schools.com/jsref/jsref_map.asp) method.  
+Learn more about the [`map()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) method.
 Learn more about the [`CircleMarker component`](https://react-leaflet.js.org/docs/api-components#circlemarker).
 
 Woah! Woah! Woah! Look what you just built! We have a bubble mapped perfectly for each city and also with a varying size!
@@ -269,7 +245,7 @@ Woah! Woah! Woah! Look what you just built! We have a bubble mapped perfectly fo
 
 The most populous city has a bigger circle and the less populous cities have a slightly smaller circle and so on!
 
-But wait! We aren't finished here yet! If you checked the demo of this workshop, we were able to hover on the bubble and get the name and population of that particular city!
+But wait! We aren't finished here yet! Let’s show the name and population when we hover over a city!
 
 Let's work on building this functionality which turns out to be much much easier than anything!
 
@@ -277,17 +253,17 @@ Here's where the `Tooltip` component comes into picture! This component is used 
 
 ```jsx
 {cities &&
-  cities.records.map((city, i) => {
+  cities.results.map((city, i) => {
     return (
       <CircleMarker
-        center={[...]}
-        radius={...}
+        center={[city.coordinates.lat, city.coordinates.lon]}
+        radius={1.5 * (city.population / 1000000)}
         fillOpacity={0.4}
         stroke={true}
-        key={city.recordid}>
+        key={city.geoname_id}>
         <Tooltip direction="top" offset={[0, -2]} opacity={1}>
           <span>
-            {i + 1}. {city.fields.name} : {city.fields.population}
+            {i + 1}. {city.name} : {city.population}
           </span>
         </Tooltip>
       </CircleMarker>
@@ -325,7 +301,7 @@ import Leaflet from "leaflet";
 import "leaflet/dist/leaflet.css";
 
 const url =
-  "https://public.opendatasoft.com/api/records/1.0/search/?dataset=geonames-all-cities-with-a-population-1000&q=&lang=EN&rows=50&sort=population&facet=timezone&facet=country";
+  "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/geonames-all-cities-with-a-population-1000/records?select=geoname_id,name,population,coordinates&order_by=population%20desc&limit=50";
 
 export default function App() {
   const [cities, setCities] = useState();
@@ -334,6 +310,7 @@ export default function App() {
     async function fetchCities() {
       try {
         const res = await fetch(url);
+        if (!res.ok) throw new Error(`City data: HTTP ${res.status}`);
         setCities(await res.json());
       } catch (err) {
         console.error(err);
@@ -346,7 +323,7 @@ export default function App() {
   return (
     <div className="App">
       <h3 style={{ textAlign: "center" }}>
-        50 Most Populous Cities in the World
+        50 Largest Cities in GeoNames
       </h3>
       <MapContainer
         center={[0, 0]}
@@ -354,24 +331,24 @@ export default function App() {
         minZoom={1.5}
         style={{ height: "100vh", width: "100%" }}
       >
-        <TileLayer url="http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+        <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, cities from <a href="https://www.geonames.org/">GeoNames</a>' url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" />
 
         {cities &&
-          cities.records.map((city, i) => {
+          cities.results.map((city, i) => {
             return (
               <CircleMarker
                 center={[
-                  city.fields["coordinates"][0],
-                  city.fields["coordinates"][1]
+                  city.coordinates.lat,
+                  city.coordinates.lon
                 ]}
-                radius={1.5 * (city.fields.population / 1000000)}
+                radius={1.5 * (city.population / 1000000)}
                 fillOpacity={0.4}
                 stroke={true}
-                key={city.recordid}
+                key={city.geoname_id}
               >
                 <Tooltip direction="top" offset={[0, -2]} opacity={1}>
                   <span>
-                    {i + 1}. {city.fields.name} : {city.fields.population}
+                    {i + 1}. {city.name} : {city.population}
                   </span>
                 </Tooltip>
               </CircleMarker>
@@ -391,9 +368,9 @@ export default function App() {
 First, let's remove the continuity of the map. This can be simply done by adding a boolean prop `noWrap` set to `true` in the `TileLayer` component!
 
 ```jsx
-<MapContainer {/* ... */}>
+<MapContainer center={[0, 0]} zoom={2} minZoom={1.5} style={{ height: "100vh", width: "100%" }}>
   <TileLayer
-    url="http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, cities from <a href="https://www.geonames.org/">GeoNames</a>' url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
     noWrap={true}
   />
   {/* ... */}
@@ -467,7 +444,7 @@ import Leaflet from "leaflet";
 import "leaflet/dist/leaflet.css";
 
 const url =
-  "https://public.opendatasoft.com/api/records/1.0/search/?dataset=geonames-all-cities-with-a-population-1000&q=&lang=EN&rows=50&sort=population&facet=timezone&facet=country";
+  "https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/geonames-all-cities-with-a-population-1000/records?select=geoname_id,name,population,coordinates&order_by=population%20desc&limit=50";
 const corner1 = Leaflet.latLng(-90, -200);
 const corner2 = Leaflet.latLng(90, 200);
 const bounds = Leaflet.latLngBounds(corner1, corner2);
@@ -479,6 +456,7 @@ export default function App() {
     async function fetchCities() {
       try {
         const res = await fetch(url);
+        if (!res.ok) throw new Error(`City data: HTTP ${res.status}`);
         setCities(await res.json());
       } catch (err) {
         console.error(err);
@@ -491,7 +469,7 @@ export default function App() {
   return (
     <div className="App">
       <h3 style={{ textAlign: "center" }}>
-        50 Most Populous Cities in the World
+        50 Largest Cities in GeoNames
       </h3>
       <MapContainer
         center={[0, 0]}
@@ -503,25 +481,25 @@ export default function App() {
       >
         <TileLayer
           noWrap={true}
-          url="http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, cities from <a href="https://www.geonames.org/">GeoNames</a>' url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
 
         {cities &&
-          cities.records.map((city, i) => {
+          cities.results.map((city, i) => {
             return (
               <CircleMarker
                 center={[
-                  city.fields["coordinates"][0],
-                  city.fields["coordinates"][1]
+                  city.coordinates.lat,
+                  city.coordinates.lon
                 ]}
-                radius={1.5 * (city.fields.population / 1000000)}
+                radius={1.5 * (city.population / 1000000)}
                 fillOpacity={0.4}
                 stroke={true}
-                key={city.recordid}
+                key={city.geoname_id}
               >
                 <Tooltip direction="top" offset={[0, -2]} opacity={1}>
                   <span>
-                    {i + 1}. {city.fields.name} : {city.fields.population}
+                    {i + 1}. {city.name} : {city.population}
                   </span>
                 </Tooltip>
               </CircleMarker>
@@ -541,7 +519,7 @@ Annd we just learnt React Leaflet and built this wonderful map!
 
 ![yay](https://cdn.hackclub.com/01a2b487-60e3-7f10-805c-03600b6aa45b/giphy.gif)
 
-Make sure you create an account on CodeSandbox to save this wonderful piece of creation or you'll loose it 😧.
+Hover over a circle and compare the name and population to the matching entry in `results`. If you only see the map, look for an HTTP error in the console. The data service may be temporarily unavailable.
 
 Now it is up to you! Do crazy things with this project!
 
@@ -569,16 +547,3 @@ Check out these cool examples!
 2. [A map, but with another minimap!](https://react-leaflet.js.org/docs/example-react-control)
 
 3. [A map which has a default latitude and longitude!](https://react-leaflet.js.org/docs/example-external-state)
-
-4. [A Covid-19 Tracker built by Khushraj!](https://codesandbox.io/s/covid-tracker-sxfpu)
-
-Now that you have finished building it, you should share your beautiful creation with other people! (I can't wait to see you ship this!)
-
-You probably know the best ways to get in touch with your friends and family, but if you want to share your project with the worldwide Hack Club community there is no better place to do that than on Slack.
-1. In a new tab, open and follow [these directions][slack] to signup for our Slack.
-2. Then, post the link to the [`#ship`](https://hackclub.slack.com/messages/ship) channel to share it with everyone and also ping me!
-
-[slack]: https://slack.hackclub.com/
-
-
-PS. I'm `@fayd` on slack.

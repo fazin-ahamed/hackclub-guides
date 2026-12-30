@@ -13,6 +13,7 @@ difficulty: beginner
 time: "10 minutes"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 ## A single LED
@@ -25,40 +26,30 @@ Here's a simple LED circuit with a battery and [resistor](#resistors):
 
 LEDs come in multiple colors, from red to blue to green to white. Some LEDs are even IR or UV, so if you want something visible to the human eye make sure you're getting the color you want.
 
-Many LEDs are measured in nanometers (nm), which is the wavelength of the light. You can [look up the nm of the LED](https://en.wikipedia.org/wiki/Visible_spectrum#Spectral_colors) to see what color it is.
+The datasheet often gives the wavelength in nanometers (nm) and the forward voltage at a particular current. Different colors can have different forward voltages.
 
 ### Resistors
 
-LEDs are unlike many components because they have such low resistance[^0]. 
+Once an LED starts conducting, a small increase in voltage can make a big difference to the current. A resistor in series limits that current.
 
-[^0]: some LEDs like the neopixel smart-LEDs have a built-in resistor, but unless you specifically see that assume you need your own.
+Use `R = (V - Vf) / I`. Here `V` is the supply voltage, `Vf` is the LED's forward voltage at your chosen current, and `I` is that current **in amps**. Check the LED's datasheet and choose a current below its rating.
 
-To prevent our power from damaging the LED we need a resistor to limit the current through the LED. The value of the resistor depends on the LED and the power supply. For a 5V power supply and a typical LED, a 220Ω resistor is a good choice. You can calculate it yourself using the formula below, or just use an online calculator.
+For example, suppose we have a 5 V supply and a red LED with a forward voltage of about 2 V at 10 mA. That leaves 3 V across the resistor. Convert 10 mA to 0.010 A, then divide.
 
-<details>
-<summary>How to calculate the resistor value</summary>
-
-You can use the following formula to calculate the resistor value:
-
-```
-R = (V - Vf) / I
+```text
+R = (5 - 2) / 0.010 = 300 Ω
 ```
 
-Where:
+If you have a 330 Ω resistor, use that slightly larger value. You'll get about 3 / 330 = 0.0091 A, or 9.1 mA. The resistor dissipates about 0.027 W, well within a ¼ W resistor's rating.
 
-- R = resistance in ohms
-- V = voltage of the power supply (usually 1.5, 3, or 5V)
-- Vf = forward voltage of the LED (usually 2V)
-- I = current through the LED (usually 20mA, which is 0.02 A in the formula)
+### Wire it up
 
-</details>
+1. With the power off, connect the positive side of the supply to one end of the resistor.
+2. Connect the other end to the LED's **anode**. On a new round through-hole LED this is usually the longer leg.
+3. Connect the **cathode** to the negative side of the supply. It's usually the shorter leg, next to the flat side of the case. In the diagram, the bar on the LED symbol marks the cathode.
+
+Turn on the supply. If the LED stays dark, switch it off and check the polarity against the datasheet and the connections in your loop. Keep the resistor in the circuit.
 
 ### Shine-through LEDs
 
-LEDs can be quite bright, and sometimes you'll want to diffuse the light. You can do this with a shinethrough LED, which points towards the board. The board's middle layer is semi-transparent, so the light shines through.
-
-[Read more here & get part recommendations](https://github.com/witnessmenow/Brian-Lough-Hardware/tree/main/Hardware/Side%20Mounted%20LED%20Tester)
-
-<!-- ## A strip of LEDs -->
-
-<!-- ## Addressable LEDs -->
+A reverse-mount LED points toward the board. If you want light to shine through the board, leave a window free of copper on every layer and check the effect on a sample of your board material.

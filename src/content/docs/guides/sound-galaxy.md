@@ -25,7 +25,7 @@ In this workshop, you’re going to create a galaxy out of shimmering particles 
 
 We’re going to be using [p5.js](https://p5js.org), a JavaScript library for creative coding, to make this project. This project requires two separate p5.js libraries: `p5.js` and `p5.sound.js`.
 
-You need four files: `index.html`, `style.css`, `script.js` and `galaxyManager.js`. [Set up a web page](/guides/place-to-code/#a-web-page) has the steps, in your browser or on your own computer. Leave `script.js` empty for now, and copy these into the others:
+You need four files: `index.html`, `style.css`, `script.js` and `galaxyManager.js`. [Set up a web page](/docs/place-to-code/#a-web-page) has the steps, in your browser or on your own computer. Leave `script.js` empty for now, and copy these into the others:
 
 ```html title="index.html"
 <!DOCTYPE html>
@@ -111,7 +111,7 @@ function setup() {
 
 By default, p5 adds an outline around objects in a canvas. `noStroke()` removes this outline.
 
-Now, let’s tell p5 to listen for microphone input.
+Now, let’s tell p5 to listen for microphone input. Open the page in its own tab using HTTPS or `localhost` and allow microphone access. An editor’s embedded preview may block the microphone.
 
 ```js
 function setup() {

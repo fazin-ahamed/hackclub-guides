@@ -1,6 +1,6 @@
 ---
-title: "Making your first TUI with opentui"
-description: "A todo app in your terminal using react, bun and opentui."
+title: "Making your first TUI with OpenTUI"
+description: "A todo app in your terminal using React, Bun and OpenTUI."
 type: guide
 authors:
   - { name: "cloudglides", github: "cloudglides" }
@@ -13,47 +13,28 @@ languages: ["TypeScript", "Bash"]
 difficulty: beginner
 time: "30 minutes"
 imported: true
+changed: improved
 ---
 
-Opencode was one of the first AI harnesses i used, it was amazing in terms of ui and while researching about its source code i came across a library called opentui, its the core component used to develop opencode.
+I first came across OpenTUI while looking at how OpenCode builds its terminal interface. If you know a little React, you can use the same ideas to build a todo list right in your terminal!
 
-OpenTUI is a native terminal UI core written in Zig with TypeScript and Rust bindings.
-It renders a component tree, lays it out with Flexbox, handles terminal input, and updates the cells that changed. OpenTUI's TypeScript packages call the Zig library through its native interface. OpenTUI powers OpenCode in production.
+## Start the project
 
-Its pretty much one of the easiest way to write TUIs using react, its also how i first got into TUIs though one of its cons are its bloated and feels heavy but its still amazing to just get into TUIs so im going to use it as the basic guide
+[Install Bun](https://bun.sh/docs/installation) for your operating system. Open a fresh terminal and run `bun --version` to check it works. Then create a React project.
 
-for this guide my main machine is linux (nixos) so it might not be same for you, GOOGLE IT!
-
-its actually a bit too easy? im going to use bun
-
-run `bun create tui --template react` in your terminal and it should start an interactive wizard
-after that fillout the basic deets
+```sh
+bun create tui todo-tui --template react
+cd todo-tui
+bun run dev
+```
 
 ![the create tui wizard installing everything](https://cdn.hackclub.com/01a2b5bd-e122-7540-8f0e-bc9ca26277f9/01-create.png)
 
-yipe we got a boilerplate, after that pretty much like your gazllion react applications run `bun run dev` in another terminal window (dont forget to cd into your directory)
-
-the output should look something like:
+The starter app should look something like this.
 
 ![the default opentui boilerplate running](https://cdn.hackclub.com/01a2b5bd-e1b7-72f6-97f3-bec09dd1e7aa/02-boilerplate.png)
 
-yay we got our own TUI!!!! wonderful.. but this guide is a bit too small so im going to add a few more components
-
-taking a look at our code in `src/index.tsx` its pretty much just basic react, you can either guess the syntax or open another amazing guide (i hate it) https://opentui.com/docs/bindings/react/
-
-it should go over most things but does not really explain it very beginner friendly
-
-:p next we add a textbox!
-
-opentui has its own `<input>` thing, stick it in a box so it gets a border:
-
-```tsx
-<box width={40} borderStyle="rounded" padding={1}>
-  <input placeholder="Type something..." />
-</box>
-```
-
-i just replaced the inner `<box>` with this so its all centered under the logo:
+Open `src/index.tsx` in your editor. Keep the imports at the top and the two lines that create the renderer and mount `<App />` at the bottom. Inside `App`, replace the inner `<box>` with this. We've given the input a box of its own so it gets a border.
 
 ```tsx
 <box justifyContent="center" alignItems="center" gap={1}>
@@ -67,8 +48,6 @@ i just replaced the inner `<box>` with this so its all centered under the logo:
 
 ![a textbox under the opentui logo](https://cdn.hackclub.com/01a2b5bd-e292-70df-8d2a-e952d8aea53b/03-textbox.png)
 
-yay our own textbox
-
 ## Making the input work
 
 If you try typing into the textbox now, nothing happens. OpenTUI only sends keyboard input to the focused component, and nothing is focused yet. Add the `focused` prop to the input:
@@ -77,7 +56,7 @@ If you try typing into the textbox now, nothing happens. OpenTUI only sends keyb
 <input placeholder="Type something..." focused />
 ```
 
-The template does not include React's type definitions, so your editor will show type errors once you start using hooks. Install them as a dev dependency:
+The template does not include React's type definitions, so your editor will show type errors once you start using hooks. In a second terminal in `todo-tui`, install them as a dev dependency.
 
 ```sh
 bun add -d @types/react
@@ -85,7 +64,7 @@ bun add -d @types/react
 
 ## Reading the value
 
-To use what the user types, store it in state. `onInput` is called on every keystroke with the current value:
+Add the `useState` import and replace the `App` function below your imports. To use what the user types, store it in state. `onInput` is called on every keystroke with the current value:
 
 ```tsx
 import { useState } from "react";
@@ -114,7 +93,7 @@ The text below the input updates as you type.
 
 ## Building a todo list
 
-Next, use `onSubmit` to handle the Enter key. Each submitted value is added to a list, and the input is cleared:
+Replace `App` again, keeping the imports. Use `onSubmit` to handle the Enter key. Each submitted value is added to a list, and the input is cleared:
 
 ```tsx
 function App() {
@@ -152,14 +131,15 @@ function App() {
 A few details:
 
 - `value={value}` makes the input controlled, which is what allows `setValue("")` to clear it after submitting.
-- The handler reads from `value` state rather than the argument `onSubmit` receives. In OpenTUI 0.8 that argument is typed as `string | SubmitEvent`, so calling `.trim()` on it does not compile.
+- The handler reads the latest text from React state when you press Enter.
+
 - Empty or whitespace-only entries are ignored.
 
 ![a todo list with three items](https://cdn.hackclub.com/01a2b5bd-e3af-76e3-a78b-e6ad35c815b0/05-todo.png)
 
 ## Exiting with Escape
 
-Ctrl+C already quits the app. To add another key, use the `useKeyboard` and `useRenderer` hooks:
+Replace the `@opentui/react` import and insert these two hooks at the start of `App`. Keep both `useState` calls and the `return` from the previous step where the comment is.
 
 ```tsx
 import { createRoot, useKeyboard, useRenderer } from "@opentui/react";
@@ -173,7 +153,7 @@ function App() {
     }
   });
 
-  // rest of the component
+  // Keep the state and return from the todo list here.
 }
 ```
 
@@ -195,4 +175,4 @@ You now have a TUI that accepts input, renders a list and exits cleanly. From he
 - `<scrollbox>` for content taller than the terminal
 - `useTerminalDimensions()` for layouts that respond to the window size
 
-Once your project is ready, add it on [your projects page](https://tty.hackclub.com/me/projects) and press "Ship for review".
+Try adding two tasks, then submitting an empty one. Only the two tasks should show up. Press Escape to exit. The list lives in memory, so it starts fresh next time.

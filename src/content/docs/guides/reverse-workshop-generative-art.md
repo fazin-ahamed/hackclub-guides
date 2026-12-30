@@ -11,13 +11,14 @@ languages: ["HTML", "JavaScript"]
 difficulty: beginner
 time: "45 minutes"
 imported: true
+changed: rewritten
 ---
 
 Let's create something like this:
 
 ![Workshop's target project](https://cdn.hackclub.com/01a28ff0-4661-71e4-ba15-c0711f3c5c93/0gif1.gif)
 
-This is another reverse workshop, instead of telling you how to make something step-by-step I'm going to give you some inspiration and the materials you need to make it.
+In a reverse workshop, we start with the finished drawing. Can you figure out which shapes it uses, what moves, and what repeats?
 
 I recommend working in the [live editor](https://hackclub.github.io/live-editor/) but the whole project is just an HTML file so you can use the environment you are most comfortable with. To run this meeting show your club the example target project. After that have people open up this page. Most of the workshop will be spent in the editor and on the examples page finding useful code snippets (both linked below). It's okay if people don't make the example target project exactly. It's a source of inspiration not a prescription.
 
@@ -45,22 +46,53 @@ Copy code snippets from these examples to compose your drawing.
 
 <img width="1185" alt="Examples page" src="https://cdn.hackclub.com/01a294f2-93b8-70e9-b634-e1af3fb40c8a/141502874-ae243edd-2c53-46bf-a31c-d437d1a343ae.png">
 
-If you're having trouble getting something interesting to happen you can take a look at [this example](https://hackclub.github.io/live-editor/?file=rec0dC5MA1jcNF7hP). But be **warned** it may spoil some of the fun of figuring out how to do it yourself.
+## Try combining two ideas
+
+Let’s try a small experiment with the background and circle examples. Save this as `index.html` and open it in a browser. If you already have the Canvas Starter open, replace its contents with the same code so there’s only one animation loop.
+
+```html
+<!doctype html>
+<canvas width="500" height="300"></canvas>
+<script>
+  const canvas = document.querySelector("canvas")
+  const ctx = canvas.getContext("2d")
+  const w = canvas.width
+  const h = canvas.height
+
+  function draw(time) {
+    ctx.fillStyle = "midnightblue"
+    ctx.fillRect(0, 0, w, h)
+    const x = w / 2 + 150 * Math.sin(time / 800)
+    ctx.beginPath()
+    ctx.arc(x, h / 2, 20, 0, Math.PI * 2)
+    ctx.fillStyle = "gold"
+    ctx.fill()
+    requestAnimationFrame(draw)
+  }
+  requestAnimationFrame(draw)
+</script>
+```
+
+The browser passes a timestamp in milliseconds to `draw`. The sine varies between −1 and 1, so the circle swings up to 150 pixels either side of the middle. The rectangle covers the previous frame.
+
+Now comment out `ctx.fillRect(0, 0, w, h)` and reload. Where did that stripe come from? Put the line back, but replace `"midnightblue"` with `"rgba(25, 25, 112, 0.1)"`. How long does the trail last?
+
+Choose another idea from the examples, like a second moving circle or a color change. Copy just the lines that change the drawing into your existing `draw` before `requestAnimationFrame`. Show a friend the result and ask them to guess which two examples you combined.
 
 ## Reverse Steps
 
-There are helpful intermediate stages shown below. Try to identify what changes from one example to the next. They are **not** instructions to follow. They are a way of thinking about what makes the original example by taking away components of that drawing one at a time. Try to identify what changes from one video to the next.
+Use the clips below as a puzzle. Compare each stage with the one before it. Name one thing that disappeared, then try removing that part of your own drawing. At the end, rebuild one effect from memory.
 
-https://user-images.githubusercontent.com/27078897/141503170-06212409-a648-4576-8ebf-61810830bef4.mov
+[Watch stage 1 (MOV)](https://user-images.githubusercontent.com/27078897/141503170-06212409-a648-4576-8ebf-61810830bef4.mov)
 
-https://user-images.githubusercontent.com/27078897/141503205-86c35c00-6d90-4da5-aefe-ff2fcfa8c9c0.mov
+[Watch stage 2 (MOV)](https://user-images.githubusercontent.com/27078897/141503205-86c35c00-6d90-4da5-aefe-ff2fcfa8c9c0.mov)
 
-https://user-images.githubusercontent.com/27078897/141503239-26abb376-1221-4fb2-9bf6-3e7a65d0ecb1.mov
+[Watch stage 3 (MOV)](https://user-images.githubusercontent.com/27078897/141503239-26abb376-1221-4fb2-9bf6-3e7a65d0ecb1.mov)
 
-https://user-images.githubusercontent.com/27078897/141503268-23232efb-3cb6-452a-b8da-edab8b0c7af2.mov
+[Watch stage 4 (MOV)](https://user-images.githubusercontent.com/27078897/141503268-23232efb-3cb6-452a-b8da-edab8b0c7af2.mov)
 
-https://user-images.githubusercontent.com/27078897/141503316-33d9ee88-cec8-4d8f-ada8-925eb62d13ed.mov
+[Watch stage 5 (MOV)](https://user-images.githubusercontent.com/27078897/141503316-33d9ee88-cec8-4d8f-ada8-925eb62d13ed.mov)
 
-https://user-images.githubusercontent.com/27078897/141503346-c58cb0a9-19e8-452e-aa86-dc28f37f8b3c.mov
+[Watch stage 6 (MOV)](https://user-images.githubusercontent.com/27078897/141503346-c58cb0a9-19e8-452e-aa86-dc28f37f8b3c.mov)
 
-https://user-images.githubusercontent.com/27078897/141503359-a56bd2da-e731-429a-a267-7703412f62ef.mov
+[Watch stage 7 (MOV)](https://user-images.githubusercontent.com/27078897/141503359-a56bd2da-e731-429a-a267-7703412f62ef.mov)

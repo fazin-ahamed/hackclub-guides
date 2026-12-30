@@ -6,6 +6,7 @@ authors:
   - name: "Hack Club"
 source: "https://coral.hackclub.com/docs/building/starting-a-hardware-project"
 license: none
+ysws: coral
 topics: ["Hardware"]
 category: "Start here"
 languages: []
@@ -13,6 +14,7 @@ difficulty: beginner
 time: "1 hour"
 finish: false
 imported: true
+changed: improved
 ---
 
 ## 1\. Come up with an idea
@@ -29,7 +31,9 @@ Don't worry about making the sketch perfect. It's just there to help you think t
 
 Make a list of the parts you think you'll need. Check their size, voltage, current, compatibility, and rough cost.
 
-Not sure whether two parts will work together? Ask before ordering them.
+Say you're building a desk light that responds to a sensor. Look up the exact sensor board and microcontroller you're considering. Check both the supply voltage *and* the signal voltage in their datasheets. A sensor might accept 5 V power but need 3.3 V signals. If a 5 V output would feed a 3.3 V-only input, pick compatible parts or use a suitable level shifter.
+
+Check the maximum current each part draws and add those numbers together. Can your power source supply that much? Check the limit on any regulator supplying the parts too. Record the part number and a link to each datasheet so you can check your choices later.
 
 As your design comes together, make a bill of materials (BOM). It's a list of all the components and materials you'll need for the build.
 
@@ -63,7 +67,9 @@ Only keep folders that make sense for your project. A project without a custom P
 
 ## 5\. Build and test one part at a time
 
-Start with the easiest part. Test a sensor on its own, get a motor moving, or print a small part before making the full enclosure.
+For the desk light, plug in just the controller and run a blink example. With power disconnected, add the sensor. Power up and print its readings to the serial monitor. Cover it, uncover it, and write down both readings. Pick a threshold between them and use it to switch the built-in LED. Try it in the room where you'll actually use it before designing the case.
+
+If the readings never change, check the wiring with the power off, then check the pin numbers in your code. Change one thing at a time so you know what fixed it.
 
 Take photos and write down what you learn. When something doesn't work, note what happened and what you tried. Failed experiments still count as progress.
 

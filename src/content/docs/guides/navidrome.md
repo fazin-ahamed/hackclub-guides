@@ -1,6 +1,6 @@
 ---
 title: "Host your own music server with Navidrome"
-description: "Navidrome can be used as a standalone server, that allows you to browse and listen to your music collection using a web browser."
+description: "Browse and play your local music collection in a browser with Navidrome and Docker."
 type: guide
 authors:
   - { name: "Ad-archer", github: "AD-Archer" }
@@ -14,94 +14,49 @@ languages: ["Bash", "YAML"]
 difficulty: beginner
 time: "30 minutes"
 imported: true
+changed: rewritten
 ---
 
 
-:::note[First written for CloudFALL]
-CloudFALL was a Hack Club program that has ended, so its points, tiers and prizes no longer apply. The guide itself still works.
-:::
-
-Navidrome can be used as a standalone server, that allows you to browse and listen to your music collection using a web browser.
-
-It can also work as a lightweight Subsonic-API compatible server, that can be used with any
-[Subsonic compatible client](https://www.navidrome.org/docs/overview/#apps).
-
-## Features
-
-- Very **low resource usage**. Runs well even on simple Raspberry Pi Zero and old hardware setups
-- Handles very **large music collections**
-- Streams virtually **any audio format** available
-- Reads and uses all your beautifully curated **metadata**
-- Great support for **compilations** (Various Artists albums) and **box sets** (multi-disc albums)
-- **Multi-user**, each user has their own play counts, playlists, favorites, etc..
-- **Multi-library** support with user-specific access controls to separate different music collections
-- **Multi-platform**, runs on macOS, Linux and Windows. **Docker** images are also provided
-- Ready to use, official, **Raspberry Pi** binaries and Docker images available
-- Automatically **monitors your library** for changes, importing new files and reloading new metadata
-- **Themeable**, modern and responsive **Web interface** based on [Material UI](https://material-ui.com) and [React-Admin](https://marmelab.com/react-admin/)
-- **Compatible** with all Subsonic/Madsonic/Airsonic clients. See below for a list of tested clients
-- **Transcoding** on the fly. Can be set per user/player. **Opus encoding is supported**
-- Translated to **34 languages** ([and counting](https://www.navidrome.org/docs/developers/translations/))
-- Full support for **playlists**, with option to auto-import `.m3u` files and to keep them in sync
-- **Smart**/dynamic playlists (similar to iTunes). More info [here](https://github.com/navidrome/navidrome/issues/1417)
-- Scrobbling to **Last.fm**, **ListenBrainz** and **Maloja** (via custom ListenBrainz URL)
-- **Sharing** public links to albums/songs/playlists
-- **Externalized authentication** to use your own authentication service instead of Navidrome's built-in one
-- [Jukebox mode](https://www.navidrome.org/docs/usage/features/jukebox) allows playing music on an audio device attached to the server, and control from a client
-
-> [!NOTE]
-> Navidrome [**does not support**](https://www.navidrome.org/docs/faq/#-can-you-add-a-browsing-by-folder-optionmode-to-navidrome)
-> browsing by folders, but simulates it based on the tags with a structure like:
-> `/AlbumArtist/Album/01-Song.ext`
+We'll run Navidrome on a Linux computer and listen to a track from our own music library. Navidrome organizes tracks by their tags, so check the artist and album tags if an album appears in the wrong place.
 
 ## Installing with Docker
 
-[Docker images](https://hub.docker.com/r/navidrome/navidrome) are available for the
-_linux/amd64_, _linux/arm/v6_, _linux/arm/v7_ and _linux/arm64_ platforms. They include everything needed to
-run Navidrome.
+Install [Docker with Compose](https://docs.docker.com/compose/install/) and check that `docker compose version` works. In a new folder, run `mkdir data` for Navidrome's database and cache. Run `id -u` and `id -g` to get your numeric user and group IDs.
 
-### Using `docker-compose` :
-
-Create a `docker-compose.yml` file with the following content (or add the `navidrome` service
-below to your existing file):
+Create `compose.yaml` in that folder. Replace `1000:1000` with those IDs and `/path/to/your/music/folder` with the absolute path to a folder containing at least one of your own audio files. The `:ro` mount lets Navidrome read that folder without changing it.
 
 ```yaml
 services:
   navidrome:
     image: navidrome/navidrome:latest
-    user: 1000:1000 # must own the data folder and be able to read music folder(s). See Permissions below
+    user: "1000:1000"
     ports:
-      - "4533:4533"
+      - "127.0.0.1:4533:4533"
     restart: unless-stopped
-    environment:
-      # Optional: put your config options customization here. Examples:
-      # ND_LOGLEVEL: debug
     volumes:
-      - "/path/to/data:/data"
+      - "./data:/data"
       - "/path/to/your/music/folder:/music:ro"
 ```
 
-Start it with `docker-compose up -d`. Note that the environment variables above are just an example and are not required. The
-values in the example are already the defaults
+Start the server in the same folder.
 
-### Using `docker` command line tool:
-
-```shell
-$ docker run -d \
-   --name navidrome \
-   --restart=unless-stopped \
-   --user $(id -u):$(id -g) \
-   -v /path/to/music:/music \
-   -v /path/to/data:/data \
-   -p 4533:4533 \
-   -e ND_LOGLEVEL=info \
-   navidrome/navidrome:latest
+```sh
+docker compose up -d
+docker compose ps
 ```
 
-### Permissions
+## Listen to your first track
 
-The configurations above are examples. The IDs in them will not always match your machine, so adjust
-them before you start the container.
+On the computer running Docker, open [http://127.0.0.1:4533](http://127.0.0.1:4533). The first visit lets you [create the administrator account](https://www.navidrome.org/docs/getting-started/). Pick a username and a unique password. Let the library scan finish, open an album and press play.
+
+This example publishes port 4533 on the local computer only. For a remote Linux host, run `ssh -L 4533:127.0.0.1:4533 user@host` on your computer with your own SSH login. Keep the connection open and use the same browser address.
+
+If the page won't load or your library stays empty, check `docker compose logs navidrome` for the messages below. After changing the configuration, run `docker compose up -d` again.
+
+## Check folder permissions
+
+The IDs in the example may differ from yours. Adjust them before you start the container.
 
 Navidrome needs:
 
@@ -123,12 +78,7 @@ level=error msg="Error applying PRAGMA optimize" error="unable to open database 
 panic: runtime error: invalid memory address or nil pointer dereference
 ```
 
-Create the data folder and give it to the same user you run the container as:
-
-```shell
-mkdir -p /path/to/data
-sudo chown -R $(id -u):$(id -g) /path/to/data
-```
+Check `ls -ldn ./data` from the folder containing `compose.yaml`. For a fresh install, create this folder as the user whose IDs you entered above. If Docker already made an empty folder owned by root, change just that folder's owner with `sudo chown "$(id -u):$(id -g)" ./data`.
 
 #### The music folder is not readable
 
@@ -140,36 +90,14 @@ level=warning msg="Scanner: Target folder does not exist." error="open .: permis
 ```
 
 The folder does exist, despite what the second message says. The container user just cannot open it.
-Give that user read and execute access, either by changing the owner:
+Check that the selected account can enter the music directory and its subdirectories and read the files. To narrow down the problem, try a folder you own containing a single track. If that works, review access to the original folder with its owner.
 
-```shell
-sudo chown -R $(id -u):$(id -g) /path/to/your/music/folder
-```
-
-or, if other programs also use the folder, by opening it for reading:
-
-```shell
-sudo chmod -R a+rX /path/to/your/music/folder
-```
-
-Two things people often try that do not work:
+Two things to remember when fixing permissions.
 
 - **`PUID` and `PGID` have no effect.** Those variables are a [linuxserver.io](https://docs.linuxserver.io/general/understanding-puid-and-pgid/)
   convention. Navidrome's image ignores them. Use the `user` directive instead.
-- **Removing the `user` directive is not a fix.** The container then runs as `root`, which can write
-  anywhere, so the error goes away. **Do not do this in production.** Fix the folder ownership instead.
+- **Keep the `user` setting.** Running with elevated privileges can mask a folder permissions problem.
 
-### Customization
+## What's next?
 
-- The `user` argument should reflect the `UID:GID` that owns the data folder and can read the music library. See [Permissions](#permissions) above.
-- Remember to change the `volumes` paths to point to your local paths. `/data` is where Navidrome
-  will store its DB and cache, `/music` is where your music files are stored. For [multi-library setups](https://www.navidrome.org/docs/usage/features/multi-library/), you may need to mount additional volumes for each library.
-- [Configuration options](https://www.navidrome.org/docs/usage/configuration/options/) can be customized with environment
-  variables as needed. For `docker-compose` just add them to the `environment` section or the yml
-  file. For `docker` cli use the `-e` parameter. Ex: `-e ND_SESSIONTIMEOUT=24h`.
-- If you want to use a [configuration file](https://www.navidrome.org/docs/usage/configuration/options/#configuration-file) with Navidrome running in Docker,
-  you can create a `navidrome.toml` config file in the `/data` folder and set the option `ND_CONFIGFILE=/data/navidrome.toml`.
-- If you use the [Jellyfin API](https://www.navidrome.org/docs/usage/features/jellyfin/) and want clients to find the server on your network,
-  you must use host networking. See [Docker setup for auto-discovery](https://www.navidrome.org/docs/usage/features/jellyfin/#docker).
-
-For more background, see the [self-hosting guide](/guides/self-hosting/). To keep Navidrome's database and settings when you replace its container, follow [Persisting container data](/guides/persisting-container-data/).
+Try [configuration options](https://www.navidrome.org/docs/usage/configuration/options/) under the service's `environment` key. Keep the `data` folder when you replace the container so you keep your library information and accounts. For more, see [Navidrome's Docker instructions](https://www.navidrome.org/docs/installation/docker/).

@@ -12,21 +12,14 @@ difficulty: intermediate
 time: "1 hour"
 finish: false
 imported: true
+changed: improved
 ---
 
 Command Line Interfaces (CLIs) are powerful tools that run entirely in the terminal. The goal is that people can download, install and try your CLI as easily as possible without manual compilation.
 
-:::note[Building a Desktop App instead?]
-If your application has a graphical user interface (GUI) and isn't meant to be used primarily from the terminal, please refer to our desktop app guides for [Windows](https://github.com/hackclub/ship/blob/main/content/docs/desktop-apps/windows.mdx), [macOS](https://github.com/hackclub/ship/blob/main/content/docs/desktop-apps/macos.mdx), or [Linux](/guides/ship-docs-desktop-apps-linux/).
-:::
-
-## Publishing via Package Managers
-
-The best way to distribute a CLI is through the native package registry of your programming language. Here is how to publish for the most popular ones:
+Choose the section for your language and start in a new project folder. Each example prints a greeting when you run it. Try it locally first. Before publishing your own tool, replace `my-awesome-cli` with a unique package name and include a README with an example command.
 
 ### Node.js / TypeScript (npm)
-
-If you are building a CLI with Node.js, you can publish it to the npm registry. For a comprehensive guide, read the [npm documentation on publishing packages](https://docs.npmjs.com/cli/v10/commands/npm-publish).
 
 **Create your entry file**
 
@@ -39,7 +32,7 @@ console.log("Hello from my awesome CLI!");
 
 **Configure your `package.json`**
 
-Add a `bin` field to tell npm which file to execute when the command is run:
+Save this file in the root of the project. The `bin` field tells npm which file to execute.
 ```json
 {
   "name": "my-awesome-cli",
@@ -53,10 +46,17 @@ Add a `bin` field to tell npm which file to execute when the command is run:
 
 **Login and Publish**
 ```bash
-npm login
-npm publish
+node bin/index.js
+npm pack --dry-run
 ```
-People can then install your app using: `npm install -g my-awesome-cli`.
+
+Check the greeting and confirm the file list includes the script. Verify your npm email and enable [two-factor authentication](https://docs.npmjs.com/requiring-2fa-for-package-publishing-and-settings-modification/). When you’re ready, follow the browser prompts.
+
+```bash
+npm login
+npm publish --access public
+```
+People can then install your app using: `npm install -g my-awesome-cli`. Run `my-cli` to check the installed command.
 
 ### Python (PyPI)
 
@@ -64,7 +64,7 @@ Python CLIs can be distributed via the Python Package Index (PyPI) so they can b
 
 **Create your entry point logic**
 
-Create your python package directory and logic (e.g., `my_package/main.py`):
+Make a `my_package` directory with an empty `__init__.py`. Save this as `my_package/main.py`.
 ```python
 def run():
     print("Hello from Python CLI!")
@@ -88,11 +88,18 @@ my-cli = "my_package.main:run"
 
 **Build and Upload**
 
-Install the build tools and upload via Twine:
+In an activated virtual environment, install and test the command first.
 ```bash
-pip install build twine
+python -m pip install . build twine
+my-cli
 python -m build
-twine upload dist/*
+python -m twine check dist/*
+```
+
+For a public release, verify your PyPI email and [enable two-factor authentication](https://blog.pypi.org/posts/2024-01-01-2fa-enforced/). Create a PyPI API token with permission to upload the new project. Check `dist/` holds only this release, then paste the token at the password prompt.
+
+```bash
+python -m twine upload --username __token__ dist/*
 ```
 People can then install it using: `pip install my-awesome-cli`.
 
@@ -102,7 +109,7 @@ Rust is incredibly popular for building fast CLIs. You can publish your crate di
 
 **Write your CLI**
 
-Inside your `src/main.rs`:
+Run `cargo init --bin --name my-awesome-cli`. In `src/main.rs`, write the following.
 ```rust
 fn main() {
     println!("Hello from Cargo CLI!");
@@ -116,14 +123,14 @@ Ensure your manifest has all the required metadata (description and license are 
 [package]
 name = "my-awesome-cli"
 version = "1.0.0"
-edition = "2021"
+edition = "2024"
 description = "A simple CLI tool"
 license = "MIT"
 ```
 
 **Login and Publish**
 
-Get your API token from crates.io and run:
+Run `cargo run` and check the greeting. Commit the files you want to distribute and run `cargo publish --dry-run`. Before publishing, verify your email in crates.io Account Settings. Create a publishing token and paste it at the `cargo login` prompt.
 ```bash
 cargo login
 cargo publish
@@ -136,12 +143,14 @@ Go has a unique module system where your GitHub repository acts as the package i
 
 **Initialize your module and write code**
 
-Initialize your module matching your GitHub URL, and write your `main.go`:
+Start with an empty public GitHub repository called `my-awesome-cli`. Clone it locally and open the cloned folder. Replace `yourusername` with your GitHub username in both commands that contain it. Initialize your module and save the Go code as `main.go`.
 ```bash
 go mod init github.com/yourusername/my-awesome-cli
 ```
 ```go
 package main
+
+import "fmt"
 
 func main() {
     fmt.Println("Hello from Go CLI!")
@@ -150,8 +159,12 @@ func main() {
 
 **Tag your release**
 
-Push your code to GitHub and create a semantic version tag:
+Check the greeting, then commit the module and push it with a version tag.
 ```bash
+go run .
+git add go.mod main.go
+git commit -m "Add greeting command"
+git push -u origin HEAD
 git tag v1.0.0
 git push origin v1.0.0
 ```
@@ -185,9 +198,5 @@ chmod +x my-cli
 ./my-cli
 ```
 
-**macOS Gatekeeper:**
-Apple's Gatekeeper may block the execution of downloaded binaries. Users might need to remove the quarantine attribute to run it:
-```bash
-xattr -dr com.apple.quarantine my-cli
-```
+For macOS distribution, [sign and notarize your app](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution) so users can check its origin.
 :::

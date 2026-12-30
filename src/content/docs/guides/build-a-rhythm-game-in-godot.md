@@ -12,6 +12,7 @@ category: "Music and sound"
 difficulty: intermediate
 time: "2-3 hours"
 imported: true
+changed: improved
 ---
 
 Let's make a rhythm game with Godot!
@@ -28,7 +29,7 @@ When you open Godot, you should see a screen like this.
 
 ![Godot editor home screen](https://cdn.hackclub.com/01a2b487-c0b9-7ae8-a710-baee1343e139/0.webp)
 
-Click "Create" on the top left corner. Give your project a name (e.g., "My Rhythm Game"), choose the "Compatibility" platform, then click "Create".
+Click "Create" on the top left corner. Give your project a name (e.g., "My Rhythm Game"), choose the "Compatibility" renderer, then click "Create".
 
 ![Create project screen](https://cdn.hackclub.com/01a2b487-cbd7-7cc9-8c72-f5b1f9372f3c/1.webp)
 
@@ -93,7 +94,7 @@ What's a rhythm game without music? We need a music player to play the track for
 
 Next up, we'll configure our music player. Double click on your newly created AudioStreamPlayer in the scene tree and rename it to "Conductor". Then, in the inspector to the right of the window, check the "Autoplay" option so our music starts playing immediately.
 
-But hey, how do we add music? It's easy! First, drag a song to the filesystem to the bottom left of the window. Then, drag the imported song to the "Stream" slot in the inspector (where it says "&lt;empty>" now). I'll be using [this song](https://github.com/jollyroger182/rhythm-tutorial-godot/blob/main/16-Bit%20Beat%20Em%20All%20_Clement%20Panchout.wav); you can use the same one to follow along, or you can use your own (but you'll need to figure out the BPM yourself)!
+But hey, how do we add music? Drag a recording you made into the FileSystem panel, then drag the imported file to the conductor's **Stream** slot. Pick a steady tempo with the first beat right at the start. Our test chart needs at least 11 beats of audio.
 
 ![Dragging a file to the Godot filesystem](https://cdn.hackclub.com/01a2b488-4139-7a88-93cb-180bfec04146/11.webp)
 
@@ -113,55 +114,50 @@ You should be greeted with this screen:
 
 ![Created script editor](https://cdn.hackclub.com/01a2b488-746d-7724-be4d-e04cdace02d2/15.webp)
 
-Here, `func` defines a **function**. `_ready` is a special function that will be called "when the node enters the scene tree for the first time"; in other words, when the scene is initialized. `_delta` is a special function that will be called on every single frame of your game. Lines that start with a `#` are comments and are ignored by Godot.
+Here, `func` defines a **function**. `_ready` is a special function that will be called "when the node enters the scene tree for the first time"; in other words, when the scene is initialized. `_process` is a special function that will be called on every single frame of your game; its `delta` argument is the number of seconds since the previous frame. Lines that start with a `#` are comments and are ignored by Godot. Like Python, GDScript uses indentation to decide which lines belong to a function, `if` or loop. The editor indents with tabs, so if you paste code, check that the indented lines still line up.
 
 Remember, we need the conductor to track the current beat so all the other parts of our game can function. To do this, it needs to know the BPM! At the start of the script, below `extends AudioStreamPlayer`, add this line:
-```
+```gdscript
 @export var bpm = 120
-    
 ```
 
-This creates a **variable** called `bpm` that you can set in the inspector. After you save the script with Cmd/Ctrl+S, you should be able to see the newly created variable on the right hand side! Set this to the BPM of the song you chose. If you used the song I did, the BPM is 162.
+This creates a **variable** called `bpm` that you can set in the inspector. After you save the script with Cmd/Ctrl+S, you should be able to see the newly created variable on the right hand side! Set this to the BPM of the song you chose. For example, a track at 120 BPM has two beats per second.
 
 ![BPM configuration](https://cdn.hackclub.com/01a2b488-8048-7b08-9008-5e698889ed70/16.webp)
 
-Now, we need the conductor to actually calculate the beat on every frame. We'll use the formula `beat = song position (in seconds) x BPM / 60`. In the `_process` function, remove the `pass` statement (which literally means "do nothing" just like in Python) and add the following:
-```
+Now, we need the conductor to actually calculate the beat on every frame. We'll use the formula `beat = song position (in seconds) x BPM / 60`. In the `_process` function, replace the `pass` statement (which literally means "do nothing" just like in Python), so the function looks like this:
+```gdscript
 func _process(delta: float) -> void:
-        beat = get_playback_position() * bpm / 60
-    
+	beat = get_playback_position() * bpm / 60
 ```
 
 When you save, you'll see that Godot gives an error!
 ```
 Error at (13, 5): Identifier "beat" not declared in the current scope.
-    
 ```
 
 This is because we tried to store a value into a variable, `beat`, which is not declared. In GDScript, unlike Python, you need to declare variables you use using `var` (you've already seen this with the BPM!). Since we want the other parts of your game to access this variable, we'll declare it in the file's global scope, instead of in the `_process` function. Add this code below your BPM variable:
-```
+```gdscript
 var beat := 0.0
-    
 ```
 
 Now, the error is gone, and your conductor is complete! Congratulations! Your final code should look like this:
-```
+```gdscript
 extends AudioStreamPlayer
-    
-    @export var bpm = 120
-    
-    var beat := 0.0
-    
-    
-    # Called when the node enters the scene tree for the first time.
-    func _ready() -> void:
-        pass # Replace with function body.
-    
-    
-    # Called every frame. 'delta' is the elapsed time since the previous frame.
-    func _process(delta: float) -> void:
-        beat = get_playback_position() * bpm / 60
-    
+
+@export var bpm = 120
+
+var beat := 0.0
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	beat = get_playback_position() * bpm / 60
 ```
 
 Since the `_ready` function is unused, you can remove it from your code, or you can keep it there; it won't do anything.
@@ -189,22 +185,20 @@ First, attach a script to the root node of your scene, which is probably called 
 ![Added a script to the root node](https://cdn.hackclub.com/01a2b488-8c90-7633-9544-6e76319c190f/17.webp)
 
 Now, add a function called `_draw`. This is where we'll be drawing our game interface. (You can add this function anywhere; I'll put it below `_ready` and `_process`.)
-```
+```gdscript
 func _draw() -> void:
-        pass
-    
+	pass
 ```
 
 We'll now draw the elements one by one. First, the vertical lines and the key labels: (You should add each of these code blocks below to the body of the `_draw` function, which means you'll need to indent them appropriately.)
-```
+```gdscript
 for i in 5:
-        var start = Vector2(100 * i + 200, 0)
-        var end = Vector2(100 * i + 200, 720)
-        draw_line(start, end, Color.WHITE)
-        if i < 4:
-            var label_pos = Vector2(100 * (i+0.5) + 200, 620 + 30)
-            draw_string(ThemeDB.fallback_font, label_pos, str(i+1), HORIZONTAL_ALIGNMENT_CENTER)
-    
+	var start = Vector2(100 * i + 200, 0)
+	var end = Vector2(100 * i + 200, 720)
+	draw_line(start, end, Color.WHITE)
+	if i < 4:
+		var label_pos = Vector2(100 * (i+0.5) + 200, 620 + 30)
+		draw_string(ThemeDB.fallback_font, label_pos, str(i+1), HORIZONTAL_ALIGNMENT_CENTER)
 ```
 
 Breaking down this code:
@@ -217,45 +211,43 @@ Breaking down this code:
 
 
 Next, we'll draw the judgement line:
-```
+```gdscript
 var judge_start = Vector2(200, 620)
-    var judge_end = Vector2(100 * 4 + 200, 620)
-    draw_line(judge_start, judge_end, Color.WHITE)
-    
+var judge_end = Vector2(100 * 4 + 200, 620)
+draw_line(judge_start, judge_end, Color.WHITE)
 ```
 
 Not much to talk about here; we set the judgement line at Y=620 and make it span all four lanes.
 
 Next, we'll draw the notes. But wait - we don't have the notes yet! We need to first define where the notes should be.
 
-(P.S. Your code at the end of this section should look like:)
-```
+(P.S. The script on your root node should now look like this:)
+```gdscript
 extends Node2D
-    
-    
-    # Called when the node enters the scene tree for the first time.
-    func _ready() -> void:
-        pass # Replace with function body.
-    
-    
-    # Called every frame. 'delta' is the elapsed time since the previous frame.
-    func _process(delta: float) -> void:
-        pass
-    
-    
-    func _draw() -> void:
-        for i in 5:
-            var start = Vector2(100 * i + 200, 0)
-            var end = Vector2(100 * i + 200, 720)
-            draw_line(start, end, Color.WHITE)
-            if i < 4:
-                var label_pos = Vector2(100 * (i+0.5) + 200, 620 + 30)
-                draw_string(ThemeDB.fallback_font, label_pos, str(i+1), HORIZONTAL_ALIGNMENT_CENTER)
-    
-        var judge_start = Vector2(200, 620)
-        var judge_end = Vector2(100 * 4 + 200, 620)
-        draw_line(judge_start, judge_end, Color.WHITE)
-    
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+
+func _draw() -> void:
+	for i in 5:
+		var start = Vector2(100 * i + 200, 0)
+		var end = Vector2(100 * i + 200, 720)
+		draw_line(start, end, Color.WHITE)
+		if i < 4:
+			var label_pos = Vector2(100 * (i+0.5) + 200, 620 + 30)
+			draw_string(ThemeDB.fallback_font, label_pos, str(i+1), HORIZONTAL_ALIGNMENT_CENTER)
+
+	var judge_start = Vector2(200, 620)
+	var judge_end = Vector2(100 * 4 + 200, 620)
+	draw_line(judge_start, judge_end, Color.WHITE)
 ```
 
 ## Defining notes (aka charting)
@@ -265,27 +257,25 @@ Our rhythm game will be quite simple, and it'll only have tap notes, where the p
 > **Why do we use beats?** It's the de facto standard to use beats instead of time in rhythm games. It makes things like charting a lot easier, since you don't need to define the timestamp, which may or may not be a whole number. Beats are generally much nicer to work with.
 
 We will define notes by creating a `notes` variable, which is made of an array of arrays. Each of the subarrays represents the notes in a single lane, and the values in these subarrays are the beats at which a note will appear on this lane. If that was a bit confusing, don't worry! Check out this example:
-```
+```gdscript
 var notes = [
-        [2, 7],
-        [3, 8],
-        [4, 9],
-        [5, 10]
-    ]
-    
+	[2, 7],
+	[3, 8],
+	[4, 9],
+	[5, 10]
+]
 ```
 
 This array defines 8 notes, 2 on each lane. In fact, this creates the staircase pattern that you saw at the very beginning of the guide. You can put this code below the line `extends Node2D`. I encourage you to then tweak the notes yourself to make the game a bit more interesting!
 
-Next, we need to draw in the notes. Back in our `_draw` function, add the following lines:
-```
+Next, we need to draw in the notes. Back in our `_draw` function, add the following lines at the end of its body (indented like the rest of the function):
+```gdscript
 for i in 4:
-        for note in notes[i]:
-            var y = 620 + 100 * ($Conductor.beat - note)
-            var start = Vector2(100 * i + 200, y)
-            var end = Vector2(100 * (i+1) + 200, y)
-            draw_line(start, end, Color.WHITE, 5)
-    
+	for note in notes[i]:
+		var y = 620 + 100 * ($Conductor.beat - note)
+		var start = Vector2(100 * i + 200, y)
+		var end = Vector2(100 * (i+1) + 200, y)
+		draw_line(start, end, Color.WHITE, 5)
 ```
 
 Breaking down this code:
@@ -302,10 +292,9 @@ Now let's try our game! Click the "Play" button on the top right corner. (If it 
 ![The game](https://cdn.hackclub.com/01a2b488-9a10-7560-90bb-eab6a388036a/18.webp)
 
 This is because, by default, Godot only calls the `_draw` function once at the start of the scene. To have it update the screen every frame, we need to call the `queue_redraw` function in `_process`. Let's do that by changing the definition of `_process` to:
-```
+```gdscript
 func _process(delta: float) -> void:
-        queue_redraw()
-    
+	queue_redraw()
 ```
 
 Now if you run your game again, the notes should be falling! Congrats! But pressing the keys don't work yet.
@@ -313,24 +302,23 @@ Now if you run your game again, the notes should be falling! Congrats! But press
 ## Responding to input
 
 Let's have the keys work! In Godot, one way to handle keyboard input is by using the `_unhandled_key_input` function. This function is called for each keypress that isn't handled by control elements (like buttons, text inputs, etc). In this function, we'll check if each of our four lane keys are pressed, and if they are, we'll remove the first note from that lane. Add the following code at the end of the file:
-```
+```gdscript
 func _unhandled_key_input(event: InputEvent) -> void:
-        if event.is_action_pressed("1"):
-            _handle_lane_press(0)
-        elif event.is_action_pressed("2"):
-            _handle_lane_press(1)
-        elif event.is_action_pressed("3"):
-            _handle_lane_press(2)
-        elif event.is_action_pressed("4"):
-            _handle_lane_press(3)
-    
-    
-    func _handle_lane_press(lane: int) -> void:
-        var lane_notes = notes[lane]
-        if lane_notes.is_empty():
-            return
-        lane_notes.pop_front()
-    
+	if event.is_action_pressed("1"):
+		_handle_lane_press(0)
+	elif event.is_action_pressed("2"):
+		_handle_lane_press(1)
+	elif event.is_action_pressed("3"):
+		_handle_lane_press(2)
+	elif event.is_action_pressed("4"):
+		_handle_lane_press(3)
+
+
+func _handle_lane_press(lane: int) -> void:
+	var lane_notes = notes[lane]
+	if lane_notes.is_empty():
+		return
+	lane_notes.pop_front()
 ```
 
 The code should be relatively straightforward, but take note! The parameter passed to `is_action_pressed` is the **action name** (i.e., the things you defined in the input map), not the keys themselves. In our case, we defined the actions "1", "2", "3", and "4", but if you didn't define them in the Project Settings, this won't catch the keys.
@@ -340,106 +328,101 @@ Now if you play your game and press the keys you defined, you should see the not
 ![The game works with inputs](https://cdn.hackclub.com/01a2b488-a37d-7edd-9c21-a78d55fd1400/19.webp)
 
 However, there's a bit of a problem... it's not very rhythmical right now. I can literally just spam the keys to hit all of the notes. As you can see from the screenshot, I tapped the 1 key twice and both of the notes on lane 1 got cleared, even though the second one is way far ahead. We need to check if the notes are close enough to hit before removing them! In `_handle_lane_press`, remove `lane_notes.pop_front()` and add the following lines:
-```
+```gdscript
 var note = lane_notes[0]
-    
-    if abs($Conductor.beat - note) < 0.5:
-        lane_notes.pop_front()
-    
+
+if abs($Conductor.beat - note) < 0.5:
+	lane_notes.pop_front()
 ```
 
 This checks if the note is within half a beat of the current music position, and only lets you clear the note if it is. Now you can no longer spam to clear all the notes!
 
-But something else annoying happens: if you miss a note, you can't hit any more notes on that lane in the future. This is because the old note stays in our notes array. We should delete notes that the player has missed! We can do this in `_process`. Add these lines of code to the `_process` function:
-```
+But something else annoying happens: if you miss a note, you can't hit any more notes on that lane in the future. This is because the old note stays in our notes array. We should delete notes that the player has missed! We can do this in `_process`. Add these lines of code to the `_process` function, below `queue_redraw()`:
+```gdscript
 for i in 4:
-        var lane = notes[i]
-        while not lane.is_empty():
-            var note = lane[0]
-            if note < $Conductor.beat - 0.5:
-                lane.pop_front()
-            else:
-                break
-    
+	var lane = notes[i]
+	while not lane.is_empty():
+		var note = lane[0]
+		if note < $Conductor.beat - 0.5:
+			lane.pop_front()
+		else:
+			break
 ```
 
-This code deletes all the notes in each line that are more than half a beat late, which fixes our problem. You can now play your rhythm game!
+This code deletes all the notes in each lane that are more than half a beat late, which fixes our problem. You can now play your rhythm game!
 
-By the end of this section, your code should look like this:
-
-Click to expand code
-```
+By the end of this section, the script on your root node should look like this:
+```gdscript
 extends Node2D
-    
-    var notes = [
-    	[2, 7],
-    	[3, 8],
-    	[4, 9],
-    	[5, 10]
-    ]
-    
-    
-    # Called when the node enters the scene tree for the first time.
-    func _ready() -> void:
-    	pass # Replace with function body.
-    
-    
-    # Called every frame. 'delta' is the elapsed time since the previous frame.
-    func _process(delta: float) -> void:
-    	queue_redraw()
-    
-    	for i in 4:
-    		var lane = notes[i]
-    		while not lane.is_empty():
-    			var note = lane[0]
-    			if note < $Conductor.beat - 0.5:
-    				lane.pop_front()
-    			else:
-    				break
-    
-    
-    func _draw() -> void:
-    	for i in 5:
-    		var start = Vector2(100 * i + 200, 0)
-    		var end = Vector2(100 * i + 200, 720)
-    		draw_line(start, end, Color.WHITE)
-    		if i < 4:
-    			var label_pos = Vector2(100 * (i+0.5) + 200, 620 + 30)
-    			draw_string(ThemeDB.fallback_font, label_pos, str(i+1), HORIZONTAL_ALIGNMENT_CENTER)
-    
-    	var judge_start = Vector2(200, 620)
-    	var judge_end = Vector2(100 * 4 + 200, 620)
-    	draw_line(judge_start, judge_end, Color.WHITE)
-    
-    	for i in 4:
-    		for note in notes[i]:
-    			var y = 620 + 100 * ($Conductor.beat - note)
-    			var start = Vector2(100 * i + 200, y)
-    			var end = Vector2(100 * (i+1) + 200, y)
-    			draw_line(start, end, Color.WHITE, 5)
-    
-    
-    func _unhandled_key_input(event: InputEvent) -> void:
-    	if event.is_action_pressed('1'):
-    		_handle_lane_press(0)
-    	elif event.is_action_pressed("2"):
-    		_handle_lane_press(1)
-    	elif event.is_action_pressed("3"):
-    		_handle_lane_press(2)
-    	elif event.is_action_pressed("4"):
-    		_handle_lane_press(3)
-    
-    
-    func _handle_lane_press(lane: int) -> void:
-    	var lane_notes = notes[lane]
-    	if lane_notes.is_empty():
-    		return
-    
-    	var note = lane_notes[0]
-    
-    	if abs($Conductor.beat - note) < 0.5:
-    		lane_notes.pop_front()
-    
+
+var notes = [
+	[2, 7],
+	[3, 8],
+	[4, 9],
+	[5, 10]
+]
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	queue_redraw()
+
+	for i in 4:
+		var lane = notes[i]
+		while not lane.is_empty():
+			var note = lane[0]
+			if note < $Conductor.beat - 0.5:
+				lane.pop_front()
+			else:
+				break
+
+
+func _draw() -> void:
+	for i in 5:
+		var start = Vector2(100 * i + 200, 0)
+		var end = Vector2(100 * i + 200, 720)
+		draw_line(start, end, Color.WHITE)
+		if i < 4:
+			var label_pos = Vector2(100 * (i+0.5) + 200, 620 + 30)
+			draw_string(ThemeDB.fallback_font, label_pos, str(i+1), HORIZONTAL_ALIGNMENT_CENTER)
+
+	var judge_start = Vector2(200, 620)
+	var judge_end = Vector2(100 * 4 + 200, 620)
+	draw_line(judge_start, judge_end, Color.WHITE)
+
+	for i in 4:
+		for note in notes[i]:
+			var y = 620 + 100 * ($Conductor.beat - note)
+			var start = Vector2(100 * i + 200, y)
+			var end = Vector2(100 * (i+1) + 200, y)
+			draw_line(start, end, Color.WHITE, 5)
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_action_pressed("1"):
+		_handle_lane_press(0)
+	elif event.is_action_pressed("2"):
+		_handle_lane_press(1)
+	elif event.is_action_pressed("3"):
+		_handle_lane_press(2)
+	elif event.is_action_pressed("4"):
+		_handle_lane_press(3)
+
+
+func _handle_lane_press(lane: int) -> void:
+	var lane_notes = notes[lane]
+	if lane_notes.is_empty():
+		return
+
+	var note = lane_notes[0]
+
+	if abs($Conductor.beat - note) < 0.5:
+		lane_notes.pop_front()
 ```
 
 ## Adding a score
@@ -447,24 +430,21 @@ extends Node2D
 The last thing we'll do together in this guide is adding a score label. For simplicity, we'll increase the score by 1 for each note you hit.
 
 First, we need a variable to store the score. Add this below your note definitions:
-```
+```gdscript
 var score := 0
-    
 ```
 
-Then, we need to increment the score whenever the user hits a note on time. Add this code inside the `if abs($Conductor.beat - note) < 0.5` check in `_handle_lane_press`:
-```
+Then, we need to increment the score whenever the user hits a note on time. Add this line inside the `if abs($Conductor.beat - note) < 0.5` check in `_handle_lane_press`, indented to match `lane_notes.pop_front()`:
+```gdscript
 score += 1
-    
 ```
 
-Finally, we need to draw the score text. Add this code to the `_draw` function:
-```
+Finally, we need to draw the score text. Add this line to the end of the `_draw` function:
+```gdscript
 draw_string(ThemeDB.fallback_font, Vector2(60, 60), "Score: " + str(score))
-    
 ```
 
-This draws the score with the default font at (60, 60). Running our game now, you should see the score counter!
+This draws the score with the default font at (60, 60). Run the game again. Each hit should add one point. The sample staircase has eight notes, so try to finish with a score of 8!
 
 ![Game with score counter](https://cdn.hackclub.com/01a2b488-aff7-750c-b9e5-cb4d5ffa0200/20.webp)
 

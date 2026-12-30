@@ -46,9 +46,9 @@ The chip supports **five total USB ports**:
 - **1 upstream** port, which connects to your computer
 - **4 downstream** ports, where you plug in your devices
 
-How you configure those ports is completely up to you. You could make everything USB Type C, everything USB Type A, or mix and match however you like. That's part of the fun.
+Use USB-C for the upstream connection in this guide. You can use four Type-A sockets for the downstream ports to keep things simple. Type-C outputs need extra circuitry to detect when a device is attached.
 
-For my design, I'm using:
+In the screenshots, my practice layout uses:
 
 - 1 USB Type C for the upstream connection
 - 2 USB Type C for downstream
@@ -141,7 +141,7 @@ To handle this, we'll use a **No Connect (NC) flag**. Select it from the top too
   <source src="https://fallout.hackclub.com/docs-assets/guided-projects/usb-hub/20260214-1907-23.1363482.mp4" type="video/mp4">
 </video>
 
-Now let's handle the **CC1 and CC2** pins. These pins basically tell the host "hey, I'm a downstream port and I need some current." To do this, we use **5.1 kΩ resistors** connected to ground, these are called **pull-down resistors** because they "pull" the voltage down to 0 V.
+Now let's handle the **CC1 and CC2** pins. On this upstream port the hub receives power. Give CC1 and CC2 **separate 5.1 kΩ pull-down resistors** to ground so the computer can detect the hub in either plug orientation.
 
 Here's how to add them:
 
@@ -205,7 +205,7 @@ Let's connect the power pins on the IC:
 
 - Connect **VDD5** to the **+5 V** power flag.
 
-The **VDD33** (3.3 V) and **VDD18** (1.8 V) pins are generated internally by the IC, so for now we can leave them unconnected. They'll take care of themselves once the chip powers up.
+The IC generates **VDD33** (3.3 V) and **VDD18** (1.8 V) internally. Keep them separate from +5 V and from each other. We'll add decoupling capacitors to each later.
 
 <video controls muted playsinline>
   <source src="https://fallout.hackclub.com/docs-assets/guided-projects/usb-hub/20260214-1915-38.5952988.mp4" type="video/mp4">
@@ -219,15 +219,7 @@ If we scroll down in the datasheet, it specifies a **12 MHz crystal oscillator**
 
 ![The datasheet's operating conditions with the 12 MHz frequency underlined](https://cdn.hackclub.com/01a2b4a5-3cc4-7d86-9c90-df388eccbada/Pasted-20image-2020260214141709.webp)
 
-Normally, you'd add a crystal here, but this particular chip is known to work perfectly fine using its internal clock. That means we can skip adding the external crystal and let the IC handle timing on its own.
-
-To keep the schematic clean:
-
-- Tie **XIN** to **GND**.
-
-- Place a **No Connect (NC) flag** on **XOUT**.
-
-This clearly shows that the crystal isn't used, while keeping your schematic neat and correct.
+The screenshot below shows a version with XIN grounded and XOUT open. The [SL2.1S datasheet](https://datasheet.lcsc.com/lcsc/2409280230_CoreChips-SL2-1s_C2684433.pdf) labels those pins as crystal input and output. Before building, check the clock circuit for your exact part. Only omit the crystal if the manufacturer confirms that clock mode and pin wiring.
 
 ![The hub chip with VDD5 wired to +5V, VSS and XIN to ground, and XOUT marked as not connected](https://cdn.hackclub.com/01a2b4a5-4345-71f6-80d4-684fe5100e8b/Pasted-20image-2020260214141742.webp)
 
@@ -239,9 +231,9 @@ In other words, these pins are how your hub talks to the computer. Everything co
 
 Now it's time to hook up the data lines from our upstream USB-C connector.
 
-You'll notice a small naming difference: the connector has **DP** and **DN**, while the IC uses **DP** and **DM**. Don't worry! **DN and DM are the same thing**; they both refer to the negative data line, while DP is the positive data line.
+You'll notice a small naming difference: the connector has **DP** and **DN**, while the IC's upstream pins are **UDP** and **UDM**. Don't worry! **DN and DM are the same thing**; they both refer to the negative data line, while DP is the positive data line.
 
-To connect them, simply **copy the DP and DN net labels** you placed on the USB-C connector earlier and **paste them onto the corresponding DP and DM pins on the IC**. This way, the upstream port is properly wired without any messy wires running across the schematic.
+To connect them, simply **copy the DP and DN net labels** you placed on the USB-C connector earlier and **put DP on UDP (pin 6) and DN on UDM (pin 5)**. This way, the upstream port is properly wired without any messy wires running across the schematic.
 
 <video controls muted playsinline>
   <source src="https://fallout.hackclub.com/docs-assets/guided-projects/usb-hub/20260214-1920-09.3263336.mp4" type="video/mp4">
@@ -259,17 +251,15 @@ Once that's done, connect each net label to the data pins of one of your four do
 
 Next, finish wiring the remaining pins on your downstream USB connectors.
 
-- **VBUS / VCC** connects to **+5 V**.
+- Each **VBUS / VCC** output needs a suitable switched supply. Check the current available from the computer and allow for the hub chip and all attached devices together. See [an example of hub power switching](https://www.ti.com/product/TPS2070).
 
 - **GND** and **SH** (shield) connect to **GND**.
 
-- For USB-C downstream ports, wire them the same way as the upstream port, **except** you'll need to add **56 kΩ pull-up resistors on the CC pins** instead of pull-downs.
+- On each downstream USB-C port, use a [USB-C source controller with a power switch](https://www.ti.com/product/TPS25821). Follow its reference circuit for CC1, CC2 and VBUS, and choose a current setting your upstream supply can support.
 
-For the USB-C downstream ports, the **CC pins** use **pull-up resistors** instead of pull-downs. The standard way to show a pull-up in a schematic is to have the resistor **pointing up** toward the voltage supply.
-
-So for each downstream USB-C port, place a **56 kΩ resistor** on the CC1 and CC2 pins, orient it pointing up, and wire the other end to **+5 V**. 
-
-If you've followed all these steps, your schematic should now look clean and complete, with all power, data, and control signals properly connected.
+:::caution[Before you build]
+The picture below shows a simplified layout with 56 kΩ pull-ups and all VBUS pins wired to +5 V. Don't manufacture it as shown. A USB-C source must keep VBUS off until it detects a sink and turn it off when the cable is unplugged. Pull-ups alone can't switch power. Give each switched output its own net name, such as `VBUS1` and `VBUS2`.
+:::
 
 ![The four connectors wired to power, ground and their resistors](https://cdn.hackclub.com/01a2b4a5-657f-7560-9b9c-ca9263c1bab3/zen_FFMfDI7HfY.webp)
 
@@ -277,7 +267,7 @@ We're almost done! The last little piece to add is **capacitors**, specifically 
 
 Capacitors do two main things: they **store energy** and they **let high-frequency signals pass through**. We use these properties to our advantage by placing them on power rails, they help smooth out tiny voltage dips and filter out electrical noise, keeping our USB hub stable.
 
-For this project, place **1 uF capacitors** between **VBUS** (or VCC) and **GND** on each USB connector. This ensures each port gets clean, steady power and keeps the hub running reliably.
+The practice layout uses **1 µF capacitors** between **VBUS** and **GND**. For a board you're going to build, follow the power switch's datasheet for the input and output capacitor values.
 
 ![A noisy voltage rail without decoupling capacitors, and a smooth one with them](https://cdn.hackclub.com/01a2b4a5-6dda-799d-ac8d-84abc181ee5d/Pasted-20image-2020260214142859.webp)
 

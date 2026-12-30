@@ -1,6 +1,6 @@
 ---
 title: "What is a container?"
-description: "What is a container? This concept page will teach you about containers and provide a quick hands-on where you will run your first container."
+description: "Run a web server in a Docker container, open it in your browser and stop it from the terminal."
 type: guide
 authors:
   - { name: "Ad-archer", github: "AD-Archer" }
@@ -16,14 +16,11 @@ difficulty: beginner
 time: "30 minutes"
 imported: true
 finish: false
+changed: improved
 ---
 
 
-:::note[First written for CloudFALL]
-CloudFALL was a Hack Club program that has ended, so its points, tiers and prizes no longer apply. The guide itself still works.
-:::
-
-Imagine you're developing a killer web app that has three main components - a React frontend, a Python API, and a PostgreSQL database. If you wanted to work on this project, you'd have to install Node, Python, and PostgreSQL. 
+Imagine you're developing a killer web app that has three main components - a React frontend, a Python API, and a PostgreSQL database. If you wanted to work on this project, you'd have to install Node, Python, and PostgreSQL.
 
 How do you make sure you have the same versions as the other developers on your team? Or your CI/CD system? Or what's used in production?
 
@@ -31,14 +28,11 @@ How do you ensure the version of Python (or Node or the database) your app needs
 
 Enter containers!
 
-What is a container? Simply put, containers are isolated processes for each of your app's components. Each component - the frontend React app, the Python API engine, and the database - runs in its own isolated environment, completely isolated from everything else on your machine. 
+A container is an isolated process with the files it needs to run. You could give the frontend, API and database their own containers.
 
-Here's what makes them awesome. Containers are:
-
-- Self-contained. Each container has everything it needs to function with no reliance on any pre-installed dependencies on the host machine.
-- Isolated. Since containers run in isolation, they have minimal influence on the host and other containers, increasing the security of your applications.
-- Independent. Each container is independently managed. Deleting one container won't affect any others.
-- Portable. Containers can run anywhere! The container that runs on your development machine will work the same way in a data center or anywhere in the cloud!
+- Each image packages an application and its dependencies, so your team can start with the same versions.
+- Each container has its own view of files and processes. You choose what to share, like a folder or a network port.
+- You can stop the frontend while the database keeps running. The website will still need both to work.
 
 ### Containers versus virtual machines (VMs)
 
@@ -52,15 +46,15 @@ A container is simply an isolated process with all of the files it needs to run.
 
 ## Try it out
 
-Follow the instructions to run a container using the CLI:
+[Install Docker](https://docs.docker.com/get-started/get-docker/) for your operating system and start Docker Desktop or Docker Engine. Open a terminal and run `docker version`. Check that you see both **Client** and **Server** before continuing.
 
-1. Open your CLI terminal and start a container by using the [`docker run`](https://docs.docker.com/reference/cli/docker/container/run/) command:
+Start a small web server with [`docker run`](https://docs.docker.com/reference/cli/docker/container/run/).
 
-    ```console
-    $ docker run -d -p 8080:80 docker/welcome-to-docker
-    ```
+```sh
+docker run -d --name first-web -p 127.0.0.1:8080:80 docker/welcome-to-docker
+```
 
-    The output from this command is the full container ID. 
+Docker downloads the image if needed, starts a container named `first-web` and prints its ID. The `-d` runs it in the background so you can keep using the terminal.
 
 Congratulations! You just fired up your first container! 🎉
 
@@ -76,7 +70,7 @@ You will see output like the following:
 
 ```console
  CONTAINER ID   IMAGE                      COMMAND                  CREATED          STATUS          PORTS                      NAMES
- a1f7a4bb3a27   docker/welcome-to-docker   "/docker-entrypoint.…"   11 seconds ago   Up 11 seconds   0.0.0.0:8080->80/tcp       gracious_keldysh
+ a1f7a4bb3a27   docker/welcome-to-docker   "/docker-entrypoint.…"   11 seconds ago   Up 11 seconds   127.0.0.1:8080->80/tcp     first-web
 ```
 
 This container runs a web server that displays a simple website. When working with more complex projects, you'll run different parts in different containers. For example, a different container for the `frontend`, `backend`, and `database`.
@@ -87,26 +81,17 @@ This container runs a web server that displays a simple website. When working wi
 
 ### Access the frontend
 
-When you launched the container, you exposed one of the container's ports onto your machine. Think of this as creating configuration to let you to connect through the isolated environment of the container. 
+The `PORTS` entry in the terminal shows how Docker connects port 8080 on your computer to port 80 in the container. Open [http://127.0.0.1:8080](http://127.0.0.1:8080) in your browser. You should see Docker's welcome page.
 
-For this container, the frontend is accessible on port `8080`. To open the website, select the link in the **Port(s)** column of your container or visit [http://localhost:8080](http://localhost:8080) in your browser.
+If 8080 is already in use, remove the failed container with `docker rm first-web`, change 8080 to 8081 in the run command and visit port 8081 instead.
 
 ### Stop your container
 
-The `docker/welcome-to-docker` container continues to run until you stop it. You can stop a container using the `docker stop` command.
+Use [`docker stop`](https://docs.docker.com/reference/cli/docker/container/stop/) with the name you chose.
 
-1. Run `docker ps` to get the ID of the container
+```sh
+docker stop first-web
+docker ps -a
+```
 
-2. Provide the container ID or name to the [`docker stop`](https://docs.docker.com/reference/cli/docker/container/stop/) command:
-
-    ```console
-    docker stop <the-container-id>
-    ```
-
-> [!TIP]
->
-> When referencing containers by ID, you don't need to provide the full ID. You only need to provide enough of the ID to make it unique. As an example, the previous container could be stopped by running the following command:
->
-> ```console
-> docker stop a1f
-> ```
+Look for `Exited` next to `first-web`. Try refreshing the page. Start it again with `docker start first-web`, or remove the stopped demo with `docker rm first-web`.

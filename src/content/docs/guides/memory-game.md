@@ -13,6 +13,7 @@ difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/019e0335-b171-7622-9cc4-209aaadda0f3/unknown-9.png"
 imported: true
+changed: improved
 ---
 
 Memory Game, also known as Matching Game, is a simple card game where you need to match pairs by turning over two cards at a time. In this workshop, we are going to build a simple memory game using JavaScript.
@@ -36,7 +37,7 @@ You should have basic knowledge of HTML5, CSS3, and JavaScript. We will use some
 
 ## Setup
 
-You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/guides/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer. Then paste these styles into `style.css`:
+You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/docs/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer. Then paste these styles into `style.css`:
 
 ```css title="style.css"
 body {
@@ -183,7 +184,7 @@ Now we are good to create our game board.
 
 ## Game Board
 
-Remember, we are going code everything after the `cardArray`.
+Keep the rest of your code inside the `DOMContentLoaded` callback, below `cardArray` but before the closing `})`. The longer examples below show what your file should look like at each step. Use them to check your work instead of pasting them after the earlier snippets.
 
 Now we have to create four constants as:
 
@@ -199,7 +200,7 @@ const placeholder = 'https://cdn.hackclub.com/01a2b5ca-4e42-7050-8d1c-8fb1bb2321
 const blank = 'https://cdn.hackclub.com/01a2b5ca-5d3f-7f60-8581-f42c19c3791f/6blank.png'
 ```
 
-Now create a function `createBoard()` and loop over through elements in `cardArray` using `for` loop and add cards to our game board.
+Now create a function `createBoard()`, loop through the elements in `cardArray` with a `for` loop, and add the cards to our game board. The next few snippets all go inside that loop.
 
 ```js
 function createBoard() {
@@ -209,10 +210,10 @@ function createBoard() {
 }
 ```
 
-Create a `img` element using `document.createElement` for the every card.
+Create an `img` element using `document.createElement` for every card.
 
 ```js
-var card = document.createElement('img')
+const card = document.createElement('img')
 ```
 
 Using `setAttribute()`, add `src` and `data-id` attributes to the image. Let's first set the `src` attribute to the placeholder image (i.e., let's assume the placeholder image as a reversed card). The link to the placeholder image is given in the code. Otherwise, add the relative path to the image.
@@ -226,9 +227,9 @@ card.setAttribute('data-id', i)
 
 - [createElement()](https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement) creates the HTML element specified by tagName
 - [setAttribute()](https://developer.mozilla.org/en-US/docs/Web/API/Element/setAttribute) sets the value of an attribute on the specified element
-- [data attribute](https://developer.mozilla.org/en-US/docs/Learn/HTML/Howto/Use_data_attributes) allow us to store extra information on standard in the HTML tag.
+- [data attributes](https://developer.mozilla.org/en-US/docs/Learn/HTML/Howto/Use_data_attributes) let us store extra information on a standard HTML tag. Here, `data-id` remembers which entry of `cardArray` the image belongs to.
 
-According to the game, we have to flip the card that is clicked. Add a `click` event-listener for the card. Every time a card gets clicked, the `flipCard` function will be executed, which we will define later on the flow. For now, comment on the event-listener as `flipCard` that hasn't yet been defined.
+According to the game, we have to flip the card that is clicked. Add a `click` event-listener for the card. Every time a card gets clicked, the `flipCard` function will be executed, which we will define later on the flow. For now, comment the event-listener out (put `//` in front of it), because `flipCard` hasn't been defined yet.
 
 ```js
 card.addEventListener('click', flipCard)
@@ -242,26 +243,23 @@ board.appendChild(card)
 
 The method [appendChild()](https://developer.mozilla.org/en-US/docs/Web/API/Node/appendChild) adds a node to the end of the list of children of a specified parent node.
 
-The function we created finally, will be:
+The finished function, followed by a call that runs it, will be:
 
 ```js
-const board = document.querySelector('.board')
-const placeholder = 'https://cdn.hackclub.com/01a2b5ca-4e42-7050-8d1c-8fb1bb232199/7placeholder.png'
-
 // create game board
 function createBoard() {
   for (let i = 0; i < cardArray.length; i++) {
-    var card = document.createElement('img')
+    const card = document.createElement('img')
     card.setAttribute('src', placeholder)
     card.setAttribute('data-id', i)
-    card.addEventListener('click', flipCard)
+    // card.addEventListener('click', flipCard)
     board.appendChild(card)
   }
 }
 createBoard()
 ```
 
-Press the run button and see your game board.
+Save your files, reload the page and see your game board.
 
 It looks like this with all the cards turned down (i.e., placeholder images).
 
@@ -271,19 +269,19 @@ It looks like this with all the cards turned down (i.e., placeholder images).
 
 When a card is clicked, let's flip the card.
 
-Create two empty variable arrays `cardsClicked` and `cardsClickedId`. Also, create a variable `cardsMatched` array to push the matched cards
+Create two empty arrays `cardsClicked` and `cardsClickedId`. Also create a `cardsMatched` array to hold the matched cards. These go above your functions.
 
 ```js
-var cardsClicked = []
-var cardsClickedId = []
-var cardsMatched = []
+let cardsClicked = []
+let cardsClickedId = []
+const cardsMatched = []
 ```
 
 Create a function `flipCard()`. Then inside this function, create a variable `cardId`, which is the `data-id` attribute of the clicked card, using `getAttribute()`.
 
 ```js
 function flipCard() {
-  var cardId = this.getAttribute('data-id')
+  const cardId = this.getAttribute('data-id')
   // code goes here
 }
 ```
@@ -319,7 +317,7 @@ Final `flipCard` function will be:
 
 ```js
 function flipCard() {
-  var cardId = this.getAttribute('data-id')
+  const cardId = this.getAttribute('data-id')
   cardsClicked.push(cardArray[cardId].name)
   cardsClickedId.push(cardId)
   this.setAttribute('src', cardArray[cardId].img)
@@ -334,20 +332,20 @@ function flipCard() {
 
  ```js
   document.addEventListener('DOMContentLoaded', () => {
-  const cardArray = [....]// the cardArray we created before
+  const cardArray = [ /* the 12 cards we created before */ ]
 
   const board = document.querySelector('.board')
   const result = document.querySelector('#score')
   const placeholder = "https://cdn.hackclub.com/01a2b5ca-4e42-7050-8d1c-8fb1bb232199/7placeholder.png"
   const blank = "https://cdn.hackclub.com/01a2b5ca-5d3f-7f60-8581-f42c19c3791f/6blank.png"
-  var cardsClicked = []
-  var cardsClickedId = []
-  var cardsMatched = []
+  let cardsClicked = []
+  let cardsClickedId = []
+  const cardsMatched = []
 
   //creating game board
   function createBoard() {
     for (let i = 0; i < cardArray.length; i++) {
-      var card = document.createElement('img')
+      const card = document.createElement('img')
       card.setAttribute('src', placeholder)
       card.setAttribute('data-id', i)
       card.addEventListener('click', flipCard)
@@ -357,7 +355,7 @@ function flipCard() {
 
   //flip the card
   function flipCard() {
-    var cardId = this.getAttribute('data-id')
+    const cardId = this.getAttribute('data-id')
     cardsClicked.push(cardArray[cardId].name)
     cardsClickedId.push(cardId)
     this.setAttribute('src', cardArray[cardId].img)
@@ -373,7 +371,7 @@ function flipCard() {
 
 
 Don't forget to uncomment the event-listener of the card.
-Comment the `if` statement in the `flipCard` function and check whether the images are changing or not. The output works like this.
+`checkForMatch` doesn't exist yet, so comment out the `if` statement in the `flipCard` function for now, then check that the images change when you click them. Remember to uncomment the `if` once you have written `checkForMatch`. The output works like this.
 
 ![Flip card](https://cdn.hackclub.com/01a28fec-9f2f-7901-919e-a82fadbe05c5/0flipcard.gif)
 
@@ -391,7 +389,7 @@ In order to do that, let’s create a function `checkForMatch()`. Inside the fun
 
 ```js
 function checkForMatch() {
-  var cards = document.querySelectorAll('img')
+  const cards = board.querySelectorAll('img')
   const firstCard = cardsClickedId[0]
   const secondCard = cardsClickedId[1]
   // upcoming code
@@ -408,7 +406,7 @@ if (firstCard === secondCard) {
 }
 ```
 
-Else, if the two cards match, you get +1 to your score. These cards then disappear(i.e., a blank card is displayed). We add the matched cards to the `cardsMatched` array we created before using the `push()` method. The length of the `cardsMatched` array is your score.
+Else, if the two cards match, you get +1 to your score. These cards then disappear (i.e., a blank card is displayed). We add the matched cards to the `cardsMatched` array we created before using the `push()` method. The length of the `cardsMatched` array is your score.
 
 ```js
 else if (cardsClicked[0] === cardsClicked[1]) {
@@ -418,17 +416,21 @@ else if (cardsClicked[0] === cardsClicked[1]) {
 }
 ```
 
-Once we have a match, the blank cards are still "clickable", which's a flaw as far as user experience goes.
+Once we have a match, the blank cards are still "clickable", which is a flaw as far as user experience goes.
 
 ![clickable](https://cdn.hackclub.com/01a28fec-a728-7a1d-8ae3-5405becca3f8/0removeevent.gif)
 
 So we have to remove the "click" event listener of the matched pairs. The [removeEventListener()](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/removeEventListener) method removes from the EventTarget an event listener previously registered.
 
+Replace your existing `else if` block with this version. It removes each matched card's listener.
+
 ```javascript
 else if (cardsClicked[0] === cardsClicked[1]) {
-  // previous code
+  cards[firstCard].setAttribute('src', blank)
+  cards[secondCard].setAttribute('src', blank)
   cards[firstCard].removeEventListener('click', flipCard)
-  cards[secondcard].removeEventListener('click', flipCard)
+  cards[secondCard].removeEventListener('click', flipCard)
+  cardsMatched.push(cardsClicked)
 }
 ```
 
@@ -449,34 +451,114 @@ cardsClickedId = []
 result.textContent = cardsMatched.length
 ```
 
+Then tell the player when they have won. There is one pair for every two cards, so the game is over when `cardsMatched` holds `cardArray.length / 2` pairs. Add this right after the lines above, still inside `checkForMatch`:
+
+```js
+if (cardsMatched.length === cardArray.length / 2) {
+  result.textContent = 'Congratulations! You found them all!'
+}
+```
+
+One bug is left. During the half second before `checkForMatch` runs, a quick player can click a third card, and it stays face up. To stop that, make this the first line of `flipCard`, so that clicks are ignored while two cards are already waiting:
+
+```js
+if (cardsClicked.length === 2) return
+```
+
 <details>
 <summary>Our code so far: </summary>
 
 ```javascript
 document.addEventListener('DOMContentLoaded', () => {
-  const cardArray = [....]
+  const cardArray = [
+    {
+      name: '1',
+      img: 'https://cdn.hackclub.com/01a2b5be-b905-7994-b05a-40d6fb5100d4/11.png'
+    },
+    {
+      name: '2',
+      img: 'https://cdn.hackclub.com/01a2b5be-c74a-7fdf-a364-8035993321b7/22.png'
+    },
+    {
+      name: '3',
+      img: 'https://cdn.hackclub.com/01a2b5be-d78c-7e0b-858d-8c71b1ed9aeb/33.png'
+    },
+    {
+      name: '4',
+      img: 'https://cdn.hackclub.com/01a2b5be-ea66-7569-a9cc-84ff3aad8c95/44.png'
+    },
+    {
+      name: '5',
+      img: 'https://cdn.hackclub.com/01a2b5ca-1bd6-7495-a877-70ecd4f3d89d/55.png'
+    },
+    {
+      name: '6',
+      img: 'https://cdn.hackclub.com/01a2b5ca-3f08-7032-a3c8-a7a5a298aaba/06.png'
+    },
+    {
+      name: '1',
+      img: 'https://cdn.hackclub.com/01a2b5be-b905-7994-b05a-40d6fb5100d4/11.png'
+    },
+    {
+      name: '2',
+      img: 'https://cdn.hackclub.com/01a2b5be-c74a-7fdf-a364-8035993321b7/22.png'
+    },
+    {
+      name: '3',
+      img: 'https://cdn.hackclub.com/01a2b5be-d78c-7e0b-858d-8c71b1ed9aeb/33.png'
+    },
+    {
+      name: '4',
+      img: 'https://cdn.hackclub.com/01a2b5be-ea66-7569-a9cc-84ff3aad8c95/44.png'
+    },
+    {
+      name: '5',
+      img: 'https://cdn.hackclub.com/01a2b5ca-1bd6-7495-a877-70ecd4f3d89d/55.png'
+    },
+    {
+      name: '6',
+      img: 'https://cdn.hackclub.com/01a2b5ca-3f08-7032-a3c8-a7a5a298aaba/06.png'
+    }
+  ]
 
   const board = document.querySelector('.board')
   const result = document.querySelector('#score')
   const placeholder = "https://cdn.hackclub.com/01a2b5ca-4e42-7050-8d1c-8fb1bb232199/7placeholder.png"
   const blank = "https://cdn.hackclub.com/01a2b5ca-5d3f-7f60-8581-f42c19c3791f/6blank.png"
-  var cardsClicked = []
-  var cardsClickedId = []
-  var cardsMatched = []
+  let cardsClicked = []
+  let cardsClickedId = []
+  const cardsMatched = []
 
   //creating game board
-  function createBoard() {....}
+  function createBoard() {
+    for (let i = 0; i < cardArray.length; i++) {
+      const card = document.createElement('img')
+      card.setAttribute('src', placeholder)
+      card.setAttribute('data-id', i)
+      card.addEventListener('click', flipCard)
+      board.appendChild(card)
+    }
+  }
 
   //flip the card
-  function flipCard() {....}
+  function flipCard() {
+    if (cardsClicked.length === 2) return
+    const cardId = this.getAttribute('data-id')
+    cardsClicked.push(cardArray[cardId].name)
+    cardsClickedId.push(cardId)
+    this.setAttribute('src', cardArray[cardId].img)
+    if (cardsClicked.length === 2) {
+      setTimeout(checkForMatch, 500)
+    }
+  }
 
   //check for match
   function checkForMatch() {
-    var cards = document.querySelectorAll('img')
+    const cards = board.querySelectorAll('img')
     const firstCard = cardsClickedId[0]
     const secondCard = cardsClickedId[1]
 
-    if(firstCard === secondCard) {
+    if (firstCard === secondCard) {
       cards[firstCard].setAttribute('src', placeholder)
       cards[secondCard].setAttribute('src', placeholder)
       alert('You have clicked the same image!')
@@ -495,13 +577,12 @@ document.addEventListener('DOMContentLoaded', () => {
     cardsClicked = []
     cardsClickedId = []
     result.textContent = cardsMatched.length
-    if  (cardsMatched.length === cardArray.length/2) {
+    if (cardsMatched.length === cardArray.length / 2) {
       result.textContent = 'Congratulations! You found them all!'
     }
+  }
 
-}
-
-createBoard()
+  createBoard()
 })
 
 ```
@@ -509,7 +590,7 @@ createBoard()
 </details>
 
 
-You might notice that the cards are not random. So we have to shuffle the `cardArray` every time before creating the board, using the `sort()` method. The [sort()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort) method sorts the elements of an array in place and returns the sorted array.
+The cards still appear in the same order after each reload. Let's shuffle them. Start at the last position, swap it with a random position up to and including itself, then repeat for the previous position. This way each remaining card gets an equal chance at each spot.
 
 ![The memory game with its fruit pairs in the same order twice, not shuffled](https://cdn.hackclub.com/01a2b630-5df7-7215-8487-2a8e1cc7235d/1screenshot_2020-11-11_105448.png)
 
@@ -517,10 +598,15 @@ You might notice that the cards are not random. So we have to shuffle the `cardA
 Add the following piece of code just after the `cardArray`, before the constants we created.
 
 ```javascript
-cardArray.sort(() => 0.5 - Math.random())
+for (let i = cardArray.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1))
+  const saved = cardArray[i]
+  cardArray[i] = cardArray[j]
+  cardArray[j] = saved
+}
 ```
 
-Finally, we finished our memory game.
+Reload the page and check that the pairs have moved. Click three cards quickly. The third should stay face down. Match all six pairs to see your winning message.
 
 ![Hooray!!!](https://cdn.hackclub.com/01a28fec-aa91-797c-90c7-b1832d8923e0/0hooray.gif)
 
@@ -533,19 +619,7 @@ It's your turn to customize.
 - Use your creativity and go wild with the styles. You can use the desired theme and create different card games.
 - The game consists of an even number of cards. You can add different levels with the different dimensions of the board, e.g.:- 3 x 4, 4 x 4, 6 x 4, etc.
 - For more functionality of the game, you can add a timer, track the number of moves.
-- You can also add a two-player mode with more number of cards.
+- You can also add a two-player mode with more cards.
 - Also, there are many ways of creating the board. If you are good at JavaScript, use the `innerHTML` method for adding cards to the board.
 
-I hope you love this workshop! :v: <br>
-After customizing, do share with me on slack as [@Giridhar](https://hackclub.slack.com/team/U013E6KE9UJ). I'd love to see your project.
-
-## Inspiration
-
-These are some other projects to inspire you.
-
-- **Memory Game:** Full functionality Memory Game.<br>
-  Demo. Source Code.
-- **Memory game using animations:** The cards animate while flipping, making them 3D. Advanced CSS3 is used in this project.<br>
-  Demo. Source Code.
-- **Two player Memory Game:** This memory card game can be played by two players.<br>
-  Demo. Source Code.
+I hope you love this workshop!

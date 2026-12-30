@@ -22,7 +22,7 @@ Here's what the final version looks like:
 
 ![final_app](https://cdn.hackclub.com/01a29051-306f-7596-9160-4128fc4e5fcb/0screenshot_from_2020-10-23_19-26-13.png)
 
-The [source code](https://github.com/gautamjajoo/BasicWeather) & demo are hyperlinked here.
+Here’s the [original source code](https://github.com/gautamjajoo/BasicWeather). We'll use the browser's built-in date formatting and a separate city lookup.
 
 By the end of this workshop, you'll have learned how to use web APIs, which you could expand to use even more creatively in future projects. You'll also learn some fundamentals of JavaScript, as well as some nice CSS tricks for making beautiful designs.
 
@@ -34,9 +34,7 @@ If you don't know any of the above, don't worry! This workshop will guide you th
 
 ## 2. Setting up the project
 
-We're going to be using an online code editor for this workshop, such as [vscode.dev](https://vscode.dev).
-
-You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/guides/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
+Follow the **On your own computer** steps in [Set up a web page](/docs/place-to-code/#a-web-page) for `index.html`, `style.css` and `script.js`. Keep this project local while you're using your API key.
 
 ## 3. Making a skeleton of the app
 
@@ -73,18 +71,6 @@ Let us start the project by changing the title of the project. After changing th
   </body>
 </html>
 ```
-
-Apart from the default `script.js` file, we will also be using [`moment.js`](https://momentjs.com/), a JavaScript library to display the date and time of the user.
-
-To link external file like `moment.js` we will use [`CDNJS`](https://cdnjs.com/) which is an open-source CDN service powered by Cloudflare.
-
-Add
-
-```html
-<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.0/moment.min.js"></script>
-```
-
-inside the `<head>` tag.
 
 Since we have linked the `JS` file with the `HTML` file, now we can start making a card on which we would display the content.
 
@@ -166,7 +152,6 @@ Our `HTML` code is done and now we can move to the `CSS` part. At the end, the `
     <meta name="viewport" content="width=device-width" />
     <title>Weather App</title>
     <link href="style.css" rel="stylesheet" type="text/css" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.0/moment.min.js"></script>
   </head>
   <body>
     <div class="container">
@@ -351,33 +336,23 @@ To start with, you will have to create an account on OpenWeather to generate an 
 
 ![login](https://cdn.hackclub.com/01a28ff3-14c4-7a8d-9c89-857c655e2ea7/0login.gif)
 
-After you have registered, head over to the [API](https://openweathermap.org/api) section.
+After registering, open [API keys](https://home.openweathermap.org/api_keys) in your profile. A new key may take some time to activate.
 
-We will be using the `Current Weather Data` API. Subscribe to the API and after that, you will receive the key in your [profile](https://home.openweathermap.org/api_keys).
+Let's look at the two requests we'll make. OpenWeather's [Geocoding API](https://openweathermap.org/api/geocoding-api) finds a city's latitude and longitude. The [Current Weather Data API](https://openweathermap.org/api/current) looks up the weather at those coordinates.
 
-![api_key](https://cdn.hackclub.com/01a28ff3-17c1-736f-b2b1-4d3102ae9ae7/0api_key.gif)
-
-After setting up the key we will now read the docs to know in which format does the API responds. The [docs](https://openweathermap.org/current) contain the format for API call, under `By City name` tab.
-
-![api_docs](https://cdn.hackclub.com/01a28ff3-1a8e-7ccc-b5c3-819861f2dc9c/0api.gif)
-
-The format of the API looks something like this:
-
-```
-API.openweathermap.org/data/2.5/weather?q={city name}&appid={API key}
+```text
+https://api.openweathermap.org/geo/1.0/direct?q={city name}&limit=1&appid={API key}
+https://api.openweathermap.org/data/2.5/weather?lat={latitude}&lon={longitude}&appid={API key}&units=metric
 ```
 
-Here, we will divide the API into two parts, first will be the base URL and second will be the API key.
-
-Since we have a rough idea about the given API we can now start to code the JS file.
-
-At the start, we define a constant named as `api` which contains our Baseurl and our key.
+We'll keep both base URLs and our key in an object called `api`.
 
 Navigate to the `script.js` file and add:
 
 ```js
 const api = {
-  key: '**************************************',
+  key: 'YOUR_API_KEY',
+  geo: 'https://api.openweathermap.org/geo/1.0/direct?',
   base: 'https://api.openweathermap.org/data/2.5/weather?',
 };
 ```
@@ -388,69 +363,47 @@ Replace the `key` with your API key present in the profile section.
 Any API key placed in browser JavaScript is visible to people who load the page. Do not publish or commit a real key. For a public app, send requests through a server-side proxy or use provider settings that restrict the key.
 :::
 
-Now we will add a function to take the input city when the user presses enter. Also in the same loop, we will add the function to display the date and time of
-the user at that particular time using `moment.js`.
-
-The format of date and time is:
-
-```js
-Mo MMM YYYY dddd, h:mm:ss
-```
-
-Many more formats and information are mentioned in the [Moment.js Docs](https://momentjs.com/docs/).
-
-After that, add the following code:
+Listen for the Enter key in our city field. `trim()` removes extra spaces so we can ignore blank searches.
 
 ```js
 const Input = document.getElementById('input');
 
-Input.addEventListener('keypress', (event) => {
-  if (event.keyCode == 13) {
-    getWeather(Input.value);
-
-    /*-------------------FUNCTION TO DISPLAY DATE AND TIME USING MOMENT.JS-------------------*/
-
-    const date = moment();
-    document.getElementById('date').innerHTML = date.format(
-      'Mo MMM YYYY dddd, h:mm:ss'
-    );
-
-    document.querySelector('.main-weather').style.display = 'block'; //used to show the details as initially the display is set as none
+Input.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' && Input.value.trim()) {
+    getWeather(Input.value.trim());
   }
 });
 ```
 
-In the above function, the input of the user is stored in the `const Input` by using `document.getElementById`.The `getElementById()` method returns the element that has the ID attribute with the specified value.
-
-After the user presses enter (whose keycode is `13`) we will send the value to the new function `getWeather` which we will create to get the weather details from the API. The `addEventListener()` method attaches an event handler to the specified element.
-
-Also, we will store the date in a `const date` using the `moment.js` format mentioned in the docs.
-
-Since we had set the `display` as `none` initially in `main-weather` class in `CSS`, so for multiple queries to be answered we add
+`document.getElementById('input')` finds our input field. When you press Enter, `getWeather` takes the city name from its `value`. We'll hide the old card until we have a new result, then display the date and time on your computer with `new Date().toLocaleString()`.
 
 ```js
-document.querySelector('.main-weather').style.display = 'block';
-```
+async function getWeather(city) {
+  const card = document.querySelector('.main-weather');
+  card.style.display = 'none';
+  Input.disabled = true;
+  try {
+    const search = await fetch(`${api.geo}q=${encodeURIComponent(city)}&limit=1&appid=${api.key}`);
+    if (!search.ok) throw new Error(`City lookup failed (${search.status}). Check your API key.`);
+    const [place] = await search.json();
+    if (!place) throw new Error('City not found. Try adding a country code.');
 
-to set `display` as `block` otherwise after one query we won't be able to see further details.
-
-Now we will create the `getWeather` function to get the details from the API.
-
-```js
-function getWeather(city) {
-  fetch(`${api.base}q=${city}&appid=${api.key}&units=metric`)
-    .then((details) => {
-      return details.json();
-    })
-    .then(showWeather);
+    const response = await fetch(`${api.base}lat=${place.lat}&lon=${place.lon}&appid=${api.key}&units=metric`);
+    if (!response.ok) throw new Error(`Weather request failed (${response.status}).`);
+    const details = await response.json();
+    showWeather(details);
+    document.getElementById('date').textContent = new Date().toLocaleString();
+    card.style.display = 'block';
+  } catch (error) {
+    alert(error.message);
+  } finally {
+    Input.disabled = false;
+    Input.focus();
+  }
 }
 ```
 
-The input value of the user which is passed through the above function is stored in `city`. As we know the format of API, we will fetch the weather details from the provider using the API. Here `api.base` is declared in the first line and `api.key` in the second line of the `JS` file and `city` is the input of the user.
-
-`.then()` is a method in `JS` which has been defined in the `Promise API` and is used to deal with asynchronous tasks such as an API call.
-Previously, callback functions were used instead of this function which made the code difficult to maintain.
-More information about promises are mentioned in [Developer Mozilla Docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises).
+`encodeURIComponent` keeps spaces and symbols in the city name from changing the URL. `limit=1` asks for the first match. Try `London,GB` to narrow the search. Each `await` waits for a [promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises) to finish. `fetch` can return an HTTP error, so we check `ok` before reading the data. `finally` turns the input back on even if a request fails.
 
 We will also add `units=metric` at the end to request temperatures in Celsius. OpenWeather returns Kelvin when the `units` parameter is omitted; use `units=imperial` to request Fahrenheit. See the [API documentation](https://openweathermap.org/current#data).
 
@@ -480,27 +433,19 @@ function showWeather(details) {
 The API should return something like:
 
 ```json
-base: "stations",
-clouds: {
-  "all": 20
-},
-coord: {
-  "lon": -0.13,
-  "lat": 51.51
-},
-main {
-  "feels_like": 6.93,
-  "humidity": 71,
-  "pressure": 1022,
-  "temp": 11.99,
-  "temp_max": 12.22,
-  "temp_min": 11.62
-},
-name: "London",
-sys: {
-  "type": 1,
-  "id": 1424,
-  "country": "GB"
+{
+  "coord": { "lon": -0.13, "lat": 51.51 },
+  "weather": [{ "main": "Clouds" }],
+  "main": {
+    "feels_like": 6.93,
+    "humidity": 71,
+    "pressure": 1022,
+    "temp": 11.99,
+    "temp_max": 12.22,
+    "temp_min": 11.62
+  },
+  "name": "London",
+  "sys": { "country": "GB" }
 }
 ```
 
@@ -512,25 +457,26 @@ function showWeather(details) {
 
   // console.log(details);
   let city = document.getElementById('city');
-  city.innerHTML = `${details.name}, ${details.sys.country}`;
+  city.textContent = `${details.name}, ${details.sys.country}`;
 
   let temperature = document.getElementById('temp');
-  temperature.innerHTML = `${Math.round(details.main.temp)}°C`;
+  temperature.textContent = `${Math.round(details.main.temp)}°C`;
 
   let minMax = document.getElementById('min-max');
-  minMax.innerHTML = `${Math.round(
-    details.main.temp_min
-  )}°C (Min) and ${Math.round(details.main.temp_max)}°C (Max) `;
+  const { temp_min, temp_max } = details.main;
+  minMax.textContent = temp_min == null || temp_max == null
+    ? ''
+    : `${Math.round(temp_min)}°C (Min) and ${Math.round(temp_max)}°C (Max)`;
 
   let weatherType = document.getElementById('weather-type');
-  weatherType.innerHTML = `${details.weather[0].main}`;
+  weatherType.textContent = `${details.weather[0].main}`;
 }
 ```
 
 Since we are using `JSON` for accessing the details, the format of getting the details is something like this `details.property`
 where `details` is our `JSON` object and `property` could be any element of that object. For choosing the correct `property` we have to see
 the console log of the details we receive from the API.
-The `innerHTML` property returns the content of the element to the HTML.
+Use `textContent` to write the result as plain text. `temp_min` and `temp_max` describe the current range across the area. If either is missing, we'll leave the range blank.
 
 To round off the temperature we are using the `Math.round()` function.
 
@@ -541,6 +487,7 @@ The JS code would look something like this:
 
 const api = {
   key: 'YOUR_API_KEY',
+  geo: 'https://api.openweathermap.org/geo/1.0/direct?',
   base: 'https://api.openweathermap.org/data/2.5/weather?',
 };
 
@@ -548,31 +495,36 @@ const api = {
 
 const Input = document.getElementById('input');
 
-Input.addEventListener('keypress', (event) => {
-  if (event.keyCode == 13) {
-    getWeather(Input.value); //passing the input value to getWeather function
-
-    /*-------------------FUNCTION TO DISPLAY DATE AND TIME USING MOMENT.JS-------------------*/
-
-    const date = moment();
-    document.getElementById('date').innerHTML = date.format(
-      'Mo MMM YYYY dddd, h:mm:ss'
-    );
-
-    /*----------------------------------------------------------------------------------------*/
-
-    document.querySelector('.main-weather').style.display = 'block'; //used to show the details as initially the display is set as none
+Input.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' && Input.value.trim()) {
+    getWeather(Input.value.trim());
   }
 });
 
 /*-------------------------------FUNCTION TO GET WEATHER--------------------------------*/
 
-function getWeather(city) {
-  fetch(`${api.base}q=${city}&appid=${api.key}&units=metric`) // request Celsius; the default without units is Kelvin
-    .then((details) => {
-      return details.json(); // Sending all details to showWeather function in form of json
-    })
-    .then(showWeather);
+async function getWeather(city) {
+  const card = document.querySelector('.main-weather');
+  card.style.display = 'none';
+  Input.disabled = true;
+  try {
+    const search = await fetch(`${api.geo}q=${encodeURIComponent(city)}&limit=1&appid=${api.key}`);
+    if (!search.ok) throw new Error(`City lookup failed (${search.status}). Check your API key.`);
+    const [place] = await search.json();
+    if (!place) throw new Error('City not found. Try adding a country code.');
+
+    const response = await fetch(`${api.base}lat=${place.lat}&lon=${place.lon}&appid=${api.key}&units=metric`);
+    if (!response.ok) throw new Error(`Weather request failed (${response.status}).`);
+    const details = await response.json();
+    showWeather(details);
+    document.getElementById('date').textContent = new Date().toLocaleString();
+    card.style.display = 'block';
+  } catch (error) {
+    alert(error.message);
+  } finally {
+    Input.disabled = false;
+    Input.focus();
+  }
 }
 
 /*-------------------------------FUNCTION TO SHOW WEATHER--------------------------------*/
@@ -583,18 +535,19 @@ function showWeather(details) {
   console.log(details);
 
   let city = document.getElementById('city');
-  city.innerHTML = `${details.name}, ${details.sys.country}`;
+  city.textContent = `${details.name}, ${details.sys.country}`;
 
   let temperature = document.getElementById('temp');
-  temperature.innerHTML = `${Math.round(details.main.temp)}°C`; //Rounding off the temp using math function
+  temperature.textContent = `${Math.round(details.main.temp)}°C`; //Rounding off the temp using math function
 
   let minMax = document.getElementById('min-max');
-  minMax.innerHTML = `${Math.round(
-    details.main.temp_min
-  )}°C (Min) and ${Math.round(details.main.temp_max)}°C (Max)`;
+  const { temp_min, temp_max } = details.main;
+  minMax.textContent = temp_min == null || temp_max == null
+    ? ''
+    : `${Math.round(temp_min)}°C (Min) and ${Math.round(temp_max)}°C (Max)`;
 
   let weatherType = document.getElementById('weather-type');
-  weatherType.innerHTML = `${details.weather[0].main}`;
+  weatherType.textContent = `${details.weather[0].main}`;
 }
 ```
 
@@ -612,9 +565,9 @@ Here are some things which you should consider to improve your knowledge of APIs
 
 - Try to make another card besides the weather card where you could display the map of the city entered. (You will get to know about new APIs of Maps)
 
-- There are many other details which we receive from the API(humidity, pressure etc) that we do not display. To see the full response from the API, type the API call from earlier (the first line in `getWeather()`) into your browser's URL bar. Then, do interesting things with the rest of that data!
+- In your browser's console, look at the `details` object we logged. Can you display humidity or pressure too?
 
-- Add a `right-arrow` [font-awesome icon](https://fontawesome.com/v4.7.0/icons/) which when clicked shows the details instead of pressing `Enter`. (Some basic JS practice)
+- Add a search button beside the input that calls `getWeather()` so you can use it without pressing Enter.
 
 ### Examples of Hacked Projects
 

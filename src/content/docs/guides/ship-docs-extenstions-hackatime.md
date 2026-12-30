@@ -7,31 +7,12 @@ difficulty: advanced
 time: "3-5 hours"
 source: https://github.com/hackclub/ship/blob/main/content/docs/extenstions/hackatime.mdx
 license: none
+changed: improved
 ---
 
 [Hackatime](https://hackatime.hackclub.com/) is a free, open-source, WakaTime-compatible coding time tracker built by the Hack Club community. It tracks how long you spend coding, which languages you use, and what projects you work on - all displayed on a clean dashboard. In this guide you will learn how to build an editor extension that sends time-tracking data ("heartbeats") to the Hackatime API.
 
-We'll use a VS Code extension as our example, but the core concepts - listening for editor events and sending heartbeats - apply to any editor or IDE. If you're new to building VS Code extensions, read the [VS Code extension guide](/guides/ship-docs-extenstions-vscode/) first for the full setup, packaging, and publishing walkthrough.
-
-## Requirements
-
-- Your extension must be **installable and testable by Shipwrights** without building from source. Provide the appropriate release artifact for your editor:
-  - **VS Code** - a `.vsix` file on GitHub Releases (see the [VS Code guide](/guides/ship-docs-extenstions-vscode/#before-you-publish)).
-  - **JetBrains** - a `.jar` or `.zip` plugin file on GitHub Releases.
-  - **Vim/Neovim** - a plugin repository with clear install instructions for popular plugin managers (e.g., `vim-plug`, `lazy.nvim`).
-  - **Other editors** - provide whatever installable format is standard for that editor's plugin ecosystem.
-- The extension must successfully send heartbeats to Hackatime when a user is coding.
-- Include a clear `README.md` explaining how to install, how to configure the API key, and how to verify it is working.
-
-:::caution[Do not submit source-only projects]
-  Reviewers will not clone your repo, install a toolchain, and compile your extension themselves. Provide a ready-to-install artifact on GitHub Releases or the editor's extension marketplace.
-:::
-
-:::note[Your demo link]
-  Your demo link for Ship should be your **GitHub Releases page** where the artifact can be downloaded, or a marketplace link if you choose to publish there.
-:::
-
----
+We'll use a VS Code extension as our example. The same ideas apply to other editors.
 
 ## How Time Tracking Works
 
@@ -56,38 +37,35 @@ A heartbeat is a small JSON object sent as a `POST` request to the Hackatime API
 | `is_write` | boolean | `true` if triggered by a file save, `false` otherwise |
 | `category` | string | Activity type - `"coding"`, `"debugging"`, `"browsing"`, etc. |
 
-**API endpoint:** `POST https://hackatime.hackclub.com/api/v1/users/current/heartbeats`
+**API endpoint:** `POST https://hackatime.hackclub.com/api/hackatime/v1/users/current/heartbeats`
 
 **Authentication:** Basic auth with your API key base64-encoded: `Authorization: Basic <base64(api_key)>`
 
 :::note[Privacy]
-  Hackatime only receives metadata (file names, project names, timestamps, and language). It **never** sees or uploads your actual source code.
+This example sends your full file path, project name, language, timestamp and activity type to Hackatime. Paths can reveal your username or client names. Use a practice folder and check [what Hackatime records](https://hackatime.hackclub.com/docs/configuration/privacy) before enabling it. The example never reads the contents of your files.
 :::
 
----
-
-## Building a Hackatime Extension (VS Code Example)
-
-This section walks through a complete VS Code implementation. If you haven't built a VS Code extension before, start with the [VS Code extension guide](/guides/ship-docs-extenstions-vscode/) to learn about testing, packaging and publishing.
+## Building a Hackatime Extension in VS Code
 
 ### Prerequisites
 
 - [Node.js](https://nodejs.org/) (LTS) and npm.
 - [VS Code](https://code.visualstudio.com/).
-- Yeoman generator: `npm install -g yo generator-code`
-- A [Hackatime account](https://hackatime.hackclub.com/) and your API key.
+- A [Hackatime account](https://hackatime.hackclub.com/) and your own Hackatime API key.
 
-### Scaffold the Project
+### Scaffold the project
+
+Run the [VS Code extension generator](https://code.visualstudio.com/api/get-started/your-first-extension).
 
 ```bash
-yo code
+npx --package yo --package generator-code -- yo code
 ```
 
-Choose **New Extension (TypeScript)**, name it something like `my-hackatime`, and open the project in VS Code.
+Choose **New Extension (TypeScript)**, name it `my-hackatime`, choose the unbundled option and npm. Open the generated folder in VS Code. Run `npm install` in **Terminal → New Terminal** if you skipped dependency installation.
 
 ### Configure `package.json`
 
-Update the `activationEvents` and `contributes` sections so the extension activates on startup and exposes settings for the API key and URL:
+In the generated manifest, replace only the `activationEvents` and `contributes` fields with the ones below. Keep the other fields, including `main`, `scripts` and `engines`. The command IDs here must exactly match the strings we register in TypeScript.
 
 ```json title="package.json (relevant sections)"
 {
@@ -101,25 +79,14 @@ Update the `activationEvents` and `contributes` sections so the extension activa
         "title": "Hackatime: Set API Key"
       },
       {
+        "command": "my-hackatime.stop",
+        "title": "Hackatime: Stop Tracking"
+      },
+      {
         "command": "my-hackatime.dashboard",
         "title": "Hackatime: Open Dashboard"
       }
-    ],
-    "configuration": {
-      "title": "Hackatime",
-      "properties": {
-        "my-hackatime.apiKey": {
-          "type": "string",
-          "default": "",
-          "description": "Your Hackatime API key. Get it from https://hackatime.hackclub.com"
-        },
-        "my-hackatime.apiUrl": {
-          "type": "string",
-          "default": "https://hackatime.hackclub.com/api/v1",
-          "description": "The Hackatime API base URL."
-        }
-      }
-    }
+    ]
   }
 }
 ```
@@ -130,32 +97,51 @@ Update the `activationEvents` and `contributes` sections so the extension activa
 
 ### Write the Extension Logic
 
-Replace the contents of `src/extension.ts` with the following. This implements the full lifecycle: reading settings, listening for events, throttling heartbeats, and sending them to the Hackatime API.
+Replace `src/extension.ts` with the code below. There are three pieces to follow.
+
+1. `activate` registers the commands and listeners. The **Set API Key** command uses VS Code's [secret storage](https://code.visualstudio.com/api/references/vscode-api#SecretStorage). Until you run it, the listeners send nothing. **Stop Tracking** removes the saved key.
+2. The listeners check for local files. `handleActivity` skips repeated edits to the same file for two minutes. A save or a switch to another file can send an update sooner.
+3. `sendHeartbeat` converts the clock from milliseconds to seconds and posts metadata to the [Hackatime heartbeat endpoint](https://github.com/hackclub/hackatime/blob/main/app/controllers/api/hackatime/v1/hackatime_controller.rb). The URL is fixed so opening a project's settings can't redirect the key elsewhere.
 
 ```typescript title="src/extension.ts"
 import * as vscode from 'vscode';
-import * as path from 'path';
-import * as os from 'os';
-import * as fs from 'fs';
 
+let apiKey: string | undefined;
 let lastHeartbeatAt = 0;
 let lastHeartbeatFile = '';
 const HEARTBEAT_COOLDOWN_MS = 120_000; // 2 minutes
 let statusBarItem: vscode.StatusBarItem;
 
-export function activate(context: vscode.ExtensionContext) {
+export async function activate(context: vscode.ExtensionContext) {
+    apiKey = await context.secrets.get("apiKey");
     console.log('Hackatime extension activated');
 
     statusBarItem = vscode.window.createStatusBarItem(
         vscode.StatusBarAlignment.Left, 1
     );
-    statusBarItem.text = '$(clock) Hackatime';
-    statusBarItem.tooltip = 'Hackatime is tracking your time';
+    statusBarItem.text = apiKey ? '$(clock) Hackatime' : 'Hackatime off';
+    statusBarItem.command = 'my-hackatime.setApiKey';
     statusBarItem.show();
     context.subscriptions.push(statusBarItem);
 
     context.subscriptions.push(
-        vscode.commands.registerCommand('my-hackatime.setApiKey', promptForApiKey)
+        vscode.commands.registerCommand('my-hackatime.setApiKey', async () => {
+            const key = await vscode.window.showInputBox({
+                prompt: 'Enable Hackatime tracking with your API key',
+                password: true,
+                ignoreFocusOut: true,
+            });
+            if (!key?.trim()) { return; }
+            await context.secrets.store('apiKey', key.trim());
+            apiKey = key.trim();
+            lastHeartbeatAt = 0;
+            statusBarItem.text = '$(clock) Hackatime';
+        }),
+        vscode.commands.registerCommand('my-hackatime.stop', async () => {
+            apiKey = undefined;
+            statusBarItem.text = 'Hackatime off';
+            await context.secrets.delete('apiKey');
+        })
     );
     context.subscriptions.push(
         vscode.commands.registerCommand('my-hackatime.dashboard', () => {
@@ -165,19 +151,9 @@ export function activate(context: vscode.ExtensionContext) {
         })
     );
 
-    const apiKey = getApiKey();
-    if (!apiKey) {
-        vscode.window.showWarningMessage(
-            'Hackatime: No API key configured. Set one to start tracking!',
-            'Set API Key'
-        ).then(choice => {
-            if (choice === 'Set API Key') { promptForApiKey(); }
-        });
-    }
-
     context.subscriptions.push(
         vscode.workspace.onDidChangeTextDocument(event => {
-            if (event.document.uri.scheme === 'file') {
+            if (event.contentChanges.length && event.document.uri.scheme === 'file') {
                 handleActivity(event.document, false);
             }
         })
@@ -200,11 +176,8 @@ export function activate(context: vscode.ExtensionContext) {
     );
 }
 
-export function deactivate() {
-    if (statusBarItem) { statusBarItem.dispose(); }
-}
-
 function handleActivity(document: vscode.TextDocument, isWrite: boolean) {
+    if (!apiKey) { return; }
     const now = Date.now();
     const filePath = document.uri.fsPath;
 
@@ -212,56 +185,18 @@ function handleActivity(document: vscode.TextDocument, isWrite: boolean) {
     const fileChanged = filePath !== lastHeartbeatFile;
 
     if (isWrite || cooldownElapsed || fileChanged) {
-        sendHeartbeat(document, isWrite);
+        void sendHeartbeat(document, isWrite, apiKey);
         lastHeartbeatAt = now;
         lastHeartbeatFile = filePath;
     }
 }
 
-function getApiKey(): string | undefined {
-    const config = vscode.workspace.getConfiguration('my-hackatime');
-    let key = config.get<string>('apiKey');
-
-    if (!key) {
-        try {
-            const cfgPath = path.join(os.homedir(), '.wakatime.cfg');
-            const cfgContent = fs.readFileSync(cfgPath, 'utf-8');
-            const match = cfgContent.match(/^api_key\s*=\s*(.+)$/m);
-            if (match) { key = match[1].trim(); }
-        } catch {
-            // File doesn't exist - that's okay
-        }
-    }
-
-    return key || undefined;
-}
-
-async function promptForApiKey() {
-    const key = await vscode.window.showInputBox({
-        prompt: 'Enter your Hackatime API Key',
-        placeHolder: 'waka_xxxxxxxxxxxxxxxxxxxx',
-        ignoreFocusOut: true,
-    });
-
-    if (key) {
-        const config = vscode.workspace.getConfiguration('my-hackatime');
-        await config.update('apiKey', key, vscode.ConfigurationTarget.Global);
-        vscode.window.showInformationMessage('Hackatime: API key saved!');
-    }
-}
-
 async function sendHeartbeat(
     document: vscode.TextDocument,
-    isWrite: boolean
+    isWrite: boolean,
+    key: string
 ) {
-    const apiKey = getApiKey();
-    if (!apiKey) { return; }
-
-    const config = vscode.workspace.getConfiguration('my-hackatime');
-    const apiUrl = config.get<string>('apiUrl')
-        || 'https://hackatime.hackclub.com/api/v1';
-    const endpoint = `${apiUrl}/users/current/heartbeats`;
-
+    const endpoint = 'https://hackatime.hackclub.com/api/hackatime/v1/users/current/heartbeats';
     const heartbeat = {
         entity: document.uri.fsPath,
         type: 'file',
@@ -277,16 +212,14 @@ async function sendHeartbeat(
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Basic ${Buffer.from(apiKey).toString('base64')}`,
+                'Authorization': `Basic ${Buffer.from(key).toString('base64')}`,
             },
             body: JSON.stringify(heartbeat),
         });
 
+        if (apiKey !== key) { return; }
         if (response.ok) {
             statusBarItem.text = '$(clock) Hackatime ✓';
-            setTimeout(() => {
-                statusBarItem.text = '$(clock) Hackatime';
-            }, 5000);
         } else {
             console.error(
                 `Hackatime heartbeat failed: ${response.status} ${response.statusText}`
@@ -294,6 +227,7 @@ async function sendHeartbeat(
             statusBarItem.text = '$(clock) Hackatime ✗';
         }
     } catch (error) {
+        if (apiKey === key) { statusBarItem.text = '$(clock) Hackatime ✗'; }
         console.error('Hackatime heartbeat error:', error);
     }
 }
@@ -301,17 +235,10 @@ async function sendHeartbeat(
 
 ### Test It
 
-Press **F5** to launch the Extension Development Host. Open a project, type in some files, save, and switch tabs. You should see `Hackatime ✓` flash in the status bar after heartbeats are sent. Check your [Hackatime Dashboard](https://hackatime.hackclub.com) to verify time is being recorded.
-
-### Package & Release
-
-Follow the [packaging steps](/guides/ship-docs-extenstions-vscode/#before-you-publish) from the VS Code guide:
-
-1. Install `vsce`: `npm install -g @vscode/vsce`
-2. Package: `vsce package`
-3. Upload the `.vsix` to a GitHub Release.
-
----
+1. Run `npm run compile` in the project terminal. Open `src/extension.ts` and press **F5** to launch the Extension Development Host.
+2. Open a practice folder there. Check that you see **Hackatime off**. Use the Command Palette to run **Hackatime: Set API Key** and enter your Hackatime key.
+3. Edit a real file on disk and save it. A tick means Hackatime accepted a request. Work on the file for a bit and check your [dashboard](https://hackatime.hackclub.com/) for the project. A single event alone doesn't give you a duration.
+4. Run **Hackatime: Stop Tracking** in the test window. The status should return to **Hackatime off**. Close that window to end the debug session.
 
 ## Building for Other Editors
 
@@ -330,7 +257,7 @@ Regardless of the editor, the core loop is always the same:
 
 1. **Hook into edit/save/focus events** using the editor's plugin API.
 2. **Throttle** - don't send a heartbeat on every keystroke. Only send when the cooldown (usually 2 minutes) has elapsed, the file has changed, or the user saves.
-3. **Send a `POST` request** with the heartbeat JSON to `https://hackatime.hackclub.com/api/v1/users/current/heartbeats`.
+3. **Send a `POST` request** with the heartbeat JSON to `https://hackatime.hackclub.com/api/hackatime/v1/users/current/heartbeats`.
 4. **Authenticate** with `Authorization: Basic <base64(api_key)>`.
 
 :::note[Study existing plugins]
@@ -350,16 +277,11 @@ Want to make your extension stand out? Here are some ideas:
 
 - **Use `wakatime-cli`** - instead of sending heartbeats via HTTP directly, download and execute the official [`wakatime-cli`](https://github.com/wakatime/wakatime-cli) binary. It auto-detects Git branches, line counts, and project names much more accurately.
 - **Status bar time display** - fetch the user's daily total from the Hackatime API and show it in the editor (e.g., `2h 34m today`).
-- **Bulk heartbeats** - queue heartbeats and send them in batches of up to 25 using the `/heartbeats.bulk` endpoint.
-- **Offline support** - save heartbeats to a local file when offline and send them when connectivity returns.
-- **Read `~/.wakatime.cfg`** - parse both `api_key` and `api_url` from the WakaTime config file so users who already have Hackatime set up don't need to configure anything twice.
-
----
 
 ## Troubleshooting
 
 :::caution[Heartbeats not showing up on the dashboard?]
-  Double-check your API key. Make sure the API URL is set to `https://hackatime.hackclub.com/api/v1`. If you are reading from `~/.wakatime.cfg`, check that `api_url` is pointing to Hackatime and not the default WakaTime server.
+  Check the Debug Console in the original window. If you're still seeing “Hackatime off”, run **Hackatime: Set API Key** in the test window. Make sure the file is saved on disk.
 :::
 
 :::danger[Getting 401 Unauthorized?]

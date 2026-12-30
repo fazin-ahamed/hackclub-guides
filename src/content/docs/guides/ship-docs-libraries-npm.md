@@ -12,41 +12,19 @@ difficulty: beginner
 time: "1 hour"
 finish: false
 imported: true
+changed: improved
 ---
 
 Set up a JavaScript package, publish it to npm and update it later. Write a README that shows how to use it before you publish.
 
 ### Installing Node.js
 
-You need Node.js and npm (Node Package Manager) installed to publish packages. We recommend using a Node version manager like `fnm`.
-
-**With fnm**
-1. Install `fnm` (Fast Node Manager)
-
-On Linux:
-```shell
-curl -fsSL https://fnm.vercel.app/install | bash
-```
-
-On macOS:
-```shell
-curl -fsSL https://fnm.vercel.app/install | bash
-```
-
-On Windows:
-```shell
-winget install Schniz.fnm
-```
-
-2. Install the latest LTS version of Node.js
+Install the current [Node.js LTS](https://nodejs.org/en/download/) release. The installer includes npm. Open a new terminal and make sure both commands print versions.
 
 ```shell
-fnm use --install-if-missing 20
+node --version
+npm --version
 ```
-
-**With the installer**
-1. Download the installer from https://nodejs.org/
-2. Run the installer and follow the prompts. npm is included automatically.
 
 ### Creating a project
 
@@ -82,24 +60,14 @@ Make sure your `package.json` has the correct metadata:
   "version": "1.0.0",
   "description": "A very awesome package",
   "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "files": ["index.js"],
   "keywords": ["hackclub", "awesome"],
   "author": "Your Name",
   "license": "MIT"
 }
 ```
 
-**Create a `.npmignore` file**
-
-This file works exactly like `.gitignore` but tells npm which files to *exclude* from your published package. Exclude tests, source maps, and other development files.
-
-```text title=".npmignore"
-node_modules/
-tests/
-.env
-```
+Replace the example name with your own. The `files` list limits what you publish. npm also includes metadata and files such as the README and licence.
 
 ### Write your code
 
@@ -115,24 +83,25 @@ module.exports = {
 };
 ```
 
-Make sure your `README.md` is well-written and includes examples of how to import and use your code!
+Run `node -e "console.log(require('./').sayHello('Ada'))"` from the project folder. You should see `Hello, Ada! Welcome!`. In `README.md`, show how to call `sayHello` with your package name instead of `./`.
 
 ### Distributing to npm
 
-1. Create an account on [npmjs.com](https://www.npmjs.com/signup).
+1. Create an account on [npmjs.com](https://www.npmjs.com/signup), verify your email and enable [two-factor authentication](https://docs.npmjs.com/requiring-2fa-for-package-publishing-and-settings-modification/) for interactive publishing. Have your second factor ready when you publish.
 2. Open your terminal and log in using your credentials:
 
 ```shell
 npm login
+npm whoami
 ```
 
-3. (Optional but recommended) Test what files will be included in your package before publishing:
+3. Confirm the username is yours. Check the following file list for anything private before publishing.
 
 ```shell
 npm pack --dry-run
 ```
 
-4. Publish your package to the npm registry:
+4. When your own project is ready, run the command below and complete the authentication prompt. For a scoped package, use the public command in the note instead.
 
 ```shell
 npm publish
@@ -144,7 +113,7 @@ If you named your package `@yourusername/package-name`, npm assumes it is a priv
 `npm publish --access public`
 :::
 
-5. Go to `https://www.npmjs.com/package/your-package-name`. This is your package page.
+5. Run `npm view your-unique-package-name version` with your actual package name. Look for `1.0.0`.
 
 ---
 

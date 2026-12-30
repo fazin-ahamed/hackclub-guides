@@ -9,7 +9,7 @@ authors:
   - { name: "LucasHT22", github: "LucasHT22" }
 ---
 
-Profeta Orfeu, [nossa mascote](https://hackclub.com/workshops/orpheus), está aqui para guiá-lo a fazer seu próprio website pessoal.
+A Profeta Orfeu, mascote do Hack Club, vai acompanhar você na criação do seu primeiro site.
 
 Ele ficará parecido com este site:
 
@@ -21,7 +21,7 @@ Este workshop deve levar cerca de 45 minutos.
 
 ### Preparando-se para programar
 
-Você precisa de três arquivos: `index.html`, `style.css` e `script.js`. [Prepare uma página web](/guides/place-to-code/#a-web-page) (em inglês), no navegador ou no seu próprio computador, para ter os três.
+Você precisa de três arquivos: `index.html`, `style.css` e `script.js`. [Prepare uma página web](/docs/place-to-code/#a-web-page) (em inglês), no navegador ou no seu próprio computador, para ter os três.
 
 ## Parte II: O arquivo HTML
 
@@ -35,8 +35,12 @@ Talvez já exista algum código, mas vamos começar do zero. Vá em frente e apa
 
 ```html
 <!DOCTYPE html>
-<html>
-  <head></head>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meu site pessoal</title>
+  </head>
   <body></body>
 </html>
 ```
@@ -50,23 +54,13 @@ Esta estrutura é comum a todas as páginas HTML. Na verdade, você pode dar uma
 
 **Antes de prosseguir, vamos rever brevemente o que significa nosso template atual.**
 
-O HTML funciona através do armazenamento de informações dentro das tags. O `<html></html>` é um exemplo de uma dessas tags. Dentro de `<html></html>`, colocamos dois outros conjuntos de tags: `<head></head>` (que envolve o "head") e `<body></body>` (que envolve o "body"). O body contém tudo o que você veria na aba/janela real quando você abre a página, enquanto o head transmite informações sobre a página para o navegador.
+O HTML funciona através do armazenamento de informações dentro das tags. O `<html lang="pt-BR"></html>` é um exemplo de uma dessas tags. Dentro de `<html lang="pt-BR"></html>`, colocamos dois outros conjuntos de tags: `<head></head>` (que envolve o "head") e `<body></body>` (que envolve o "body"). O body contém tudo o que você veria na aba/janela real quando você abre a página, enquanto o head transmite informações sobre a página para o navegador.
 
 O `<!DOCTYPE html>` diz ao navegador qual versão do HTML deve esperar. Por ser uma linguagem, o HTML está em constante crescimento e atualização, portanto, há múltiplas versões. Em nosso caso, vamos utilizar o HTML5, a versão mais recente.
 
 ### 2) Pré-visualização da página
 
 Vamos conferir como é o nosso arquivo HTML! Salve o arquivo e abra-o no navegador, ou olhe a visualização se você usa um editor online.
-
-![Um botão verde](https://cdn.hackclub.com/019c5a96-2464-760a-ac12-40b9c786561f/image.png)
-
-A partir daí, a visualização ao vivo à direita do editor deve mostrar como está seu site. Se você quiser vê-lo em uma nova aba, a URL acima da pré-visualização do site é a URL ao vivo para o seu site
-
-![Imagem de um url para um site](https://cdn.hackclub.com/019c5a96-21a0-79b1-be2a-9edb6cca09d5/image.png)
-
-Você também pode abrir a visualização externa ao vivo clicando no ícone que se parece com uma caixa com uma seta. Isto abrirá a visualização ao vivo em uma nova aba na URL acima mencionada.
-
-![Abrindo o site em uma nova página](https://cdn.hackclub.com/019c5a96-25a5-777e-a8f2-0c112548d9e6/v__deo_sem_t__tulo_____feito_com_o_clipchamp.gif)
 
 Como você pode ver, a página está em branco. Isto porque ainda não acrescentamos nada à seção `body`. Vamos adicionar conteúdo!
 
@@ -78,8 +72,12 @@ Vá em frente e adicione seu nome em uma tag de cabeçalho, e sua descrição em
 
 ```html
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
   <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meu site pessoal</title>
+  </head>
   <body>
     <h1>Profeta Orfeu</h1>
     <p>Dino programadora</p>
@@ -91,8 +89,12 @@ Se sua descrição foi alguns parágrafos, ou teve quebras de linha, você deve 
 
 ```html
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
   <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meu site pessoal</title>
+  </head>
   <body>
     <h1>Profeta Orfeu</h1>
     <p>Dino programadora</p>
@@ -101,17 +103,18 @@ Se sua descrição foi alguns parágrafos, ou teve quebras de linha, você deve 
 </html>
 ```
 
-Execute seu `index.html` e veja a visualização ao vivo. Uhuul!
+Salve `index.html` e atualize a página no navegador.
 
 ### 4) Adicionando imagens ao corpo
 
-Primeiro, encontre uma imagem que você gostaria de incluir em sua página. Você pode encontrar algo no Google Imagens, Facebook, ou Imgur. Vamos precisar da URL de origem da imagem, então clique com o botão direito do mouse e selecione "Copiar endereço da imagem".
+Escolha uma imagem que possa compartilhar. Se salvar uma foto sua como `foto.png` na mesma pasta de `index.html`, use `src="foto.png"`. O atributo `alt` serve para descrever a imagem.
 
 As imagens são incluídas no HTML por meio da tag de imagem ou `<img>`. A tag de imagem possui um atributo chamado `src`, que conterá a URL _source_ da imagem que você deseja exibir. Por exemplo, se eu adicionasse esta foto do Profeta Orfeu, clicaria com o botão direito e obteria o URL de origem, que neste caso é https://github.com/hackclub/dinosaurs/raw/main/smart_dinosaur_docs.png , e coloque-o em uma tag de imagem desse jeito:
 
 ```html
 <img
   src="https://github.com/hackclub/dinosaurs/raw/main/smart_dinosaur_docs.png"
+  alt="Orfeu lendo um livro"
 />
 ```
 
@@ -121,11 +124,16 @@ Vá em frente e adicione isso ao seu `index.html` agora. Coloquei minha foto ant
 
 ```html
 <!DOCTYPE html>
-<html>
-  <head> </head>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meu site pessoal</title>
+  </head>
   <body>
     <img
       src="https://github.com/hackclub/dinosaurs/raw/main/smart_dinosaur_docs.png"
+      alt="Orfeu lendo um livro"
     />
     <h1>Profeta Orfeu</h1>
     <p>Dino programadora</p>
@@ -136,7 +144,7 @@ Vá em frente e adicione isso ao seu `index.html` agora. Coloquei minha foto ant
 
 ![dinossauro lendo um livro](https://cdn.hackclub.com/01a28fee-1b93-76cc-8e9d-82d0219ede7e/2no_css.png)
 
-Lembre-se, você precisa atualizar a página toda vez que quiser ver seu website atualizado.
+Salve o arquivo e atualize a página para ver as mudanças.
 
 Embora nosso website tenha um pouco de texto e exista na _internet_, ainda não terminamos. Nossa página na internet é totalmente funcional, mas precisa de um pouco de ajuda no departamento de "estilo". Não se preocupe. O CSS permitirá que você manipule o estilo de sua página para todas as suas necessidades.
 
@@ -163,13 +171,17 @@ Nosso arquivo HTML agora parecerá com isso:
 
 ```html
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
   <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meu site pessoal</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <img
       src="https://github.com/hackclub/dinosaurs/raw/main/smart_dinosaur_docs.png"
+      alt="Orfeu lendo um livro"
     />
     <h1>Profeta Orfeu</h1>
     <p>Dino programadora</p>
@@ -230,7 +242,9 @@ Ah, é realmente bonito de se ver.
 
 ## Parte IV: Publicação
 
-Seu site está pronto para todos verem. [Coloque sua página online](/guides/place-to-code/#put-your-page-online) (em inglês) e compartilhe o link com seus amigos. É grátis!
+1. Salve `index.html` e `style.css` na mesma pasta, junto com as imagens que você usou. Se estiver no StackBlitz, baixe o projeto e descompacte o arquivo.
+2. Acesse o [Netlify Drop](https://app.netlify.com/drop), entre na sua conta e arraste a pasta que contém o `index.html`. Antes, confira se só há arquivos que você quer tornar públicos.
+3. Abra o endereço gerado pelo Netlify em outra aba. Se a imagem e os estilos aparecerem, já dá pra compartilhar o link!
 
 ![Duas pessoas cantando e se movendo de um lado para o outro dentro de um carro](https://cdn.hackclub.com/01a28fee-2c45-7271-9e01-ca6322ed0242/1celebrate_rush_hour.gif)
 
@@ -280,12 +294,10 @@ Uma boa maneira de obter ideias sobre o que adicionar ao seu site é olhar para 
 
 Estes são alguns recursos adicionais que você pode usar para tornar seu site ainda melhor!
 
-- [HTML Dog](http://www.htmldog.com/guides/html/beginner/): _Focado para iniciantes. Se você não tem certeza de qual escolher, escolha este aqui._
-- [Free Code Camp](http://www.freecodecamp.com/map): _Interativo e bem metódico._
+- [HTML Dog](https://www.htmldog.com/guides/html/beginner/): _Focado para iniciantes. Se você não tem certeza de qual escolher, escolha este aqui._
+- [Free Code Camp](https://www.freecodecamp.org/learn/): _Interativo e bem metódico._
 - [Treehouse](https://teamtreehouse.com/library/html/introduction/): _Os vídeos são extremamente abrangentes e completos._
 
 ## Parte VI: Compartilhando com a Comunidade
 
-Agora que você terminou de construir um site, você deve compartilhar sua bela criação - porque seu site está na internet, você pode compartilhá-lo com qualquer pessoa que também esteja online! Lembre-se, é tão fácil quanto fornecer a URL!
-
-Agora que você terminou de construir este maravilhoso projeto, compartilhe sua bela criação com outras pessoas! Lembre-se, é só mandar a URL do seu projeto!
+Mande o endereço público para um amigo e peça que abra o site no celular. Ficou bom na tela pequena?

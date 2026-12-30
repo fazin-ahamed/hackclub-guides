@@ -119,4 +119,4 @@ You can now use the `WaypointCarePackage` libraries inside your schematic and PC
 
 **The footprint appears, but the 3D view is missing:** Put the library folder under the project as `libraries/WaypointCarePackage.pretty`.
 
-**You want the library available in every project:** Add the same symbol and footprint entries on the **Global Libraries** tab instead.
+**You want the library available in every project:** Use fixed paths to a shared copy on the **Global Libraries** tab. The included 3D models still use `${KIPRJMOD}`, so each project needs the `libraries/WaypointCarePackage.pretty` folder above unless you update the model paths.

@@ -6,20 +6,19 @@ authors:
   - { name: "sahitid", github: "sahitid" }
 source: "https://jams.hackclub.com/jam/colorful-grammar"
 topics: [Web]
-languages: ["JS", "JavaScript", "CSS", "HTML"]
+languages: ["JavaScript", "CSS", "HTML"]
 difficulty: beginner
 time: "30-45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28fe8-d7af-7777-8545-c217eb390683/0demo.png"
 imported: true
+changed: improved
 ---
 
-Converting words to colors is a difficult concept to wrap your head around when you first think about it, but that’s exactly what you’re going to do in this workshop. In just 20 lines of code, you’re going to build a website that allows you to type all over the screen and watch the color of your screen change based on the number of verbs, nouns, adjectives, and adverbs in the text.
-
-[**Live demo**](/demos/colorful-grammar/) · [**Demo code**](https://github.com/fazin-ahamed/hackclub-guides/tree/main/examples/colorful-grammar/final)
+Converting words to colors is a difficult concept to wrap your head around when you first think about it, but that’s exactly what you’re going to do in this workshop. You’re going to build a website that allows you to type all over the screen and watch the color of your screen change based on the number of verbs, nouns, adjectives, and adverbs in the text.
 
 ## Getting started
 
-You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/guides/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
+You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/docs/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
 
 To make things a little easier for us, we’re going to be using [jQuery](https://jquery.com/), a popular JavaScript library that simplifies writing certain common JavaScript tasks. You’ll get to see how jQuery can be really useful throughout this workshop.
 
@@ -28,7 +27,7 @@ We’re also going to use [WordPOS](https://github.com/moos/wordpos), a cool di
 Let’s start by importing these two libraries. Just before the end of the `<head>` tag of your `index.html` file, add these two lines:
 
 ```html
-<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script src="https://code.jquery.com/jquery-4.1.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/wordpos-web@1.0.2/dist/wordpos.min.js"></script>
 ```
 ## Typing on the screen
@@ -37,13 +36,13 @@ Great! Now that we’ve imported the libraries we need to make our website, it�
 
 In order to use our entire screen as our canvas for writing, we need to create a `<textarea>` in our HTML file and use CSS to make it fill the entire screen.
 
-In the `<body>` of your `index.html` file, under the line where `script.js` is imported, add this line:
+In the `<body>` of your `index.html` file, just before the line where `script.js` is imported, add this line:
 
 ```html
-<textarea id="sentence" autofocus></textarea>
+<textarea id="sentence" aria-label="Type a sentence" autofocus></textarea>
 ```
 
-This creates a [textarea](https://www.w3schools.com/tags/tag_textarea.asp) element with the id “sentence”, and automatically focuses on it so that you don’t have to click on it to start typing. If you look at your page, you’ll see this textarea in the top left corner.
+This creates a [textarea](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/textarea) element with the id “sentence”, and automatically focuses on it so that you don’t have to click on it to start typing. If you look at your page, you’ll see this textarea in the top left corner.
 
 In order to be able to use this textarea as our writing canvas, we’ll need to do some CSS work. Namely:
 
@@ -86,13 +85,14 @@ textarea {
 }
 ```
 
-Your textarea still doesn’t quite fill the whole screen, though—these two properties only made it fill 100% of its parent element. In our case, this is the `<body>`, which doesn’t fill the whole screen. We ran into the same problem in the [Splatter Paint Workshop](https://github.com/hackclub/hackclub/blob/main/workshops/colorful_grammar)—check it out for a clearer explanation of this concept.
+Your textarea still doesn’t quite fill the whole screen, though—these two properties only made it fill 100% of its parent element. In our case, this is the `<body>`, which doesn’t fill the whole screen.
 
 To make the `<body>` fill the whole screen, simply add
 
 ```css
 html,
 body {
+  margin: 0;
   height: 100%;
 }
 ```
@@ -108,6 +108,7 @@ Just to recap—this is what your entire `style.css` file should now look like
 ```css
 html,
 body {
+  margin: 0;
   height: 100%;
 }
 
@@ -119,6 +120,7 @@ textarea {
   height: 100%;
   font-size: 48px;
   padding: 0;
+  resize: none;
 }
 ```
 
@@ -152,10 +154,14 @@ $(document).ready(function () {
 })
 ```
 
-Inside the `updateBackground` function, add the line:
+Inside the `updateBackground` function, read the text. If the box is empty, turn the background red and skip the lookup.
 
 ```js
 let sentence = $('#sentence').val()
+if (!sentence.trim()) {
+  $('body').css('background-color', 'red')
+  return
+}
 ```
 
 This uses jQuery to get the value of our textarea, which if you recall, we gave the id “sentence”. You could replace `$(“#sentence”)` with `document.getElementById(“sentence”)`, but the jQuery syntax makes it a little bit easier.
@@ -175,6 +181,11 @@ const wordpos = new WordPOS({
 
 $(document).ready(function () {
   function updateBackground() {
+    let sentence = $('#sentence').val()
+    if (!sentence.trim()) {
+      $('body').css('background-color', 'red')
+      return
+    }
     wordpos.getPOS(sentence).then(function (types) {})
   }
 })
@@ -184,21 +195,22 @@ $(document).ready(function () {
 
 The beauty of this workshop is that there are endless ways you can go about creating a color from all of this data, and each will produce a different result. I’m going to show what I personally came up with, but as you read the next steps, be actively thinking of ways you can change it to do something different.
 
-We’re going to be creating our color with the [HSL (Hue, Saturation, Luminosity) color system](http://thenewcode.com/61/An-Easy-Guide-To-HSL-Color). If you’re not familiar with it, all you need to understand for this demo is that the HSL system uses a color wheel, and you identify a color according to its position on the color wheel in degrees. Also important to note is that colors start a new cycle once you pass 360°. Just like a 60° angle looks the same as a 420 (360 + 60)° angle, 60° on the HSL color system is the same color as 420°: yellow.
+We’re going to be creating our color with the [HSL (Hue, Saturation, Lightness) color system](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/hsl). If you’re not familiar with it, all you need to understand for this demo is that the HSL system uses a color wheel, and you identify a color according to its position on the color wheel in degrees. Also important to note is that colors start a new cycle once you pass 360°. Just like a 60° angle looks the same as a 420 (360 + 60)° angle, 60° on the HSL color system is the same color as 420°: yellow.
 
 [![Color wheel divided into 6 equal parts](https://cdn.hackclub.com/019c5ac0-1c6b-7e80-b58c-d748e5bef67e/hsl-color-wheel.png)](https://cdn.hackclub.com/019c5ac0-1c6b-7e80-b58c-d748e5bef67e/hsl-color-wheel.png)
 
-Because we can simply identify a color with a number, one way we can process our data is by adding up the frequency of each type of word. Using the WordPOS library, getting the total number of word type is as simple as `types.[type].length`; for example, `types.verbs.length`.
+WordPOS groups words by the parts of speech they can be. `types.verbs.length` counts entries in the verbs list. A word can fit more than one list, and the dictionary can skip common words or repeated words. That's half the fun!
 
-Create a variable that adds up the frequency of every type of word.
+Inside the `.then` callback, give each list a different step around the wheel. One noun moves us 45° and one verb moves us 90°. The remainder operator `% 360` wraps the result back around the wheel.
 
 ```js
-var color =
-  types.verbs.length +
-  types.adverbs.length +
-  types.nouns.length +
-  types.adjectives.length +
-  types.rest.length
+const color = (
+  90 * types.verbs.length +
+  30 * types.adverbs.length +
+  45 * types.nouns.length +
+  60 * types.adjectives.length +
+  15 * types.rest.length
+) % 360
 ```
 
 Now that we have a number that we can create an HSL color with, let’s create it and change the background color. This is where jQuery becomes really useful: we’re going to change the CSS on our page right from our JavaScript file!
@@ -208,6 +220,8 @@ $('body').css('background-color', `hsl(${color}, 100%, 50%)`)
 ```
 
 (Note: in JavaScript, you can use back-ticks instead of quotation marks and concatenate strings using the `${variable}` syntax. The dollar sign next to `hsl` is unrelated to jQuery. Learn more about this syntax [here](https://developers.google.com/web/updates/2015/01/ES6-Template-Strings).)
+
+The dictionary lookup runs asynchronously. If you’ve already typed something new by the time the results arrive, the `if` in the next block skips those old results.
 
 Here’s what your entire `script.js` file should look like after this:
 
@@ -219,14 +233,20 @@ const wordpos = new WordPOS({
 $(document).ready(function () {
   function updateBackground() {
     let sentence = $('#sentence').val()
+    if (!sentence.trim()) {
+      $('body').css('background-color', 'red')
+      return
+    }
 
     wordpos.getPOS(sentence).then(function (types) {
-      var color =
-        types.verbs.length +
-        types.adverbs.length +
-        types.nouns.length +
-        types.adjectives.length +
-        types.rest.length
+      if ($('#sentence').val() !== sentence) return
+      const color = (
+        90 * types.verbs.length +
+        30 * types.adverbs.length +
+        45 * types.nouns.length +
+        60 * types.adjectives.length +
+        15 * types.rest.length
+      ) % 360
 
       $('body').css('background-color', `hsl(${color}, 100%, 50%)`)
     })
@@ -236,11 +256,11 @@ $(document).ready(function () {
 
 We’re almost done! The final step is to run the `updateBackground()` function once when the page loads and then each time a new letter is typed.
 
-Right before the last closing curly brace, add these two lines:
+Right before the last closing curly brace, add these two lines. The `input` event runs after the text changes, including when you paste or delete words.
 
 ```js
 updateBackground()
-$('#sentence').on('keydown', updateBackground)
+$('#sentence').on('input', updateBackground)
 ```
 
 Now, your `script.js` file should look like this:
@@ -253,32 +273,38 @@ const wordpos = new WordPOS({
 $(document).ready(function () {
   function updateBackground() {
     let sentence = $('#sentence').val()
+    if (!sentence.trim()) {
+      $('body').css('background-color', 'red')
+      return
+    }
 
     wordpos.getPOS(sentence).then(function (types) {
-      var color =
-        types.verbs.length +
-        types.adverbs.length +
-        types.nouns.length +
-        types.adjectives.length +
-        types.rest.length
+      if ($('#sentence').val() !== sentence) return
+      const color = (
+        90 * types.verbs.length +
+        30 * types.adverbs.length +
+        45 * types.nouns.length +
+        60 * types.adjectives.length +
+        15 * types.rest.length
+      ) % 360
 
       $('body').css('background-color', `hsl(${color}, 100%, 50%)`)
     })
   }
   updateBackground()
-  $('#sentence').on('keydown', updateBackground)
+  $('#sentence').on('input', updateBackground)
 })
 ```
 
-Save, and you should be greeted by a blank red screen. Click on it and start typing a bunch of words. You should see the background color change as you type each word!
+Save and reload. The first lookup downloads the dictionary, which can take a moment. Try typing `elephant`, then add `quickly`. Paste another sentence, then delete everything. The background should change as the word lists change and return to red when the box is empty.
 
 ## Hacking
 
 Your journey is far from over. There are endless ways you can make this your own. Here are a few suggestions:
 
-1. If you feel like the background color is changing too slowly, try multiplying your `color` variable by a number so that it goes around the HSL color wheel more quickly.
-2. Why make your background only one color? How about using the CSS [linear-gradient](https://developer.mozilla.org/en-US/docs/Web/CSS/linear-gradient) function? Check out what I did for an example of what this looks like. There are many, many different ways you can make a gradient!
-3. I kept the saturation and luminosity of my color at 100% and 50%, but that doesn’t mean you have to! Try changing those numbers around and see how many new colors you can create.
+1. Give nouns a bigger step than verbs and try the same sentence again.
+2. Why make your background only one color? How about using the CSS [linear-gradient](https://developer.mozilla.org/en-US/docs/Web/CSS/linear-gradient) function? There are many, many different ways you can make a gradient!
+3. I kept the saturation and lightness of my color at 100% and 50%, but that doesn’t mean you have to! Try changing those numbers around and see how many new colors you can create.
 4. Change the font and size of the text in the textarea
 
 ...and much, much more!

@@ -31,7 +31,7 @@ Flask is a web application framework for Python. With it, you can super-easily b
 
 ## Getting started
 
-[Set up Python](/guides/place-to-code/#python) and make a folder for the project. Add `main.py`, `templates/index.html` and `static/style.css` as the steps below introduce them. In a terminal in that folder, [turn on a place for packages](/guides/place-to-code/#add-a-package) and run `python -m pip install flask requests`.
+[Set up Python](/docs/place-to-code/#python) and make a folder for the project. Add `main.py`, `templates/index.html` and `static/style.css` as the steps below introduce them. In a terminal in that folder, [turn on a place for packages](/docs/place-to-code/#add-a-package) and run `python -m pip install flask requests`.
 
 ### But where's the data?
 
@@ -52,7 +52,7 @@ On the first line, we import `Flask` and `render_template`. `render_template` al
 
 ## Creating your first Flask route
 
-A route in Flask is how we define paths on our app. An example would be http://hackclub.com/ — the route would be `/workshops`.
+A route in Flask is how we define paths on our app. For example, the path in `https://hackclub.com/` is `/`.
 
 Let's create an instance of `Flask` and create our first route. Under the first two lines you wrote, add:
 
@@ -61,7 +61,7 @@ app = Flask(__name__)
 
 @app.route("/")
 def index():
-   # do stuff here
+  return "Hello!"
 ```
 
 First, we're assigning a Flask instance to a variable called `app`. Then, we create our first route.
@@ -74,7 +74,7 @@ As you can see, Flask routes are defined with the `@flaskinstance.route("/routen
 
 Earlier, we imported the `requests` module, which we will use to make [http requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Messages).
 
-Within the `index` function, add the following code:
+Replace the route you just wrote, starting at `@app.route("/")`, with the following code.
 
 ```python
 @app.route("/")
@@ -115,7 +115,7 @@ def index():
 
 ![present](https://cdn.hackclub.com/01a28fea-f843-720f-96c0-12daa176b229/0garfield.gif)
 
-By default, Flask looks for any HTML files you pass to the `render_template` function in a folder called `templates`. Make a folder called `templates`, and make the `index.html` file inside it. You should see the following code:
+By default, Flask looks for any HTML files you pass to the `render_template` function in a folder called `templates`. Make a folder called `templates`, and make the `index.html` file inside it. Paste in this code.
 
 ```html
 <!DOCTYPE html>
@@ -139,7 +139,7 @@ By default, Flask looks for any HTML files you pass to the `render_template` fun
 </html>
 ```
 
-Flask uses a templating language called [jinja](https://jinja.palletsprojects.com/en/2.11.x/). This is how we can pass data and even use things like loops and conditional statements. The begining and end of jinja syntax are denoted by `{{ }}` or `{% %}` in the case of things like conditionals.
+Flask uses a templating language called [jinja](https://jinja.palletsprojects.com/en/stable/). This is how we can pass data and even use things like loops and conditional statements. The begining and end of jinja syntax are denoted by `{{ }}` or `{% %}` in the case of things like conditionals.
 
 There are three main parts to pay attention to here:
 
@@ -193,10 +193,10 @@ Once you've added your styles, navigate back to `main.py` and add this to the bo
 
 ```python
 if __name__ == "__main__":
-  app.run(host="0.0.0.0")
+  app.run()
 ```
 
-This starts Flask's development server and binds it to all network interfaces on the machine. Binding to `0.0.0.0` does not by itself publish the app on the public internet: the network, firewall, or hosting platform must also expose and route traffic to the port. Use the hosting platform's deployment instructions for a public site; Flask's development server is for local development.
+This starts Flask's development server on your own computer.
 
 <details>
    
@@ -220,7 +220,7 @@ This starts Flask's development server and binds it to all network interfaces on
     return render_template("index.html",quote=quote)
 
   if __name__ == "__main__":
-    app.run(host="0.0.0.0")
+    app.run()
   ```
 
   `index.html`:
@@ -297,5 +297,5 @@ The source code for this workshop can be found [here](https://github.com/s1ntaxe
 
 ### Further resources
 
-- The [Flask](https://flask.palletsprojects.com/en/1.1.x/) documentation is super friendly so it's worth checking out.
+- The [Flask](https://flask.palletsprojects.com/en/stable/) documentation is super friendly so it's worth checking out.
 - If you're more of a visual learner, check out [Pretty Printed](https://prettyprinted.com)—they've got some great Flask tutorials.

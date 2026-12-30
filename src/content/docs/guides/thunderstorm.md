@@ -16,13 +16,13 @@ last_checked: "2026-12-27"
 ---
 Ever wanted your own private, portable thunderstorm?
 
-Well I have, so I built one—[check it out here](/demos/thunderstorm/).
+Well I have, so I built one!
 
 :::caution[Flashing lights]
 This project flashes the whole screen, several times in a row. Skip it, or make the flash dimmer and slower, if flashing lights can hurt you or somebody who'll see it.
 :::
 
-![Example of this project](https://cdn.hackclub.com/01a29d4b-fd18-74c0-b625-3e748ae5e684/0storm_tree.gif)
+The [original demo](/demos/thunderstorm/) has rapid flashes. The version we'll build here spaces them out and skips them if you prefer reduced motion.
 
 All you need is three simple parts:
 
@@ -32,7 +32,7 @@ All you need is three simple parts:
 
 Plus some simple JavaScript to flash the background and play thunder when you click.
 
-To begin, [set up a web page](/guides/place-to-code/#a-web-page) in a folder on your own computer. You only need the `index.html`. Then save these three sounds in the same folder (right-click, then choose to save the link):
+To begin, [set up a web page](/docs/place-to-code/#a-web-page) in a folder on your own computer. You only need the `index.html`. Then save these three sounds in the same folder (right-click, then choose to save the link):
 
 - [rain.mp3](/demos/thunderstorm/rain.mp3)
 - [thunder_start.mp3](/demos/thunderstorm/thunder_start.mp3)
@@ -130,7 +130,11 @@ So if we put `setTimeout(flashOff, 10)` inside `flashOn`, the browser will call 
 ```javascript
 // ...
 
+var nextFlash = 0
 function flashOn() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  if (performance.now() < nextFlash) return
+  nextFlash = performance.now() + 500
   console.log('Flashing On')
   body.style.background = 'white'
 
@@ -139,7 +143,7 @@ function flashOn() {
 }
 ```
 
-Now refresh, click the sky, and you should get a flash!
+The `nextFlash` check keeps flashes at least half a second apart, even when you click fast. `matchMedia` checks your device's reduced-motion setting. Refresh and try a click!
 
 ## Make it Rain
 
@@ -152,19 +156,20 @@ Copy in this `script` element, just after the `body` and just before your other 
   <!--...-->
 </body>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.0.15/howler.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
 
 <script>
   // ...
 </script>
 ```
 
-Now create a new "Howl" at the top of your script for the file I called "rain.mp3". I also set the volume to 0.2 (20%).
+Now create a new "Howl" at the top of your script for the file I called "rain.mp3". I also set the volume to 0.2 (20%) and added `loop: true` so the rain keeps playing.
 
 ```html
 <script>
   var rain = new Howl({
     src: 'rain.mp3',
+    loop: true,
     volume: 0.2
   })
 
@@ -206,12 +211,17 @@ So your full script should look like…
 <script>
   var rain = new Howl({
     src: 'rain.mp3',
+    loop: true,
     volume: 0.2
   })
 
   var body = document.body
 
+  var nextFlash = 0
   function flashOn() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (performance.now() < nextFlash) return
+    nextFlash = performance.now() + 500
     console.log('Flashing On')
     body.style.background = 'white'
 
@@ -254,6 +264,7 @@ First we create a new Howl for "thunder_start.mp3", and a `playBigThunder` funct
 <script>
   var rain = new Howl({
     src: 'rain.mp3',
+    loop: true,
     volume: 0.2
   })
 
@@ -367,6 +378,7 @@ Your full script should look like this:
 <script>
   var rain = new Howl({
     src: 'rain.mp3',
+    loop: true,
     volume: 0.2
   })
 
@@ -404,7 +416,11 @@ Your full script should look like this:
 
   var body = document.body
 
+  var nextFlash = 0
   function flashOn() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (performance.now() < nextFlash) return
+    nextFlash = performance.now() + 500
     console.log('Flashing On')
     body.style.background = 'white'
 
@@ -447,10 +463,14 @@ Your full script should look like this:
 
 Real lightning doesn't flash just once. At the end of each flash, there should be a _chance_ for one more flash; that way some strikes will flash once, but most will flash 3 or 5 or 8 times.
 
-Let's add some code to our `flashOn` function to trigger another flash 75% of the time.
+Replace the existing `nextFlash` declaration and `flashOn` function with this version to trigger another flash 75% of the time.
 
 ```javascript
+var nextFlash = 0
 function flashOn() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  if (performance.now() < nextFlash) return
+  nextFlash = performance.now() + 500
   console.log('Flashing On')
   body.style.background = 'white'
 
@@ -459,19 +479,19 @@ function flashOn() {
 
   // There is a 75% chance that each flash will trigger another flash
   if (Math.random() < 0.75) {
-    setTimeout(flashOn, 100)
+    setTimeout(flashOn, 600)
   }
 }
 ```
 
-Let's add some time variation—it looks unnatural when each flash is exactly 100ms from the last one.
+Let's add some time variation—it looks unnatural when each flash is exactly 600ms from the last one.
 
-We'll change that `100` to a randomized value between 50 and 500.
+We'll change that `600` to a randomized value between 500 and 1000 milliseconds.
 
 ```javascript
 // There is a 75% chance that each flash will trigger another flash
 if (Math.random() < 0.75) {
-  setTimeout(flashOn, 50 + Math.random() * 450)
+  setTimeout(flashOn, 500 + Math.random() * 500)
 }
 ```
 

@@ -8,7 +8,7 @@ let particles = []
 function setup() {
   createCanvas(400, 400)
 
-  // Loop and create each particles
+  // Loop and create each particle
   for (let i = 0; i < 10; i++) {
     let x = random(0, width)
     let y = random(0, height)

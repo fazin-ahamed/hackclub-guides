@@ -8,7 +8,7 @@ authors:
   - { name: "J-cordz", github: "J-cordz" }
 ---
 
-Profeta Orfeo, [nuestra mascota](https://hackclub.com/workshops/orpheus), se encuentra aquí para guiarte a través de la creación de tu propio sitio web personal. 
+Orfeo, la mascota de Hack Club, te acompañará mientras creas tu primer sitio web personal.
 
 Se verá algo similar a esto:
 
@@ -20,7 +20,7 @@ Este taller debería durar aproximadamente unos 45 minutos.
 
 ### Preparándose para programar
 
-Necesitas tres archivos: `index.html`, `style.css` y `script.js`. [Prepara una página web](/guides/place-to-code/#a-web-page) (en inglés), en el navegador o en tu propia computadora, para tener los tres.
+Necesitas tres archivos: `index.html`, `style.css` y `script.js`. [Prepara una página web](/docs/place-to-code/#a-web-page) (en inglés), en el navegador o en tu propia computadora, para tener los tres.
 
 ## Parte II: El archivo HTML
 
@@ -34,8 +34,12 @@ Quizá ya haya un poco de código, pero nosotros vamos a comenzar desde cero. Co
 
 ```html
 <!DOCTYPE html>
-<html>
-  <head> </head>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mi sitio personal</title>
+  </head>
   <body></body>
 </html>
 ```
@@ -48,19 +52,13 @@ Esta estructura es común para todas las páginas HTML. De hecho, ¡puedes echar
 
 Antes de proceder, repasaremos brevemente lo que significa nuestra plantilla.
 
-HTML funciona almacenando información dentro de etiquetas. `<html></html>` es un ejemplo de una de esas etiquetas. Dentro de `<html></html>`, hemos colocado otros dos conjuntos de etiquetas: `<head></head>` (que envuelve alrededor de la "cabeza") y `<body></body>` (que envuelve alrededor de el "cuerpo"). El cuerpo contiene todo lo que verías en la pestaña/ventana actual cuando se abre la página, mientras que el encabezado transmite información sobre la página al navegador.
+HTML funciona almacenando información dentro de etiquetas. `<html lang="es"></html>` es un ejemplo de una de esas etiquetas. Dentro de `<html lang="es"></html>`, hemos colocado otros dos conjuntos de etiquetas: `<head></head>` (que envuelve alrededor de la "cabeza") y `<body></body>` (que envuelve alrededor de el "cuerpo"). El cuerpo contiene todo lo que verías en la pestaña/ventana actual cuando se abre la página, mientras que el encabezado transmite información sobre la página al navegador.
 
 `<!DOCTYPE html>` le dice al navegador qué versión de HTML esperar. Dado que es un lenguaje, HTML está en constante crecimiento y actualización, por lo que existen múltiples versiones. En nuestro caso, usaremos HTML5, la versión más actual.
 
 ### 2) Previsualizando la Página
 
 ¡Veamos cómo se ve nuestro archivo HTML! Guarda el archivo y ábrelo en tu navegador, o mira la vista previa si usas un editor en línea. Actualiza la página cada vez que cambies tu código.
-
-![Imagen de la URL de un sitio web](https://cdn.hackclub.com/019c5ac3-f5fd-7fba-a239-1bfebaa3e0d4/url.png)
-
-También puedes abrir la vista previa externa en vivo haciendo clic en el ícono que parece un cuadrado con una flecha. Esto abrirá la vista previa en vivo en una nueva pestaña en la URL mencionada anteriormente.
-
-![Lanzamiento del sitio web en una nueva página](https://cdn.hackclub.com/019c5ac4-f231-7b7f-9216-7d5d80f6b6dc/preview.gif)
 
 Como puedes ver, la página está en blanco. Esto se debe a que no hemos agregado nada a la sección del cuerpo `body` todavía. ¡Agreguemos algo de contenido!
 
@@ -72,8 +70,12 @@ Continúa y agrega tu nombre en una etiqueta de título, y tu descripción en un
 
 ```html
 <!DOCTYPE html>
-<html>
-  <head> </head>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mi sitio personal</title>
+  </head>
   <body>
     <h1>Prophet Orpheus</h1>
     <p>Coder Dino Will code for food</p>
@@ -85,8 +87,12 @@ Si tu descripción constaba de unos pocos párrafos o tenía saltos de línea, e
 
 ```html
 <!DOCTYPE html>
-<html>
-  <head> </head>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mi sitio personal</title>
+  </head>
   <body>
     <h1>Prophet Orpheus</h1>
     <p>Coder Dino</p>
@@ -95,17 +101,18 @@ Si tu descripción constaba de unos pocos párrafos o tenía saltos de línea, e
 </html>
 ```
 
-Ejecuta tu `index.html` y actualiza la vista previa en vivo. ¡Yay!
+Guarda `index.html` y actualiza la vista previa.
 
 ### 4) Agregar imágenes al cuerpo
 
-Primero, busca una imagen que te gustaría incluir en tu página. Puedes encontrar algo en Google Images, Facebook o Imgur. Necesitaremos la URL de origen de la imagen, así que da clic derecho y selecciona "Copiar dirección de imagen".
+Elige una imagen que puedas compartir. Si guardas tu propia foto como `foto.png` junto a `index.html`, puedes usar `src="foto.png"`. El atributo `alt` sirve para describir la imagen.
 
 Las imágenes se incluyen en HTML a través de la etiqueta de imagen, o `<img>`. La etiqueta de la imagen tiene un atributo llamado `src`, que contendrá la _fuente_ de la URL de la imagen que deseas mostrar. Por ejemplo, si tuviera que agregar esta imagen del Profeta Orfeo, daría clic derecho y obtendría la URL de origen, que en este caso es https://github.com/hackclub/dinosaurs/raw/main/smart_dinosaur_docs.png para ponerla en una etiqueta de imagen de esta forma:
 
 ```html
 <img
   src="https://github.com/hackclub/dinosaurs/raw/main/smart_dinosaur_docs.png"
+  alt="Orfeo leyendo un libro"
 />
 ```
 
@@ -115,11 +122,16 @@ Continúa y agrega esto en tu `index.html` . Yo puse mi imagen antes de mi encab
 
 ```html
 <!DOCTYPE html>
-<html>
-  <head> </head>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mi sitio personal</title>
+  </head>
   <body>
     <img
       src="https://github.com/hackclub/dinosaurs/raw/main/smart_dinosaur_docs.png"
+      alt="Orfeo leyendo un libro"
     />
     <h1>Prophet Orpheus</h1>
     <p>Coder Dino</p>
@@ -130,7 +142,7 @@ Continúa y agrega esto en tu `index.html` . Yo puse mi imagen antes de mi encab
 
 ![dinosaurio leyendo un libro y un texto que lo describe en la parte inferior.](https://cdn.hackclub.com/019c5ac3-f5b6-7fdc-878d-b042663ad3a2/no_css.png)
 
-Recuerda, necesitas **Correr** tu programa cada vez que desees ver tu sitio web actualizado.
+Guarda el archivo y actualiza la página para ver los cambios.
 
 Aunque nuestro sitio web tiene algo de texto y existe en el _Internet_, todavía no hemos terminado. Nuestra página web es completamente funcional, pero necesita un poco de ayuda en el departamento de imagen-y-diseño. No temas. CSS te permitirá manipular el estilo de tu página en todas tus necesidades.
 
@@ -159,13 +171,17 @@ Nuestro archivo HTML ahora se ve así:
 
 ```html
 <!DOCTYPE html>
-<html>
+<html lang="es">
   <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mi sitio personal</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <img
       src="https://github.com/hackclub/dinosaurs/raw/main/smart_dinosaur_docs.png"
+      alt="Orfeo leyendo un libro"
     />
     <h1>Prophet Orpheus</h1>
     <p>Coder Dino</p>
@@ -228,7 +244,9 @@ Ahora asegúrate de actualizar la página para obtener la versión más reciente
 
 ## Parte IV: Publicación
 
-Tu sitio web ya está listo para que todos lo vean. [Pon tu página en línea](/guides/place-to-code/#put-your-page-online) (en inglés) y comparte el enlace con tus amigos. ¡Es gratis!
+1. Guarda `index.html` y `style.css` en la misma carpeta, junto con las imágenes que uses. Si estás en StackBlitz, descarga el proyecto y descomprime el archivo.
+2. Entra a [Netlify Drop](https://app.netlify.com/drop), inicia sesión y arrastra la carpeta que contiene `index.html`. Revisa antes que solo contenga archivos que quieras hacer públicos.
+3. Abre la dirección que te da Netlify en otra pestaña. Si ves la imagen y los estilos, ¡ya puedes compartir el enlace!
 
 ![Dos personas cantando y moviéndose de lado a lado en un coche.](https://cdn.hackclub.com/019c5a9a-54cd-708f-bc2b-fa3346127e44/celebrate_rush_hour.gif)
 
@@ -275,17 +293,10 @@ Una buena forma de obtener ideas sobre qué agregar a tu sitio web es mirar los 
 
 Estos son algunos recursos adicionales que puedes utilizar para mejorar aún más tu sitio.
 
-- [HTML Dog](http://www.htmldog.com/guides/html/beginner/): _Muy centrado en principiantes. Si no estás seguro de cuál elegir, elige este._
-- [Free Code Camp](http://www.freecodecamp.com/map): _Interactivo y muy metódico._
+- [HTML Dog](https://www.htmldog.com/guides/html/beginner/): _Muy centrado en principiantes. Si no estás seguro de cuál elegir, elige este._
+- [Free Code Camp](https://www.freecodecamp.org/learn/): _Interactivo y muy metódico._
 - [Treehouse](https://teamtreehouse.com/library/html/introduction/): _Sus vídeos son extremadamente completos y exhaustivos._
 
 ## Parte VI: Compartiendo con la comunidad
 
-Ahora que has terminado de crear un sitio web, debes compartir tu hermosa creación, y ya que tu sitio está en Internet, ¡puedes compartirlo con cualquier persona que también esté en línea! Recuerda, ¡es tan fácil como darles tu URL!
-
-Probablemente conozcas las mejores formas de ponerte en contacto con tus amigos y familiares, pero si quieres compartir tu proyecto con la comunidad mundial de Hack Club, no hay mejor lugar para hacerlo que en Slack.
-
-1. En una nueva pestaña, abre y sigue [estas indicaciones][slack] para registrarte en nuestro Slack.
-2. Luego, publica el enlace en el canal [`#ship`](https://hackclub.slack.com/messages/ship)  ¡Para compartirlo con todos!
-
-[slack]: https://slack.hackclub.com/
+Envía la dirección pública a un amigo y pídele que abra el sitio en su teléfono. ¿Se ve bien en una pantalla pequeña?

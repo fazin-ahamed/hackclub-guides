@@ -15,9 +15,10 @@ difficulty: intermediate
 time: "30 minutes"
 finish: false
 imported: true
+changed: improved
 ---
 
-Use this page when a guide step mentions a message field you do not recognize. The official message definitions are still the source of truth.
+Use this page when a guide step mentions a message field you do not recognize. You’ll need [ROS 2 Jazzy](/guides/ros2-workspace-setup/) for the terminal exercises. The Python snippets below are excerpts from nodes, with values like `stamp` and sensor readings supplied by the surrounding code.
 
 ## Reading a Message
 
@@ -29,6 +30,24 @@ Use this method every time:
 4. Check units.
 5. Set headers and frames when they exist.
 6. Compare the result with `ros2 topic echo`.
+
+### Try it with two terminals
+
+Open two Bash terminals and run `source /opt/ros/jazzy/setup.bash` in each. In the first, inspect the definition and listen for one message on an isolated practice topic.
+
+```bash
+ros2 interface show geometry_msgs/msg/Twist
+ros2 topic echo /practice_twist geometry_msgs/msg/Twist --once
+```
+
+In the second terminal, publish a sample. Keep the example topic name so this stays separate from a robot’s motion commands.
+
+```bash
+ros2 topic pub --once /practice_twist geometry_msgs/msg/Twist \
+  "{linear: {x: 0.10}, angular: {z: 0.30}}"
+```
+
+Giving `echo` the message type lets it start before a publisher exists. Look for `x: 0.1` under `linear` and `z: 0.3` under `angular`. Which fields did ROS fill with zeros?
 
 ## `geometry_msgs/msg/Twist`
 
@@ -45,13 +64,15 @@ Twist
 ```
 
 ```python
+from geometry_msgs.msg import Twist
+
 message = Twist()
 message.linear.x = 0.10
 message.angular.z = 0.30
 publisher.publish(message)
 ```
 
-The other fields stay zero because this is a ground robot that does not strafe, fly, roll, or pitch.
+For this robot `linear.x` is forward speed in m/s and `angular.z` is yaw rate in rad/s. The other fields stay zero because this is a ground robot that does not strafe, fly, roll, or pitch.
 
 ## `std_msgs/msg/Header`
 
@@ -74,9 +95,11 @@ Let ROS fill `sec` and `nanosec` from the clock. Do not fill those two fields by
 
 ## `geometry_msgs/msg/Quaternion`
 
-ROS uses 3D orientations even for a flat ground robot. For yaw-only motion:
+ROS uses 3D orientations even for a flat ground robot. For yaw-only motion, measure `yaw` in radians and use Python’s `math` module.
 
 ```python
+import math
+
 half_yaw = yaw / 2.0
 qx = 0.0
 qy = 0.0
@@ -144,11 +167,12 @@ Odometry
 
 `message.pose.pose` is not a typo. The outer `pose` contains a pose and covariance. The inner `pose` is the actual position and orientation. `message.twist.twist` follows the same pattern.
 
+The two frame names in [Odometry](https://github.com/ros2/common_interfaces/blob/jazzy/nav_msgs/msg/Odometry.msg) tell you how to interpret the numbers.
 
-- `message.header.frame_id = 'odom'`
-- `message.child_frame_id = 'base_link'`
-- pose is expressed in `odom`
-- velocity is associated with `base_link`
+- `header.frame_id` names the frame for the pose, here `odom`.
+- `child_frame_id` names the frame for the velocity, here `base_link`.
+
+Imagine the robot turns 90 degrees to the left from the positive X direction in `odom` and then drives straight. Its `pose.pose.position.y` increases, but forward speed is still `twist.twist.linear.x` because the robot’s own X axis turns with it.
 
 ```python
 odom = Odometry()
@@ -221,3 +245,8 @@ node_name:
 ```
 
 The outer `node_name` must match the node name in the launch file. YAML indentation matters: use spaces, not tabs.
+
+
+## Check a real message
+
+With the [odometry node](/guides/waypoint-build-movement-nodes/) running, try `ros2 topic type /odom`, then `ros2 interface show nav_msgs/msg/Odometry` and `ros2 topic echo /odom --once`. Trace the two frame names and the nested `twist` fields through the output. If no message arrives, run `ros2 topic info /odom` and look for an active publisher. You can do this check with the robot stationary.

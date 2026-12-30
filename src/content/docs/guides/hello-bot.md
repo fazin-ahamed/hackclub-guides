@@ -11,47 +11,41 @@ languages: ["JavaScript"]
 difficulty: beginner
 time: "30 minutes"
 imported: true
+changed: improved
 ---
-If you've ever used Discord it's very likely you've come across a bot. This workshop will help guide you on how to create you're own.
+If you've ever used Discord it's very likely you've come across a bot. This workshop will help guide you on how to create your own.
 
 # Setting Up
 
-[Set up a Node.js project](/guides/place-to-code/#nodejs), in your browser or on your own computer. Then add `discord.js`, the package that talks to Discord, by running this in the terminal:
+[Set up a Node.js project on your computer](/docs/place-to-code/#nodejs) with the current LTS release. Then add `discord.js`, the package that talks to Discord, by running this in the terminal:
 
 ```sh
-npm install discord.js
+npm install discord.js@14
 ```
 
 # Create a new Discord Application
 
 Go to the [Discord Developers Page](https://discord.com/developers/applications/) and sign in. Click "New Application". Give your bot a name, and press "Create". 
 
-![Create a new Discord Application](https://cdn.hackclub.com/01a29d47-e5d3-7fe8-930f-3e86a00c1961/0create_application.png)
+In the **Bot** tab, click **Reset Token** and copy the new token. Treat it like a password. If you share it by mistake, reset it again and replace the old one in your project.
 
-Go to the bot tab, and click "Add Bot". Click the "Copy" button to copy the bot's token. Put it in a file called `.env` in your project, so it's never part of your code:
+Add `.env` to `.gitignore` before your first commit. Put the token in a file named `.env` next to `index.js`:
 
 ```sh title=".env"
 DISCORD_TOKEN=paste-your-token-here
 ```
 
-One switch to turn on before you leave the "Bot" tab: scroll down to "Privileged Gateway Intents" and turn on **Message Content Intent**. Without it, Discord won't let the bot read what people type.
+Under **Privileged Gateway Intents**, turn on **Message Content Intent** and save. That lets your bot read commands in regular server messages.
 
-![Create bot](https://cdn.hackclub.com/01a29d47-ed83-7fa6-b44c-bfd4b016ad53/1create_application2.png)
-![Copy bot token](https://cdn.hackclub.com/01a29d47-f771-717d-8945-79dc88dfedb8/2create_application3.png)
+Open **Installation** in the [Discord Developer Portal](https://discord.com/developers/applications) for your app. Enable **Guild Install** and choose **Discord Provided Link** under **Install Link**. Under **Default Install Settings → Guild Install**, select the `bot` scope and give it **View Channels** and **Send Messages**. Save your changes.
 
-Next, you will need to add permissions to your bot and invite it to a Discord server so it can do certain actions. In the "Scopes" section, select "bot". A URL will appear at the bottom which you should copy and paste into a new tab. This will allow you to invite the bot to your Discord server.
+Copy the install link and open it in a new tab. Discord has already filled in your app's client ID. Choose **Add to server**, select a test server you manage, and authorize the bot. You should see it in the member list.
 
-![Add bot scope](https://cdn.hackclub.com/01a29d48-01a3-7670-b890-c23e0ec05023/3create_application4.png)
-
-Next, scroll down to the "Bot Permissions" section. You may add the following permissions:
-
-![add bot permissions](https://cdn.hackclub.com/01a29d48-0a0e-791d-b7a6-245d3be1fdbf/4create_application5.png)
-
-Now that we have created the bot user and invited it to a server for testing, we'll write some JavaScript code so the bot can do things.
+Now let's write some JavaScript so the bot can do things.
 
 # Discord.js Basics
 
-The documentation for `discord.js` can be found [here](http://discord.js.org/). First, we need to require `discord.js` so that we can use it in `index.js`. We can do that using this code:
+The documentation for `discord.js` can be found [here](https://discord.js.org/). First, we need to require `discord.js` so that we can use it in `index.js`. We can do that using this code:
 
 ```js
 const { Client, Events, GatewayIntentBits } = require('discord.js')
@@ -83,7 +77,7 @@ bot.on(Events.MessageCreate, (message) => {
 })
 ```
 
-There's quite a bit going on in that bit of code. So let's break it down. `bot.on()` is the function that we use to set what function will be called when the specified event is fired. `Events.MessageCreate` tells `discord.js` which event that function is for. In this case, a new message. The `(message) => {}` bit is the lambda method for creating a function, you can read more about those [here](https://www.vinta.com.br/blog/2015/javascript-lambda-and-arrow-functions/). The final part of that block of code is `console.log(message.content)`; this logs the message that was sent to the console. At this point, your `index.js` file should look like the following:
+`bot.on()` tells Discord.js what to do when an event happens. Here, `Events.MessageCreate` is the event, and `(message) => { ... }` is an arrow function that receives the new message and prints its text to the console. Put the listener above `bot.login(...)` so it’s ready when you connect. Your `index.js` should look like this:
 
 ```js
 const { Client, Events, GatewayIntentBits } = require('discord.js')
@@ -94,15 +88,15 @@ const bot = new Client({
     GatewayIntentBits.MessageContent
   ]
 })
-bot.on(Events.MessageCreate, (message) => { 
+bot.on(Events.MessageCreate, (message) => {
   console.log(message.content)
-  })
+})
 bot.login(process.env.DISCORD_TOKEN)
 ```
 
 # The Hello World Command
 
-Most Discord bots have a thing called a prefix. The prefix allows the bot to tell the difference between a regular message and a command it is meant to interpret. It is not recommended to use a prefix that is already largely popular, some examples are `!`, `?`, `/`, and `=`. Instead, combine some of those options or use something unique like `-`. For this workshop, we will use `h!` as our prefix. We want to declare a constant for our prefix, so we only have to change it in one place if we decide to update it later. We can do that using the following line:
+Our prefix, `h!`, tells the bot which messages are commands. Define it once above `bot.on(...)` so you can change it easily later.
 
 ```js
 const prefix = 'h!'
@@ -171,4 +165,4 @@ bot.login(process.env.DISCORD_TOKEN)
 
 # Keeping It Online
 
-The bot is online for as long as your program runs, and stops when you close it. To keep it online, run it on a server that never sleeps, such as [Nest](/guides/nest/), Hack Club's free one.
+The bot is online for as long as your program runs, and stops when you close it. To keep it online, run it on a server that never sleeps, using a [systemd service](/guides/nest-systemd/).

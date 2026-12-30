@@ -1,6 +1,6 @@
 ---
-title: "Move an EasyEDA project to KiCad"
-description: "A lot of us probably went through the pain of using EasyEDA when starting pcb designing."
+title: "Import EasyEDA parts into KiCad"
+description: "Use an LCSC part number to import a symbol, footprint and 3D model into your KiCad project."
 type: guide
 authors:
   - { name: "spectralo", github: "espcaa" }
@@ -15,74 +15,61 @@ languages: [Bash]
 difficulty: beginner
 time: "30 minutes"
 imported: true
+changed: rewritten
 ---
 
 
-:::note[First written for Highway]
-Highway was a Hack Club program that has ended, so its points, tiers and prizes no longer apply. The guide itself still works.
-:::
+EasyEDA has an immense library of components. What if the part you need is missing from KiCad? In this guide I'll show you how to get the best of both worlds with [easyeda2kicad](https://pypi.org/project/easyeda2kicad/). It imports individual parts. You'll still draw your circuit in KiCad.
 
-A lot of us probably went through the pain of using EasyEDA when starting pcb designing. It's a free and espcially easy to use tool, but it gets really annoying with performance and ux very quickly... But even though it has a lot of issues, a switch to KiCad seemed impossible due to EasyEDA's immense library of components and the fact that KiCad's library is not as extensive. But in _this guide_, I'll try to show you how to get the best of both worlds and use EasyEDA's libraries in KiCad!!!
+## 1. Install the converter
 
-## Step 1: Instaling the EasyEDA2Kicad script
+Create or open a KiCad project and save it. Open a terminal in the folder containing your `.kicad_pro` file. We'll install the tool in a Python virtual environment so we don't have to change your PATH.
 
-(You need python3 for this to work :pf:)
+On macOS or Linux, run these commands with Python 3.9 or newer installed.
 
-1. Just install it with pip!
-    ```bash
-    pip install easyeda2kicad
-    ```
-
-_Note: You might use `pip3` instead of `pip` if you have both python2 and python3 installed._
-
-2. If you didn't do this already, you need to add python's `bin` directory to your PATH.The path is usually something like this:
-    - On MacOS :
-    Add this to your `~/.bashrc` or `~/.zshrc`:
-    ```bash
-    export PATH="$PATH:$HOME/Library/Python/<version|3.9 for me>/bin/easyeda2kicad
-    ```
-    - On Linux:
-    Add this to your `~/.bashrc` or `~/.zshrc`:
-    ```bash
-    export PATH="$PATH:$HOME/.local/bin/easyeda2kicad"
-    ```
-    - On Windows:
-    Add this to your `PATH` environment variable:
-    ```
-    C:\Users\<username>\AppData\Roaming\Python\Python<version|3.9 for me>\Scripts
-    ```
-
-3. Restart your terminal to apply the changes!!
-
-## Step 2: Adding the generated librairies to KiCad
-
-1. In Kicad, go to `Preferences` > `Configure Paths...` and set the `EASYEDA2KICAD` variable to the path to:
-    - On MacOS: `/Users/<username>/Documents/Kicad/easyeda2kicad`
-    - On Linux: `/home/<username>/Documents/Kicad/easyeda2kicad`
-    - On Windows: `C:\Users\<username>\Documents\Kicad\easyeda2kicad`
-
-2. Now, go to your schematic editor, and click on `Preferences` > `Manage Symbol Libraries...`. Then, click on the `+`icon to add a new library. Its name should be `easyeda2kicad`, and the path should be set to: `${EASYEDA2KICAD}/easyeda2kicad.kicad_sym`
-
-3. Now, go to your PCB editor, and click on `Preferences` > `Manage Footprint Libraries...`. Then, click on the `+` icon to add a new library. Its name should be `easyeda2kicad`, and the path should be set to: `${EASYEDA2KICAD}/easyeda2kicad.pretty`
-
-## Step 3: Bleh
-
-Now that you have everything set up, you can use the script to get all of the footprints/symbols/3d models of your favorite components from EasyEDA!
-Just some quick warnings:
-- Some components might have a cluttered/broken footprint;
-- Some components might not have a 3d model;
-- Some components might already exist in KiCad's library!
-So before you use this script, try to search for the component in KiCad's library first or even design your own symbol/footprint! (a guide soon fs)
-
-## Step 4: Using the script!!!
-
-So now that you have everything set up, you can grab the id of your favourite component and run the
-script like this:
 ```bash
-easyeda2kicad --full --lcsc_id=<ur id here>
+python3 -m venv .venv
+source .venv/bin/activate
 ```
-_Note this will download the symbol, footprint and 3d model of the component with the specified id! if you don't need everything just specify --symbol, --footprint or --3dmodel instead of --full!_
 
-But uh you're maybe going to ask: "How do I get the id of the super shiny component I just found?". Well it's simple! Once you found the component on LCSC, just copy the field shown on the image below:
+On Windows, open **Command Prompt** in that folder and run these instead.
 
-<img src="https://cdn.hackclub.com/01a2b488-383c-72c3-a6cf-1e71c3128b13/3nolx5.png" width="600" alt="lcsc id">
+```bat
+py -m venv .venv
+.venv\Scripts\activate.bat
+```
+
+Then, on any of those systems, run the installer and check that it shows the tool's options.
+
+```bash
+python -m pip install --upgrade easyeda2kicad
+python -m easyeda2kicad --help
+```
+
+## 2. Grab a component
+
+First, check whether KiCad already has the part. If it doesn't, find your component on LCSC and copy the part number that starts with `C`.
+
+<img src="https://cdn.hackclub.com/01a2b488-383c-72c3-a6cf-1e71c3128b13/3nolx5.png" width="600" alt="LCSC part number on a component page">
+
+Try the example below or replace `C2040` with your own ID. Stay in your project folder and give the tool an absolute output path. On macOS and Linux use this command.
+
+```bash
+python -m easyeda2kicad --full --lcsc_id=C2040 --output "$PWD/easyeda2kicad" --project-relative
+```
+
+In Windows Command Prompt, use the equivalent command below.
+
+```bat
+python -m easyeda2kicad --full --lcsc_id=C2040 --output "%CD%\easyeda2kicad" --project-relative
+```
+
+`--full` asks for the symbol, footprint and 3D model. Some parts have no model. Look for `easyeda2kicad.kicad_sym` and the `easyeda2kicad.pretty` directory beside your project file before moving on.
+
+## 3. Add the new libraries to KiCad
+
+1. In the Schematic Editor, open **Preferences → Manage Symbol Libraries**. Under **Project Specific Libraries**, use the folder button to add the existing `easyeda2kicad.kicad_sym` file.
+2. In the PCB Editor, open **Preferences → Manage Footprint Libraries**. Under **Project Specific Libraries**, add the entire `easyeda2kicad.pretty` folder. Keep the nickname `easyeda2kicad` in both tables.
+3. In the Schematic Editor press **A**, expand `easyeda2kicad` and place your symbol. Check its **Footprint** field and inspect the matching footprint in the viewer. Compare the pin numbers, pad spacing and orientation against the part's datasheet. Imported parts can have mistakes!
+
+For another part, run the same command with a different ID and the same output name. If you opened a new terminal, activate the environment again first. The two libraries are already registered for this project.

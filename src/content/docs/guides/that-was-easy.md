@@ -18,7 +18,7 @@ imported: true
 
 This workshop should take around 1 hour.
 
-[Live demo](/demos/that-was-easy/) · [Final code](https://github.com/fazin-ahamed/hackclub-guides/tree/main/examples/that-was-easy/final)
+[Live demo](/demos/that-was-easy/) · [Original code](https://github.com/fazin-ahamed/hackclub-guides/tree/main/examples/that-was-easy/final)
 
 ---
 
@@ -36,7 +36,7 @@ If this feels like an exorbitant amount of new tools -- you're absolutely right.
 
 ### Getting ready
 
-First let's open an online code editor, such as [vscode.dev](https://vscode.dev), and start a new HTML project. It needs three empty files next to each other: `index.html`, `script.js` and `style.css`.
+First, [set up a web page](/docs/place-to-code/#a-web-page) with three files next to each other, `index.html`, `script.js` and `style.css`.
 
 From there, clear the contents of `index.html` and paste in the following
 
@@ -50,7 +50,7 @@ From there, clear the contents of `index.html` and paste in the following
 </html>
 ```
 
-Similar to our HTML file in the [Personal Website workshop](https://hackclub.com/workshops/personal_website), we have a bare template upon which we will build interactions for the user. As you can see, we've named this page "That Was Easy" using the title (`<title>`) tag.
+Similar to our HTML file in the [Personal Website workshop](/guides/personal-website/), we have a bare template upon which we will build interactions for the user. As you can see, we've named this page "That Was Easy" using the title (`<title>`) tag.
 
 Save, and look at your page: it should still be blank.
 
@@ -70,13 +70,13 @@ There! Now our HTML file knows that it should grab the `script.js` file.
 
 For this workshop, we'll be using the handy library called jQuery inside our `script.js`. jQuery is a collection of functions and JavaScript code written to make writing JavaScript for the browser much easier. It provides a cleaner and simpler way to make things happen, almost like shortcuts.
 
-We'll let the browser know that we'll be using jQuery by once again using a `<script>` tag. jQuery can be found at [this URL](https://code.jquery.com/jquery-3.3.1.min.js), so that's what we will put as the value for `src`.
+We'll let the browser know that we'll be using jQuery by once again using a `<script>` tag. jQuery can be found at [this URL](https://code.jquery.com/jquery-4.0.0.min.js), so that's what we will put as the value for `src`.
 
 Since we will be using jQuery in `script.js`, `script.js` will be reliant on jQuery. Thus, we will put the script tag containing jQuery **above** the one containing `script.js` in the **body** of `index.html` in order to load jQuery before loading `script.js` like so:
 
 ```html
 <body>
-  <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
   <script src="script.js"></script>
 </body>
 ```
@@ -90,7 +90,7 @@ Now we have successfully hooked up the JavaScript to the HTML. Our `index.html` 
     <title>That Was Easy</title>
   </head>
   <body>
-    <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
@@ -117,7 +117,7 @@ Lastly, we'll add our `style.css` to the HTML file. Add it to the **head** of `i
     <link href="style.css" rel="stylesheet" />
   </head>
   <body>
-    <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
@@ -135,7 +135,7 @@ We use the button tag by typing the text we want on the button between the start
 <body>
   <button>Easy</button>
 
-  <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
   <script src="script.js"></script>
 </body>
 ```
@@ -156,7 +156,7 @@ Now `index.html` looks like this:
   <body>
     <button>Easy</button>
 
-    <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
@@ -184,7 +184,7 @@ Our HTML now looks like this:
   <body>
     <button id="easy">Easy</button>
 
-    <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
@@ -238,7 +238,7 @@ Now if you save and reload your page, you may get to hear your "That was easy!" 
 
 ### Creating Functions
 
-Right now the Audio play function gets triggered whenever a user loads the page. But we don't want this. We want the sound to play at our command.
+Right now, the browser tries to play the sound when the page loads, and it might block that autoplay. But we don't want this. We want the sound to play at our command.
 
 To have a little more control over this, let's create a function that will play the sound only when we call the function. A function in JavaScript stores a set of instructions in a variable. We can call the function to execute these instructions whenever we want.
 
@@ -370,49 +370,27 @@ Maybe you'd like to use this button mouse-free. Maybe you prefer using the keybo
 
 ### Detecting Keyboard Inputs on the Page
 
-First, we must set up our JavaScript so that the page can detect that we have pressed a key. Thanks to jQuery, we can add this feature easily, with the following line of code, which we will type at the bottom of our `script.js`:
+We used `.on()` earlier to react to clicks. Let's use it again to listen for a key going down anywhere on the page. Add this at the bottom of `script.js`.
 
 ```js
-$(document).keypress()
-```
+$(document).on('keydown', delegateKeypress)
 
-jQuery has a method called `.keypress()`, which takes a function as an argument. It then executes this function when a key is pressed. Much like `.on()`, `.keypress()` listens for an event; specifically, it listens for the key pressed event. Here, we are specifying that we want to listen for a key press on the entire document, hence `$(document)`. `$(document)` is how jQuery refers to the whole page.
-
-Now that we have set up the page to react when a key is pressed, we just need to tell it how to react. And we will do this by writing a function that gives instructions on what to do in the event that a key is pressed.
-
-We will declare this function and name it `delegateKeypress` and pass it as an argument to the method `.keypress()` like so:
-
-```diff
-- $(document).keypress();
-+ $(document).keypress(delegateKeypress);
-+
-+ function delegateKeypress(event) {
-+
-+ }
-```
-
-`delegateKeypress()` takes an event as an argument, since that is where the information about the event is contained. Information that we need, such as which key was pressed.
-
-### Attaching Keyboard Inputs to Sound
-
-Speaking of that, we need to assign keys to our sounds, so let's find the key code for the key you want to use. You can find key codes by putting the line `console.log(event.charCode);` in your `delegateKeypress` function, opening up external live preview, and looking at the console in the Inspector while you press a key.
-
-Now that we've gotten the key code, we'll use a conditional in the event of a key press event to check if the key that was pressed was the key that we designated to make the sound.
-
-We'll add this in our `delegateKeypress()` function:
-
-```js
-if (event.charCode == 32) {
+function delegateKeypress(event) {
+  console.log(event.key)
 }
 ```
 
-Here we are saying, if the event's `charCode` is equal to 32 (that's the character code for the space character), then do something (we haven't yet specified what). `event.charCode` is an attribute of the event, and it contains the value of the character code of the key that was pressed.
+Click inside the page, press a few keys and look in your browser's console.
 
-So, if the character code is indeed 32, I would like the browser to tell me "That was easy!". No problem, we are already well-versed in playing sounds:
+### Attaching Keyboard Inputs to Sound
+
+For the space bar, `event.key` is a single space. Replace the log with a check for that value. `preventDefault()` stops the page scrolling or the focused button getting an extra click. `event.originalEvent.repeat` tells us when the key is being held down.
 
 ```js
 function delegateKeypress(event) {
-  if (event.charCode == 32) {
+  if (event.key === ' ') {
+    event.preventDefault()
+    if (event.originalEvent.repeat) return
     var thatWasEasy = new Audio('that_was_easy.mp3')
     thatWasEasy.play()
   }
@@ -431,7 +409,9 @@ That said, we can now replace our repetitive code like so:
 
 ```diff
 function delegateKeypress(event) {
-  if (event.charCode == 32) {
+  if (event.key === ' ') {
+    event.preventDefault()
+    if (event.originalEvent.repeat) return
 -   var thatWasEasy = new Audio("that_was_easy.mp3");
 -   thatWasEasy.play();
 +   $("#easy").trigger("click");
@@ -453,10 +433,12 @@ function sayThatWasEasy() {
 
 $('#easy').on('click', sayThatWasEasy)
 
-$(document).keypress(delegateKeypress)
+$(document).on('keydown', delegateKeypress)
 
 function delegateKeypress(event) {
-  if (event.charCode == 32) {
+  if (event.key === ' ') {
+    event.preventDefault()
+    if (event.originalEvent.repeat) return
     $('#easy').trigger('click')
   }
 }
@@ -464,11 +446,7 @@ function delegateKeypress(event) {
 
 And that's it! Save your new `script.js`, reload the page and try out the key binding!
 
-## Part VI: Publishing and Sharing
-
-Post on [`#ship`](https://hackclub.slack.com/messages/ship) with the URL, so everyone can see and play with your amazing creation!
-
-## Part VII: Hacking
+## Part VI: Hacking
 
 Now that you know how to add sounds to buttons, you can do many things, including but not limited to:
 

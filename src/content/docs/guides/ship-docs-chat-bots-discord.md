@@ -12,6 +12,7 @@ difficulty: beginner
 time: "1-2 hours"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 Discord bots are automated programs that run inside Discord servers, responding to commands, moderating chats, playing music, or doing just about anything you can imagine. 
@@ -24,9 +25,7 @@ Before writing any code, you need to register a bot on Discord's Developer Porta
 
 Go to the [Discord Developer Portal](https://discord.com/developers/applications) and click **"New Application"**. Give it a name and accept the terms of service.
 
-### Create a bot user
-
-In your application's settings, go to the **"Bot"** tab on the left sidebar and click **"Add Bot"**. This creates the actual bot user that will appear in servers.
+On **General Information**, copy the **Application ID**. The JavaScript example calls it `CLIENT_ID`. You’ll use it to tell Discord which app owns your commands.
 
 ### Copy your bot token
 
@@ -36,36 +35,35 @@ On the Bot page, click **"Reset Token"** to generate a new token, then copy it. 
 Your bot token is like a password. Anyone with your token can control your bot. Never commit it to GitHub, paste it in chat, or include it in your source code. Use environment variables instead.
 :::
 
-### Enable Privileged Intents (if needed)
+### Invite the bot
 
-Still on the Bot page, scroll down to **"Privileged Gateway Intents"**. If your bot needs to read message content, track member joins, or see presence updates, toggle the relevant intents on:
+Open **Installation** in the [Discord Developer Portal](https://discord.com/developers/applications) for your app. Enable **Guild Install** and choose **Discord Provided Link** under **Install Link**. Under **Default Install Settings → Guild Install**, select the `bot` and `applications.commands` scopes and give it **View Channels** and **Send Messages**. Save your changes.
 
-- **Message Content Intent** - Required if your bot reads message text (prefix commands like `!help`).
-- **Server Members Intent** - Required if your bot tracks member joins/leaves.
-- **Presence Intent** - Required if your bot tracks online/offline status.
+Copy the install link and open it in a new tab. Discord has already filled in your app's client ID. Choose **Add to server**, select a test server you manage, and authorize the bot. You should see it in the member list.
 
-:::note
-If you only use slash commands and don't read message content, you likely don't need any privileged intents.
-:::
-
-### Generate an invite link
-
-Go to the **"OAuth2"** tab, then **"URL Generator"**. Select the `bot` scope (and `applications.commands` if you use slash commands). Then select the permissions your bot needs in the **"Bot Permissions"** section below. Copy the generated URL at the bottom - this is your invite link.
+Both examples respond to slash commands, so you can leave the privileged intents switched off.
 
 ---
 
 ## Building Your Bot
 
-Here are step-by-step guides for the two most popular Discord bot libraries:
+Pick **one** version below. For JavaScript, install the current LTS release of [Node.js](https://nodejs.org/). For Python, install [Python 3](/docs/place-to-code/#python). The terminal commands use Bash.
 
-### discord.js (JavaScript / TypeScript)
+After creating the `my-discord-bot` directory, add `.env` to its `.gitignore` file. Create a private `.env` file in that directory and replace the placeholders:
+
+```text title=".env"
+DISCORD_TOKEN=your_token
+CLIENT_ID=your_application_id
+```
+
+### discord.js (JavaScript)
 
 **Initialize your project**
 
 ```bash
 mkdir my-discord-bot && cd my-discord-bot
 npm init -y
-npm install discord.js
+npm install discord.js@14
 ```
 
 **Create your bot file**
@@ -73,17 +71,17 @@ npm install discord.js
 Create an `index.js` file with a basic bot that responds to a slash command:
 
 ```javascript title="index.js"
-const { Client, GatewayIntentBits, REST, Routes, SlashCommandBuilder } = require('discord.js');
+const { Client, GatewayIntentBits, Events } = require('discord.js');
 
 const client = new Client({
   intents: [GatewayIntentBits.Guilds]
 });
 
-client.once('ready', () => {
+client.once(Events.ClientReady, () => {
   console.log(`Logged in as ${client.user.tag}!`);
 });
 
-client.on('interactionCreate', async (interaction) => {
+client.on(Events.InteractionCreate, async (interaction) => {
   if (!interaction.isChatInputCommand()) return;
 
   if (interaction.commandName === 'ping') {
@@ -124,13 +122,13 @@ const rest = new REST({ version: '10' }).setToken(process.env.DISCORD_TOKEN);
 Run it once to register your commands:
 
 ```bash
-CLIENT_ID=your_app_id DISCORD_TOKEN=your_token node deploy-commands.js
+node --env-file=.env deploy-commands.js
 ```
 
 **Run the bot**
 
 ```bash
-DISCORD_TOKEN=your_token node index.js
+node --env-file=.env index.js
 ```
 
 ### discord.py (Python)
@@ -140,7 +138,7 @@ DISCORD_TOKEN=your_token node index.js
 ```bash
 mkdir my-discord-bot && cd my-discord-bot
 python3 -m venv .venv
-source .venv/bin/activate   # On Windows: .venv\Scripts\activate
+source .venv/bin/activate
 pip install discord.py
 ```
 
@@ -157,6 +155,8 @@ uv add discord.py
 Create a `bot.py` file with a basic slash command bot:
 
 ```python title="bot.py"
+import os
+import discord
 from discord import app_commands
 
 intents = discord.Intents.default()
@@ -184,13 +184,16 @@ client.run(os.environ["DISCORD_TOKEN"])
 **Run the bot**
 
 ```bash
-DISCORD_TOKEN=your_token python bot.py
+set -a
+source .env
+set +a
+python bot.py
 ```
 
 Or with `uv`:
 
 ```bash
-DISCORD_TOKEN=your_token uv run bot.py
+uv run --env-file .env bot.py
 ```
 
 :::note[Other languages]
@@ -201,32 +204,15 @@ Discord has community libraries for almost every language - Rust ([serenity](htt
 
 ## Hosting Your Bot
 
-Your bot must be online for people to use it, you can either using #nest (a free hosting platform for all the teens on hackclub) or use your VPS
+Test in a channel in your test server. Send `/ping` and look for `Ping pong!`. Stop the local bot with Ctrl+C before moving it to a server.
 
-:::caution[Avoid platforms that sleep]
-Some platforms (like Render's free tier) spin down after inactivity, which means your bot will go offline and won't respond when someone tries it. Make sure your hosting keeps the bot running 24/7.
-:::
-
-:::note[Using environment variables]
-Never hardcode your bot token. Every hosting platform supports environment variables or secrets - use them to store your `DISCORD_TOKEN`. Locally, you can use a `.env` file with a library like `dotenv` (make sure `.env` is in your `.gitignore`!).
-:::
+1. On a Linux server with systemd, copy your project files or clone your repository. Install the same runtime you used locally. From the project directory, run `npm ci` for JavaScript or repeat the virtual environment and package installation steps for Python.
+2. Create a fresh `.env` on the server with `DISCORD_TOKEN`. Keep it private with `chmod 600 .env`.
+3. Follow [Keeping Apps Running with systemd](/guides/nest-systemd/). Use your project’s absolute path for `WorkingDirectory` and uncomment `EnvironmentFile` with the full path to `.env`. For `ExecStart`, use the full path from `which node` followed by `index.js`, or the full path to `.venv/bin/python` followed by `bot.py`.
+4. Enable and start the service. Disconnect from the server and send `/ping` again. If there’s no reply, check the service logs as shown in the systemd guide.
 
 ---
 
 ## Troubleshooting
 
-:::caution[Bot is online but not responding to commands?]
-Make sure you have registered your slash commands using the command registration script. Slash commands won't appear until they are registered with Discord's API. Also check that you selected the `applications.commands` scope in your OAuth2 invite URL.
-:::
-
-:::caution[Bot can't read messages?]
-If you're using prefix commands (like `!help`), you need to enable the **Message Content Intent** in the Developer Portal under Bot settings. Without it, your bot won't receive message content in servers with more than 100 members.
-:::
-
-:::danger[Getting a 'disallowed intents' error?]
-You've requested an intent in your code that isn't enabled in the Developer Portal. Go to the Bot tab and toggle on the intents your code requires.
-:::
-
-:::note[Slash commands not showing up?]
-Global slash commands can take up to an hour to propagate. For instant testing, register commands to a specific guild (server) instead using guild-specific routes. Switch to global registration before you share your bot.
-:::
+If `/ping` is missing, check that you installed the app on the right server. The JavaScript version needs `deploy-commands.js` to run before the bot starts. The Python version registers the commands with `tree.sync()` when it connects. Look in the terminal for errors before trying again.

@@ -8,10 +8,12 @@ source: "https://github.com/hackclub/cmd-k/blob/main/src/routes/guide/windows/+p
 topics: ["Software"]
 category: "Programs to build"
 languages: ["TypeScript", "React"]
+ysws: cmd-k
 difficulty: beginner
 time: "1 hour"
 finish: false
 imported: true
+changed: improved
 ---
 
 Extensions allow you to add extra features to Raycast. Let's build your first Raycast extension to check the weather!
@@ -19,24 +21,36 @@ Extensions allow you to add extra features to Raycast. Let's build your first Ra
 ## Setup
 
 Before you can start building extensions, you need to have the following installed:
-- Raycast 0.27.1.0 or higher
-- [Node.js](https://nodejs.org) 22.14 or higher. ([nvm](https://github.com/nvm-sh/nvm) is a helpful tool to switch between versions)
+- An up-to-date version of Raycast for Windows
+- [Node.js](https://nodejs.org) 22.14 or higher. Use the Windows installer for the current LTS release.
 - [npm](https://npmjs.com) 7 or higher (should come installed with Node.js)
+- A code editor such as [VS Code](https://code.visualstudio.com/), and a free [GitHub](https://github.com) account
+- [Git](https://git-scm.com/downloads/win), to copy your project to your computer
+
+## Sign in
+
+You need to be signed in to use Raycast's developer features. Open Raycast, then open its settings with `Ctrl + ,`. Go to the **Account** tab and sign in (make a free account if you don't have one).
 
 ## Extension setup
 
-Developer support on Windows isn't fully complete, but it already works pretty well!
-
-First off, create a repository with the template:
+First off, create your own repository from my starter template. Open the page, click **Use this template > Create a new repository**, give it a name and click **Create repository**:
 
 [https://github.com/samdev-7/raycast-hello-world](https://github.com/samdev-7/raycast-hello-world)
 
 ![fork from template](https://cdn.hackclub.com/01a2b4aa-e972-77a5-b461-8eb63519abd8/fork.png)
 
-In your favorite editor, edit the package.json file to your liking. I'm making a weather extension, so I'll update mine accordingly. 
+Then copy it to your computer. Open a terminal in the folder where you keep your projects and run this, putting in your GitHub username and the name you chose:
 
-You'll want edit the `name`, `title`, `description`, and `commands`. Here's what I ended with:
-```json
+```bash
+git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+```
+
+In VS Code, choose **File > Open Folder** and pick the folder that appeared. **Terminal > New Terminal** gives you a terminal inside it.
+
+Now edit the `package.json` file to your liking. I'm making a weather extension, so I'll update mine accordingly.
+
+You'll want to edit the `name`, `title`, `description`, `author` (use your Raycast username) and `commands`, and add `platforms` so Raycast knows your extension runs on Windows. Leave everything else in the file as it is. Here's what the top of mine ended up like:
+```jsonc
 {
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "weather",
@@ -44,6 +58,7 @@ You'll want edit the `name`, `title`, `description`, and `commands`. Here's what
   "description": "Get information about the weather",
   "icon": "extension-icon.png",
   "author": "samliu",
+  "platforms": ["Windows"],
   "license": "MIT",
   "commands": [
     {
@@ -53,34 +68,13 @@ You'll want edit the `name`, `title`, `description`, and `commands`. Here's what
       "mode": "view"
     }
   ],
-  "dependencies": {
-    "@raycast/api": "^1.101.1",
-    "@raycast/utils": "^1.17.0"
-  },
-  "devDependencies": {
-    "@raycast/eslint-config": "^2.0.4",
-    "@types/node": "22.13.10",
-    "@types/react": "19.0.10",
-    "eslint": "^9.22.0",
-    "prettier": "^3.5.3",
-    "typescript": "^5.8.2"
-  },
-  "scripts": {
-    "build": "ray build",
-    "dev": "ray develop",
-    "fix-lint": "ray lint --fix",
-    "lint": "ray lint",
-    "prepublishOnly": "echo \\\"\\\\n\\\\nIt seems like you are trying to publish the Raycast extension to npm.\\\\n\\\\nIf you did intend to publish it to npm, remove the \\\\`prepublishOnly\\\\` script and rerun \\\\`npm publish\\\\` again.\\\\nIf you wanted to publish it to the Raycast Store instead, use \\\\`npm run publish\\\\` instead.\\\\n\\\\n\\\" && exit 1",
-    "publish": "npx @raycast/api@latest publish"
-  }
-}
 ```
 
-Since we edited the extension name, we need to update our command file in `src/`, rename it to `weather.tsx`.
+Each command needs a file in `src/` with the same name as the command. We renamed ours to `weather`, so rename `src/hello.tsx` to `src/weather.tsx`. The template also has a `weather.tsx` outside `src/`, an old example that you can delete.
 
-Here's what's currently our file:
+Here's what's currently in our file:
 
-```js
+```tsx
 import { Detail } from "@raycast/api";
 
 export default function Command() {
@@ -100,11 +94,11 @@ And actually run it
 ```bash
 npm run dev
 ```
-Your extension will automatically reload and update as you change your code!
+Your extension will automatically reload and update as you change your code! Leave this running while you work.
 
-You can actually stop this script with `control + c`, and the extension will still be available on Raycast.
+You can actually stop this script with `Ctrl + C`, and the extension will still be available on Raycast.
 
-Let's go back to Raycast, if you search up run your command, it should appear and say "Hello World"!
+Go back to Raycast, search for your weather command and press Enter. You should see “Hello World”!
 
 ![your command in Raycast](https://cdn.hackclub.com/01a2b4aa-f2af-7508-9119-d312cf9a715e/command.png)
 ![your command running](https://cdn.hackclub.com/01a2b4aa-fc03-77ad-8f5b-3bd39de12b7d/hello-world.png)
@@ -112,11 +106,9 @@ The green drive icon means that `npm run dev` is active.
 
 ## Write the code
 
-If you've used React before, you can probably skip this step.
+Here's some basic code to fetch the weather in Berlin. Replace everything in `src/weather.tsx` with it and save.
 
-Here's some basic code to fetch the weather in Berlin.
-
-```js
+```tsx
 import { Detail } from "@raycast/api"; 
 import { useEffect, useState } from "react";
 
@@ -173,13 +165,13 @@ export default function Command() {
 
 We're using TypeScript, so we first define the data we want to show (`WeatherData`) and the part of the reply from [wttr.in](https://wttr.in), a free weather service, that we use (`WttrResponse`).
 
-`useState` allows us to save values that allow other elements to respond to its changes. Notice how we put `{weather.description}` or `if (weather)` but never explicitly write code to update it after we get the weather data? React handles that for us because `weather` is a state.
+`useState` allows us to save values that allow other elements to respond to its changes. Notice how we put `${weather.description}` or `if (!weather)` but never explicitly write code to update it after we get the weather data? React handles that for us because `weather` is a state.
 
 `useEffect` is used to run code as a result of another action. In our case, we want our code to run when our command is loaded. Notice at the end, we put `}, []);`. The empty array tells React to run it on load.
 
 The rest is pretty standard JavaScript, we're just using `fetch` to get data from an API.
 
-Finally, we use Raycast's `<Detail>` component to show stuff to the screen.
+Finally, we use Raycast's `<Detail>` component to show the weather. Open your command again. After “Loading weather...” you should see Berlin's temperature and wind speed. Try changing both `berlin` in the URL and `Berlin` in the heading to your city.
 
 ![the weather extension showing up in Raycast](https://cdn.hackclub.com/01a2b4ab-039e-7add-a5b6-df86b069dc6f/weather.png)
 
@@ -187,25 +179,27 @@ Finally, we use Raycast's `<Detail>` component to show stuff to the screen.
 
 Raycast has a few awesome examples of how to implement things, you should check them out here: [https://developers.raycast.com/examples/hacker-news](https://developers.raycast.com/examples/hacker-news)
 
-Do note that Windows support is not fully complete. Some of the stuff with the system might not work, but most UI elements should still function.
+Some examples are written for macOS. The UI elements work on both, but code that relies on Mac-only features, such as AppleScript, won't run on Windows.
 
-There are so many other possibilities. Raycast provides a ton of UI elements, and because it's React, you can write your own!
+Try adding another field from the response, or explore Raycast’s other built-in UI components.
 
 ## (Optional) Publish your extension to the store!
 
 First, if you want your extension to support macOS, grab a macOS friend/laptop and test it on there.
 
-Then, add this to your `package.json`
-```json
+If it works there too, change `platforms` in your `package.json` to
+```jsonc
 "platforms": [
   "macOS",
   "Windows"
-]
+],
 ```
 
-If your extension only works on Windows, you won't be able to publish it to the store, but other people can still install your extension manually with `npm install && npm run dev`.
+If you don't publish it, other people can still install your extension manually by downloading your repository and running `npm install` and `npm run dev`.
 
-Raycast makes it super easy to publish, run the following command and follow the instructions:
+To publish, run `npm run build` to make sure there are no errors. Raycast makes it super easy to publish, run the following command and follow the instructions:
 ```bash
 npm run publish
 ```
+
+It asks you to sign in with GitHub and opens a pull request on the [raycast/extensions](https://github.com/raycast/extensions) repository. Your extension appears in the Store once someone at Raycast has reviewed and merged it.

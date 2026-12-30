@@ -7,24 +7,24 @@ authors:
 source: "https://github.com/hackclub/hackmas-day-10/blob/main/README.md"
 topics: [Games]
 languages: ["Lua"]
+ysws: hackmas
 difficulty: beginner
 time: "1-2 hours"
 finish: false
 imported: true
+changed: improved
 ---
 
 *Some screenshots from the original are no longer available, so they have been left out here.*
 
 Hi chat! I'm Ivie, and today I'm gonna be showing yall how to make a simple game in Love2d using Lua :3
 
-## Final project
-
-Your final project will look something like this :D
+You’ll use Space to jump over cacti and earn points for every second you survive. Hit a cactus and you can try again to beat your high score.
 
 ## Requirements
 
 - [Love2D](https://love2d.org/) installed
-- Assets (download from https://github.com/hackclub/hackmas-day-10/tree/main/assets)
+- The two PNGs in the [assets folder](https://github.com/hackclub/hackmas-day-10/tree/main/assets). Download `dino.png` and `cactus.png` using GitHub’s **Download raw file** button and put them in an `assets` folder next to `main.lua`.
 
 ## Structure
 
@@ -44,7 +44,7 @@ Create `conf.lua`:
 
 ```lua
 function love.conf(t)
-    t.title = "My runner game" -- change this to your game name
+    t.window.title = "My runner game" -- change this to your game name
     t.version = "11.4"
     t.window.width = 800
     t.window.height = 400
@@ -122,7 +122,7 @@ function love.load()
 end
 ```
 
-**What ts is doing:**
+**What this does:**
 
 1. **Image Loading**: `love.graphics.newImage()` loads PNG files into memory. We store them in a table for easy access.
 
@@ -316,7 +316,7 @@ function love.keypressed(key)
 end
 ```
 
-**How ts works:**
+**How this works:**
 1. Space or Up arrow pressed
 2. If game is over then restart
 3. If game is not over and is not already jumping then do a jump 
@@ -336,7 +336,7 @@ function spawnObstacle()
 end
 ```
 
-**How ts works:**
+**How this works:**
 - Creates a new obstacle at the right edge 
 - Add it to the obstacles table for tracking
 
@@ -351,7 +351,7 @@ function checkCollision(a, b)
 end
 ```
 
-Yeah idk its pretty simple we js check if the two things are in each other and if so then they be colliding
+Each sprite has a rectangular hitbox. The first two comparisons check that the boxes overlap horizontally, and the last two check vertically. All four must be true for a collision, so you can jump over a cactus even when it’s directly below you.
 
 ## Step 9: Restarting the Game (restartGame)
 
@@ -368,12 +368,19 @@ function restartGame()
 end
 ```
 
-Resets all variables and starts the game again
+This clears the obstacles and score while keeping the high score for your next attempt.
 
-## Step 10: Personalize it!!!
+## Step 10: Run your game
 
-Personalize the game! Add your own logic, make your own images, turn the game upside-down, do whatever!
-**Exact copies of the tutorial will not be accepted.**
+Save both Lua files. [LÖVE runs the whole game folder](https://love2d.org/wiki/Getting_Started), so make sure `main.lua` is directly inside `game`.
+
+- On Windows, drag the `game` folder onto `love.exe` or its shortcut.
+- On macOS, drag the folder onto the LÖVE app.
+- On Linux, open a terminal in `game` and run `love .`.
+
+Press Space or ↑ to jump. Try running into a cactus. The score should freeze and the game-over message should appear. Press Space to restart and check that the high score stays. Escape closes the window.
+
+Now personalize it! Draw your own player or change `jumpForce` and see how it affects the jump.
 
 ## Complete Code:
 
@@ -383,7 +390,7 @@ Once you finish the tutorial, your project should look something like this
 
 ```lua
 function love.conf(t)
-    t.title = "Dino Runner"
+    t.window.title = "Dino Runner"
     t.version = "11.4"
     t.window.width = 800
     t.window.height = 400

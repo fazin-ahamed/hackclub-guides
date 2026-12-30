@@ -14,9 +14,10 @@ difficulty: intermediate
 time: "1 hour"
 finish: false
 imported: true
+changed: improved
 ---
 
-Your package is not complete merely because the files exist. It is ready when it builds, ROS can discover its executables and assets from `install/`, the safety behavior is documented, and the remaining hardware choices are visible.
+Start with the [ROS 2 workspace](/guides/ros2-workspace-setup/) and your Python package. The examples use ROS 2 Jazzy on Ubuntu and the package name `cool_rover`. Your package is ready when it builds, ROS can discover its executables and assets from `install/`, the safety behavior is documented, and the remaining hardware choices are visible.
 
 ## Make the Repository Readable
 
@@ -54,7 +55,7 @@ Hardware libraries such as `python3-gpiozero`, `python3-lgpio`, `python3-smbus`,
 
 ROS launch files should find configuration by package name, not by hardcoded paths into your source folder. That only works if `setup.py` installs the asset folders into the package share directory.
 
-For a package named `cool_rover`, a typical `setup.py` includes these data files. Include only the folders your package actually has.
+Merge these imports and `data_files` entries into your existing `setup.py`. Keep the other fields, including `version` and `entry_points`. Include only the folders your package actually has.
 
 ```python title="setup.py excerpt"
 from glob import glob
@@ -98,7 +99,7 @@ Expected result: every required executable appears, and `ros2 launch` finds the 
 
 ## Improve the Driving Experience
 
-Use descriptive parameter names, keep an obvious maximum output limit, and document your dead-reckoning assumptions. If you want press/release GUI driving after standard teleop works, use the optional [event-based keyboard teleop extra](https://waypoint.hackclub.com/extras/event-based-keyboard-teleop/).
+Use descriptive parameter names, keep an obvious maximum output limit, and document your dead-reckoning assumptions. If you want press/release GUI driving after standard teleop works, use the optional [event-based keyboard teleop extra](/guides/waypoint-event-based-keyboard-teleop/).
 
 ## Add a Robot Model in RViz
 
@@ -113,21 +114,55 @@ Before exporting, check:
 - its unit scale is known; many CAD tools export STL in millimeters while ROS uses meters
 - the mesh is small enough to load quickly
 
-A basic robot can have one URDF link named `base_link` with a visual mesh. This example assumes a package named `cool_rover` and a millimeter-scale STL named `chassis.stl`; replace both values with yours.
+### Describe the chassis
 
-```xml title="urdf/robot.urdf fragment"
-<visual>
-  <geometry>
-    <mesh filename="package://cool_rover/meshes/chassis.stl" scale="0.001 0.001 0.001" />
-  </geometry>
-</visual>
+Create `urdf/robot.urdf` in the package folder next to `setup.py`. This complete model has one fixed body with no moving joints. Replace `cool_rover` and `chassis.stl` with your package and file names. The scale below converts millimeters to meters. For a mesh already in meters, use `1 1 1`.
+
+```xml title="urdf/robot.urdf"
+<robot name="cool_rover">
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://cool_rover/meshes/chassis.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+  </link>
+</robot>
 ```
 
-Measure the result in RViz and set the scale that matches your export. Do not add a cube fallback: if the model is missing, fix the path or add your real STL.
+### Publish the model
 
-Put the URDF under `urdf/`, install both `urdf/` and `meshes/` through `setup.py`, and launch `robot_state_publisher` with the URDF supplied as its `robot_description` parameter. The official [URDF and robot_state_publisher tutorial](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/URDF/Using-URDF-with-Robot-State-Publisher.html) shows the ROS plumbing once you are ready for this optional piece.
+Add `<exec_depend>robot_state_publisher</exec_depend>` and `<exec_depend>rviz2</exec_depend>` inside `<package>` in `package.xml` if they’re missing. Ensure `setup.py` includes the `urdf` and `meshes` entries above. Rebuild after adding the files.
 
-During robot bringup, use RViz with `odom` as the fixed frame. Add **RobotModel** to view the STL and **Axes** set to `base_link` when you want to see the robot's own orientation.
+```bash
+source /opt/ros/jazzy/setup.bash
+cd ~/cool_rover_ws
+sudo apt install ros-jazzy-robot-state-publisher ros-jazzy-rviz2
+colcon build --symlink-install --packages-select cool_rover
+source install/setup.bash
+share="$(ros2 pkg prefix --share cool_rover)"
+ls "$share/urdf/robot.urdf" "$share/meshes/chassis.stl"
+ros2 run robot_state_publisher robot_state_publisher --ros-args \
+  -p robot_description:="$(cat "$share/urdf/robot.urdf")"
+```
+
+Leave the publisher running. The [robot state publisher](https://github.com/ros/robot_state_publisher/tree/jazzy) takes the URDF text as its `robot_description` parameter and publishes it on `/robot_description`. You can preview this single link without starting any motors or a joint-state publisher.
+
+### Check it in RViz
+
+In a second terminal, source the same workspace so RViz can resolve `package://cool_rover`.
+
+```bash
+source /opt/ros/jazzy/setup.bash
+source ~/cool_rover_ws/install/setup.bash
+rviz2
+```
+
+1. Under **Global Options**, set **Fixed Frame** to `base_link`. Click **Add → RobotModel**.
+2. Set **Description Source** to **Topic** and **Description Topic** to `/robot_description`. If the model waits for data, use **Transient Local** durability for that topic so RViz gets the last published description.
+3. Add **Axes** for `base_link`. Check that the front of your chassis points along positive X and compare its size with the grid. If the mesh is missing, check the file names printed by `ls` against the URI. After editing the URDF, restart the publisher to load it again.
+
+During robot bringup, switch the fixed frame to `odom` once your odometry node publishes `odom → base_link`. The model should now follow that transform.
 
 ## Write Down the Decisions
 
@@ -145,7 +180,7 @@ Those notes make robot debugging much smoother.
 
 ## README Starter Shape
 
-```markdown title="README.md outline"
+```text title="README.md outline"
 # Cool Rover ROS 2 Package
 
 ## What the robot does

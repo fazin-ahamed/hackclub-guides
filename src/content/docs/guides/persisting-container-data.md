@@ -16,11 +16,6 @@ time: "45 minutes"
 imported: true
 ---
 
-
-:::note[First written for CloudFALL]
-CloudFALL was a Hack Club program that has ended, so its points, tiers and prizes no longer apply. The guide itself still works.
-:::
-
 When a container starts, it uses the files and configuration provided by its image. Each container can create, change and delete files without affecting any other container. But when the container is deleted, those changes are deleted with it.
 
 That's great for keeping things clean, and a problem as soon as your container holds something you care about. Restart a database container and you don't want an empty database. Update your music server and you don't want to lose your playlists. This guide shows how to keep that data safe.
@@ -138,7 +133,7 @@ volumes:
   navidrome-data:
 ```
 
-The `:ro` makes the music library read-only inside the container. Replace `1000:1000` with the IDs from `id -u` and `id -g` for an account that can read the music and write to the data volume. A newly created named volume may need its ownership adjusted before a non-root process can write to it. See the [Navidrome setup guide](/guides/navidrome/) for the full configuration and folder permissions.
+The `:ro` makes the music library read-only inside the container. Replace `1000:1000` with the IDs from `id -u` and `id -g` for an account that can read the music and write to the data volume. A newly created named volume may need its ownership adjusted before a non-root process can write to it.
 
 Named volumes also need listing under the top-level `volumes:` key, as `db-data` is here. Run `docker compose up -d` to start it, and `docker compose down` to stop it. `down` keeps your volumes. Only `docker compose down -v` deletes them, so be careful with `-v`.
 
@@ -149,23 +144,25 @@ Volumes have their own life, separate from containers, and they can grow large. 
 - `docker volume ls`: list all volumes
 - `docker volume inspect <name>`: see where a volume lives and when it was made
 - `docker volume rm <name>`: remove a volume (only works when no container is using it)
-- `docker volume prune`: remove every volume that no container is using. Check the list first, since this deletes data for good.
+- `docker volume prune`: delete unused anonymous volumes. The [`--all` option](https://docs.docker.com/reference/cli/docker/volume/prune/) includes unused named volumes too. Check what you need to keep first.
 
 ## Back up a volume
 
-A volume is only as safe as the disk it's on. To back one up, run a throwaway container that mounts the volume and a folder of yours, and packs the volume into a file:
+Try backing up the `notes` volume from the first exercise. Both containers have exited, so nothing is writing to it. Mount it read-only and save the archive in the current directory:
 
 ```console
-$ docker run --rm -v db-data:/data -v "$(pwd):/backup" alpine tar czf /backup/db-data.tar.gz -C /data .
+$ docker run --rm -v notes:/data:ro -v "$(pwd):/backup" alpine tar czf /backup/notes.tar.gz -C /data .
 ```
 
-To put it back into a volume:
+Restore into a new, empty volume. Pick a different name if `restored-notes` already exists. Read the file back to check the backup:
 
 ```console
-$ docker run --rm -v db-data:/data -v "$(pwd):/backup" alpine tar xzf /backup/db-data.tar.gz -C /data
+$ docker run --rm -v restored-notes:/data -v "$(pwd):/backup:ro" alpine tar xzf /backup/notes.tar.gz -C /data
+$ docker run --rm -v restored-notes:/data:ro alpine cat /data/notes.txt
+hello
 ```
 
-Stop the app that uses the volume before you back it up, so you don't copy a database halfway through a write.
+For a Compose project, check `docker volume ls` for the actual volume name. Compose normally adds the project name, so `db-data` might be called `myproject_db-data`. Using the wrong name can create an empty volume. Stop writers before copying files and follow the database’s own backup procedure for live data.
 
 ## When things go wrong
 
@@ -175,7 +172,5 @@ Stop the app that uses the volume before you back it up, so you don't copy a dat
 
 ## Next steps
 
-- Put this to use with a real app: [Navidrome](/guides/navidrome/), [Jellyfin](/guides/jellyfin/) and [Immich](/guides/immich/) all keep their data in volumes.
-- For an overview of self-hosted services and their trade-offs, see [Self-hosting](/guides/self-hosting/).
-- Learn why moving big files between folders can be slow, and how to fix it, in [Hardlinks and Instant Moves](/guides/hardlinks-and-instant-moves-atomic-moves/).
+- Put this to use with a real app: [Immich](/guides/immich/) and [Navidrome](/guides/navidrome/) keep their data this way.
 - Read Docker's own guide to [persisting container data](https://docs.docker.com/get-started/docker-concepts/running-containers/persisting-container-data/).

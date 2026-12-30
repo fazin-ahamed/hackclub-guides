@@ -1,6 +1,6 @@
 ---
 title: "Arduino Uno Rev3 Reference"
-description: "Reference specs for the Arduino Uno Rev3, with links to the separate Uno R4 boards."
+description: "Read the Arduino Uno R3 pinout and test an input with a jumper wire and the built-in LED."
 type: guide
 authors:
   - { name: "Athulbless", github: "Athulbless" }
@@ -10,54 +10,47 @@ topics: [Hardware]
 category: "Arduino and microcontrollers"
 tags: ["Arduino Uno Rev3", "Reference", "arduino uno"]
 difficulty: beginner
-time: "45 minutes"
+time: "20 minutes"
 imported: true
 finish: false
 last_checked: 2026-12-19
+changed: rewritten
 ---
 
 - Reference: [Arduino Uno Rev3](https://docs.arduino.cc/hardware/uno-rev3/)
 
-This page covers the **Arduino Uno Rev3**, based on the ATmega328P. It does not describe the **Uno R4 Minima** or **Uno R4 WiFi**; those are separate boards with different microcontrollers. See the official pages for the [Uno R4 Minima](https://docs.arduino.cc/hardware/uno-r4-minima/) and [Uno R4 WiFi](https://docs.arduino.cc/hardware/uno-r4-wifi/).
+This page covers the **Arduino Uno Rev3** with an ATmega328P. Check the name printed on your board. The [Uno R4 Minima](https://docs.arduino.cc/hardware/uno-r4-minima/) and [Uno R4 WiFi](https://docs.arduino.cc/hardware/uno-r4-wifi/) have their own pinouts.
 
 ![arduino uno](https://cdn.hackclub.com/01a28ff2-61ba-7264-b035-1d83bac1c0ba/0arduino-uno.jpg)
 
-**Arduino Uno** is a microcontroller board based on the ATmega328P. It has 14 digital input/output pins (of which 6 can be used as PWM outputs), 6 analog inputs, a 16 MHz quartz crystal, a USB connection, a power jack, an ICSP header and a reset button. It contains everything needed to support the microcontroller; simply connect it to a computer with a USB cable or power it with a AC-to-DC adapter or battery to get started. You can tinker with your UNO without worrying too much about doing something wrong, worst case scenario you can replace the chip for a few dollars and start over again. "Uno" means one in Italian and was chosen to mark the release of Arduino Software (IDE) 1.0. The Uno board and version 1.0 of Arduino Software (IDE) were the reference versions of Arduino, now evolved to newer releases. The Uno board is the first in a series of USB Arduino boards, and the reference model for the Arduino platform; for an extensive list of current, past or outdated boards see the Arduino index of boards.
+## Read the board
 
-## Warnings
+Open [Arduino’s Uno R3 pinout](https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf) beside your board. Turn the board so its USB socket is on the left, like the top view on page one. Follow the labels printed next to the headers. The numbers on the microcontroller chip use a different numbering system.
 
-The Arduino Uno has a resettable fuse that protects your computer's USB ports from shorts and overcurrent. Although most computers provide their own internal protection, the fuse provides an extra layer of protection. If more than 500 mA is applied to the USB port, the fuse will automatically break the connection until the short or overload is removed.
+- **D0 to D13** are digital pins. In a sketch, use `2` for D2. Leave D0 and D1 free while using USB serial.
+- **D3, D5, D6, D9, D10 and D11** carry a `~` mark. They support pulse-width modulation, useful for dimming an LED.
+- **A0 to A5** are analogue inputs. A4 and A5 also carry the I²C data and clock signals.
+- **GND** is ground. The **5V** and **3.3V** pins supply power. Check a component’s datasheet before deciding which one it needs.
 
-## Differences with other boards
+The pinout lists a limit of 20 mA per I/O pin and 50 mA from the 3.3 V pin. Use a motor driver for motors. For the test below all you need is a USB data cable and a jumper wire.
 
-The Uno differs from all preceding boards in that it does not use the FTDI USB-to-serial driver chip. Instead, it features the ATmega16U2 (ATmega8U2 up to version R2) programmed as a USB-to-serial converter.
+## Try a digital input
 
-## Power
+1. Connect the Uno R3 over USB. In the [Arduino IDE](https://www.arduino.cc/en/software/), select **Arduino Uno** and the port that appeared when you connected it.
+2. Start a new sketch, replace its contents with the code below and upload it. Leave the headers empty until the upload succeeds.
 
-The Arduino Uno board can be powered via the USB connection or with an external power supply. The power source is selected automatically.
+```cpp
+void setup() {
+  pinMode(2, INPUT_PULLUP);
+  pinMode(LED_BUILTIN, OUTPUT);
+}
 
-External (non-USB) power can come either from an AC-to-DC adapter (wall-wart) or battery. The adapter can be connected by plugging a 2.1mm center-positive plug into the board's power jack. Leads from a battery can be inserted in the GND and VIN pin headers of the POWER connector.
+void loop() {
+  digitalWrite(LED_BUILTIN, digitalRead(2) == LOW ? HIGH : LOW);
+}
+```
 
-The board can operate on an external supply from 6 to 20 volts. If supplied with less than 7V, however, the 5V pin may supply less than five volts and the board may become unstable. If using more than 12V, the voltage regulator may overheat and damage the board. The recommended range is 7 to 12 volts.
+3. With nothing connected to D2, the built-in LED marked **L** should stay off. `INPUT_PULLUP` enables an internal resistor that holds D2 high when the pin is open.
+4. Disconnect USB, connect **D2** to **GND** with the jumper, check both pin labels, then reconnect USB. D2 now reads `LOW`, so the sketch turns on the LED. Disconnect USB before removing the jumper.
 
-The power pins are as follows:
-
-- VIN. The input voltage to the Arduino/Genuino board when it's using an external power source (as opposed to 5 volts from the USB connection or other regulated power source). You can supply voltage through this pin, or, if supplying voltage via the power jack, access it through this pin.
-- 5V.This pin outputs a regulated 5V from the regulator on the board. The board can be supplied with power either from the DC power jack (7 - 12V), the USB connector (5V), or the VIN pin of the board (7-12V). Supplying voltage via the 5V or 3.3V pins bypasses the regulator, and can damage your board. We don't advise it.
-- 3V3. A 3.3 volt supply generated by the on-board regulator. Maximum current draw is 50 mA.
-- GND. Ground pins.
-- IOREF. This pin on the Arduino/Genuino board provides the voltage reference with which the microcontroller operates. A properly configured shield can read the IOREF pin voltage and select the appropriate power source or enable voltage translators on the outputs to work with the 5V or 3.3V.
-
-## Memory
-
-The ATmega328 has 32 KB (with 0.5 KB occupied by the bootloader). It also has 2 KB of SRAM and 1 KB of EEPROM (which can be read and written with the EEPROM library).
-
-## Pin Mapping
-
-![The pins of the ATmega168 and the matching Arduino pins](https://cdn.hackclub.com/01a28ff2-6400-7a92-815b-f2bb674d2552/1atmega168pinmap2.png)
-
-## Arduino IDE
-
-The open-source Arduino Software (IDE) makes it easy to write code and upload it to the board. It runs on Windows, Mac OS X, and Linux. The environment is written in Java and based on Processing and other open-source software. This software can be used with any Arduino board.
-
-[Click here](https://www.arduino.cc/en/Guide/Environment#toc1) to read more about the IDE
+If the LED stays off, check you used digital **2** rather than analogue **A2**. For another experiment, try [blinking an external LED](/guides/blink/).

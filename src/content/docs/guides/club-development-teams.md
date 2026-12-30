@@ -12,6 +12,7 @@ time: "8 minutes"
 finish: false
 imported: true
 license: "CC BY-SA 4.0"
+changed: improved
 ---
 
 _Meetings can be tough to run, so here’s what Jack chose to do with his meetings outside of the typical workshop structure!_
@@ -24,13 +25,21 @@ In short, development teams are small groups of hackers (think 4-6) with a commo
 
 ## How do I create development teams?
 
-To answer this question fully, I have to tell you a bit about Mason’s leadership structure. I recommend reading this article( [Mason's Leadership Structure](https://github.com/hackclub/hackclub/blob/main/clubs/guides/mason-hc-leadership-structure.md).md) )on the subject, but as a small TL;DR, we have a director of the club delegated specifically to working on development team formation. What I would suggest is having a leader of the club to hold this position.
+At Mason we put one club director in charge of forming teams. Pick someone who can be the point of contact for both your members and the organization you’re helping.
 
 When starting to build development teams, scout for local organizations (nonprofits best) or clubs at your school that may not already have websites. Not only are these opportunities easy to find, web development is easy for new club members to get in to. Get in contact with these potential benefactors and pitch your idea — the members of your Hack Club are going to create them a great looking website, for free. They usually love this idea, and just like that, you have the basis of a development team.
 
 When you have an opportunity for your club, let your members know about it. Tell them a little about the benefactor, what they do, and what they’re looking for. Take note of who seems interested! You’re going to want to get people who are passionate about the project and looking to do genuine, hard work. Remember, they’re representing your club, so choose members wisely!
 
-When you’ve made your picks and formed a team, I suggest creating a Slack channel for them and teaching them the basics of code collaboration. Give them a deadline (we liked to pick the end of the semester) and watch them work! It’s important to do periodic check ins with your development teams to facilitate work.
+Once you’ve got a team, set up a shared channel and pick a deadline. We liked to aim for the end of the semester.
+
+### What should we do at the first meeting?
+
+1. **Agree on a small first version.** Ask the partner what one thing a visitor needs to do. For a concert website, that might be finding the date, venue and ticket link on a phone. Write down what can wait.
+2. **Make the first sketch together.** Draw the page on paper and ask the partner to check the details before you build it. Find out who can approve the text and pictures.
+3. **Give everyone a task they can finish.** One pair can build the page while another writes the copy and checks the ticket link. Pick a person to send the preview and a date for feedback. Put the jobs, names and dates in the channel.
+4. **Check in every meeting.** Open the latest version, have each pair show one change and ask what’s stuck. If someone misses a meeting, the next person should be able to find the code and pick up the task.
+5. **Hand it over.** Before you publish, have the partner try the page on their own phone and approve it. Give them access to the project, write down how to change the date or link, and agree on who will look after it next semester.
 
 ## What do they do for my club members?
 
@@ -42,7 +51,7 @@ Not only that, but it gives them a reason to come to Hack Club every week! Creat
 
 Development teams bring many benefits to you and your leadership team. The benefit that I believe to be most important, especially for larger sized clubs like Mason, is the fact that it splits up members into easier to manage teams. While some of the club might be working on a workshop, your development teams can go off on their own and get some progress done during meetings, leaving you with a lighter load of club students to teach.
 
-Marking is a great side effect of development teams. Have your teams slap a “Made with love by the Hack Club” in the footer of each website, and soon, other clubs and organization’s websites will be advertising your club for free.
+Projects can also help others find your club. Ask the partner if they’d like to credit the team in the footer.
 
 ## Why should I believe you?
 
@@ -58,6 +67,6 @@ _The AMs, Live Music Club website_
 
 > “In school, I don't think we often get chances to work as a group on a product, or in this case a website, that will actually be used and seen by a decent amount of people. So being on a dev team is definitely a new experience for most of the people who haven't done an internship or something of the sort. It helped reinforce to me how important communication is when you're on a team and being able to dedicate roles to people to get it done efficiently.” - Ayush Verma (@Ayush)
 
-## Conclusion
+## Your next step
 
-Thanks for reading! Hopefully you should have a good idea on how to organize development teams and be able to implement them in your own club. If you have any questions, comments, or concerns, don’t hesitate to reach out! I’m always happy to talk on Slack (@margeson.jack), and if that doesn’t work, all my other social media handles and stuff can be found on my website https://margeson.org. Until next time — happy hacking!
+Pick one club with an upcoming event and ask what visitors keep asking them. Their answer might be your team’s first project.

@@ -7,21 +7,23 @@ authors:
 source: "https://waffles-guide.my.canva.site/"
 topics: [Web]
 languages: ["JavaScript", "HTML"]
+ysws: waffles
 difficulty: beginner
 time: "1 hour"
 finish: false
 imported: true
+changed: improved
 ---
 
-You know HTML and CSS. HTML builds the page. CSS styles the page. JavaScript makes the page do things. JavaScript is the missing piece for your Waffles project.
+You know HTML and CSS. HTML builds the page. CSS styles the page. JavaScript makes the page do things.
 
-This guide teaches you JavaScript from zero. By the end you will meet every requirement: three ways for a user to change the page, plus one of `fetch`, `setTimeout`, or `setInterval`.
+This guide teaches you JavaScript from zero. By the end you will have built a small page called Waffle Stand with a live clock, a character counter, a button that adds toppings and a button that fetches a joke.
 
-Make a folder with `index.html`, `style.css`, and `script.js`. You will edit `script.js` here.
+You need three files: `index.html`, `style.css`, and `script.js`. [Set up a web page](/docs/place-to-code/#a-web-page) gives you all three. Sections 1 to 6 explain the ideas with short examples. Put each HTML example above the script tag. Keep the JavaScript blocks for one example together in `script.js`, then clear the file before the next example to avoid declaring the same `const` twice. Section 7 puts the ideas together.
 
 ## 1. Add JavaScript to your page
 
-Link your script before the closing `</body>` tag in `index.html`:
+Check that the starter links your script once before the closing `</body>` tag in `index.html`.
 
 ```html
 <body>
@@ -75,7 +77,7 @@ function add(a, b) {
 let total = add(2, 3); // total is now 5
 ```
 
-You now have the variables and functions core concept.
+You now have variables and functions.
 
 ## 3. Talk to the page (the DOM)
 
@@ -110,7 +112,7 @@ title.classList.add("highlight");
 title.classList.toggle("hidden"); // adds the class if missing, removes the class if present
 ```
 
-You now have updating the DOM and changing styles with JavaScript.
+Save and check that the heading has changed colour and text.
 
 ## 4. React to the user (event listeners)
 
@@ -199,9 +201,9 @@ form.addEventListener("submit", function (event) {
 
 You now have all five core concepts.
 
-## 6. The special functions
+## 6. Timers and fetching
 
-Your project must use at least one of these three. Here is how each one works.
+Three more tools let a page do things on its own or bring in information from elsewhere. Each example needs an element with the matching `id` in your HTML, such as `<p id="banner"></p>`.
 
 ### `setTimeout`: run code once later
 
@@ -221,7 +223,7 @@ Use `setTimeout` for:
 - hiding a notification after a few seconds
 - timed reveals
 
-[Learn more about setTimeout](https://www.w3schools.com/jsref/met_win_settimeout.asp)
+[Learn more about setTimeout](https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout)
 
 ### `setInterval`: run code again and again
 
@@ -246,11 +248,12 @@ Use `setInterval` for:
 Save the timer, then call `clearInterval` to stop the timer:
 
 ```js
+function tick() { console.log("Tick!"); }
 const timer = setInterval(tick, 1000);
-clearInterval(timer); // stops the timer
+setTimeout(() => clearInterval(timer), 3500); // stop after about three ticks
 ```
 
-[Learn more about setInterval](https://www.w3schools.com/jsref/met_win_setinterval.asp)
+[Learn more about setInterval](https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval)
 
 ### `fetch`: get data from another website
 
@@ -274,9 +277,10 @@ What happens:
 2. The first `.then()` unpacks the response into JSON (a data format).
 3. The second `.then()` gives you the `data` to put on your page.
 
-Fetching takes a moment, so the `.then()` blocks run after the data arrives. Pair `fetch` with a button so the user triggers the request:
+Fetching takes a moment, so the `.then()` blocks run after the data arrives. Add `<button id="jokeButton">Tell me a joke</button>` above `<p id="joke"></p>`. Replace the previous JavaScript with this version so the user triggers the request.
 
 ```js
+const jokeBox = document.querySelector("#joke");
 const button = document.querySelector("#jokeButton");
 
 button.addEventListener("click", function () {
@@ -288,60 +292,119 @@ button.addEventListener("click", function () {
 });
 ```
 
-[Learn more about fetch](https://www.w3schools.com/jsref/api_fetch.asp)
+[Learn more about fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)
 
 ## 7. Put the pieces together
 
-The requirements ask for three different ways the user changes the content. Here is one complete `script.js`:
+Now build Waffle Stand. Replace everything in your three files with these.
 
-```js
-// FEATURE 1: change an image on click
-const photo = document.querySelector("#photo");
-photo.addEventListener("click", function () {
-    photo.src = "waffle2.png";
+```html title="index.html"
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Waffle Stand</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <h1>Waffle Stand</h1>
+    <p id="clock"></p>
+
+    <p id="waffle">🧇</p>
+    <button id="toppingButton">Add a topping</button>
+
+    <p><input id="message" type="text" placeholder="Leave a message"></p>
+    <p id="count">0 characters</p>
+
+    <button id="jokeButton">Tell me a joke</button>
+    <p id="joke"></p>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+```
+
+```css title="style.css"
+body {
+    font-family: sans-serif;
+    text-align: center;
+    background-color: #FFF8E7;
+}
+
+#waffle {
+    font-size: 64px;
+}
+```
+
+```js title="script.js"
+// 1. A live clock
+const clock = document.querySelector("#clock");
+
+function showTime() {
+    clock.textContent = new Date().toLocaleTimeString();
+}
+
+showTime(); // show the time straight away
+setInterval(showTime, 1000); // then update it every second
+
+// 2. Toppings
+const waffle = document.querySelector("#waffle");
+const toppingButton = document.querySelector("#toppingButton");
+let toppings = 0;
+
+toppingButton.addEventListener("click", function () {
+    toppings = toppings + 1;
+
+    if (toppings === 1) {
+        waffle.textContent = "🧇🍓";
+    } else if (toppings === 2) {
+        waffle.textContent = "🧇🍓🍌";
+    } else {
+        waffle.textContent = "🧇";
+        toppings = 0;
+    }
 });
 
-// FEATURE 2: live character counter
+// 3. A character counter
 const box = document.querySelector("#message");
 const counter = document.querySelector("#count");
+
 box.addEventListener("input", function () {
     counter.textContent = box.value.length + " characters";
 });
 
-// FEATURE 3: a live clock with setInterval
-const clock = document.querySelector("#clock");
-setInterval(function () {
-    clock.textContent = new Date().toLocaleTimeString();
-}, 1000);
+// 4. A joke from another website
+const jokeButton = document.querySelector("#jokeButton");
+const jokeBox = document.querySelector("#joke");
+
+jokeButton.addEventListener("click", function () {
+    jokeBox.textContent = "Thinking...";
+
+    fetch("https://v2.jokeapi.dev/joke/Any?safe-mode&type=twopart")
+        .then((response) => response.json())
+        .then((data) => {
+            if (data.error || !data.setup || !data.delivery) throw new Error("No joke");
+            jokeBox.textContent = data.setup + " ... " + data.delivery;
+        })
+        .catch(() => {
+            jokeBox.textContent = "Could not get a joke. Check your internet connection.";
+        });
+});
 ```
 
-With the matching HTML:
+Save and try each part:
 
-```html
-<img id="photo" src="waffle1.png" alt="A waffle" width="200">
-<input id="message" type="text" placeholder="Type here">
-<p id="count">0 characters</p>
-<p id="clock"></p>
+1. The clock ticks by itself. `showTime` is called once at the start so that the page is not blank for the first second.
+2. Each click on **Add a topping** adds 1 to `toppings`, and the `if` statement picks what to show. The third click starts over.
+3. The counter changes with every key you press.
+4. The joke appears a moment after you click. `.catch()` runs if the request fails, so the visitor isn't left staring at "Thinking...".
 
-<script src="script.js"></script>
-```
+If something does nothing, open the Console. The most common mistake is an `id` in `script.js` that doesn't match the one in `index.html`.
 
-Three features, one special function, every core concept. You have a passing project.
+## 8. Make it yours
 
-## 8. Your checklist
-
-- [ ] Change something on the page (Feature 1)
-- [ ] React to the user with an event (Feature 2)
-- [ ] Use a core JavaScript idea: event listeners, if statements, DOM updates, style changes, or variables and functions (Feature 3)
-- [ ] Use one of `fetch`, `setTimeout`, or `setInterval`
-- [ ] Make every feature change the page so the user sees the change
-- [ ] Give your functions clear, simple names
-- [ ] Do all your own work. No copy-paste from the internet
-
-Go through this list one more time before you submit.
-
-## 9. Submit your site
-
-When you finish, submit your site through the [Waffles submission form](https://forms.hackclub.com/waffles).
-
-Stuck? Join `#waffles` on the [Hack Club Slack](https://hackclub.enterprise.slack.com/archives/C08QBKX5WCD) and ask your question.
+- Change the theme: a shop, a pet, a band or a game.
+- Add a `"mouseover"` listener that changes the heading's colour.
+- Use `setTimeout` to hide a welcome message a few seconds after the page loads.
+- [Put your page online](/docs/place-to-code/#put-your-page-online) and send the link to a friend.

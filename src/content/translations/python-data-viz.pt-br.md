@@ -33,6 +33,7 @@ ax.set_xlabel('Tempo') #adiciona descrição do eixo X
 ax.set_ylabel('Ano') #adiciona descrição do eixo Y
 ax.set_title("Enredo do Chicken Little") #adiciona um título
 ax.legend() #adiciona legenda ao gráfico
+plt.show()
 ```
 
 # Começando!
@@ -55,11 +56,17 @@ Você deverá ver um novo bloco de notas Jupyter sem título.
 
 ![Um bloco de notas Juypter sem título](https://cdn.hackclub.com/019c258d-430f-7f41-972a-2ef1b8920428/0image_from_ios.jpg)
 
-**Nunca usou o Jupyter? [Essa aqui é uma introdução ao Jupyter](https://www.wevideo.com/view/1849208046)!**
+**Nunca usou o Jupyter? Aqui está tudo o que você precisa saber:**
 
-# Fazendo upload de bibliotecas!
+- Um bloco de notas é feito de caixas chamadas **células**. Você escreve o código em uma célula.
+- Pressione **Shift + Enter** para executar a célula em que você está, ou clique no botão de play no topo. O resultado aparece logo abaixo dela.
+- Clique no botão **+** no topo do bloco de notas para adicionar uma nova célula.
+- As células se lembram umas das outras. Se você importar algo na primeira célula e executá-la, as células abaixo também podem usar.
+- Se algo travar, escolha **Kernel > Restart Kernel** no menu e execute suas células de novo, começando pela primeira.
 
-Primeiro, precisamos fazer upload das [bibliotecas](https://docs.python.org/3/library/) que usaremos para este projeto. Cada linguagem de programação tem diferentes “classes” que você precisa usar para acessar variáveis ​​específicas. A mesma coisa ocorre no Python, mas, em vez disso, elas são conhecidas como bibliotecas.
+# Importando bibliotecas!
+
+Primeiro, precisamos importar as [bibliotecas](https://docs.python.org/3/library/) que usaremos para este projeto. Cada linguagem de programação tem diferentes “classes” que você precisa usar para acessar variáveis ​​específicas. A mesma coisa ocorre no Python, mas, em vez disso, elas são conhecidas como bibliotecas.
 
 ![Princesa Belle em sua biblioteca maravilhosa](https://cdn.hackclub.com/019c258d-b1c7-7302-9399-ee1e7685a731/0file_from_ios.gif)
 
@@ -108,7 +115,7 @@ Esta linha mostrará o gráfico e os pontos que traçamos, basicamente dando ao 
 * *`plt.show()` -> mostra a saída do gráfico.*
 * *`plt.plot(x, y)` -> insere os pontos.*
 
-Execute o programa com `python main.py` no terminal.
+Pressione **Shift + Enter** para executar a célula.
 
 **Você deve ver algo parecido com isto...**
 
@@ -262,6 +269,7 @@ Toques finais!
    ax.set_ylabel('Ano') #adiciona descrição do eixo Y
    ax.set_title("Enredo do Chicken Little") #adiciona um título
    ax.legend() #adiciona legenda ao gráfico
+   plt.show()
    ```
 
 Você deve conseguir algo parecido com isto ...
@@ -287,34 +295,54 @@ ax.set_xlabel('Tempo') #adiciona descrição do eixo X
 ax.set_ylabel('Ano') #adiciona descrição do eixo Y
 ax.set_title("Enredo do Chicken Little") #adiciona um título
 ax.legend() #adiciona legenda ao gráfico
+plt.show()
 ```
 
 PS. Se você nunca assistiu [Chicken Little](https://youtu.be/PPuk2JQgMkU), deve fazer isso o mais rápido possível, pois está perdendo uma obra-prima animada.
 
 ![Chicken Little!](https://cdn.hackclub.com/019c258d-46dd-75ca-a312-2215ae72bc74/0file_from_ios.gif)
-# Compartilhe seu projeto!
-Como posso salvar meu projeto com o Jupyter?
-[Clique aqui para ver o vídeo!](Https://www.wevideo.com/view/1886850494)
 
-1) Pressione File no canto superior esquerdo
+# Agora com dados reais!
 
-2) Pressione "Save Notebook As"
+Até aqui, inventamos os nossos números. Agora vamos desenhar algo real: quanto CO2 há no ar. Cientistas medem isso em um vulcão no Havaí desde 1958. Estas são as médias anuais da [NOAA](https://gml.noaa.gov/ccgg/trends/data.html), a agência dos EUA que cuida do clima e dos oceanos. A unidade é ppm, então 316.91 significa que, de um milhão de partes de ar, cerca de 317 são CO2.
 
-3) Salve o Notebook como um arquivo .ipynb
+Em uma nova célula, adicione:
 
-4) Então, se você quiser voltar a este código, pode carregar o arquivo .ipynb de volta no Jupyter e editá-lo!
+```python
+import matplotlib.pyplot as plt
+
+anos = [1960, 1965, 1970, 1975, 1980, 1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020]
+co2 = [316.91, 320.04, 325.68, 331.13, 338.76, 346.35, 354.45, 360.97, 369.71, 379.98, 390.10, 401.01, 414.21]
+
+fig, ax = plt.subplots()
+ax.plot(anos, co2, marker='o', label='CO2 em Mauna Loa')
+ax.set_xlabel('Ano')
+ax.set_ylabel('CO2 (ppm)')
+ax.set_title('O CO2 no ar continua subindo')
+ax.legend()
+plt.show()
+```
+
+Execute a célula. Você deve ver uma linha que sobe de 317 para 414 e fica mais inclinada no final.
+
+Duas coisas para experimentar:
+
+- Adicione `ax.set_ylim(0, 450)` antes de `plt.show()`. A linha parece bem mais plana agora, mas os dados são os mesmos! Sempre confira onde o eixo começa quando alguém mostrar um gráfico para você.
+- Troque `ax.plot(...)` por `ax.bar(anos, co2, width=3)`. Qual dos dois mostra melhor a mudança?
+
+# Salve seu projeto!
+
+O Jupyter roda no seu navegador, então salve uma cópia no seu computador:
+
+1. Escolha **File > Save Notebook**.
+2. Encontre o seu bloco de notas na lista de arquivos à esquerda. O nome termina em `.ipynb`.
+3. Clique nele com o botão direito e escolha **Download**.
+
+Para continuar depois, abra o Jupyter de novo e arraste o arquivo `.ipynb` para a lista de arquivos.
+
+Para salvar só um gráfico como imagem, adicione `plt.savefig('meu-grafico.png')` logo antes de `plt.show()`. A imagem aparece na lista de arquivos, e você pode baixá-la do mesmo jeito.
 
 # Hackeando!
-
-[Adicione dados não tratados ao gráfico](https://youtu.be/Ercd-Ip5PfQ) - **[Código Demo](https://gist.githubusercontent.com/datagy/a96789e1a6547cc25c234b6ebf7bf077/raw/25aa94e3a8de7a2a1250c07f74a7584467517721/covid-datagy1.py)**
-
-**OU** 
-
-Siga o workshop e personalize com dados do COVID-19 no workshop: 
-
-[Visualizing Covid-19 Data](https://towardsdatascience.com/visualizing-covid-19-data-beautifully-in-python-in-5-minutes-or-less-affc361b2c6a) Por: Nic Piepenbreier!!! (Em inglês)
-
-**OU** 
 
 **Personalize o seu gráfico totalmente (como eu fiz com o Chicken Little)!
     \-Procure gráficos diferentes como (gráficos de pontos, gráficos de pizza, etc.)**
@@ -353,33 +381,29 @@ plt.show()
 
 **OU** 
 
-**Veja como importar [Google Trends](https://trends.google.com/trends/?geo=US) no seu gráfico!**
+**Faça um gráfico do que as pessoas pesquisam com o [Google Trends](https://trends.google.com/trends/)!**
 
-Código Demo:
-```python 
+1. Pesquise uma palavra no Google Trends, como TikTok.
+2. Acima do gráfico de interesse ao longo do tempo, clique na seta de download. Você recebe um arquivo chamado `multiTimeline.csv`.
+3. Arraste esse arquivo para a lista de arquivos à esquerda no Jupyter.
+4. Execute isto em uma nova célula:
+
+```python
 import pandas as pd
 import matplotlib.pyplot as plt
-import numpy as np 
-import random
 
-tiktok=pd.read_csv('multiTimeline.csv', header=1)
+# As primeiras linhas do arquivo só o descrevem, então a tabela começa em header=1
+dados = pd.read_csv('multiTimeline.csv', header=1, index_col=0, parse_dates=True)
 
-#para o arquivo csv, você terá que fazed o download do gráfico direto do google trends e fazer o upload no bloco de notas do jupyter, depois você copia o caminho do arquivo e coloca no lugar do multiTimeline.csv. 
+# O Google escreve "<1" para valores muito pequenos, então contamos esses como 0
+dados = dados.replace('<1', 0).astype(float)
 
-cols = tiktok.columns 
-cols = [x.split()[0].lower() if len(x.split())>2 else x.lower() for x in cols]
-tiktok.columns=cols
-
-tiktok['semana']= pd.to_datetime(tiktok['semana'])
-tiktok = tiktok.replace('<1', 1)
-    
-tiktok.set_index('semana', inplace=True)
-
-tiktok.plot(figsize=(14,6))
-
-plt.title('Interesse no Tik Tok')
+dados.plot(figsize=(14, 6))
+plt.title('Interesse no TikTok ao longo do tempo')
+plt.show()
 ```
-Quer ajuda para adicionar Google Trends? [Clique aqui!](https://www.wevideo.com/view/1850050637)
+
+Se o Python disser que não encontra o arquivo, confira se o nome está igual. Um segundo download costuma se chamar `multiTimeline (1).csv`.
 
 **![Um gráfico de linha do interesse no TikTok ao longo de um ano](https://cdn.hackclub.com/01a2b5c9-f4fe-7d72-9162-63104f26ba2a/tiktok.png)**
 

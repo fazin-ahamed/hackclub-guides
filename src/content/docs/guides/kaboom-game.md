@@ -11,10 +11,7 @@ difficulty: intermediate
 time: "30 minutes"
 thumbnail: "https://cdn.hackclub.com/01a29d47-f458-753b-959e-7a2d8e2aeb2f/0kaboom.gif"
 imported: true
-slides: "https://www.figma.com/proto/fUIpjYIAnybmQXUOr8rEPn/KaboomJam?node-id=1-2&scaling=contain&page-id=0%3A1"
-slides_source: "https://www.figma.com/file/fUIpjYIAnybmQXUOr8rEPn/KaboomJam?node-id=0%3A1"
-slides_pdf: "https://cdn.hackclub.com/019c5a67-6860-704b-a9a0-a4e9c69b009c/kaboomjam__1_.pdf"
-last_checked: "2026-12-27"
+changed: improved
 ---
 
 Hello!! In this Jam, you will be designing and building a web game. When you're all done, it'll look a bit like this:
@@ -26,10 +23,11 @@ Here are the steps we'll go through to build your own game:
 2. Start with a simple template game
 3. Add more levels to the template
 4. Share your game!
----
+
+This version uses [KAPLAY](https://kaplayjs.com/docs/guides/migration-kaplay/), the maintained fork of Kaboom. The example still uses the original starter sprites.
+
 ## Get set up
-You need two files: `index.html` and `game.js`. [Set up a web page](/guides/place-to-code/#a-web-page) has the steps, in your browser or on your own computer. You won't need the `style.css` or `script.js` that it mentions.
----
+You need two files: `index.html` and `game.js`. [Set up a web page](/docs/place-to-code/#a-web-page) has the steps, in your browser or on your own computer. You won't need the `style.css` or `script.js` that it mentions.
 ## Start coding
 Now, it's time to code!
 
@@ -43,14 +41,14 @@ Start by copying my template into your two files:
     <title>My game</title>
   </head>
   <body>
-    <script src="https://unpkg.com/kaboom@3000.0.1/dist/kaboom.js"></script>
+    <script src="https://unpkg.com/kaplay@3001.0.19/dist/kaplay.js"></script>
     <script src="game.js"></script>
   </body>
 </html>
 ```
 
 ```js title="game.js"
-kaboom()
+kaplay()
 
 // Load the sprites
 loadSprite("bean", "https://kaboomjs.com/sprites/bean.png")
@@ -79,7 +77,7 @@ let levelID = 0
 let player
 
 function renderNewLevel(id) {
-  destroyAll("*") // clear the previous level
+  if (player) player.parent.destroy() // remove the previous level and its children
 
   const level = addLevel(levels[id], {
     tileWidth: 64,
@@ -145,11 +143,11 @@ onKeyDown("right", () => player.move(SPEED, 0))
 
 Open `index.html` in your browser. Use the left and right arrow keys to move, and the space bar to jump.
 
-Before we go any further, let's take a look at the structure of a Kaboom game.
+The next snippets explain parts of the template. Read them alongside `game.js`. Leave the template intact for now.
 ```js
-kaboom()
+kaplay()
 ```
-Every Kaboom game's code will start with this - it initializes the library and gets everything set up. Here's what it looks like:
+`kaplay()` sets up the game canvas and makes the library’s functions available.
 ![A blank checkerboard canvas](https://cdn.hackclub.com/01a29d47-e86b-7ff1-8ae9-ad3e101dff5d/0image.png)
 
 Pretty boring. Let's get some action going!
@@ -176,14 +174,14 @@ area(),
 body(),  
 ]);
 ```
-In Kaboom, each *game object* is composed of multiple *components*. Each component will give the game object certain functionality.
+In KAPLAY, each *game object* is composed of multiple *components*. Each component will give the game object certain functionality.
 
 > A game object is basically any character in the game, like the player character, an enemy, a rock, or a cloud.
 
 For example, there might be a component to decide the shape of an object, whether gravity affects it, its color or even how much health it has. Let's take a deeper look at that sample:
 - The `const bean` part saves the object we're making, so we can refer to it later. You don't always need to do this, but for parts you need to use again later, it's super useful.
 - The `add()` method wraps all the components together, a bit like the tortilla of your object burrito. 
-- `sprite("bean")` tells Kaboom "render this object with the `bean` sprite I loaded earlier". 
+- `sprite("bean")` tells KAPLAY "render this object with the `bean` sprite I loaded earlier".
 - `pos(80, 40)` gives it a position, at X=80, Y=40.
 - `area()` gives it an area that can collide with other objects.
 - `body()` gives it a physical body, which makes it affected by gravity and lets it jump.
@@ -193,20 +191,19 @@ Now, head back to your code. You'll notice I've left a comment in the code with 
 <details>
 <summary>1. Making Bean more floaty</summary>
   
-           Do you see anything that changes the world's gravity? Try changing the value there.
+Try changing `setGravity(2400)` to `setGravity(1600)`. Jump in the same spot again. Less gravity means more time in the air.
 
 </details>
 <details>
 <summary>2. Making coins collectible</summary>
   
-           You might need to look at the [Kaboom docs](https://kaboomjs.com) for this one. Take a look at the methods under `Game Obj`. What looks like it does what you want?
-           For where to put it, try to find a place where _collisions_ are handled. What looks right?
+Inside `player.onCollide("coin", (coin) => { ... })`, replace `// TODO` with `coin.destroy()`. Only the coin you touched disappears. Refresh and collect both coins to test it.
 
 </details>
 <details>
 <summary>3. Make the level bigger</summary>
   
-           There's a place in the code where the level is laid out with symbols. Can you try to add more?
+Each character in a row is a tile. Add a few spaces and another `$` to the first row. Extend the row of `=` signs by the same amount so the coin has ground beneath it.
 
 </details>
 
@@ -252,45 +249,41 @@ const levels = [
 
 </details>
 
-But how does Bean get to the next level? I'll leave this as an exercise for you. 
+Now we need a way to reach the second map. Let’s make a purple gate.
 
-<details>
-<summary>I'm a little lost, give me some steps...</summary>
-  
-Here are the general steps you'll need to do in order to do this. You can pull down any of them for some guidance. (Hint: each one corresponds to about one line of code.)
-<details>
-<summary>1. Import a sprite to use for the goal</summary>
-  
-Pick a sprite you want to use for the goal. `https://kaboomjs.com/sprites/portal.png` works well. Then find the place in the code where we load in sprites. Add your new sprite!
+1. Replace the first level’s two rows with `"@  ^ $$ >"` and `"========="`. The new `>` symbol marks the gate. Leave the second level as it is.
+2. In `renderNewLevel`, add this entry just inside `tiles: {`, alongside the entries for the player and coins:
 
-</details>
-<details>
-<summary>2. Add it to each level (except the last one)</summary>
-  
-Remember when you added some more space to the previous level? Do that again, but use a _different_ symbol.
+```js
+">": () => [
+  rect(28, 56),
+  color(145, 70, 230),
+  area(),
+  anchor("bot"),
+  "portal",
+],
+```
 
-</details>
-<details>
-<summary>3. Map the symbol you used to your sprite</summary>
-  
-Now take a look at the `renderNewLevel` function in the code. This function includes a dictionary of all the sprites used in each map. Go ahead and add the portal to that dictionary, with a tag such as `"portal"` at the end! 
+3. Still in `renderNewLevel`, put this handler below the coin handler, before the function’s closing brace:
 
-</details>
-<details>
-<summary>4. Add some code to move to the next level</summary>
-  
-Remember when you added code to make the coin collectable? Try to copy that for the portal. When the player hits the portal: you'll want to **increase the `levelID` counter** and **render the next level**.
+```js
+player.onCollide("portal", () => {
+  if (levelID + 1 < levels.length) {
+    levelID++
+    renderNewLevel(levelID)
+  }
+})
+```
 
-</details>
+The level is the parent of all its tiles, including the player. Destroying the previous level clears those tiles before the next map appears. The `if` checks that another map exists before switching.
 
-</details>
+Reload the page, jump over the spike, collect a coin and walk into the gate. You should see the second map with gaps in the floor. Try adding another map and a gate at the end of the second one.
 
----
 ## Add more stuff!
 
-You can also add more sprites, [some sound effects](https://kaboomjs.com/play?example=audio), or even change the look of the entire game! Check out the Kaboom [docs](https://kaboomjs.com) for documentation on how to use every feature of the library, and the [playground](https://kaboomjs.com/play) for examples! 
+Explore the [KAPLAY docs](https://kaplayjs.com/docs/) for more components, or design your own sprites and swap them into `loadSprite`.
 
 
 --- 
 ## Sharing your game
-Now that you've made the perfect game, it's time to let others play it. [Put your page online](/guides/place-to-code/#put-your-page-online), and send the link to your friends!
+Now that you've made the perfect game, it's time to let others play it. [Put your page online](/docs/place-to-code/#put-your-page-online), and send the link to your friends!

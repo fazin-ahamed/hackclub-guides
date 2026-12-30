@@ -134,12 +134,12 @@ Well there goes our point... At this point its obvious that if we continue this 
 
 
 
-Ok, lets back up. First, we chose and arbitrary point on the complex plane: `(1,2)`. Then we **recursively called the Mandelbrot Equation on it**. On every iteration we graphed the points new position and saw that as we ran the function for more and more iterations, the point was quickly escaping the graph and heading out towards infinity.
+Ok, lets back up. First, we chose an arbitrary point on the complex plane: `(1,2)`. Then we **recursively called the Mandelbrot Equation on it**. On every iteration we graphed the points new position and saw that as we ran the function for more and more iterations, the point was quickly escaping the graph and heading out towards infinity.
 
 
 So back to what I was saying about this point not being in the Mandelbrot set. *(This next part is an important key concept so listen up)*
 
-**Any point on the complex plane will either blow up to infinity or fall into some sort of stable orbit**
+**For each point we try, the sequence either stays bounded or escapes to infinity.**
 
 To see what I mean, lets try a different point. This time I'll leave out all of the equations behind the scenes and just show you the end graph.
 
@@ -203,23 +203,23 @@ Throughout this Jam, and whenever programming in GLSL, you'll see countless exam
 // Vectors example
 
 // 2D Vector
-vec2 position = vec2(2.0, 3.0)
+vec2 position = vec2(2.0, 3.0);
 
-position.x // => 2.0
-position.y // => 3.0
+position.x; // => 2.0
+position.y; // => 3.0
 
 // OR
 
-position[0] // => 2.0
-position[1] // => 3.0
+position[0]; // => 2.0
+position[1]; // => 3.0
 
 
 // 3D Vector
-vec3 position_3D = vec3(2.0, 5.3, 1.0)
+vec3 position_3D = vec3(2.0, 5.3, 1.0);
 
-position_3D.x // => 2.0
-position_3D.y // => 5.3
-position_3D.z // => 1.0
+position_3D.x; // => 2.0
+position_3D.y; // => 5.3
+position_3D.z; // => 1.0
 ```
 
 Okay, now back to the shader code
@@ -231,7 +231,7 @@ Okay, now back to the shader code
 vec2 uv = fragCoord/iResolution.xy;
 ```
 
-This line just normalizes our coordinates. If we just use the input to the function, `fragCoord`, the values would be from `1 - width/height of screen`, which would be different for every computer and browser running our program. To solve this, we can use ShaderToy's built in variable `iResolution` to get the screens resolution, and divide `fragCoord` by it. Now we have a new variable, `uv`, which is the current pixels position on the screen, normalized so that all the values fall between 0 and 1.
+This line just normalizes our coordinates. If we just use the input to the function, `fragCoord`, the values would be pixel coordinates measured from the bottom left, which would be different for every computer and browser running our program. To solve this, we can use ShaderToy's built in variable `iResolution` to get the screens resolution, and divide `fragCoord` by it. Now we have a new variable, `uv`, which is the current pixels position on the screen, normalized so that all the values fall between 0 and 1.
 
 Heres a simple diagram to show what uv coordinates are
 
@@ -248,9 +248,9 @@ On to the next line! (Arguably the most important one)
 fragColor = vec4(0.0, 0.0, 0.0, 1.0);
 ```
 
-This is the equivalent of "`return`" ing a value in most other programming languages. `fragColor` is an special variable in the GLSL language. It stands for the color of the current pixel. It is a `vec4` variable that holds the `RGBA` color.
+`fragColor` is the output parameter we saw in `mainImage()`. Assigning a `vec4` to it tells Shadertoy the red, green, blue and alpha values of this pixel.
 
-	`fragColor = vec4(RED, GREEN, BLUE, ALPHA);
+	`fragColor = vec4(RED, GREEN, BLUE, ALPHA);`
 
 Alpha is just a fancy word for opacity, so lets keep it at 100% for now
 
@@ -332,7 +332,7 @@ void mainImage( out vec4 fragColor, in vec2 fragCoord )
 }
 ```
 
-Lets define some constants. First, we need a limit for how many times we want to iterate before deciding if the point explodes out to infinity or stays in a stable orbit. The higher the number, the more accurate the image will be, but the slower our program will be.
+Let's set a limit on how many iterations we'll check. A point that hasn't escaped by then may still escape later. Raising the limit can reveal more detail, but it'll slow our shader down.
 
 ```c
 // Maximum number of iterations
@@ -343,7 +343,7 @@ Lets also add our initial Mandelbrot starting point of (0,0)
 
 ```c
 // Starting point
-vec2 Z = vec2(0,0)
+vec2 Z = vec2(0,0);
 ```
 
 We can say our variable `c` is a complex number with its x component being the real part and y component being the imaginary part, so lets write out a quick helper function to handle the "complex" arithmetic
@@ -376,7 +376,7 @@ void mainImage( out vec4 fragColor, in vec2 fragCoord )
 
 Don't worry too much about this function- Just know that its there because programming languages aren't really designed for complex math. This function just does the math in a way that the computer can understand.
 
-Now it's time to actually implement the Mandelbrot loop. Lets create a for loop in our main function after we define our `maxIterations`.
+Now it's time to actually implement the Mandelbrot loop. Let's add a loop in `mainImage()` just after we initialize `Z`.
 
 ```c
 for(int i = 0; i < maxIterations; i = i + 1)
@@ -398,7 +398,7 @@ for(int i = 0; i < maxIterations; i++)
 } 
 ```
 
-Great! Now we just need to check wether or not the point escapes to infinity. In practice, we don't need to check if it actually gets that far, We can just check if it gets farther that **2** units away from the origin. Thats because all of this beautiful behavior happens on a very small scale so anything that makes it that far is almost definitely heading to infinity.
+Great! Now we need to check whether the sequence escapes. For this Mandelbrot iteration, once `Z` gets more than **2** units away from the origin, we know it'll escape to infinity.
 
 Add this if statement to the bottom of the for loop
 
@@ -412,7 +412,7 @@ if(dot(Z, Z) > 4.0) {
 }
 ```
 
-the `dot()` function is just a way of measuring how far away from the origin the point is.
+`dot(Z, Z)` gives us the **squared** distance from the origin, so we compare it with 2 squared, or `4.0`.
 
 Re compile and... Nothing! Thats because if we look at the bottom of our code...
 
@@ -514,7 +514,7 @@ c += vec2(-2.7,-1.1);
 
 <img alt="The whole Mandelbrot set in the middle of the screen" src="https://cdn.hackclub.com/01a2b499-3891-7e1e-a1fb-85ac9bd9a087/transformed.png" width="300"/>
 
-I came up with these transformation with trail and error by the way, which is the way that you do a LOT of stuff in GLSL. Unlike more languages, GLSL has zero output other than the end shader result. There is no way to debug a variable, or even `console.log()` or `print()`
+I came up with these transformations by trial and error, which is the way that you do a LOT of stuff in GLSL. In Shadertoy we can't just `console.log()` a value, but we can turn it into a color and look at the result.
 
 Now for the fun part.. COLORS!!
 
@@ -531,20 +531,22 @@ One thing to remember is that we need to normalize the variable first, so we can
 
 ```c
 if(dot(Z, Z) > 4.0) {
-	// Normalize i for brightness
-	float brightness = float(i) / float(maxIterations)
-	
+    // Normalize i for brightness
+    float brightness = float(i) / float(maxIterations);
     fragColor = vec4(1.0, 0.0, 0.0, 1.0);
     break;
+} else {
+    fragColor = vec4(0.0, 0.0, 0.0, 1.0);
+}
 ```
 
 The cool thing is that `vectors` have a pretty amazing constructor so if we run `vec3(1.0)` the constructor will fill in the other two value with the single one provided
 
 ```c
-a = vec3(1.0) // => vec3(1.0, 1.0, 1.0)
-b = vec4(2.4) // => vec4(2.4, 2.4, 2.4, 2.4)
+vec3 a = vec3(1.0); // => vec3(1.0, 1.0, 1.0)
+vec4 b = vec4(2.4); // => vec4(2.4, 2.4, 2.4, 2.4)
 
-vec4(a, 5.0) // => vec4(1.0, 1.0, 1.0, 5.0)
+vec4 c = vec4(a, 5.0); // => vec4(1.0, 1.0, 1.0, 5.0)
 ```
 
 So lets use that to generate the brightness of the pixel
@@ -556,6 +558,9 @@ if(dot(Z, Z) > 4.0) {
             
     fragColor = vec4(vec3(brightness), 1.0);
     break;
+} else {
+    fragColor = vec4(0.0, 0.0, 0.0, 1.0);
+}
 ```
 
 <img alt="The Mandelbrot set with a faint grey glow around its edge" src="https://cdn.hackclub.com/01a2b499-41c8-7b1c-a0bb-ea4220ee25ea/bw.png" width="700"/>
@@ -586,7 +591,7 @@ numIters = 10
 RGB(10,8,6)
 
 numIters = 30
-RGB(30,20,10)
+RGB(30,24,18)
 ```
 
 So lets actually implement that. Add a weights variable and multiply the brightness value by it.
@@ -626,7 +631,7 @@ float brightness = (float(i) - log2(log2(dot(Z,Z))) + 4.0) / float(maxIterations
 
 <img alt="The Mandelbrot set with a smoother, light blue glow" src="https://cdn.hackclub.com/01a2b499-643b-7433-8efc-d18a4f5f1ad0/almostBanding.png" width="500"/>
 
-This doesn't completely fix the problem, because we change the the brightness formula, we need to increase the escape radius as well from `4` to `20`.
+For a smoother result, let's give an escaping point a little longer before we calculate the brightness. Increase the squared distance threshold from `4` to `20`.
 
 ```c
 if(dot(Z, Z) > 20.0) {

@@ -12,6 +12,7 @@ difficulty: beginner
 time: "10 minutes"
 finish: false
 imported: true
+changed: improved
 ---
 
 A Git commit is a saved checkpoint of your project. Good commits make it easier to see how your work developed and track down the change that caused a bug.
@@ -62,4 +63,25 @@ Your commits should show work you actually did. Don't fake a commit history or m
 - Don't use a vague message for every commit.
 - Don't commit files that have nothing to do with the project.
 
-One useful habit: run git status before committing, then write a message that sums up what changed.
+## Try splitting a commit
+
+In an existing Git project, run `git status` and start with a clean working tree. Imagine you fixed a moving platform bug and spotted a typo in the README. Edit the two files and save them. Substitute your actual filenames and messages below.
+
+```sh
+git status
+git add platform.js
+git diff --staged
+git commit -m "fix collision detection for moving platforms"
+```
+
+`git add` picks what goes into the next checkpoint. Read the staged changes and make sure they're all part of the fix. Press `q` if Git opens a pager. After the commit, `git status` should still show the README edit. Give it its own checkpoint.
+
+```sh
+git add README.md
+git diff --staged
+git commit -m "fix typo in setup instructions"
+git log --oneline -2
+git status
+```
+
+Look for two separate messages and a clean working tree. If the two edits were in the same tracked file, try `git add -p filename` to pick individual chunks before committing.

@@ -10,32 +10,36 @@ ysws: pixl
 credits:
   - { name: "Pixl", for: "original guide and MIT copyright holder (2026)", url: "https://github.com/hackclub/pixl" }
 last_checked: "2026-12-19"
+changed: rewritten
 ---
 
-^ Hack Club runs on Slack, so a bot or integration is one of the more useful things you can build here. You'll actually use it.
+Hack Club runs on Slack, so a bot or integration is one of the more useful things you can build here. You'll actually use it.
 
 ## 1. Create your Slack app
 
 1. Head to [api.slack.com/apps](https://api.slack.com/apps) and click **Create New App**.
 2. Select **From scratch**.
-3. Pick a workspace to develop against. Use a private test one, not the main Hack Club workspace.
+3. Give your app a name and pick a test workspace where you can install apps.
 
 ## 2. Configure the app
 
-Under **OAuth & Permissions**, add these bot token scopes:
+Open **Socket Mode** and enable it. When prompted, name your app-level token and give it the `connections:write` scope. If you need to create one separately, go to **Basic Information → App-Level Tokens**. Copy the `xapp-` token somewhere private. Socket Mode lets Slack send events to your laptop without a public request URL.
 
-- `chat:write`: post messages.
-- `channels:history`: receive messages from public channels.
+Under **OAuth & Permissions → Bot Token Scopes**, add these permissions.
 
-Under **Event Subscriptions**, enable events and subscribe to the bot event `message.channels`. Under **Basic Information**, enable **Socket Mode** and generate an app-level token with the `connections:write` scope.
+- `chat:write` lets the bot post replies.
+- `channels:history` lets it receive messages from public channels it's joined.
+- `commands` lets it handle slash commands.
 
-Click **Install to Workspace** and copy the **Bot User OAuth Token** (`xoxb-...`). Keep the app-level token (`xapp-...`) too. If you change scopes or event subscriptions later, reinstall the app to the workspace.
+Under **Event Subscriptions**, enable events. Expand **Subscribe to bot events**, add `message.channels` and save. Then open **Slash Commands → Create New Command**, enter `/pixlping`, give it the short description “Check whether the bot is awake” and save.
+
+Under **Install App**, click **Install to Workspace** and copy the **Bot User OAuth Token** (`xoxb-...`). Keep the app-level token (`xapp-...`) too. If you change scopes or event subscriptions later, reinstall the app to the workspace.
 
 Never commit Slack tokens to GitHub. Store them in a `.env` file and add `.env` to your `.gitignore`.
 
 ## 3. Set up the project
 
-Install Node.js, then create a project and add Bolt and dotenv:
+Install [Node.js LTS](https://nodejs.org/). These commands create a folder, start an npm project and install Slack’s Bolt library and the tool that reads your local tokens.
 
 ```bash
 mkdir pixl-slack-bot
@@ -55,9 +59,7 @@ Add `.env` to `.gitignore` before committing your project.
 
 ## 4. Start the bot with `@slack/bolt`
 
-Bolt in Socket Mode means you can develop locally without exposing a public port:
-
-Save this code in `index.js`:
+Save this code in `index.js`. The message listener uses `say` to reply in the channel. The command listener calls `ack` right away so Slack knows it received the command, then `respond` sends the result to the person who asked.
 
 ```javascript
 require('dotenv').config();
@@ -70,8 +72,13 @@ const app = new App({
 });
 
 // Responds when a user says "ping"
-app.message('ping', async ({ message, say }) => {
+app.message(/^ping$/i, async ({ message, say }) => {
   await say(`pong! 🏓 <@${message.user}>`);
+});
+
+app.command('/pixlping', async ({ ack, respond }) => {
+  await ack();
+  await respond({ response_type: 'ephemeral', text: 'pong! 🏓' });
 });
 
 (async () => {
@@ -80,7 +87,9 @@ app.message('ping', async ({ message, say }) => {
 })();
 ```
 
-Run it from the project folder with `node index.js`. Invite the bot to a public test channel, then send `ping` and check for `pong!`.
+Run `node index.js` from the project folder and leave it running. Invite the bot to a public test channel. Send `ping` as a message and look for a reply mentioning you. Then type `/pixlping` in the channel's main message box, outside any thread. Only you should see this second reply.
+
+If the command works but the message gets no reply, check the channel membership and `message.channels` subscription. If Slack doesn't recognize the command, check the spelling under **Slash Commands** and reinstall the app after changing its permissions. Stop the process with Ctrl+C and restart it after code changes.
 
 ## 5. Deploying 24/7
 

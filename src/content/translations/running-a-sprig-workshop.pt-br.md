@@ -5,96 +5,40 @@ lang: "pt-BR"
 source: "https://workshops.hackclub.com/sprig/pt-br/"
 ---
 
-Sprig é uma ferramenta desenvolvida pelo Hack Club para ajudar as pessoas a começarem rapidamente a fazer jogos interessantes. É um pequeno mecanismo de jogo embutido em um editor baseado na web com ferramentas integradas de arte e música. Se você construir um jogo no Sprig e compartilhá-lo na galeria da comunidade, você pode obter um Sprig Console!
+[Sprig](https://sprig.hackclub.com/) é um motor de jogos 2D criado pelo Hack Club. O editor já vem com ferramentas para desenhar e compor músicas. Pra começar, basta ter um navegador e um teclado.
 
->Este workshop foi desenvolvido para ajudar os líderes de clube a usar o Sprig em seus clubes. Se você é um hacker solo, pode ir direto para o [editor Sprig](https://editor.sprig.hackclub.com). Você pode pegar algumas dicas úteis lendo isso.
+> Se você estiver aprendendo por conta própria, pode ir direto para o [tutorial do Sprig](https://sprig.hackclub.com/gallery/getting_started).
 
-Projetamos o Sprig para se encaixar em workshops com instrução simples e criação/exploração máximas. É assim que eu administraria o Sprig como um workshop.
+A ideia é explicar só o essencial e deixar bastante tempo pra turma experimentar. Eu organizaria a oficina assim.
 
 ## Demonstração (2 minutos)
 
-Dê uma rápida demonstração de um jogo bastante completo com código acessível. Você pode ir para a galeria e classificar pela tag `beginner`.
+Mostre um jogo com o código fácil de acompanhar. Na [galeria](https://sprig.hackclub.com/gallery), procure a tag `beginner`.
 
 Aqui estão alguns jogos que atendem aos critérios:
 
-- [Skoban](https://editor.sprig.hackclub.com/?file=https://raw.githubusercontent.com/hackclub/sprig/main/games/sokoban.js)
-- [Penguin Slide](https://editor.sprig.hackclub.com/?file=https://raw.githubusercontent.com/hackclub/sprig/main/games/penguin_slide.js)
-- [Nomis](https://editor.sprig.hackclub.com/?file=https://raw.githubusercontent.com/hackclub/sprig/main/games/nomis.js)
+- [Sokoban](https://sprig.hackclub.com/gallery/sokoban)
+- [Penguin Slide](https://sprig.hackclub.com/gallery/penguin_slide)
+- [Nomis](https://sprig.hackclub.com/gallery/nomis)
+
+## Preparação (2 minutos)
+
+Peça à turma que abra o [jogo inicial](https://sprig.hackclub.com/gallery/getting_started), aperte **Run** e clique dentro do jogo. Experimentem as teclas W, A, S e D. No começo, só S e D funcionam. Pra quais direções ainda não dá pra andar?
 
 ## Ferramentas (3 minutos)
 
-Abra o kit de ferramentas e descreva rapidamente as diferentes coisas que você pode fazer. O ponto aqui não é explicar todas as funções. É apenas para dar às pessoas uma noção do que é possível e onde procurar ajuda. Gaste apenas alguns minutos fazendo isso! Confira o trecho abaixo para pesquisar todas as funções do Sprig.
+Mostre onde ficam o mapa, os desenhos dos personagens e os blocos `onInput` no código. Abra a aba **Toolkit** pra turma saber onde consultar as funções do Sprig.
 
-Certifique-se de dizer às pessoas **como salvar arquivos**. 
+## Mão na massa! (28 minutos)
 
-Para salvar adicione um nome assim:
+Peça ao pessoal que siga o tutorial ao lado do editor. O primeiro desafio é andar nas quatro direções. Depois de cada mudança, é só apertar **Run** e clicar no jogo de novo pra testar.
 
-```
-/*
-@title: o_nome_do_jogo
-@author: lucas_honda
-*/
-```
+Se alguém travar, comparem o código com o das teclas S e D. Qual coordenada muda? Ela aumenta ou diminui? Pra quem terminar cedo, proponha criar uma fase com uma solução diferente.
 
-E então aperte `salvar`.
-
-Arquivos recentes estão disponíveis no menu. Um asterisco ao lado do arquivo significa que suas alterações atuais não foram salvas. Os arquivos são salvos no armazenamento local do seu navegador. Eles só estarão acessíveis no computador que você está usando no momento e no navegador que você está usando. **A maneira mais confiável de salvar é baixar o arquivo `js`**.
-
-## Diga às pessoas para codar! (resto do tempo de oficina disponível)
-
-Diga às pessoas para começarem a trabalhar no [tutorial](https://editor.sprig.hackclub.com/?id=47c2809923efc54b4ae6b2c2d444274a).
-
-Depois que as pessoas concluírem o tutorial, incentive a começar a pensar em seu próprio jogo. Muitas vezes, uma boa maneira de criar um jogo original é começar com um existente e adicionar uma nova mecânica a ele. Confira os jogos marcados como `hackable` para encontrar bases remixáveis.
+Antes de fechar o editor, peça a cada participante que salve uma cópia do código num arquivo `.js` que possa abrir no próximo encontro.
 
 ## Compartilhar (10 minutos)
 
 Reúna a atenção de todos e peça que compartilhem seus jogos com você. Pergunte se alguém gostaria de fazer uma demonstração do jogo para o grupo. Celebre o trabalho e use como uma chance para cada pessoa obter feedback, inspiração e motivação.
 
-Se os jogos estiverem completos, [faça um PR](https://sprig.hackclub.com/share) para enviá-los à galeria e [ganhe um console Sprig](https://sprig.hackclub.com/).
-
-## Referência
-
-O kit de ferramentas é essencialmente todas as funções que adicionamos ao Sprig, caso contrário, é apenas JavaScript. Para obter mais informações sobre essas funções, consulte a documentação em português [aqui](https://github.com/hack-club-brasil/sprig-docs-portuguese).
-
-```
-const jogador = "j";
-const parede = "p";
-
-setLegend(
-    [ jogador, bitmap`.` ],
-    [ parede, bitmap`.` ],
-);
-
-setBackground(parede);
-
-const fase = map`.`
-setMap(fase);
-
-setSolids([ jogador, parede ]);
-setPushables({
-  [jogador]: [parede]
-})
-
-getFirst(spriteType);
-getAll(spriteType);
-getTile(x, y);
-tilesWith(spriteType0, spriteType1, ...);
-addSprite(x, y, spriteType);
-clearTile(x, y);
-
-addText("string", { x, y, color: [r, g, b] });
-
-clearText();
-
-onInput("w", () => {});
-afterInput(() => {});
-
-const melodia = tune`...`
-playTune(melodia)
-playTune(melodia, 5)
-const playback = playTune(melodia, Infinity)
-playback.end()
-
-width();
-height();
-```
+O jogo ainda está pela metade? Troquem de teclado e deixem um colega testar a fase. Perguntem o que foi mais difícil e escolham uma coisa pra melhorar até o próximo encontro.

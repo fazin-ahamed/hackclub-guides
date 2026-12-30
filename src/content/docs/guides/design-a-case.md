@@ -10,11 +10,8 @@ category: "Cases and enclosures"
 difficulty: intermediate
 time: "2 hours"
 source: "https://fabricate.hackclub.com/docs/guides-case"
+changed: improved
 ---
-
-# Case
-
-## Making a Case
 
 ### Planning
 
@@ -22,7 +19,7 @@ Always start with planning! You should never jump into designing anything blindl
 
 ### Importing Your PCBs
 
-Step one is exporting your PCB from KiCad and importing it into your CAD software. To do that, go to File > Export > STEP.
+Step one is exporting your PCB from KiCad. In the PCB Editor choose **File → Export → STEP**. If your version groups the 3D formats together, choose STEP in the export dialog.
 
 Before exporting, make sure all your footprints have a 3D model attached. You can check this by opening the KiCad 3D viewer. I noticed my header 3D models were missing, so I quickly assigned them.
 
@@ -38,39 +35,41 @@ Now open the data side panel, go to Recent Data, find the board you just saved, 
 
 ![Fusion's data panel with the saved board](https://cdn.hackclub.com/019e1961-ef3c-750e-8120-c9a0904b2a9a/Fusion360_2DRW98em7G.gif)
 
-Then rotate it so it sits flat on the XY plane.
+Then rotate it so it sits flat on the XY plane. We'll make a flat base with standoffs and a separate cover with walls that rest on the base.
+
+For a first model, try a 2 mm floor, walls and roof, with 0.2 mm of clearance around each side of the PCB. These are starting dimensions for the sketch. Adjust them for your board, fasteners and printer. Measure the tallest component on each face, including pins and solder joints.
 
 ### Building The Enclosure Body
 
-I'll start by creating a base for the bottom of the case. Normally you could just have a solid block on the bottom and mount the PCB on top, but here the header pins extend below the PCB, so a solid block won't work since the pins would collide with it. 
+I'll start by creating a base for the bottom of the case. Normally you could just have a solid block on the bottom and mount the PCB on top, but here the header pins extend below the PCB, so a solid block won't work since the pins would collide with it.
 
 To do this, click Create Sketch and select the bottom face of the PCB as the plane.
 
 ![The board upside down in Fusion, with its pins pointing down](https://cdn.hackclub.com/019e1961-f382-77af-ad8f-fefdabc09454/Fusion360_wkPmgB9R2N.gif)
 
-From there, sketch circles slightly larger than the screw holes and finish the sketch.
+Press `P` to project the mounting holes. Sketch a larger circle concentric with each hole to form a ring. Leave room for the screw to pass through the center and keep the outer diameter clear of components. Finish the sketch.
 
 ![A sketch on the bottom of the board with circles around the screw holes](https://cdn.hackclub.com/019e1961-f670-7dbb-b427-5873822d4131/Fusion360_dc3zaynpGQ.png)
 
-Select these 4 outer circles and extrude them by pressing `E`. Extrude up by 2mm, which is just enough to clear the bottom of the pin headers.
+Select the four rings and press `E`. Extrude away from the underside of the PCB as new bodies. I used 2 mm here. Yours should be taller than the longest pin or solder joint underneath, with a little space to spare.
 
 ![Side view of the board with 2mm standoffs that clear the pins](https://cdn.hackclub.com/019e1961-f891-7a6d-9610-071da32475d6/Fusion360_DEGZzjXEth.png)
 
-Then create another sketch on the top face of these new standoffs, and project the board geometry onto it by pressing `P` and selecting the board.
+Then create another sketch on the ends of the standoffs farthest from the PCB, and project the board geometry onto it by pressing `P` and selecting the board.
 
 ![The board outline projected onto a new sketch](https://cdn.hackclub.com/019e1961-fd34-7388-86d1-d9718eb8a820/Fusion360_uIbYs0nTcp.gif)
 
-Then extrude everything up, excluding the screw holes.
+Offset the projected outline **outwards by 0.2 mm** for the inside of the cover. Offset that new loop **outwards by another 2 mm** for the outside. The base extends to this outer loop. Select all regions inside it except the screw holes. Extrude 2 mm away from the PCB using **Join** so all four standoffs become part of the base.
 
 ![Extruding the base around the board](https://cdn.hackclub.com/019e1962-0327-72d5-a60a-ed08b4609fec/Fusion360_DqH622NlFo.gif)
 
-Next, design the top cover. To do that, create an offset from the bottom face and extrude it to the top, making sure to extrude it as a new body rather than joining it to the existing one.
+Show the same sketch again. Select just the ring between the two offsets and extrude in the opposite direction as **New Body**. For the wall height, add the standoff height, PCB thickness, height of the tallest component above the board and your chosen headroom. The walls should meet the base at the bottom and clear the tallest part at the top.
 
 ![A sketch with an offset around the base](https://cdn.hackclub.com/019e1962-0aad-7224-997e-3e6fcb0489b7/Fusion360_B6a3jvl3eZ.gif)
 
 ![Extruding the walls of the case around the board](https://cdn.hackclub.com/019e1962-19ce-7a11-ab11-d7b78110a65e/Fusion360_DTAQ9tWgTC.gif)
 
-Then close the top by creating a sketch on the top plane and extruding it up to seal it.
+On top of the walls, sketch the full outer profile and extrude it 2 mm away from the board. Use **Join** to attach this roof to the walls. Hide the board and check that the base and cover are separate bodies.
 
 ![Closing the top of the case](https://cdn.hackclub.com/019e1962-28f8-7004-8173-6ae40b90157a/Fusion360_PecVa32OoG.gif)
 
@@ -82,20 +81,22 @@ Let's start by adding screw posts so the case can be closed securely. We need to
 
 ![A section view that shows the board inside the case](https://cdn.hackclub.com/019e1962-357a-70eb-a60b-dd7bcdb1d180/Fusion360_JPd6ibcL58.gif)
 
-Now create the part where the screw will thread into. You have two options: either create a hole for a heatset insert, or create a hole slightly smaller than your screw and thread directly into the plastic. Both are valid approaches. Heatset inserts are generally more durable and can handle being screwed and unscrewed many times without wearing out. Threading directly into plastic is simpler and cheaper, but works best for cases that won't be opened and closed frequently, as the plastic threads can strip over time.
+The screws will enter through the **bottom**. Each one passes freely through the base, a standoff and an existing PCB mounting hole, then threads into a post on the **cover**. Check the head fits under the base and the shaft fits the board before sizing the posts.
 
-I'll thread directly into plastic, so I'll create a 1.9mm hole at the screw point and then a larger surrounding hole sized to leave enough clearance from nearby components, which in this case was 5mm.
+Start a sketch on the PCB's top plane. Project each mounting-hole center and draw two concentric circles. The outside sets the post diameter. The inside sets the pilot hole for a screw that threads into plastic, or the bore for a heat-set insert. Use the fastener manufacturer's dimensions and try one post on a scrap print first. My sketch shows a 1.9 mm pilot and a 5 mm post for this design.
 
 ![A sketch of screw posts in the four corners, seen from above](https://cdn.hackclub.com/019e1962-3a42-7609-8473-442394190511/Fusion360_tug9h87iY2.png)
 
-Then draw lines from the edge of the circle to the edge of the board.
+If there's room for reinforcement, draw two lines from each outer circle to the inner case wall to make a rib. Keep these ribs clear of the PCB components.
 
 ![Close-up of a screw post sketch with a 1.9mm hole and a 5mm circle around it](https://cdn.hackclub.com/019e1962-3cb8-78d6-9baf-0f1fd86c093f/Fusion360_nNXTFxs8t5.png)
 
-Now extrude these to the top of the case. To do so, turn off the analysis, hide the bottom body and the PCB, then extrude.
+Turn off the analysis, hide the base and the PCB, then extrude the rings and any ribs up to the **inside face of the roof** using **Join**. Leave the pilot holes open at the PCB end.
 
 ![The inside of the top case with screw post sketches in the corners](https://cdn.hackclub.com/019e1962-424f-7d84-9554-817ad2b4d366/Fusion360_wZAuSIySSW.gif)
 ![Extruding the screw posts](https://cdn.hackclub.com/019e1962-4d99-7f56-a88f-0b26d1e35020/Fusion360_tXqp2lFQWb.gif)
+
+Bring back the PCB and base. Check a section through each screw axis. If a base or standoff hole is too tight, cut a clearance hole through that body only. Measure the distance from under the screw head to the post entrance. Add the thread engagement specified for your fastener and check that the screw ends inside the post, short of the roof.
 
 Next, add cutouts for the USB-C port and headers. You can either change the opacity of the body to see inside, or enable the section analysis again. Sketch on the face where the USB-C port is, project its geometry, add a small offset, and cut it out.
 
@@ -113,9 +114,9 @@ I won't be implementing those here though. I want you to think it through and co
 
 ### Adjusting For Tolerances
 
-In manufacturing, you always have to account for tolerance. The part you design on your computer will never come out perfectly identical to the design, but it'll be close. For most FDM printers, the tolerance is about ±0.2mm. So to make sure things fit properly, we need to offset the case body from the PCB by 0.2mm on each side.
+Clearance is the space you design in. Tolerance describes how much the manufactured dimensions can vary. We already allowed 0.2 mm per side in the wall sketch. For a 40 mm board, that would give a 40.4 mm opening. Don't add that gap a second time.
 
-That's pretty straightforward: create a sketch on the body face, offset by 0.2mm, and extrude to the PCB edge.
+Use [Inspect → Interference](https://help.autodesk.com/cloudhelp/ENU/Fusion-Model/files/GUID-A6629113-B137-4EDE-B3B2-C9F1F3BA83D1.htm) with the board and both halves visible. Check that the USB cable housing can reach the socket and that there's room to fit the lid over any projecting parts. [Printer fit varies](https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135), so print a short section with one post and the port first. Change the original offsets if it's tight.
 
 ![A see-through view of the case with the board inside it](https://cdn.hackclub.com/019e1962-6971-7b69-a2ed-f30dff0ede10/Fusion360_DiCNSh8UrP.png)
 
@@ -135,8 +136,6 @@ Once you're happy with the look, click the Render button, set your settings, and
 
 ![Fusion rendering the finished case](https://cdn.hackclub.com/019e1962-71c5-79b5-9c51-7c698032ac7d/Fusion360_1OMaFmQ4ZO.gif)
 
-And you're done!!
+### Test the fit
 
----
-
-*First published on [fabricate.hackclub.com](https://fabricate.hackclub.com/docs/guides-case). Moved here with small layout changes.*
+Save the design and export the base and cover separately for your slicer. Leave the PCB out of the print files. Set the board on the standoffs, lower the cover onto the base and check that the seam closes without force. Fit the screws from underneath. If tightening them bends the board or leaves a gap, stop and check the post heights and screw lengths.

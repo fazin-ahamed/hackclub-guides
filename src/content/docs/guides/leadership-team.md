@@ -14,24 +14,27 @@ time: "15 minutes"
 last_checked: "2026-12-19"
 imported: true
 finish: false
+changed: rewritten
 ---
 
-To put it straight, your leadership team is the most important part of your club. Clubs are nothing more than the people they consist of and, as a result, the people doing the organizing determine whether you succeed or die.
+Start with your next meeting. If you were away that day, who could open the room, welcome a new member and help someone whose code won’t run? Those are good people to invite onto your leadership team.
 
-We strongly recommend having a leadership team of 2-3 co-founders. This [article](http://www.paulgraham.com/founders.html) has a good overview of general good practices when picking co-founders (it's written for people starting companies, but applies to Hack Clubs).
+## Try leading one meeting together
 
-On top of that, we have a few recommendations specifically for Hack Club co-founders:
+We recommend starting with two or three people. Here’s a plan for a 15-minute conversation before you commit to a whole semester.
 
-- **Not everyone needs to be technical**
-  - There will be a **ton** of non-technical work. One of Reddit's two co-founders didn't know how to program.
-- **Your team should be representative**
-  - Diversity in tech sucks. At nearly every Hack Club, the demographics of the members matches the demographics of the leaders – having a gender ratio on the leadership team that representative of the gender ratio at the school is the most effective method we've found for making sure Hack Clubs are inclusive to all.
-- **You want at least one super technical co-founder**
-  - No explanation needed
-- **You want at least one super charismatic co-founder**
-  - The quality of your club doesn't matter if nobody shows up. You need at least one co-founder that's extremely charismatic and can get people excited about what you're doing.
-- **You should be wary of democracy**
-  - A common pitfall is to create a democratic selection process where everyone has an equal vote on decisions. We've found that this tends not to work because it makes it too easy for less-active leaders to override decisions of the club president. People can have a say, but make sure your team can act and make decisions without being blocked.
+1. **List the jobs together (3 minutes).** Include booking the room, sending reminders, testing the project, greeting new members and cleaning up. Ask what each person enjoys and what they’d like to learn.
+2. **Choose one owner and one backup for each job (5 minutes).** Invite someone who knows how to make newcomers feel welcome, even if they’ve never written code. Ask someone familiar with the project to try it on a school computer. Pair them with a beginner so the instructions get a second look.
+3. **Agree on what happens if plans change (4 minutes).** Pick where you’ll post updates and who can make a last-minute call. If the room is locked, for example, one leader can find the teacher while another stays by the door to direct arrivals.
+4. **Set a check-in (3 minutes).** After the meeting, ask what went well, what took longer than expected and which jobs to swap next time. Give everyone a chance to try leading before settling on permanent roles.
+
+Copy this into a shared note and replace the examples with your own names and dates.
+
+| Job | Lead | Backup | Ready by |
+| --- | --- | --- | --- |
+| Confirm room and send directions | Sam | Jo | Monday |
+| Test the project and save a demo | Jo | Ali | Wednesday |
+| Welcome members and start the demo | Ali | Sam | Thursday before the meeting |
 
 ## Can I Lead The Club Myself?
 
@@ -42,3 +45,5 @@ You may—it's your club. That said, what if you're
 - stressed out by the amount of work it takes to lead your club
 
 Co-leaders can share the workload and help cover absences, but a solo leader can still build a good club. Choose a setup that fits your club, and plan for coverage and leadership transitions.
+
+Before the end of term, invite a newer member to run part of a meeting. Give them access to the shared plans and have them walk you through how they’d set up the next session.

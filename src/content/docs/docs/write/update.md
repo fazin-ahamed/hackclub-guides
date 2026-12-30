@@ -11,14 +11,14 @@ One guide and one kind of change per pull request. A typo fix and a rewrite of s
 
 Title it `Update <guide file name>: <what you changed>`, like `Update blink: use the new Arduino IDE screenshots`. For the body, use the [update template](https://github.com/fazin-ahamed/hackclub-guides/blob/main/.github/PULL_REQUEST_TEMPLATE/update-guide.md). It asks which guide, what changed, why, and how you checked.
 
-In the front matter, set `last_checked` to today's date and add yourself to `credits` with what you did. Leave `authors` and `source` alone. They credit the people who wrote the guide first.
+In the front matter, add yourself to `credits` with what you did. Set `last_checked` to today only if you followed the entire guide and got the promised result. If you fixed or added steps in someone else's guide, set `changed: improved`, or `changed: rewritten` when most of the text is new. Leave `authors` and `source` alone. They credit the people who wrote the guide first.
 
 ## Quick fix in your browser
 
 This suits a typo, a broken link or one wrong line.
 
 1. On the guide, press **Edit** under the title. GitHub opens the file and makes you a copy (a fork).
-2. Make the change. Set `last_checked:` near the top to today's date, like `last_checked: 2026-12-20`. If the guide has no such line, add one right above the closing `---`.
+2. Make the change. For a partial check, leave the date alone and describe the steps you tested in the pull request.
 3. Press **Commit changes**, then **Propose changes**.
 4. On the next page, paste the [update template](https://github.com/fazin-ahamed/hackclub-guides/blob/main/.github/PULL_REQUEST_TEMPLATE/update-guide.md) into the description, fill it in, give the pull request a title in the format above and press **Create pull request**.
 
@@ -34,7 +34,7 @@ Use this when you need to run the guide's code, add pictures or rewrite steps.
    npm run update-guide -- blink --name "Your Name" --for "updating it for Arduino IDE 2" --github your-username
    ```
 
-   It sets `last_checked` to today, adds you to `credits` and prints a link for the pull request. Leave out `--name` and `--for` if you only want the date changed. To add pictures too, see [On your computer](#on-your-computer) below.
+   This adds you to `credits` and prints a link for the pull request. After a full check, include `--checked` to record today’s date, or run `npm run update-guide -- blink` to update just the date. To add pictures too, see [On your computer](#on-your-computer) below.
 4. Make your change and check it with `npm run dev`, at `http://localhost:4321/guides/blink/`.
 5. Commit and push, then open the link the script printed, filling in your username and branch name. It opens a pull request with the update template already in the description.
 

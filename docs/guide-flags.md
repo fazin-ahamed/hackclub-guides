@@ -4,7 +4,11 @@ A running list of guides flagged for review. Add each flagged guide under the ma
 
 Flags: `bad` · `needs work` · `rewrite` · `outdated` · `delete` · add more when needed (like `merges`)
 
-The last full pass was on 27 December 2026. It cleared everything else that was here: the Replit and Glitch workshops were rewritten, the Jolts chapters no longer show raw MDX, the info pages of ended programs are gone, and the duplicates were merged. [The port audit](port-audit/README.md) has the details.
+The [review log](quality-review.csv) covers all 573 guides in the original review. On 27 December 2026 we checked the 166 initial picks again and repaired 215 of the 232 score-3 guides still on main after [#41](https://github.com/fazin-ahamed/hackclub-guides/pull/41) consolidated two duplicates. On 29 December 2026 Jerry read the 176 guides that were going to be cut. 48 of them stay, so the site has 428 English guides and 35 translations. [Verdicts on the cut guides](cut-guide-verdicts.md) has the decision for each one, and [cut-guides.csv](cut-guides.csv) lists every guide that was taken off on purpose. Don't add those again. The original score describes the version before repairs. The revision column explains the final decision. [Checked guides](checked-guides.md) says which guides Jerry has read and which are still open.
+
+Judge a guide by whether someone can complete it today. An old publication date alone is fine. Look for missing setup steps, retired tools, inaccessible files, unfinished lessons and program requirements that no longer make sense. Check source history before excluding work for AI authorship. Keep the old address working when removing a guide.
+
+A review or a code check alone doesn’t earn a `last_checked` date. Record that date when someone follows the whole guide and gets the expected result.
 
 ## Needs work
 
@@ -31,27 +35,12 @@ The last full pass was on 27 December 2026. It cleared everything else that was 
 - [ ] [Development Teams](https://github.com/fazin-ahamed/hackclub-guides/blob/main/src/content/docs/guides/club-development-teams.md): 2
 - [ ] [Animated 3D Models](https://github.com/fazin-ahamed/hackclub-guides/blob/main/src/content/docs/guides/3d-models-with-zdog.md): 1
 - [ ] [Dungeon Crawler Overworld](https://github.com/fazin-ahamed/hackclub-guides/blob/main/src/content/docs/guides/dungeon-crawler.md): 1
-- [ ] [Git and GitHub](https://github.com/fazin-ahamed/hackclub-guides/blob/main/src/content/docs/guides/git-and-github.md): 1
 - [ ] [Web Login](https://github.com/fazin-ahamed/hackclub-guides/blob/main/src/content/docs/guides/login-auth.md): 1
 - [ ] [Password Hashing Demo with Python](https://github.com/fazin-ahamed/hackclub-guides/blob/main/src/content/docs/guides/python-password-generator.md): 1
 - [ ] [Space Bar Games](https://github.com/fazin-ahamed/hackclub-guides/blob/main/src/content/docs/guides/space-game.md): 1
-- [ ] [Running a Club Fair Booth](https://github.com/fazin-ahamed/hackclub-guides/blob/main/src/content/docs/guides/club-fairs.md): 1
-- [ ] [Growing Attendance with Handouts](https://github.com/fazin-ahamed/hackclub-guides/blob/main/src/content/docs/guides/club-growing-attendance.md): 1
 
 > These pictures are gone from the site that held them, and the Internet Archive has no copy that loads. The steps make sense without them, but a new screenshot would help, most of all in the first few guides. [lost-pictures.csv](port-audit/lost-pictures.csv) has every old address and what the picture showed.
 
 - [ ] Old newsletters: 58
 
 > 41 were on Google and 17 on postal.hackclub.com, which doesn't answer any more. The 17 are marked "Lost picture" on the page. Someone at Hack Club may still have the files.
-
-### Two guides on one topic
-
-- [ ] [Fallen: Tamagotchi Tutorial](https://github.com/fazin-ahamed/hackclub-guides/blob/main/src/content/docs/guides/fallen-tamagotchi-tutorial.md)
-
-> The older all-in-one guide covers the same project as the newer Fallen and Jolts Tamagotchi chapters. Kept on purpose for now, since each program may want its own version.
-
-### Short guides
-
-- [ ] [Tamagotchi: Customize your board](https://github.com/fazin-ahamed/hackclub-guides/blob/main/src/content/docs/guides/fallen-tamagotchi-customize-your-board.md)
-
-> Fewer than 150 words. Fine as a step of the Tamagotchi series, but it could say more.

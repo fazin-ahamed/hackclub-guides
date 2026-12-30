@@ -12,13 +12,14 @@ difficulty: intermediate
 time: "30 minutes"
 finish: false
 imported: true
+changed: improved
 ---
 
 Linux apps are desktop applications that run on various Linux distributions (like Ubuntu, Fedora, or Arch). The goal is that people can download and launch your app without compiling the source code themselves.
 
-## Recommended Format: AppImage
+## Choosing a format
 
-The easiest and most reliable way to distribute a Linux app is using **AppImage**. An AppImage is a single file that contains your app and all its dependencies. It runs on almost all Linux distributions without needing root permissions or installation.
+Electron and Tauri have built-in packaging tools. For a Python or native app, first build an executable, then use the AppDir steps below to turn it into an **AppImage**. An AppImage gives people one file to run, but it still needs a compatible CPU and system libraries.
 
 ### How to use an AppImage
 
@@ -38,7 +39,7 @@ You should include these instructions in your `README.md` so people know how to 
 ### Electron Apps
 If you are using Electron, `electron-builder` makes it incredibly easy to generate Linux builds.
 
-In your `package.json`, configure the Linux target:
+On Linux, install `electron-builder` with `npm install --save-dev electron-builder`. Add this field inside your `package.json` object, with a comma between fields.
 
 ```json
 "build": {
@@ -52,30 +53,65 @@ In your `package.json`, configure the Linux target:
 Then run your build command (e.g., `npx electron-builder --linux`).
 
 ### Tauri Apps
-Tauri natively supports building for Linux. It outputs `.deb` and `.AppImage` by default when running on a Linux host.
+For a Tauri project with the npm CLI, request the [AppImage bundle](https://v2.tauri.app/distribute/appimage/) on Linux.
 
 ```bash
-npm run tauri build
+npm run tauri build -- --bundles appimage
 ```
 :::caution[Important for Tauri]
 You must build Tauri Linux apps from a Linux machine or an Ubuntu WSL/Docker environment. You cannot cross-compile for Linux from macOS or Windows easily.
 :::
 
 ### Python Apps
-Use `PyInstaller` to bundle your Python app into a single executable file:
+In the virtual environment where `python main.py` already works, build a single executable.
 
 ```bash
-pip install pyinstaller
-pyinstaller --onefile --windowed main.py
+python -m pip install pyinstaller
+python -m PyInstaller --onefile --name my-app main.py
+./dist/my-app
 ```
-This will create a standalone executable in the `dist/` folder that you can distribute. You can also package it as a `.tar.gz` archive to include any external assets like images or configuration files.
+
+If it starts correctly, close it and use `dist/my-app` below.
 
 ### C++ / Rust / Go (Native Binaries)
-Compile your application for Linux (`x86_64` architecture) and package the resulting binary along with any required assets into a `.tar.gz` archive.
+
+Build a release binary on Linux for the CPU you want to support. For example, in a Go application run `go build -o dist/my-app .` and test with `./dist/my-app`. Substitute your own binary path below if you used a different build system.
+
+### Turn either executable into an AppImage
+
+For this example you'll need a self-contained executable, a 256 × 256 PNG named `my-app.png` and [appimagetool](https://github.com/AppImage/appimagetool/releases) for your architecture. Save the tool alongside the icon as `appimagetool.AppImage`.
+
+An [AppDir](https://docs.appimage.org/reference/appdir.html) is a directory with an executable named `AppRun`, an icon and a desktop entry. Our executable doubles as the launcher.
 
 ```bash
-tar -czvf my-app-linux-x86_64.tar.gz my-app assets/
+mkdir MyApp.AppDir
+cp dist/my-app MyApp.AppDir/AppRun
+chmod +x MyApp.AppDir/AppRun appimagetool.AppImage
+cp my-app.png MyApp.AppDir/
+ln -s my-app.png MyApp.AppDir/.DirIcon
 ```
+
+Save this as `MyApp.AppDir/my-app.desktop`. `Icon` matches the PNG filename without the extension.
+
+```ini
+[Desktop Entry]
+Type=Application
+Name=My App
+Exec=AppRun
+Icon=my-app
+Categories=Utility;
+Terminal=false
+```
+
+Run these from the directory containing `MyApp.AppDir`.
+
+```bash
+./appimagetool.AppImage MyApp.AppDir MyApp.AppImage
+chmod +x MyApp.AppImage
+./MyApp.AppImage
+```
+
+Open a feature that uses an asset, then try the AppImage outside your project folder. The tool packs what you put in the directory. It won't discover missing libraries or images for you.
 
 ## Other Formats
 

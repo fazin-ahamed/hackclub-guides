@@ -13,12 +13,8 @@ languages: ["C++"]
 difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fe8-adeb-74b6-9172-af5be9e78e90/0thumbnail.png"
-imported: true
+changed: improved
 ---
-
-_Want to build this & get your arduino for free? High schoolers in the US can get an electronics kit for free through The Bin._
-
-# Meme Songs with Arduino
 
 This workshop uses an Arduino-compatible board and C++ sketches in Tinkercad.
 
@@ -67,7 +63,7 @@ Basic science lesson time! The humps of the wave are called wave crests, and the
 
 What's the point, you say? The frequency of the wave is directly related to what you hear! The higher the frequency, the higher the [pitch](https://www.wikiwand.com/en/Pitch_(music)), and vice versa. This forms the basis for [**music notes**](https://www.wikiwand.com/en/Musical_note). 
 
-This is important because Arduino has no idea what a music note is, and neither does the buzzer we'll be programming. To specify what note we want to play, we need to give Arduino the hertz value. For example, the note C4 is about 261.6 hz! For a full list of notes and their frequencies, check out this link. We'll be using that list soon to arrange the coffin dance.
+This is important because Arduino has no idea what a music note is, and neither does the buzzer we'll be programming. To specify what note we want to play, we need to give Arduino the hertz value. For example, the note C4 is about 261.6 hz! For a full list of notes and their frequencies, check out [this list](https://gist.github.com/mikeputnam/2820675). We'll be using that list soon to arrange the coffin dance.
 
 
 
@@ -258,13 +254,13 @@ Hit **Start Simulation** once more and you should see the sounds alternating fro
 
 ![woohoo](https://cdn.hackclub.com/01a28fe8-c567-7ef5-bd5e-488962f3eec7/tenor.gif)
 
-The hard part is done, let's make some music now! Referring to this link with all the possible notes and frequencies, here's how to play the coffin dance (replace `loop()` contents):
+The hard part is done, let's make some music now! Using the [list of notes](https://gist.github.com/mikeputnam/2820675), here's how to play the coffin dance (replace `loop()` contents):
 
 ```cpp
 void loop() {
 
-  play(329, 200); // F-4
-  play(329, 70);  // F-4
+  play(329, 200); // E-4
+  play(329, 70);  // E-4
   play(493, 100); // B-4
   play(440, 200); // A-4
   play(392, 200); // G-4
@@ -274,7 +270,7 @@ void loop() {
   play(440, 150); // A-4
   play(392, 80); // G-4
   play(369.99, 100); // F#-4
-  play(329, 150); // F-4
+  play(329, 150); // E-4
   play(246.94, 150); // B-3
   
   
@@ -285,7 +281,7 @@ void loop() {
   play(392, 70); // G-4
   
   
-  play(329, 150); // F-4
+  play(329, 150); // E-4
   play(246.94, 150); // B-3
   
   
@@ -297,7 +293,7 @@ void loop() {
 }
 ```
 
-Go ahead and paste that in and hit **Run Simulation** if you want to hear the coffin dance. I put in the note names in the comments besides each note so you can reference the note frequencies page above to create your own songs!
+Go ahead and paste that in and hit **Run Simulation** if you want to hear the coffin dance. I put in the note names in the comments besides each note so you can look them up in the [list of notes](https://gist.github.com/mikeputnam/2820675) to create your own songs!
 
 The final code is available in the demo at the top of this page. If you have a syntax error or a logic error, go ahead and cross-check against that.
 
@@ -305,7 +301,7 @@ The final code is available in the demo at the top of this page. If you have a s
 
 ![yay](https://cdn.hackclub.com/01a28fe8-c78b-7d36-9719-21fc77d6ab93/tenor.gif)
 
-This program went over the basics of how to make music; there's a lot to be changed! See if you can mess with note durations to create chords (since Arduino does not support playing multiple notes at once), arrange your own songs, etc. If you think your creation is epic, please do share it with the Hack Club community!
+This program went over the basics of how to make music; there's a lot to be changed! See if you can mess with note durations to create something that sounds like a chord (an Arduino Uno can only play one tone at a time), arrange your own songs, etc. If you think your creation is epic, please do share it with the Hack Club community!
 
 Here are some branches of the project that build upon the code written in this workshop:
 

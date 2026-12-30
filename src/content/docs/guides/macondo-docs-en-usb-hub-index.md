@@ -15,18 +15,19 @@ build_next: [macondo-docs-en-usb-hub-schematics]
 # USB Hub Guide
 Made by [@Rudy](https://github.com/Outdatedcandy92)
 
-For another USB hub walkthrough, see [Build a USB Hub](/guides/usb-hub/), a separate beginner-friendly batch guide.
 
-**By the end of this guided project you'll have designed your own custom USB hub and ordered it as a real, assembled circuit board.** No prior PCB experience needed. This first page is the gentle on-ramp: you'll set up your free EasyEDA account, create a project, and get comfortable with the two editors you'll live in (the Schematic editor and the PCB editor). The hands-on building starts in the next page, so treat this one as your map of the workspace.
+**By the end of this guided project you'll have designed your own custom USB hub and learned how to get an assembly quote.** No prior PCB experience needed. This first page is the gentle on-ramp: you'll set up your free EasyEDA account, create a project, and get comfortable with the two editors you'll live in (the Schematic editor and the PCB editor). The hands-on building starts in the next page, so treat this one as your map of the workspace.
 
 **What you'll need**
 
 - A free `EasyEDA Pro` account (we'll make it together below). It's online, so there's nothing to install.
 - A few minutes to click around. You don't need to memorize anything here, you're just getting your bearings.
 
-::tip{title="Keep a journal as you go"}
-This is a guided project, so log your progress in your journal as you work through each page. There's a reminder banner at the top of every page in this guide with a link if you need it.
-::
+:::tip[Keep a journal as you go]
+If you like, save a screenshot after each step and jot down what you changed. Those notes come in handy when you want to retrace a connection later.
+:::
+
+Designing the board is free. Ordering one costs money and is optional. The videos show a simplified circuit for practice. Before manufacturing, review the downstream power and clock connections in [the schematic guide](/guides/macondo-docs-en-usb-hub-schematics/).
 
 For this tutorial we're going to be using `EasyEDA Pro` , it's a free and online tool that we'll use to design our fancy USB hub!
 

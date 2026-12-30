@@ -12,19 +12,14 @@ time: "15 minutes"
 finish: false
 imported: true
 license: "CC BY-SA 4.0"
+changed: rewritten
 ---
 
-Building a Discord/Slack bot? **You should use PM2**. PM2 is the easiest way to keep Node.js, Python, Bun, and other simple scripts running in the background. (If you're running a compiled backend service or something system-level, you should check out our guide on [Systemd](/guides/nest-systemd/); it's likely a better fit!)
+Building a Discord or Slack bot? PM2 can keep it running after you close the terminal, restart it if it crashes and restore it when your Linux server boots.
 
-*Note: "My-bot" is used as a filler in commands. You should change this before running commands.*
+### 1. Installation
 
-#### 1. Installation
-
-First, update your container and install both Node.js and npm using this command:
-
-```bash
-apt update && apt install nodejs npm -y
-```
+Use the same account that normally runs your project. Install a current [Node.js LTS release](https://nodejs.org/en/download/) with npm if `node -v` or `npm -v` is missing. A user-level Node version manager lets you install PM2 without root.
 
 Now, install PM2:
 
@@ -32,9 +27,9 @@ Now, install PM2:
 npm install -g pm2
 ```
 
-#### 2. Start Your Bot
+### 2. Start Your Bot
 
-Navigate to your project folder, then use the following commands to start your app, based on which language you're using.
+Open your project folder and check that the bot runs normally, then stop that copy with Ctrl+C. Pick **one** command below. Use your actual entry file and choose a name in place of `my-bot`. That name is how you'll find the process again.
 
 **Node.js:**
 
@@ -54,44 +49,23 @@ Bun:
 pm2 start "bun run index.ts" --name "my-bot"
 ```
 
-#### 3. Make it Survive Reboots
-
-When you inevitably need to restart or your LXC goes down, you want your bot to come back online without having to manually start it again. Run this command to make it survive reboots:
-
-```bash
-pm2 startup && pm2 save
-```
-
-Now you should be good to go!
-
-#### 4. Additional/Useful Commands:
-
-Listing all apps:
+If your Python bot uses a virtual environment, use its interpreter path, for example `--interpreter .venv/bin/python`.
 
 ```bash
 pm2 list
-```
-
-Checking logs:
-
-```bash
-pm2 logs my-bot
-```
-
-Restarting a bot/app:
-
-```bash
-pm2 restart my-bot
-```
-
-Stopping a bot/app:
-
-```bash
-pm2 stop my-bot
-```
-
-Viewing logs (this command shows the last 100 lines):
-
-```bash
 pm2 logs my-bot --lines 100
 ```
+
+Look for `online` in the process list. The second command shows the latest output and keeps watching for new lines. If the restart count keeps climbing, check the first error in those logs. Press Ctrl+C to leave the log viewer. The bot keeps running.
+
+### 3. Make it survive reboots
+
+Run `pm2 startup` as your regular user. On a supported system, PM2 prints a command for an administrator to run. Check that the username, home directory and Node path are yours, then run that generated command if you have permission. On a managed server you may need the administrator to do this part.
+
+Once that [startup service](https://pm2.keymetrics.io/docs/usage/startup/) is installed, run `pm2 save` as the bot's user. This records the current list of apps to restore at boot. Check `pm2 list` after the next reboot.
+
+### 4. Manage your bot
+
+- `pm2 restart my-bot` picks up changes to your code.
+- `pm2 stop my-bot` pauses the bot. Use `pm2 restart my-bot` to bring it back.
+- `pm2 delete my-bot` removes it from PM2 without deleting your project files. Save the updated list with `pm2 save`. If the list is empty, use `pm2 save --force` to clear the saved list too.

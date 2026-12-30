@@ -14,19 +14,28 @@ difficulty: beginner
 time: "20 minutes"
 finish: false
 imported: true
+changed: rewritten
 ---
-
-:::note
-First written for OnBoard, a Hack Club PCB grant program whose repository is now archived, so its grant steps have been left out.
-:::
 
 First time ordering from JLCPCB, or PCBs in general? Or do you just need a refresher on ordering PCBs? Either way, you're in the right place!
 
 ## Getting Gerbers
-PCB fabs take files called Gerbers. These are essentially outputted directions from whatever software you used (EasyEDA, KiCAD, etc) that contains information about the copper on the board, any silkscreen designs you have, and where to drill holes. Getting Gerbers is easy. They will usually be under some sort of `export` or `output` section of your software.
+
+Gerbers describe the layers of your PCB. A separate drill file tells the factory where to make the holes. Run the design-rule checker first and fix errors and unconnected nets.
+
+For a bare board in KiCad, open **File → Plot** in the PCB Editor. Select **Gerber**, choose an empty output folder and include all copper layers, both solder masks, the silkscreen layers you use and **Edge.Cuts**. Click **Plot**, then **Generate Drill Files** and generate Excellon files in the same folder with the same origin. Check the layers together in Gerber Viewer, including the drill holes. Zip the files together.
+
+### If you want assembly too
+
+You'll need a **BOM** (which part goes at each reference like R1) and a **CPL** (where each part goes, on which side and at what rotation).
+
+1. In KiCad's Schematic Editor, add an `LCSC Part #` field in the Symbol Fields Table. Enter the matching part number for each component to assemble. Save and update the PCB from the schematic.
+2. In KiCad's **Plugin and Content Manager**, install **Fabrication Toolkit** and apply the changes. Open the PCB Editor, click the toolkit button and generate the fabrication files. [JLCPCB's KiCad instructions](https://jlcpcb.com/help/article/how-to-generate-the-bom-and-centroid-file-from-kicad) show the screens.
+3. Look in the `production` folder for the Gerber ZIP, `bom.csv` and `positions.csv`. Check that the references match between the two CSVs and that the positions use millimeters. Use this ZIP with these CSVs so all three describe the same revision.
 
 ## Uploading to JLCPCB
-Once you have your Gerbers, make sure they are zipped up. This is so that you can upload the folder all in one piece.
+
+Open [JLCPCB's quote page](https://cart.jlcpcb.com/quote) and upload the Gerber ZIP. Wait for the board preview. If the outline, dimensions, layer count or holes don't match your design, stop and check the export. Keep the two assembly files separate for the next stage.
 
 ## What the Heck are These Settings?
 PCB fabs have *A LOT* of settings for board manufacturing, and JLCPCB is no exception. Here's a rundown on what each section means:
@@ -38,45 +47,33 @@ PCB fabs have *A LOT* of settings for board manufacturing, and JLCPCB is no exce
 - **Layers**: These are the number of copper layers that are in your design. This field should be auto filled with what JLCPCB detects in your Gerbers. 2 or 4 layer PCBs are the most common. Note that anything 6 and above will cost more!
 - **Dimensions**: The size of your PCB. Field should be auto-populated based off of your gerbers.
 - **PCB QTY**: Number of PCBs you're ordering. The minimum is usually 5.
-- **Product Type**: Don't worry too much about this setting. It mostly deals with what level of care JLCPCB needs to handle your boards with (i.e medical cannot have lead on it). Keep it Industrial/Consumer Electronics.
+- **Product Type**: Choose the category that describes how the board will be used.
 
 ### PCB Specifications
 ![PCB specifications for JLCPCB](https://cdn.hackclub.com/01a2b49b-22cc-79e9-9ef5-7ac2fcc2ce18/PCB-specifications.png)
 - **Different Design**: This is the number of designs within your gerber files. This number will be automatically calculated, so don't worry too much about it!
 - **Delivery Format**: Do you want single cut PCBs? Or is your board small enough to be made into a panel? For most boards, `Single PCB` will be enough. If your board is key-chain sized, think about whether you want to make it into a panel. If you have questions about panelization, send them into [`#electronics`](https://hackclub.slack.com/archives/C056AMWSFKJ)
-- **PCB Thickness**: This is the thickness of your board. The default size is 1.6 mm. Do not change this unless you need to - a thickness outside 0.8 to 1.6 mm forces JLC to use Standard PCBA, which is very expensive.
-- **PCB Color**: This is the color of the PCB! Colors other than green, blue, or black can be significantly more expensive, so be careful.
-- **Surface Finish**: The coating on the board's pads to protect the exposed copper from corrosion and make soldering easier. HASL is a silvery solder finish. Leaded HASL is cheapest, but it's only a small upcharge for safer lead-free HASL. ENIG is a gold plated finish. It's more expensive than lead-free HASL, but it's very pretty.
-
-<!--
-### High-spec Options
-![High spec options](https://cdn.hackclub.com/01a2b49b-295e-7bdb-944a-3b6ccb8c702c/high-spec-options.png)
-- **Outer Copper Weight**:
-- **Via Covering**:
-- **Board Outline Tolerance**:
-- **Confirm Production File**:
-- **Remove Order Number**:
-- **Flyer Probe Test**:
-- **Gold Fingers**:
-- **Castellated Holes**:  -->
+- **PCB Thickness**: Match the thickness you designed for, especially if the PCB fits inside a case or an edge connector.
+- **PCB Color**: Pick a solder mask color and check whether the quote changes.
+- **Surface Finish**: HASL coats pads in solder. ENIG leaves a flat gold finish. Check your assembly requirements and compare the quoted prices.
 
 ### PCB Assembly
-Choose one of the two assembly options for your PCB, [assembly by JLCPCB](#assembly-by-jlcpcb) is the quickest and easiest.
+Leave assembly off for bare boards. Turn it on if you want JLCPCB to place parts for you.
 
 #### Assembly by JLCPCB
 ![JLCPCB's PCB Assembly options for a frog-shaped board](https://cdn.hackclub.com/01a2b49b-3246-774f-bdfc-354cddb02ef5/assembly.png)
 
-- **PCBA Type**: Economic. Standard PCBA is very expensive. Some parts, like some connectors and daughter boards, or alternate board thicknesses (outside 0.8 to 1.6 mm) require Standard PCBA.
-- **PCBA Qty**: Instead of soldering parts to all 5 boards, you can choose to get just 2 to save money. They'll ship the other 3 boards without any components on them to you.
-- **Confirm Parts Placement**: JLCPCB will manually check whether your parts are oriented correctly for a small fee.
+- **PCBA Type**: Check whether your board and components qualify for Economic assembly. Compare the quote with Standard if needed.
+- **PCBA Qty**: Choose how many boards to populate. Check which side or sides have components.
+- **Confirm Parts Placement**: Check the quoted fee and whether you want to review placement before assembly.
 
-Then on the next screen, upload the `bom.csv` and `positions.csv` (from KiCAD) or `BOM_PCB.csv` and `PickAndPlace.csv` (from EasyEDA).
+On the assembly page, upload `bom.csv` in the BOM slot and `positions.csv` in the CPL slot. Click **Process BOM & CPL**.
 
 ![JLCPCB's bill of materials page with the matched parts](https://cdn.hackclub.com/01a2b49b-3a2e-79f5-8864-21f173574e14/BOM.png)
 
 After that you'll be able to select which parts you want JLCPCB to assemble for you.
 
-If parts like the NFC antenna are unselected, that's fine, just go ahead and click 'Do Not Place' on the popup.
+Check every part number, package and stock warning. Choose **Do Not Place** only for positions you intentionally want empty. Resolve missing parts or plan to solder them yourself.
 
 Then, on the orientation screen, make sure all your assembly components are rotated correctly and touching the right pads[^orient]. If there are many issues, go back and check your input files.
 
@@ -87,26 +84,19 @@ Then, on the orientation screen, make sure all your assembly components are rota
 #### Assemble yourself with a stencil
 Don't want to pay extra to JLCPCB for assembly? DIY assembly is a great way to save costs and learn a little at the cost that you'll have to supply your own components and have the appropriate tools.
 
-This option is for ***advanced hackers*** only.
-
-At a minimum, you'll need to have a soldering iron + solder, solder paste and a heat gun or heated solder reflower.
+For hand soldering you can skip the stencil. If you plan to reflow surface-mount parts, check the paste openings and choose the stencil side to match your layout.
 
 **Select the Stencil option in JLCPCB**
 ![JLCPCB Stencil Ordering](https://cdn.hackclub.com/01a2b49b-4abc-7a23-b142-df120024b35b/stencil.png)
 
-See [How to use a PCB Stencil](https://www.youtube.com/watch?v=5AyxuuFjZSI) and [How to Use PCB Stencil-Step by Step Guideline](https://www.pcbelec.com/how-to-use-pcb-stencil.html) for some guides on how to start the process.
-
 ### Cart
-After you reach the cart, **click checkout** and fill out the information.
 
-> To avoid excess shipping fees or customs, check out [`the Shipping Tips`](https://github.com/hackclub/OnBoard/blob/main/community/shipping.md) doc!
-
- And in the 3rd box, you can select either "Pay after Review" or "Pay Directly", and click "Submit Order".
-
-![JLCPCB's Submit Order step with Pay Directly selected](https://cdn.hackclub.com/01a2b49b-5383-7745-8e52-f9978215355a/submit-order.png)
+Review the preview, quantities, selected parts and total cost. You can stop here if you only wanted a quote. If you're ordering, check the options for payment and production file confirmation before checkout.
 
 ### PCB Review
 
-Then, once you go to [My Orders](https://jlcpcb.com/user-center/orders/), you should see something like this:
+After ordering, open **My Orders** in your account and check the status. If an engineer asks about the design, compare the flagged area with your PCB and respond before proceeding.
 
 ![An order awaiting payment on the My Orders page](https://cdn.hackclub.com/01a2b49b-5a75-73ed-b0e1-dfdd424ad074/cart.png)
+
+If you requested [production file confirmation](https://jlcpcb.com/help/article/how-to-confirm-the-production-file), download the prepared files when prompted. Open them in a Gerber viewer and compare the outline, slots, drill locations, copper and silkscreen with your original. Request a correction if anything changed unexpectedly. Approve only once they match, then check the order status for any outstanding payment or placement review.

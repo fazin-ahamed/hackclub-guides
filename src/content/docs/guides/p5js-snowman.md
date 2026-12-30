@@ -8,10 +8,11 @@ source: "https://keyframe.hackclub.com/docs/p5js/"
 topics: ["Web"]
 category: "Graphics and animation"
 languages: ["JavaScript"]
+ysws: keyframe
 difficulty: beginner
 time: "1 hour"
-finish: false
 imported: true
+changed: improved
 ---
 
 Welcome to the p5.js tutorial page! In this guide, you'll learn the basics of p5.js and make a snowman who's scared of the dark.
@@ -20,7 +21,7 @@ Welcome to the p5.js tutorial page! In this guide, you'll learn the basics of p5
 
 ## What is p5.js?
 
-[p5.js](https://p5js.org) is a beginner-friendly and free-to-use art tool that extends [Javascript](https://www.javascript.com/), a programming language that websites use. In technical terms, p5.js is a Javascript *library*, which means it contains a bunch of code, and bunch of blocks of code (functions) that specialize in making web graphics.
+[p5.js](https://p5js.org) is a beginner-friendly and free-to-use art tool that extends [JavaScript](https://www.javascript.com/), a programming language that websites use. In technical terms, p5.js is a JavaScript *library*, which means it contains a bunch of code, and bunch of blocks of code (functions) that specialize in making web graphics.
 
 p5.js can be used to make art, animations, and even games! Their website, [p5js.org](https://p5js.org), has many tutorials, guides, and a large, active community.
 
@@ -31,7 +32,13 @@ There are two ways to code with p5js:
 1. [p5.js web editor](https://editor.p5js.org/) (online text editor)
 2. p5.js with [VSCode](https://code.visualstudio.com) (local text editor)
 
-The [p5.js tutorial page](https://p5js.org/tutorials/setting-up-your-environment/) has a good guide for setting up both these environments. For beginners, I reccomend using the [p5js web editor](https://editor.p5js.org/).
+The [p5.js tutorial page](https://p5js.org/tutorials/setting-up-your-environment/) has a good guide for setting up both these environments. For beginners, I recommend using the [p5js web editor](https://editor.p5js.org/).
+
+This sketch uses p5.js 2. In the editor’s file list, open `index.html` and find the script that loads `p5.js` or `p5.min.js`. Replace **that line** with this one, keeping the script for `sketch.js` below it.
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/p5@2.4.0/lib/p5.min.js"></script>
+```
 
 ## Basic commands
 
@@ -56,7 +63,7 @@ function draw() {
 There are two functions in *sketch.js*:
 
 - `setup()` runs its code once at the beginning of the program.
-- `draw()` repeatedly runs its code 60 times a second after `setup()`.
+- `draw()` tries to run its code 60 times a second after `setup()`.
 
 Inside these functions are two lines of code:
 
@@ -118,8 +125,6 @@ triangle(
 
 Finally, add a smiley face using the [arc()](https://p5js.org/reference/p5/arc/) function!
 
-![Solution icon](https://cdn.hackclub.com/01a2b495-0f24-7043-aec8-e9f50759e568/solution.png)I need help with the arc() function!
-
 The `arc()` function has 6 input values (parameters):
 
 - **x**: How far from the left the center of the arc is
@@ -127,11 +132,11 @@ The `arc()` function has 6 input values (parameters):
 - **width**: How wide the arc is
 - **height**: How tall the arc is
 - **start**: Where the arc begins, measured in radians (ie. `PI/2`)
-- **stop**: Where the arc ends, measured in radians (ie. `2PI`)
+- **stop**: Where the arc ends, measured in radians (ie. `TWO_PI`)
 
 Here's an example of an `arc()` function:
 
-`arc(20, 30, 80, 50, PI, 2PI);`
+`arc(20, 30, 80, 50, PI, TWO_PI);`
 ![Visual explainer on how to use the arc() function in p5.js](https://cdn.hackclub.com/01a2b495-16df-73b9-9eed-c7db423d84eb/arc.png)
 ![Unit circle marked with radians](https://cdn.hackclub.com/01a2b495-1ec9-7cbe-829f-a3c64a564cce/unitcircle.png)
 
@@ -145,7 +150,7 @@ arc(200, 225, 50, 25, 0, PI);
 
 ### Getting mouse input
 
-Let's code the snowman's eyes to follow our mouse pointer and blink when we click the screen! We'll need to two 'drawings' for the eyes: one open, and one closed.
+Let's code the snowman's eyes to follow our mouse pointer and blink when we click the screen! We'll need two 'drawings' for the eyes: one open, and one closed.
 
 Start with open eyes using the [circle()](https://p5js.org/reference/p5/circle/) function:
 
@@ -198,11 +203,11 @@ if ( x ) {
 }
 ```
 
-The [mouseButton](https://p5js.org/reference/p5/mouseButton/) object has a *left* property that's set to `true` or `false` depending if the left mouse-click button is down. Use the `mouseButton.left` property in an if-statement to change the eyes from open to closed.
+Use [`mouseIsPressed`](https://p5js.org/reference/p5/mouseIsPressed/) to tell whether a mouse button is down. Replace the eye drawings with this conditional, leaving `fill(0)` above it.
 
 **Solution:**
 ```js
-if (mouseButton.left) {
+if (mouseIsPressed) {
   // closed eyes
   //   x1        y1        x2        y2
   line(168+mouseX/40, 180+mouseY/40, 176+mouseX/40, 180+mouseY/40);
@@ -236,20 +241,19 @@ On Visual Studio Code, open the Explorer panel, then right-click on the empty sp
 
 Before drawing images onto the canvas, you need to load them into p5.js with [loadImage()](https://p5js.org/reference/p5/loadImage/).
 
-Run `loadImage()` in the [setup()](#basic-commands) function: p5.js can crash if you try to load your images 60 times a second in the [draw()](#basic-commands) function!
+Replace your existing `setup` with this block. Loading each image once keeps the browser from requesting it again every frame.
 
 ```js
+let hat, bow;
+
 async function setup() {
+  createCanvas(400, 400);
   hat = await loadImage("hat.png");
   bow = await loadImage("bow.png");
 }
 ```
 
-![Solution icon](https://cdn.hackclub.com/01a2b495-0f24-7043-aec8-e9f50759e568/solution.png)What's async and await?
-
-Javascript runs its code one line at a time, so if one line of code takes a long time to execute, then the entire website has to wait for that line of code to run. *Asynchronous* functions run in the background so that Javascript can run multiple lines of code at once.
-
-To make a function asynchronous, add `async` in the front of the function. To run an function asynchronously, add `await` before the function.
+`loadImage()` needs time to fetch an image. Marking `setup` as `async` lets us use `await` to pause that function until each image is ready. The browser can still respond to other events while it waits. We declare `hat` and `bow` outside the function so `draw` can use them too.
 
 Now that your images are loaded, you can call the [image()](https://p5js.org/reference/p5/image/) function in the [draw()](#basic-commands) function to insert the pictures into the canvas.
 
@@ -276,8 +280,6 @@ Your snowman now has a fire fit!
 
 We'll have the space key turn the background to night and make the snowman sad. Check if the space key is pressed by passing "Space" in the [keyIsDown()](https://p5js.org/reference/p5/keyIsDown/) function.
 
-![Solution icon](https://cdn.hackclub.com/01a2b495-0f24-7043-aec8-e9f50759e568/solution.png)I need more help!
-
 Make an [if statement](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else) that checks if `keyIsDown("Space")` is true. If the space key is pressed, [color the background](https://p5js.org/reference/p5/background/) black. Otherwise, color it blue.
 
 **Solution:**
@@ -292,17 +294,63 @@ if (keyIsDown("Space")) {
 
 (Want to use a different key? Take a look at the [KeyboardEvent.key](https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_key_values) list!)
 
-For the smiley face, turn that smiley face into a frown by setting its start and stop values as 0 and PI.
+For the smiley face, turn that smiley face into a frown by setting its start and stop values to `PI` and `TWO_PI` for the upper half of the ellipse.
 
 **Solution:**
 ```js
 if (keyIsDown("Space")) {
-  arc(200,230,50,25,PI,0);
+  arc(200,230,50,25,PI,TWO_PI);
 } else {
   arc(200,225,50,25,0,PI);
 }
 ```
 ![A snowman with a pink party hat and bowtie sitting on a blue sky with a grassy field, smiling but frowning when the sky turns dark](https://cdn.hackclub.com/01a2b494-f9f5-7966-a3c2-77ec32b917df/final.gif)
+
+## Put it all together
+
+Here’s the complete `sketch.js`. Put `hat.png` and `bow.png` beside it and press Play. Click the preview so it receives keyboard input. Hold the mouse button to blink, then hold Space to see the frown.
+
+```js
+let hat, bow;
+
+async function setup() {
+  createCanvas(400, 400);
+  hat = await loadImage("hat.png");
+  bow = await loadImage("bow.png");
+}
+
+function draw() {
+  const night = keyIsDown("Space");
+  if (night) background(0);
+  else background(56, 161, 206);
+
+  fill(123, 201, 97);
+  rect(0, 300, 400, 100);
+  fill(255);
+  circle(200, 300, 100);
+  circle(200, 250, 100);
+  circle(200, 200, 100);
+  fill(255, 153, 51);
+  triangle(200, 200, 200, 225, 275, 212);
+
+  fill(255);
+  if (night) arc(200, 230, 50, 25, PI, TWO_PI);
+  else arc(200, 225, 50, 25, 0, PI);
+
+  const dx = mouseX / 40;
+  const y = 180 + mouseY / 40;
+  fill(0);
+  if (mouseIsPressed) {
+    line(168 + dx, y, 176 + dx, y);
+    line(208 + dx, y, 216 + dx, y);
+  } else {
+    circle(172 + dx, y, 5);
+    circle(212 + dx, y, 5);
+  }
+  image(hat, 165, 75, hat.width / 4, hat.height / 4);
+  image(bow, 175, 245, bow.width / 4, bow.height / 4);
+}
+```
 
 You've finished the tutorial! Congrats on making it this far! Now it's time to make your own animation.
 

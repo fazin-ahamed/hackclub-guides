@@ -12,23 +12,18 @@ category: "Music and sound"
 difficulty: intermediate
 time: "2-3 hours"
 imported: true
+changed: improved
 ---
+
+This guide will teach you to make a script that turns a .mid file into a level, which makes charting easier! You just tell it the lowest and highest notes in your song. By the end you'll have a 4-lane rhythm game: notes fall toward a hit line in time with a song, you press 1 / 2 / 3 / 4 to hit them, and you get Perfect / Good / Miss plus a score and combo. The note chart is a MIDI file, so you can make levels in any music editor.
 
 ## Map Your Song
 
-This guide will teach you to make a script that turns any .mid file into a level, which makes charting easier! You just tell it the lowest and highest notes in your song. Before you start your game, let's make a song! You can do this various ways. 
+Before you start your game, let's make a song! You can do this various ways. You need two files of the same music: the audio (`.ogg`, `.wav` or `.mp3`) that the player hears, and a `.mid` file that tells the game when each note falls.
 
-_Disclaimer: The Godot Midi Plugin is not yet exportable as a web-playable_
+Use a short original track with a steady tempo. In your music editor, leave at least two seconds of silence before the first note, then export the same section as audio and MIDI. Keep the silence in both files. That's how long the first note needs to fall! Start with one note at a time so you can hit them all.
 
-#### Option 1: Use an existing song with a Midi file
-
-Choose a song that already exists and find a .mid file for it! 
-
-#### Option 2: Make your own
-
-Recreate a song in a music software and export it as a Midi file. This is quite tedious, but that's what I did. 
-
-I recreated "Why can't I be you?" by the Cure using this [Online Sequencer](https://onlinesequencer.net/)! I found sheet music of it online and searched up the BPM. 
+We'll play in the desktop editor. The Godot MIDI 0.3.0 download doesn't include a web build.
 
 ### Find your highest and lowest note
 
@@ -38,32 +33,28 @@ Your script needs these as numbers, not note names. To turn a note name like **A
 
 **number = (octave + 1) × 12 + note**
 
-C | C# | D | D# | E | F | F# | G | G# | A | A# | B  
----|---|---|---|---|---|---|---|---|---|---|---  
-0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11  
-  
+C | C# | D | D# | E | F | F# | G | G# | A | A# | B
+---|---|---|---|---|---|---|---|---|---|---|---
+0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11
+
 For example, **A#3** = (3 + 1) × 12 + 10 = **58**.
 
 **Heads up:** music editors don't all number octaves the same way, so your numbers might be 12 off. If all your notes end up in one lane later, add `print(event["note"])` at the top of `_on_midi_note`, run the game, and use the smallest and biggest numbers from the Output panel instead.
 
 ## Install Godot MIDI
 
-### How to make your rhythm game
-
-By the end of this guide you'll have a 4-lane rhythm game: notes fall toward a hit line in time with a song, you press 1 / 2 / 3 / 4 to hit them, and you get Perfect / Good / Miss plus a score and combo. The note chart is a MIDI file, so you can make levels in any music editor.
-
 #### What you need
 
-  * Godot 4.2.2 or newer (the addon requires it)
+  * Godot 4.2.2 or newer
   * [Godot MIDI](https://github.com/nlaha/godot-midi) by nlaha, from the Asset Library or its GitHub releases page
-  * Your song as `.ogg` or `.wav` or `.mp3` and your chart as `.mid` from the last page
+  * Your song as `.ogg` or `.wav` or `.mp3` and your chart as `.mid`, from [Map Your Song](#map-your-song)
 
 
 
 ### Set up the project and install Godot MIDI
 
-  1. Open the Godot project you made during setup. The Compatibility or Forward+ renderer both work.
-  2. Download the latest release from the [Godot MIDI GitHub page](https://github.com/nlaha/godot-midi). Extract the .zip. 
+  1. Create a new Godot project, or open the one you want the game in. The Compatibility or Forward+ renderer both work.
+  2. Download the compiled ZIP from the [Godot MIDI 0.3.0 release](https://github.com/nlaha/godot-midi/releases/tag/0.3.0). Extract the .zip.
   3. Copy the `godot_midi` folder into `res://addons/`.
 
 
@@ -77,7 +68,9 @@ By the end of this guide you'll have a 4-lane rhythm game: notes fall toward a h
 ![plugin menu](https://cdn.hackclub.com/01a2b494-f9ff-70d6-bda1-285345b68415/plugin.png)
 
   5. Restart Godot if the MidiPlayer node doesn't show up in the Add Node dialog.
-  6. Make a `res://songs/` folder and drag in `song.ogg` and `song.mid`. Godot imports the `.mid` automatically through the addon.
+  6. Make a `res://songs/` folder and drag in your audio file and MIDI file. This guide calls them `song.ogg` and `song.mid`. Godot imports the `.mid` automatically through the addon.
+
+If Godot says it can't load the plugin's library on a Mac, check the [Godot MIDI issues page](https://github.com/nlaha/godot-midi/issues): in the 0.3.0 download, the macOS files don't have the names the plugin's settings file asks for.
 
 
 
@@ -85,7 +78,7 @@ By the end of this guide you'll have a 4-lane rhythm game: notes fall toward a h
 
 ### Make the main scene
 
-First, make a `scenes` folder in the FileSystem panel (right-click `res://` → **Create New → Folder**). Save all your scenes and scripts in there. The script on a later page loads `res://scenes/note.tscn`, so the folder name matters!
+First, make a `scenes` folder in the FileSystem panel (right-click `res://` → **Create New → Folder**). Save all your scenes and scripts in there. The script further down loads `res://scenes/note.tscn`, so the folder name matters!
 
 Create a new scene, save it as `res://scenes/main.tscn`, and add the following nodes:
 
@@ -116,11 +109,11 @@ Now hook up the song files you added to `res://songs/`:
 
 ### Set up the hit zones
 
-Inside `hitzones`, add an `Area2D` node and name it `hitzone_0`. Inside that node, make a `CollisionShape2D`. That's the area where your game is going to detect if the note falls in place. Set the Shape to a **RectangleShape2D** and double click to open another menu to set the dimesnsions. Make it **80 × 120**. The height is your timing window: a taller zone is easier to hit.
+Inside `hitzones`, add an `Area2D` node and name it `hitzone_0`. Inside that node, make a `CollisionShape2D`. That's the area where your game is going to detect if the note falls in place. Set the Shape to a **RectangleShape2D** and double click to open another menu to set the dimensions. Make it **80 × 120**. The height is your timing window: a taller zone is easier to hit.
 
 ![Setting Dimensions](https://cdn.hackclub.com/01a2b495-1bbd-7c85-9300-e55d4d06a829/collisionshape.png)
 
-Now make 3 more by CTRL + C and CTRL + V, it should rename them automatically to 1, 2, 3!
+Now make 3 more: select `hitzone_0` and press Ctrl+D (Cmd+D on a Mac) to duplicate it, three times. Godot should name the copies `hitzone_1`, `hitzone_2` and `hitzone_3`.
 
 ![hitzones with hitzone_0 to hitzone_3](https://cdn.hackclub.com/01a2b495-25d3-7423-83a3-401930a0c822/hitzones.png)
 
@@ -159,7 +152,7 @@ Create a new scene with this tree and save it as `res://scenes/note.tscn`:
 
   * `note` (`Area2D`): this has to be an **Area2D** , not a Node2D, or the hit zones can't detect it
     * `ColorRect`: what the note looks like. Make it 80 × 80 and set its position to (-40, -40) so it's centered on the note.
-    * `CollisionShape2D`: give it a RectangleShape2D, also 80 × 80 and make sure it's area is the same of ColorRect.
+    * `CollisionShape2D`: give it a RectangleShape2D, also 80 × 80, so it covers the same area as the ColorRect.
 
 
 
@@ -185,7 +178,7 @@ Name your four actions **exactly** `lane_0`, `lane_1`, `lane_2` and `lane_3`. Fo
 
 ### Making the notes fall
 
-We need to make a script to our notes actually fall! Click the 'add script icon' and save it to `res://scenes/note.gd`
+We need to make a script so our notes actually fall! In `note.tscn`, select the `note` node, click the 'add script icon', and save the script as `res://scenes/note.gd`. Replace everything in it with the code below.
 
 ![note script](https://cdn.hackclub.com/01a2b495-7336-7d3e-8a15-f94b901013d0/notescript.png)
 
@@ -194,161 +187,158 @@ We need to make a script to our notes actually fall! Click the 'add script icon'
   * `_process(delta)` runs every frame. It moves the note down by `speed * delta`, so it falls at the same speed no matter the frame rate. Once it passes `miss_y`, it sends `missed` and deletes itself with `queue_free()`.
 
 
-```
+```gdscript
 extends Area2D
-    
-    signal missed
-    
-    var lane := 0
-    var speed := 300.0   # pixels per second, set by main.gd
-    var miss_y := 640.0  # past this point the note counts as missed
-    
-    func _process(delta):
-    	position.y += speed * delta
-    	if position.y > miss_y:
-    		missed.emit()
-    		queue_free()
-    
+
+signal missed
+
+var lane := 0
+var speed := 300.0   # pixels per second, set by main.gd
+var miss_y := 660.0  # past this point the note counts as missed
+
+func _process(delta):
+	position.y += speed * delta
+	if position.y > miss_y:
+		missed.emit()
+		queue_free()
 ```
 
 ### The mother script
 
-There's a lot to unpack here, so I'm going to go chunk by chunk. Attach a new script to your `main` node and save it as `main.gd`. Then add each chunk below **in order, in the same file**.
+There's a lot to unpack here, so I'm going to go chunk by chunk. Attach a new script to your `main` node and save it as `res://scenes/main.gd`. Delete the template code Godot puts in it, then add each chunk below **in order, in the same file**. Keep the indentation as shown, because GDScript uses it to tell which lines belong to a function.
 
 #### Setting up our values
 
   * `const` values never change while the game runs. Keeping them at the top means you can tweak the game in one place.
   * `preload` loads the note scene once, so we can make as many copies of it as we need.
-  * `@onready` waits until the scene has loaded, then grabs each node. The name after `$` has to match your Scene panel **exactly** , capital letters included. If one doesn't match, you'll get an error like `Attempt to call function ... on a null instance`.
+  * `@onready` waits until the scene has loaded, then grabs each node. The name after `$` has to match your Scene panel **exactly**, capital letters included. If one doesn't match, you'll get an error like `Attempt to call function ... on a null instance`.
 
 
 
-**Setting`LOWEST_NOTE` and `HIGHEST_NOTE`:** these split your song's notes into 4 lanes. Low notes go to the left lane and high notes go to the right. Open your `.mid` in your music editor and find the lowest and highest notes you used. Then convert them to MIDI note numbers, where middle C (C4) is 60 and each semitone up or down adds or subtracts 1. My Canon in D runs from D2 (38) to F#4 (66). If every note lands in one lane, these numbers are probably wrong.
-```
+**Setting `LOWEST_NOTE` and `HIGHEST_NOTE`:** these split your song's notes into 4 lanes. Low notes go to the left lane and high notes go to the right. Open your `.mid` in your music editor and find the lowest and highest notes you used. Then convert them to MIDI note numbers, where middle C (C4) is 60 and each semitone up or down adds or subtracts 1. The example range below runs from D2 (38) to F#4 (66). If every note lands in one lane, these numbers are probably wrong.
+```gdscript
 extends Node2D
-    
-    # Lane mapping: the lowest and highest MIDI note numbers in YOUR .mid file
-    const LOWEST_NOTE = 38
-    const HIGHEST_NOTE = 66
-    
-    const LANE_X = [426.0, 526.0, 626.0, 726.0] # x positions of our 4 lanes
-    const SPAWN_Y = -50.0 # where the notes start falling (just above the screen)
-    const HIT_Y = 560.0 # the y coordinate where the player needs to hit
-    const FALL_TIME = 2.0 # seconds a note takes to reach the hit line
-    const PERFECT_PX = 20.0 # within 20 px of the line counts as Perfect
-    
-    var note_scene := preload("res://scenes/note.tscn")
-    var score := 0
-    var combo := 0
-    
-    # grabs our nodes once the scene is ready
-    @onready var midi = $MidiPlayer
-    @onready var music = $AudioStreamPlayer
-    @onready var notes = $notes
-    @onready var hit_zones = $hitzones
-    @onready var score_label = $UI/Score
-    @onready var combo_label = $UI/Combo
-    @onready var judge_label = $UI/Judge
-    
+
+# Lane mapping: the lowest and highest MIDI note numbers in YOUR .mid file
+const LOWEST_NOTE = 38
+const HIGHEST_NOTE = 66
+
+const LANE_X = [426.0, 526.0, 626.0, 726.0] # x positions of our 4 lanes
+const SPAWN_Y = -50.0 # where the notes start falling (just above the screen)
+const HIT_Y = 560.0 # the y coordinate where the player needs to hit
+const FALL_TIME = 2.0 # seconds a note takes to reach the hit line
+const PERFECT_PX = 20.0 # within 20 px of the line counts as Perfect
+
+var note_scene := preload("res://scenes/note.tscn")
+var score := 0
+var combo := 0
+
+# grabs our nodes once the scene is ready
+@onready var midi = $MidiPlayer
+@onready var music = $AudioStreamPlayer
+@onready var notes = $notes
+@onready var hit_zones = $hitzones
+@onready var score_label = $UI/Score
+@onready var combo_label = $UI/Combo
+@onready var judge_label = $UI/Judge
 ```
 
   * `_ready()` runs once when the game starts.
   * A note needs `FALL_TIME` seconds to fall from the top to the hit line, so it has to spawn _before_ its beat. `note_offset` makes the MidiPlayer send note signals early without moving the music.
-  * `link_audio_stream_player` ties the music to the MIDI. They start, pause and stop together, and the notes don't drift away from the song.
+  * `link_audio_stream_player` ties the music to the MIDI. They start together. We turn off `auto_stop` so the last early MIDI event won’t cut off the audio while the final notes are still falling.
   * `midi.note.connect(...)` means "every time the MIDI plays a note, run `_on_midi_note`."
 
 
 
 #### Starting the song
-```
+```gdscript
 func _ready():
-    	midi.note_offset = FALL_TIME # fire note signals early so notes have time to fall
-    	midi.link_audio_stream_player([music]) # music stays in sync with the chart
-    	midi.note.connect(_on_midi_note)
-    	midi.play() # also starts the music
-    
+	midi.note_offset = FALL_TIME # fire note signals early so notes have time to fall
+	midi.auto_stop = false
+	midi.link_audio_stream_player([music]) # music stays in sync with the chart
+	midi.note.connect(_on_midi_note)
+	midi.play() # also starts the music
 ```
 
-If your notes reach the hit line about 4 seconds after the beat instead of on it, change the first line to `-FALL_TIME`.
+A positive offset sends the notes early. Keep the first two seconds of silence in both exports so the first note has time to fall.
 
 #### Spawning notes
 
-  * `_on_midi_note` runs for every MIDI event. We only care about a note starting (`NOTE_ON`), so we skip everything else. The `_` in `_track` tells Godot we're not using that value, so it doesn't show a warning.
+  * `_on_midi_note` runs for every MIDI event. We only care about a note starting (`NOTE_ON`), so we skip everything else. The plugin stores velocity in `data`. A note-on with zero velocity also ends a note. The `_` in `_track` tells Godot we're not using that value, so it doesn't show a warning.
   * The lane math splits your note range into 4 equal slices. `clampi(..., 0, 3)` keeps the answer between 0 and 3, even if a note falls outside your range.
   * `call_deferred` waits until it's safe to add the note. The MidiPlayer runs on a separate thread, and Godot only lets you add nodes from the main one.
   * `spawn_note` makes a copy of the note and puts it at the top of its lane. Its speed is distance ÷ time, so it reaches the hit line exactly `FALL_TIME` seconds later. Then it listens for the note's `missed` signal and adds the note to the `notes` node.
 
 
-```
+```gdscript
 func _on_midi_note(event, _track):
-    	if event["subtype"] != MIDI_MESSAGE_NOTE_ON:
-    		return
-    	var span = HIGHEST_NOTE - LOWEST_NOTE + 1
-    	var lane = clampi(int((event["note"] - LOWEST_NOTE) * 4.0 / span), 0, 3)
-    	# MidiPlayer runs on its own thread, so add nodes on the main thread
-    	spawn_note.call_deferred(lane)
-    
-    func spawn_note(lane):
-    	var n = note_scene.instantiate()
-    	n.lane = lane
-    	n.position = Vector2(LANE_X[lane], SPAWN_Y)
-    	n.speed = (HIT_Y - SPAWN_Y) / FALL_TIME
-    	n.missed.connect(_on_note_missed)
-    	notes.add_child(n)
-    
+	if event["subtype"] != MIDI_MESSAGE_NOTE_ON or event["data"] == 0:
+		return
+	var span = HIGHEST_NOTE - LOWEST_NOTE + 1
+	var lane = clampi(int((event["note"] - LOWEST_NOTE) * 4.0 / span), 0, 3)
+	# MidiPlayer runs on its own thread, so add nodes on the main thread
+	spawn_note.call_deferred(lane)
+
+func spawn_note(lane):
+	var n = note_scene.instantiate()
+	n.lane = lane
+	n.position = Vector2(LANE_X[lane], SPAWN_Y)
+	n.speed = (HIT_Y - SPAWN_Y) / FALL_TIME
+	n.missed.connect(_on_note_missed)
+	notes.add_child(n)
 ```
 
 #### Hitting notes
-```
+```gdscript
 func _unhandled_input(event):
-    	for lane in 4:
-    		if event.is_action_pressed("lane_%d" % lane):
-    			try_hit(lane)
-    
-    func try_hit(lane):
-    	var zone: Area2D = hit_zones.get_child(lane)
-    	var best = null
-    	var best_dist = INF
-    	for area in zone.get_overlapping_areas():
-    		var d = abs(area.global_position.y - HIT_Y)
-    		if d < best_dist:
-    			best = area
-    			best_dist = d
-    	if best == null:
-    		return # pressed with nothing there; ignore for now
-    	best.queue_free()
-    	if best_dist <= PERFECT_PX:
-    		register("Perfect")
-    	else:
-    		register("Good")
-    
+	for lane in 4:
+		if event.is_action_pressed("lane_%d" % lane):
+			try_hit(lane)
+
+func try_hit(lane):
+	var zone: Area2D = hit_zones.get_child(lane)
+	var best = null
+	var best_dist = INF
+	for area in zone.get_overlapping_areas():
+		if area.is_queued_for_deletion():
+			continue
+		var d = abs(area.global_position.y - HIT_Y)
+		if d < best_dist:
+			best = area
+			best_dist = d
+	if best == null:
+		return # pressed with nothing there; ignore for now
+	best.queue_free()
+	if best_dist <= PERFECT_PX:
+		register("Perfect")
+	else:
+		register("Good")
 ```
 
-  * `_unhandled_input` runs whenever a key is pressed. `"lane_%d" % lane` builds the names `lane_0` to `lane_3`, the actions you made at the top of this page.
+  * `_unhandled_input` runs whenever a key is pressed. `"lane_%d" % lane` builds the names `lane_0` to `lane_3`, the actions you made in [Map your inputs](#map-your-inputs).
   * `try_hit` gets that lane's hit zone and checks every note currently inside it. It keeps the note closest to the hit line.
   * If there's no note in the zone, nothing happens. Otherwise the note is deleted and graded: within `PERFECT_PX` of the line is a Perfect, and anywhere else in the zone is a Good. To make Good easier or harder, change the height of your hit zone's `CollisionShape2D`.
 
 
 
 #### Keeping score
-```
+```gdscript
 func _on_note_missed():
-    	register("Miss")
-    
-    func register(result):
-    	match result:
-    		"Perfect":
-    			score += 300
-    			combo += 1
-    		"Good":
-    			score += 100
-    			combo += 1
-    		"Miss":
-    			combo = 0
-    	judge_label.text = result
-    	score_label.text = "Score: %d" % score
-    	combo_label.text = "Combo: %d" % combo if combo > 1 else ""
-    
+	register("Miss")
+
+func register(result):
+	match result:
+		"Perfect":
+			score += 300
+			combo += 1
+		"Good":
+			score += 100
+			combo += 1
+		"Miss":
+			combo = 0
+	judge_label.text = result
+	score_label.text = "Score: %d" % score
+	combo_label.text = "Combo: %d" % combo if combo > 1 else ""
 ```
 
   * `_on_note_missed` runs when a note falls past the hit zone. That's the `missed` signal from `note.gd`.
@@ -357,11 +347,15 @@ func _on_note_missed():
 
 
 
+### Play it
+
+Save everything and press **F5** to run the project. The song starts, squares fall down the four lanes, and pressing a lane's key while a square is inside its hit zone clears it and adds to your score. If nothing falls, check the Output and Debugger panels for errors, and make sure `song.mid` is in the MidiPlayer's **MIDI** property.
+
 ## Polish Your Game
 
 ### Fix the timing
 
-Every setup has some audio and input lag. Add a small adjustment to `note_offset`, such as ±0.05 at a time, until hits feel right.
+Every setup has some audio and input lag. Add a small adjustment to `note_offset` in `_ready`, such as `FALL_TIME + 0.05`, and change it by 0.05 at a time until hits feel right. A bigger value makes the notes arrive earlier, and a smaller one makes them arrive later.
 
 ### Ideas to make your game cooler
 

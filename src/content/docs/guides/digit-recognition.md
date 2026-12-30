@@ -13,6 +13,7 @@ difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fe9-d5be-7f65-ad28-badf1928e346/0image.png"
 imported: true
+changed: improved
 ---
 
 Have you seen all the hype around machine learning and wondered what it's about and how to get started? Well, you're in the right place. In this workshop, we will be training a simple machine learning model to classify handwritten digits.
@@ -43,29 +44,27 @@ Add this in your newly-created Colab notebook:
 
 import numpy as np
 import matplotlib.pyplot as plt
-
-try:
-  # %tensorflow_version only exists in Colab.
-  %tensorflow_version 2.x
-except Exception:
-  pass
 import tensorflow as tf
 ```
 
+NumPy handles big grids of numbers, Matplotlib draws pictures, and TensorFlow does the machine learning.
+
 ### Load Training Data
 
-For any machine learning (and particularly deep learning) project, we need data. In our case, we need access to a dataset of thousands of handwritten digits. Lucky for us, [MNIST Images](http://yann.lecun.com/exdb/mnist/) does just that. The MNIST dataset was taken from the writing of US Census Bureau officials and high school students, and is commonly used to test/train simple machine learning models. Let's go ahead and load in the dataset using Keras.
+For any machine learning (and particularly deep learning) project, we need data. In our case, we need access to a dataset of thousands of handwritten digits. Lucky for us, [MNIST Images](https://keras.io/api/datasets/mnist/) does just that. The MNIST dataset was taken from the writing of US Census Bureau officials and high school students, and is commonly used to test/train simple machine learning models. Let's go ahead and load in the dataset using Keras.
 
 ```py
 nb_classes = 10 #the number of total classes, or categories that there are (0 - 9)
 
-# the data, shuffled and split between tran and test sets
+# the data, shuffled and split between train and test sets
 (X_train, Y_train), (X_test, Y_test) = tf.keras.datasets.mnist.load_data()
 print("X_train original shape", X_train.shape)
 print("y_train original shape", Y_train.shape)
 ```
 
-Run the code by clicking the Play button at the left. You should see this print out at the bottom.
+The model learns from the 60,000 training images. The 10,000 test images are kept aside, so that later we can check how well it reads digits it has never seen.
+
+Run the code by clicking the Play button at the left (or pressing Shift+Enter). You should see something like this print out at the bottom. The download and progress lines can look a little different in newer versions of TensorFlow, and that's fine.
 
 ```
 Downloading data from https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz
@@ -74,7 +73,7 @@ X_train original shape (60000, 28, 28)
 y_train original shape (60000,)
 ```
 
-Code in Colab is separatered into "cells", so you can separate the code you write and work with different data at different stages. Let's create a new code cell by hovering your mouse on the bottom of the current code cell:
+Code in Colab is separated into "cells", so you can separate the code you write and work with different data at different stages. Let's create a new code cell by hovering your mouse on the bottom of the current code cell:
 
 ![gif showing creating a new cell](https://cdn.hackclub.com/01a28fe9-d99f-709f-affd-a1d69e5b89b1/0screen_recording_2021-01-18_at_5.44.07_pm.gif)
 
@@ -100,6 +99,11 @@ The `plt.imshow` function converts the digit matrix (all the images are stored a
 print(X_train[0])
 print("Shape: " + str(X_train[0].shape))
 ```
+
+It prints a big grid of numbers. You don't need to read them all, but if you squint you can see the shape of a 5 in the non-zero values.
+
+<details>
+<summary>Show the full output</summary>
 
     [[  0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
         0   0   0   0   0   0   0   0   0   0]
@@ -159,6 +163,8 @@ print("Shape: " + str(X_train[0].shape))
         0   0   0   0   0   0   0   0   0   0]]
     Shape: (28, 28)
 
+</details>
+
 As you can see, each image is a matrix of size 28 pixels by 28 pixels. Each pixel is a value from 0 (black) to 255 (white), and numbers in between represent various shades of grey.
 
 ### Preparing the Data for Training
@@ -176,7 +182,7 @@ X_train = X_train.reshape(60000, 784)
 X_test = X_test.reshape(10000, 784)
 ```
 
-In order to scale all the [0->255] values to be in the range [0->1], we can simple divide the array itself by 255. With Numpy, simple division is applied element-wise, meaning that every element in the array will be divided by 255. In order for us to be able to do this, however, first we need to make sure that all the numbers are in the correct format: float32. 
+In order to scale all the [0->255] values to be in the range [0->1], we can simply divide the array itself by 255. (Neural networks learn more easily when their inputs are small numbers.) With Numpy, simple division is applied element-wise, meaning that every element in the array will be divided by 255. In order for us to be able to do this, however, first we need to make sure that all the numbers are in the correct format: float32.
 
 ```py
 X_train = X_train.astype('float32')
@@ -199,7 +205,7 @@ Testing matrix shape (10000, 784)
 
 Notice how the training shape went from (60000, 28, 28) to (60000, 784) - now our X data (input data) is ready to be used! Let's now modify our Y data as well.
 
-Right now, as we saw earlier that the output is simply what number an image is. While this is easy for us to understand, in order for the machine to understand all these categories (0, 1, 2, 3 ... 9), the output needs to be in an array format. For this we can use [one hot encoding](https://www.geeksforgeeks.org/ml-one-hot-encoding-of-datasets-in-python/). Essentially, each unique value (like 1, 2, 3, etc.) is given a "slot" in an array that is the size of the total number of unique values(in this case, there are 10 unique numbers). This allows us to convert a simple label format into a machine-readable array.
+Right now, as we saw earlier, the output is simply what number an image is. While this is easy for us to understand, in order for the machine to understand all these categories (0, 1, 2, 3 ... 9), the output needs to be in an array format. For this we can use [one hot encoding](https://www.geeksforgeeks.org/ml-one-hot-encoding-of-datasets-in-python/). Essentially, each unique value (like 1, 2, 3, etc.) is given a "slot" in an array that is the size of the total number of unique values(in this case, there are 10 unique numbers). This allows us to convert a simple label format into a machine-readable array.
 
 ```
 0 -> [1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
@@ -224,15 +230,24 @@ Green -> [0, 0, 1]
 
 This isn't too hard to implement from scratch. You can loop through all the data and append any unique elements to a list `uniqueElements`. Then for each element in the data, you can create a new array the same size as `uniqueElements` filled with zeros, and then set the spot corresponding to its index in the `uniqueElements` array to 1. If that sounded confusing, don't worry, since Keras has a function that can do this for us!
 
-```
+```py
 Y_train = tf.keras.utils.to_categorical(Y_train, nb_classes)
 Y_test = tf.keras.utils.to_categorical(Y_test, nb_classes)
 ```
+
+Run this cell only once. Running it a second time would encode the already-encoded labels, and training would fail with a shape error. Now check the first image and its label:
 
 ```py
 print(X_train[0])
 print(Y_train[0])
 ```
+
+The image is now one long list of 784 numbers between 0 and 1, and the last line is its label, 5, in one hot form:
+
+    [0. 0. 0. 0. 0. 1. 0. 0. 0. 0.]
+
+<details>
+<summary>Show the full output</summary>
 
     [0.         0.         0.         0.         0.         0.
      0.         0.         0.         0.         0.         0.
@@ -367,10 +382,11 @@ print(Y_train[0])
      0.         0.         0.         0.        ]
     [0. 0. 0. 0. 0. 1. 0. 0. 0. 0.]
 
+</details>
 
 ### Building the Neural Network
 
-Now we will build our neural network. The high-level tf.keras API makes this part much easier and does the heavy lifting for us. We will use a simple 3 layer fully-connected network.
+Now we will build our neural network. The high-level tf.keras API makes this part much easier and does the heavy lifting for us. We’ll use two fully connected layers, one to look for patterns and one to score each possible digit.
 
 ![neural network diagram](https://cdn.hackclub.com/01a28fe9-ddc1-75f1-b28e-f6feafc4b1d2/0image.png)
 
@@ -378,17 +394,29 @@ In a new cell, add:
 
 ```py
 model = tf.keras.Sequential([
-                              tf.keras.layers.Dense(512, input_shape=(784,)),
-                              tf.keras.layers.Activation('relu'),
-                              tf.keras.layers.Dropout(0.2),
-                              tf.keras.layers.Dense(10),
-                              tf.keras.layers.Activation('softmax')
+    tf.keras.Input(shape=(784,)),
+    tf.keras.layers.Dense(512),
+    tf.keras.layers.Activation('relu'),
+    tf.keras.layers.Dropout(0.2),
+    tf.keras.layers.Dense(10),
+    tf.keras.layers.Activation('softmax')
 ])
 ```
+
+`Sequential` means the data flows through these layers in order, from top to bottom:
+
+*   **`Input(shape=(784,))`** says that each example is a list of 784 numbers, one per pixel.
+*   **`Dense(512)`** is a layer of 512 neurons. "Dense" means every neuron is connected to every number from the step before. Each connection has a **weight**, and each neuron multiplies its inputs by its weights and adds them up (plus one extra number called a bias). Training is the process of finding good weights.
+*   **`Activation('relu')`** applies ReLU, which turns negative numbers into 0 and leaves positive numbers alone. This simple bend lets the network learn curvy patterns. Without it, the two `Dense` layers would behave like a single one.
+*   **`Dropout(0.2)`** randomly switches off 20% of those values at each training step, so the network can't lean too heavily on any one of them. This helps against **overfitting**, which is memorising the training images instead of learning what digits look like. Dropout is only active during training.
+*   **`Dense(10)`** has 10 neurons, one score for each digit.
+*   **`Activation('softmax')`** turns those 10 scores into probabilities that add up to 1.
 
 ```py
 model.summary()
 ```
+
+This prints a table of the layers. Newer versions of Keras draw it a bit differently.
 
     Model: "sequential"
     _________________________________________________________________
@@ -409,14 +437,15 @@ model.summary()
     Non-trainable params: 0
     _________________________________________________________________
 
+"Param #" counts the weights and biases the network can adjust. The first `Dense` layer has 784 × 512 weights plus 512 biases, which makes 401,920. The second has 512 × 10 weights plus 10 biases, which makes 5,130.
 
 ### Compile the model
 
-When compiing a model, Keras asks you to specify your **loss function** and your **optimizer**. The loss function we'll use here is called *categorical crossentropy*, and is a loss function well-suited to comparing two probability distributions.
+When compiling a model, Keras asks you to specify your **loss function** and your **optimizer**. The loss function we'll use here is called *categorical crossentropy*, and is a loss function well-suited to comparing two probability distributions.
 
 Here our predictions are probability distributions across the ten different digits (e.g. "we're 80% confident this image is a 3, 10% sure it's an 8, 5% it's a 2, etc."), and the target is a probability distribution with 100% for the correct category, and 0 for everything else. The cross-entropy is a measure of how different your predicted distribution is from the target distribution. If you are interested in learning more about the math behind cross entropy, feel free to check out this [Wikipedia](https://en.wikipedia.org/wiki/Cross_entropy) link.
 
-The optimizer helps determine how quickly the model learns, how resistent it is to getting "stuck" or "blowing up". We won't discuss this in too much detail, but "adam" is often a good choice.
+The optimizer helps determine how quickly the model learns, how resistant it is to getting "stuck" or "blowing up". We won't discuss this in too much detail, but "adam" is often a good choice. `metrics=['accuracy']` asks Keras to also report the fraction of images it gets right.
 
 ```py
 model.compile(loss='categorical_crossentropy', optimizer='adam', metrics=['accuracy'])
@@ -431,6 +460,11 @@ model.fit(X_train, Y_train,
           batch_size=128, epochs=4, verbose=1,
           validation_data=(X_test, Y_test))
 ```
+
+*   **`batch_size=128`**: the network looks at 128 images, adjusts its weights, then takes the next 128. 60,000 images make 469 batches, which is the `469/469` you'll see.
+*   **`epochs=4`**: one epoch is one full pass through all the training images, so the network sees each image four times.
+*   **`verbose=1`**: show a progress bar.
+*   **`validation_data`**: after each epoch, test the model on images it isn't training on.
 
     Epoch 1/4
     469/469 [==============================] - 4s 9ms/step - loss: 0.2838 - accuracy: 0.9189 - val_loss: 0.1467 - val_accuracy: 0.9574
@@ -480,8 +514,9 @@ print(predictions[0])
      6.9973555e-07 5.5731461e-11 9.9970931e-01 1.3804106e-06 1.5906311e-05]
 
 
-Each slot in the one-hot encoded array represents the probability from 0 to 1 that a given image belongs to the slot's class. As you can see in the predictions above, the 7th element has the highest value, meaning that the image most likely is a 7.
+Each of the 10 slots is the probability, from 0 to 1, that the image belongs to that class. (The `e-07` style means "times 10 to the power of -7", so those values are almost zero.) Counting from 0, the value at position 7 is by far the highest, so the image is most likely a 7.
 
+`np.argmax` gives the position of the largest value, which turns each list of probabilities back into a digit:
 
 ```py
 predicted_classes = np.argmax(predictions, axis=-1)
@@ -494,10 +529,12 @@ print(predicted_classes)
 
 ```py
 # Check which items we got right / wrong
-Y_test = np.argmax(Y_test, axis=-1)
-correct_indices = np.nonzero(predicted_classes == Y_test)[0]
-incorrect_indices = np.nonzero(predicted_classes != Y_test)[0]
+true_classes = np.argmax(Y_test, axis=-1)
+correct_indices = np.nonzero(predicted_classes == true_classes)[0]
+incorrect_indices = np.nonzero(predicted_classes != true_classes)[0]
 ```
+
+Now draw nine that the model got right, and then nine that it got wrong:
 
 
 ```py
@@ -505,7 +542,7 @@ plt.figure()
 for i, correct in enumerate(correct_indices[:9]):
     plt.subplot(3,3,i+1)
     plt.imshow(X_test[correct].reshape(28,28), cmap='gray', interpolation='none')
-    plt.title("Predicted {}, Class {}".format(predicted_classes[correct], Y_test[correct]))
+    plt.title("Predicted {}, Class {}".format(predicted_classes[correct], true_classes[correct]))
 plt.tight_layout()
 ```
 
@@ -518,7 +555,7 @@ plt.figure()
 for i, incorrect in enumerate(incorrect_indices[:9]):
     plt.subplot(3,3,i+1)
     plt.imshow(X_test[incorrect].reshape(28,28), cmap='gray', interpolation='none')
-    plt.title("Predicted {}, Class {}".format(predicted_classes[incorrect], Y_test[incorrect]))
+    plt.title("Predicted {}, Class {}".format(predicted_classes[incorrect], true_classes[incorrect]))
 
 plt.tight_layout()
 ```
@@ -532,7 +569,7 @@ I find it super interesting to see how numbers that even people might mix up cau
 
 Congratulations on crafting your first neural network! I hope this project has kickstarted your interest in machine learning. Here are a few ways you can extend this project or use the same process we used in this workshop to solve other problems.
 
-*   [Connect the model with a website](https://workshops.hackclub.com/teachable_machine/)
+*   [Train your own image classifier with Teachable Machine](/guides/teachable-machine/)
 *   Add a digit drawing interface with TensorFlow.js
 *   [Create an MNIST API using TensorFlow Serving](https://www.tensorflow.org/tfx/tutorials/serving/rest_simple)
 

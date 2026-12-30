@@ -10,12 +10,37 @@ ysws: sprig
 topics: [Games]
 languages: ["JavaScript"]
 difficulty: intermediate
-time: "1 hour 30 minutes"
+time: "1.5 hours"
 finish: false
-imported: true
+changed: improved
 ---
 
 This follows on from [Maze Game: Characters, Enemies and Maps](/guides/sprig-maze-game-characters-enemies-maps/), so build that first. Functions and sprites are explained in the [Sprig toolkit](/guides/sprig-toolkit-reference/).
+
+## Before you start
+
+The solutions below use three small functions. Add them to the end of your game from part 1, so you can use them everywhere:
+
+```js
+// show the win text and stop the game
+function win() {
+  won = true;
+  addText("You win!", { y: 4, color: color`7` });
+}
+
+// start the current level again
+function resetLevel() {
+  clearText();
+  setMap(levels[level]);
+}
+
+// what happens when the player loses
+function lose() {
+  resetLevel();
+}
+```
+
+Each section is an idea of its own. Pick the ones you like, and only add the new lines to the code you already have. You can only have one `afterInput`, `setSolids` and `setLegend` that does everything, so put new lines inside the ones you have.
 
 ## Beginning
 ### Keys and locks
@@ -45,29 +70,21 @@ afterInput(() => {
   const goalsCovered = tilesWith(player, goal); // tiles that both contain the player and goal
   const keysTaken = tilesWith(player, key); // ADDED: all the keys that the player is on
 
-// there is one player, so if 1 or more tiles with both a goal and a player, next level
-if (goalsCovered.length >= 1) {
-// increase the current level number
-level = level + 1;
-
-    const currentLevel = levels[level];
-
-    // make sure the level exists and if so set the map
-    // otherwise, we have finished the last level, there is no level
-    // after the last level
-    if (currentLevel !== undefined) {
-      setMap(currentLevel);
+  // there is one player, so if 1 or more tiles with both a goal and a player, next level
+  if (!won && goalsCovered.length >= 1) {
+    if (level + 1 < levels.length) {
+      level += 1;
+      setMap(levels[level]);
     } else {
-      win();
+      win(); // that was the last level
     }
-}
+  }
 
-// ADDED: remove the lock and key if the key is picked up
-if (keysTaken.length >= 1) {
-getFirst(lock).remove();
-getFirst(key).remove();
-}
-
+  // ADDED: remove the lock and key if the key is picked up
+  if (keysTaken.length >= 1) {
+    getFirst(lock).remove();
+    getFirst(key).remove();
+  }
 });
 ```
 </details>
@@ -194,16 +211,26 @@ function onStep() {
     )
     
     if (steps > levelLimits[level]) {
-        clearText()
-        setMap(levels[level])
+        lose()
     }
 }
 
-oninput("w", () => {
+// CHANGED: start counting from 0 again whenever the level starts again
+function resetLevel() {
+    steps = 0
+    clearText()
+    setMap(levels[level])
+}
+
+onInput("w", () => {
     // your other code
     onStep()
 })
-````
+
+// do the same for "a", "s" and "d"
+```
+
+In your `afterInput`, also write `steps = 0` right after you move on to the next level.
 </details>
 
 ### Traps
@@ -242,7 +269,7 @@ afterInput(() => {
     
     // ADDED: if any player is on a trap, they lose
     if (trapsCovered.length > 0) {
-        setMap(levels[level])
+        lose()
     }
 })
 ```
@@ -299,7 +326,7 @@ afterInput(() => {
     const rp = getFirst(redPortal);
     const pl = getFirst(player);
 
-    // teleport player to blue portal
+    // teleport player to red portal
     pl.x = rp.x;
     pl.y = rp.y;
   }
@@ -323,33 +350,37 @@ Add tiles that you can only walk over once before turning into holes that you fa
 We'll want to store the player's past position in two variables (one for X, and one for Y). Declare these variables using `let` (call them `previousX` and `previousY`), outside any blocks or functions, and set them to the player's current position (using `getFirst(player).x/y`).  
 At the end of your `afterInput` block, we'll want to save the current position of the player to those variables (like this: `previousX = `). Next time the afterInput block has run, the player will have moved, so these variables will represent the previous position.
 
-Then, take that position and use `getTile(x,y)[0].type` to get the type of tile you were previously on, and use `==` to check if it is fragile.
+Then, take that position and use `getTile(x, y)` to get a list of the sprites on the tile you were on before. Look through the list for one with the type `fragile`, for example with `.find()`.
 </details>
 
 <details>
 <summary>I've tried my best. Show solution.</summary>
 
 ```js
-  // ADDED: check if the player was previously on a fragile tile
-const previousX = getFirst(player).x
-const previousY = getFirst(player).y
+// ADDED: remember where the player was before this move
+let previousX = getFirst(player).x
+let previousY = getFirst(player).y
+
 afterInput(() => {
   const brokenCovered = tilesWith(player, broken); // ADDED: tiles with players on broken tiles
-    
-  // check if the previous tile is a fragile one
-  const sprite = getTile(previousX, previousY)[0]; // an array of sprites on that tile
-    if (sprite.type === fragile) {
-      sprite.type = broken;
-    }
+  const moved = getFirst(player).x !== previousX || getFirst(player).y !== previousY
+
+  // if the player moved away from a fragile tile, break it
+  const oldTile = getTile(previousX, previousY).find((sprite) => sprite.type === fragile)
+  if (moved && oldTile) {
+    oldTile.type = broken;
+  }
 
   // ADDED: check if the player is on top of a broken tile
   if (brokenCovered.length >= 1) {
     lose();
   }
 
-    previousX = getFirst(player).x
-    previousY = getFirst(player).y
   /* your existing code */
+
+  // do this last, so it's ready for the next move
+  previousX = getFirst(player).x
+  previousY = getFirst(player).y
 });
 ```
 </details>
@@ -581,7 +612,7 @@ onInput("a", () => {
   while (getFirst(player).x > 0 
          && (getTile(getFirst(player).x-1, getFirst(player).y)[0] == undefined 
              || getTile(getFirst(player).x-1, getFirst(player).y)[0].type != wall)) {
-  getFirst(player).x -= 1; // negative y is upwards
+  getFirst(player).x -= 1; // negative x is left
     checkGoals()
   }
   });
@@ -590,7 +621,7 @@ onInput("s", () => {
   while (getFirst(player).y < height() - 1
          && (getTile(getFirst(player).x, getFirst(player).y +1)[0] == undefined 
              ||  getTile(getFirst(player).x, getFirst(player).y +1)[0].type != wall)) {
-  getFirst(player).y += 1; // negative y is upwards
+  getFirst(player).y += 1; // positive y is downwards
     checkGoals()
   }
   });
@@ -599,7 +630,7 @@ onInput("d", () => {
   while (getFirst(player).x < width() - 1 
          && (getTile(getFirst(player).x+1, getFirst(player).y)[0] == undefined 
              || getTile(getFirst(player).x+1, getFirst(player).y)[0].type != wall)) {
-  getFirst(player).x += 1; // negative y is upwards
+  getFirst(player).x += 1; // positive x is right
     checkGoals()
   }
   });
@@ -613,19 +644,12 @@ function checkGoals() { // move goal checking to its own function
 const goalsCovered = tilesWith(player, goal); // tiles that both contain the player and goal
 
   // there is one player, so if 1 or more tiles with both a goal and a player, next level
-  if (goalsCovered.length >= 1) {
-    // increase the current level number
-    level = level + 1;
-
-    const currentLevel = levels[level];
-
-    // make sure the level exists and if so set the map
-    // otherwise, we have finished the last level, there is no level
-    // after the last level
-    if (currentLevel !== undefined) {
-      setMap(currentLevel);
+  if (!won && goalsCovered.length >= 1) {
+    if (level + 1 < levels.length) {
+      level += 1;
+      setMap(levels[level]);
     } else {
-  addText("you win!", { y: 4, color: color`7` });
+      win(); // that was the last level
     }
   }
 }

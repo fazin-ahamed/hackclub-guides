@@ -1,6 +1,6 @@
 ---
 title: Keep a Useful Project Journal
-description: Trek's advice for documenting build decisions, progress and lessons learned.
+description: Use a real build journal to practice documenting build decisions, progress and lessons learned.
 type: guide
 source: "https://github.com/hackclub/trek-ysws/blob/main/docs/design/how-to-journal.md"
 license: none
@@ -9,17 +9,16 @@ topics: ["Tools", "Hardware"]
 category: "Other"
 difficulty: beginner
 time: "30 minutes"
+changed: improved
 ---
 
-# Journalling
-
-adapted from fallout.hackclub.com
+_Adapted from Fallout._
 
 ## Why Journal?
 
 We journal for ourselves, and for others!
 
-You’re building something new. You’re learning new skills, making new mistakes, and making new decisions. Your 2 AM crashouts, your hours spent agonizing over the smallest thing. When you look back at your project in a few years, you probably won’t remember most of that\!
+You’re building something new. You’re learning new skills, making new mistakes, and making new decisions. Your 2 AM crashouts, your hours spent agonizing over the smallest thing. When you look back at your project in a few years, you probably won’t remember most of that!
 
 **Journaling is the keepsake of your journey. It's also a trove of knowledge others can learn from.**
 
@@ -29,11 +28,7 @@ How did you piece this together? Why did you do X instead of Y?
 
 Journaling lets others glimpse a tiny sliver of your thought process and mistakes.
 
-We’ll be reviewing this way too\! After submitting your design, awesome people from the community (our Trek reviewers) will check your work to make sure:
-
-1. Your decisions make sense - we want your project to work!
-2. Your work is original
-3. Your design is good to ship
+Start a notes file in your project folder. Give today's entry a date and a short title, then jot down the decision you're working on while you still remember the details.
 
 ## How do you Journal?
 
@@ -59,15 +54,17 @@ You will make mistakes. Footprints that are off, wiring that need to be redone. 
 
 ## In Summary
 
-| Do ✅                                                                                                                                                                         | Don’t ❌                                                                                                                                                  |
-| :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| - Explain what you did, why you did it, how you did it<br>- Screenshot and document EVERYTHING (every meaningful step, not just the final result)<br>- Describe your mistakes | - State only what you did, without explaining why or how<br>- Have generic statements like: "I wired it up" or "I did CAD"<br>- Show only the end product |
+| Do ✅ | Don’t ❌ |
+| --- | --- |
+| Explain how and why you made a change. | Stop at “I wired it up” or “I did CAD.” |
+| Show the steps that led you there. | Show only the end product. |
+| Describe what went wrong and how you tested the fix. | Leave out the false starts. |
 
 ## Examples:
 
 #### ❌ BAD:
 
-> I added a buck converter and wired it up. I did CAD and added a case. I soldered everything together and it worked\!
+> I added a buck converter and wired it up. I did CAD and added a case. I soldered everything together and it worked!
 > ![Bad journal example image](https://cdn.hackclub.com/01a2b495-f72c-7385-a2f0-d3cdd835450e/bad-journal-image.webp)
 
 - Why did you do this?
@@ -75,56 +72,44 @@ You will make mistakes. Footprints that are off, wiring that need to be redone. 
 - What features does the case have? Any special design choices?
 - How did you test to make sure it worked?
 - This image is generic and doesn't tell me anything useful about what _you_ did.
-- There are more problems, but you get the point\!
+- There are more problems, but you get the point!
 
 #### ✅ GOOD:
 
-<small>_Taken from [@alexren](https://github.com/qcoral/)'s [hwdocs.hackclub.com](https://hwdocs.hackclub.dev/shipping/example-journal/)_</small>
-This is a retro game console Alex is building that runs on a Raspberry Pi Zero 2W!
+Here's an entry from [Alex](https://github.com/qcoral/)'s [example journal](https://hwdocs.hackclub.dev/shipping/example-journal/) about building a retro game console with a Raspberry Pi Zero 2 W. Read it for the debugging process. The setup details are specific to Alex's system.
 
 > #### June 8: Got the screen to work!!
 >
 > I got the raspberry pi to actualy display on the LCD! Can't believe it actually works
-
-> <br>
-I based the wiring off of the [pi-tin](https://github.com/jackw01/pi-tin) project originally, but they used an ili9341 display instead of the st7735r I was reusing from sprig. That meant that I had to figure out not only how they got it to display originally, but also how to modify that to use the ST7735R drivers instead
-
-> <br>
-![Good journal example image 1](https://cdn.hackclub.com/01a2b496-06a4-7a6c-802f-01cdbde420c1/good-journal-image-1.webp)
-
-> <br>
-Fortunately for us, the pi-tin project actually documented how the software was set up! They actually cross-reference an adafruit script, which is a derivative of one from pimoroni.
-
-> <br>
-In short, here's how the original method worked:
-
-> <br>
-
+>
+> I based the wiring off of the [pi-tin](https://github.com/jackw01/pi-tin) project originally, but they used an ili9341 display instead of the st7735r I was reusing from sprig. That meant that I had to figure out not only how they got it to display originally, but also how to modify that to use the ST7735R drivers instead
+>
+> ![Good journal example image 1](https://cdn.hackclub.com/01a2b496-06a4-7a6c-802f-01cdbde420c1/good-journal-image-1.webp)
+>
+> Fortunately for us, the pi-tin project actually documented how the software was set up! They actually cross-reference an adafruit script, which is a derivative of one from pimoroni.
+>
+> In short, here's how the original method worked:
+>
 > - Install FBCP (framebuffer copy) drivers, which captures whatever would've been outputted to HDMI and allows you to redirect it somewhere else
-
+>
 > - Modify the dtoverlays (device tree overlay) in /boot/config.txt to use the built-in kernel drivers for the ILI9341
-
+>
 > - Reboot. The framebuffer should automatically redirect everything to the display.
-
-> <br>
-
+>
 > The main problem was then figuring out what parameters I needed to add to /boot/config.txt to make it work with the new display. I wasn't even sure if there were the right drivers built into the linux kernel!
-
-> <br>
-Here's how I figured that out:
-
+>
+> Here's how I figured that out:
+>
 > - the original [rpi-fbcp](https://github.com/tasanakorn/rpi-fbcp) repository mentions some sort of FBTFT driver
-> - a quick search links to [this](https://github.com/notro/fbtft) repository, which then mentions that the drivers were now in staging on the [linux kernel](https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/staging.git/tree/drivers/staging/fbtft?h=staging-testing)
-> - a bunch more digging eventually leads me to stumble to this file: [st7735r.c](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/tiny/st7735r.c)
-
+> - a quick search links to [this](https://github.com/notro/fbtft) repository, which then mentions that the drivers were now in staging on the linux kernel
+> - a bunch more digging eventually leads me to stumble to this file: `st7735r.c`
+>
 > Bingo. The drivers exist.
-
-> <br>
-Anyhow, digging into the existing dtoverlays eventually led me to an st7735r generic overlay in the raspberrypi/linux repo! Using ChatGPT to then convert that to a dtparam, I eventually got video output:
-
-> <br>
-![Good journal example image 2](https://cdn.hackclub.com/01a2b496-11b1-7d3a-adbe-bb5f908f6b21/good-journal-image-2.webp)
-
+>
+> Anyhow, digging into the existing dtoverlays eventually led me to an st7735r generic overlay in the raspberrypi/linux repo! Using ChatGPT to then convert that to a dtparam, I eventually got video output:
+>
+> ![Good journal example image 2](https://cdn.hackclub.com/01a2b496-11b1-7d3a-adbe-bb5f908f6b21/good-journal-image-2.webp)
+>
 > _The tl;dr_ is that raspberry pi provides the dtoverlay files for the ST7735R built in, so it's a matter of installing a framebuffer and redirecting that to the display in the /boot/config.txt file
 
-Original: https://github.com/hackclub/trek-ysws/blob/main/docs/design/how-to-journal.md
+Notice how Alex names the exact display that changed, shows the trail of clues and ends with a photo of it working. Now take a vague line from your own notes. Add the reason, one thing that surprised you and a picture or test result that shows what happened. End with what you'll try next.

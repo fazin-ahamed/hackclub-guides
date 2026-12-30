@@ -13,6 +13,7 @@ difficulty: beginner
 time: "1 hour"
 finish: false
 imported: true
+changed: improved
 ---
 
 You found the tutorial! 🎉
@@ -22,7 +23,7 @@ You found the tutorial! 🎉
 **After each edit, hit the "Run" button in the top right of the editor to see your changes.**  
 *P.S.: you can also use the `shift + enter` shortcut.*
 
-Within an hour, follow the tutorial to create your [Sokoban](https://en.wikipedia.org/wiki/Sokoban) or a own maze puzzle game!
+This is a debugging challenge. You'll get a half-finished box puzzle with missing controls, a blocked level and boxes that won't budge. Play it after each fix to see what changed!
 
 In this game, your player’s objective will be to push the purple boxes onto all of the green goals.
 
@@ -145,8 +146,8 @@ p...
 .bbg`,
   map`
 ...
-.p.
-...`,
+.bg
+p..`,
   map`
 p.w.
 .bwg
@@ -180,7 +181,7 @@ onInput("j", () => {
 
   // make sure the level exists before we load it
   if (currentLevel !== undefined) {
-    clearText("");
+    clearText();
     setMap(currentLevel);
   }
 });
@@ -195,7 +196,7 @@ afterInput(() => {
 
   // if the number of goals is the same as the number of goals covered
   // all goals are covered and we can go to the next level
-  if (numberCovered === targetNumber) {
+  if (level < levels.length && targetNumber > 0 && numberCovered === targetNumber) {
     // increase the current level number
     level = level + 1;
 
@@ -267,7 +268,7 @@ In Sprig, a sprite is an image that represents a game asset such as your player,
 
 The `setPushables` function allows us to define which sprites can push other specified sprites. In our case, we want the player to be able to push boxes.
 
-Part of `setPushables` has already been written. Find the lines with the `setPushables` function and add `box` in the parentheses to the right.
+Part of `setPushables` has already been written. Find the lines with the `setPushables` function and add `box` inside the empty square brackets.
 
 ```js
 setPushables({
@@ -309,11 +310,11 @@ Check the code comments, which are denoted by `//` (and are in red). Is there an
 <details>
 <summary>I've tried my best. Show Solution.</summary>
 
-In our game, the `levels` variable stores an  [array](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps/Arrays) of levels. Each level is a Sprig `map`. By clicking on the green `map` text, you can enter the level editor. It should look like this
+In our game, the `levels` variable stores an [array](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps/Arrays) of levels. Each level is a Sprig `map`. By clicking on the green `map` text, you can enter the level editor. It should look like this
 
 ![Image of the level editor on level 3](https://cdn.hackclub.com/01a29d4b-fbc7-7868-929e-3b43cf76f196/0image1.png)
 
-Edit this map and remove some of the walls by clicking on the wall by right clicking.
+Right-click the two middle wall tiles to erase them. The second row should now read `.b..` and the third should read `....`. Push the box all the way to the right, then get underneath it and push up. The top-right goal is reachable now!
 </details>
 
 ## Step 4
@@ -360,12 +361,12 @@ Check the [toolkit](/guides/sprig-toolkit-reference/) for information on tunes, 
 <details>
 <summary>I've tried my best. Show Solution.</summary>
 
-You need to do 2 things: create a sprig `tune` and figure out a way to play it only when you move?.
+You need to do 2 things: create a sprig `tune` and figure out a way to play it on movement keys.
 
-First, create a tune by adding the below. In Sprig, a `tune` is a set of musical notes created using our in-game music editor. Don’t worry, it’s really easy to navigate.
+Above the input handlers, add this empty tune. In Sprig, a `tune` is a set of musical notes created using our in-game music editor. Don’t worry, it’s really easy to navigate.
 
 ```js
-const myTune = tune`...`;
+const myTune = tune``;
 ```
 
 Click the green `tune` text to enter the tune editor. Create something of your own!
@@ -376,11 +377,11 @@ Now that you have a tune, play it using Sprig's `playTune` function.
 playTune(myTune);
 ```
 
-But, we only want to play the tune every time the player moves.
+We want a sound when a movement key is pressed, even if the player bumps into a wall.
 
 What is something that related to player movement? Our `onInput` function that runs every time the user presses `w`, `a`, `s`, or `d`.
 
-So, let’s put the `playTune` function inside each of the `onInput` functions.The result should be something like this.
+So, let’s put the `playTune` function inside each of the `onInput` functions. Replace the four movement handlers with these. The result should be something like this.
 
 ```js
 onInput("w", () => {
@@ -410,13 +411,13 @@ onInput("d", () => {
 
 Congratulations! You just made your own game. 🥳
 
-**Now solve the puzzle you just created and make sure that nothing is broken.**
+**Now solve the puzzle you just fixed!** Start on the first level and check that `j` restores a stuck box. On level five, press `w` then `d` to push the box onto its goal. The final level has two goals. Cover just one to make sure the game waits, then cover both to see “you win!”
 
 ## I'm done, now what?
 
 **You’re now a Sprig game developer! You have a few options for how to continue on your Sprig journey:**
 
-If you'd like to build a more robust game with some help and guidance, continue to [part two](https://jams.hackclub.com/batch/sprig/part-2) of the Sprig Batch Jam!
+
 
 If you feel confident with the Sprig editor and ready to create your own games from scratch,
 - Take a look at the [Sprig Gallery](https://sprig.hackclub.com/gallery) and collect ideas from games you look through

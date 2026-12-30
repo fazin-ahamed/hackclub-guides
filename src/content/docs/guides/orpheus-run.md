@@ -13,9 +13,10 @@ difficulty: beginner
 time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28fed-7572-7a04-b50f-e2fd758c32cb/0image.png"
 imported: true
+changed: improved
 ---
 
-You probably must have played Temple Run or the famous 404 Dino game! What if we create our own simple version of that? Well, we are going to do exactly the same in today's workshop! And you know what? It only requires HTML, CSS and JavaScript!
+How long can you keep Orpheus running? Let's build a game where you click to jump over obstacles. All you need is HTML, CSS and JavaScript!
 
 ![Demo of our today's workshop](https://cdn.hackclub.com/01a28fed-5781-7a8f-b97a-7b27edea709e/01.gif)
 
@@ -31,11 +32,11 @@ You should know the basics (and I mean, very basics) of:
 
 We also require a picture of Orpheus so that we can use it as the game character!
 
-Download it by going [here](https://cdn.hackclub.com/019c258e-1420-7b20-86a1-a43f45ef7276/0image.png).
+Download it by going [here](https://cdn.hackclub.com/019c258e-1420-7b20-86a1-a43f45ef7276/0image.png), and save it with the name `orpheus.png`.
 
 ## Part 2: Setup
 
-You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/guides/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
+You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/docs/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
 
 Put the picture of Orpheus next to them.
 
@@ -92,11 +93,11 @@ Your HTML code should look something like this!
 
 So now the `jump()` function will be triggered when we click on the div with the class of `game` and the `start()` function will be triggered when we click on the start button!
 
-Your preview looks something like this:
+Open `index.html` in your browser. Your page looks something like this:
 
 ![preview of the code written so far](https://cdn.hackclub.com/01a28fed-5c33-7700-b7a7-29c26bff7446/0image.png)
 
-We won't see anything special in our preview window as we haven't added any styles yet. CSS is going to play a very important role in today's workshop, so let's start writing some styles!
+We won't see anything special on the page as we haven't added any styles yet. CSS is going to play a very important role in today's workshop, so let's start writing some styles!
 
 ### 2) CSS
 
@@ -212,7 +213,7 @@ Explanation: If you remember the basics of CSS animations, you'll see that we fi
 
 What our animation simply does is changes its `left` position. At 0% of the animation, its left position will be 500px (it will be on the extreme right of our `game` div) and at 100% of the animation, its left position will be -20px! This will make it look like the obstacles are moving towards the left and beyond!
 
-Learn more about CSS animations.
+[Learn more about CSS animations](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using).
 
 Let's test this animation so that if you are confused, you'll get a very clear idea of how it works!
 
@@ -224,7 +225,7 @@ For this, we'll create a new class `move` and give these animation properties to
 }
 ```
 
-**NOTE:** You can name the class anything you want, its not necessary for the name to match the animation name.
+**NOTE:** You can name the class anything you want. It doesn't have to match the animation name.
 
 Explanation: `animation` is the shorthand property which is combined of various other animation properties. The first is the `animation-name`, which in fact, we give it as `move`, then is the `animation-duration` which we set it as 1 second.
 
@@ -238,11 +239,11 @@ Let's go back to our HTML and add this `move` class to the `obstacles` div.
 <div class="obstacles move"></div> <!-- Just add the move keyword after a space! -->
 ```
 
-Now if you click `RUN` you'll be surprised!
+Now save your files, reload the page and you'll be surprised!
 
 ![our move animation working perfectly fine!](https://cdn.hackclub.com/01a28fed-64eb-744f-ad58-9e36531e674e/03.gif)
 
-**NOTE:** After we are done testing this animation, remove the `move` class from the `<div>` because we don't want the animation to start directly after we `RUN` our code. We'll use JavaScript later to add the `move` class back again to the `<div>` accordingly.
+**NOTE:** After we are done testing this animation, remove the `move` class from the `<div>` because we don't want the animation to start as soon as the page loads. We'll use JavaScript later to add the `move` class back again to the `<div>` accordingly.
 
 Now, we need to implement the `jump` animation!
 
@@ -271,11 +272,11 @@ Now, we need to implement the `jump` animation!
 ```
 Explanation: We create the `jump` animation similar to the `move` animation but instead of changing its left position, we change its top position to get that sleek jumping effect! And then, we create a new class `jump` and apply this animation to that class.
 
-Now, if you want to test this animation, you can simply add this class to the `character` div and you'll see that your character jumps! As we haven't set it to iterate infinitely, it will only jump once after you `RUN` the code.
+Now, if you want to test this animation, you can simply add this class to the `character` div and you'll see that your character jumps! As we haven't set it to iterate infinitely, it will only jump once after you reload the page.
 
 ![our character jumping!](https://cdn.hackclub.com/01a28fed-68ee-70d7-8020-faf2a66baa74/04.gif)
 
-After we have done making our animations, it's time that we implement these animations using JavaScript, implement a scoring system and also a game over system!
+Remove the `jump` class from the HTML after testing so JavaScript can add it on your first click. Next we'll add the scoring and game over logic.
 ### 3) JavaScript
 
 Let's start writing JavaScript inside the `script.js` file.
@@ -286,32 +287,29 @@ First, let's declare some variables to access the required DOM elements.
 const character = document.querySelector(".character")
 const obstacles = document.querySelector(".obstacles")
 const scoreText = document.querySelector(".score")
-let score = 0;
+let startedAt = 0;
 let isStarted = false;
 ```
 
 Explanation: We'll create a variable `character` which will access the DOM element which has the class of `character` using the `querySelector()` method. The `querySelector()` method returns the first element that matches a specified CSS selector(s) in the document. In the same manner, we also access the elements which have the class `obstacles` and `score`.
 
-Next, we define a `score` variable and set it to 0. We also define a boolean `isStarted` which is set to `false`. We'll basically use this variable to check each time if the game has started or not. The game doesn't start until the player clicks the start button. So, it's set to `false` as the default.
+We’ll store the time the round began in `startedAt`. We also define a boolean `isStarted` which is set to `false`. We'll basically use this variable to check each time if the game has started or not. The game doesn't start until the player clicks the start button. So, it's set to `false` as the default.
 
 Next, let's create a function which will enable us to add the jump animation to the character.
 
 ```js
 function jump() {
-  if (character.classList !== "jump") {
-    clearTimeout()
+  if (!character.classList.contains("jump")) {
     character.classList.add("jump");
     setTimeout(() => {
       character.classList.remove("jump");
-    }, 700);
+    }, 800);
   }
 }
 ```
-Explanation: Basically, we don't want to add the `jump` class to our `character` if it's already jumping. If we don't ensure this, we might face several bugs. So, to be on the safer side, we first check if the `character` already has the `jump` class or not (If the character already has it, it means that the character is jumping). So, If it doesn't have the `jump` class in its `classList`, we'll add that class to it!
+Explanation: Basically, we don't want to add the `jump` class to our `character` if it's already jumping. If we don't ensure this, extra clicks in the middle of a jump would set extra timers that cut the next jump short. So we first check if the `character` already has the `jump` class (if it does, it is still jumping). `classList.contains("jump")` is `true` or `false`, and the `!` means "not". So, if it doesn't have the `jump` class in its `classList`, we'll add that class to it!
 
-But we also need to remove this class after a specific time. If you remember, the jump animation lasts for 800 miliseconds. So, after we add the class to the character, we set a `timeout` of 700 miliseconds and immediately after that, we remove the `jump` class from the character.
-
-Also, to clear all the past unfinished timeouts before we do anything, we call the `clearTimeout()` function which ensures that we always set a fresh new `timeout`.
+But we also need to remove this class afterwards, otherwise the character could never jump again. The jump animation lasts for 0.8 seconds, so we set a `timeout` of 800 milliseconds, and when it runs out we remove the `jump` class from the character.
 
 **NOTE:** Wondering when `jump()` will be called and executed? If you remember, we passed an `onclick` attribute to the `game` div in our HTML. So yeah! that's our answer! Whenever we click on the `game` div, the character jumps!
 
@@ -323,7 +321,7 @@ Now, let's create a function which will start the movement of the obstacles.
 
 ```js
 function startMoving() {
-  if (obstacles.classList !== "move") {
+  if (!obstacles.classList.contains("move")) {
     obstacles.classList.add("move")
   }
 }
@@ -331,7 +329,7 @@ function startMoving() {
 
 Explanation: Similar to the above function, if the `obstacles` don't have the `move` class, we'll simply add it to its `classList`.
 
-If we `RUN` the code now, we won't see much JavaScript into action because we haven't called our functions yet except the `jump()` function.
+If we reload the page now, we won't see much JavaScript in action because we haven't called our functions yet except the `jump()` function.
 
 So let's create a `start()` function, which will start the game on clicking the start button!
 
@@ -339,6 +337,7 @@ So let's create a `start()` function, which will start the game on clicking the 
 function start() {
   if (!isStarted) {
     isStarted = true;
+    startedAt = performance.now();
     startMoving();
   }
 }
@@ -350,27 +349,26 @@ Test your game now by pressing the start button!
 
 ![preview of our game](https://cdn.hackclub.com/01a28fed-6eaf-736a-9ab2-304e6ae4d38a/06.gif)
 
-&lt;detail><summary>Your code so far:</summary>
+<details><summary>Your code so far:</summary>
 
 ```js
 const character = document.querySelector(".character")
 const obstacles = document.querySelector(".obstacles")
 const scoreText = document.querySelector(".score")
-let score = 0;
+let startedAt = 0;
 let isStarted = false;
 
 function jump() {
-  if (character.classList !== "jump") {
-    clearTimeout()
+  if (!character.classList.contains("jump")) {
     character.classList.add("jump");
     setTimeout(() => {
       character.classList.remove("jump");
-    }, 700);
+    }, 800);
   }
 }
 
 function startMoving() {
-  if (obstacles.classList !== "move") {
+  if (!obstacles.classList.contains("move")) {
     obstacles.classList.add("move")
   }
 }
@@ -378,6 +376,7 @@ function startMoving() {
 function start() {
   if (!isStarted) {
     isStarted = true;
+    startedAt = performance.now();
     startMoving();
   }
 }
@@ -387,24 +386,22 @@ function start() {
 
 Now, we need to add the two final things to our game: The scoring system and also the Game Over system.
 
-First, let's implement a simpe scoring system!
+First, let's implement a simple scoring system!
 
 ```js
 function scoreCounter() {
   if (!isStarted) {
     return;
   }
-  score++;
-  scoreText.innerHTML = "Score: " + Math.round(score / 20)
+  const seconds = (performance.now() - startedAt) / 1000;
+  scoreText.textContent = "Score: " + Math.floor(seconds * 3);
   requestAnimationFrame(scoreCounter)
 }
 ```
 
-Explanation: As we don't want this function to run if the game is not started, we make use of the `isStarted` boolean to check that. If the game is not started, we simply don't want to do anything, so we do an early return. If that condition is not passed, it simply means that the game is started. So we keep adding 1 to the `score` variable and also by using the `innerHTML` property, we display the score on the browser screen!
+`performance.now()` returns a time in milliseconds. Subtracting the start time and dividing by 1,000 gives us the number of seconds played. We award three points per second, so players earn the same score on slow and fast displays.
 
-Learn more about [early returns](https://dev.to/jenniferlynparsons/early-returns-in-javascript-5hfb).
-
-Also, as we want this function to always run, we use the `requestAnimationFrame()` function calling itself inside it. Now, `requestAnimationFrame()` usually executes 60 times per second, so the score is going to increase at a very fast speed. So that is why, we use `Math.round(score / 20)` so that score is not increasing very rapidly.
+`requestAnimationFrame` schedules another update before the next repaint. The early `return` stops scheduling updates after a collision.
 
 Learn more about [`requestAnimationFrame()`](https://css-tricks.com/using-requestanimationframe/).
 
@@ -414,6 +411,7 @@ Let's call this function inside the `start()` function we previously created.
 function start() {
   if (!isStarted) {
     isStarted = true;
+    startedAt = performance.now();
     startMoving();
     scoreCounter();
   }
@@ -428,38 +426,26 @@ Now, it's time to implement a function which will check if the character collide
 
 ```js
 function checkDead() {
-  let characterTopPosition = parseInt(window.getComputedStyle(character).getPropertyValue("top"))
+  const runner = character.getBoundingClientRect()
+  const block = obstacles.getBoundingClientRect()
 
-  let obstaclesLeftPosition = parseInt(window.getComputedStyle(obstacles).getPropertyValue("left"))
-
-  if (obstaclesLeftPosition <= 80 && obstaclesLeftPosition >= 20 && characterTopPosition >= 60) {
+  if (runner.left < block.right && runner.right > block.left &&
+      runner.top < block.bottom && runner.bottom > block.top) {
     isStarted = false;
     obstacles.classList.remove("move")
     alert("Game Over!")
-    score = 0;
+    return;
   }
 
   requestAnimationFrame(checkDead)
 }
 ```
 
-Explanation: First, we will get the top position of the character and the left position of the obstacles at that specific moment.
+[`getBoundingClientRect()`](https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect) gives us the four edges of each element in the same coordinate system. For a collision, the boxes must overlap both horizontally and vertically. Comparing their edges works even if you change the size of either element.
 
-The `Window.getComputedStyle()` method returns an object containing the values of all CSS properties of an element. From this we extract the `top` position and the `left` position values. We get these values in the form of a `string`. So, to convert it into an integer, we use `parseInt()`.
+On collision we clear `isStarted`, remove the moving class and show the game over message. Your final score stays on screen until you press START again.
 
-Learn more about [`Window.getComputedStyle()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/getComputedStyle).  
-
-Now, the `character` is already 20px away from the left and `character`'s width is 60px. Adding that, we get 80px. This should be the maximum value of the `left` position and 20px should be the minimum value. So, if an `obstacle` is anywhere in between this position, this will mean that an `obstacle` and the `character` are overlapping each other.
-
-We also check if the `character`'s top position is greater that 60px or not. Because, if it isn't greater than 60px, then the `character` is jumping and its top position somewhat less than 60px.
-
-![woahhh!](https://cdn.hackclub.com/01a2b494-f87f-7cb6-82f5-e0038191b0a9/giphy.gif)
-
-**IMPORTANT NOTE:** If you happen to change the width/height of the character or the obstacle, make sure you also make changes to these conditions accordingly.
-
-So if all those 3 conditions are fulfilled, we come to a conclusion that the `character` and the `obstacle` are colliding each other. So, we change `isStarted` to false resulting to stop all the other functions. We also stop the movement of the `obstacle` by removing its animation. Then we prompt the user that it's a `GAME OVER`! Finally, we reset our score.
-
-As we need this function to be always running, we call the `requestAnimationFrame()` and pass this function to it.
+As we need this function to keep checking while the game runs, we call `requestAnimationFrame()` and pass this function to it. After a game over, the `return` stops the loop. Without it, every new game would start one more copy of the loop on top of the old ones.
 
 Now, we'll simply call this function inside the `start()` function!
 
@@ -467,6 +453,7 @@ Now, we'll simply call this function inside the `start()` function!
 function start() {
   if (!isStarted) {
     isStarted = true;
+    startedAt = performance.now();
     startMoving();
     scoreCounter();
     checkDead();
@@ -484,21 +471,20 @@ And that's it! We are done creating our game!
 const character = document.querySelector(".character")
 const obstacles = document.querySelector(".obstacles")
 const scoreText = document.querySelector(".score")
-let score = 0;
+let startedAt = 0;
 let isStarted = false;
 
 function jump() {
-  if (character.classList !== "jump") {
-    clearTimeout()
+  if (!character.classList.contains("jump")) {
     character.classList.add("jump");
     setTimeout(() => {
       character.classList.remove("jump");
-    }, 700);
+    }, 800);
   }
 }
 
 function startMoving() {
-  if (obstacles.classList !== "move") {
+  if (!obstacles.classList.contains("move")) {
     obstacles.classList.add("move")
   }
 }
@@ -506,9 +492,10 @@ function startMoving() {
 function start() {
   if (!isStarted) {
     isStarted = true;
+    startedAt = performance.now();
     startMoving();
+    scoreCounter();
     checkDead();
-    scoreCounter()
   }
 }
 
@@ -516,21 +503,21 @@ function scoreCounter() {
   if (!isStarted) {
     return;
   }
-  score++;
-  scoreText.innerHTML = "Score: " + Math.round(score / 20)
+  const seconds = (performance.now() - startedAt) / 1000;
+  scoreText.textContent = "Score: " + Math.floor(seconds * 3);
   requestAnimationFrame(scoreCounter)
 }
 
 function checkDead() {
-  let characterTopPosition = parseInt(window.getComputedStyle(character).getPropertyValue("top"))
+  const runner = character.getBoundingClientRect()
+  const block = obstacles.getBoundingClientRect()
 
-  let obstaclesLeftPosition = parseInt(window.getComputedStyle(obstacles).getPropertyValue("left"))
-
-  if (obstaclesLeftPosition <= 80 && obstaclesLeftPosition >= 20 && characterTopPosition >= 60) {
+  if (runner.left < block.right && runner.right > block.left &&
+      runner.top < block.bottom && runner.bottom > block.top) {
     isStarted = false;
     obstacles.classList.remove("move")
     alert("Game Over!")
-    score = 0;
+    return;
   }
   requestAnimationFrame(checkDead)
 }
@@ -544,7 +531,7 @@ Epic! This was really fun, right? Now it is up to you to do crazy things with th
 
 ![yay](https://cdn.hackclub.com/01a2b487-60e3-7f10-805c-03600b6aa45b/giphy.gif)
 
-[Put it online](/guides/place-to-code/#put-your-page-online) to show it to your friends.
+[Put it online](/docs/place-to-code/#put-your-page-online) to show it to your friends.
 
 Here are some tasks for you:
 
@@ -554,22 +541,4 @@ Here are some tasks for you:
 
 3. Increase the speed of the game as it moves ahead.
 
-Check out these amaaaazing hacks!
-
-1. Tanishq customised it and made it so beautiful!
-
-2. Khushraj converted it into the Dino game and also added a custom GAME OVER prompt!
-
-3. Keyboard support in the game!
-
-Now that you have finished building it, you should share your beautiful creation with other people! (I can't wait to see you ship this!)
-
-You probably know the best ways to get in touch with your friends and family, but if you want to share your project with the worldwide Hack Club community there is no better place to do that than on Slack.
-
-1. In a new tab, open and follow [these directions][slack] to signup for our Slack.
-2. Then, post the link to the [`#ship`](https://hackclub.slack.com/messages/ship) channel to share it with everyone and also ping me!
-
-[slack]: https://slack.hackclub.com/
-
-
-PS. I'm `@fayd` on slack.
+Try starting a new round twice. Does the score start at zero each time? Show a friend and see who can last the longest.

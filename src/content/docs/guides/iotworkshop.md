@@ -9,18 +9,15 @@ license: "CC BY-SA 4.0"
 topics: [Hardware]
 tags: ["arduino uno"]
 category: "Arduino and microcontrollers"
-languages: ["JavaScript"]
+languages: ["JavaScript", "C++", "HTML"]
 difficulty: beginner
 time: "1.5 hours"
 imported: true
 last_checked: 2026-12-19
+changed: rewritten
 ---
 
-This workshop introduces the Internet of Things (IoT) by controlling a servo from a web page. Plan for about 1.5 hours to complete the steps.
-
-## Resources
-
-The final version of the code is available at the **master branch** of this [repository](https://github.com/bajpai244/iotworkshop). You can use it as a help in this workshop.
+Enter an angle in a web page and watch a servo turn. The browser will send the angle to a local Node.js server. Node will pass it over USB to an Arduino Uno, which will move the servo. You'll need a little JavaScript and Arduino experience.
 
 ## Project Demo
 
@@ -30,323 +27,143 @@ To see what you will make, click [here](https://www.youtube.com/watch?v=PcS9evUy
 
 You will notice that on entering an angle on the website and clicking submit the servo motor will rotate to the specified angle.
 
-## Prerequisites
+## What you'll need
 
-The workshop is for anyone with the knowledge of :
+- An Arduino Uno R3 and a USB data cable
+- A small positional servo such as an SG90, rated for 5 V and able to move from 60° to 120°
+- A regulated 5 V supply with enough current for your servo's stall rating, a matching connector and jumper wires
+- The [Arduino IDE](https://www.arduino.cc/en/software/) and [Node.js LTS](https://nodejs.org/en/download/) on the computer connected to the Uno
 
-- Javascript ( basics )
-- Arduino ( basics )
-- Node js ( basics )
+## Step 1: Connect the servo
 
-You don't need to be a guru in any of them, so a beginner with basic knowledge of them can easily complete this workshop.
+Keep both supplies disconnected while wiring. Check your servo's labels or datasheet since wire colours vary. Leave the servo arm clear of anything it could hit.
 
-## Components Required
+| Servo lead | Connect to |
+| --- | --- |
+| Signal, often orange | Uno digital pin 10 |
+| Power, often red | External supply positive |
+| Ground, often brown | External supply negative and Uno GND |
 
-You will require the following things to complete this workshop:
+The Uno and servo need a common ground for the signal. The servo draws extra current when it starts or stalls, so [power it from its own supply](https://docs.arduino.cc/learn/electronics/servo-motors/). Keep the positive supply lead separate from the Uno’s 5 V pin.
 
-1. Arduino IDE (free; download it from [arduino.cc](https://www.arduino.cc/en/software/))
+## Step 2: Teach the Uno to read an angle
 
-2. Arduino Uno
+Open the Arduino IDE. Install **Servo** by Arduino from Library Manager if you don't already have it. Select **Arduino Uno** and the port that appears when you connect the board over USB. Note the port name from **Tools → Port**, such as `COM4` or `/dev/ttyACM0`.
 
-![Nano Image](https://cdn.hackclub.com/01a2b49a-962a-7787-a80d-e90cc46755c1/uno.jpg)
+Upload this sketch.
 
-3. Servo Motor ( SG-90 )
+```cpp
+#include <Servo.h>
 
-   ![Servo Motor Image](https://cdn.hackclub.com/01a2b49a-9e95-7bb8-9354-a62591ae3775/motor.png)
+Servo motor;
 
-4. Jumper Wires ( male-to-male )
+void setup() {
+  Serial.begin(9600);
+  motor.attach(10);
+  motor.write(90);
+}
 
-   ![Wires Image](https://cdn.hackclub.com/01a2b49a-a6ea-735d-a5d1-c325c6258d83/wire.png)
-
-5. Node.js ( it is free to download , download it from [here](https://nodejs.org/en/download/) )
-
-## Step 1
-
-### Download the template
-
-I have made a template so that setting up this workshop becomes really easy for you.
-
-Go to: [https://github.com/bajpai244/iotworkshop](https://github.com/bajpai244/iotworkshop) and either [clone the repository](https://docs.github.com/en/enterprise/2.13/user/articles/cloning-a-repository) or if you don't have git then download it in zip format and then extract it.
-
-![github repo clone Image](https://cdn.hackclub.com/01a2b49a-af7a-7791-ab48-b13db16810d8/gitclone.png)
-
-## Step 2
-
-### Installing Packages
-
-Now open the cloned folder or extracted folder inside a terminal ( you can use any terminal of your choice ).
-
-Now simply type **npm install and hit Enter.** This will install all the required packages for you.
-
-![Setup Image](https://cdn.hackclub.com/01a2b49a-b62c-7e33-b764-b6a9c828bff0/setup.png)
-
-## Step 3
-
-### Make the circuit
-
-Make your circuit by following the below circuit diagram:
-
-![Circuit Diagram](https://cdn.hackclub.com/01a2b49a-bd9c-7925-9fab-28977f093db8/circuit.png)
-
-**Wire Configuration:**
-
-| Wire Number | Wire Colour |                                                 Description |
-| ----------- | :---------: | ----------------------------------------------------------: |
-| 1           |    Brown    |               Ground wire connected to the ground of system |
-| 2           |     Red     |                      Powers the motor typically +5V is used |
-| 3           |   Orange    | PWM signal is given in through this wire to drive the motor |
-
-## Step 4
-
-### Working with index.js
-
-Now open the index.js file of the folder ( inside a code editor ). It will be completely empty.
-
-![ opening index.js ](https://cdn.hackclub.com/01a2b49a-c41e-7089-9510-1f64b188898f/openingindex.png)
-
-Now add the following code inside it:-
-
-```js
-const five = require('johnny-five')
-const express = require('express')
-const ws = require('ws')
-```
-
-Here we have done the following:
-
-- We imported [johnny-five](http://johnny-five.io/), [express](https://expressjs.com/), and [ws](https://www.npmjs.com/package/ws).
-- johnny-five will helps us to make robotics and IoT projects with Javascript.
-- express is the de facto standard server framework for Node.js. We will use it to create our server.
-- ws is the de facto for implementing [WebSocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) for Node.js.
-- WebSocket enables bidirectional communication between the client and the server.
-- WebSocket will enable our website to communicate in real-time with our Arduino.
-
-Now **add the following code** to the existing index.js code:
-
-```js
-// add the following code to index.js
-
-const board = new five.Board()
-let servo = null
-
-const app = express()
-
-app.use(express.static('public'))
-
-const server = app.listen(8000, function () {
-  console.log('Listening on port ' + 8000)
-})
-```
-
-We have done the following here:
-
-- board variable stores the object returned by five.Board().
-  servo variable is null and will be used later in the program.
-
-- The app variable will be used to configure our express server.
-
-- The app.use(express.static('public')) will statically serve all the files in our public folder.
-
-- public folder contains a .html,.js, and .css file each ( they will automatically be served).
-
-- app.listen will make the server run on a particular port in our case **8000**. It has a callback function that logs on the console when it is up and running.
-
-- The server variable will store object returned from app.listen() and will be used later.
-
-## Step 4
-
-### Working with the board variable
-
-Now we are going to initialize the board variable, add the following code to your existing index.js code:
-
-```js
-// add the following code to index.js
-
-board.on('ready', function () {
-  console.log('### Board ready!')
-  servo = new five.Servo(10)
-})
-```
-
-1. We have added a **.on** listener to the board, this will execute when the board is ready to use and the callback function will log on the terminal as feedback that the board is ready.
-
-2. **new five.Servo(10)** will return an object which can interact with a Servo Motor connected on _PWM pin 10_ and will be stored in Servo Variable.
-
-## Step 5
-
-### creating WebSocket server
-
-Now we will create a WebSocket server for real-time communication between our server and our website. Add the following to your index.js.
-
-```js
-const wsServer = new ws.Server({ server })
-
-wsServer.on('connection', function (socket) {
-  console.log('ws:connection established')
-  socket.on('message', function (angle) {
-    servo.to(angle)
-  })
-})
-```
-
-1. Here ws.Server takes _server_ as an argument where _server_ is the object returned by our app.listen() method. wsServer stores the object returned from new ws.Server({ server }).
-
-2. wsServer has a **_.on listener_** which will call the callback function when wsServer's connection event occurs.
-
-3. The callback function will first log to the terminal as feedback.
-
-4. socket argument of callback function has _message event_. We have added a listener to it.
-
-5. When we will receive a message from the website we will rotate the Servo Motor to the angle specified in the message.
-
-6. Here servo.to(angle) rotates the motor to the angle specified in its argument.
-   Here angle variable is the angle passed to us as a WebSocket message.
-
-### Final index.js code
-
-**After following all the above steps** your index.js code will look like this:
-
-```js
-const five = require('johnny-five')
-const express = require('express')
-const ws = require('ws')
-
-const board = new five.Board()
-let servo = null
-
-const app = express()
-
-app.use(express.static('public'))
-
-const server = app.listen(8000, function () {
-  console.log('Listening on port ' + 8000)
-})
-
-board.on('ready', function () {
-  console.log('### Board ready!')
-  servo = new five.Servo(10)
-})
-
-const wsServer = new ws.Server({ server })
-
-wsServer.on('connection', function (socket) {
-  console.log('ws:connection established')
-  socket.on('message', function (angle) {
-    servo.to(angle)
-  })
-})
-```
-
-I have removed all the comments from the code.
-
-## Step 6
-
-### Configuring the Arduino
-
-Now we will be configuring our Arduino.
-
-Make sure Arduino Uno is selected as the board in your IDE.
-
-![right board select image](https://cdn.hackclub.com/01a2b49a-cac1-7871-9021-f4d0208c3761/boardselect.png)
-
-Open your Arduino IDE and plug your Arduino into the system ( via its USB cable ).
-Now do the following:
-
-1. Click on **file** in menu bar.
-2. Select **Examples**.
-3. Select **Firmata**.
-4. Select **StandardFirmata**
-
-![Standard Firmata](https://cdn.hackclub.com/01a2b49a-d23a-7b3f-9bc8-7025e7fb9aa4/configure.png)
-
-After doing this some code will be shown on your IDE, leave it as it is.
-
-### Upload code to Arduino
-
-Now upload the code to your Arduino board.
-
-![Upload Image](https://cdn.hackclub.com/01a2b49a-db1b-7acc-85d8-bdc78d6fb5d0/upload.png)
-
-To confirm upload is done look at the bottom-left part of your screen if **Done uploading** is written there then you can close the IDE.
-
-![Done Uploading Image](https://cdn.hackclub.com/01a2b49a-e18d-77e7-8bf6-b60e93a6eca0/uploadingdone.png)
-
-This ends up the Arduino configuration part.
-
-## Step 7
-
-### Working with the frontend
-
-I have already created the frontend for us so that we can focus more on the logic part, you can still customize it to your need.
-
-script.js is the js file of our fronted and styles.css is the stylesheet and all of them are already connected to the index.html file.
-
-### working with script.js
-
-Now open script.js file ( js file for our website ). It is inside the public folder.
-
-![script js file image](https://cdn.hackclub.com/01a2b49a-ea1d-790c-8af7-f83514369f91/scriptjs.png)
-
-- I have already added some code there, the first if-else conditional will check whether your browser supports WebSocket or not, and if it supports WebSocket then it will create a WebSocket client **ws**.
-
-- It has an argument _"ws://localhost:8000"_ which will specify that it needs to connect to the WebSocket server at localhost:8000 ( see it is ws not http ).
-
-- The clicked() function in your code is the function that will execute when we will click the submit button.
-
-### working with clicked() function
-
-Now inside your clicked() function add the following code:
-
-```js
-function clicked() {
-  const input = document.getElementById('angle').value
-  const intInput = Number.parseInt(input)
-
-  if (isNaN(intInput) == false) {
-    ws.send(intInput)
-  } else {
-    alert('Please Enter A valid Number')
+void loop() {
+  if (Serial.available() > 0) {
+    int angle = Serial.read();
+    if (angle >= 60 && angle <= 120) {
+      motor.write(angle);
+    }
   }
 }
 ```
 
-Here the following is happening:
+Turn on the external supply. The servo starts at its centre position. `Serial.read()` takes one byte from the USB serial connection. One byte holds an integer from 0 to 255, so a single byte is enough for our angles. The sketch ignores anything outside our test range.
 
-1. input stores the value of the input element which will receive the angle ( its id is angle ).
-2. intInput stores the integer value of the angle.
-3. isNan(intInput) will be false if the number is valid, if invalid it will be true.
-4. Therefore when **isNan(intInput)==false** we send the angle to our server which will rotate our Servo Motor!
+Close the Serial Monitor before starting Node. Only one program can use the port at a time.
 
-This was the last step that involved coding in this workshop. Now it is time to run your code and see the magic.
+## Step 3: Write the server
 
-## Run your code
+Open a terminal in a new project folder and run these commands.
 
-### Magic time!
+```sh
+npm init -y
+npm install express serialport
+mkdir public
+```
 
-It is time to run our code!
+Make a file called `index.cjs` next to the `public` folder. [SerialPort](https://serialport.io/docs/guide-usage/) opens the Arduino port at the same 9600 baud as the sketch. Express serves the web page and handles requests for a new angle.
 
-1. Make sure Arduino is connected to the system.
-2. Open the terminal inside your project folder and type **node index** and hit enter.
+```js
+const express = require('express')
+const { SerialPort } = require('serialport')
 
-   ![node index command image](https://cdn.hackclub.com/01a2b49a-f399-7bf2-975d-49464aad12d6/nodecommand.png)
+const port = new SerialPort({ path: process.argv[2], baudRate: 9600 })
+const app = express()
+app.use(express.static('public'))
+app.use(express.json())
 
-3. wait for the console to show the message _'### Board ready!'_.
+app.post('/angle', (req, res) => {
+  if (req.get('Origin') !== 'http://127.0.0.1:8000') {
+    return res.sendStatus(403)
+  }
+  const angle = req.body?.angle
+  if (!Number.isInteger(angle) || angle < 60 || angle > 120) {
+    return res.status(400).send('Enter a whole number from 60 to 120.')
+  }
+  if (!port.isOpen) return res.status(503).send('Check the USB connection.')
+  port.write(Buffer.from([angle]), error => {
+    if (error) return res.status(503).send('The serial write failed.')
+    res.send('Sent ' + angle + ' degrees')
+  })
+})
 
-   ![confirmation image](https://cdn.hackclub.com/01a2b49a-fb0d-7612-a3c6-17f2b22aaeba/confirm.png)
+port.on('error', error => console.error(error.message))
+port.on('open', () => {
+  app.listen(8000, '127.0.0.1', () => console.log('Open http://127.0.0.1:8000'))
+})
+```
 
-4. Open the browser and type localhost:8000 in your browser.
+The server listens only on this computer and accepts angle changes from our page. `Buffer.from([angle])` sends a single number. Sending the text `"90"` would send two characters instead.
 
-   ![websiteimage](https://cdn.hackclub.com/01a2b49b-01ab-7502-a179-2f4e6f658e8f/localhost.png)
+## Step 4: Make the page
 
-5. Now enter any angle (numerical value) and click the submit button to see the magic.
-   ![websiteimage](https://cdn.hackclub.com/01a2b49b-0b89-74a2-bd95-8e4296e882b5/submit.png)
+Create `public/index.html`. The form checks the input, then `fetch` sends a JSON request to our server. The server checks the number again before touching the motor.
 
-![naiiled it GIF](https://cdn.hackclub.com/01a2b49b-149d-75cc-9527-4945ba7b6e52/nailedit.gif)
+```html
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8">
+  <title>Servo control</title>
+  <form>
+    <label>Angle in degrees
+      <input type="number" min="60" max="120" value="90" required>
+    </label>
+    <button>Move</button>
+  </form>
+  <p role="status"></p>
+  <script>
+    const form = document.querySelector('form')
+    const input = document.querySelector('input')
+    const message = document.querySelector('p')
+    form.addEventListener('submit', async event => {
+      event.preventDefault()
+      try {
+        const response = await fetch('/angle', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ angle: input.valueAsNumber })
+        })
+        message.textContent = await response.text()
+      } catch {
+        message.textContent = 'Check that the server is running.'
+      }
+    })
+  </script>
+</html>
+```
 
-## Next Steps!
+## Step 5: Move the servo
 
-I know it feels awesome to make it but don't stop here, Create whatever you can from this crazy trick and share it with us in the [`#ship`](https://app.slack.com/client/T0266FRGM/C0M8PUPU6) channel of [Hack Club's Slack](https://hackclub.com/slack/).
+From the project folder run `node index.cjs COM4`, replacing `COM4` with your port. For example, on Linux you might run `node index.cjs /dev/ttyACM0`. Wait a few seconds for the board to restart.
 
-johnny-five supports a lot of other components and boards, check out their [website](http://johnny-five.io/), and make some other cool projects with it!
+Open `http://127.0.0.1:8000` in a browser on that computer. Try 75°, 105° and 90°. The arm should move one way, then the other, then back to the centre. Try 200° and check that the form refuses it.
 
-If you have any doubts or queries regarding this workshop then reach out to me on Hack Club's Slack My username is Harsh Bajpai!
+If the page says the angle was sent but the motor stays still, check the selected port. Disconnect power before checking the ground and signal wires. Stop Node with **Ctrl+C** and turn off the servo supply when you're done.
+
+Want to take it further? Replace the number field with three buttons for the three angles you just tested.

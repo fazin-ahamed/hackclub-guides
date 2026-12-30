@@ -12,159 +12,112 @@ difficulty: beginner
 time: "1 hour"
 finish: false
 imported: true
+changed: rewritten
 ---
 
-Extensions sound huge because real ones have sync, billing, dashboards, and support tickets. First extension needs one job.
+Your first extension needs one job. Let's save the current page's title and address in Chrome and highlight its headings so you can see what you've saved. Close the popup, open it again, and your last bookmark should still be there.
 
-Tiny goal:
+## Make a folder
 
-```
-manifest
-  -> popup
-  -> content script
-  -> storage
-  -> one useful browser action
-```
+Create an `extension` folder in your editor with these five plain text files. No build step needed.
 
-Build something small enough to actually ship.
-
-## The Tiny Goal
-
-Build this first:
-
-```
-click extension icon
-popup opens
-button reads current tab
-content script highlights headings or saves page info
-setting persists after refresh
-```
-
-That is enough for a Braize extension project.
-
-## Recommended Files
-
-```
+```text
 extension/
   manifest.json
   popup.html
   popup.js
   content.js
   styles.css
-  icons/
-README.md
 ```
-
-No build step unless needed. Plain files are easier to load and inspect.
 
 ## 1. Write `manifest.json`
 
-Start with Manifest V3:
+Start with Manifest V3.
 
-```
+```json
 {
   "manifest_version": 3,
-  "name": "Braize Browser Helper",
+  "name": "Heading Helper",
   "version": "0.1.0",
-  "description": "A tiny browser helper extension.",
+  "description": "Save one bookmark and highlight the page headings.",
   "action": {
     "default_popup": "popup.html"
   },
-  "permissions": ["activeTab", "storage"],
-  "content_scripts": [
-    {
-      "matches": ["<all_urls>"],
-      "js": ["content.js"]
-    }
-  ]
+  "permissions": ["activeTab", "scripting", "storage"]
 }
 ```
 
-Ask for fewer permissions, not more. Reviewers trust small permission lists.
+[`activeTab`](https://developer.chrome.com/docs/extensions/develop/concepts/activeTab) gives us temporary access to the page when someone clicks the extension. With `scripting` we can run our own file there. `storage` keeps our bookmark on this computer. We don't need access to every site in the background.
 
-## 2. Make Popup Work
+## 2. Make the popup work
 
-`popup.html`:
+Put the button and a space for the last bookmark in `popup.html`. Load the script last so it can find both elements.
 
-```
+```html
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="styles.css">
 <button id="save">Save current page</button>
-<pre id="out"></pre>
+<p id="out"></p>
 <script src="popup.js"></script>
 ```
 
-`popup.js`:
+In `styles.css`, give the popup room to breathe. A long URL should wrap instead of stretching the popup.
 
+```css
+body { width: 260px; padding: 12px; font: 14px system-ui; }
+button { padding: 8px; }
+#out { overflow-wrap: anywhere; }
 ```
+
+Add this to `popup.js`. The popup starts fresh every time you open it, so first we read the previous bookmark. When you click Save, we run the content script on the active tab and replace the saved bookmark.
+
+```js
+const out = document.querySelector('#out');
+function show(page) {
+  out.textContent = page ? page.title + ' — ' + page.url : 'No saved page yet.';
+}
+chrome.storage.local.get('lastSavedPage').then(data => show(data.lastSavedPage));
+
 document.querySelector('#save').addEventListener('click', async () => {
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  const page = { title: tab.title, url: tab.url, savedAt: new Date().toISOString() };
-  await chrome.storage.local.set({ lastSavedPage: page });
-  document.querySelector('#out').textContent = JSON.stringify(page, null, 2);
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      files: ['content.js']
+    });
+    const page = { title: tab.title, url: tab.url };
+    await chrome.storage.local.set({ lastSavedPage: page });
+    show(page);
+  } catch {
+    out.textContent = 'Try a normal website. Chrome protects its internal pages.';
+  }
 });
 ```
 
-If this works, extension is alive.
+## 3. Add the content script
 
-## 3. Add Content Script
+Unlike the popup, `content.js` sees the website's document. Find every top-level and second-level heading there and give it a yellow outline. An outline won't move the surrounding text.
 
-`content.js` can touch the page:
-
-```
-document.documentElement.dataset.braizeExtension = 'on';
-```
-
-Better demo:
-
-```
+```js
 for (const heading of document.querySelectorAll('h1, h2')) {
   heading.style.outline = '3px solid #ffcc00';
 }
 ```
 
-Tiny visual proof helps screenshots.
-
 ## 4. Test Locally
 
-Chrome path:
+1. Go to `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and select the `extension` folder.
+2. Visit [Example Domain](https://example.com/). Open the extension from Chrome's extensions menu and click **Save current page**. Look for a yellow outline around the heading.
+3. Reload the page. The outline should disappear. Open the popup again. The saved title and URL should still be there.
+4. If you change the manifest or content script, click the extension's reload button on `chrome://extensions` and refresh the test page.
 
+## Give it an icon
+
+Chrome supplies a default icon. To use your own, save a square 128 × 128 PNG as `icon.png` next to the manifest. Add the following line just above `"action"`, keeping the trailing comma.
+
+```text
+  "icons": { "128": "icon.png" },
 ```
-chrome://extensions
-enable Developer mode
-Load unpacked
-pick extension/ folder
-```
 
-Then test:
-
-- popup opens
-- button works on a normal page
-- storage survives popup close
-- content script changes page visibly
-- console has no obvious errors
-
-## 5. Prepare Store-Ready Notes
-
-README should include:
-
-- what extension does
-- exact permissions and why
-- how to load unpacked
-- screenshots or video
-- known limitations
-
-Great README sentence:
-
-> This extension saves current tab metadata locally and highlights page headings. It uses `activeTab` to read the current tab and `storage` to persist saved data.
-
-## What To Skip At First
-
-Skip until local demo works:
-
-- account login
-- paid subscriptions
-- remote sync
-- background schedulers
-- broad host permissions
-- minified build pipelines
-
-Small extension, clean permissions, visible demo. Ship that.
+Reload the extension and check the icon on its card. For more sizes, see [Chrome's icon guide](https://developer.chrome.com/docs/extensions/reference/manifest/icons).

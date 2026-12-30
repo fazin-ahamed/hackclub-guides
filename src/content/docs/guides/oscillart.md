@@ -8,7 +8,7 @@ source: "https://jams.hackclub.com/batch/oscillart"
 topics: [Web]
 languages: ["JavaScript"]
 difficulty: intermediate
-time: "5 hours"
+time: "6 hours"
 thumbnail: "https://cdn.hackclub.com/019d2aa3-7ee7-73e0-9120-3612498d8ee4/2026_03_26_0i5_Kleki%20(1).png"
 video: "https://cdn.hackclub.com/01a2b69c-9e43-79e9-866b-f635816fe58d/DEMO.mp4"
 imported: true
@@ -41,6 +41,7 @@ parts:
     slides: "https://docs.google.com/presentation/d/e/2PACX-1vQEpKgVJrdNELwuw0aKsybsVr3wqiwLfYXtCyF4UG6DgZNNvDQRQx21ArDxOezNMvz70wOvyul5jQkc/pub?start=true&loop=false&delayms=30000"
     slides_source: "https://docs.google.com/presentation/d/1RaRz1FgwdmI8gWgqsin43zvOVKRINS00O1hmpGoY6EA/edit?usp=sharing"
     slides_pdf: "https://cdn.hackclub.com/01a2b5be-7301-7a72-8f22-b03e2ab84929/7.pdf"
+changed: improved
 ---
 
 
@@ -49,13 +50,13 @@ parts:
 
 ### Introduction
 
-Welcome to Oscillart! My name’s Celeste, and I’m a 16-year-old Hack Clubber from Atlanta, Georgia. I’m going to guide you through this project, which was created for the Athena Awards.
+Welcome to Oscillart! My name’s Celeste, and I’m a 16-year-old Hack Clubber from Atlanta, Georgia. I’m going to guide you through this project.
 
-This project allows you to combine art, music, and computer science together to create your own web app using Javascript. When you type in the notes to your favorite song, your web app will create art and play music using the sine waves that depict the frequencies of those notes! You’ll make something that looks like this below:
+This project allows you to combine art, music, and computer science together to create your own web app using Javascript. When you type in a few notes of your own, your web app will create art and play music using the sine waves that depict the frequencies of those notes! You’ll make something that looks like this below:
 
 ![Demo gif](https://cdn.hackclub.com/019d2aa6-2619-7da5-a536-fc7855d5f73f/demo%20(1).gif)
 
-What’s more? You’ll be able to add unique user inputs that allow you to customize your art and music every time you run it! You’re like your own technological DJ. Then, when you’ve created a song you love, you can record it straight from the web app (and upload it to the gallery on [oscillart.athena.hackclub.com](https://oscillart.athena.hackclub.com/)).
+What’s more? You’ll be able to add unique user inputs that allow you to customize your art and music every time you run it! You’re like your own technological DJ. Then, when you’ve created a song you love, you can record it straight from the web app.
 
 ### Context
 
@@ -80,39 +81,30 @@ There’s way more to learn about acoustics, but all you really need to understa
 
 ### Workshop Layout
 
-This workshop is laid out in **6 main parts (excluding intro)** (including deployment). Each part should take about an hour to complete, meaning if you’re running this through a Hack Club, you’ll probably wanna dedicate at least 6 club meetings to this project. If you’re doing this on your own, this YSWS should take about 6 hours. The parts will include:
+This workshop is laid out in **6 main parts (excluding intro)** (including deployment). Each part should take about an hour to complete, meaning if you’re running this through a Hack Club, you’ll probably wanna dedicate at least 6 club meetings to this project. If you’re doing this on your own, this project should take about 6 hours. The parts will include:
 
 1. Using sine-wave frequencies to play sounds from our computer
 2. Drawing those sine-waves on the Javascript canvas
 3. Going through multiple notes and writing songs
 4. Adding in user input to customize your music
-5. Recording your submissions
-6. Deploying the app (and earning artifacts for the Athena Award!)
+5. Recording your art
+6. Deploying the app
 
 Throughout this whole workshop, I want to give as much help as possible while still letting you be creative! This workshop expects you to have a **beginner knowledge of programming itself** (for example: you know what an if-statement is, you know what a loop is, etc.) but doesn’t require any knowledge of Javascript or any of the APIs we're gonna be using. In addition, a basic knowledge of music might be helpful (like knowing what the notes on the scale are) but is not required. :)
 
-If you get stuck, that’s totally fine!! Check out **#athena-award**, **#oscillart**, **#code**, or even dm me at **@thegrammarpolice**. I’d be happy to hop on a call or message with you while you figure it out.
-
-That said, if you have some more coding or Javascript experience, I totally encourage you to do this workshop - and go above and beyond! 🚀 Throughout the workshop, there will be dropdowns with extra challenges. These challenges were often inspired by you all asking questions during **#oscillart** calls or slack parties, so if the challenge was inspired by someone’s question or exploration, I’ll give them credit.
-
-Remember, to get your submission approved, your site must do the following:
-
-1. Play music based on user-inputted notes
-2. Create art based on user-inputted notes
-3. Allow for user input in addition to typing in notes (think… changing volume, changing color of the waves, etc.) for both music *and* art elements
-4. Add at least one personal touch that is not in this tutorial :)
+If you have some more coding experience, try the optional challenges along the way! 🚀
 
 And that’s it! Let’s get started, shall we?
 
 ### Setup
 
-We’re going to be coding our site in GitHub Codespaces, which is completely free and completely online - so no downloading software required. To do this, you need a GitHub account. If you don’t have one yet, go to [Github.com](https://github.com/) and create one! It’s super easy.
+We’re going to be coding our site in GitHub Codespaces, which runs in your browser. You can also use a local editor if you’d rather save your Codespaces hours. To do this, you need a GitHub account. If you don’t have one yet, go to [Github.com](https://github.com/) and create one! It’s super easy.
 
 Now that you’re logged into your GitHub account, let’s create a repository. A repository is where you can store code online, so that other people can view it (and/or make changes to it if you’re collaborating on a project.)
 
 ![Github landing screen](https://cdn.hackclub.com/019d2aa8-206f-7c8f-9892-ccde5d16c825/Screenshot%202025-06-06%20at%2011.51.12%E2%80%AFAM%20(1).png)
 
-Click the button on the top left of your screen that says “New Repository”.
+Open [New repository](https://github.com/new).
 
 ![Create repository](https://cdn.hackclub.com/019d2aa8-17a8-7d7c-9b72-4e463729fdbf/Screenshot%202025-06-06%20at%2011.51.50%E2%80%AFAM%20(1).png)
 
@@ -133,16 +125,6 @@ One last thing: to edit your site in real-time, before you’ve fully deployed i
 Then, search for Live Server, click on it, and hit install
 
 Now, at the bottom right of your screen, you should see a button in your toolbar that says “Go Live”. Don’t press it yet, but when you have some code, you’ll press it to be redirected to a preview of your site!
-
-### Athena Awards and Hackatime
-
-If you are doing this project for the **Athena Awards**, you have to set up **Hackatime** on your Codespaces environment, so that you can earn artifacts for each hour you spend coding. Luckily, Codespaces is identical to Visual Studio Code, so I will link [the instructions for installing Hackatime for VSCode](https://hackatime.hackclub.com/docs/editors/vs-code) and you should be able to follow those exactly.
-
-Note - because Codespaces is online, after you install Hackatime and the Wakatime extension, you may have to wait a few minutes, and then refresh the Codespaces browser. When you see a clock in the bottom left corner of your toolbar, like this:
-
-![Hackatime-ready toolbar in VSCode](https://cdn.hackclub.com/019d2aa9-9665-7e32-95d1-f42c4c14deda/Screenshot%202025-06-06%20at%2011.48.28%E2%80%AFAM%20(1).png)
-
-Even if the clock says 0 minutes or “start coding to get started”, then you have successfully installed Hackatime!
 
 ## Part 2: Playing Sounds with Sine Waves
 
@@ -173,7 +155,7 @@ Pssst, here’s a quick screenshare if you missed any of that:
 Yay!! You have an HTML file! Let’s start adding some elements to it. First, add the following code inside of the `<body>...</body>` tags:
 
 ```
-<div id=”container”>
+<div id="container">
 
 </div>
 ```
@@ -221,7 +203,7 @@ Now, to have our app do the action of playing a note, we’re gonna use a **func
 
 Let’s go into JS and create functions called **handle** and **frequency**. If you have some experience with JS, do this on your own! 
 
-But if not, here’s how you declare a function. I am going to pass a **parameter** into the frequency function, which basically means we can customize some info about how it’s run everytime we call it. I’m going to call this parameter **pitch**, so we can pass in the pitch of what we’re playing each time we run it.
+But if not, here’s how you declare a function. I am going to pass a **parameter** into the frequency function, which basically means we can customize some info about how it’s run every time we call it. I’m going to call this parameter **pitch**, so we can pass in the pitch of what we’re playing each time we run it.
 
 ```
 function frequency(pitch) {
@@ -253,12 +235,12 @@ gainNode.connect(audioCtx.destination);
 oscillator.type = "sine";
 ```
 
-What this code does is create an object called an **AudioContext**, which is just an object we use to control playing and pausing our computer’s speakers. Then, we create an object called a **GainNode**, which controls the volume of the AudioContext object. Finally, we create an **Oscillator** object, which will play frequencies based on oscillating mathematical graphs - this is how our computer can play pure tones, since they are represented by an oscillating sine wave. Then we add some code to connect them together, and set the oscillator’s type to “sine”.
+What this code does is create an object called an **AudioContext**, which is just an object we use to control playing and pausing our computer’s speakers. Then, we create an object called a **GainNode**, which controls the volume of the signal moving through it. Finally, we create an **Oscillator** object, which will play frequencies based on oscillating mathematical graphs - this is how our computer can play pure tones, since they are represented by an oscillating sine wave. Then we add some code to connect them together, and set the oscillator’s type to “sine”.
 
 Phew! That was a lot! Before we keep going, let’s look at the main code snippets we’re going to be using to control the sound using those AudioContext and GainNode objects:
 
 `gainNode.gain.setValueAtTime(value, time)`
-> we’re gonna use this method to start our volume at 100%, and then bring it back to 0% when we’re done playing the sound. **In JS, you don’t turn “on” and “off” sound, you simply bring the volume up and down, and change the frequency whenever you want to change notes.**
+> The [gain](https://developer.mozilla.org/en-US/docs/Web/API/GainNode/gain) multiplies the signal. A value of 1 leaves it unchanged, and 0 is silent. Start with your speakers turned down. We’ll keep the gain at 0.1 or less.
 
 `oscillator.frequency.setValueAtTime(pitch, time)`
 > just like using it on gainNode.gain, this sets the **frequency** of our audio oscillator, which in turn makes the sound higher or lower. High sounds have high frequencies, and low sounds have low frequencies.
@@ -281,7 +263,7 @@ audioCtx.currentTime + 3
 <br />
 
 Ok, so right now in our frequency function, we want to:
-1. set the volume to 100%,
+1. set the gain to 0.1,
 2. set the frequency to the pitch parameter we passed into the function, and
 3. set the volume back down to 0% after one second.
 
@@ -291,7 +273,7 @@ Ok, so right now in our frequency function, we want to:
 
 Answer:
 ```
-gainNode.gain.setValueAtTime(100, audioCtx.currentTime);
+gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
 oscillator.frequency.setValueAtTime(pitch, audioCtx.currentTime);
 gainNode.gain.setValueAtTime(0, audioCtx.currentTime + 1);
 ```
@@ -301,11 +283,11 @@ gainNode.gain.setValueAtTime(0, audioCtx.currentTime + 1);
 
 <br />
 
-Yay! Good job!! One last thing: remember how I said that the sound in JS never “starts or stops”, it just turns up and down the volume? Well, that means that we have to start it and silence it at the beginning of our code - before we even run a function. So, under where we initialize all of our audio nodes, add in:
+Yay! One last thing. We’re reusing one oscillator for every note. Start it once and keep it silent until the first click. Add these lines right below the audio nodes, outside the functions.
 
 ```
-oscillator.start();
 gainNode.gain.value = 0;
+oscillator.start();
 ```
 
 
@@ -326,7 +308,7 @@ Now, all we have to do is call the handle function whenever the button is presse
 ```
 
 
-Now, press the **Live Server** button at the bottom toolbar. And now, in your site, type in the number of hertz in a note (aka the frequency) into your textbox. For example, to play the note A in the middle of your piano, you use the frequency of 440 Hz. So type that into your textbox, and hit the button. You should hear that note played coming out of your browser for one second! Now, change the number so it’s higher, maybe 600 or so. Hit the button again. Is the tone that got played higher-pitched than the last one? It should be! Here's what mine looks like:
+Now, press the **Go Live** button at the bottom toolbar. And now, in your site, type in the number of hertz in a note (aka the frequency) into your textbox. For example, to play the note A in the middle of your piano, you use the frequency of 440 Hz. So type that into your textbox, and hit the button. You should hear that note played coming out of your browser for one second! Now, change the number so it’s higher, maybe 600 or so. Hit the button again. Is the tone that got played higher-pitched than the last one? It should be! Here's what mine looks like:
 
 <video src="https://cdn.hackclub.com/019c2582-9c9c-74cd-8041-d298473a8d7e/020eee5f6f011c8875ac2adc5f3fabae75093591_part1.mp4" width="100%" controls></video>
 
@@ -340,7 +322,7 @@ You have a working audio machine! But, it would be kind of hard for our users to
 To do this, above your functions in your main.js page (but below where you declared your variables, declare a new Map. I’m gonna call it **notenames**.
 
 ```
-notenames = new Map();
+const notenames = new Map();
 ```
  
 Now, using this syntax:
@@ -356,7 +338,7 @@ mapName.set(key, value);
 Answer: 
 
 ```
-notenames = new Map();
+const notenames = new Map();
 notenames.set("C", 261.6);
 notenames.set("D", 293.7);
 notenames.set("E", 329.6);
@@ -373,8 +355,8 @@ notenames.set("B", 493.9);
 
 Now, in our handle function, instead of simply passing the input value as a parameter into the frequency function, we’re going to create a new **variable** that represents the corresponding frequency to the user input, and pass that along instead. Here are some methods we’re gonna use:
 
-`String(integer value)`
-> this creates a string, or text value, with whatever we pass inside of it. For example, String(123) would return “123”
+`input.value.trim().toUpperCase()`
+> This takes the text from the input, trims spaces at both ends and turns lowercase letters into capitals. We’ll check that the result is a note from A to G.
 
 `mapName.get(key)`
 > this returns the corresponding value to the key that you’ve passed into the method
@@ -387,7 +369,11 @@ Now, in our handle function, instead of simply passing the input value as a para
 Answer: 
 
 ```
-var usernotes = String(input.value);
+var usernotes = input.value.trim().toUpperCase();
+if (!notenames.has(usernotes)) {
+  alert("Enter one letter from A to G.");
+  return;
+}
 frequency(notenames.get(usernotes)); 
 ```
 
@@ -463,9 +449,10 @@ First, let’s define some important elements and variables near the top of main
 ```
 //define canvas variables
 var canvas = document.getElementById("canvas");
-var ctx = canvas.getContext("2d"); -> the “ctx” is just the part of the canvas that we draw on. Think of it like the “screen”, or the first sheet of paper in a stack. It’s just the face of the whole canvas.
+var ctx = canvas.getContext("2d"); // the “ctx” is just the part of the canvas that we draw on. Think of it like the “screen”, or the first sheet of paper in a stack. It’s just the face of the whole canvas.
 var width = ctx.canvas.width;
 var height = ctx.canvas.height;
+let x = 0, y = height / 2, freq = 0;
 ```
 
 Then, we’re going to be using the following methods:
@@ -511,7 +498,7 @@ function line() {
 
 </details>
 
-The only thing is: I used two variables up here, called amplitude and freq (for frequency), which we haven’t declared yet. So let’s do that now! Since we want freq to be **relative to the pitch that we’re playing in the frequency function**, let’s add this to the top of that function, using the parameter we pass into it:
+Our drawing needs two values, `amplitude` and `freq`. We already declared `freq`, so let’s give it a value! Since we want freq to be **relative to the pitch that we’re playing in the frequency function**, let’s add this to the top of that function, using the parameter we pass into it:
 
 ```
 freq = pitch / 10000;
@@ -531,14 +518,14 @@ var amplitude = 40;
 ### Section 3: On the clock - aka, using intervals to do things repeatedly
 
 
-Nice job! Now, let’s talk about how the interval function works. We’re going to use the **setInterval(function, interval);** method to call a specific function every number of seconds. To do this, let’s make another function - a handler function for drawing the sine wave - and call it function drawWave. Let’s put it above our line function.
+Nice job! Now, let’s talk about how the interval function works. We’re going to use the **setInterval(line, 20);** method to call a specific function after each delay in milliseconds. To do this, let’s make another function - a handler function for drawing the sine wave - and call it function drawWave. Let’s put it above our line function.
 
 ```
 function drawWave() {
 }
 ```
 
-Great! Now, to keep track of how long our interval has been running (because we don’t want to keep drawing one sine wave for all of eternity, no matter how cool that would look), we’re going to initialize a counter variable **outside of both functions**, and set it equal to 0 again in our drawWave function (so everytime we run drawWave the counter is back at 0.)
+Great! Now, to keep track of how long our interval has been running (because we don’t want to keep drawing one sine wave for all of eternity, no matter how cool that would look), we’re going to initialize a counter variable **outside of both functions**, and set it equal to 0 again in our drawWave function (so every time we run drawWave the counter is back at 0.)
 
 ```
 var counter = 0;
@@ -551,7 +538,7 @@ Then, in our periodic function, line, we are going to increase counter by 1, so 
 
 ```
 function line() {
-   ...
+  // Keep your existing code here.
    //increase counter by 1 to show how long interval has been run
    counter++;
 }
@@ -569,7 +556,7 @@ Then, at the bottom of drawWave(), call:
 interval = setInterval(line, 20);
 ```
 
-**This code runs line every 20 seconds**, and will also give us an interval ID attached to the variable interval, which we will need to stop the interval. We will do that by running `clearInterval(interval);`
+**This asks the browser to run `line` about every 20 milliseconds**, and will also give us an interval ID attached to the variable interval, which we will need to stop the interval. We will do that by running `clearInterval(interval);`
 
 <details>
 <summary>Here’s a challenge! Given that last method I gave you, can you figure out what to add to our line function so that once it has been called 50 times, it stops running?</summary>
@@ -578,7 +565,7 @@ interval = setInterval(line, 20);
 Answer: 
 
 ```
-if(counter > 50) {
+if(counter >= 50) {
        clearInterval(interval);
   }
 ```
@@ -588,14 +575,14 @@ if(counter > 50) {
 
 <br />
 
-Now we need to add a few lines of code at the *beginning* of drawWave to start up our pointer/paint-brush. The reason we're adding this code at the beginning is because we need to clear our screen and "start the ctx paintrbush" before we start drawing our line in the line function:
+Now we need to add a few lines of code at the *beginning* of drawWave to start up our pointer/paint-brush. The reason we're adding this code at the beginning is because we need to clear our screen and "start the ctx paintbrush" before we start drawing our line in the line function:
 
 ```
-ctx.clearRect(0, 0, width, height);  -> clears everything inside of our canvas, so that we get rid of any past sine waves
+ctx.clearRect(0, 0, width, height);  // clears everything inside of our canvas, so that we get rid of any past sine waves
 x = 0;
 y = height/2;
-ctx.moveTo(x, y);  -> move our pointer to the left-most middle of our canvas, so we always start drawing a new wave from here
-ctx.beginPath(); -> this method tells our computer that we’re ready to start painting!
+ctx.beginPath(); // start a fresh path
+ctx.moveTo(x, y); // move to the left edge, halfway down the canvas
 ```
 
 Now, let’s add drawWave to our handle function, so that when we press our submit button, we not only play music, but we draw our wave too! **Make sure to add it *after* we call frequency, because we access freq - the variable that we set there - in drawWave.**
@@ -625,23 +612,27 @@ Let’s do a quick rundown on what we’re gonna do in this section. We are goin
 
 ### Section 1: Looping through the Lists
 
-So, where we left off, we had an app that could play a note and draw a sine wave when a user inputted a note. But the thing is… not too many songs have just one note. I mean, try to name even *one* in the comments. So why don’t we work on making our app so the user can type in multiple notes - as many notes are in their favorite melodies or songs - and we’ll have our app draw and play all of them in a row! That’ll create some cooler art in music in my opinion :)
+So, where we left off, we had an app that could play a note and draw a sine wave when a user inputted a note. But the thing is… not too many songs have just one note. So why don’t we work on making our app so the user can type in multiple notes - up to 24 letters for now - and we’ll have our app draw and play all of them in a row! That’ll create some cooler art in music in my opinion :)
 
-Let’s start by going over how to break down a user’s input to get all the notes. Right now, the top of our our handle function looks like this:
-
-```
-var usernotes = String(input.value);
-frequency(notenames.get(usernotes);  
-```
-
-We’re assuming that the user is only typing in one note, so we’re treating the **entire input** as a key for our notenames map, and then only returning that one frequency. Instead, let’s start by using a **for loop** to break down our input. Remove the last line of code above, and replace it with the following code: 
+Let’s start by going over how to break down a user’s input to get all the notes. Right now, the top of our handle function looks like this:
 
 ```
-for (i = 0; i < usernotes.length; i++) {
+var usernotes = input.value.trim().toUpperCase();
+if (!notenames.has(usernotes)) {
+  alert("Enter one letter from A to G.");
+  return;
+}
+frequency(notenames.get(usernotes));
+```
+
+We’re assuming that the user is only typing in one note, so we’re treating the **entire input** as a key for our notenames map, and then only returning that one frequency. Instead, let’s start by using a **for loop** to break down our input. Remove the one-letter check and the call to `frequency`. Replace them with a loop. We’ll add a check for a whole string in the next example.
+
+```
+for (let i = 0; i < usernotes.length; i++) {
 }
 ```
 
-Now, what this does is create a loop that uses the variable i to **iterate** through the numbers 0 until the note before the end of your list length. The way indexes work in javascript is that the last number’s (let's declare the nunmber as n) index will be **n-1**. Here’s a diagram to help explain it:
+Now, what this does is create a loop that uses the variable i to **iterate** through the numbers 0 until the note before the end of your list length. The way indexes work in javascript is that the last number’s (let's declare the number as n) index will be **n-1**. Here’s a diagram to help explain it:
 
 ![javascript index diagram](https://cdn.hackclub.com/01a29051-e7ed-7291-9653-04e60b4a4cbe/rescue)
 
@@ -662,16 +653,20 @@ And here are the following methods regarding strings that you should know:
 > returns the character at index i in the string (see diagram above for a refresher on indexes)
 
 <details>
-<summary>Here’s another challenge: how do you think we should make it so that the corresponding frequency (look back at our code regarding Maps if you forgot) of each character of the user’s input is added as a separate item into the array of notes?</summary>
+<summary>We’ll accept 1 to 24 letters from A to G, without spaces. Here’s another challenge: how do you think we should make it so that the corresponding frequency (look back at our code regarding Maps if you forgot) of each character of the user’s input is added as a separate item into the array of notes?</summary>
 
 
 Answer: 
 
 ```
-var usernotes = String(input.value);
+var usernotes = input.value.trim().toUpperCase();
+if (!/^[A-G]{1,24}$/.test(usernotes)) {
+  alert("Enter 1 to 24 note letters from A to G, without spaces.");
+  return;
+}
 var noteslist = [];
 
-for (i = 0; i < usernotes.length; i++) {
+for (let i = 0; i < usernotes.length; i++) {
    noteslist.push(notenames.get(usernotes.charAt(i)));
 }
 ```
@@ -688,18 +683,17 @@ So, now that we have a list of the frequencies that the user has inputted, we ne
 However, instead of running a single function at an interval, we’re gonna run a section of code. Let’s look back at how we use setInterval:
 
 ```
-setInterval(function, interval);
+setInterval(line, 20);
 ```
 
-Now, instead of one function, we’re going to use this syntax: `() => { //code }` to signal that we’re writing *many* lines of code, not just one function.
+An arrow function lets us put several steps inside each tick. Define `let repeat;` once at the top of `main.js`. After the loop that builds `noteslist` inside `handle()`, cancel the previous timer and start another with a one-second delay.
 
-Add the following code *after your first for-loop* in your handle() function. For now, I’ve just added a placeholder value of waiting 2000 ms, or 2 seconds.
-
-```
+```js
+   clearInterval(repeat);
    let j = 0;
    repeat = setInterval(() => {
        if (j < noteslist.length) {
-           frequency(parseInt(noteslist[j]));
+           frequency(noteslist[j]);
            drawWave();
        j++
        } else {
@@ -710,15 +704,9 @@ Add the following code *after your first for-loop* in your handle() function. Fo
    }, 1000)
 ```
 
-Some methods you should take away from this:
+`noteslist[j]` is already a number. Keep the decimal part of the frequency so the pitch stays accurate.
 
-`parseInt(String)`
-> returns the integers found in a string. For example, parseInt(“123”) would return 123. It acts as the opposite of the String() command we used earlier.
-
-`array[j]`
-> returns the array item at index j.
-
-Now, this code means that every 2 seconds, frequency will play a new note and drawWave will draw a new sine wave with the updated frequency! Since we’re now calling frequency and drawWave in our loops, make sure to delete any other calls you have to those functions in the handle function.
+Now, this code means that every second, frequency will play a new note and drawWave will draw a new sine wave with the updated frequency! Since we’re now calling frequency and drawWave in our loops, make sure to delete any other calls you have to those functions in the handle function.
 
 But if we run our code, we run into a few issues…
 
@@ -726,9 +714,9 @@ But if we run our code, we run into a few issues…
 
 <br />
 
-First, everytime we run drawWave, it starts at the left again! This is because we have `ctx.moveTo(0, height/2);` at the beginning of drawWave. We need this when we start a new song, i.e. when someone presses the restart button, but not when we’re just calling drawWave multiple times during the same song.
+First, every time we run drawWave, it starts at the left again! This is because we have `ctx.moveTo(0, height/2);` at the beginning of drawWave. We need this when we start a new song, i.e. when someone presses the restart button, but not when we’re just calling drawWave multiple times during the same song.
 
-To fix this, at the top of main.js, initialize a variable called **reset** to false. If you forget how to do this, check how we did it for started in Pt. 1. Then, at the top of the handle function, which is called when the button is pressed, set **reset** to true. 
+To fix this, at the top of main.js, initialize a variable called **reset** to false. Write `let reset = false;` beside `let repeat;`. Then, at the top of the handle function, which is called when the button is pressed, set **reset** to true.
 
 <details>
 <summary>Now, in the drawWave function, try to wrap all of the “screen clearing” commands in an if statement, that makes sure it only gets called when the button is pressed. Pssst… use the reset variable we just declared for this.</summary>
@@ -741,8 +729,8 @@ Answer:
        ctx.clearRect(0, 0, width, height);
        x = 0;
        y = height/2;
-       ctx.moveTo(x, y);
        ctx.beginPath();
+       ctx.moveTo(x, y);
    }
 ```
 
@@ -755,7 +743,7 @@ Finally, at the bottom of drawWave, set reset to false so that when drawWave() r
 
 Second issue: when we call multiple waves, it seems to start calling the intervals at weird times, which means the waves go faster than they should… this is because right now, sometimes we have **multiple intervals going at the same time!** This happens if we call drawWave before counter has reached 50, so then it hasn’t cleared. To fix this, let’s add `clearInterval(interval);` to the top of drawWave so it *always* resets the old interval before starting a new one.
 
-Third issue: your audio might be cutting out, or not playing some notes at all. This is because, our frequencies are set to last 1 second, but we’re also calling frequency every 1 second in our interval function! There’s some overlap which makes it hard for Javascript to figure out when to play what note. To fix this, let’s change this line:
+Third issue: a note is scheduled to end just as the next one begins. Our timer may run a little late, and repeated notes can blend together. Leave a short gap to help us hear each note. Change this line:
 
 ```
 gainNode.gain.setValueAtTime(0, audioCtx.currentTime + 1);
@@ -783,16 +771,16 @@ So, let’s start by adding two variables at the top of main.js and initializing
 
 ```
 var timepernote = 0;
-var length = 0;
+var noteCount = 0;
 ```
 
-We’ll set the second variable to the **length of the noteslist**, i.e. how many notes we have to go through, and we’ll set the second variable to be how **long the note should play and be drawn** based on the length.
+`noteCount` tells us how many notes to play. `timepernote` is the duration of one note, in milliseconds. We limited the input to 24 notes so even the shortest note gets at least 250 ms.
 
 First, in the handle function, add in this code near the top where you assign values to other variables (but make sure you add this under where you assign usernotes):
 
 ```
-length = usernotes.length;
-timepernote = (6000 / length);
+noteCount = usernotes.length;
+timepernote = 6000 / noteCount;
 ```
 
 6000 is arbitrary, but I’ve found that that’s the constant that works best for the size of our canvas. 
@@ -800,11 +788,11 @@ timepernote = (6000 / length);
 *Take a look at some current lines in our code:*
 
 ```
-frequency(pitch)…
+// Inside frequency(pitch)
 gainNode.gain.setValueAtTime(0, audioCtx.currentTime + 0.9);
-…
+// Inside handle()
 repeat = setInterval(() => {
-...
+   // Keep the existing loop here.
    }, 1000)
 ```
 
@@ -824,19 +812,19 @@ This is because those two values control both how long we wait before drawing a 
 
 Next, we have to fix this equation:
 ```
-y = height/2 + (amplitude * Math.sin(x * 2 * Math.P I* freq));
+y = height/2 + (amplitude * Math.sin(x * 2 * Math.PI * freq));
 ```
 
-To include the variable **length**, which will change based on how many notes there are. 
+To include the variable **noteCount**, which will change based on how many notes there are.
 
 <details>
-<summary> Do some experimenting and think about where length should go in the equation so that the period, how far one wave travels, is shorter when there’s more notes and longer when there’s fewer notes</summary>
+<summary> Do some experimenting and think about where noteCount should go in the equation so that the period, how far one wave travels, is shorter when there’s more notes and longer when there’s fewer notes</summary>
 
 
 Answer: 
 
 ```
-y = height/2 + amplitude * Math.sin(x * 2  * Math.PI * freq * (0.5 * length));
+y = height/2 + amplitude * Math.sin(x * 2  * Math.PI * freq * (0.5 * noteCount));
 ```
 
 
@@ -844,9 +832,9 @@ y = height/2 + amplitude * Math.sin(x * 2  * Math.PI * freq * (0.5 * length));
 
 <br />
 
-After some trial and error, I discovered that multiplying my x-equation by **0.5 * length** seems to do the trick! This makes sense because if we multiply the x-value we’re feeding into the sine function by a larger number (as we increase notes), we’ll get to each associated y-value faster. Yeah, even the math is getting a little complex for me, haha. 😅 Wanna learn more? Watch this [video](https://www.youtube.com/watch?v=Vw-RwPBWS8g)!
+After some trial and error, I discovered that multiplying my x-equation by **0.5 * noteCount** seems to do the trick! This makes sense because if we multiply the x-value we’re feeding into the sine function by a larger number (as we increase notes), we’ll get to each associated y-value faster. Yeah, even the math is getting a little complex for me, haha. 😅 Wanna learn more? Watch this [video](https://www.youtube.com/watch?v=Vw-RwPBWS8g)!
 
-Finally, to make sure that we’re ending the interval after the correct amount of time, no matter how many notes there are, go down to our counter if-statement at the bottom of line() and change `counter > 50` to `counter > (timepernote/20)`. Why divide by 20? Well, we’re calling the line function every 20 milliseconds, and timepernote is in milliseconds, so that means we need to call counter **(timepernote/20) times** to make it last for that long!
+Finally, to make sure that we’re ending the interval after the correct amount of time, no matter how many notes there are, go down to our counter if-statement at the bottom of line() and change `counter >= 50` to `counter >= (timepernote/20)`. Why divide by 20? Well, we’re calling the line function every 20 milliseconds, and timepernote is in milliseconds, so that means we need to call counter **(timepernote/20) times** to make it last for that long!
 
 Now, if we press our button after inputting a lot more notes, like 4 or 5…
 
@@ -856,7 +844,7 @@ Now, if we press our button after inputting a lot more notes, like 4 or 5…
 
 There we go! We’ve sized out our sine waves so they’ll always fit within our canvas!! Go and find some note combinations you like, or go to [https://www.mintmusic.co.uk/](https://www.mintmusic.co.uk/) to find the melodies to your favorite songs. Type them in, and watch your creations go! Nice job!
 
-#### Advanced Challenge: becuase of the way our setInterval function works, the user has to wait the length of timepernote until the first wave is drawn... is there a way we could change the code to fix this? <br/><br/> I'm leaving you to play with that on your own right now, but ask around on the #oscillart channel for help if you take it on!
+#### Advanced Challenge: because of the way our setInterval function works, the user has to wait the length of timepernote until the first wave is drawn... is there a way we could change the code to fix this? <br/><br/> I'm leaving you to play with that on your own!
 
 <br />
 
@@ -915,9 +903,9 @@ Answer:
 
 ```
    function line() {
-  …
+  // Keep your existing code here.
    ctx.strokeStyle = color_picker.value;
-   …
+  // Keep your existing code here.
    ctx.stroke();
 }
 ```
@@ -962,7 +950,7 @@ In this section, we’re going to be giving users the ability to change the volu
 Let’s start by adding a slider input, which is gonna control the volume/amplitude. Add this to your index.html around where you added the color picker:
 
 ```
-<input type="range" min="1" max="100" value="100" id="vol-slider">
+<input type="range" min="0" max="100" value="40" id="vol-slider">
 ```
 
 <details>
@@ -984,76 +972,55 @@ Awesome! So we get the value that the user has picked on the volume slider the s
 What we need to remember is that this input is controlling both the drawing and the music, so we need to include it in **both areas**. Let’s start with the frequency function.
 
 ```
-gainNode.gain.setValueAtTime(100, audioCtx.currentTime);
+gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
 oscillator.frequency.setValueAtTime(pitch, audioCtx.currentTime);
 gainNode.gain.setValueAtTime(0, audioCtx.currentTime + ((timepernote/1000)-0.1));
 ```
 
-So this is the code currently in our frequency function; this code means that at the beginning, when the function starts, we set the volume to 100% and set the frequency to our pitch. Then, after timepernote, we change the volume back down to 0%. **Because remember, we don’t turn our audio source “on” and “off” in JS, we simply turn the volume up and down.**
+The slider runs from 0 to 100. Divide by 100 to get a fraction, then multiply by our maximum gain of 0.1. We can listen for `input` events so we only update the gain when the slider moves. A separate gain node turns each note on and off. That way moving the slider in a silent gap won’t accidentally turn the sound back on!
 
-So, whenever we’re *not* playing a note, i.e. when we set the volume to 0%, the user should *not* have control over changing the volume of the pitch. We only want them to have control when the frequency is playing. We're gonna do this by using another **setInterval** method, and this time changing the value of `gainNode.gain.value` every millisecond until the sound is over, at which point we'll set it to 0 again. We should also *start* the volume at `vol_slider.value` instead of 100%.
+Replace the line `oscillator.connect(gainNode);` with the following, keeping `gainNode.connect(audioCtx.destination);`. Make sure `vol_slider` is declared first.
 
-Let’s start by initializing the setInterval method in frequency, right after we first set the volume to `vol_slider.value` - what used to be 100:
+```js
+const volume = audioCtx.createGain();
+oscillator.connect(volume);
+volume.connect(gainNode);
 
-```
-gainNode.gain.setValueAtTime(vol_slider.value, audioCtx.currentTime);
-setting = setInterval(() => {gainNode.gain.value = vol_slider.value}, 1);
-oscillator.frequency.setValueAtTime(pitch, audioCtx.currentTime);
-...
-```
-
-The issue is, if we simply put `clearInterval(setting);` at the end of the function, then we’ll never be able to control volume. That’s because this section of code…
-
-```
-gainNode.gain.setValueAtTime(vol_slider.value, audioCtx.currentTime);
-setting = setInterval(() => {gainNode.gain.value = vol_slider.value}, 1);
-oscillator.frequency.setValueAtTime(pitch, audioCtx.currentTime);
-gainNode.gain.setValueAtTime(0, audioCtx.currentTime + ((timepernote/1000)-0.1));
+function changeVolume() {
+  volume.gain.value = 0.1 * Number(vol_slider.value) / 100;
+}
+changeVolume();
+vol_slider.addEventListener("input", changeVolume);
 ```
 
-…**doesn’t wait until the time is over to move on**. So, we’d end up calling **setInterval** and **clearInterval** within milliseconds of each other, which is not what we want. Instead, we’re going to use this method:
+Now `volume` sets the level. In `frequency`, let `gainNode` pass the signal through during a note and mute it for the last tenth of a second. Replace the function with this version.
 
-`setTimeout(() => { //code }, timetowait);`
->this command, called setTimeout, will run whatever code is inside it (denoted by my comment //code) after timetowait (in milliseconds) has been run.
-
-Luckily, because we’re using the `setValueAtTime` method, we know exactly how long the frequency is playing! Specifically, `(timepernote/1000)-0.1)` seconds!
-
-<details>
-<summary>Now that you know what method we’ll be using to set a timeout, you know how long it has to wait, and how to cancel an interval, try to write this timeout method. You change the volume % by setting gainNode.gain.value to its percentage. Psssst… remember that (timepernote/1000)-0.1) is in seconds, but we want to get it back to milliseconds. Timepernote is in milliseconds, and a millisecond is 1/1000 of a second. Psssst Psssst... make sure to get gainNode.gain.value to 0 after you cancel the interval, so it doesn't end on the last slider value forever.</summary>
-
-
-Answer: 
-
+```js
+function frequency(pitch) {
+  freq = pitch / 10000;
+  const now = audioCtx.currentTime;
+  gainNode.gain.cancelScheduledValues(now);
+  gainNode.gain.setValueAtTime(1, now);
+  oscillator.frequency.setValueAtTime(pitch, now);
+  gainNode.gain.setValueAtTime(0, now + timepernote / 1000 - 0.1);
+}
 ```
-gainNode.gain.setValueAtTime(vol_slider.value, audioCtx.currentTime);
-setting = setInterval(() => {gainNode.gain.value = vol_slider.value}, 1);
-oscillator.frequency.setValueAtTime(pitch, audioCtx.currentTime);
-setTimeout(() => { clearInterval(setting); gainNode.gain.value = 0; }, ((timepernote)-10));
-```
-
-</details>
-
-<br />
-
-You may notice that I got rid of the line `gainNode.gain.setValueAtTime(0, audioCtx.currentTime + ((timepernote/1000)-0.1));` This is because, since we set the volume to 0 at the end of the timeout, we don't need it anymore.
-
-<br />
 
 ### Section 3: drop that beat (but make it visual)
 
-Ok, so we’ve already done the hard part of getting volumeset to reflect whether the user can change the volume. Now, all we have to do is let them change the amplitude of the wave when we’re drawing it!
+We’ve already hooked up the sound to the slider. Now, all we have to do is let them change the amplitude of the wave when we’re drawing it!
 
 Remember, we’re using this code to make our sine wave, which is found in our line() function:
 
 ```
-y = height/2 + amplitude * Math.sin(x * ((2 * Math.PI * freq * (0.5*length))));
+y = height/2 + amplitude * Math.sin(x * ((2 * Math.PI * freq * (0.5*noteCount))));
 ```
 
 <details>
 <summary>So, what should we replace the amplitude variable with?</summary>
 
 Answer: 
-`vol_slider.value;`
+`Number(vol_slider.value)`
 
 </details>
 
@@ -1073,13 +1040,13 @@ Voila! Our slider controls both the volume of the sound outputted, and the ampli
 
 Look. I’ve been with you for a while, but it’s been fun. 
 
-But in order to get your project approved, you have to **change one thing about your program that is *not* in this tutorial.**
+Try changing one thing about your program that I haven’t shown you yet.
 
 One cool way to do this? Add a new user input! Here’s a list of things you could experiment with your user being able to change about the art/music, and some links to do some research on your own:
 
 **Beginner:**
 - Line thickness
-- ype of sound coming out (sine, triangle, square, sawtooth)
+- Type of sound coming out (sine, triangle, square, sawtooth)
 
 **Intermediate:**
 - Rotating your drawing
@@ -1106,25 +1073,25 @@ Let’s do a quick rundown on what we’re gonna do in this section. We are goin
 
 You’ve done all this work of creating **incredible, customizable sine-wave art**. Don’t you want to share it with the world? In this part of the workshop, you’re going to add in a feature to record your art work and music in one file, so that you can share it with all your friends!
 
-Plus, whether you’re doing this workshop during Athena or not, when you submit your project, you can share your favorite clip of your artwork/music that you downloaded, and it’ll be featured in the gallery! Learn more at [oscillart.athena.hackclub.com](https://oscillart.athena.hackclub.com/).
+Before starting, run `MediaRecorder.isTypeSupported("video/webm")` in the browser console. For this part, use a browser where the result is `true`. [MediaRecorder support](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/isTypeSupported_static) varies by format.
 
-Now, to record both the JS canvas and the audio we’re producing, we’re going to be using the **Javascript Media Recording API**. Again, there will be a lot of complex syntax in this workshop. Don’t worry, don’t stress - I’ll be here the whole time explaining what all the code means. Just crack your knuckles and get ready to code! First, let’s initialize some blank variables outside of a function. You can put this anywhere before the function starts.
+Now, to record both the JS canvas and the audio we’re producing, we’re going to be using the **Javascript Media Recording API**. Again, there will be a lot of complex syntax in this workshop. Don’t worry, don’t stress - I’ll be here the whole time explaining what all the code means. Just crack your knuckles and get ready to code! First, let’s give the recorder a variable outside the function so that we can stop the recording from another function.
 
 ```js
-var blob, recorder = null;
-var chunks = [];
+let recorder = null;
 ```
 
-I will explain what all of these variables are in just a second. Then, let’s initialize a **startRecording** function with a few variables:
+Let’s initialize a **startRecording** function with a few variables:
 
 ```js
 function startRecording(){
+  const chunks = []; // A fresh array for this recording
   const canvasStream = canvas.captureStream(20); // Frame rate of canvas
   const combinedStream = new MediaStream();
 }
 ```
 
-The **canvasStream** is an object that will capture the frames of our canvas every 20 frames (which is why we passed 20 into the function). The **combinedStream** object is where we will hold both audio and video data. Under where we initialize them, we’re going to call the method **.getVideoTracks()** on canvasStream.
+Passing 20 to `captureStream` lets **canvasStream** capture up to 20 frames per second. The **combinedStream** object is where we will hold both audio and video data. Under where we initialize them, we’re going to call the method **.getVideoTracks()** on canvasStream.
 
 ```js
 // Add in video data
@@ -1136,23 +1103,26 @@ This method adds all the canvas video data to one **MediaStream**, which is the 
 
 ### Section 2: let’s hear it
 
-First, just like we added the canvasStream object to record the canvas, let’s add the **audioDestination** object to record the audio. Add this code right under where you initialize canvasStream:
+First, just like we added the canvasStream object to record the canvas, let’s add the **audioDestination** object to record the audio. Replace `startRecording` with this version, then add the following snippets before its closing brace.
 
 ```js
 function startRecording(){
+  const chunks = []; // A fresh array for this recording
   const canvasStream = canvas.captureStream(20); // Frame rate of canvas
   const audioDestination = audioCtx.createMediaStreamDestination();
-...
+  const combinedStream = new MediaStream();
+  canvasStream.getVideoTracks().forEach(track => combinedStream.addTrack(track));
+  // Add the audio and recorder code here next.
 }
 ```
 
-The audioDestination is a new object that we use to redirect our audio to our recording device instead of just our speakers. To do all of that, we’re going to use the **.connect()**  method:
+The audioDestination is a new object that we use to redirect our audio to our recording device instead of just our speakers. Add the following statement inside `startRecording` to send audio to the recorder as well as the speakers.
 
 ```js
 gainNode.connect(audioDestination);
 ```
 
-Don’t worry, since we ran `gainNode.connect(audioctx.destination);` earlier, we’re still getting audio from our computer!
+Don’t worry, since we ran `gainNode.connect(audioCtx.destination);` earlier, we’re still getting audio from our computer!
 
 And now, we have to connect our audio track to the combined stream - just like we did for the canvas! Add in this code right after our .getVideoTracks() call:
 
@@ -1162,13 +1132,13 @@ audioDestination.stream.getAudioTracks().forEach(track => combinedStream.addTrac
 
 ### Section 3: let’s logic it up
 
-Next, I’m gonna set the **recorder** variable, and initalize it to a **MediaRecorder** object, which just records combinedStream so we can download it to our computers. Put this at the bottom of your startRecording function:
+Next, I’m gonna set the **recorder** variable, and initialize it to a **MediaRecorder** object, which just records combinedStream so we can download it to our computers. Put this at the bottom of your startRecording function:
 
 ```js
 recorder = new MediaRecorder(combinedStream, { mimeType: 'video/webm' });
 ```
 
-Now, this is a little section of code that I’m going to have you *copy and paste*. It’s a little confusing and we don’t need to fully understand it at this point in our coding journies. However, if you want to learn more about it (especially if you want to improve and tweak your project; maybe add some voice recordings too? 😎🎤), I 100% suggest you read more about MediaRecording [here](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream_Recording_API)! Put this code at the bottom of your startRecording() function:
+Now, this is a little section of code that I’m going to have you *copy and paste*. It’s a little confusing and we don’t need to fully understand it at this point in our coding journeys. However, if you want to learn more about it (especially if you want to improve and tweak your project; maybe add some voice recordings too? 😎🎤), I 100% suggest you read more about MediaRecording [here](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream_Recording_API)! Put this code at the bottom of your startRecording() function:
 
 ```js
 recorder.ondataavailable = e => {
@@ -1184,7 +1154,9 @@ recorder.onstop = () => {
   a.href = url;
   a.download = 'recording.webm';
   a.click();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  gainNode.disconnect(audioDestination);
+  combinedStream.getTracks().forEach(track => track.stop());
 };
 ```
 
@@ -1261,7 +1233,7 @@ Congrats!! You’ve added a feature to record your beautiful music and art! Chec
 
 Here’s your challenge (don’t worry, this one’s all fun and games, no work):
 
-***Go record some awesome art, and keep it on your computer, so you can add it to the Oscillart gallery when you submit your project!!***
+Click **Start recording**, play a few of your own notes, then click **Stop Recording**. Open the downloaded file and check for both sound and moving lines. Try a second recording with a different color to check that each file starts fresh.
 
 ## Part 7: Styling and Shipping
 
@@ -1272,13 +1244,13 @@ Let’s do a quick rundown on what we’re gonna do in this section. We are goin
 
 1. Go through some style choices, and how to make your project unique
 2. Centering your divs, changing fonts, adding a colorful background
-3. Go through how to submit your project on the form to earn artifacts
+3. Publish your finished page and write a README
 
 <br />
 
 ### Section 1: fancy schmancy
 
-I am so proud of you, acolyte. You are AL. MOST. THERE! Now that you have most of the requirements for your app, we’ve approached the super fun part, with **very little instruction from me: design**.
+I am so proud of you, acolyte. You are AL. MOST. THERE! Now that you have the controls working, we’ve approached the super fun part, with **very little instruction from me: design**.
 
 Your app needs to **be your own.** I’m gonna go through how to:
 1. Make the content on your app centered
@@ -1287,15 +1259,15 @@ Your app needs to **be your own.** I’m gonna go through how to:
 First, we’re going to center all of our elements by changing CSS on our container div - remember that from Part 1? All of your elements (canvas, buttons, inputs, etc.) should be inside that div:
 
 ```
-<div id=”container”>
-… //all of your HTML elements!!
+<div id="container">
+  <!-- Your canvas, buttons and inputs go here. -->
 </div>
 ```
 
-To line them up, go into your styles.css file, and a section to edit the container div (which has an ID of container).
+To line them up, go into your style.css file, and a section to edit the container div (which has an ID of container).
 
 <details>
-<summary>Go into styles.css. How did we add CSS to an HTML element based on an ID? Do the same thing for the container div!</summary>
+<summary>Go into style.css. How did we add CSS to an HTML element based on an ID? Do the same thing for the container div!</summary>
 
 Answer: 
 
@@ -1336,7 +1308,7 @@ I’m not going to give you the exact CSS code to use here… think of this as a
 
 Next, we’re going to add a title for our app and change its font and color to something cool. First, add the title in HTML, inside of our container div (so it gets centered). You can add a heading using the `<h1></h1>` tag, putting the title text inside.
 
-To refer to an entire type of element in CSS, not just the ID or class, you’ll just add the element's name in styles.css, and then {} with your style code inside.
+To refer to an entire type of element in CSS, not just the ID or class, you’ll just add the element's name in style.css, and then {} with your style code inside.
 
 The styles you might want to use use here: 
 
@@ -1357,7 +1329,7 @@ Now that I’ve gone through my suggestions, here are some ideas on what you cou
 
 <br />
 
-### Section 2: time to ship!
+### Section 2: publish your page
 
 ![dancing-orpheus-gif](https://cdn.hackclub.com/01a29052-22c9-7547-ae68-ae5644fce607/rescue)
 
@@ -1365,9 +1337,9 @@ Now that I’ve gone through my suggestions, here are some ideas on what you cou
 
 (full credit to @msw for the gif)
 
-You’ve done it! You’ve made an amazing web app, customized it, and now you’re about to ship it! If you’re new to Hack Club, **shipping is a term for when you don’t just code a project, but you publish it on the internet for all the world to see!**
+You’ve done it! If you want a link you can share, let’s put the finished project on GitHub Pages.
 
-In addition, if you’re completing this project for the Athena awards, by shipping this project, you’ll earn **artifacts** (which you can redeem for laptops, iPads, etc…) not to mention hours towards your certificate and flight to NYC 🛩️🏙️
+Before publishing, save all your files. In Codespaces, open **Source Control**, stage the files with **+**, write a message and click **Commit**. Click **Sync Changes** or choose **Push**. Check that `index.html`, `main.js` and `style.css` all appear on GitHub.
 
 We’re going to publish our sites to a URL using **GitHub Pages**. To do so, follow these steps:
 
@@ -1385,13 +1357,13 @@ We’re going to publish our sites to a URL using **GitHub Pages**. To do so, fo
 
 ![instructions #4](https://cdn.hackclub.com/01a29052-485f-7d62-b303-b59fc91c8edc/rescue)
 
-4. Under Build and Deployment, then under Branch, click on None and in the dropdown, select Main
+4. Under **Build and deployment**, choose **Deploy from a branch**, select your branch (usually `main`) and `/ (root)`, then click **Save**.
 
 ![instructions #5](https://cdn.hackclub.com/01a29052-51ab-7151-8899-52cf0dc0a692/rescue)
 
-5. Refresh the page, then click the URL after “Your site is live at…” at the top
+5. Wait a few minutes, refresh the page, then click **Visit site** and try the controls again.
 
-6. Congrats! You have successfully shipped your very-own web app!!
+6. Congrats! Your web app is online!
 
 <br />
 
@@ -1416,11 +1388,3 @@ Inside it, include some info about your project! README's are written in Markdow
 Then, when you're done, don't forget to click the green "Commit Changes" button in the top righthand corner!
 
 ![readme file open](https://cdn.hackclub.com/01a29052-6279-737d-9de4-5577775276dc/rescue)
-
-<br />
-
-### Section 4: Athena Awards
-
-If you have done this project as on the Athena Awards guided track, go to [oscillart.athena.hackclub.com](https://oscillart.athena.hackclub.com/) to find the form to submit your project for artifacts!
-
-<br />

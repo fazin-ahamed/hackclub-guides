@@ -13,6 +13,7 @@ difficulty: beginner
 time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28fec-6a96-720d-843b-75042991a217/0screenshot__1420_.png"
 imported: true
+changed: improved
 ---
 
 <img src="https://cdn.hackclub.com/01a28fec-6a96-720d-843b-75042991a217/0screenshot__1420_.png" width="380" alt="Mad Libs Example">
@@ -23,19 +24,23 @@ Mad Libs is a fun game to play with friends (KEEP THE RESPONSES PG!), so let's c
 
 ## Setting up
 
-We're writing this in C#. [Set up a C# project](/guides/place-to-code/#c) first: it takes a few minutes, and gives you a `Program.cs` file to write your code in.
+We're writing this in C#. [Set up a C# project](/docs/place-to-code/#c) first: it takes a few minutes, and gives you a `Program.cs` file to write your code in.
 
 ## Creating a New Text File
 
-We're creating a new text file in order to put our Mad Libs prompt in. A text file is a file that you put text in...
+Create `madlib.txt` in the same folder as `Program.cs`. Copy this sample or write your own prompt. Put a matching pair of asterisks around each word you want the player to supply.
 
-Create a new file and name it `madlib.txt`. Put in your own prompt and surround the things that you want to ask the user with asterisks (\*).
+```text
+Today I saw a *adjective* *animal* trying to *verb* in the library.
+```
+
+Each opening `*` needs a closing `*` because the code below keeps reading until it finds the second one.
 
 <img src="https://cdn.hackclub.com/01a28fec-6d51-7224-8e51-6fc4a240e1e6/0screenshot__1403_.png" width="900" alt="Creating New Text File">
 
 ## Initial Statements
 
-Next, add thse to the top of the `main.cs` file:
+Replace the default code in `Program.cs` with these imports:
 
 ```csharp
 using System;
@@ -81,7 +86,6 @@ while(true)
 - Add a while loop that surrounds this code. It will be used later on in order to play again.
 - Create an empty string named `prompt`. This may be surprising but it is used to hold the prompt. 
 - The [using statement](https://docs.microsoft.com/en-us/dotnet/standard/io/how-to-read-text-from-a-file) reads the text file, and the contents of the file are set to the `prompt` string.
-  - (Note: we haven't made this text file yet, but we will soon)
 
 ## Inserting the Words
 
@@ -177,9 +181,9 @@ This code is right after the while loop we just wrote.
 ```csharp
 if (prompt[i] == '*')
 {
-  #What we just wrote would be here.
+  // What we just wrote would be here.
   Console.Write($"{word}: ");
-  string response = Console.ReadLine();
+  string response = Console.ReadLine() ?? "";
   Console.WriteLine();
 }
 ```
@@ -192,9 +196,9 @@ Now, let's remove the `word` variable from our prompt and insert the user's resp
 ```csharp
 if (prompt[i] == '*')
 {
-  #What we just wrote would be here.
+  // What we just wrote would be here.
   Console.Write($"{word}: ");
-  string response = Console.ReadLine();
+  string response = Console.ReadLine() ?? "";
   Console.WriteLine();
 
   prompt = prompt.Remove(startingIndex, characterSpace);
@@ -220,7 +224,7 @@ while(true)
 }
 ```
 
-We are just printing lines to seperate the prompt for organization and then printing it.
+We are just printing lines to separate the prompt for organization and then printing it.
 
 ## Play Again
 
@@ -252,7 +256,7 @@ bool playAgain = false;
 while(true)
 {
   Console.WriteLine("Play again? (y/n)");
-  string again = Console.ReadLine();
+  string again = Console.ReadLine() ?? "n";
 }
 ```
 
@@ -267,7 +271,7 @@ while(true)
   while(true)
   {
     Console.WriteLine("Play again? (y/n)");
-    string again = Console.ReadLine();
+    string again = Console.ReadLine() ?? "n";
     if (again == "y")
     {
       playAgain = true;
@@ -316,9 +320,7 @@ while(true)
 
 ## Final Code
 
-You are done! B) "You are all now incredibly funny people." -Master of funny himself.
-
-Happy Hacking!
+From the folder containing `madlib.txt` and your project file, run `dotnet run`. Try `purple`, `penguin` and `dance`. You should see “Today I saw a purple penguin trying to dance in the library.” Enter `y` to play again or `n` to quit.
 
 <details>
 
@@ -366,7 +368,7 @@ class Program
             }
           }
           Console.Write($"{word}: ");
-          string response = Console.ReadLine();
+          string response = Console.ReadLine() ?? "";
           Console.WriteLine();
 
           prompt = prompt.Remove(startingIndex, characterSpace);
@@ -382,7 +384,7 @@ class Program
       while(true)
       {
         Console.WriteLine("Play again? (y/n)");
-        string again = Console.ReadLine();
+        string again = Console.ReadLine() ?? "n";
         if (again == "y")
         {
           playAgain = true;

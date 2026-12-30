@@ -29,7 +29,7 @@ and on
 [how KiCad works](https://www.youtube.com/watch?v=8WXpGTIbxlQ&list=PLBD2IS_t_iWZDMdG_ZF57x9Ebm3kxKqxF&index=2).
 
 This guide is made by @koeg on Slack, so if you have any questions about
-this ask in #stasis-support and tag me. The source files of this project
+this ask in the [Hack Club Slack](https://hackclub.com/slack/) and tag me. The source files of this project
 can be found in this [repo](https://github.com/mito-keyboard/mito-simplified).
 
 :::caution[Hot iron, real fumes]
@@ -38,3 +38,10 @@ leaves your hand. If SMD is new to you, spend fifteen minutes with
 soldering iron first - the 1N5819 SOD-123 diodes are
 small.
 :::
+
+## The parts
+
+1. [Install libraries](/guides/jolts-guides-split-keyboard-01-libraries/)
+2. [Schematic and matrix](/guides/jolts-guides-split-keyboard-02-schematic/)
+3. [Footprints](/guides/jolts-guides-split-keyboard-03-footprints/)
+4. [Layout and firmware](/guides/jolts-guides-split-keyboard-04-layout-and-firmware/)

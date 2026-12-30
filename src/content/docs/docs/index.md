@@ -5,6 +5,10 @@ description: How to write a guide for Hack Club Workshops, how the site is built
 
 You've finished a project, and you think somebody else could make it too. Or you spotted a broken step in a guide at midnight and you'd like to fix it before you forget. Or you want the list of guides in your own code. These pages are for all three, and they're split by what you came to do.
 
+## Set up your editor
+
+If a workshop asks you to create a file or run a program, [Set up a place to code](/docs/place-to-code/) has the setup steps for each language.
+
 ## Write or fix a guide
 
 Start with [Write a guide](/docs/write/). It goes from an idea to a pull request and links to everything you'll need on the way. Two pages you'll probably come back to are [Difficulty and time](/docs/write/difficulty-and-time/), which says how to rate a guide (even a 5-minute one), and [Update a guide](/docs/write/update/), for fixing a broken step or link with a small pull request. If you'd like to see what a finished guide looks like before you start, there's [a complete example](/docs/write/example/).

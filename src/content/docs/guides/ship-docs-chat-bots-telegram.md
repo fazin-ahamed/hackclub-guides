@@ -12,6 +12,7 @@ difficulty: beginner
 time: "1-2 hours"
 finish: false
 imported: true
+changed: improved
 ---
 
 Telegram bots are automated accounts on Telegram that can respond to messages, handle commands, send media, run inline queries, and interact with users through buttons and menus. 
@@ -46,6 +47,7 @@ Send `/setcommands` to BotFather, select your bot, and send a list of commands i
 ```
 start - Start the bot and get a welcome message
 help - List all available commands
+ping - Check if the bot is alive
 ```
 
 This makes your commands appear in Telegram's command menu when users type `/`, giving your bot a much more polished feel.
@@ -58,18 +60,22 @@ Use `/setdescription` and `/setabouttext` with BotFather to give your bot a desc
 
 ## Building Your Bot
 
-Here are step-by-step guides for the most popular Telegram bot libraries:
+Pick **one** version below. For JavaScript, install the current LTS release of [Node.js](https://nodejs.org/). For Python, install [Python 3](/docs/place-to-code/#python). The terminal commands use Bash.
+
+After creating the `my-telegram-bot` directory, add `.env` to its `.gitignore` file. Create a private `.env` file in that directory and replace the placeholders:
+
+```text title=".env"
+TELEGRAM_BOT_TOKEN=your_token
+```
 
 ### python-telegram-bot (Python)
-
-The most popular and well-documented Python library for Telegram bots.
 
 **Set up your project**
 
 ```bash
 mkdir my-telegram-bot && cd my-telegram-bot
 python3 -m venv .venv
-source .venv/bin/activate   # On Windows: .venv\Scripts\activate
+source .venv/bin/activate
 pip install python-telegram-bot
 ```
 
@@ -86,6 +92,7 @@ uv add python-telegram-bot
 Create a `bot.py` file:
 
 ```python title="bot.py"
+import os
 from telegram import Update
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
 
@@ -130,18 +137,19 @@ if __name__ == "__main__":
 **Run the bot**
 
 ```bash
-TELEGRAM_BOT_TOKEN=your_token python bot.py
+set -a
+source .env
+set +a
+python bot.py
 ```
 
 Or with `uv`:
 
 ```bash
-TELEGRAM_BOT_TOKEN=your_token uv run bot.py
+uv run --env-file .env bot.py
 ```
 
-### grammy (JavaScript / TypeScript)
-
-A modern, fast, and well-designed framework for building Telegram bots in JS/TS.
+### grammY (JavaScript)
 
 **Initialize your project**
 
@@ -185,7 +193,7 @@ console.log('Bot is running!');
 **Run the bot**
 
 ```bash
-TELEGRAM_BOT_TOKEN=your_token node index.js
+node --env-file=.env index.js
 ```
 
 :::note[Other languages and frameworks]
@@ -220,11 +228,12 @@ For a small bot, **polling mode is perfectly fine** and is much simpler to set u
 
 ## Hosting Your Bot
 
-Your bot must be online for people to use it, you can either using #nest (a free hosting platform for all the teens on hackclub) or use your VPS
+Test in a private chat with your bot. Send `/ping` and look for `Ping pong`. Stop the local bot with Ctrl+C before moving it to a server. Telegram only allows one polling process per bot.
 
-:::note[Using environment variables]
-Never hardcode your bot token. Use your hosting platform's secrets/environment variables to store `TELEGRAM_BOT_TOKEN`. Locally, use a `.env` file and make sure it's in your `.gitignore`.
-:::
+1. On a Linux server with systemd, copy your project files or clone your repository. Install the same runtime you used locally. From the project directory, run `npm ci` for JavaScript or repeat the virtual environment and package installation steps for Python.
+2. Create a fresh `.env` on the server with `TELEGRAM_BOT_TOKEN`. Keep it private with `chmod 600 .env`.
+3. Follow [Keeping Apps Running with systemd](/guides/nest-systemd/). Use your project’s absolute path for `WorkingDirectory` and uncomment `EnvironmentFile` with the full path to `.env`. For `ExecStart`, use the full path from `which node` followed by `index.js`, or the full path to `.venv/bin/python` followed by `bot.py`.
+4. Enable and start the service. Disconnect from the server and send `/ping` again. If there’s no reply, check the service logs as shown in the systemd guide.
 
 ---
 

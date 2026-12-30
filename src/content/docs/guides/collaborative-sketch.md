@@ -8,11 +8,11 @@ source: "https://workshops.hackclub.com/collaborative_sketch/"
 license: "CC BY-SA 4.0"
 topics: [Web]
 languages: ["JavaScript", "HTML"]
-difficulty: beginner
-time: "1 hour"
+difficulty: intermediate
+time: "1.5 hours"
 thumbnail: "https://cdn.hackclub.com/01a28fe8-cc89-790d-8fdf-46aadd6238c2/0demo.png"
-imported: true
 last_checked: "2026-12-19"
+changed: improved
 ---
 
 | What you'll build       |
@@ -21,9 +21,9 @@ last_checked: "2026-12-19"
 
 _We recommend going through this workshop in Google Chrome._
 
-This workshop should take around 1 hour.
+This workshop should take around 1.5 hours. You should know some JavaScript first.
 
-[Final code](https://github.com/fazin-ahamed/hackclub-guides/tree/main/examples/collaborative-sketch/final). It runs once you paste in your own Firebase project's config, which Part I shows how to make. **Live demo: offline.** The original demo is no longer online, and a shared demo here would let anyone draw over everyone else's work.
+There's no live demo, because anyone could draw over everyone else's work in it. The whole code is at the end of Part III, so you can compare.
 
 ---
 
@@ -33,7 +33,7 @@ Draw with one or more friends! In this project we'll be combining HTML, p5.js, F
 
 ### Setting up the Files
 
-You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/guides/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
+You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/docs/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
 
 Next, clear the contents of `index.html` and put the following in its place:
 
@@ -50,11 +50,15 @@ Next, clear the contents of `index.html` and put the following in its place:
 And we'll add script tags for Firebase, p5.js, jQuery, and our own `script.js` file within our `body`.
 
 ```html
-<script src="https://www.gstatic.com/firebasejs/8.4.3/firebase.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/p5@1.0.0/lib/p5.min.js"></script>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-database-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/p5@1.11.13/lib/p5.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="script.js"></script>
 ```
+
+Why three files for Firebase? The first one starts it, the second signs people in, and the third is the database. The word `compat` in their names means that they still understand the short way of writing Firebase code that we use here.
 
 ### Setting up the Firebase App
 
@@ -64,21 +68,26 @@ Before we can start coding, we need to sign up on the Firebase website. Go to [F
 
 Now that we're at our dashboard, we'll create our app. Let's head over to our [Firebase dashboard](https://console.firebase.google.com/) and create a new project, which we will name `collaborative-sketch`.
 
-Let's click on "Add a webapp." We'll copy _part_ of the code snippet and paste it into our `script.js`. Keep in mind your URLs and variables will be different, and that's fine!
+First, make the database, so its address is in the code we copy later. Open **Realtime Database** in the menu, click **Create Database**, pick the place that's closest to you and start in locked mode.
 
-```js
+Then open **Authentication**, go to **Sign-in method** and enable **Anonymous**. That way people can draw without making an account. If you put your page online later, add its domain under **Settings** and **Authorized domains**.
+
+Now add a web app: open the project settings, scroll to **Your apps** and click the `</>` icon. Firebase shows you a piece of code with a `firebaseConfig` in it. Copy _only the values_ into your `script.js`, so it looks like this. Yours will be different, and that's fine!
+
+```js title="script.js"
 var config = {
   apiKey: 'YOUR_FIREBASE_API_KEY',
   authDomain: 'collaborative-sketch.firebaseapp.com',
-  databaseURL: 'https://collaborative-sketch.firebaseio.com',
-  storageBucket: 'collaborative-sketch.appspot.com'
+  databaseURL: 'https://collaborative-sketch-default-rtdb.firebaseio.com',
+  projectId: 'collaborative-sketch',
+  appId: 'YOUR_APP_ID'
 }
 firebase.initializeApp(config)
 ```
 
-After copying the code snippet above, open **Authentication → Sign-in method** and enable **Anonymous** sign-in. Under **Authorized domains**, add the domain where you will run the app.
+Is there no `databaseURL` in yours? Copy the address from the top of the **Realtime Database** page.
 
-Next, create a **Realtime Database**, open its **Rules** tab, and restrict access to the `points` data to signed-in users. The app signs users in anonymously, so readers can collaborate without exposing the entire database to unauthenticated writes.
+Next, go back to the **Realtime Database**, open its **Rules** tab and replace what's there with this. Only people who are signed in can read and add `points`, and nothing else in the database is open.
 
 ```json
 {
@@ -104,14 +113,15 @@ var points = [];
 
 ## Part II: The JS File
 
-At this point, `main.js` looks something like this:
+At this point, `script.js` looks something like this:
 
 ```js
 var config = {
   apiKey: 'YOUR_FIREBASE_API_KEY',
   authDomain: 'collaborative-sketch.firebaseapp.com',
-  databaseURL: 'https://collaborative-sketch.firebaseio.com',
-  storageBucket: 'collaborative-sketch.appspot.com'
+  databaseURL: 'https://collaborative-sketch-default-rtdb.firebaseio.com',
+  projectId: 'collaborative-sketch',
+  appId: 'YOUR_APP_ID'
 }
 firebase.initializeApp(config)
 
@@ -141,7 +151,7 @@ var phone = {
 }
 ```
 
-See how similar it looks to the `config` object we have in our `main.js`? The `apiKey` is a unique property to _your_ `config` object that lets Firebase know who is accessing your app's database.
+See how similar it looks to the `config` object we have in our `script.js`? The `apiKey` is a unique property to _your_ `config` object that lets Firebase know who is accessing your app's database.
 
 ```js
 var config = {
@@ -156,9 +166,9 @@ The first thing we've added to the object is a `property` named `apiKey`, which 
 config.apiKey
 ```
 
-The `.` is a special character that allows us to look inside of an `object`. This can be used as a shortcut to replacing code, so writing `config.apiKey` is many times equivalent to writing the full jumbled text `"AIxaSyGsAkHke9lXEU_97a8rYpMn7gOH3eWDxrM"`.
+The `.` is a special character that allows us to look inside of an `object`. This can be used as a shortcut to replacing code, so writing `config.apiKey` is many times equivalent to writing the full jumbled text of your key.
 
-In the same manner, `config.authDomain` would look inside to the `object` for the value of `authDomain` and become "replaced" by `"collab-draw.firebaseapp.com"`.
+In the same manner, `config.authDomain` would look inside to the `object` for the value of `authDomain` and become "replaced" by `"collaborative-sketch.firebaseapp.com"`.
 
 Can anybody guess what this line replaces?
 
@@ -239,14 +249,15 @@ You'll notice that we've created a function at the same time that we're passing 
 
 It would be equivalent if we had declared a function, perhaps named `addPointToPointsArray`, and then passed that in as our argument to `.on()`.
 
-Now our `main.js` should look like this:
+Now our `script.js` should look like this:
 
 ```js
 var config = {
   apiKey: 'YOUR_FIREBASE_API_KEY',
   authDomain: 'collaborative-sketch.firebaseapp.com',
-  databaseURL: 'https://collaborative-sketch.firebaseio.com',
-  storageBucket: 'collaborative-sketch.appspot.com'
+  databaseURL: 'https://collaborative-sketch-default-rtdb.firebaseio.com',
+  projectId: 'collaborative-sketch',
+  appId: 'YOUR_APP_ID'
 }
 firebase.initializeApp(config)
 
@@ -386,11 +397,7 @@ And then use it:
 + canvas.mouseMoved(drawPointIfMousePressed);
 ```
 
-Now, if we save and refresh live preview (opened with `preview` > `live preview`), we'll be able to draw stuff. Then, if we link the URL of our external live preview to a friend, we'll be able to see what they're drawing as well! Awesome!
-
-Now that something kinda works, let's make it official by committing and pushing! See if you remember the commands to use.
-
-Once you have pushed, remember to add `USERNAME.github.io` to the list of Authorized Domains on your Firebase app. After that, your project should be live on `USERNAME.github.io/collaborative_sketch/`! To see how to add an authorized domain, go to [Setting up the Firebase App](#setting-up-the-firebase-app).
+Now, if we save and refresh live preview we'll be able to draw stuff. Then, if we open the page in a second window, we'll see the same drawing in both! Awesome!
 
 ## Part III: Odds and Ends
 
@@ -405,14 +412,16 @@ In our `index.html`, we'll create a sort of control panel, with a `div` containi
     <button id="clearDrawing">DELETE DRAWING</button>
   </div>
 
-  <script src="https://www.gstatic.com/firebasejs/8.4.3/firebase.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/p5@1.0.0/lib/p5.min.js"></script>
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-  <script src="main.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-database-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.13/lib/p5.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
 </body>
 ```
 
-In our `main.js`, we'll create the functionality behind these two buttons, and then attach it to the HTML elements using jQuery. Add this code below everything else in your `main.js`
+In our `script.js`, we'll create the functionality behind these two buttons, and then attach it to the HTML elements using jQuery. Add this code below everything else in your `script.js`
 
 ```js
 function drawPointIfMousePressed() {
@@ -473,16 +482,83 @@ function setup() {
 
 Congratulations! Your collaborative drawing app is now complete.
 
+<details>
+<summary>The whole script.js</summary>
+
+```js title="script.js"
+var config = {
+  // your own values from Firebase
+}
+firebase.initializeApp(config)
+
+var pointsData
+var points = []
+
+function setup() {
+  var canvas = createCanvas(400, 400)
+  background(255)
+  fill(0)
+  noLoop()
+  firebase.auth().signInAnonymously().then(function () {
+    pointsData = firebase.database().ref('points')
+    pointsData.on('child_added', function (point) {
+      points.push(point.val())
+    })
+    pointsData.on('child_removed', function () {
+      points = []
+    })
+    loop()
+  }).catch(function (error) {
+    console.error('Could not sign in to Firebase:', error)
+  })
+
+  canvas.mousePressed(drawPoint)
+  canvas.mouseMoved(drawPointIfMousePressed)
+}
+
+function draw() {
+  background(255)
+
+  for (var i = 0; i < points.length; i++) {
+    var point = points[i]
+    circle(point.x, point.y, 5)
+  }
+}
+
+function drawPoint() {
+  if (pointsData) {
+    pointsData.push({ x: mouseX, y: mouseY })
+  }
+}
+
+function drawPointIfMousePressed() {
+  if (mouseIsPressed) {
+    drawPoint()
+  }
+}
+
+$('#saveDrawing').on('click', saveDrawing)
+
+function saveDrawing() {
+  saveCanvas()
+}
+
+$('#clearDrawing').on('click', clearDrawing)
+
+function clearDrawing() {
+  if (pointsData) pointsData.remove()
+  points = []
+}
+```
+
+</details>
+
 ## Part IV: Publishing and Sharing
 
-Save your files and try it once more. To let other people join, [put your page online](/guides/place-to-code/#put-your-page-online).
+Save your files and try it once more. To let other people join, [put your page online](/docs/place-to-code/#put-your-page-online). Then add its domain, like `yourname.github.io`, to the **Authorized domains** in Firebase, or signing in fails there.
 
 Share your URL to the [`#ship`](https://hackclub.slack.com/messages/ship/) channel on Slack, so that everyone can collaborate together!
 
 ## Part V: Hacking
 
 You can create other collaboration-driven projects using Firebase, such as a story game! Or use Firebase to organize an internet scavenger hunt!
-
-**Examples:**
-
-- [Draw continuous lines](https://maxwofford.com/collaborative_sketch/)

@@ -8,14 +8,14 @@ source: "https://workshops.hackclub.com/weather_grapher/"
 license: "CC BY-SA 4.0"
 topics: [Web]
 languages: ["JavaScript", "HTML"]
-difficulty: beginner
-time: "1-2 hours"
+difficulty: intermediate
+time: "1.5 hours"
 last_checked: 2026-12-19
 thumbnail: "https://cdn.hackclub.com/01a28ff3-2fb5-7d02-81b8-076bcf6fd9c1/0summary_image.png"
-imported: true
+changed: improved
 ---
 
-In this workshop, you'll build a weather grapher that graphs the average temperature in a city over a date range. We'll use Open-Meteo's geocoding API to turn a city name into coordinates, the Meteostat JSON API to get weather data, and Chart.js to graph it. This workshop should take around 20-30 minutes to complete.
+In this workshop, you'll build a weather grapher that graphs the average temperature in a city over a date range. You need to know basic JavaScript for it. We'll use Open-Meteo to find the city and to get its weather, and Chart.js to graph it. Open-Meteo is free and needs no account or key. This workshop should take around an hour and a half.
 
 This is what you'll build by the end of this workshop:  
 ![Example Gif With End Result](https://cdn.hackclub.com/01a28ff3-25a2-7a6c-9b4a-94c644755e7c/0end_result.gif)    
@@ -36,7 +36,7 @@ If any of these concepts don't sound familiar to you, don't worry! We'll be lear
 Let's begin!
 
 # Getting started  
-You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/guides/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
+You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/docs/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
 
 ## Loading Bootstrap and Chart.js
 We'll be using Bootstrap to quickly style our interface and give it a clean look. We're simply using a CDN, a content delivery network, to load Bootstrap and the Chart.js library so we can use it later. [*What's a CDN?*](https://www.sitepoint.com/what-is-a-cdn-and-how-does-it-work/)
@@ -59,7 +59,7 @@ If you want to read about everything that Bootstrap has to offer, the [documenta
 ## Building the User Interface   
 Inside of the `<body>` tag, add a `<h1>` tag with property `style="text-align:center;"` that displays "Weather Grapher" with `class="mt-3"`. This class adds a slight margin to the top so it doesn't look too cramped on the screen. 
 
-Add a `<div>` after the header with the styling `style="display: flex; justify-content: center;"`, which centers it horizontally on the screen. This `<div>` will hold the input fields for the city, start date, and end date. Inside this `<div>` add an `<input>` with the following properties: `type="text" class="form-control mr-1" id="city" placeholder="City Name" style="width; 200px"`. Repeat this type of `<input>` two more times, except replacing the id and placeholder attributes with "Start Date" and "End Date" respectively.    
+Add a `<div>` after the header with the styling `style="display: flex; justify-content: center;"`, which centers it horizontally on the screen. This `<div>` will hold the input fields for the city, start date, and end date. Inside this `<div>` add an `<input>` with the following properties: `type="text" class="form-control mr-1" id="city" placeholder="City Name" style="width: 200px"`. Repeat this type of `<input>` two more times, except replacing the id and placeholder attributes with "Start Date" and "End Date" respectively.    
 
 ```html
 <body>
@@ -73,7 +73,7 @@ Add a `<div>` after the header with the styling `style="display: flex; justify-c
 ```   
 The `form-control` class applies some preset styling to make the input field look sleek and the `mr-1` class adds a slight margin to the right. The `placeholder` attribute adds preset text to the input field when nothing is entered in it. We also added (YYYY-MM-DD) to the placeholder because that it is the only date format that the API will accept, which we'll see later when we look at the documentation. We also made the date input fields a little longer so the placeholder text is able to fit.  
 
-Add a `<button>` with a label of "Graph" with attributes `class="btn btn-outline-primary mr-1" onclick="getData()"`. The `btn` class adds some preset styling to make the button look sleek and the `btn-outline primary` class adds a color transition when you hover over the button. We'll write the `getData()` function later in the Javascript section.   
+Add a `<button>` with a label of "Graph" with attributes `class="btn btn-outline-primary mr-1" onclick="getData()"`. The `btn` class adds some preset styling to make the button look sleek and the `btn-outline-primary` class adds a color transition when you hover over the button. We'll write the `getData()` function later in the Javascript section.   
 
 
 ```html
@@ -92,7 +92,7 @@ We're almost done with HTML!
 
 Add another `<div>` after the first `<div>` and also center it using `justify-content`. Nest another `<div>` inside with the styling `position: relative; width: 140vh; height: 85vh;` so it's big enough to hold the chart. A vh unit represents 1% of the width/height of the viewport. 
 
-Inside of this, add a `<canvas>` element with an `id` of `myChart` and the same width and height as its parent `<div>`. The canvas will hold the chart once we add it in our Javascript. We have to nest the canvas inside of a `<div>` for us to adjust its size. We also have to nest that inside yet another `<div>` for us to center it. Once we implement the chart in Javascript, feel free to play around with the size and ajust it to your liking. 
+Inside of this, add a `<canvas>` element with an `id` of `myChart` and the same width and height as its parent `<div>`. The canvas will hold the chart once we add it in our Javascript. We have to nest the canvas inside of a `<div>` for us to adjust its size. We also have to nest that inside yet another `<div>` for us to center it. Once we implement the chart in Javascript, feel free to play around with the size and adjust it to your liking. 
 
 At this point, the body of your HTML file should look like this: 
 
@@ -123,16 +123,17 @@ We're finally done with the HTML! It's time to tackle the JavaScript.
 Yay! Now that we've finished writing HTML, it's time to start making it work with JavaScript.
 
 ## Setting up the Chart   
-To get started with the Chart.js library, head on over to the documentation [here](https://www.chartjs.org/docs/latest/). You'll see a starter template for us to use. Copy only the `ctx` and `myChart` variables. Then, navigate to the `script.js` file and paste those two variables in. This code creates a `Chart` object which we store in the variable `myChart`. The first argument in the constructor must be a drawing context that refers to the HTML canvas element that we want to draw to, which is the `ctx` variable. 
+To get started with the Chart.js library, head on over to the documentation [here](https://www.chartjs.org/docs/2.9.4/). We use version 2, so make sure the page says 2.9.4. You'll see a starter template for us to use. Copy only the `ctx` and `myChart` variables. Then, navigate to the `script.js` file and paste those two variables in. This code creates a `Chart` object which we store in the variable `myChart`. The first argument in the constructor must be a drawing context that refers to the HTML canvas element that we want to draw to, which is the `ctx` variable. 
 
 Change `myChart` variable to be a `let` variable and the `ctx` to a `const` variable, since we want to avoid using `var` to declare variables because of [ES6 conventions](https://javascript.info/var). The second argument in the constructor is an object with data that specifies how our chart will look like. Because we want our graph to start off empty, do the following:    
 
+- Change the `type` to `'line'`.
 - Delete all the values in the `labels` array.
 - Empty the content of the `label` string.
 - Empty the `data` array since we don't have any data yet. 
 - Delete the `backgroundColor` property and add replace it with the property `fill: false`. 
     - This removes any shading that would be below the line in our chart. 
-- Delete the array in the `borderColor` property and replace it with `borderColor: 'rgba(255, 99, 132, 1)`. 
+- Delete the array in the `borderColor` property and replace it with `borderColor: 'rgba(255, 99, 132, 1)'`. 
 - Add the property `borderWidth: 1` so our line isn't too thick.     
 
 ```javascript
@@ -140,14 +141,15 @@ const ctx = document.getElementById('myChart').getContext('2d');
 let myChart = new Chart(ctx, {
   type: 'line',
   data: {
-  labels: [],
-  datasets: [{
-    label: "",
-    data: [],
-    fill: false,
-    borderColor: 'rgba(255, 99, 132, 1)',
-    borderWidth: 1
-  }],
+    labels: [],
+    datasets: [{
+      label: "",
+      data: [],
+      fill: false,
+      borderColor: 'rgba(255, 99, 132, 1)',
+      borderWidth: 1
+    }]
+  },
   options: {
     scales: {
       yAxes: [{
@@ -184,32 +186,22 @@ options: {
 }
 ```
 
-**Explanation**: The `responsive: true` property allows us the chart to resize itself with respect to its parent `div`. We add an `xAxes` object with a `ticks` object to describe the scaling of the graph. `mackTickLimits: 10` sets the maximum number of x-axis ticks as 10. For the y-axis, we add add a `scaleLabel` object.   
+**Explanation**: The `responsive: true` property allows us the chart to resize itself with respect to its parent `div`. We add an `xAxes` object with a `ticks` object to describe the scaling of the graph. `maxTicksLimit: 10` sets the maximum number of x-axis ticks as 10. For the y-axis, we add a `scaleLabel` object.   
 
-We can then add the properties `labelString: Temperature in Celsius` and `display: true` which will change the y-axis label to "Temperature in Celsius" and make it visible. Lastly, we add `padding: 20` which adds some space between the y-axis and its label. Customizable options like these can be found in the [Chart.js documentation](https://www.chartjs.org/docs/latest/axes/cartesian/#tick-configuration). 
+We can then add the properties `labelString: Temperature in Celsius` and `display: true` which will change the y-axis label to "Temperature in Celsius" and make it visible. Lastly, we add `padding: 20` which adds some space between the y-axis and its label. Customizable options like these can be found in the [Chart.js documentation](https://www.chartjs.org/docs/2.9.4/axes/cartesian/). 
 
 We're done setting up the chart!
 
 ## Setting up the APIs
-We'll use Open-Meteo's [geocoding API](https://open-meteo.com/en/docs/geocoding-api) to find a city's coordinates, then Meteostat to find nearby weather stations and retrieve their daily weather data. Meteostat's hosted JSON API is available through [RapidAPI](https://rapidapi.com/meteostat/api/meteostat/). Create a RapidAPI account, subscribe to the Meteostat API, and copy your RapidAPI key. See the [official Meteostat JSON API docs](https://meteostat.net/docs/api) for details.
-
-Meteostat's current [nearby-stations endpoint](https://meteostat.net/docs/api/stations/nearby) takes latitude and longitude, and its [daily-data endpoint](https://meteostat.net/docs/api/stations/daily) takes a station ID and date range. Add these variables at the very top of your JS file.
+We need two addresses, both from Open-Meteo. The [geocoding API](https://open-meteo.com/en/docs/geocoding-api) turns a city name into coordinates, and the [historical weather API](https://open-meteo.com/en/docs/historical-weather-api) tells us how warm it was at those coordinates. Add these variables at the very top of your JS file.
 
 ```javascript
 const geocodingURL = "https://geocoding-api.open-meteo.com/v1/search";
-const stationURL = "https://meteostat.p.rapidapi.com/stations/nearby";
-const dataURL = "https://meteostat.p.rapidapi.com/stations/daily";
-const meteostatKey = "(paste your RapidAPI key here)";
+const weatherURL = "https://archive-api.open-meteo.com/v1/archive";
 ```
 
-`geocodingURL` looks up coordinates for a city name. `stationURL` finds Meteostat stations near those coordinates, and `dataURL` gets daily weather data for a station. The RapidAPI request needs both the `x-rapidapi-host` and `x-rapidapi-key` headers, as shown in Meteostat's [authentication docs](https://meteostat.net/docs/api#authentication).
-
-:::caution[Keep your API key private]
-This workshop calls RapidAPI from browser JavaScript, so a real key is visible to anyone who loads the page. Do not publish or commit it; use a server-side proxy for a public app.
-:::
-
-## Retrieving a Weather Station   
-It's time to implement the `getData()` function that we applied to our "Graph" button. Note: All new code segments should be placed directly after the previous code segment unless otherwise specified. Let's start by retreiving the inputs of the city, start date, and end date. At the end of your `script.js` file, add:
+## Finding the City   
+It's time to implement the `getData()` function that we applied to our "Graph" button. Note: All new code segments should be placed directly after the previous code segment unless otherwise specified. Let's start by retrieving the inputs of the city, start date, and end date. At the end of your `script.js` file, add:
 
 ```javascript 
 async function getData() { // Retrieve the values of city, start date, and end date from input fields. 
@@ -224,7 +216,7 @@ For our purposes, we use it because it is always required if the `await` express
 
 Read more in-depth about aync/await in JavaScript [here](https://javascript.info/async-await).    
 
-**Note:** According to the documentation, the start and end dates for the API requests must be entered in `YYYY-MM-DD` format. A detailed description of the API parameters and response parameters can be found in the [Meteostat daily-data docs](https://meteostat.net/docs/api/stations/daily). For this workshop, we won't cover input validation, but you can try adding it as an exercise afterward.
+**Note:** The start and end dates must be entered in `YYYY-MM-DD` format, like `2026-06-01`, and they have to be in the past. The newest days are only added after a few days. The [historical weather docs](https://open-meteo.com/en/docs/historical-weather-api) describe everything you can ask for. For this workshop, we won't cover input validation, but you can try adding it as an exercise afterward.
 
 We should make sure that the user inputted all the required values, like so:   
 ```javascript
@@ -235,7 +227,7 @@ if(!(city && startDate && endDate))  {
 ```
 Our boolean expression in the if statement checks if one or more of the values from the input field are not filled out. If this is true, then we alert the user and terminate the program.   
 
-Meteostat's current nearby-stations endpoint needs coordinates rather than a city name. First, use Open-Meteo's geocoding endpoint to look up the city and get its latitude and longitude. Add this after the input validation above:
+The weather API needs coordinates rather than a city name. So first, look up the city and get its latitude and longitude. Add this after the input validation above:
 
 ```javascript
 const geocodingRequest = new URL(geocodingURL);
@@ -256,111 +248,73 @@ if (!location) {
 ```
 The `URL` and `URLSearchParams` classes build a request URL with the city name. Open-Meteo returns a `results` array; we use its first location to get the coordinates. If there are no matches, we stop with a message.
 
-Now use those coordinates to ask Meteostat for nearby stations:
+The `await` keyword pauses the function until the promise from the API call is resolved. We then convert the response data to JSON format using the `.json()` method.
 
-```javascript 
-const stationRequest = new URL(stationURL);
-stationRequest.search = new URLSearchParams({
-  lat: location.latitude,
-  lon: location.longitude,
-  limit: "10"
-});
+Read more about everything that `fetch()` has to offer [here](https://javascript.info/fetch).
 
-const stationResponse = await fetch(stationRequest, {
-  headers: {
-    "x-rapidapi-host": "meteostat.p.rapidapi.com",
-    "x-rapidapi-key": meteostatKey
-  }
-});
-const data = await stationResponse.json();
-```
-The first argument in `fetch()` is the request URL. The second is an options object with request headers. Meteostat's current API uses the RapidAPI host and key headers shown above.
+Try `console.log(location)` and look in the console of your browser. You'll see an object with the name of the city, its country, and the `latitude` and `longitude` we need.
 
-The `await` keyword pauses the function until the promise from the API call is resolved. We then convert the response data to JSON format using the `.json()` method. This workshop will cover just one of many ways to use `fetch()`.    
-
-Read more about everything that `fetch()` has to offer [here](https://javascript.info/fetch).      
-
-If we `console.log(data)`, you'll see the response object with `meta` and `data` properties. The `meta` property contains additional information about the API request. The `data` property contains nearby stations, each with a station ID.
-
-![Image of Station Data Response Object](https://cdn.hackclub.com/01a28ff3-2ad2-741c-a037-9b33abf7fcb3/0station_data.png)   
-(Note: This image was taken in the console of the Chrome browser.)    
-
-If we happen to pick a weather station without any data, we should handle it with an alert message, shown below. If there is data, we'll just always pick the first weather station in the response for the sake of this workshop.   
-
-To get weather data, we have to make another API call using that specific station ID  which we'll do in a `retrieveData()` function. However, if there's no data available, the function will return false and we'll end the program. After that, we'll use the weather data we got to update the chart in the `updateChart()` method. 
+Now we can ask for the weather. We'll write that in its own function, `retrieveData()`, and use its answer to update the chart with `updateChart()`. Add this at the end of `getData()`:
 
 ```javascript
-if (!Array.isArray(data.data) || data.data.length === 0) {
-  alert('No weather stations found near this city.');
-  return; 
-} 
-const stationID = data.data[0].id; // Pick the nearest station returned by the API.
-const graphData = await retrieveData(stationID, startDate, endDate); // Use the Station ID to get weather data. 
-if (!graphData) return; // If no data from first weather station then return. 
-updateChart(graphData, city); // Update the chart.
+const graphData = await retrieveData(location, startDate, endDate); // Get the weather for this place and these dates.
+if (!graphData) return; // If there is no data then stop here.
+updateChart(graphData, location.name); // Update the chart.
 ```
 
-## Retrieving Weather Data   
-Create a new `async` function named `retrieveData()` with parameters `id`, `start`, and `end`. The function will take those parameters and return an object with an array of dates for the x-axis and an array of values for the y-axis.    
+## Retrieving Weather Data
+Create a new `async` function named `retrieveData()` with parameters `location`, `start`, and `end`. The function will return an object with an array of dates for the x-axis and an array of temperatures for the y-axis.
 
-Inside the function, create two empty arrays named `xDates` and `yTemps`, respectively. Use the `URL` and `URLSearchParams` class to create a new request URL for a specific weather station using the URL at the top of your JS file like we did for the first request URL. The documentation requires the parameter names in the request to be named `station`, `start`, and `end`. 
+We use `URL` and `URLSearchParams` again to build the address:
 
 ```javascript
-async function retrieveData(id, start, end) { // This function also has to be async because we'll be making another fetch() request. 
-  const xDates = []; 
-  const yTemps = [];
-
-  let url = new URL(dataURL); // Remember, dataURL is the global variable we defined at the beginning of the JS file. 
-  url.search = new URLSearchParams({ // Add required parameters to retrieve weather data from a specific station. 
-    station: id, 
-    start: start,
-    end: end
+async function retrieveData(location, start, end) { // This function also has to be async because we'll be making another fetch() request.
+  const url = new URL(weatherURL); // Remember, weatherURL is the variable we defined at the beginning of the JS file.
+  url.search = new URLSearchParams({
+    latitude: location.latitude,
+    longitude: location.longitude,
+    start_date: start,
+    end_date: end,
+    daily: "temperature_2m_mean", // the average temperature of each day, 2 meters above the ground
+    timezone: "auto" // days start at midnight in that city
   });
 }
 ```
 
-Now we can add a `fetch()` request using the request URL and convert the response data to JSON format, like we did before. 
+Now add a `fetch()` request inside the function, below that, and convert the response to JSON format like we did before.
 
 ```javascript
-let promise = await fetch(url, {
-  headers: {
-    "x-rapidapi-host": "meteostat.p.rapidapi.com",
-    "x-rapidapi-key": meteostatKey
-  },
-});
-let data = await promise.json(); // Convert the response to JSON format. 
+const response = await fetch(url);
+const data = await response.json(); // Convert the response to JSON format.
 ```
-If you `console.log(data)`, then you'll see an object with the `data` and `meta` properties, like we saw before. The `data` property contains an array of many objects, each object containing weather data for one specific data.   
 
-![Image of Weather Data Response Object](https://cdn.hackclub.com/01a28ff3-2d92-785c-8fe0-5686967c477a/0weather_data.png)
+If you `console.log(data)`, you'll see an object with a `daily` property. It has two lists of the same length, one with the days and one with the temperatures:
 
-First, check that the response contains an array of daily records. Some records may not include an average temperature, so we'll skip those. The function returns an object with the dates and temperatures that remain.
-
-However, if the weather station that we use doesn't return any data, we'll simply alert it to the user and terminate the program for the sake of this workshop. Once you're done with this workshop, you could try to make the program loop through all the other weather stations until it gets weather data if you don't get any data from the first station. 
-
-```javascript
-if (Array.isArray(data.data)) {
-  const daysWithAverage = data.data.filter(
-    (day) => day.tavg !== null && day.tavg !== undefined
-  );
-
-  if (daysWithAverage.length > 0) {
-    for (const day of daysWithAverage) {
-      xDates.push(day.date);
-      yTemps.push(day.tavg);
-    }
-    return { xDates, yTemps };
+```json
+{
+  "daily": {
+    "time": ["2026-06-01", "2026-06-02", "2026-06-03"],
+    "temperature_2m_mean": [17.2, 18.9, 16.4]
   }
 }
+```
 
-alert("No average temperature data available for this city and date range.");
-return false;
-```    
+That's just what a chart needs. If something is wrong, like a date in the future, Open-Meteo sends an error with a `reason` instead. We show that reason to the user, so they know what to fix. Add this at the end of the function:
 
-The guard checks that the response contains an array, filters out days without an average temperature, and allows `0` as a valid temperature. It also handles empty arrays without trying to read `data.data[0]`.
+```javascript
+if (data.error) {
+  alert(data.reason);
+  return false;
+}
 
-Now we just have to graph this data and we're done!   
- 
+return {
+  xDates: data.daily.time,
+  yTemps: data.daily.temperature_2m_mean
+};
+```
+
+Now we just have to graph this data and we're done!
+
 ## Graphing the Weather Data   
 
 At the end of the `script.js` file, create a new function named `updateChart()` which takes two parameters, `inputData` and `cityName`. `inputData` is the data that was returned from the previous function.   
@@ -397,7 +351,9 @@ function updateChart(inputData, cityName) {
 }
 ```
 
-Now, save and look at your page: you should see a graph!
+Now, save and look at your page. Enter a city, such as Berlin, and two dates from last year, such as `2025-06-01` and `2025-06-30`. You should see a graph!
+
+Is nothing happening? Open the console with F12. A red line there names the line in your code that has a mistake.
 
 Congratulations! You just built an awesome weather grapher project while also learning about `fetch()`, `async/await`, and the Chart.js library! 
 
@@ -425,7 +381,7 @@ In each of these examples, including this workshop, there is not much input vali
 - [Definition of API](https://www.investopedia.com/terms/a/application-programming-interface.asp)     
 - [Promises, Async/Await](https://javascript.info/async)     
 - [Network Requests with Fetch API](https://javascript.info/network)      
-- [Meteostat JSON API Documentation](https://meteostat.net/docs/api)
+- [Open-Meteo Historical Weather API Documentation](https://open-meteo.com/en/docs/historical-weather-api)
 - [Open-Meteo Geocoding API Documentation](https://open-meteo.com/en/docs/geocoding-api)
-- [Chart.js Documentation](https://www.chartjs.org/docs/latest/)     
-- [Boostrap Documentation](https://getbootstrap.com/docs/4.5/getting-started/introduction/)
+- [Chart.js Documentation](https://www.chartjs.org/docs/2.9.4/)     
+- [Bootstrap Documentation](https://getbootstrap.com/docs/4.5/getting-started/introduction/)

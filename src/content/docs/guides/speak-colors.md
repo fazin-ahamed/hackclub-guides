@@ -1,5 +1,5 @@
 ---
-title: "Speak & Color Your Screen Outloud"
+title: "Speak & Color Your Screen Out Loud"
 description: "Color your screen with your voice via speech recognition."
 type: jam
 authors:
@@ -11,6 +11,7 @@ difficulty: beginner
 time: "30-45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28ff1-2ac3-787a-b73b-f1a2ab3fbe5a/0screen_shot_2022-01-24_at_1.04.09_pm.png"
 imported: true
+changed: improved
 ---
 
 _Note: this workshop requires Google Chrome or another browser [supporting the Web Speech API](https://caniuse.com/mdn-api_speechrecognition)._
@@ -20,9 +21,9 @@ We’ll be using [p5.js](https://p5js.org/) & the p5.speech library to make so
 
 ## Setup
 
-First, let’s make a new HTML project in an online code editor, such as [vscode.dev](https://vscode.dev).
+Make a new folder with two files, `index.html` and `script.js`. Open a terminal in that folder and run `python3 -m http.server 8000 --bind 127.0.0.1` (on Windows, use `py` in place of `python3`). Open [http://127.0.0.1:8000](http://127.0.0.1:8000) in Chrome, and refresh after each edit. Press Ctrl+C in the terminal to stop the server when you’re done.
 
-Next, we need to import the p5 & p5.speech libraries. Because these are long URLs, just replace the file with this:
+Next, we need to import the p5 & p5.speech libraries. Because these are long URLs, just put this in `index.html`:
 
 ```html
 <!DOCTYPE html>
@@ -30,7 +31,7 @@ Next, we need to import the p5 & p5.speech libraries. Because these are long URL
   <head>
     <meta charset="utf-8" />
     <title>Speak a Color</title>
-    <script src="https://cdn.jsdelivr.net/npm/p5@1.0.0/lib/p5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.13/lib/p5.min.js"></script>
     <script src="https://rawcdn.githack.com/IDMNYU/p5.js-speech/e7ae007d61f048fc2379971b0de7d5db8abb7eee/lib/p5.speech.js"></script>
   </head>
   <body>
@@ -69,7 +70,7 @@ The page still looks empty, oops! Let’s add some initial instructions, even th
 
 ```js
 function setup() {
-  createCanvas(windowWidth, windowWidth)
+  createCanvas(windowWidth, windowHeight)
   background(255)
   fill(25)
 
@@ -87,7 +88,9 @@ Fantastic! Up next: the speech recognition we came here for.
 
 The p5.speech library has [an example](https://github.com/IDMNYU/p5.js-speech/blob/master/examples/05continuousrecognition.html) of "continuous" speech recognition—that is, the mic stays active after you’ve said your first phrase, instead of being one-time.
 
-Let’s set up continuous speech recognition, and display an alert when new speech is transcribed:
+Let’s start listening when you click a button. Your browser may [send audio to a speech recognition service](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition), so use color names only. Allow microphone access when prompted. If recognition stops, click the button again. Close the tab to stop listening.
+
+Keep your existing drawing code where you see `// …`. Add the button at the end of `setup` and the new variables and functions outside it.
 
 ```js
 const speech = new p5.SpeechRec('en-US', parseResult)
@@ -97,7 +100,13 @@ speech.interimResults = false
 function setup() {
   // …
   text('SAY A COLOR', width / 2, height / 2)
-  speech.start()
+  const listen = createButton('Listen')
+  listen.position(10, 10)
+  listen.mousePressed(() => {
+    listen.elt.disabled = true
+    speech.start()
+  })
+  speech.onEnd = () => { listen.elt.disabled = false }
 }
 
 function draw() {
@@ -120,6 +129,7 @@ Because HTML/CSS support a wide array of [named colors](https://html-color-code
 For the first iteration, we’re just supporting single-word colors, because it’s simplest.
 
 - We’re starting with the `speech.resultString`, which we used before.
+- Trim any spaces at the ends and remove punctuation from the end of the transcript with `.trim().replace(/[.!?]+$/, '')`.
 - To get the last word:
     - We’ll do [`.split(' ')`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split), which converts the text into a [JavaScript array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array) of words: `'hello there friend'.split(' ')` is `['hello', 'there', 'friend']`
     - `.pop()` then gets the last item from the array, which is the last word as a string
@@ -130,18 +140,19 @@ For the first iteration, we’re just supporting single-word colors, because it�
 // …
 function parseResult() {
   if (speech.resultValue) {
-    alert(speech.resultString.split(' ').pop().toUpperCase())
+    alert(speech.resultString.trim().replace(/[.!?]+$/, '').split(' ').pop().toUpperCase())
   }
 }
 ```
 
-Spectacular! Now let’s set the background color to the color, and write it onscreen.
+Spectacular! Now let’s ignore words the browser doesn’t recognize as colors using `CSS.supports`, then paint the canvas and write the name onscreen.
 
 ```js
 // …
 function parseResult() {
   if (speech.resultValue) {
-    const color = speech.resultString.split(' ').pop().toUpperCase()
+    const color = speech.resultString.trim().replace(/[.!?]+$/, '').split(' ').pop().toUpperCase()
+    if (!CSS.supports('color', color)) return
     background(color)
     text(color, width / 2, height / 2)
     console.log(color)
@@ -173,7 +184,13 @@ function setup() {
   textStyle(BOLDITALIC)
   textFont('"Avenir Next", system-ui, sans-serif')
   text('SAY A COLOR', width / 2, height / 2)
-  speech.start()
+  const listen = createButton('Listen')
+  listen.position(10, 10)
+  listen.mousePressed(() => {
+    listen.elt.disabled = true
+    speech.start()
+  })
+  speech.onEnd = () => { listen.elt.disabled = false }
 }
 
 function draw() {
@@ -182,13 +199,16 @@ function draw() {
 
 function parseResult() {
   if (speech.resultValue) {
-    const color = speech.resultString.split(' ').pop().toUpperCase()
+    const color = speech.resultString.trim().replace(/[.!?]+$/, '').split(' ').pop().toUpperCase()
+    if (!CSS.supports('color', color)) return
     background(color)
     text(color, width / 2, height / 2)
     console.log(color)
   }
 }
 ```
+
+Refresh, click **Listen**, and say “blue” and then “yellow”. The canvas should change twice, with the last color name in the middle.
 
 A few ideas to take this further:
 

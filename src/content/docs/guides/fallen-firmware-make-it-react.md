@@ -16,11 +16,12 @@ difficulty: intermediate
 time: "1 hour"
 build_next: [fallen-firmware-draw-it-and-run-it]
 imported: true
+changed: improved
 ---
 
 ## Game Update Logic
 
-This C++ firmware example targets the Seeed XIAO ESP32-C3.
+This C++ firmware example targets the Seeed XIAO ESP32-C3. It continues the sketch from [Set up the pet](/guides/fallen-firmware-set-up-the-pet/). Paste the three blocks below, in order, under `setup()` and above the temporary empty `loop()`.
 
 Stats decay over time using [`millis()`](https://docs.arduino.cc/language-reference/en/functions/time/millis/) instead of [`delay()`](https://docs.arduino.cc/language-reference/en/functions/time/delay/). `delay()` blocks the entire program; `millis()` lets input and rendering continue.
 
@@ -60,7 +61,7 @@ This `millis()` pattern is fundamental to embedded programming. It's how you sch
 
 ## Reading Button Input
 
-The buttons are wired active-low. Read them with [`digitalRead()`](https://docs.arduino.cc/language-reference/en/functions/digital-io/digitalRead/) and debounce to prevent repeated triggers.
+The buttons are wired active-low. Read them with [`digitalRead()`](https://docs.arduino.cc/language-reference/en/functions/digital-io/digitalread/) and add a short cooldown so contact bounce doesn’t trigger extra actions.
 
 ```cpp
 unsigned long lastButtonPress = 0;
@@ -86,14 +87,14 @@ void checkButtons() {
 **Notes:**
 
 - `unsigned long lastButtonPress = 0;` tracks the last time any button was pressed, used for debouncing.
-- `if (millis() - lastButtonPress < 200) return;` is **debouncing**. Physical buttons "bounce" (make and break contact rapidly) when pressed, which can register as multiple presses. By ignoring any press within 200ms of the last one, we ensure one press = one action.
+- `if (millis() - lastButtonPress < 200) return;` is **debouncing**. Physical buttons "bounce" (make and break contact rapidly) when pressed, which can register as multiple presses. By ignoring the buttons for 200ms after a press, a quick tap counts once. If you hold a button down, the action repeats a few times a second.
 - `digitalRead(BTN_LEFT) == LOW` reads the pin state. Because the buttons are active-low, `LOW` means the button is currently being pressed.
 - `currentScreen = SCREEN_FEED;` sets the state but doesn't act on it. The actual logic runs below, in **Screen Logic**, keeping input detection and action execution separate.
 
 <details>
 <summary>What is debouncing?</summary>
 
-When you press a button, the contacts bounce for a few milliseconds, creating rapid on/off signals. The 200ms cooldown timer filters these out so one press registers once.
+When you press a button, the contacts bounce for a few milliseconds, creating rapid on/off signals. The 200ms cooldown timer filters these out so a short press registers once.
 
 </details>
 
@@ -145,7 +146,7 @@ void handleScreenLogic() {
 - `pet.hunger += 10;` uses the [`+=` operator](https://cplusplus.com/doc/tutorial/operators/) to add 10 to the current value. Feeding restores 10 hunger points.
 - `if (pet.hunger > 100) pet.hunger = 100;` is **upper clamping**: stats can't exceed 100. This is the mirror of the lower clamping in `updatePet()`.
 - `pet.energy -= 5;`: playing increases happiness but costs energy.
-- `currentScreen = SCREEN_MAIN;` returns to main after the action completes. This makes each action a one-shot: the player must actively choose to do something again.
+- `currentScreen = SCREEN_MAIN;` returns to main after the action completes. A tap triggers one action. Holding the button down can trigger another action after the cooldown.
 - Each `case` ends with [`break`](https://docs.arduino.cc/language-reference/en/structure/control-structure/break/) to prevent fall-through.
 
 <details>
@@ -154,3 +155,7 @@ void handleScreenLogic() {
 `SCREEN_MAIN` only renders stats; actions happen in the other states.
 
 </details>
+
+## Check That It Compiles
+
+Click **Verify** (the check mark button). The sketch should build without errors. Nothing new happens on the screen yet, because the empty `loop()` does not call these functions. Next, [draw it and run it](/guides/fallen-firmware-draw-it-and-run-it/) to add the real loop and try all three buttons.

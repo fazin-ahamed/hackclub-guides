@@ -7,11 +7,12 @@ authors:
 source: "https://workshops.hackclub.com/stressed_ball/"
 license: "CC BY-SA 4.0"
 topics: [Web]
-languages: ["HTML"]
+languages: ["HTML", "JavaScript"]
 difficulty: beginner
 time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28ff1-e50c-759a-8aa9-59ce0ee2c994/0demo.png"
 imported: true
+changed: improved
 ---
 
 Today let’s try to make this stressed out little ball.
@@ -26,7 +27,7 @@ If you are having trouble figuring something out ask people around you too. Try 
 
 ## Template
 
-To get started head over to this [live-editor](https://hackclub.github.io/live-editor/) (use a Chrome or Chromium browser) and paste in this starter template. It creates a canvas for our circle to live in.
+Paste this starter template into the [live editor](https://hackclub.github.io/live-editor/), or save it as `index.html` and open it in a browser. It creates a canvas for our circle to live in.
 
 ```html
 <style>
@@ -45,7 +46,7 @@ To get started head over to this [live-editor](https://hackclub.github.io/live-e
 </style>
 
 <div id="root">
-  <canvas width="300px" height="300px"></canvas>
+  <canvas width="300" height="300"></canvas>
 </div>
 
 <script type="module">
@@ -63,7 +64,7 @@ To get started head over to this [live-editor](https://hackclub.github.io/live-e
 
   const w = canvas.width;
   const h = canvas.height;
-	
+
   // BEGIN YOUR CODE
 
   // VARIABLES HERE
@@ -93,7 +94,7 @@ To help get you along I'll give you some targets that break down the project, an
 - **Look for short code snippets.** Better to find something you can copy, run, then understand than to read about the history of specifications.
 - **Be explicit.** Tell yourself out loud what you want to do in plain english before doing it in code. All good code starts with good thoughts.
 - **Use the browser tools.** Open up the DevTools to use the JavaScript console and HTML inspector. Helpful error messages will be logged in the console. You can do this by right clicking and pressing inspect element.
-- **Mess with stuff.** If you are curious what something is try changing it and see what happens. All of the numbers can be clicked and dragged.
+- **Mess with stuff.** If you are curious what something is try changing it and see what happens. Try doubling a number and running the page again.
 - **Look stuff up.** There are a number of prompts for questions `written like this` try Googling them.
 
 ## Landmarks
@@ -113,7 +114,7 @@ When you get your circle on the screen, try and decipher what the code is doing 
 
 ![Colored circle](https://cdn.hackclub.com/01a28ff1-d669-7de9-83e6-dda212d954c3/2screen_shot_2021-11-02_at_12.23.35_pm.png)
 
-There are lots of ways to describe colors in code, like: 
+There are lots of ways to describe colors in code, like:
 
 - hex (`#ff4455`)
 - rgb (`rgb(100, 200, 30)`)
@@ -168,7 +169,7 @@ or this
 
 ### Spruce it up
 
-![Circle moving diagonally while changing it's color](https://cdn.hackclub.com/01a28ff1-e2aa-7701-8c4c-e3fc34d46630/5gif_6.gif)
+![Circle moving diagonally while changing its color](https://cdn.hackclub.com/01a28ff1-e2aa-7701-8c4c-e3fc34d46630/5gif_6.gif)
 
 Add some randomness to x and y
 
@@ -190,7 +191,46 @@ Notes on math
 - division and multiplication change rates
 - negative/positive signs corresponds to direction
 
+## Stuck?
+
+<details>
+<summary>Try one hint at a time</summary>
+
+- Start a fresh path on each frame with `ctx.beginPath()`. A full circle goes from zero to `2 * Math.PI` radians.
+- Declare the position **outside** `draw`. Otherwise it resets every time we draw a frame.
+- At the right edge, the center of the ball is one radius away from the wall. Which velocity needs to change sign when it hits?
+
+</details>
+
+<details>
+<summary>One possible solution for the workshop leader</summary>
+
+Replace everything between the BEGIN and END comments. Leave the timer in place.
+
+```js
+const radius = 20;
+let x = w / 2, y = h / 2;
+let dx = 3, dy = 2;
+
+function draw() {
+  ctx.fillStyle = "white";
+  ctx.fillRect(0, 0, w, h);
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fillStyle = `hsl(${360 * x / w}, 60%, 60%)`;
+  ctx.fill();
+
+  if (x + dx < radius || x + dx > w - radius) dx = -dx;
+  if (y + dy < radius || y + dy > h - radius) dy = -dy;
+  x += dx;
+  y += dy;
+}
+```
+
+Look for a ball that changes color as it moves sideways and bounces off all four walls. Try removing the white rectangle. What does the trail tell you about its path?
+
+</details>
+
 ## Sharing
 
-
-Leave 15 minutes at the end of the workshop for people to share their work. You can hit share link in the live-editor to generate a link to your site. Share it with Hack Club by pasting the link in the input box at the bottom of [this](https://workshops.hackclub.com/stressed_ball/) page.
+Leave 15 minutes at the end for people to show their drawings. Ask everyone to change one number and predict what will happen before running their code again.

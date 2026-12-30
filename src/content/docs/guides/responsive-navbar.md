@@ -13,6 +13,7 @@ difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28ff0-436f-7987-b58c-1e6eda9f3752/0image.png"
 imported: true
+changed: improved
 ---
 
 You probably must have built navbars for your websites. It is a challenging task for many of us to make a good and responsive navbar. Well, today we'll be building a fully responsive navbar! It is not only easy to build but also very smooth and beautiful!
@@ -49,11 +50,7 @@ You should have a beginner understanding of:
 
 ### Setting up your code environment
 
-You can use any code editor. [vscode.dev](https://vscode.dev) and [CodeSandbox](https://codesandbox.io) run in your browser and don't require any installations. Create a new HTML project and start with an `index.html` file.
-
-You should see something like the following:
-
-![Starting View](https://cdn.hackclub.com/01a28ff0-2cf4-7693-9cde-8672cf3ad7b2/image.png)
+Create `index.html`, `style.css` and `script.js` in the same folder. Open `index.html` in your browser and refresh each time you save.
 
 ## Part 3: Building the project
 
@@ -61,25 +58,34 @@ You should see something like the following:
 
 Let's start writing the HTML code required in the `index.html` file. We'll write all our code inside the `<body></body>` tags.
 
-**NOTE:** Make Make sure the `<script>` tag, which is in your body, is just above the closing `</body>` tag and whatever code you write in the `<body>` should be above that `<script>` tag or else it will throw you errors.
+**NOTE:** Make sure the `<script>` tag, which is in your body, is just above the closing `</body>` tag and whatever code you write in the `<body>` should be above that `<script>` tag or else it will throw you errors.
 
-First, we'll build a simple structure of the Navbar:
+Start with this whole file. The viewport tag tells mobile browsers to use the device width. The `link` tag loads `style.css`.
 
 ```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive Navbar</title>
+  <link href="style.css" rel="stylesheet" />
+</head>
 <body>
   <nav class="navbar">
     <ul class="elements">
-      <li class="nav-el">HOME</li>
-      <li class="nav-el">ABOUT</li>
-      <li class="nav-el">CONTACT</li>
-      <li class="nav-el">PROJECTS</li>
+      <li class="nav-el"><a href="#home">HOME</a></li>
+      <li class="nav-el"><a href="#about">ABOUT</a></li>
+      <li class="nav-el"><a href="#contact">CONTACT</a></li>
+      <li class="nav-el"><a href="#projects">PROJECTS</a></li>
     </ul>
   </nav>
   <script src="script.js"></script>
 </body>
+</html>
 ```
 
-Explanation: In the `<nav>` element, we create an unordered list (`<ul>`) with the list items (`<li>`) as navlinks.
+Explanation: In the `<nav>` element, we create an unordered list (`<ul>`) with one list item (`<li>`) per destination. The `<a>` links point to sections you can add to your page.
 
 Also, the `<nav>` element has a class of `navbar`, the `<ul>` has a class of `elements`, the `<li>` has a class of `nav-el` and as always, the  `<script>` tag is below all these lines.
 
@@ -87,21 +93,21 @@ Now, we will also create a burger button which will only be visible for smaller 
 
 ```html
 <div class="burgerDiv">
-  <div class="rows">
-    <div class="span"></div>
-    <div class="span"></div>
-    <div class="span"></div>
-  </div>
+  <button class="rows" type="button" aria-label="Menu" aria-expanded="false">
+    <span class="span"></span>
+    <span class="span"></span>
+    <span class="span"></span>
+  </button>
 </div>
 ```
 
-Explanation: The burger button lines will be nested inside 2 `<div>` tags. Similarly, the first parent `<div>` has a class of `burgerDiv`, the second parent `<div>` has a class of `rows` and each of the burger lines have a class of `span`.
+A real `button` lets someone open the menu using Enter or Space as well as a mouse. The three empty spans will make up the bars.
 
 If you run the code now, you will see an unordered list in the preview similar to this:
 
 ![testing](https://cdn.hackclub.com/01a28ff0-3076-7332-b216-271bd07cfa34/image.png)
 
-Umm... Why didn't our button render? That's because its default width and height are 0 pixels. We will need to specify its size in the CSS.
+The button is empty until we give each of the three bars a width and height in CSS.
 
 <details>
 <summary>The HTML code so far:</summary>
@@ -111,24 +117,24 @@ Umm... Why didn't our button render? That's because its default width and height
   <html>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Responsive Navbar</title>
     <link href="style.css" rel="stylesheet" type="text/css" />
   </head>
   <body>
     <nav class="navbar">
       <ul class="elements">
-        <li class="nav-el">HOME</li>
-        <li class="nav-el">ABOUT</li>
-        <li class="nav-el">CONTACT</li>
-        <li class="nav-el">PROJECTS</li>
+        <li class="nav-el"><a href="#home">HOME</a></li>
+        <li class="nav-el"><a href="#about">ABOUT</a></li>
+        <li class="nav-el"><a href="#contact">CONTACT</a></li>
+        <li class="nav-el"><a href="#projects">PROJECTS</a></li>
       </ul>
       <div class="burgerDiv">
-        <div class="rows">
-          <div class="span"></div>
-          <div class="span"></div>
-          <div class="span"></div>
-        </div>
+        <button class="rows" type="button" aria-label="Menu" aria-expanded="false">
+          <span class="span"></span>
+          <span class="span"></span>
+          <span class="span"></span>
+        </button>
       </div>
     </nav>
     <script src="script.js"></script>
@@ -165,8 +171,12 @@ The `<ul>` tag was given a class of `elements`. So we will give styles to `eleme
   color: whitesmoke;
   font-weight: 500;
   font-size: 20px;
-  background-color: #89a0ce;
+  background-color: #405780;
   transition: 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+.nav-el a {
+  color: inherit;
 }
 ```
 
@@ -182,7 +192,7 @@ Image courtesy: [css-tricks.com](https://css-tricks.com/snippets/css/a-guide-to-
 
 Next, we have the `list-style: none;` which will remove the bulleted points which are default to unordered lists. Then we give the element some extra space on top and bottom using the `padding-top: 10px;` and `padding-bottom: 10px;`
 
-Next, the `color`, `font-weight`, `font-size` properties are defined which will affect the text inside the element. The `background-color: #89a0ce;` property is pretty much self explanatory. Then we give it some transition properties of 0.5 seconds as the transition duration and the transition effect as `cubic-bezier`.
+Next, the `color`, `font-weight`, `font-size` properties are defined which will affect the text inside the element. The `background-color: #405780;` property is pretty much self explanatory. Then we give it some transition properties of 0.5 seconds as the transition duration and the transition effect as `cubic-bezier`.
 
 Learn about [cubic bezier](https://www.geeksforgeeks.org/css-cubic-bezier-function/).
 
@@ -190,10 +200,14 @@ Next, we'll add some CSS properties to the `burgerDiv`, `rows` and `span` respec
 
 ```css
 .rows {
+  position: relative;
+  background: transparent;
+  border: none;
   cursor: pointer;
 }
 
 .span {
+  display: block;
   width: 30px;
   height: 4px;
   background-color: black;
@@ -205,7 +219,7 @@ Next, we'll add some CSS properties to the `burgerDiv`, `rows` and `span` respec
 
 Explanation: The `rows` element has a property of `cursor` set to `pointer` so whenever you hover your mouse over that element, your cursor will change to pointer. Next, the burger lines (`span`) get a width of 30px and a height of 4px. It also has a background color of black, then it has a `margin-bottom` of 5px and a `border-radius` of 2px so as to get that smooth finishing. Also, just like above, it has a transition property - 0.5 seconds of duration and `cubic-bezier` is the type of effect applied to it.
 
-Let's click on 'RUN' and test it out!
+Save and refresh to test it out!
 
 ![Testing of our code](https://cdn.hackclub.com/01a28ff0-36ae-7688-a15b-406d4b29ec47/image.png)
 
@@ -237,15 +251,23 @@ Also, we don't want the burger button to be displayed now, so we will make it to
   color: whitesmoke;
   font-weight: 500;
   font-size: 20px;
-  background-color: #89a0ce;
+  background-color: #405780;
   transition: 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
 }
 
+.nav-el a {
+  color: inherit;
+}
+
 .rows {
+  position: relative;
+  background: transparent;
+  border: none;
   cursor: pointer;
 }
 
 .span {
+  display: block;
   width: 30px;
   height: 4px;
   background-color: black;
@@ -260,7 +282,7 @@ Also, we don't want the burger button to be displayed now, so we will make it to
 ```
 </details>
 
-Next, we will add a media query. Now what are media queries? Media queries are useful when you want to modify your site or app depending on a device's specific characteristics and parameters (such as screen resolution or browser viewport width). A normal mobile device's width is somewhat 450px.
+Next, we will add a media query. Now what are media queries? Media queries are useful when you want to modify your site or app depending on a device's specific characteristics and parameters (such as screen resolution or browser viewport width). Let’s switch layouts at 450px so the labels have room.
 
 So we can write the media query such that:
 ```css
@@ -284,6 +306,8 @@ Here, we will make our navbar vertical instead of horizontal and we'll push it o
     padding: 20px;
     width: 35%;
     height: 100%;
+    box-sizing: border-box;
+    visibility: hidden;
     transform: translateX(-100%);
   }
 }
@@ -295,7 +319,7 @@ All the `margins` are removed and a `padding` of 20px is applied. The `width` is
 
 A `transform` property is applied which specifies the element's x position on the screen. The element is -100% in the x direction (which is offscreen).
 
-Now if you click 'RUN' and if the preview window's width is more than 450px, you'll see everything normal. Try shrinking down the preview window and at a point, you'll see the navbar go offscreen vertically.
+Refresh, then shrink the browser window to 450px wide or less. The links should slide off the left edge.
 
 ![Navbar test](https://cdn.hackclub.com/01a28ff0-399e-7688-b10f-f1060e87f766/media-query-test.gif)
 
@@ -303,7 +327,7 @@ Next, we will also make the burger button visible as it is set to `display: none
 
 ```css
 @media (max-width: 450px) {
-  ... // rest of the code above
+  /* Keep the .elements rule from above here. */
 
   .burgerDiv {
     display: flex;
@@ -337,15 +361,23 @@ That is pretty much it for the media query and let's test it out. We'll see that
   color: whitesmoke;
   font-weight: 500;
   font-size: 20px;
-  background-color: #89a0ce;
+  background-color: #405780;
   transition: 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
 }
 
+.nav-el a {
+  color: inherit;
+}
+
 .rows {
+  position: relative;
+  background: transparent;
+  border: none;
   cursor: pointer;
 }
 
 .span {
+  display: block;
   width: 30px;
   height: 4px;
   background-color: black;
@@ -367,6 +399,8 @@ That is pretty much it for the media query and let's test it out. We'll see that
     padding: 20px;
     width: 35%;
     height: 100%;
+    box-sizing: border-box;
+    visibility: hidden;
     transform: translateX(-100%);
   }
   .burgerDiv {
@@ -393,6 +427,7 @@ Let's start by adding styles to a class named `sidebar`.
 
 ```css
 .sidebar {
+  visibility: visible;
   transform: translateX(0px);
 }
 ```
@@ -420,7 +455,7 @@ Explanation: Remember we placed our navbar offscreen? Yes, so to bring it back o
 
 Also, the next three classes are defined with the purpose of bringing an animation in the button when it is clicked. We will rotate the first and the third line of the burger button so that it will look like a close button (X). The middle line gets hidden as we scale it down to 0. This will also be toggled using JavaScript.
 
-Refer here for the CSS code so far.
+Save `style.css`. The menu will stay hidden on narrow screens until we add a click handler.
 
 And with dozens of lines of CSS code, let's move on to JavaScript.
 
@@ -445,7 +480,7 @@ The `querySelector()` returns the first element within the document that matches
 
 So, `querySelectorAll()` returns all the elements that matches the specified selector. Just like that, in the 3rd line, all the elements with the class of `span` get selected and they are stored in a `NodeList`.
 
-Now `NodeLists` are somewhat similar to `Arrays` and `Objects` but they are not `Arrays` or `Objects`. We don't need to go deeper into it but if you want to learn more about it then check [this](https://developer.mozilla.org/en-US/docs/Web/API/NodeList) out.
+A `NodeList` is an object that you can index like an array. We don't need to go deeper into it but if you want to learn more about it then check [this](https://developer.mozilla.org/en-US/docs/Web/API/NodeList) out.
 
 So that means all 3 of the burger button lines are now stored in the `lines` variable.
 
@@ -453,7 +488,8 @@ Next, we will create a `toggler()` function and we will toggle the styles and an
 
 ```js
 function toggler() {
-  nav.classList.toggle("sidebar");
+  const open = nav.classList.toggle("sidebar");
+  button.setAttribute("aria-expanded", String(open));
   lines[0].classList.toggle("line-0");
   lines[1].classList.toggle("line-1");
   lines[2].classList.toggle("line-2");
@@ -480,34 +516,14 @@ Explanation: Now, whenever the button will be clicked, the `toggler()` function 
 
 Now I hand this project to you! Its totally yours now!
 
-If your editor asks you to create an account, make sure you do so to save this wonderful piece of creation!
-
-If you still face difficulties in signing up watch [this](https://www.youtube.com/watch?v=Mtqp4CUepk0).
+Test both layouts by resizing the page. On the narrow layout, press Tab to focus the menu button, then press Enter twice. The menu should open and close.
 
 Here are some things which you can do:
 
-1. Try to upgrade all the navbars you've ever built referring to this workshop!
+1. Add a section below `</nav>` with `<section id="about"><h2>About</h2></section>`. The About link should take you there. Add the other sections and replace their text with your own.
 
 2. Try to implement it in such a way that its always a sidebar and not in the top!
 
 3. Try to make the navbar popup from the top or bottom, instead of from left.
 
 4. Try to think of more unique ideas on how you can enhance this project.
-
-**Some more examples for you**
-- Sidebar example
-
-- Navbar popping from the top example 1
-
-- Navbar popping from the top example 2
-
-Now that you have finished building this wonderful project, you should share your beautiful creation with other people! Remember, it's as easy as giving them your URL!
-
-You probably know the best ways to get in touch with your friends and family, but if you want to share your project with the worldwide Hack Club community there is no better place to do that than on Slack.
-
-1. In a new tab, open and follow [these directions][slack] to signup for our Slack.
-2. Then, post the link to the [`#scrapbook`](https://hackclub.slack.com/messages/scrapbook) channel to share it with everyone! Also ping me with what you've built!
-
-PS: I'm `@fayd` on slack!
-
-[slack]: https://slack.hackclub.com/

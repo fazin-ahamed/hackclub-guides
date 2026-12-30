@@ -12,190 +12,108 @@ difficulty: intermediate
 time: "1 hour"
 finish: false
 imported: true
+changed: rewritten
 ---
 
-Set up a Python project, publish it to PyPI and, for applications, release a binary. Write a README that shows how to use it before you publish. For a command line tool, PyPI is usually easier for people than a binary, which antivirus software often flags.
+We'll build a small command line tool you can install with pip. Pick **one** of the two setups. The source files and the publishing steps are the same either way.
 
-### Installing Python
+### Set up your project
 
-**With uv**
-1. Install `uv`
+Make a new folder called `guide-hello` and open a terminal inside it. Use Python 3.10 or newer.
 
-On Linux:
-```shell
-curl -LsSf https://astral.sh/uv/install.sh | sh
+**With [uv](https://docs.astral.sh/uv/)**, create the environment with `uv venv`. If you already have [Python](https://www.python.org/downloads/), you can use `python -m venv .venv` instead (`python3` on some systems).
+
+Activate that environment in each new terminal.
+
+- macOS or Linux – `source .venv/bin/activate`
+- Windows PowerShell – `.venv\Scripts\Activate.ps1`
+
+### Give the package a home
+
+Create these files. Keep the virtual environment and build output out of version control by adding `.venv/`, `dist/`, `build/` and `*.egg-info/` to `.gitignore`.
+
+```text
+guide-hello/
+├── pyproject.toml
+├── README.md
+└── src/
+    └── guide_hello/
+        └── __init__.py
 ```
 
-On macOS:
-```shell
-curl -LsSf https://astral.sh/uv/install.sh | sh
+Start with the function the command should call.
+
+```python title="src/guide_hello/__init__.py"
+def main():
+    print("Hello from my package!")
 ```
 
-On Windows:
-```shell
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-```
+Put a short description and instructions for running `guide-hello` in `README.md`. Then tell the build tools where the code lives.
 
-2. Install a preferred version of python (could be skipped on macOS/Linux)
-
-```shell
-uv python install 3.13 --preview --default # Install 3.13 to the default version of Python
-```
-
-If you choose this path, you will be taking an opinionated approach by using uv as both your Python version
-manager and your package manager. If you prefer not to use it for both, you should select the alternative path.
-
-**With the python.org installer**
-1. Download the installer from https://www.python.org/downloads/
-:::caution[If you are on windows]
-Do not install Python from Microsoft Store, and if you have already done so, it is recommended to remove
-it as it is known to cause issue sometimes. For example, when installing dependency that use C library.
-:::
-2. Run the installer
-
-Note that for following this, command would frequently be platform dependent, it might be more recommended
-to use `uv` path instead, if possible.
-
-### Creating a project
-
-**With uv**
-Run
-```shell
-uv init project_name
-```
-
-**With the python.org installer**
-1. Create your project directory and `cd` to the directory
-2. Initialize the virtual environment
-
-On Linux:
-```shell
-python3 -m venv .venv
-source .venv/bin/activate # This include all the necessary environment variable, you need to run this in each terminal session
-```
-
-On macOS:
-```shell
-python3 -m venv .venv
-source .venv/bin/activate # This include all the necessary environment variable, you need to run this in each terminal session
-```
-
-On Windows:
-```powershell
-python -m venv .venv
-.venv\Scripts\activate # Run this in each new terminal session
-```
-
-3. Create `pyproject.toml`
 ```toml title="pyproject.toml"
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "project_name"
+name = "guide-hello-yourusername"
 version = "0.1.0"
-description = "project_desc"
+description = "A greeting from the terminal"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = []
-```
-4. Create `README.md`
-5. Create `.gitignore` with https://github.com/github/gitignore/blob/main/Python.gitignore as its content
 
-If you are making an application (CLI/GUI), add the following to your `pyproject.toml`
-```toml
 [project.scripts]
-project_name = "project_name.module:entry_function"
+guide-hello = "guide_hello:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
 ```
 
-(Please replace `project_name`, `module` and `entry_function` as appropriate)
+Change `name` to a unique distribution name for PyPI. The import name stays `guide_hello`, matching the folder. The line under `[project.scripts]` tells the installer to create a command named `guide-hello` that calls `main()` in that module.
 
-### Add dependency
+### Build and test
+
+The `[build-system]` section lets both tools use setuptools. Choose one of these routes in your activated environment.
 
 **With uv**
-Run
+
 ```shell
-uv add requests # Replace requests to the thing you want to install
+uv build
+uv pip install twine
 ```
 
-**With the python.org installer**
-1. Add the dependency to the `project.dependencies` section in the `pyproject.toml`
-For example:
-```toml
-dependencies = ["requests"]
-```
-2. Run
+**With pip**
+
 ```shell
-pip install .
-```
-
-### Distributing to pypi
-You should first create an account on [pypi](https://pypi.org/) and generate an API token.
-
-**With uv**
-Use `uv version` to bump your project version
-
-Use `uv build` to build the package
-
-Use `uv publish --token your_secret_token` to publish it to pypi!
-
-You might alternatively want to set `UV_PUBLISH_TOKEN` environment variable to omit `--token your_secret_token`
-from the argument
-
-**With the python.org installer**
-On this stage, you would need 2 dependency: `build` and `twine`
-
-You would be asked for your username and password on `twine upload` stage, you should put
-
-Username: `__token__`
-
-Password: your API token
-
-You might have to update the version first before publishing, you can do so by editing the version
-on `pyproject.toml`
-
-On Linux:
-```shell
-pip install build twine
-python3 -m build
-python3 -m twine upload dist/*
-```
-
-On macOS:
-```shell
-pip install build twine
-python3 -m build
-python3 -m twine upload dist/*
-```
-
-On Windows:
-```powershell
-pip install build twine
+python -m pip install build twine
 python -m build
-python -m twine upload dist/*
 ```
 
-:::caution
-Do not share the API token to anyone else, as they could publish packages under your account, and can
-potentially upload malicious software.
-:::
+Both create a source archive (`.tar.gz`) and a wheel (`.whl`) in `dist/`. Check the files with `python -m twine check dist/*`. Use the exact wheel filename below, including your chosen package name.
 
-### Distribute to GitHub Release with pyinstaller (Application only)
-1. Install `pyinstaller` and build the application
-
-With uv:
 ```shell
-uv add --dev pyinstaller
-uv run pyinstaller --onefile main.py
+python -m pip install dist/guide_hello_yourusername-0.1.0-py3-none-any.whl
+guide-hello
 ```
 
-With pip:
-```shell
-pip install pyinstaller
-pyinstaller --onefile main.py
+If you chose uv, replace `python -m pip install` with `uv pip install`. You should see `Hello from my package!`. That's a working package, even if you stop here.
+
+### Publishing to PyPI
+
+1. When your own package is ready, create a [PyPI account](https://pypi.org/), verify your email, enable [two-factor authentication](https://blog.pypi.org/posts/2024-01-01-2fa-enforced/) and save your recovery codes.
+2. In Account settings, create an API token. A new project needs an account-wide token for its first upload. Keep it private and replace it with a project-scoped token afterwards.
+3. Check that `dist/` contains only this release’s wheel and source archive. Run `python -m twine upload --username __token__ dist/*`. Paste the entire token, including `pypi-`, at the password prompt.
+4. Check the version and files on your PyPI project page. For an update, increase `version` in `pyproject.toml`, move the old builds out of `dist/` and build again.
+
+### Optional executable
+
+To share a standalone executable as well, create this launcher **beside** `pyproject.toml`.
+
+```python title="main.py"
+from guide_hello import main
+
+main()
 ```
 
-2. Find the executable under `dist/`
-3. Test locally if the executable run correctly (very important!!! Please test the executable you built!!!)
-4. Upload your executable to GitHub Release, with note on what OS and architecture it built for
+Install PyInstaller with `uv pip install pyinstaller` or `python -m pip install pyinstaller` in the environment where you tested the wheel. Run `python -m PyInstaller --onefile --distpath binaries main.py`. Test `binaries/main` (`binaries\main.exe` on Windows) before attaching it to a GitHub Release. Label it with the OS and CPU you built it for.

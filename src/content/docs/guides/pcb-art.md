@@ -6,7 +6,6 @@ authors:
   - { name: "acon", github: "acornitum" }
 credits:
   - { name: "Solder", for: "Hack Club's PCB program, the source of this guide", url: "https://github.com/hackclub/solder" }
-  - { name: "Solder", for: "the program it was first written for (ended)", url: "https://github.com/hackclub/solder" }
 source: "https://github.com/hackclub/solder/blob/main/src/pages/art.md"
 license: MIT
 ysws: solder
@@ -16,11 +15,6 @@ difficulty: beginner
 time: "30 minutes"
 imported: true
 ---
-
-
-:::note[First written for Solder]
-Solder was a Hack Club program that has ended, so its points, tiers and prizes no longer apply. The guide itself still works.
-:::
 
 Here's how to add art and polish to your PCB!
 

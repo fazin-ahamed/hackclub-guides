@@ -17,9 +17,8 @@ slides_source: "https://www.figma.com/file/irzmIKLAgp2DC0Op6LL46d/Snowglobe"
 slides_pdf: "https://cdn.hackclub.com/019c5a68-41b3-717e-9702-c4880a45d761/snowglobe-compressed.pdf"
 notes: "https://cdn.hackclub.com/019c5a66-ff83-7ecc-9dda-0b1dd23d7f27/presentation_notes.pdf"
 poster: "https://cdn.hackclub.com/019c5a66-bb8e-7e0a-ae8d-fdd7f23af68c/poster.pdf"
+changed: improved
 ---
-
-> For the Code Snippets PDF, [click here.](https://cdn.hackclub.com/019c5a67-38ee-7655-a802-1abb87386621/code_snippets.pdf)
 
 # Introduction
 Winter is objectively the best season of the year. Hot cocoa, pine trees, family tradition, sledding, and, most importantly, snow, are all favourites from this cozy season. However, winter doesn't last forever, and snow melts, much to the dismay of every five-year-old with a snowman. But, we humans have made a solution... snowglobes!
@@ -50,27 +49,41 @@ Every good project starts with a plan! Here, we'll link to some essential librar
 ### 🦴 Add the Skeleton
 While some skeletons are spooky-scary, these skeletons are actually really useful! A page skeleton is just the basic HTML that every website should have, such as a `<!DOCTYPE>`, `<html>` tags, and a `<head>`/`<body>`.
 
-> For more information on the basics of an HTML page, watch (LINK TO BE ADDED)
+Make an `index.html` file in a new folder. Start with this skeleton. All the CSS below goes inside `<style>`. The second script, at the bottom of `<body>`, is where we'll write our own JavaScript.
 
-### ⛓ Linking Libraries
-Now, to link the `tsParticles` library.
-tsParticles is available as a single file from JSDeliver. Link to it using a `<script>`  tag at `https://cdn.jsdelivr.net/npm/tsparticles@2.11.0/tsparticles.bundle.min.js`.
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My snowglobe</title>
+  <style></style>
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@4.6.0/tsparticles.bundle.min.js"></script>
+</head>
+<body>
+  <!-- Put the globe here -->
+  <script></script>
+</body>
+</html>
+```
+
+The first script loads the [tsParticles bundle](https://particles.js.org/guide/bundles) from jsDelivr. We'll use it to make the snow.
 
 ### Lay it all Out
 To lay out our page, we'll be using `div`'s (inside of the `<body>` tag) which allow us to split the page into separate areas. They can be nested inside of each other and stylized with CSS. Let's make a `snowglobe` div with sections `particles` and `ground`...
 
 ```html
-...
 <div id="snowglobe">
 	<div id="particles">
 	</div>
 	<div id="ground">
 	</div>
 </div>
-...
+<button id="motion" type="button" disabled>Enable motion</button>
 ```
 
-We'll leave these `div`'s empty, but they'll serve an important role in laying out our page.
+Put that markup where the globe comment is. The snow goes inside `particles` and the button lets phone users decide whether to turn on motion controls.
 
 ### 🖌 Make it look ✨ fabulous ✨
 CSS is a language that allows us to style HTML pages! With it, we can resize elements, change fonts, mess with colors, and even animate things!
@@ -93,8 +106,9 @@ body {
 	flex-direction: column;
 	
 	/* Fill the whole viewport */
-	width: 100vw;
-	height: 100vh;
+	width: 100%;
+	height: 100dvh;
+	background: #172338;
 	overflow: hidden; /* Hide all overflow */
 	
 	/* Center the items */
@@ -176,7 +190,7 @@ If you want, we can add a fun little shake animation for whenever the snowglobe 
 ### Script it up!
 Now, after everything else is done, let's get the dirty work done!
 
-First, we'll add another script tag after the `snowglobe` div. Inside, we'll start writing some javascript. Let's declare some variables real quick...
+In the empty `<script>` at the end of the body, let’s declare some variables real quick...
 
 ```js
 	// Select the globe
@@ -189,9 +203,11 @@ First, we'll add another script tag after the `snowglobe` div. Inside, we'll sta
 Next, we'll add a function that will help us later on with activating the snowglobe when a device is shaken. This will accept an input event from the motion sensor on a device and calculate the magnitude with which the device was shaken. First, we'll grab the acceleration from the sensor. Then, we'll use a mathematical function that calculates the magnitude using those values. The function will finally return the result of that calculation.
 
 ```js
-	// Declare function for calculating Gyro activity
+	// Measure acceleration along all three axes
 	function calculateAcceleration(event) {
-		const {x, y, z} = event.accelerationIncludingGravity;
+		const values = event.accelerationIncludingGravity;
+		if (!values) return 0;
+		const {x, y, z} = values;
 		const accelerationMagnitude = Math.sqrt(x * x + y * y + z * z);
 		return accelerationMagnitude;
 	}
@@ -201,6 +217,7 @@ Finally, we'll add the function to handle shaking activation!
 
 ```js
 	function shakeItUp() {
+		if (globe.classList.contains("shake")) return;
 		particles.play();
 		
 		// Only include this code if you're making the shake animation
@@ -212,61 +229,52 @@ Finally, we'll add the function to handle shaking activation!
 ### ↕ Choices, choices
 Now, time to tie it all together! tsParticles can load particle configuration in a number of ways, but one of the easiest is to load it from a `.json` file. Go ahead and download [this default snow configuration](https://cdn.hackclub.com/019c5a6e-c4b8-7252-862d-5cf22d8157cc/particles.json) and place it in your website root as `particles.json`. You can customize these values later.
 
-Under the `calculateAcceleration()` function, add the command `tsParticles.load()`, which allows us to load the configuration. This command takes two inputs, element ID and configuration. Our element ID is the ID of the element where we want the particles to appear, and our configuration is the path to our config file, `particles.json`.
+Add this last block after `shakeItUp()`. We’ll load the bundle’s features, use `load` to read the JSON into the `particles` div and pause the snow until someone clicks or shakes the globe.
 
 ```js
-tsParticles.loadJSON('particles', 'particles.json')
-```
+async function startGlobe() {
+  await loadFull(tsParticles);
+  particles = await tsParticles.load({ id: "particles", url: "particles.json" });
+  particles.pause();
+  globe.addEventListener("click", shakeItUp);
 
-Next, we'll add a callback function. Inside we'll select the particles container and immediately pause the particles until they're shaken.
+  const button = document.getElementById("motion");
+  if (!window.isSecureContext || !window.DeviceMotionEvent) {
+    button.textContent = "Tap the globe to start";
+    return;
+  }
 
-```js
-    tsParticles.loadJSON('particles', 'particles.json')
-      .then(function () {
-        // Select the particle container and pause the particles
-        particles = tsParticles.domItem(0);
-        particles.pause()
-```
-
-Then, we'll add an event listener that calls the `shakeItUp()` function whenever the snowglobe is clicked/touched.
-
-```js
-        // Add globe event listener
-        globe.addEventListener('click', () => {
-          shakeItUp()
-        });
-```
-
- Then, we'll add an event listener that calls the `shakeItUp()` function whenever the snowglobe is clicked/touched. Finally, we'll add an event listener to the `window` element (provided by default) that detects gyroscope shifts and calculates its magnitude. Finally, it will compare this magnitude to a threshold (in testing, values between 17-23 seemed to work best) which can be adjusted if needed.  If this comparison passes, then it will call `shakeItUp()`. This is a lot at once, so take a look at the code below.
-
-```js
-    tsParticles.loadJSON('particles', 'particles.json')
-      .then(function () {
-        // Select the particle container and pause the particles
-        particles = tsParticles.domItem(0);
-        particles.pause()
-
-        // Add globe event listener
-        globe.addEventListener('click', () => {
-          shakeItUp()
-        });
-
-        // Add gyro event listener
-        window.addEventListener("devicemotion", (event) => {
-          // Calculate the magnitude every time
-          const acceleration = calculateAcceleration(event);
-
-          // Compare the magnitude to threshold.
-          if (acceleration > 23) {
-            shakeItUp()
-          }
-        });
+  button.disabled = false;
+  button.addEventListener("click", async () => {
+    try {
+      if (typeof DeviceMotionEvent.requestPermission === "function") {
+        const result = await DeviceMotionEvent.requestPermission();
+        if (result !== "granted") {
+          button.textContent = "Motion off. Tap the globe instead";
+          return;
+        }
+      }
+      window.addEventListener("devicemotion", (event) => {
+        if (calculateAcceleration(event) > 23) shakeItUp();
       });
+      button.disabled = true;
+      button.textContent = "Motion enabled";
+    } catch {
+      button.textContent = "Motion unavailable. Tap the globe instead";
+    }
+  });
+}
+
+startGlobe().catch(console.error);
 ```
 
-And, that's all!
+A phone can report motion many times a second. We compare its acceleration to a threshold of 23 and ignore more shakes during the animation. On iPhones, the [motion permission request](https://developer.mozilla.org/en-US/docs/Web/API/DeviceMotionEvent/requestPermission_static) needs a direct tap. That's why we ask inside the button's click handler. You can still tap the globe if you decline.
 
-> [For more information on what event listeners are and how they work, check out this article!](https://www.computerhope.com/jargon/e/event-listener.html/)
+### Try it!
+
+Open your folder with a local web server so the browser can read `particles.json`. For example, run `python -m http.server 8000 --bind 127.0.0.1` there and visit `http://localhost:8000`. Click the globe and check that the snow starts falling.
+
+To test motion, [put the two files online](/docs/place-to-code/#put-your-page-online) and open the **HTTPS** address directly on your phone. Tap **Enable motion**, allow access if prompted and gently shake the phone. If nothing happens, tap the globe to check that the particles loaded first.
 
 # Customization
 At this point, you have a nice, amazing snowglobe. Congratulations 🎉
@@ -288,7 +296,7 @@ Download the image and put it next to your other files. For simplicity, let's re
 
 ```css
 #snowglobe {
-	background: url('/background.jpg') center/cover;
+	background: url('background.jpg') center/cover;
 }
 ```
 
@@ -315,7 +323,7 @@ Next, go into the CSS for the `#snowglobe` element. Let's change up that backgro
 ![Gradient globe](https://cdn.hackclub.com/01a28fe9-5f9f-7d36-b34a-c1969088467e/5gradient_globe.png)
 > A cool sunset made with the gradient `linear-gradient(4deg, rgba(134, 100, 0, 1) 0%, rgba(121, 9, 9, 1) 32%, rgba(4, 0, 70, 1) 100%)`
 
-If you want an extra cool challenge, try animating it! See [the section on animation above](#### Bonus: A shake animation!) and try to figure it out for yourself!
+If you want an extra cool challenge, try animating it! See the shake animation above and try to figure it out for yourself!
 
 > [If you'd like to learn more about CSS Gradients, you can read this article from MDN!](https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/linear-gradient)
 
@@ -323,46 +331,29 @@ If you want an extra cool challenge, try animating it! See [the section on anima
 To change what's falling, we'll need to go into the `particles.json` file. Here, we can change animation, color, or even shape!
 
 ### Change the Color
-Changing the color is super easy! Just locate the `colors` object within `particles`. If you're using the default configuration, it should be near line 30. Change the `value` within this to whatever color you want and then you'll be good to go!
+Changing the color is super easy! Just locate the `color` object within `particles`. If you're using the default configuration, it should be near line 30. Change the `value` within this to whatever color you want and then you'll be good to go!
 
 ### Change the Shape to a new Shape
-By default, tsParticles allows you to use one of three different shapes: `square`, `circle`, and `triangle`. To change this, simply locate the `particles.shape` object within `particles.json`. If you're using the default config, this is located near line 129. Within this object, change the `type` to the shape you want. Ta-da! Now you have a new shape!
+Here are three shapes you can try with this bundle: `square`, `circle`, and `triangle`. To change this, simply locate the `particles.shape` object within `particles.json`. If you're using the default config, this is located near line 129. Within this object, change the `type` to the shape you want. Ta-da! Now you have a new shape!
 
 ### Make More Stuff Fall
 tsParticles allows you to adjust a `number` value to make more or less particles fall. It uses a density calculator to scale this value up or down, too. This value in the default config is located near line 106, under the `particles.number` object. Change the `value` to whichever value you'd like.
 
 
-## Twinkle, Twinkle (Add some music)
-First find some music! Legally, you should use some audio to which you have rights. [Check the internet archive for something to use!](https://archive.org/) 
+## Optional sound
 
-Anyway, you'll want to download that audio and add it to the website directory. For simplicity, rename the file to `audio`. Under the `snowglobe` div, go ahead and add a new `audio` element with a single `source` child.
+If you have your own recording, save it beside `index.html` as `audio.mp3` and add this below the globe. The controls let people choose when to start and stop it.
 
 ```html
-<audio id="music">
-	<!-- replace the src and type with your respective file extentions -->
-	<source src="audio.ogg" type="audio/ogg"></source>
-</audio>
+<audio controls src="audio.mp3"></audio>
 ```
-
-Now, select the audio element. Then, add the line `music.play();` into the `shakeItUp()` function. 
-
-```js
-let music = document.getElementById('music')
-...
-function shakeItUp() {
-	...
-	music.play()
-}
-```
-
-Congratulations, now you have music!
 
 ## It's an App! (Making it a PWA)
 At this point, you have a cool snowglobe that's custom to you. Now, you can make it installable. Thankfully, you don't need to do much to create it as an installable app. You won't even need to have an App Store Developer account.
 
 In order to do this, we'll use a web technology called a Progressive Web App (Or, PWA for short.) PWA uses a combination of smaller web technologies, like web manifests that declare your site and its content and service workers that allow your site to cache content and run in the background. All in all, it creates a neat little package for a web app.
 
-To start, download [these assets](https://cdn.hackclub.com/019c5a6f-5f75-7b1c-bea4-c507e60f514d/pwa.zip) and unzip them into the root of your project. If you want, you can generate these assets with a custom icon and color scheme using a tool like [Real Favicon Generator](https://realfavicongenerator.net/), my personal favourite. Now, add the following HTML to the end of your head:
+To start, download [these assets](https://cdn.hackclub.com/019c5a6f-5f75-7b1c-bea4-c507e60f514d/pwa.zip) and copy the **contents** of the extracted `pwa` folder next to `index.html`. The paths below assume the site is at the root of your domain. If you want, you can generate these assets with a custom icon and color scheme using a tool like [Real Favicon Generator](https://realfavicongenerator.net/), my personal favourite. Now, add the following HTML to the end of your head:
 
 ```html
   <!-- PWA Stuff -->
@@ -379,6 +370,6 @@ To start, download [these assets](https://cdn.hackclub.com/019c5a6f-5f75-7b1c-be
 
 > Note: If you're using a custom pack, follow the instructions that they give instead.
 
-Now, if all has gone well, you should be able to install the website as a PWA! Congratulations! If you need help with this, [check out this article.](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Installing)
+Upload the new files and reopen the HTTPS site. In a supported browser, try **Install** or **Add to Home Screen**. This version still needs a network connection for the particle library. Congratulations! If you need help with this, [check out this article.](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Installing)
 
 That's all, folks!

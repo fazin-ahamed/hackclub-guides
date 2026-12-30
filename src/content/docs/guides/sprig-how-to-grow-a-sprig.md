@@ -11,10 +11,10 @@ topics: ["Hardware"]
 tags: ["raspberry pi pico", "rp2040"]
 category: "Projects"
 languages: [JavaScript]
-difficulty: advanced
-time: "4 hours"
+difficulty: intermediate
+time: "1.5 hours"
 finish: false
-imported: true
+changed: improved
 ---
 
 ## How to Grow a Sprig
@@ -92,7 +92,7 @@ After that you’ll see project files like those below:
 
 The "\_pcb" file is the layout and the "\_sch" is the schematic. 
 
-Let’s import some symbols and footprints we can use in our design. In our project folder we can add some components which we will then reference in our symbol and footprint libraries. I often use components from an inventory for a digital fabrication class called how to make (almost) anything.
+Let’s import some symbols and footprints we can use in our design. In our project folder we can add some components which we will then reference in our symbol and footprint libraries. I often use components from an inventory for a digital fabrication class called how to make (almost) anything. Download that [fab library for KiCad](https://gitlab.fabcloud.org/pub/libraries/electronics/kicad) and put it in your project folder. The files for the Sprig itself are in the [hardware folder of the Sprig repo](https://github.com/hackclub/sprig/tree/main/hardware).
 
 
 ![The project folder with the fab library next to the KiCad files](https://cdn.hackclub.com/01a2b495-c2ab-7be2-8aae-5bf7e8e39463/s_0511BA4B191598753ECBC49567C0623B4E6F1551BAE3832CD8B8B2EDAF26FAB6_1664549607489_Screen+Shot+2022-09-30+at+10.52.34+AM.png)

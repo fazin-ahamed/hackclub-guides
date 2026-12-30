@@ -7,40 +7,35 @@ authors:
 source: "https://github.com/hackclub/hackmas-day-8/blob/main/README.md"
 topics: [Bots, Tools]
 languages: ["Python"]
+ysws: hackmas
 difficulty: beginner
 time: "30-60 minutes"
 finish: false
 imported: true
+changed: rewritten
 ---
 
-Hello! I am Aditya, and i'll teach you how to use Python and [Selenium](https://www.selenium.dev/). Selenium is a browser automation tool used by engineers to test their applications, today we will be using it for a completely different purpose, automating cookie clicker.
-
-Perquisites:
-- An Editor(I recommend PyCharm for this)
-- Python(I recommend 3.13)
+Hello! I’m Aditya. We’ll use [Selenium](https://www.selenium.dev/) to open Chrome, click the big cookie, and spend those cookies on buildings. Watch for a little cursor that starts earning cookies on its own.
 
 ## Setup
-Make a new folder for the project and make a virtual environment using
-```
-python3 -m venv .venv
-```
 
-to activate the virtual environment on
-macOS/penguinOS(Linux) run:
-```
+Install Chrome and [Python 3](/docs/place-to-code/#python). Open a terminal in a new project folder and create a virtual environment so Selenium stays separate from your other projects.
+
+On macOS or Linux:
+
+```sh
+python3 -m venv .venv
 source .venv/bin/activate
 ```
-on windows run:
-```
+
+On Windows, in Command Prompt:
+
+```bat
+py -m venv .venv
 .venv\Scripts\activate.bat
 ```
 
-now you need to install the `selenium` package, which lets us use selenium with
-```
-pip install selenium
-```
-
-now make a `main.py` file, this file will contain the main code for the project
+Run `python -m pip install selenium`, then create `main.py` in the folder.
 
 ## Writing the Code
 
@@ -54,97 +49,71 @@ from selenium.webdriver.support import expected_conditions as EC
 import time
 ```
 
-Now, let's initialize the browser and open Cookie Clicker:
+Now let’s open the page. Pick a language in Chrome, then come back to the terminal and press Enter. Selenium [waits](https://www.selenium.dev/documentation/webdriver/waits/) up to 30 seconds for the element whose HTML ID is `bigCookie` to become visible and enabled. As soon as it’s ready, `until` gives us the element to click.
 
 ```python
-# Create a Chrome webdriver instance
 driver = webdriver.Chrome()
-
-# Open Cookie Clicker
 driver.get("https://ozh.github.io/cookieclicker/")
-
-# Wait for the page to load
-time.sleep(10) # This is also time so you can click your language and it doesn't crash
+input("Choose a language, close any pop-ups, then press Enter here. ")
+cookie = WebDriverWait(driver, 30).until(
+    EC.element_to_be_clickable((By.ID, "bigCookie"))
+)
 ```
 
-The fun part: actually clicking cookies. Here's how to find and click the big cookie:
+The fun part is actually clicking it:
 
 ```python
-# Find the big cookie element
-cookie = driver.find_element(By.ID, "bigCookie")
-
-# Click it a bunch of times (adjust the number based on your patience)
-for i in range(100):
+for _ in range(50):
     cookie.click()
-    time.sleep(0.1)  # Don't be TOO cruel to your CPU
+    time.sleep(0.05)
 ```
 
-Want to make it smarter? Let's add automatic building purchases:
+Each click earns cookies. The short pause lets you watch the counter go up. Now let’s spend them! Inspect a building in Chrome and you’ll see the game uses the class `product` for buildings and adds `enabled` to the ones we can afford.
 
 ```python
-def buy_buildings(driver, how_many_times=5):
-    """Automatically buy buildings because manual clicking buildings is for people
-    who haven't discovered loops yet."""
-    
-    for _ in range(how_many_times):
-        # Find all building purchase buttons
-        buildings = driver.find_elements(By.CLASS_NAME, "product")
-        
-        # Click each building we can afford (from bottom to top, because we're fancy)
-        for building in reversed(buildings):
-            try:
-                building.click()
-            except:
-                # If we can't afford it, just move on with our lives
-                pass
-        
-        time.sleep(1)
-
-# Call it
-buy_buildings(driver, how_many_times=10)
+def buy_building(driver):
+    buildings = driver.find_elements(By.CSS_SELECTOR, ".product.enabled")
+    if buildings:
+        buildings[-1].click()
 ```
 
-Here's a complete script that clicks cookies and buys buildings forever (or until you get tired and stop it):
+The CSS selector matches elements with both classes. If the list is empty, the function does nothing. Otherwise, `[-1]` picks the last affordable building in the store. We check again next time because buying it changes what we can afford.
+
+Replace the contents of `main.py` with the pieces put together below. The `while` loop repeats the 50 clicks and one shopping trip until you press Ctrl+C in the terminal. The `finally` block closes Chrome even if a step fails.
 
 ```python
 from selenium import webdriver
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 import time
 
+def buy_building(driver):
+    buildings = driver.find_elements(By.CSS_SELECTOR, ".product.enabled")
+    if buildings:
+        buildings[-1].click()
+
 driver = webdriver.Chrome()
-driver.get("https://ozh.github.io/cookieclicker/")
-time.sleep(10)
-
-cookie = driver.find_element(By.ID, "bigCookie")
-
 try:
-    cycle = 0
-    while True:  # Keep going forever
-        cycle += 1
-        
-        # Click the cookie 50 times per cycle
+    driver.get("https://ozh.github.io/cookieclicker/")
+    input("Choose a language, close any pop-ups, then press Enter here. ")
+    cookie = WebDriverWait(driver, 30).until(
+        EC.element_to_be_clickable((By.ID, "bigCookie"))
+    )
+    while True:
         for _ in range(50):
             cookie.click()
             time.sleep(0.05)
-        
-        # Try to buy buildings
-        buildings = driver.find_elements(By.CLASS_NAME, "product")
-        for building in reversed(buildings):
-            try:
-                building.click()
-            except:
-                pass
-        
-        print(f"Cycle {cycle} complete. Your cookies are accumulating rapidly.")
+        buy_building(driver)
         time.sleep(1)
-
 except KeyboardInterrupt:
-    print("\nBot stopped. Check your cookie count - it's probably ridiculous now.")
+    print("Bot stopped.")
 finally:
     driver.quit()
 ```
 
-The key change: we replaced `for cycle in range(50):` with `while True:` so the bot keeps clicking forever.
+Run `python main.py` from your project folder. Once you’ve bought a cursor, check that the cookie count changes even during the one-second pause.
+
 
 ## What You've Learned
 

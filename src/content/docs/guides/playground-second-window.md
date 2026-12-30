@@ -41,7 +41,7 @@ Right now a Window is drawn inside the window it’s in, so anything past your p
 
 Click Project > Project Settings…
 
-search for Embed Subwindows, it’s under Display > Window, and turn it off.
+search for Embed Subwindows, it’s under Display > Window, and turn it off. If the pet still runs inside the editor, turn off Embed Game on Next Play in the game view’s menu and restart the project.
 
 ![Project Settings searched for embed, with Display, Window selected and Embed Subwindows off.](https://cdn.hackclub.com/01a2b4a9-cc96-72b6-be05-0e4be57f2274/2-embed-subwindows.png)
 
@@ -51,7 +51,7 @@ select your Window, and set Size in the inspector on the right. Position is wher
 
 ![The Inspector for Window, with Position and Size highlighted.](https://cdn.hackclub.com/01a2b4a9-d2fb-79be-a2c8-6832fa554b73/3-size-and-position.png)
 
-you can set it from code too, run
+You can set it from code too. On Linux with the Wayland display driver, the desktop controls the position and this line has no effect.
 
 ```gdscript
 $Window.position = Vector2i(400, 300)
@@ -77,7 +77,7 @@ a Window starts out visible. If you don’t want it yet, turn off Visible, it’
 $Window.show()
 ```
 
-and `hide()` makes it go away again.
+and `$Window.hide()` makes it go away again.
 
 That’s it!
 

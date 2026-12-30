@@ -1,6 +1,6 @@
 ---
 title: "Discord Custom Message Bot"
-description: "Save your own own custom messages with a Discord Bot!"
+description: "Save your own custom messages with a Discord Bot!"
 type: workshop
 authors:
   - { name: "JakeGerber", github: "JakeGerber" }
@@ -12,6 +12,7 @@ difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fea-0d89-7663-89a5-d347202d31b4/examplebot.png"
 imported: true
+changed: improved
 ---
 
 In this workshop, we're going to create a Discord bot that allows users to save custom messages that they can have the bot send at any time. By the end you will have programmed a sweet bot to add to your Discord server!
@@ -20,35 +21,23 @@ In this workshop, we're going to create a Discord bot that allows users to save 
 
 ## Bot Setup
 
-Let's set up a bot through Discord before creating its features! Click [here](https://discord.com/developers/applications).
+Go to the [Discord Developer Portal](https://discord.com/developers/applications), click **New Application**, name your bot and create the app.
 
-Click the "New Application" button at the top right.
-<img src="https://cdn.hackclub.com/01a28fea-100f-748d-a688-07545adcbfa3/0screenshot__1379_.png" width="900" alt="New Application Button">
+In the **Bot** tab, click **Reset Token** and copy the new token. Treat it like a password. If you share it by mistake, reset it again and replace the old one in your project.
 
-This creates a new bot where you can customize the name, description, and profile picture!
-<img src="https://cdn.hackclub.com/01a28fea-1424-7657-a39d-4840aa3bea1e/0screenshot__1380_.png" width="900" alt="Bot Profile">
-
-Now click the "Bot" tab on the right side of your screen.
-<img src="https://cdn.hackclub.com/01a28fea-1723-7986-b5ad-b4853367ecaa/0screenshot__1381_.png" width="900" alt="Bot Side Bar">
-
-Click "Add Bot" to generate a bot token. This identifies the bot. Give it to nobody!
-<img src="https://cdn.hackclub.com/01a28fea-19bc-7566-b480-bceea5eafcde/0screenshot__1382_.png" width="900" alt="Bot Token">
-
-<img src="https://cdn.hackclub.com/01a2b487-ed23-78b3-ab2c-cd0a35ce9857/200.gif" width="380" alt="Zelda Gif">
-
-One switch to turn on before you leave the "Bot" tab: scroll down to "Privileged Gateway Intents" and turn on **Message Content Intent**. Without it, Discord won't let the bot read what people type.
+Under **Privileged Gateway Intents**, turn on **Message Content Intent** and save. That lets your bot read commands in regular server messages.
 
 ## Project Setup
 
-[Set up a Node.js project](/guides/place-to-code/#nodejs), in your browser or on your own computer. Then add `discord.js`, the package that talks to Discord, by running this in the terminal:
+[Set up a Node.js project on your computer](/docs/place-to-code/#nodejs) with the current LTS release. Then add `discord.js`, the package that talks to Discord, by running this in the terminal:
 
 ```sh
-npm install discord.js
+npm install discord.js@14
 ```
 
-The bot is online for as long as your program runs. To keep it online after you close your laptop, run it on a server that never sleeps, such as [Nest](/guides/nest/), Hack Club's free one.
+The bot is online for as long as your program runs. To keep it online after you close your laptop, run it on a server that never sleeps, using a [systemd service](/guides/nest-systemd/).
 
-Put the bot's token in a file called `.env`, so it's never part of your code:
+Add `.env` to `.gitignore` before your first commit. Put the token in a file named `.env` next to `index.js`:
 
 ```sh title=".env"
 DISCORD_TOKEN=paste-your-token-here
@@ -66,9 +55,7 @@ But first, create a file called `msgs.json` next to it. This file is where your 
 
 JSON is a file format that allows you to store data as a JavaScript object (key/value pair). If you want to learn more, [check here](https://www.json.org/json-en.html).
 
-Once you create the `msgs.json` file, add two curly braces, like so:
-
-<img src="https://cdn.hackclub.com/01a28fea-2171-77cd-9284-bff009ef085f/json_example.png" width="380" alt="Write Command Example">
+Type `{}` into `msgs.json` and save it. Those braces give the bot an empty object to fill with messages.
 
 ### Writing JavaScript!
 
@@ -77,6 +64,7 @@ In your `index.js` file, start off by adding the following code. It will be expl
 ```js
 const { Client, Events, GatewayIntentBits } = require('discord.js')
 const client = new Client({
+  allowedMentions: { parse: [] },
   intents: [
     GatewayIntentBits.Guilds,
     GatewayIntentBits.GuildMessages,
@@ -96,7 +84,7 @@ client.on(Events.MessageCreate, (message) => {})
 client.login(process.env.DISCORD_TOKEN) // the token from your .env file
 ```
 
-The first lines set up the bot and list what it's allowed to hear about: servers, messages, and what those messages say.
+`allowedMentions` prevents a saved message from pinging people. The intents list what it's allowed to hear about: servers, messages, and what those messages say.
 
 Next, the prefix. It allows you to use an exclamation mark to call the bot! Some people have other prefixes such as a dash or pound symbol. It is up to you!
 
@@ -115,7 +103,7 @@ client.msgs = require('./msgs.json')
 
 We then specify that our JSON file will have messages written to it.
 
-Right after the lines where you import everything you need, add:
+The last part of the setup listens for the bot logging in:
 
 ```js
 client.once(Events.ClientReady, () => {
@@ -137,40 +125,39 @@ Now let's start with a command that allows you to add your own custom messages. 
 
 We'll want the bot to respond to `!write {messageKey} {message}`.
 
-Within your `client.on` brackets add this if statement:
+Replace the empty `client.on(Events.MessageCreate, ...)` line in `index.js` with this listener. Keep it above `client.login(...)`. Each example below expands the same listener. Keep just one copy of it and replace the placeholder comments with your earlier code.
 
 ```js
 client.on(Events.MessageCreate, (message) => {
+  if (message.author.bot) return
   if (message.content.startsWith(`${prefix}write `)) {
   
   }
 })
 ```
 
-This makes sure your bot command starts with `!write`. The `message.content` part of this just looks at the message that the user typed.
+We ignore messages from bots so a saved command can’t trigger another command. Then we check that the message starts with `!write`. The `message.content` part of this just looks at the message that the user typed.
 
-Within the if statement, add:
+Here’s the same listener with three lines added inside the `if` statement:
 
 ```js
 client.on(Events.MessageCreate, (message) => {
+  if (message.author.bot) return
   if (message.content.startsWith(`${prefix}write `)) {
-    var tempSplits = message.content.split(' ', 2)
-    var keyVal = tempSplits[1]
-    var messageVal = message.content.slice(tempSplits[0].length + tempSplits[1].length + 2)
+    const tempSplits = message.content.split(' ', 2)
+    const keyVal = tempSplits[1]
+    const messageVal = message.content.slice(tempSplits[0].length + tempSplits[1].length + 2)
   }
 })
 ```
 
-These three lines of code seperate the key value and the message into two separate strings.
-
-- The first line splits into two strings into an array based on the spaces. The two represents how big the array will be. Documentation is [here](https://www.w3schools.com/jsref/jsref_split.asp). The key value will be the second of the two strings.
-- The second line assigns the second array value to the keyVal string.
-- The third line takes the original user message and cuts out everything but the message part of the command.
+For `!write greeting Hey there!`, `split(" ", 2)` gives us the first two words, `!write` and `greeting`. The second is our key. We skip both words and the two spaces with `slice` to save the rest, `Hey there!`, as the message.
 
 Now, let's add the user to the json file.
 
 ```js
 client.on(Events.MessageCreate, (message) => {
+  if (message.author.bot) return
   if (message.content.startsWith(`${prefix}write `)) {
   // Code we already wrote previously would be here
     if (client.msgs[message.author.id] == undefined) {
@@ -187,6 +174,7 @@ Then, we are adding the message under the user ID in the json.
 
 ```js
 client.on(Events.MessageCreate, (message) => {
+  if (message.author.bot) return
   if (message.content.startsWith(`${prefix}write `)) {
   //Code we already wrote previously would be here
     if (client.msgs[message.author.id] == undefined) {
@@ -208,10 +196,11 @@ Your entire command should look like this!
 
 ```js
 client.on(Events.MessageCreate, (message) => {
+  if (message.author.bot) return
   if (message.content.startsWith(`${prefix}write `)) {
-    var tempSplits = message.content.split(' ', 2)
-    var keyVal = tempSplits[1]
-    var messageVal = message.content.slice(tempSplits[0].length + tempSplits[1].length + 2)
+    const tempSplits = message.content.split(' ', 2)
+    const keyVal = tempSplits[1]
+    const messageVal = message.content.slice(tempSplits[0].length + tempSplits[1].length + 2)
 
     if (client.msgs[message.author.id] == undefined) {
       client.msgs[message.author.id] = {}
@@ -238,10 +227,12 @@ Now let's do the `!get` command. This allows you to get the message you saved!
 
 ```js
 client.on(Events.MessageCreate, (message) => {
+  if (message.author.bot) return
   // The !write command we previously wrote would be here
   if (message.content.startsWith(`${prefix}get `)) {
     let getMessage = message.content.slice(5)
-    let _msg = (client.msgs[message.author.id] || {})[getMessage]
+    const saved = client.msgs[message.author.id] || {}
+    const _msg = Object.hasOwn(saved, getMessage) && saved[getMessage]
     message.channel.send(_msg || 'No message saved under that name.')
   }
 })
@@ -262,6 +253,7 @@ Now, let's write a command to delete a message.
 
 ```js
 client.on(Events.MessageCreate, (message) => {
+  if (message.author.bot) return
   // The Write & Get Commands we wrote would be here
   if (message.content.startsWith(`${prefix}delete `)) {
     let getMessage = message.content.slice(8)
@@ -289,11 +281,12 @@ Now let's allow the user to get the list of all their saved messages.
 
 ```js
 client.on(Events.MessageCreate, (message) => {
+  if (message.author.bot) return
   // The other commands we wrote would be here!
   if (message.content == `${prefix}list`) {
-    var messageList = ''
+    let messageList = ''
 
-    for (var key in client.msgs[message.author.id]) {
+    for (const key in client.msgs[message.author.id]) {
       messageList += key + ', '
     }
 
@@ -318,6 +311,7 @@ Finally, let's create a help command that allows the user to see all the availab
 
 ```js
 client.on(Events.MessageCreate, (message) => {
+  if (message.author.bot) return
   // The other commands we wrote would be here
   if (message.content == `${prefix}help`) {
     message.channel.send("To send a message do: !write {messageKey} {message}\nTo get a message do: !get {messageKey}\nTo delete a message !delete {messageKey}\nTo view your messages !list");
@@ -332,6 +326,7 @@ This message just sends a message to Discord with all the available commands. Yo
 ```js
 const { Client, Events, GatewayIntentBits } = require('discord.js')
 const client = new Client({
+  allowedMentions: { parse: [] },
   intents: [
     GatewayIntentBits.Guilds,
     GatewayIntentBits.GuildMessages,
@@ -347,10 +342,11 @@ client.once(Events.ClientReady, () => {
 })
 
 client.on(Events.MessageCreate, (message) => {
+  if (message.author.bot) return
   if (message.content.startsWith(`${prefix}write `)) {
-    var tempSplits = message.content.split(' ', 2)
-    var keyVal = tempSplits[1]
-    var messageVal = message.content.slice(tempSplits[0].length + tempSplits[1].length + 2)
+    const tempSplits = message.content.split(' ', 2)
+    const keyVal = tempSplits[1]
+    const messageVal = message.content.slice(tempSplits[0].length + tempSplits[1].length + 2)
 
 
     if (client.msgs[message.author.id] == undefined) {
@@ -366,7 +362,8 @@ client.on(Events.MessageCreate, (message) => {
 
   if (message.content.startsWith(`${prefix}get `)) {
     let getMessage = message.content.slice(5)
-    let _msg = (client.msgs[message.author.id] || {})[getMessage]
+    const saved = client.msgs[message.author.id] || {}
+    const _msg = Object.hasOwn(saved, getMessage) && saved[getMessage]
     message.channel.send(_msg || 'No message saved under that name.')
   }
 
@@ -379,9 +376,9 @@ client.on(Events.MessageCreate, (message) => {
   }
 
   if (message.content == `${prefix}list`) {
-    var messageList = ''
+    let messageList = ''
 
-    for (var key in client.msgs[message.author.id]) {
+    for (const key in client.msgs[message.author.id]) {
       messageList += key + ', '
     }
 
@@ -402,11 +399,11 @@ Now that we've written all of the code, it's time to add this bot to your Discor
 
 First start it, with `node --env-file=.env index.js`. You should see `Ready!` in the terminal.
 
-Then go [here](https://discordapi.com/permissions.html#).
+Open **Installation** in the [Discord Developer Portal](https://discord.com/developers/applications) for your app. Enable **Guild Install** and choose **Discord Provided Link** under **Install Link**. Under **Default Install Settings → Guild Install**, select the `bot` scope and give it **View Channels** and **Send Messages**. Save your changes.
 
-<img src="https://cdn.hackclub.com/01a28fea-3336-7174-9edc-52352ab75161/0screenshot__1384_.png" width="450" alt="Adding Bot to Your Server">
+Copy the install link and open it in a new tab. Discord has already filled in your app's client ID. Choose **Add to server**, select a test server you manage, and authorize the bot. You should see it in the member list.
 
-Add your permissions, click the link at the bottom, and choose what server you want to add it to!
+Try `!write greeting Hey there!` and then `!get greeting` in a text channel. You should see `Hey there!`. Stop the bot with Ctrl+C, start it again and try `!get greeting` once more. Your message should still be there in `msgs.json`.
 
 ## More that you can make
 

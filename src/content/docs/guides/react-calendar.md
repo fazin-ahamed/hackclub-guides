@@ -12,6 +12,7 @@ difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fef-f4f5-7eac-9e4f-87fa4387cbc8/0image.png"
 imported: true
+changed: improved
 ---
 
 You probably must have heard about [React](https://react.dev/) more often these days. React is the most popular JavaScript Framework through which you can build  powerful websites easily. Today, we'll be looking at some basics of React and we'll also build a simple mini calendar as we go!
@@ -20,7 +21,7 @@ Here's what it will look like:
 
 [![Final Output](https://cdn.hackclub.com/01a28fef-d355-746f-b108-19113deb52c4/0image.png)](https://vjm3f.csb.app/)
 
-Here's the [source code](https://codesandbox.io/s/mini-calendar-vjm3f).
+The complete components are at the end of the workshop.
 
 ## Part 1: Prerequisites
 
@@ -30,41 +31,38 @@ You should have some familiarity with HTML and JavaScript as well as programming
 
 ## Part 2: Setup
 
-We'll write this one in [CodeSandbox](https://codesandbox.io), an online code editor that already has React set up.
+Install [Node.js](/docs/place-to-code/#nodejs) and open a terminal. Run these lines in order. If Vite asks to install and start automatically, choose no.
 
-To get started, go to this [starter code](https://codesandbox.io/s/calendarstartercode-thk00). Press **`ctrl+s`** / **`cmd+s`** and it will automatically fork it for you. Now, we have everything set up so let's get started!
+```sh
+npm create vite@latest mini-calendar -- --template react
+cd mini-calendar
+npm install
+npm run dev
+```
+
+Open the URL printed in the terminal. Keep the server running while you edit. Some screenshots show the original online editor, so follow the filenames here.
 
 ## Part 3: Building the project
 
 ### 1) File Structure and Basics
 
-Let's first have a look at our project's file structure.
-
-First, there are 2 main directories and a package.json file. We'll ignore the package.json file for now and let's have a look at the 2 directories, namely, `public/` and `src/`.
-
-![The image of file structure](https://cdn.hackclub.com/01a28fef-d857-7ff4-8d18-0ba6128f230e/0image.png)
-
-Usually, the `public/` directory contains an HTML file and all your assets. We won't be touching the `public/` directory during the whole workshop, not even the HTML file!
-
-Next is the `src/` directory which contains all your JavaScript files and your CSS files. We have an `index.js` file, which basically renders our React code. Next is the `App.js` file. We can start writing our React code from here itself, but it is a convention to split our code into small components and render them together in our `App.js` file.
-
-This is what our `App.js` file look right now. Let's understand it line by line.
+Open `src`. The `main.jsx` file renders our React code. Clear the starter styles from `index.css` and `App.css` so we can use our own. Replace `App.jsx` with this little test component.
 
 ```jsx
 import React from "react";
-import "./styles.css";
+import "./App.css";
 
 export default function App() {
   return (
     <div className="App">
-      <h1>Hello CodeSandbox</h1>
+      <h1>Hello Calendar</h1>
       <h2>Start editing to see some magic happen!</h2>
     </div>
   );
 }
 ```
 
-At line 1, we import React into our file. Similarly, at line 2, we import the CSS file. We also need to export our `App` component so that the `index.js` file can have an access to it and render it. Therefore, we write our function beginning with `export default`.
+At line 1, we import React into our file. Similarly, at line 2, we import the CSS file. We also need to export our `App` component so that the `main.jsx` file can have an access to it and render it. Therefore, we write our function beginning with `export default`.
 
 Also, this is a React component, so the function will always return jsx code.
 
@@ -76,22 +74,29 @@ Also, this is a React component, so the function will always return jsx code.
 
 You'll see that instead of using `class` in our `<div>` tag, we are using `className`, this is one of the difference between jsx and HTML. Whenever we add class to our element in React, we'll use `className` instead of `class`.
 
-This is pretty much about the `App.js` file as well as some React.
+This is pretty much about the `App.jsx` file as well as some React.
 
-Now, have a look at the `components/` directory, it contains a `components.css` file which is prewritten for you, as our main focus today will be on React. In this directory, we'll write and store all our children components. Then we'll export them using `export default` and import them in our `App.js` file and therefore it will be rendered.
+Make a folder called `components` inside `src`. Create `components.css` there and give the calendar a little styling so you can focus on React. Change these colors to your own favorites!
 
-Navigate, to `App.js` file and remove the heading tags from the code.
-Let's now start writing some code!
+```css
+body { margin: 0; background: #f1f5f9; font: 1.25rem system-ui; }
+.container, .buttons { display: flex; justify-content: center; }
+.main { margin-top: 10vh; width: 16rem; background: white; text-align: center; }
+.month { background: tomato; color: white; margin: 0; padding: 1rem; }
+.date { font-size: 4rem; font-weight: bold; margin: 0; }
+.buttons { gap: 1rem; margin-top: 1rem; }
+button { cursor: pointer; display: flex; align-items: center; padding: 0.5rem; }
+```
 
 ![React Components Visual](https://cdn.hackclub.com/01a28fef-df5f-7b44-bf61-2408ef574c1e/0image.png)
 
-[**What are Components?**](https://www.w3schools.com/react/react_components.asp)
+[**What are Components?**](https://react.dev/learn/your-first-component)
 
 ### 2) Writing The Components
 
 #### 1) CalendarUI Component
 
-Let's start writing our very first component! Navigate to the `components/` directory, hover over the directory name, and you'll see few options. If you click on the 3rd option which says 'New File', it will create a new file inside the `components/` directory. It will ask you the filename. Let's name the file as `CalendarUI.js`.
+Create `src/components/CalendarUI.jsx` in your editor.
 
 **Note:** For naming filenames in React, we use the `TitleCase` convention.
 
@@ -111,7 +116,7 @@ Next, we'll create a functional component. You can create it the normal way or b
 
 ```jsx
 function CalendarUI() {
-  return()
+  return null
 }
 ```
 
@@ -119,13 +124,13 @@ OR
 
 ```jsx
 const CalendarUI = () => {
-  return()
+  return null
 }
 ```
 
 Use any syntax you like or feel that it is suitable/easier for you to understand.
 
-Now we will return jsx code in our functional component. One remarkable thing to keep in mind is that we can't return more than 1 parent elements in our code. So, we'll always need to create a main parent `<div>` tag and then write all the code inside of that.
+Now we will return JSX from our component. React expects one expression after `return`, so put neighboring elements inside a single parent. We’ll use a `div` here and try a fragment later.
 
 **This is wrong:**
 ```jsx
@@ -148,7 +153,7 @@ return(
 )
 ```
 
-Now let's write the following jsx code (inside the `return` parenthesis).
+Replace `return null` with `return (...)` and put the following JSX inside the parentheses.
 
 ```jsx
 <div className="container">
@@ -193,20 +198,20 @@ const CalendarUI = () => {
 export default CalendarUI;
 ```
 
-We can also export it without the `default` keyword but for the scope of this workshop, we'll use the `default` keyword. Now we also need to import it somewhere so that it is rendered. Can you guess where will we import it? Yes! It's the `App.js` file.
+We can also export it without the `default` keyword but for the scope of this workshop, we'll use the `default` keyword. Now we also need to import it somewhere so that it is rendered. Can you guess where will we import it? Yes! It's the `App.jsx` file.
 
-[Difference between `export` and `export default`](https://medium.com/@etherealm/named-export-vs-default-export-in-es6-affb483a0910).
+[Difference between `export` and `export default`](https://react.dev/learn/importing-and-exporting-components).
 
-Navigate to your `App.js` file and let's import it.
+Navigate to your `App.jsx` file and let's import it.
 ```jsx
 import React from "react";
-import "./styles.css";
+import "./App.css";
 // Below all your imports add a new line to import our new component.
 import CalendarUI from "./components/CalendarUI";
 ```
 We'll first write the name of the component we want to import and then we specify its filepath which is, in our case, `./components/CalendarUI`.
 
-Then, we treat our component just as an HTML tag and we'll write it in the `return()` of our `App` component.
+Then, we treat our component just as an HTML tag and we'll write it in the `return null` of our `App` component.
 
 ```jsx
 return (
@@ -250,18 +255,18 @@ Next, we call the `useState()` and it takes in a value which will be the default
 
 Learn more about [React `useState`](https://react.dev/reference/react/useState).
 
-Now, we can extract the year, month etc from our state and store them in other variables. We'll write these variable below the `useState()` and above the `return()`.
+Now, we can extract the year, month etc from our state and store them in other variables. We'll write these variable below the `useState()` and above the `return null`.
 
 ```js
 const year = today.getFullYear();
-const month = today.toLocaleString("default", { month: "long" });
-const day = today.toLocaleString("default", { weekday: "long" });
+const month = today.toLocaleString(undefined, { month: "long" });
+const day = today.toLocaleString(undefined, { weekday: "long" });
 const date = today.getDate();
 ```
 
 Explanation: the `getFullYear()` method will give us the current year and the `getDate()` will also give us the current date.
 
-But for month and day, if we use `getMonth()` and `getDay()` it returns the value in numbers. So if we want to get them in words, we need to use something called `toLocaleString()` which takes in our locale as the first parameter and an object with the value we want to return with its type. So, we put in the `default` locale and then we return the `month` and the `weekday` as `long`.
+But for month and day, if we use `getMonth()` and `getDay()` it returns the value in numbers. So if we want to get them in words, we need to use something called `toLocaleString()` which takes in our locale as the first parameter and an object with the value we want to return with its type. So, we pass `undefined` to use the browser’s locale and then we return the `month` and the `weekday` as `long`.
 
 ![toLocaleString's better and visual example](https://cdn.hackclub.com/01a28fef-e747-7a1e-8df1-364bb78ae2fd/0image.png)
 
@@ -302,8 +307,8 @@ const CalendarUI = () => {
   const [today, setToday] = useState(new Date());
 
   const year = today.getFullYear();
-  const month = today.toLocaleString("default", { month: "long" });
-  const day = today.toLocaleString("default", { weekday: "long" });
+  const month = today.toLocaleString(undefined, { month: "long" });
+  const day = today.toLocaleString(undefined, { weekday: "long" });
   const date = today.getDate();
 
   return (
@@ -328,9 +333,9 @@ We have successfully built a basic UI using React. Now let's learn how to manipu
 
 #### 3) ChangeDate Component
 
-In our components file, let's create another component named `ChangeDate.js`. Try to fill out that file with the basic boilerplate code by referring the 5 steps of writing React.
+In our components file, let's create another component named `ChangeDate.jsx`. Try to fill out that file with the basic boilerplate code by referring the 5 steps of writing React.
 
-You should have something like this in your `ChangeDate.js` file.
+You should have something like this in your `ChangeDate.jsx` file.
 
 ```jsx
 import React from "react";
@@ -354,19 +359,19 @@ So we'll need to pass that state in the form of `props` to our `ChangeDate` comp
 
 ![Helpful image of props](https://cdn.hackclub.com/01a28fef-ebdf-7684-aa01-f048afd232ae/0image.png)
 
-So we will import our `ChangeDate` component inside our `CalendarUI` component and then we'll render it there.
+Import `ChangeDate` inside `CalendarUI.jsx`. Here’s an example of a mistake to watch for. Can you spot the two sibling elements in the return statement?
 
 ```jsx
 import React, { useState } from "react";
 import "./components.css";
-import ChangeDate from "./ChangeDate.js"; // IMPORT THE COMPONENT
+import ChangeDate from "./ChangeDate.jsx"; // IMPORT THE COMPONENT
 
 const CalendarUI = () => {
   const [today, setToday] = useState(new Date());
 
   const year = today.getFullYear();
-  const month = today.toLocaleString("default", { month: "long" });
-  const day = today.toLocaleString("default", { weekday: "long" });
+  const month = today.toLocaleString(undefined, { month: "long" });
+  const day = today.toLocaleString(undefined, { weekday: "long" });
   const date = today.getDate();
 
   return (
@@ -404,13 +409,13 @@ return (
       </div>
     </div>
     <ChangeDate />
-  </> {/* Fragments closing tag */}
+  </>
 );
 ```
 
 Now, as the component has a parent element, we won't get the errors anymore!
 
-Learn more about [React fragments](https://dev.to/tumee/react-fragments-what-why-how-2kh1).
+Learn more about [React fragments](https://react.dev/reference/react/Fragment).
 
 Let's see how to pass our state as `props` to `<ChangeDate />`.
 
@@ -424,7 +429,7 @@ Here, we name our first prop as `state` and then pass the value as `today`. Simi
 
 Learn more about [passing states as props to children](https://www.youtube.com/watch?v=5Xew--ycx0o).
 
-And now it is possible to manipulate the state from the `ChangeDate` component as it has access to those values. Let's move back to `ChangeDate.js` as we will also need to receive those props. This is done by adding their names as parameters in curly braces to our functional component.
+And now it is possible to manipulate the state from the `ChangeDate` component as it has access to those values. Let's move back to `ChangeDate.jsx` as we will also need to receive those props. This is done by adding their names as parameters in curly braces to our functional component.
 
 ```jsx
 const ChangeDate = ({state, setter}) => {
@@ -436,7 +441,7 @@ const ChangeDate = ({state, setter}) => {
 
 In this way, we have received our props from the parent component and now we can use it in our component. Now we'll add 3 buttons to navigate back and forth as well as reset back to today.
 
-We are going to use some SVGs taken from [Heroicons](https://heroicons.com). So I recommend you to copy the below code inside the `buttons` div to save some time.
+We are going to use some SVGs taken from [Heroicons](https://heroicons.com). Replace `ChangeDate.jsx` with this version to add the icons.
 
 ```jsx
 import React from "react";
@@ -445,7 +450,7 @@ const ChangeDate = ({state, setter}) => {
 
   return (
     <div className="buttons">
-      <button className="prev">
+      <button aria-label="Previous day" className="prev">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="32px"
@@ -462,7 +467,7 @@ const ChangeDate = ({state, setter}) => {
       <button className="reset">
         TODAY
       </button>
-      <button className="next">
+      <button aria-label="Next day" className="next">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           fill="none"
@@ -498,14 +503,13 @@ Inside the `ChangeDate` component and just above the return statement, let's cre
 
 ```jsx
 function previousDate() {
-  state.setDate(state.getDate() - 1);
-  setter(new Date(state));
+  const copy = new Date(state);
+  copy.setDate(copy.getDate() - 1);
+  setter(copy);
 }
 ```
 
-Explanation: We subtract the `today` state's date by 1, by using the `setter` function (which is `setToday()` in diguise), we pass a `new Date` with a value of `state` (which is -1 at that moment). Our date will change to the `current date stored in today - 1`.
-
-Learn more about [adding dates in JavaScript](https://stackoverflow.com/questions/24312296/add-one-day-to-date-in-javascript/24312386).
+`setDate` changes the object it runs on. [React treats state as a snapshot](https://react.dev/learn/updating-objects-in-state), so first make a copy, move that copy back one day and pass it to `setter`. JavaScript handles month boundaries. Moving back one day from March 1 gives you the last day of February.
 
 **Challenge:** Create a similar function `nextDate` which will set the date to `today + 1`.
 
@@ -521,13 +525,15 @@ Here's the code for all our 3 functions:
 
 ```jsx
 function previousDate() {
-  state.setDate(state.getDate() - 1);
-  setter(new Date(state));
+  const copy = new Date(state);
+  copy.setDate(copy.getDate() - 1);
+  setter(copy);
 }
 
 function nextDate() {
-  state.setDate(state.getDate() + 1);
-  setter(new Date(state));
+  const copy = new Date(state);
+  copy.setDate(copy.getDate() + 1);
+  setter(copy);
 }
 
 function resetDate() {
@@ -562,18 +568,56 @@ Now that you know how to implement `onClick` in React, try to do this on your ow
 <details>
 <summary>Here's the full final code.</summary>
 
-```jsx
+```jsx title="src/App.jsx"
+import CalendarUI from "./components/CalendarUI";
+
+export default function App() {
+  return <CalendarUI />;
+}
+```
+
+```jsx title="src/components/CalendarUI.jsx"
+import { useState } from "react";
+import "./components.css";
+import ChangeDate from "./ChangeDate";
+
+export default function CalendarUI() {
+  const [today, setToday] = useState(new Date());
+  const year = today.getFullYear();
+  const month = today.toLocaleString(undefined, { month: "long" });
+  const day = today.toLocaleString(undefined, { weekday: "long" });
+  const date = today.getDate();
+
+  return (
+    <>
+      <div className="container">
+        <div className="main">
+          <p className="month">{month}</p>
+          <p className="day">{day}</p>
+          <p className="date">{date}</p>
+          <p className="year">{year}</p>
+        </div>
+      </div>
+      <ChangeDate state={today} setter={setToday} />
+    </>
+  );
+}
+```
+
+```jsx title="src/components/ChangeDate.jsx"
 import React from "react";
 
 const ChangeDate = ({ state, setter }) => {
   function previousDate() {
-    state.setDate(state.getDate() - 1);
-    setter(new Date(state));
+    const copy = new Date(state);
+    copy.setDate(copy.getDate() - 1);
+    setter(copy);
   }
 
   function nextDate() {
-    state.setDate(state.getDate() + 1);
-    setter(new Date(state));
+    const copy = new Date(state);
+    copy.setDate(copy.getDate() + 1);
+    setter(copy);
   }
 
   function resetDate() {
@@ -582,7 +626,7 @@ const ChangeDate = ({ state, setter }) => {
 
   return (
     <div className="buttons">
-      <button onClick={previousDate} className="prev">
+      <button onClick={previousDate} aria-label="Previous day" className="prev">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="32px"
@@ -601,7 +645,7 @@ const ChangeDate = ({ state, setter }) => {
       <button onClick={resetDate} className="reset">
         TODAY
       </button>
-      <button onClick={nextDate} className="next">
+      <button onClick={nextDate} aria-label="Next day" className="next">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           fill="none"
@@ -633,7 +677,7 @@ Yay! I'm happy to say that this is the end of our workshop! Yes, we have complet
 
 ## Part 4: The End
 
-Make sure you create an account on CodeSandbox to save this wonderful piece of creation or you'll loose it 😧.
+Try going past the end of a month and back again. The month and weekday should update along with the number. Click **TODAY** to jump back.
 
 Now it is up to you! Do crazy things with this project!
 
@@ -641,11 +685,9 @@ Here are some useful resources for you!
 
 1. [ReactJS Documentation](https://react.dev/)
 
-2. [React Hooks](https://www.valentinog.com/blog/hooks/)
+2. [React Hooks](https://react.dev/reference/react/hooks)
 
-3. [JavaScript Date Method](https://www.w3schools.com/js/js_date_methods.asp)
-
-4. [Components in React](https://medium.com/@Zwenza/functional-vs-class-components-in-react-231e3fbd7108)
+3. [JavaScript Date Method](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date)
 
 Here are some tasks for you!
 
@@ -654,7 +696,7 @@ Here are some tasks for you!
 2. Make the calendar look like a stack of cards.  
 Check this [Example](https://codepen.io/jpod/pen/KJaFc) to get an idea.
 
-3. Play around with the CSS! (changing the display, fonts, animations etc) If you want help in doing it, check [this workshop](https://workshops.hackclub.com/scrapbook_css/)!
+3. Play around with the CSS! (changing the display, fonts, animations etc)
 
 4. Try to make it isometric using CSS 3d Transforms.  
 Check this [Example](https://codepen.io/daniel-snows/pen/awvVoM) to get an idea.
@@ -664,23 +706,3 @@ Check this [Example](https://codepen.io/daniel-snows/pen/awvVoM) to get an idea.
 6. Even the [`Date`](https://www.tutorialspoint.com/javascript/javascript_date_object.htm) object has so many features that you can play around with!
 
 7. Finally, React is a whole different universe, play around with your newly learnt skills!
-
-
-Check out what other Hack Clubbers built!
-
-1. [Tanishq](https://codesandbox.io/s/react-js-calendar-luzrj)
-
-2. [Khushraj](https://codesandbox.io/s/calendarstartercode-forked-qz8kl)
-
-3. [Jack](https://codesandbox.io/s/calandooooor-8cisd)
-
-Now that you have finished building it, you should share your beautiful creation with other people! (I can't wait to see you ship this!)
-
-You probably know the best ways to get in touch with your friends and family, but if you want to share your project with the worldwide Hack Club community there is no better place to do that than on Slack.
-1. In a new tab, open and follow [these directions][slack] to signup for our Slack.
-2. Then, post the link to the [`#ship`](https://hackclub.slack.com/messages/ship) channel to share it with everyone and also ping me!
-
-[slack]: https://slack.hackclub.com/
-
-
-PS. I'm `@fayd` on slack!

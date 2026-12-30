@@ -8,129 +8,117 @@ authors:
 source: "https://github.com/hackclub/ship/blob/main/content/docs/browser-extensions/firefox.mdx"
 topics: [Web, Software]
 languages: ["JavaScript"]
-difficulty: beginner
+difficulty: intermediate
 time: "1 hour"
 finish: false
-imported: true
+changed: improved
 ---
 
-Firefox extensions are distributed through Firefox Add-ons (AMO - addons.mozilla.org).
-Unlike Chrome, Firefox uses `.xpi` files (which are essentially signed ZIP archives). 
-Your extension must be properly packaged, uploaded, and **signed by Mozilla** before it can be installed normally.
+Your extension works on your own computer, and now you want others to use it. Firefox add-ons live on [Firefox Add-ons](https://addons.mozilla.org), called AMO for short. Publishing there is free.
 
-:::note[Building for Chrome instead publishing via Github Releases instead?]
-If your extension is meant for Chrome, please use the [Chrome guide](/guides/ship-docs-browser-extensions-chrome/). 
-If you're publishing your extension through a Github Release, please use the [Other extensions guide](https://github.com/hackclub/ship/blob/main/content/docs/browser-extensions/other.mdx) instead.
+One thing is different from Chrome: normal Firefox only installs add-ons that Mozilla has **signed**. So even if you share the file yourself, it has to go through Mozilla once.
+
+:::note[Is your extension for Chrome?]
+Use the [Chrome guide](/guides/ship-docs-browser-extensions-chrome/) instead. Most extensions can go in both stores.
 :::
 
-## Before you publish
-Before uploading, double-check to ensure every part of your extension works as intended.
+## What you need
 
-**Check that the extension runs locally**
+- [ ] A finished browser extension with a `manifest.json`. Don't have one? [Build a small browser extension](/guides/braize-browser-extension/) first.
+- [ ] Firefox
+- [ ] An email address for a Mozilla account
 
-Go to: **"about:debugging#/runtime/this-firefox"**
+## Steps
 
-Click "Load Temporary Add-on" and select your manifest.json.
+### 1. Check that it works in Firefox
 
-**Verify your manifest**
+1. Open `about:debugging#/runtime/this-firefox` in Firefox.
+2. Click **Load Temporary Add-on** and select your `manifest.json`.
+3. Try every part of your extension.
 
-Make sure manifest.json is valid JSON and contains the required fields for your extension.
-A few important things to check:
-- manifest.json is in the root folder
-- there are no JSON comments
-- the version number is correct
-- icons, permissions, and background/content scripts are declared properly
+It's called temporary because it's gone when you close Firefox. Did something break that works in Chrome? MDN has a list of [what each browser supports](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Browser_support_for_JavaScript_APIs).
 
-## Creating an AMO account
+### 2. Add the Firefox lines to your manifest
 
-**Create a Firefox account**
+Firefox needs two things that Chrome doesn't: a name for your add-on that nobody else has, and a line that says which data it collects. Every new add-on needs that second line since November 2025.
 
-Go to Firefox Add-ons (AMO) and sign in or create an account.
+Add this to `manifest.json`:
 
-**Open the Developer Hub**
+```json title="manifest.json"
+"browser_specific_settings": {
+  "gecko": {
+    "id": "my-addon@example.com",
+    "data_collection_permissions": {
+      "required": ["none"]
+    }
+  }
+}
+```
 
-Navigate to the Developer Hub (usually “Submit a New Add-on”).
+- **`id`** looks like an email address, but it doesn't have to be one. Pick something of your own and never change it later.
+- **`none`** means your add-on collects no data and sends none away. Does it send something, like the address of the page someone is on? Then write that kind of data instead. [Mozilla's page on data consent](https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/) lists the words to use.
 
-**Agree to policies**
+Check these too:
 
-Accept Mozilla’s Add-on policies and guidelines before continuing.
+- `manifest.json` has no comments in it, and every bracket is closed.
+- The version is right, like `1.0.0`.
+- You only ask for permissions that your add-on uses.
 
-:::note[Free publishing]
-Unlike Chrome, Firefox extension publishing is completely free. 
-:::
+Load it in Firefox once more to see that it still works.
 
-## Uploading your extension
+### 3. Make the ZIP
 
-**Click “Submit a New Add-on”**
+Mozilla wants one ZIP file. `manifest.json` has to be at the top of it, and not inside a folder.
 
-**Upload your ZIP file**
+1. Open your extension's folder.
+2. Select everything **inside** it, not the folder itself.
+3. Right-click and choose **Compress** on a Mac, or **Send to** and **Compressed (zipped) folder** on Windows.
 
-Mozilla will process and validate it.
+On macOS or Linux you can also run this in the folder:
 
-**Choose distribution type**
+```sh
+zip -r ../extension.zip . -x ".*"
+```
 
-Choose:
-- **Listed** (public store)
-- **Unlisted** (private `.xpi` download)
+Open the ZIP to check. You should see `manifest.json` right away.
 
-## Signing and .xpi Files
+### 4. Make an account and upload
 
-Once uploaded, Mozilla signs your extension.
+1. Go to the [Developer Hub](https://addons.mozilla.org/developers/) and sign in, or create a Mozilla account.
+2. Choose **Submit a New Add-on**. Read the agreement and [Mozilla's rules for add-ons](https://extensionworkshop.com/documentation/publish/add-on-policies/) before you accept them.
+3. Choose how people will get it:
+   - **On this site** puts it in the public store.
+   - **On your own** gives you a signed file that you share yourself, on your website or on GitHub.
+4. Upload your ZIP. Mozilla checks it and shows errors and warnings. You have to fix the errors. Warnings are worth a look, but they don't stop you.
 
-Your uploaded .zip becomes a signed .xpi
-The .xpi is what users actually install
-You can download the signed file from the dashboard
-:::note[What is an .xpi?]
-A `.xpi` file is just a signed version of your extension package. You do NOT manually create it — Mozilla generates it after upload. 
-:::
+It also asks if you used tools that change your code, like a bundler or a minifier. If you did, upload your own source code too, so a person can read it.
 
-## Filling out store listing
+### 5. Fill in the page
 
-**Add basic details**
+For the public store, you write what people see:
 
-Provide extension name, summary, and description.
+- a name and a short summary that says what it does
+- a longer description with how to use it
+- an icon and a few screenshots
+- a privacy policy, if your add-on sends data anywhere
 
-**Upload screenshots and icons**
+### 6. Send it in
 
-Show what your extension does.
+Press the button to submit the version. Mozilla signs it, and your ZIP turns into an `.xpi` file. That's the file Firefox installs.
 
-**Fill privacy information**
+- **Public store:** your add-on gets its own page. A person may still look at it later.
+- **On your own:** download the signed `.xpi` from the Developer Hub and share that file.
 
-Explain permissions and data usage clearly.
+## Update it later
 
-**Mention instructions and usage**
+1. Change your code and test it.
+2. Raise the version number in `manifest.json`, like from `1.0.0` to `1.0.1`. Mozilla doesn't accept the same number twice.
+3. Make a new ZIP and upload it as a new version in the Developer Hub.
 
-## Submitting for review:
+Everyone who has it gets the update by itself.
 
-**Double-check everything**
+## If Mozilla rejects it
 
-Ensure:
-- extension works
-- ZIP is correct
-- listing is complete
+The email says which rule it broke. Often it's a permission you don't need, missing source code or data that you didn't declare. Fix that, raise the version number and send it in again. If you don't understand the reason, you can answer the reviewer.
 
-**Submit for review**
-
-**Wait for approval**
-
-**Publish!!**
-
-- Listed → goes live.
-- Unlisted → downloadable `.xpi` is provided.
-
-## Updating an extension on firefox
-
-**Modify your extension**
-
-**Increase version number**
-
-Update `version` in `manifest.json`.
-
-**Re-upload ZIP**
-
-**Wait for re-signing**
-
-## If your add-on is rejected
-
-If for some reason your addon was rejected by firefox and don't accept to add your extension,
-Publish your .xpi file as a github release instead.
+An unsigned file on GitHub isn't a way around it, because normal Firefox won't install it.

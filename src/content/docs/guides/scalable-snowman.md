@@ -8,12 +8,13 @@ source: "https://workshops.hackclub.com/scalable_snowman/"
 license: "CC BY-SA 4.0"
 topics: ["Software"]
 category: "Graphics and art"
-languages: ["Python", "Go"]
+languages: ["Python"]
 difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28ff0-8f2f-7af2-8785-f6aa9d9d64f2/0image.png"
 imported: true
 last_checked: 2026-12-19
+changed: rewritten
 ---
 
 <img src="https://cdn.hackclub.com/01a28ff0-836b-7f48-8577-55f3c47341aa/0screenshot__1406_.png" width="900" alt="Snowman Example">
@@ -24,7 +25,7 @@ Have you ever had a dream where you used Python's turtle library to draw snowmen
 
 ## Setting up
 
-[Set up Python](/guides/place-to-code/#python) on your own computer and make a file called `main.py`. The drawing opens in its own window, so an online editor won't do.
+[Set up Python](/docs/place-to-code/#python) on your own computer and make a file called `main.py`. The drawing opens in its own window, so an online editor won't do.
 
 ## Initial Statements
 
@@ -38,7 +39,7 @@ Let's Begin! Here are some initial statements that we want to add for our progra
 import turtle
 ```
 
-Import the [turtle library](https://www.geeksforgeeks.org/turtle-programming-python/). We will be using this to draw to the screen.
+Import the [turtle library](https://docs.python.org/3/library/turtle.html). We will be using this to draw to the screen.
 
 ```py
 radius1 = float(input("What radius for the first circle?: "))
@@ -46,7 +47,7 @@ radius2 = float(input("What radius for the second circle?: "))
 radius3 = float(input("What radius for the third circle?: "))
 ```
 
-Ask the user for three radii for each part of the snowman using [`input()`](https://www.w3schools.com/python/ref_func_input.asp). Take their response, convert the string to a [float](https://www.programiz.com/python-programming/methods/built-in/float) (AKA a number), and set them to radius variables.
+Each `input()` gives us text, so `float()` turns it into a number. Give the head, middle and bottom one positive radius each. Try `25`, `35` and `45` to start.
 
 ```py
 turtle.speed(0)
@@ -55,524 +56,188 @@ turtle.bgcolor("black")
 ```
 
 - Set the turtle speed to zero (so it draws instantly), hide the cursor, and make the background black (or any color you want).
-- [Here are the turtle colors to choose from.](https://trinket.io/docs/colors) 
 
 ## Snowman Function
 
-<img src="https://cdn.hackclub.com/01a2b495-22e2-7b78-98e8-73cf002d6806/giphy.gif" width="380" alt="Snowman Gif">
-
-### Initial Statements
-We will be writing the initial statements for our snowman drawing function.
-
-```py
-def Snowman(x, y, radius1, radius2, radius3):
-```
-
-Create a function called `Snowman` that takes in x and y coordinates, and the three radii. This will be where everything is drawn.
-
-```py
-def Snowman(x, y, radius1, radius2, radius3):
-  turtle.up()
-  turtle.goto(x, y)
-  turtle.color("lightblue")
-```
-
-Inside the function, use [`turtle.goto()`](https://docs.python.org/3/library/turtle.html#turtle.goto) to go to the x and y coordinates that will be inputted into the function. Then, set the color to light blue.
+Okay! Now we're ready to start drawing. Add the next four blocks in order. They make up **one** function.
 
 ### Head and Body Pieces
 
-Okay! Now we're ready to start drawing the parts of the snowman.
+<img src="https://cdn.hackclub.com/01a2b495-22e2-7b78-98e8-73cf002d6806/giphy.gif" width="380" alt="Snowman Gif">
+
+```py
+def Snowman(x, y, radius1, radius2, radius3):
+    turtle.up()
+    turtle.color("lightblue")
+    top = y + 2 * radius1
+    for radius in (radius1, radius2, radius3):
+        turtle.goto(x, top - radius)
+        turtle.dot(2 * radius)
+        top -= 2 * radius
+```
+
+Imagine the point `(x, y)` where the snowman's head sits on his body. We start two head radii above that point. Each time around the loop, we go down one radius to the centre of the next snowball. `dot()` takes a **diameter**, so we give it twice the radius. Subtract that same amount from `top` and we're ready for the next snowball!
+
+### Drawing the Eyes
 
 <img src="https://cdn.hackclub.com/01a28ff0-85a5-735f-9ba5-b4fcb713dc87/0screenshot__1409_.png" width="380" alt="Snowman Head and Body">
 
 ```py
-def Snowman(x, y, radius1, radius2, radius3):
-  #Under the previous code we wrote.
-  
-  #head
-  turtle.down()
-  turtle.begin_fill() 
-  turtle.circle(radius1) 
-  turtle.end_fill() 
-  turtle.up()
+    eye_y = y + 1.2 * radius1
+    for offset in (-radius1 / 2, radius1 / 2):
+        turtle.goto(x + offset, eye_y)
+        turtle.dot(radius1 / 3, "blue")
 ```
 
-- When drawing circles, turtle starts at the bottom of the circle and creates it [upwards](https://www.geeksforgeeks.org/draw-circle-in-python-using-turtle/).
-- Whenever we want to fill in a circle or another shape, we have to surround the code we use to draw with `begin_fill()` and `end_fill()` statements. For the head, we are drawing a circle with our first radius variable, and we are making our turtle go up afterwards.
-
-```py
-def Snowman(x, y, radius1, radius2, radius3):
-  #Under the previous code we wrote.
-  
-  #body piece 1
-  turtle.right(90)
-  turtle.forward(radius2*2)
-  turtle.left(90)
-```
-
-For the first body piece, we are going down to the bottom of where the body piece is because it is drawn upwards. We are then repositioning ourselves back to the original orientation.
-
-```py
-def Snowman(x, y, radius1, radius2, radius3):
-  #body piece 1
-  turtle.right(90)
-  turtle.forward(radius2*2)
-  turtle.left(90)
-  turtle.down()
-  turtle.begin_fill() 
-  turtle.circle(radius2) 
-  turtle.end_fill() 
-  turtle.up()
-```
-
-Once again, use the `begin_fill()` and `end_fill()` statements to surround our circle drawing. Then, draw the circle with our second radius variable. Finally, put the turtle back up again.
-
-```py
-def Snowman(x, y, radius1, radius2, radius3):
-  #Under the previous code we wrote.
-  
-  #body piece 2
-  turtle.right(90)
-  turtle.forward(radius3*2)
-  turtle.left(90)
-```
-
-The code for the second body piece will look a lot like the code for the first body piece. For the second body piece, we are going down to the bottom of where the body piece is because it is drawn upwards. We are then repositioning ourselves back to the original orientation.
-
-```py
-def Snowman(x, y, radius1, radius2, radius3):
-  #body piece 2
-  turtle.right(90)
-  turtle.forward(radius3*2)
-  turtle.left(90)
-  turtle.down()
-  turtle.begin_fill() 
-  turtle.circle(radius3) 
-  turtle.end_fill() 
-```
-
-Finally, surround our drawing statement with `begin_fill()` and `end_fill()` statements so it will be filled in, and draw a circle with our third radius variable.
-
-### Drawing the Eyes
-
-<img src="https://cdn.hackclub.com/01a28ff0-8823-71b6-8a0c-95aaed08ea35/0screenshot__1410_.png" width="380" alt="Snowman Eyes">
-
-Yay! We've completed the head and body pieces! Now, we are going to draw the eyes of the snowman. Remember, Frosty the snowman has two eyes made out of coal.
-
-```py
-def Snowman(x, y, radius1, radius2, radius3):
-  #Under the code for body piece 2
-  
-  #eyes
-  turtle.color("blue")
-  turtle.left(90)
-  turtle.forward(radius3*2+radius2*2+radius1)
-```
-
-Set the turtle's color to blue, or any other color you want. This will be the color of the snowman's eyes. Then, position the turtle halfway up the head piece.
-
-```py
-def Snowman(x, y, radius1, radius2, radius3):
-  #Under the previous code we wrote.
-  
-  #eyes
-  turtle.color("blue")
-  turtle.left(90)
-  turtle.forward(radius3*2+radius2*2+radius1)
-  
-  turtle.left(-90)
-  turtle.forward(radius1/2)
-```
-
-Position yourself a quarter of the way across the head piece.
-
-```py
-def Snowman(x, y, radius1, radius2, radius3):
-  #Under the previous code we wrote.
-  
-  #eyes
-  turtle.color("blue")
-  turtle.left(90)
-  turtle.forward(radius3*2+radius2*2+radius1)
-  
-  turtle.left(-90)
-  turtle.forward(radius1/2)
-  turtle.begin_fill() 
-  turtle.circle(radius1/6) 
-  turtle.end_fill()
-```
-
-Surround the drawing statement with the `begin_fill()` and `end_fill()` statements and draw the eye. The eye will be 1/6 the radius of the head piece.
-
-```py
-def Snowman(x, y, radius1, radius2, radius3):
-  #Under the previous code we wrote.
-  
-  #eyes
-  turtle.color("blue")
-  turtle.left(90)
-  turtle.forward(radius3*2+radius2*2+radius1)
-  
-  turtle.left(-90)
-  turtle.forward(radius1/2)
-  turtle.begin_fill() 
-  turtle.circle(radius1/6) 
-  turtle.end_fill()
-  
-  turtle.left(180)
-  turtle.forward(radius1)
-  turtle.right(180)
-```
-
-Position the turtle to 3/4 across the head piece to the other eye location.
-
-```py
-def Snowman(x, y, radius1, radius2, radius3):
-  #Under the previous code we wrote.
-  
-  #eyes
-  turtle.color("blue")
-  turtle.left(90)
-  turtle.forward(radius3*2+radius2*2+radius1)
-  
-  turtle.left(-90)
-  turtle.forward(radius1/2)
-  turtle.begin_fill() 
-  turtle.circle(radius1/6) 
-  turtle.end_fill()
-  
-  turtle.left(180)
-  turtle.forward(radius1)
-  turtle.right(180)
-  turtle.begin_fill() 
-  turtle.circle(radius1/6) 
-  turtle.end_fill()
-```
-
-Surround the drawing statement with the `begin_fill()` and `end_fill()` statements and draw the eye, just like the previous eye. The eye will be 1/6 the radius of the head piece.
+The head is centred at `(x, y + radius1)`. We want the eyes a little higher, so we go up 1.2 head radii. The two offsets put one eye half a radius to the left and one to the right.
 
 ### Drawing the Nose
 
-<img src="https://cdn.hackclub.com/01a28ff0-8a92-7c56-9076-d5ce2efe7308/0screenshot__1411_.png" width="380" alt="Snowman Nose">
-
-We are going to draw the nose! Unfortunately, we can't import a carrot through the computer screen, so an orange triangle will have to do.
+<img src="https://cdn.hackclub.com/01a28ff0-8823-71b6-8a0c-95aaed08ea35/0screenshot__1410_.png" width="380" alt="Snowman Eyes">
 
 ```py
-def Snowman(x, y, radius1, radius2, radius3):
-  #Under the previous code we wrote.
-  
-  #nose
-  turtle.forward(radius1/2)
-  turtle.right(90)
-  turtle.color("orange")
+    turtle.goto(x, y + radius1)
+    turtle.setheading(270)
+    turtle.color("orange")
+    turtle.down()
+    turtle.begin_fill()
+    for side in range(3):
+        turtle.forward(radius1 / 2)
+        turtle.left(120)
+    turtle.end_fill()
+    turtle.up()
 ```
 
-We are positioning ourselves to draw the nose in a way where it will look like it's sticking out, like a real snowman nose would! We are also changing the turtle's color to orange to represent the nose color.
-
-```py
-def Snowman(x, y, radius1, radius2, radius3):
-  #Under the previous code we wrote.
-  
-  #nose
-  turtle.forward(radius1/2)
-  turtle.right(90)
-  turtle.color("orange")
-
-  turtle.begin_fill()
-  
-  turtle.end_fill()
-```
-
-Create the `begin_fill()` and `end_fill()` statements. Leave a space between them because we're going to add code in between them.
-
-```py
-def Snowman(x, y, radius1, radius2, radius3):
-  #Under the previous code we wrote.
-  
-  #nose
-  turtle.forward(radius1/2)
-  turtle.right(90)
-  turtle.color("orange")
-
-  turtle.begin_fill()
-  turtle.forward(radius1/2)
-  turtle.left(120)
-  turtle.forward(radius1/2)
-  turtle.left(120)
-  turtle.forward(radius1/2)
-  turtle.end_fill()
-```
-Go forward 1/2 of the head's radius and turn left 120 degrees until you create a triangle. Once this is complete, the nose will be filled in!
+Start in the middle of the face and point straight down (270 degrees). Three equal sides and three 120-degree turns give us a little orange triangle. Lift the pen afterwards so the carrot doesn't trail down to the buttons!
 
 ### Drawing the Buttons
 
-<img src="https://cdn.hackclub.com/01a28ff0-8cd6-7574-a0ad-f6a0487a2f78/0screenshot__1413_.png" width="380" alt="Snowman Buttons">
-
-Let's draw the three buttons of the snowman. It's almost like the snowman is wearing an invisible coat.
+<img src="https://cdn.hackclub.com/01a28ff0-8a92-7c56-9076-d5ce2efe7308/0screenshot__1411_.png" width="380" alt="Snowman Nose">
 
 ```py
-def Snowman(x, y, radius1, radius2, radius3):
-  #Under the previous code we wrote.
-  
-  #buttons
-  turtle.setheading(270)
-  turtle.forward(radius1)
+    for i in range(1, 4):
+        turtle.goto(x, y - i * radius2 / 2)
+        turtle.dot(radius2 / 3, "orange")
 ```
 
-Set the direction to down (270 degrees). Then, go to the top of the first body part. This is to position ourselves for the for loop where the buttons will be drawn.
-
-```py
-def Snowman(x, y, radius1, radius2, radius3):
-  #Under the previous code we wrote.
-  
-  #buttons
-  turtle.setheading(270)
-  turtle.forward(radius1)
-  
-  for x in range(3):
-
-```
-Create a for loop that will run three times. Inside this for loop is where the three buttons will be drawn.
-
-```py
-def Snowman(x, y, radius1, radius2, radius3):
-  #Under the previous code we wrote.
-  
-  #buttons
-  turtle.setheading(270)
-  turtle.forward(radius1)
-  
-  for x in range(3):
-    turtle.forward(radius2/2)
-    turtle.begin_fill() 
-    turtle.circle(radius1/6) 
-    turtle.end_fill()
-  
-  turtle.left(90)
-```
-
-In the for loop, go forward half of the body piece's radius. Then, create a filled in circle that is 1/6 the radius size of the head's radius. Finally, outside of the for loop, reposition the turtle.
+The middle snowball starts at `y` and is two radii tall. Three half-radius steps put our buttons evenly down the middle.
 
 ## Calling the Snowman Function
 
-Yay! We've written the function to build our snowman! Now it's time to write the function that will actually do the drawing.
-
-```py
-def Snowman(x, y, radius1, radius2, radius3):
-  #PREVIOUS CODE
-
-def draw():
-```
-
-Add the `draw()` function after all the code we wrote. This is where we will be calling the `Snowman()` funciton.
+Back at the left margin, add this new function.
 
 ```py
 def draw():
-  turtle.tracer(0, 0)
-  Snowman(x, y, radius1, radius2, radius3)
-  Snowman(x+120, y, radius1, radius2, radius3)
-  Snowman(x+-120, y, radius1, radius2, radius3)
-  turtle.update()
+    turtle.clear()
+    spacing = 2 * max(radius1, radius2, radius3) + 20
+    for offset in (-spacing, 0, spacing):
+        Snowman(x + offset, y, radius1, radius2, radius3)
+    turtle.update()
 ```
 
-- This function draws three snowmen with variables that we will create later, along with our radii.
-- The `tracer()` function and `update()` function surrounding the snowmen calls will make it so the drawing will happen after all the snowmen are complete, instead of it happening after each draw statement. If we did not do this, the snowmen would keep refreshing before being completed, slowing down the drawing process.
+We draw three snowmen side by side. Spacing them by the biggest diameter plus 20 leaves a little gap, even when you change their sizes. `clear()` erases the last frame and `update()` shows the new one.
 
 ## Movement
 
-These special snowman can be controlled with your keyboard (oooh magic). Let's add that functionality.
-
-### The `left()` function
-
-```py
-def draw():
-  #PREVIOUS CODE
-
-def left():
-```
-
-Add this left function with no parameters right under the draw function. This will handle the movement of the snowmen when a key is pressed.
-
 ```py
 def left():
-  global x
-  turtle.clear()
-  x-=10
-  draw()
-```
-
-We are accessing a global variable called `x`, which we will create later. Then, we are clearing the screen, subtracting 10 from the x variable, and then calling the draw function.
-
-### The `right()` function
-
-```py
-def left():
-  #Code we wrote.
+    global x
+    x -= 10
+    draw()
 
 def right():
-  global x
-  turtle.clear()
-  x+=10
-  draw()
+    global x
+    x += 10
+    draw()
 ```
 
-The `right()` function is the same as the left but instead of decreasing x by 10, we are increasing x by 10. This makes us move to the right instead of the left.
+Both functions change the same `x` position, so we use `global x`. Subtracting ten moves everyone left. Adding ten moves them right.
 
-## Final Statements
-
-We will write some final statements for our program. You're sooooooo close to finishing!
+You're sooooooo close to finishing! Add this at the very end of the file.
 
 ```py
-def right():
-  #PREVIOUS CODE
-
 x = 0
-y = 0
+y = radius2 + radius3 - radius1
+turtle.tracer(0)
 draw()
-```
-
-Initialze x and y variables we accessed earlier, and call the initial `draw()` function. We want the snowmen to be drawn to the screen even before any user input is recognized.
-
-```py
-#Under everything we wrote.
-
 turtle.onkeypress(left, "a")
 turtle.onkeypress(right, "d")
-
 turtle.listen()
 turtle.mainloop()
 ```
 
-Almost done! We are calling `onkeypress()` functions that will recognize user input. Is "a" is pressed, we want to call the left function, and if "d" is pressed, we want to call the right function.
+The starting `y` centres the stack vertically. `tracer(0)` lets `draw()` update the whole window at once. Pass `left` and `right` without parentheses so Turtle can call them when a key is pressed. `listen()` gives the window keyboard focus and `mainloop()` keeps it open.
 
-The `listen()` function then listens for user input instead of ending the program.
-
-Finally, `mainloop()` tells the window to wait for the user to do something.
+Run `python main.py`, enter `25`, `35` and `45`, then click the drawing window. Press **A** or **D** to move the whole row. Run it again with smaller radii and see how the faces and spacing scale too!
 
 ## Final Code
 
-<img src="https://cdn.hackclub.com/01a2b495-284a-71ab-acd6-837df560fe37/tenor.gif" width="380" alt="Snoopy Gif">
-
-You are done. Congrats! Now you're an expert at creating snowmen, and you are fully equipped to create an army of snowmen.
+You're fully equipped to create an army of snowmen.
 
 <details>
-
-<summary> Final code: </summary>
+<summary>Final code</summary>
 
 ```py
 import turtle
-
 radius1 = float(input("What radius for the first circle?: "))
 radius2 = float(input("What radius for the second circle?: "))
 radius3 = float(input("What radius for the third circle?: "))
-
 turtle.speed(0)
 turtle.hideturtle()
 turtle.bgcolor("black")
 
 def Snowman(x, y, radius1, radius2, radius3):
-  turtle.up()
-  turtle.goto(x, y)
-  turtle.color("lightblue")
+    turtle.up()
+    turtle.color("lightblue")
+    top = y + 2 * radius1
+    for radius in (radius1, radius2, radius3):
+        turtle.goto(x, top - radius)
+        turtle.dot(2 * radius)
+        top -= 2 * radius
 
-  #head
-  turtle.down()
-  turtle.begin_fill() 
-  turtle.circle(radius1) 
-  turtle.end_fill() 
-  turtle.up()
+    eye_y = y + 1.2 * radius1
+    for offset in (-radius1 / 2, radius1 / 2):
+        turtle.goto(x + offset, eye_y)
+        turtle.dot(radius1 / 3, "blue")
 
-  #body piece 1
-  turtle.right(90)
-  turtle.forward(radius2*2)
-  turtle.left(90)
-  turtle.down()
-  turtle.begin_fill() 
-  turtle.circle(radius2) 
-  turtle.end_fill() 
-  turtle.up()
+    turtle.goto(x, y + radius1)
+    turtle.setheading(270)
+    turtle.color("orange")
+    turtle.down()
+    turtle.begin_fill()
+    for side in range(3):
+        turtle.forward(radius1 / 2)
+        turtle.left(120)
+    turtle.end_fill()
+    turtle.up()
 
-  #body piece 2
-  turtle.right(90)
-  turtle.forward(radius3*2)
-  turtle.left(90)
-  turtle.down()
-  turtle.begin_fill() 
-  turtle.circle(radius3) 
-  turtle.end_fill() 
-
-  #eyes
-  turtle.color("blue")
-  turtle.left(90)
-  turtle.forward(radius3*2+radius2*2+radius1)
-
-  turtle.left(-90)
-  turtle.forward(radius1/2)
-  turtle.begin_fill() 
-  turtle.circle(radius1/6) 
-  turtle.end_fill() 
-
-  turtle.left(180)
-  turtle.forward(radius1)
-  turtle.right(180)
-  turtle.begin_fill() 
-  turtle.circle(radius1/6) 
-  turtle.end_fill()
-
-  #nose
-  turtle.forward(radius1/2)
-
-  turtle.right(90)
-  turtle.color("orange")
-
-  turtle.begin_fill()
-  turtle.forward(radius1/2)
-  turtle.left(120)
-  turtle.forward(radius1/2)
-  
-  turtle.left(120)
-  turtle.forward(radius1/2)
-  
-  turtle.end_fill()
-
-  #buttons
-  turtle.setheading(270)
-  turtle.forward(radius1)
-  for x in range(3):
-      turtle.forward(radius2/2)
-
-      turtle.begin_fill() 
-      turtle.circle(radius1/6) 
-      turtle.end_fill()
-  turtle.left(90)
-
+    for i in range(1, 4):
+        turtle.goto(x, y - i * radius2 / 2)
+        turtle.dot(radius2 / 3, "orange")
 
 def draw():
-  turtle.tracer(0, 0)
-  Snowman(x, y, radius1, radius2, radius3)
-  Snowman(x+120, y, radius1, radius2, radius3)
-  Snowman(x+-120, y, radius1, radius2, radius3)
-  turtle.update()
+    turtle.clear()
+    spacing = 2 * max(radius1, radius2, radius3) + 20
+    for offset in (-spacing, 0, spacing):
+        Snowman(x + offset, y, radius1, radius2, radius3)
+    turtle.update()
 
 def left():
-  global x
-  turtle.clear()
-  x-=10
-  draw()
+    global x
+    x -= 10
+    draw()
 
 def right():
-  global x
-  turtle.clear()
-  x+=10
-  draw()
+    global x
+    x += 10
+    draw()
 
 x = 0
-y = 0
+y = radius2 + radius3 - radius1
+turtle.tracer(0)
 draw()
-
 turtle.onkeypress(left, "a")
 turtle.onkeypress(right, "d")
-
 turtle.listen()
 turtle.mainloop()
 ```

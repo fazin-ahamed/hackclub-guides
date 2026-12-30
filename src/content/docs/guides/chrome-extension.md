@@ -12,21 +12,14 @@ difficulty: beginner
 time: "45 minutes"
 imported: true
 last_checked: "2026-12-18"
+changed: rewritten
 ---
 
-**This workshop will only work in Chrome**
-
-This workshop will guide you through the setup, development, and distribution of a Chrome extension.
-
-The full code for the extension is available [here](https://github.com/shmishtopher/HackPad).
+We'll build a little notepad in a Chrome popup. Type a note, close the popup and open it again to get your text back.
 
 ## Creating a New Extension
 
-:::note
-Updated for Manifest V3 (current Chrome).
-:::
-
-All Chrome extensions start with a `manifest`, which is simply a `.json` file that describes the applications scope, permissions, and metadata. Start by creating an empty directory, naming it whatever seems appropriate. Add you `manifest.json` file to the empty directory, adding the following information:
+All Chrome extensions start with a `manifest.json` file that describes the extension and its permissions. Create an empty directory called `hack-pad` and save this file inside it.
 
 ```json
 {
@@ -37,7 +30,7 @@ All Chrome extensions start with a `manifest`, which is simply a `.json` file th
 }
 ```
 
-To load our extension into Chrome, navigate to [chrome://extensions](chrome://extensions), toggle developer mode, and click "Load unpacked extension." Select your working directory (the one containing your manifest), and you should see a card that looks like this:
+To load our extension into Chrome, navigate to `chrome://extensions`, toggle developer mode, and click "Load unpacked". Select your working directory (the one containing your manifest), and you should see a card that looks like this:
 
 ![Load unpacked extension](https://cdn.hackclub.com/01a28fe8-7c15-72b5-b097-03143b49a43c/0load_unpacked_extension.png)
 
@@ -68,14 +61,13 @@ Create three new directories: "pages", "scripts", and "styles" in the root of yo
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <link rel="stylesheet" href="../styles/popup.css" />
     <title>Hack Pad</title>
   </head>
   <body>
     <div class="notepad">
       <h1>Hack Notes</h1>
-      <div contenteditable id="notepad"></div>
+      <div id="notepad" contenteditable="plaintext-only" role="textbox" aria-label="Note" aria-multiline="true"></div>
     </div>
 
     <script src="../scripts/main.js"></script>
@@ -148,15 +140,15 @@ body {
 }
 ```
 
-To view our popup, reload the extension and click on the "H" icon in the extensions menu (top right of the browser window). You'll see a popup that looks like this:
+To view our popup, reload the extension and choose **Hack Pad** from the extensions menu (top right of the browser window). You'll see a popup that looks like this:
 
 ![popup](https://cdn.hackclub.com/01a28fe8-7eac-76c6-a8b2-b90d47621ff4/1popup.png)
 
-Because the `#notepad` div element has `contenteditable` attribute, you'll be able to type right into the div without any extra `input` elements. Typing on a virtual sticky note is nice, but a sticky note that erases itself every browser session is not very useful. We can remedy this by using some useful Chrome APIs.
+The `contenteditable` attribute lets you type into the box. Try typing a word and closing the popup. When you open it again, the word is gone because Chrome creates a fresh popup each time.
 
 ## Adding Functionality
 
-Most of the powerful Chrome APIs need to be specified in our `manifest.json` before they will be exposed to our code. The API that we want is the "storage" API. We can use this API to sync data to the users account, which means we can use is to keep all instances of the notebook in sync across devices. Before using the "storage" API, we need to enable it in the `manifest`, like this:
+Use [Chrome's storage API](https://developer.chrome.com/docs/extensions/reference/api/storage) to save the note in this browser profile. Give the extension the `storage` permission by updating `manifest.json`.
 
 ```json
 {
@@ -177,22 +169,26 @@ With the "storage" API enabled, we can use it in `main.js`:
 ```js
 // scripts/main.js
 
-const $notepad = document.getElementById('notepad')
+const notepad = document.getElementById('notepad')
+notepad.contentEditable = 'false'
 
-$notepad.addEventListener('keyup', () => {
-  chrome.storage.sync.set({
-    notepad: $notepad.innerText
+chrome.storage.local.get({ notepad: '' }, (saved) => {
+  notepad.innerText = saved.notepad
+  notepad.contentEditable = 'plaintext-only'
+  notepad.focus()
+
+  notepad.addEventListener('input', () => {
+    const text = notepad.textContent ? notepad.innerText : ''
+    chrome.storage.local.set({ notepad: text })
   })
-})
-
-chrome.storage.sync.get('notepad', (res) => {
-  $notepad.innerText = res.notepad
 })
 ```
 
-Our first line creates a handle to our `#notepad` element, which we will as an `eventSource` in the next block. Since we want to maximize convenience and minimize unnecessary UI, we'll attach our saving behavior to every keystroke. The `keyup` event fires every time a user lifts completes a keystroke, so that's where we'll add our save logic. `chrome.storage.sync` behaves like a simple key-value store, and manages all the device syncing behavior in the background. Retrieving a value from storage is equally simple, we just need to pass a key and callback.
+We give `get` an empty string as the default. That's what you see the very first time, before there's anything to load. We wait for the saved note before enabling editing so a slow read can't overwrite your first few letters.
 
-Now, our notebook is loaded whenever the extension is activated and saved on every `keyup` event. And that's it! The core of our extension is done!
+The `input` event fires when you type, paste or delete text. Chrome can leave a `<br>` in an empty editor. Checking `textContent` lets us save an empty string in that case. Otherwise, `innerText` keeps the line breaks in your note. Local storage stays in this Chrome profile and is cleared if you remove the extension.
+
+Go back to `chrome://extensions`, reload Hack Pad and open the popup. It should start blank. Paste a two-line note, close the popup and reopen it. Now clear the whole note and reopen it once more. It should be blank again!
 
 ## Challenges
 
@@ -200,10 +196,4 @@ Now, our notebook is loaded whenever the extension is activated and saved on eve
 2. Add the ability to save multiple notebooks
 3. Pack and publish your extension!
 
-## Hacking
-
-The next step is to make it your own project. Want to add chat? Google how to! Note sharing? Google it!
-
-Here are examples made by Hack Club members you can use as inspiration:
-
-1. [**CoinBlock**](https://github.com/shmishtopher/CoinBlock) _[Source](https://chrome.google.com/webstore/detail/coinblock/cipnhlfdbhohkabpbojakjbapbiimokl)_
+Try adding a character counter that updates in the same `input` listener. Can you also show the count when the popup first opens?

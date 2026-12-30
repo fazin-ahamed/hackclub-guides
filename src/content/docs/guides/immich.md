@@ -17,11 +17,6 @@ time: "30 minutes"
 imported: true
 ---
 
-
-:::note[First written for CloudFALL]
-CloudFALL was a Hack Club program that has ended, so its points, tiers and prizes no longer apply. The guide itself still works.
-:::
-
 Here is a quick, no-choices path to install Immich and take it for a test drive.
 Once you've tried it, you might use one of the many other ways
 to install and use it.

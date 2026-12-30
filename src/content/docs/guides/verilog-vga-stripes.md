@@ -5,19 +5,26 @@ type: guide
 authors:
   - { name: "Charlie Nicholson", github: "crnicholson" }
 source: "https://github.com/hackclub/bitstream/blob/main/website/app/tutorials/stripes/page.tsx"
-topics: [Hardware]
+topics: [Hardware, Software]
 languages: ["Verilog"]
+ysws: bitstream
 difficulty: beginner
 time: "45 minutes"
 finish: false
-imported: true
+changed: improved
 ---
 
-Follow along in the [Bitstream editor](https://editor.bitstream.hackclub.com/), a browser editor that simulates VGA output. It provides the `hvsync_generator` module used below.
+You need no chip and no parts for this guide, because everything runs in your browser. You write Verilog, the language that describes chips, and see the picture that your chip would send to a screen.
+
+![The editor with the Verilog code on the left and coloured stripes under VGA Output on the right](./verilog-vga-stripes/editor.png)
+
+Follow along in the [Bitstream editor](https://editor.bitstream.hackclub.com/), a browser editor that simulates VGA output. It already has the `hvsync_generator` module used below, in its own tab.
+
+Choose **New Blank Project** in the menu at the top and write the code in `project.v`, step by step. The editor shows errors until the module is complete, so don't worry about them before step 25.
 
 ## Step 1: Add the Default Nettype Directive
 
-Think of this as enabling 'strict mode' for hardware design. In regular programming, if you use a variable without declaring it, the compiler gives you an error. In Verilog, by default, undeclared wires become 1-bit wires, which can hide bugs. This directive makes undeclared wires cause errors instead, helping you catch typos early. The backtick (`) tells Verilog this is a compiler directive, not regular code.
+Think of this as enabling 'strict mode' for hardware design. In regular programming, if you use a variable without declaring it, the compiler gives you an error. In Verilog, by default, undeclared wires become 1-bit wires, which can hide bugs. This directive makes undeclared wires cause errors instead, helping you catch typos early. The backtick (`` ` ``) tells Verilog this is a compiler directive, not regular code.
 
 ```verilog
 `default_nettype none
@@ -27,7 +34,7 @@ Think of this as enabling 'strict mode' for hardware design. In regular programm
 
 - Verilog is a programming language for describing digital circuits (like FPGA chips)
 - Unlike regular programming, Verilog describes hardware that runs in parallel
-- `default_nettype none: This line catches typos by making undeclared wires cause errors
+- `` `default_nettype none ``: This line catches typos by making undeclared wires cause errors
 - Think of it like 'strict mode' in other programming languages - it helps prevent bugs
 
 ## Step 2: Declare the Module Name and Start Parameters
@@ -152,7 +159,7 @@ The clock is the heartbeat of digital design! Every digital system needs precise
 
 ## Step 10: Add Reset and Close Module Declaration
 
-Reset is like the restart button on your computer - it puts everything back to a known starting state. 'rst_n' is 'active low', which means 0 = reset (like an emergency stop button that stops when pressed), and 1 = normal operation. The semicolon closes our pin list, and the opening brace { starts the actual circuit description. We also add 'endmodule' to properly close our module definition.
+Reset is like the restart button on your computer - it puts everything back to a known starting state. 'rst_n' is 'active low', which means 0 = reset (like an emergency stop button that stops when pressed), and 1 = normal operation. The closing parenthesis and the semicolon end the pin list. Everything you write after it describes the circuit.
 
 ```verilog
   input  wire       rst_n     // reset_n - low to reset
@@ -164,7 +171,7 @@ Reset is like the restart button on your computer - it puts everything back to a
 - rst_n: 'Reset (active low)' - puts our design back to a known starting state
 - 'Active low' means 0 = reset, 1 = normal operation
 - When you restart a computer, this is like the reset button
-- The semicolon ); ends our pin list, and we open the module body with {
+- The `);` ends the pin list, and the module body starts after it
 
 ## Step 11: Declare VGA Sync Signals
 
@@ -241,12 +248,12 @@ This is where we connect our internal VGA signals to the actual physical pins! T
   assign uo_out = {hsync, B[0], G[0], R[0], vsync, B[1], G[1], R[1]};
 ```
 
-**Understanding endmodule**
+**Connecting Our Signals to Physical Pins**
 
-- endmodule: This closes our module definition (like closing a { with } )
-- Every module must end with endmodule
-- Everything between 'module' and 'endmodule' is our circuit design
-- Think of it like the closing tag in HTML or closing brace in other languages
+- assign: Connects one signal to another (like connecting wires)
+- {}: Curly braces concatenate (join) multiple single bits into one multi-bit signal
+- TinyVGA PMOD: A small circuit board that converts our signals to VGA
+- This specific order is required by the hardware - like a specific plug type
 
 ## Step 16: Set Unused Bidirectional Outputs to Zero
 
@@ -257,12 +264,12 @@ Good hardware design practice: always define what unused pins should do! Since w
   assign uio_out = 0;
 ```
 
-**Connecting Our Signals to Physical Pins**
+**Cleaning Up Unused Outputs**
 
-- assign: Connects one signal to another (like connecting wires)
-- {}: Curly braces concatenate (join) multiple single bits into one multi-bit signal
-- TinyVGA PMOD: A small circuit board that converts our signals to VGA
-- This specific order is required by the hardware - like a specific plug type
+- assign uio_out = 0: Sets all 8 bidirectional output pins to 0 (off)
+- Unused pins should always be set to a known value (usually 0)
+- Leaving pins unconnected can cause random electrical noise
+- Good practice: always define what unused pins should do
 
 ## Step 17: Set Bidirectional Enable to Input Mode
 
@@ -272,12 +279,12 @@ Remember those bidirectional pins that can be either inputs or outputs? This lin
   assign uio_oe  = 0;
 ```
 
-**Cleaning Up Unused Outputs**
+**Setting Pin Directions**
 
-- assign uio_out = 0: Sets all 8 bidirectional output pins to 0 (off)
-- Unused pins should always be set to a known value (usually 0)
-- Leaving pins unconnected can cause random electrical noise
-- Good practice: always define what unused pins should do
+- assign uio_oe = 0: Sets all bidirectional pins to input mode
+- Remember: 0 = input, 1 = output for each pin
+- Since we don't need these pins as outputs, we make them all inputs
+- This prevents accidental conflicts if something else tries to use these pins
 
 ## Step 18: Suppress Unused Signal Warnings
 
@@ -288,12 +295,12 @@ When you compile Verilog code, the tools are very helpful and warn you about sig
   wire _unused_ok = &{ena, ui_in, uio_in};
 ```
 
-**Setting Pin Directions**
+**Silencing Compiler Warnings**
 
-- assign uio_oe = 0: Sets all bidirectional pins to input mode
-- Remember: 0 = input, 1 = output for each pin
-- Since we don't need these pins as outputs, we make them all inputs
-- This prevents accidental conflicts if something else tries to use these pins
+- _unused_ok: A signal to tell the compiler 'we know these inputs aren't used'
+- &{}: The & operator ANDs all bits together - this uses the signals without doing anything
+- Prevents annoying warning messages about unused inputs
+- Like telling a linter 'yes, I know this variable isn't used, that's intentional'
 
 ## Step 19: Declare the Animation Counter
 
@@ -303,12 +310,12 @@ Now we add memory to our design! Unlike 'wire' which just connects things, 'reg'
   reg [9:0] counter;
 ```
 
-**Silencing Compiler Warnings**
+**What is a Register?**
 
-- _unused_ok: A signal to tell the compiler 'we know these inputs aren't used'
-- &{}: The & operator ANDs all bits together - this uses the signals without doing anything
-- Prevents annoying warning messages about unused inputs
-- Like telling a linter 'yes, I know this variable isn't used, that's intentional'
+- reg: Creates a storage element that can remember values (like a variable)
+- counter: Will count up each frame to create animation
+- [9:0]: 10 bits can store values from 0 to 1023
+- Unlike 'wire' which just connects things, 'reg' actually stores data
 
 ## Step 20: Instantiate the VGA Timing Generator
 
@@ -323,22 +330,7 @@ This is like importing a library in software programming! We're using a pre-buil
     .display_on(video_active),
     .hpos(pix_x),
     .vpos(pix_y)
-```
-
-**What is a Register?**
-
-- reg: Creates a storage element that can remember values (like a variable)
-- counter: Will count up each frame to create animation
-- [9:0]: 10 bits can store values from 0 to 1023
-- Unlike 'wire' which just connects things, 'reg' actually stores data
-
-## Step 21: Create the Moving X Coordinate
-
-Here's where the animation magic begins! We create a new signal called 'moving_x' that combines the current pixel X position with our animation counter. Think of it like this: if we're drawing pixel 100 and our counter is 5, then moving_x = 105. As the counter increases each frame (6, 7, 8...), moving_x becomes 106, 107, 108... This effectively shifts our entire pattern to the right, creating smooth horizontal movement. It's like a conveyor belt - everything moves together at the same speed.
-
-```verilog
   );
-  
 ```
 
 **Using Pre-Built Modules**
@@ -348,13 +340,12 @@ Here's where the animation magic begins! We create a new signal called 'moving_x
 - (.clk(clk)): Connects our clk signal to the module's clk input
 - Like importing a library in other programming languages
 
-## Step 22: Generate the Red Color Pattern
+## Step 21: Create the Moving X Coordinate
 
-Now we create our first color pattern! This line uses bit manipulation to create stripes. moving_x[5] means 'bit number 5' of moving_x. Since bit 5 represents 32 (2^5 = 32), it changes from 0 to 1 every 32 pixels, creating stripes 32 pixels wide. pix_y[2] creates horizontal lines every 4 rows. The ? : operator is like an if-else: 'if video_active is true, use the pattern; otherwise use black (2'b00)'. The {} braces combine the two bits into a 2-bit color value, giving us different red intensities.
+Here's where the animation magic begins! We create a new signal called 'moving_x' that combines the current pixel X position with our animation counter. Think of it like this: if we're drawing pixel 100 and our counter is 5, then moving_x = 105. As the counter increases each frame (6, 7, 8...), moving_x becomes 106, 107, 108... This effectively shifts our entire pattern to the right, creating smooth horizontal movement. It's like a conveyor belt - everything moves together at the same speed.
 
 ```verilog
   wire [9:0] moving_x = pix_x + counter;
-
 ```
 
 **Creating Movement with Math**
@@ -364,9 +355,9 @@ Now we create our first color pattern! This line uses bit manipulation to create
 - This is the secret to animation: changing the math each frame
 - Like a conveyor belt - everything moves the same amount each frame
 
-## Step 23: Generate the Green Color Pattern
+## Step 22: Generate the Red Color Pattern
 
-Green gets a similar treatment, but we use bit 6 instead of bit 5. Since 2^6 = 64, green stripes are 64 pixels wide - exactly twice as wide as red! This creates an interesting overlapping pattern where red and green stripes have different frequencies, like two musical notes played together creating harmony. The pattern becomes more complex and visually interesting because the red and green stripes go in and out of sync as they move across the screen.
+Now we create our first color pattern! This line uses bit manipulation to create stripes. moving_x[5] means 'bit number 5' of moving_x. Since bit 5 represents 32 (2^5 = 32), it changes from 0 to 1 every 32 pixels, creating stripes 32 pixels wide. pix_y[2] creates horizontal lines every 4 rows. The ? : operator is like an if-else: 'if video_active is true, use the pattern; otherwise use black (2'b00)'. The {} braces combine the two bits into a 2-bit color value, giving us different red intensities.
 
 ```verilog
   assign R = video_active ? {moving_x[5], pix_y[2]} : 2'b00;
@@ -379,9 +370,9 @@ Green gets a similar treatment, but we use bit 6 instead of bit 5. Since 2^6 = 6
 - video_active ? pattern : 2'b00: If drawing pixels, use pattern; if not, use black
 - 2'b00: A 2-bit binary number set to 00 (means 'no color')
 
-## Step 24: Generate the Blue Color Pattern
+## Step 23: Generate the Green Color Pattern
 
-Blue uses the largest bit (bit 7, which represents 128), creating the widest vertical stripes at 128 pixels each. But notice we also use pix_y[5] instead of pix_y[2] - this creates horizontal bands every 32 rows instead of every 4 rows. So blue has both wider vertical stripes AND wider horizontal bands, giving it a completely different visual texture from red and green. The three colors now create a complex, layered pattern that shifts and morphs as it moves across the screen!
+Green gets a similar treatment, but we use bit 6 instead of bit 5. Since 2^6 = 64, green stripes are 64 pixels wide - exactly twice as wide as red! This creates an interesting overlapping pattern where red and green stripes have different frequencies, like two musical notes played together creating harmony. The pattern becomes more complex and visually interesting because the red and green stripes go in and out of sync as they move across the screen.
 
 ```verilog
   assign G = video_active ? {moving_x[6], pix_y[2]} : 2'b00;
@@ -394,18 +385,12 @@ Blue uses the largest bit (bit 7, which represents 128), creating the widest ver
 - Green stripes are wider than red stripes, creating overlapping patterns
 - Like playing different musical notes together to create harmony
 
-## Step 25: Add the Counter Update Logic
+## Step 24: Generate the Blue Color Pattern
 
-Finally, we bring it all to life! This 'always' block is like a loop that runs every time vsync goes from 0 to 1 (the start of each new video frame). 'posedge' means 'positive edge' - the moment when a signal changes from low to high. Since VGA runs at about 60 frames per second, this code runs 60 times per second. If reset is pressed (~rst_n is true), we set counter to 0. Otherwise, we add 1 to counter. This makes our pattern move 1 pixel to the right every frame, creating smooth 60-pixels-per-second animation!
+Blue uses the largest bit (bit 7, which represents 128), creating the widest vertical stripes at 128 pixels each. But notice we also use pix_y[5] instead of pix_y[2] - this creates horizontal bands every 32 rows instead of every 4 rows. So blue has both wider vertical stripes AND wider horizontal bands, giving it a completely different visual texture from red and green. The three colors now create a complex, layered pattern that shifts and morphs as it moves across the screen!
 
 ```verilog
   assign B = video_active ? {moving_x[7], pix_y[5]} : 2'b00;
-  
-  always @(posedge vsync) begin
-    if (~rst_n) begin
-      counter <= 0;
-    end else begin
-      counter <= counter + 1;
 ```
 
 **Complex Patterns with Y Coordinates**
@@ -414,6 +399,41 @@ Finally, we bring it all to life! This 'always' block is like a loop that runs e
 - pix_y[5]: Creates horizontal bands every 32 rows
 - Combining X and Y coordinates creates checkerboard-like effects
 - Blue uses different Y pattern than red/green, creating unique visual texture
+
+## Step 25: Add the Counter Update Logic
+
+Finally, we bring it all to life! This 'always' block is like a loop that runs every time vsync goes from 0 to 1 (the start of each new video frame). 'posedge' means 'positive edge' - the moment when a signal changes from low to high. Since VGA runs at about 60 frames per second, this code runs 60 times per second. If reset is pressed (~rst_n is true), we set counter to 0. Otherwise, we add 1 to counter. This makes our pattern move 1 pixel to the right every frame, creating smooth 60-pixels-per-second animation!
+
+```verilog
+  always @(posedge vsync) begin
+    if (~rst_n) begin
+      counter <= 0;
+    end else begin
+      counter <= counter + 1;
+    end
+  end
+
+endmodule
+```
+
+**Counting frames and closing the module**
+
+- `always @(posedge vsync)`: Runs once at the start of each new frame
+- `<=`: Stores a new value in a register. Inside an `always` block like this one, use `<=` and not `=`
+- `begin` and `end`: Group lines together, like { and } in other languages
+- `endmodule`: Closes the module you opened in step 2. Everything between `module` and `endmodule` is your circuit
+
+## Test it
+
+When the last line is in, the stripes appear on the right and move sideways. If they don't, compare your code with the finished file below.
+
+![Red, green, blue and white vertical stripes with thin dark lines across them](./verilog-vga-stripes/stripes.png)
+
+Now change something and see what happens:
+
+- Swap the bits, like `moving_x[4]` instead of `moving_x[5]`, to make the stripes thinner.
+- Use `counter + 2` to make them move faster.
+- Use `pix_x - counter` in step 21 to send them the other way.
 
 ## The finished file
 

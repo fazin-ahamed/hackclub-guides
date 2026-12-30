@@ -9,22 +9,22 @@ authors:
 source: "https://github.com/hackclub/tonic/tree/main/learn/tasks"
 topics: [Web]
 languages: ["HTML", "CSS", "Ruby"]
+ysws: tonic
 difficulty: beginner
 time: "3 hours"
 finish: false
 imported: true
 license: MIT
+changed: improved
 ---
 
-In this guide you will build your own Jekyll theme, from an empty repository to a published site. It starts from the [tonic-starter](https://github.com/hackclub/tonic-starter) template.
+In this guide you will build your own Jekyll theme, from a starter repository to a published site. It starts from the [tonic-starter](https://github.com/hackclub/tonic-starter) template.
 
 ## GitHub setup
 
-...we'll need a place for your Jekyll theme to live!
+First, we'll need a place for your Jekyll theme to live!
 
 We're going to use a website called **GitHub** for this.
-
-Have you heard of **GitHub** before?
 
 You really only need to remember two things about GitHub.
 
@@ -62,19 +62,9 @@ Then, click **"Create repository"**!
 
 ![create repository](https://cdn.hackclub.com/01a2b5bd-b3ca-7bdd-b809-c0bd1604aba1/create_repository.png)
 
-Each time you upload changes to GitHub, your repository gains one **commit**.
+A **commit** saves a snapshot. Pushing sends your commits to GitHub.
 
-To accomplish this, I'd like to have you create a **codespace**.
-
-This is a feature provided by GitHub that lets you develop your theme completely online.
-
-If you know what you're doing, it's possible to push commits without one...
-
-However, I **strongly recommend** that you set one up!
-
-It'll make installing Jekyll and other required tools **much easier**.
-
-If you aren't allowed to download things on your computer, it might even be your only option!
+We'll edit the theme in a **codespace**, GitHub's online development environment. You can also clone the repository and [install Jekyll locally](https://jekyllrb.com/docs/installation/).
 
 So, how do you create a codespace?
 
@@ -92,49 +82,34 @@ It'll take a couple of minutes to set itself up for the first time but as soon a
 
 ![shell prompt](https://cdn.hackclub.com/01a2b5bd-b5ae-710c-92de-f5db0c9566e9/shell_prompt.png)
 
-Let's go to your repository and create a codespace now.
-
 I'll show you how to push a commit from your codespace in a little while.
 
 ## Jekyll setup
 
-This task will be an easy one!
+Jekyll is written in **Ruby**. Open the **Terminal** tab in your codespace and check the tools first.
 
-Now that you've set up the Tonic starter and created a codespace the last thing we need to do before we begin is install **Jekyll**!
-
-Jekyll is based on a programming language called **Ruby**.
-
-If you wanted to work on your theme offline, you'd have to install Ruby yourself first which can be a little tricky!
-
-Luckily, your codespace already has it installed!
-
-Let's go to your codespace now.
-
-To install Jekyll, we'll need to run a couple of commands in your codespace's **terminal**.
-
-All you need to do is click on the **Terminal** tab in your codespace...
-
-![terminal tab](https://cdn.hackclub.com/01a2b5bd-b62a-73d4-b803-ee3a733facce/terminal_tab.png)
-
-...type in this command, and press **Enter**.
-
-```
-sudo gem install bundler jekyll
+```sh
+ruby --version
+bundle --version
 ```
 
-This will install both **Jekyll** and a tool called **Bundler** which is needed by the codespace.
+Use Ruby 3.4 for the same setup as the publishing workflow below. If Ruby is missing, follow the [Jekyll installation guide](https://jekyllrb.com/docs/installation/). If only Bundler is missing, run `gem install bundler`.
 
-After a minute or two, you'll see a line that reads _"Successfully installed jekyll-4.4.1".
+The starter's `Gemfile` points Bundler to `tonic-starter.gemspec`. Before installing, give `spec.authors` and `spec.summary` real values and change the Jekyll dependency to these two lines. This gets us the Dart Sass converter that supports `@use`.
 
-That means Jekyll is ready to use!
+```ruby
+spec.add_runtime_dependency "jekyll", "~> 4.4"
+spec.add_runtime_dependency "jekyll-sass-converter", "~> 3.0"
+```
 
-To see what the Tonic starter looks like, type in this command.
+To see what the Tonic starter looks like, type in these commands. The first fetches the gems your project lists, and the second builds your site and serves it.
 
 ```
+bundle install
 bundle exec jekyll serve --watch
 ```
 
-This is the command you'll use every time you want to see your theme in action!
+`bundle exec jekyll serve --watch` is the command you'll use every time you want to see your theme in action!
 
 The **--watch** flag will allow you to see your changes every time you refresh the page.
 
@@ -200,11 +175,11 @@ Finally, there's the **front matter block**.
 
 You can see one of these in the **index.md** file in your codespace.
 
-The front matter block is completely unique to Jekyll, and allows you to _configure_ a page.
+Jekyll reads this block at the top of a file to _configure_ a page.
 
 For example, if you wanted to set a page's title or layout, you'd do it here.
 
-I'd like you to update the **index.md** file in your codespace.
+Open **index.md** in your codespace.
 
 This is the file that Jekyll will show as the front page of your whole theme!
 
@@ -216,7 +191,7 @@ This is what that file looks like now.
 
 ![tonic starter index](https://cdn.hackclub.com/01a2b5bd-bd65-71cc-bbc5-ef37a5b1bd88/tonic_starter_index.png)
 
-Let me show you an example of what I'd like you to do to it!
+Here's one way to introduce your theme.
 
 First, update it to use the name of your theme, instead of **tonic-starter**.
 
@@ -242,31 +217,7 @@ If you click on it, you should see something like this.
 
 ![source control](https://cdn.hackclub.com/01a2b5bd-c183-7dd4-bb68-8e16cf0f6432/source_control.png)
 
-You'll want to write a short message describing the changes you made...
-
-![source control with message](https://cdn.hackclub.com/01a2b5bd-c218-74a1-9459-cf0feccfd720/source_control_with_message.png)
-
-Then, click **"Commit"**!
-
-The first time you do this, you'll get a warning about staged changes.
-
-![no staged changes](https://cdn.hackclub.com/01a2b5bd-c921-75fa-ad94-e1a874f4ac9a/no_staged_changes.png)
-
-The easiest thing to do is just click **"Always"**.
-
-That way, every time you click **"Commit"**...
-
-it'll add **all** of the changes that you made automatically.
-
-Finally, the **"Commit"** button will be replaced with **"Sync Changes"**.
-
-![sync changes](https://cdn.hackclub.com/01a2b5bd-c9a1-7bec-9160-d306f3901370/sync_changes.png)
-
-Click on it, and you'll get another warning.
-
-![pull and push](https://cdn.hackclub.com/01a2b5bd-ca24-71a0-9ea1-e149cdfafd2c/pull_and_push.png)
-
-This time, click **"OK, Don't Show Again"**.
+Review the changed files and click the **+** beside `index.md` to stage it. Stage your gemspec changes too. Write a short message like “Add a homepage and set up Jekyll”, click **Commit**, then **Sync Changes**. If prompted, confirm that you want to push to your repository.
 
 Now, your commit is pushed and anybody will be able to see the changes you made in the history!
 
@@ -286,7 +237,7 @@ At this point, you're probably wondering something...
 
 **How is a Jekyll theme actually built?**
 
-This is the section of the task list where we'll find out.
+Let's find out.
 
 The Tonic starter is purposely missing several key parts of a complete Jekyll theme.
 
@@ -340,7 +291,7 @@ For example, you might want to add an option to allow people to use a dark mode 
 
 This is not part of Jekyll by default - you'd have to write the code to make this happen yourself!
 
-I'll show you how to do that later on.
+Try it once you've styled your first page.
 
 Lastly, any option in the `_config.yml` file can be **overwritten** by a site that uses it.
 
@@ -368,7 +319,7 @@ HTML uses _tags_ to place content on a webpage.
 
 ![html p](https://cdn.hackclub.com/01a2b5bd-d010-711d-b505-58f59a4fb052/html_p.png)
 
-Each tag has an opening part, some content, and a closing part.
+Most elements have an opening tag, some content and a closing tag.
 
 Tags are allowed to contain other tags, like this...
 
@@ -382,7 +333,7 @@ When you write individual pages using **Markdown**, like I showed you earlier...
 
 Jekyll has to convert them into HTML before it can show you the contents of the page.
 
-In order to tell Jekyll how to make that conversion, you use what's called a **layout**!
+A **layout** wraps the converted page in HTML that can be shared across your site.
 
 All of your theme's layouts live in a folder called `_layouts`.
 
@@ -392,15 +343,13 @@ The Tonic starter doesn't include this folder, so you'll have to create it yours
 
 You can create a new folder in your codespace by right-clicking underneath **tonic-starter.gemspec** then clicking **"New Folder..."**.
 
-Let's open your codespace and create the `_layouts` folder now.
-
 Creating a layout is as simple as adding a **.html** file to the `_layouts` folder.
 
 To allow for different types of content, your theme can have as many layouts as you want.
 
 For now, though, let's right-click on the `_layouts` folder and create just one file called **default.html**.
 
-Here's the code I'd like you to put inside of it.
+Put this code inside it.
 
 ```
 <html>
@@ -440,7 +389,7 @@ However, these changes will be helpful to us later on!
 
 ## Includes
 
-In the last task, I showed you how to add a basic layout to your Jekyll theme using HTML.
+In the last section, I showed you how to add a basic layout to your Jekyll theme using HTML.
 
 As you add more features, however, that layout will become more difficult to manage.
 
@@ -462,22 +411,22 @@ Similar to layouts, you create an include by adding a **.html** file to this fol
 
 This time, however, the files don't have to be full pages!
 
-Let's open your codespace and create the `_includes` folder now.
+Create the `_includes` folder next to `_layouts`.
 
 We're going to make an include for the HTML **head** tag.
 
-Rather than containing content you can see, like the **body** tag the **head** tag allows you to _configure_ a page using settings you can't always see.
+The **body** tag holds the content you can see. The **head** tag instead _configures_ a page using settings you can't always see.
 
 It's sort of like HTML's version of the `_config.yml` file!
 
 Let's create a file inside the `_includes` folder called **head.html**.
 
-Here's the code I'd like you to put inside of it.
+Put this code inside it.
 
 ```
 <head>
   <title>{{ page.title }} | {{ site.title }}</title>
-  
+
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
@@ -503,7 +452,7 @@ Now, when you run **jekyll serve**, the page will still look the same...
 
 ## Sass
 
-This task is a difficult one, but I promise it'll be worth it!
+This part is a difficult one, but I promise it'll be worth it!
 
 You've probably noticed that your theme looks a little... plain.
 
@@ -513,7 +462,7 @@ Every other website out there has a style that makes it unique...
 
 But right now, your theme has no style at all!
 
-This is the task where you'll learn to change that.
+This is where you'll learn to change that.
 
 The language that styles are made of is called **CSS**.
 
@@ -539,9 +488,7 @@ Don't worry - if you know CSS already, it's not too big of a change.
 
 All of your theme's Sass code lives in a folder called `_sass`.
 
-This is the last main folder you'll create that starts with an underscore!
-
-Let's open your codespace and create the `_sass` folder now.
+Create it now. It's the last main folder you'll create that starts with an underscore!
 
 Each **.scss** file in the `_sass` folder is understood to be a single **partial**.
 
@@ -551,7 +498,7 @@ For example, you could have one partial for basic styles, one for text, and one 
 
 Let's add a file to the `_sass` folder called **base.scss**.
 
-Here's the code I'd like you to put inside of it.
+Put this code inside it.
 
 ```
 body {
@@ -579,24 +526,16 @@ Inside, create a new **.scss** file with the _same name as your theme._
 
 ![my theme scss](https://cdn.hackclub.com/01a2b5bd-d7bc-7bb1-8356-b27df2a25371/my_theme_scss.png)
 
-This is the code I'd like you to put inside that file.
+Put this code inside that file.
 
 ```
 ---
 ---
 
-@import "base.scss";
+@use "base";
 ```
 
-All it does is import the partial that we added to the `_sass` folder.
-
-From now on, you might see an error coming from this new file.
-
-![scss error](https://cdn.hackclub.com/01a2b5bd-d863-71e7-946f-5af92c97a7f8/scss_error.png)
-
-Don't worry - this error can be safely ignored!
-
-Because the file has a front matter block inside, Jekyll will know what to do with it.
+The two lines of dashes are an empty front matter block. They tell Jekyll to process this file. [`@use`](https://sass-lang.com/documentation/at-rules/use/) loads `_sass/base.scss` and includes its CSS. If your editor underlines the dashes, check the terminal where Jekyll is running. A successful build should produce `_site/assets/my-theme.css` with your own theme name.
 
 Lastly, we need to tell Jekyll to actually use the styles that we added!
 
@@ -622,7 +561,7 @@ There's only one problem that I can see...
 
 The colors are still the same!
 
-I'd like you to go back to the **base.scss** file in the `_sass` folder and change the colors.
+Go back to `_sass/base.scss` and change the colors.
 
 For each color code, if you click on the square next to it...
 
@@ -638,7 +577,7 @@ Going forward, the example theme I'll be showing you will be pink!
 
 ![pink index md](https://cdn.hackclub.com/01a2b5bd-db21-7041-b105-3adc2eed989f/pink_index_md.png)
 
-Now that you know the basics of Sass, I'd like to see you do some more with it.
+Want to try a little more Sass?
 
 Maybe you could add a subtle _background image_ to the **body** or replace the solid color with a _gradient_.
 
@@ -716,75 +655,101 @@ Instead of making people download and copy files...
 
 They can just add one line to their Gemfile and run **bundle install**!
 
-To publish your theme as a gem, you'll need a **.gemspec** file in your repository root.
+To publish your theme as a gem, you need a **.gemspec** file in your repository root.
 
 This file tells RubyGems everything it needs to know about your theme.
 
-Let's create one!
+### Fill in the gemspec
 
-A basic gemspec includes your theme name, version, description, author info, and which files to include.
+The Tonic starter already has a gemspec, called **tonic-starter.gemspec**, with several values left empty. Rename it to match your theme, for example **your-theme-name.gemspec**, then fill it in like this:
 
-The most important parts are the **files** list and the `add_runtime_dependency` for Jekyll.
+```ruby
+# coding: utf-8
+# frozen_string_literal: true
 
-Make sure to exclude development files like **.git**, `node_modules`, and any build artifacts!
+Gem::Specification.new do |spec|
+  spec.name = "your-theme-name"
+  spec.version = "0.1.0"
+  spec.authors = ["Your Name"]
+  spec.email = ["you@example.com"]
 
-You should also set a proper **homepage** URL pointing to your GitHub repository.
+  spec.summary = "A short sentence about your theme."
+  spec.homepage = "https://github.com/your-username/your-repo"
+  spec.license = "MIT"
 
-Once you have your gemspec file ready, there's one more step...
+  spec.files = `git ls-files -z`.split("\x0").select { |f| f.match(%r!^(assets|_layouts|_includes|_sass|LICENSE|README|_config\.yml|404\.md)!i) }
 
-Now you need to create an account on **rubygems.org** and get your API key.
+  spec.add_runtime_dependency "jekyll", "~> 4.4"
+  spec.add_runtime_dependency "jekyll-sass-converter", "~> 3.0"
 
-Once you have that, you can build and push your gem with just two commands:
+  spec.add_development_dependency "bundler"
+end
+```
 
-`gem build your-theme-name.gemspec` and `gem push your-theme-name-*.gem`
+- **name** is what people type to install your theme. It must not already be taken on RubyGems, and your stylesheet in `assets` should have the same name.
+- **version** starts at `0.1.0`. You can't publish the same version twice, so raise it every time you release a change: `0.1.1` for a bug fix, `0.2.0` for a new feature.
+- **authors**, **email** and **summary** describe the gem. Anyone who downloads it can see them, so only put in an email address you're happy to make public.
+- **license** says what others may do with your theme. If you write `MIT`, add a `LICENSE` file with the MIT text to your repository too.
+- **files** is the list of what goes into the gem: the folders you made, plus the licence and README. It asks Git for the list, so **commit your new files first**.
 
-Let's set up your gemspec file and publish your first version!
+### Build, test and publish
 
-Create a **.gemspec** file for your theme, then let me know when you've done that.
+Stop the preview with Ctrl+C, save the renamed gemspec, then build the site and package the theme. Replace `your-theme-name` in all the commands with your gem's name.
 
-Before we wrap up, here are three important tips for gem publishing:
+```sh
+bundle install
+bundle exec jekyll build
+gem build your-theme-name.gemspec
+gem specification ./your-theme-name-0.1.0.gem files
+```
 
-First, always test your gem locally before publishing by running **gem build** and **gem install** with the generated **.gem** file.
+Check the list for your layout, head include, stylesheet and Sass partial. If something is missing, make sure Git tracks it and build again. That local gem is a finished, shareable theme. You can skip straight to GitHub Pages if you only want a demo.
 
-Second, use semantic versioning - start with **0.1.0** and increment appropriately for bug fixes, features, and breaking changes.
+To publish publicly, [create a RubyGems account](https://rubygems.org/sign_up), check the [publishing instructions](https://guides.rubygems.org/make-your-own-gem/) and run the following.
 
-Third, consider adding a `_sass` folder and proper file organization to make your gem more professional!
+```sh
+gem push your-theme-name-0.1.0.gem
+```
 
-Remember, once your gem is published, people can install your theme by adding it to their Gemfile:
+The first time, it asks you to sign in to RubyGems. Follow the instructions it prints.
 
-**gem "your-theme-name"** - just like that!
+Once your gem is published, people can use your theme on their site. They add this line to their Gemfile:
 
-They'll also need to update their `_config.yml` to set **theme: your-theme-name** and then run **bundle install** to get everything set up automatically.
+```ruby
+gem "your-theme-name"
+```
+
+set this in their `_config.yml`:
+
+```yaml
+theme: your-theme-name
+```
+
+and run `bundle install`. Their pages use your design by putting `layout: default` in the front matter.
 
 Congratulations - you're now ready to share your theme with the world!
 
 ## GitHub Pages
 
-After making this beautiful theme, you may want to show it to the world
-
-To get millions and millions of downloads
+After making this beautiful theme, you may want to show it to the world.
 
 The best way to showcase a theme is with a demo!
 
-But you don't want to let Jekyll run 24/7 just to show it
+But you don't want to keep Jekyll running all day just to show it.
 
-That's where GitHub Pages comes to save you
+That's where GitHub Pages comes in. It hosts a static website on its domain for free.
 
-It lets you host a static website on their domain for free
+The catch is that GitHub's built-in Jekyll build only allows [certain themes and plugins](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/about-github-pages-and-jekyll), and it uses its own versions of them.
 
-The thing is that you don't have control over how it will look on the user's end
+But don't worry, GitHub also has a wonderful tool called **Actions**, which runs a list of steps (a _workflow_) for you every time you push.
 
-Because they have a [whitelist](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/about-github-pages-and-jekyll#themes) for what we can use
+Instead of letting GitHub build our site its way, we'll build it ourselves.
 
-But don't worry, GitHub also has a wonderful tool called  Workflows!
+In your repository, make a folder called `.github`, a folder called `workflows` inside it, and a file called `jekyll.yml` inside that.
 
-Instead of letting GitHub build our site, we'll do it ourself
+Put this workflow in the file:
 
-First, we'll need to create a file named 'jekyll.yml' inside '.github/workflows' that you also need to make
-
-Now, let's write our workflow
-
-```
+```yaml
 name: Deploy Jekyll site to Pages
 
 on:
@@ -807,10 +772,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Setup Ruby
-        uses: ruby/setup-ruby@v1.263.0
+        uses: ruby/setup-ruby@v1.353.0
         with:
           ruby-version: '3.4'
           bundler-cache: true
@@ -818,7 +783,7 @@ jobs:
 
       - name: Setup Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Build with Jekyll
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
@@ -826,7 +791,7 @@ jobs:
           JEKYLL_ENV: production
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
 
   deploy:
     environment:
@@ -837,20 +802,20 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
 ```
 
-We now build our site ourselves without GitHub restrictions ⛓️‍💥
+The `build` job installs Ruby and your gems and runs `jekyll build`. The `deploy` job then puts the result online. Commit and sync this file.
 
-We just need to tell GitHub to use our workflow, which is even easier
+Then we just need to tell GitHub to use our workflow, which is even easier.
 
-Just go back to your GitHub repository and straight to Settings
+Go back to your GitHub repository and open **Settings**.
 
-In the Pages section, just change 'Deploy from a branch' to 'GitHub Actions'
+In the **Pages** section, change **Deploy from a branch** to **GitHub Actions**.
 
 ![github pages workflow](https://cdn.hackclub.com/01a2b5bd-dbec-7d0b-979d-5e0fc354af87/github_pages_workflow.png)
 
-After waiting a bit for your site to deploy...
+Open the **Actions** tab and wait for the workflow to get a green check mark. If it ran before you changed the setting, choose it in the list and click **Run workflow**.
 
-You can go to https://username.github.io/repo and see your beautiful site
+Open the published URL in **Settings → Pages**. Check that the title and your chosen colours appear. If the page is unstyled, check that the CSS filename matches your theme and that the link uses `relative_url`.

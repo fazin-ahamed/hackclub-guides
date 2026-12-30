@@ -33,7 +33,7 @@ Let's break it down into parts.
 
 ## Outline
 
-We'll start with the outline of the leaf.
+We'll start with the outline of the leaf. Keep the `// center piece` and `// draw it` sections at the very end of the program. All our changes go above them.
 
 <img
   width="382"
@@ -83,7 +83,7 @@ drawLines(finalLines);
   src="https://cdn.hackclub.com/01a29d45-b2b7-74f9-8f48-e4fc1d2be201/c919b844-9106-488c-840f-a93bb48d0729.png"
 />
 
-We can make this line smooth using a NURBS curve.
+We can make this line smooth using a NURBS curve. Replace the `topEdge` definition with this one.
 
 ```js
 const topEdge = [
@@ -102,7 +102,7 @@ const topEdge = [
   src="https://cdn.hackclub.com/01a29d45-b33e-79b5-99d3-4497b39744d9/1ed396a9-41bd-42d6-bd60-95dd8eea3719.png"
 />
 
-Let's make the bottom edge too.
+Let's make the bottom edge too. Here’s how the section from `const topEdge` through `bt.join(finalLines, topEdge)` should look now. The `...` lines just stand for code you already have.
 
 ```js
 ...
@@ -132,7 +132,7 @@ bt.join(finalLines, topEdge);
   src="https://cdn.hackclub.com/01a29d45-b3df-7194-b930-3a3da0b12251/88b1ccfb-0811-49bf-80f5-ce3cf7c93609.png"
 />
 
-Now we can add some noise to make the leaf look a bit more organic.
+Now we can add some noise to make the leaf look a bit more organic. Replace the last `bt.join(finalLines, topEdge);` line with the following.
 
 ```js
 bt.iteratePoints(topEdge, (pt, t) => {
@@ -228,7 +228,7 @@ bt.join(finalLines, makeVeins());
   src="https://cdn.hackclub.com/01a29d45-b5d7-7a6e-b7d0-e9d2dd238cf7/03698576-c5ec-4aaf-9168-7bcaa90274bf.png"
 />
 
-Let's randomly trim each vein with every fifth being a bite longer.
+Let's randomly trim each vein, with every fifth one a bit longer. Inside the loop in `makeVeins`, replace the `if (r < 0.01) continue;` line with this block.
 
 ```js
 if (r < 0.01) continue;
@@ -248,7 +248,7 @@ bt.trim(line, 0, trimTo);
   src="https://cdn.hackclub.com/01a29d45-b6ac-7320-8233-9198bcb4efd9/46cfb081-9b3c-4e1f-bca6-336be48e1828.png"
 />
 
-And let's randomly break up these lines.
+And let's randomly break up these lines. Add this right after `bt.trim`, before `bt.join(veins, line);`.
 
 ```js
 bt.resample(line, .03);

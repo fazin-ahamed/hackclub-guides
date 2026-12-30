@@ -12,6 +12,7 @@ difficulty: intermediate
 time: "1 hour"
 finish: false
 imported: true
+changed: improved
 ---
 
 VS Code Extensions can be made available to the public by publishing them through the VS Code Marketplace, the Open VSX Registry, or distributing them manually via GitHub Releases.
@@ -19,12 +20,12 @@ This guide shows how to package your extension as a `.vsix` file and publish it 
 
 :::note[Not sure which publishing method to use?]
 - **VS Code Marketplace** is the official Microsoft store, requires a one-time publisher setup, and reaches the widest VS Code audience.
-- **Open VSX Registry** is a free, open alternative used by VS Codium and other editors — no fees required.
+- **Open VSX Registry** is a free, open alternative used by VSCodium and other editors — no fees required.
 - **GitHub Releases** is best for direct distribution or when you want full control over versioning without going through a store.
 :::
 
 ## Before you publish
-Before packaging, double-check that every part of your extension works as intended.
+Start with an existing extension project and a current Node.js LTS release. Open the folder containing `package.json`, install its dependencies with `npm install` and check that the extension works.
 
 **Test the extension locally**
 
@@ -53,95 +54,44 @@ Run the following command from your project root to produce a `.vsix` file:
 vsce package
 ```
 
-**You now have a `.vsix` file ready to publish!**
+Check the contents with `vsce ls` before sharing. In VS Code, choose **Extensions → … → Install from VSIX**, open the generated file and try your command in a normal window. You now have a tested local build.
 
 ---
 
 ## Option 1 — VS Code Marketplace
 
-The official Microsoft marketplace. Requires a free Azure DevOps account and publisher setup.
+Use Microsoft's [manual upload option](https://code.visualstudio.com/api/working-with-extensions/publishing-extension) for the file you just tested.
 
-### Account Setup
+1. Sign in to [publisher management](https://marketplace.visualstudio.com/manage) with a Microsoft account. Create a publisher if you don't have one.
+2. Copy its **ID** into `publisher` in `package.json`. If this changes the manifest, run `vsce package` again and retest the new file.
+3. Select your publisher, choose **New extension → Visual Studio Code**, and upload the `.vsix` file. Review the package details and confirm the upload.
+4. Check the status in the dashboard. Once validation finishes, search for your extension in VS Code and check the publisher and version.
 
-**Create a Microsoft account**
-
-You'll need a Microsoft account to sign in to Azure DevOps and the VS Code Marketplace publisher dashboard.
-
-**Create an Azure DevOps organization**
-
-Go to [dev.azure.com](https://dev.azure.com) and create a new organization. This is needed to generate a Personal Access Token (PAT).
-
-**Generate a Personal Access Token (PAT)**
-
-In your Azure DevOps organization, go to **User Settings → Personal Access Tokens** and create a token with the **Marketplace (Manage)** scope. Copy and save this token — you'll need it to publish.
-
-**Create a publisher**
-
-Go to the [VS Code Marketplace publisher management page](https://marketplace.visualstudio.com/manage) and create a new publisher. The publisher name must match the `publisher` field in your `package.json`.
-
-### Publishing
-
-**Log in with your PAT**
-
-```bash
-vsce login <your-publisher-name>
-```
-
-Enter your Personal Access Token when prompted.
-
-**Publish the extension**
-
-```bash
-vsce publish
-```
-
-This packages and uploads your extension to the Marketplace in one step. Alternatively, upload the `.vsix` file manually through the publisher dashboard.
-
-**Wait for the review process**
-
-Microsoft reviews new extensions before they go live. Review time can vary.
-
-**Confirm the listing is live**
-
-Once approved, your extension will appear in the VS Code Marketplace and be installable directly from the VS Code Extensions panel.
+For later versions, use the update action on the existing listing. The dashboard handles sign-in, so this workflow needs no Azure DevOps personal access token.
 
 ---
 
 ## Option 2 — Open VSX Registry
 
-A free, open-source alternative to the VS Code Marketplace, compatible with VS Codium and other editors based on VS Code.
+A free, open-source alternative to the VS Code Marketplace, compatible with VSCodium and other editors based on VS Code.
 
 ### Account Setup
 
-**Create an Eclipse Foundation account**
+Follow the [Open VSX publishing instructions](https://github.com/eclipse-openvsx/openvsx/wiki/Publishing-Extensions) to link your Eclipse Foundation and GitHub accounts, sign the Open VSX Publisher Agreement and create an [access token](https://open-vsx.org/user-settings/tokens).
 
-Register at [open-vsx.org](https://open-vsx.org) using your GitHub account or by creating an Eclipse Foundation account.
-
-**Create a namespace**
-
-Your namespace is equivalent to a publisher name. Create one that matches the `publisher` field in your `package.json`.
-
-**Generate an access token**
-
-In your Open VSX account settings, generate an access token. Save it — you'll need it to publish.
-
-**Install the Open VSX publishing tool**
-
-```bash
-npm install -g ovsx
-```
+Store it in the `OVSX_PAT` environment variable for this session. For example, in Bash, `read -rs OVSX_PAT` reads the token without echoing it. Paste it, press Enter, then run `export OVSX_PAT`.
 
 ### Publishing
 
-**Publish the extension**
+Use the `publisher` ID from `package.json` in place of `your-namespace`. Only create the namespace the first time. If it already exists, make sure you have publishing access. Change the filename to the one you built.
 
 ```bash
-ovsx publish <your-extension.vsix> -p <your-access-token>
+npx ovsx create-namespace your-namespace
+npx ovsx publish your-extension.vsix
+unset OVSX_PAT
 ```
 
-**Confirm the listing is live**
-
-Open VSX does not have a manual review step — your extension should be available on [open-vsx.org](https://open-vsx.org) shortly after upload.
+Check the version on [Open VSX](https://open-vsx.org/).
 
 ---
 

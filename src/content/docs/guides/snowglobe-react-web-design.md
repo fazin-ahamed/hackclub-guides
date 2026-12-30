@@ -12,9 +12,10 @@ difficulty: intermediate
 time: "3 to 4 hours"
 finish: false
 imported: true
+changed: improved
 ---
 
-In this guide, you'll build a personal website in React that actually looks like someone made it, not like every other template on the internet. You'll learn the React basics (components, props, and state) while making real design choices: your colors, your sizes, your fonts, the story your site tells, and how it moves and sounds. By the end (about 3-4 hours), you'll have a site that is very much yours, live on the internet, with a README that's ready to ship.
+In this guide, you'll build a personal website in React that actually looks like someone made it, not like every other template on the internet. You'll learn the React basics (components, props, and state) while making real design choices: your colors, your sizes, your fonts, the story your site tells, and how it moves and sounds. By the end (about 3-4 hours), you'll have a site that is very much yours, live on the internet, with a README that explains how you built it.
 
 ![four example color palettes from the website design guide](https://cdn.hackclub.com/01a2b495-49f3-7ba4-a81d-eebea5139e87/react-web-design.jpg)
 
@@ -30,7 +31,7 @@ Keep these open in another tab, you'll be flipping back to them a lot:
 
 Most sites today look the same: white background, gray text, a blue button, a hero image, three cards in a row. You don't have to do that. You can have custom fonts, custom sounds, custom art, custom everything. This guide gives you the skeleton, but every single design choice in it is a placeholder waiting for you to replace it.
 
-1. Click through [website-design-guide.vercel.app](https://website-design-guide.vercel.app) from start to end. It's quick, and everything after this slide builds on it.
+1. Click through [website-design-guide.vercel.app](https://website-design-guide.vercel.app) from start to end. It's quick, and it has examples you can refer back to.
 2. Think of 3-5 websites you love, a game's site, a band's site, a friend's portfolio. Don't copy them, just notice what they have in common.
 3. Write down 3 words for how you want your site to feel. Cozy? Chaotic? Spooky? Dreamy? Like a zine? Those 3 words will decide everything else.
 
@@ -42,7 +43,7 @@ Designers keep a little document of every decision they make, so the site stays 
 
 `DESIGN.md`:
 
-```markdown
+```text
 # my design guide
 
 ## colors
@@ -74,7 +75,7 @@ landing -> about me -> things I made -> say hi -> the end
 
 ### Install Node
 
-React runs on Node, so you need that first.
+Vite uses Node to run the development server and build your site.
 
 1. Go to nodejs.org and download the LTS version, then install it like any app.
 2. Open a terminal and run node -v. If you see a version number, you're good.
@@ -100,8 +101,8 @@ npm run dev
 
 Vite gave you a demo page with a spinning logo and a counter. Three files matter: main.jsx starts everything up, App.jsx is your whole page, and index.css is where your styles go. Everything else you can mostly ignore for now.
 
-1. Open src/App.jsx and delete everything inside the return ( ... ) except one empty <main></main>.
-2. Delete the import lines at the top that you're no longer using (the logos and App.css).
+1. Open src/App.jsx and delete everything inside the return ( ... ) except one empty `<main></main>`.
+2. Delete the imports and any demo state that you're no longer using. Keep the `App` function and its default export.
 3. Open src/index.css and delete everything in it. Yes, everything, we're starting from zero on purpose.
 4. Make a new folder inside src called components. Your pieces of the site will live there.
 
@@ -212,7 +213,7 @@ button {
 
 ### Three Sizes, No More
 
-Your site usually needs only three text sizes: one for headings, one for subheadings, and one for body text. More than that starts to look messy. Using vh (a percentage of the screen's height) means your text grows and shrinks with the screen.
+Your site usually needs only three text sizes: one for headings, one for subheadings, and one for body text. More than that starts to look messy. Using vh (a percentage of the screen's height) means your text grows and shrinks with the screen. Use `max()` with a minimum in `rem` so it stays legible on short screens.
 
 1. Pick a body size first, something easy to read, around 2-2.5vh.
 2. Make your heading noticeably bigger, around 1.5-2x your body size.
@@ -239,12 +240,11 @@ You need one or two fonts, but never more than two. One for headings, which can 
 > Making a font out of your own handwriting is honestly one of the best ways to make your site feel like you. It takes about 20 minutes.
 
 - [fonts.google.com](https://fonts.google.com): the easiest to use on the web
-- [fontspace.com](https://www.fontspace.com): more fun and weird fonts
 - [calligraphr.com](https://www.calligraphr.com/en/): turn your own handwriting into a font!
 
 ### Add Sizes and Fonts to Your CSS
 
-On Google Fonts, pick your fonts, click Get font, then Get embed code, and copy the @import line. It goes at the very top of index.css. Then add your sizes and fonts as variables next to your colors.
+On Google Fonts, pick your fonts, click Get font, then Get embed code, and copy the @import line. It goes at the very top of `index.css`, above the colors you already added. Merge the new variables and styles below into the existing rules, keeping your own palette and button styles.
 
 `src/index.css`:
 
@@ -260,9 +260,9 @@ On Google Fonts, pick your fonts, click Get font, then Get embed code, and copy 
   --light: #f8fafc;
   --dark: #282934;
 
-  --heading: 4vh;
-  --subheading: 3.25vh;
-  --body: 2.5vh;
+  --heading: max(2rem, 4vh);
+  --subheading: max(1.4rem, 3.25vh);
+  --body: max(1rem, 2.5vh);
 
   --heading-font: "Gochi Hand", cursive;
   --body-font: "Nunito", sans-serif;
@@ -427,9 +427,9 @@ export default function App() {
 
 ### Animations Are Movement, Not Decoration
 
-Good animation helps people follow what's happening, like a new chapter fading in so you notice it arrived. There are only four building blocks: fade (opacity), slide (moving on x or y), scale (growing or shrinking), and rotate. Stagger (things arriving one after another) and delay make them feel alive.
+Good animation helps people follow what's happening, like a new chapter fading in so you notice it arrived. Here are four building blocks: fade (opacity), slide (moving on x or y), scale (growing or shrinking), and rotate. Stagger (things arriving one after another) and delay make them feel alive.
 
-1. Watch the four on the right, and hit replay a few times.
+1. Try the CSS below. Click **keep going** to see the new section fade and slide into place. Then try changing `translateY(24px)` to `scale(0.9)` and `translateY(0)` to `scale(1)`. Reload and click again to compare.
 2. Pick one or two that match your 3 words. Dreamy? Slow fades. Playful? Bouncy scales. Chaotic? Spin everything (please don't actually).
 3. Write your choice in DESIGN.md.
 
@@ -482,8 +482,8 @@ section {
 
 The CSS above uses a variable called --i to delay each card a little more than the last. Hand it to each card from your .map(), using its position in the list.
 
-1. Pass style={{ "--i": i }} to each card.
-2. In ProjectCard, accept style as a prop and put it on the <article>.
+1. Pass `style={{ "--i": i }}` to each card.
+2. Change the parameter in `ProjectCard` to `{ name, blurb, link, style }` and put `style={style}` on the `<article>`.
 3. Try hover, tap, and tilt effects too. What feels right for your 3 words? Bouncy? Slow and dreamy? Snappy?
 
 `src/components/ThingsIMade.jsx`:
@@ -523,7 +523,7 @@ export default function SoundButton({ soundOn, onClick, children }) {
       audio.current ??= new Audio(click);
       audio.current.volume = 0.3;
       audio.current.currentTime = 0;
-      audio.current.play();
+      audio.current.play().catch(() => console.warn("Could not play the click"));
     }
     onClick();
   }
@@ -542,37 +542,50 @@ export default function SoundButton({ soundOn, onClick, children }) {
 
 Final rule of sound: less is usually better, and make it optional. If people can't turn it off, they will hate it eventually. Keep the setting in state, start with it off, and give people a little toggle.
 
-`src/App.jsx`:
+Replace `src/App.jsx` with this version. The toggle sits above the chapters. `SoundButton` takes the place of the old **keep going** button inside the same `!finished` check.
 
 ```jsx
-// in App.jsx
-const [soundOn, setSoundOn] = useState(false);
+import { useState } from "react";
+import SoundButton from "./components/SoundButton";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import ThingsIMade from "./components/ThingsIMade";
+import SayHi from "./components/SayHi";
 
-<button className="mute" onClick={() => setSoundOn(!soundOn)}>
-  {soundOn ? "sound on" : "sound off"}
-</button>
+// the order here IS the story
+const chapters = [Hero, About, ThingsIMade, SayHi];
 
-<SoundButton soundOn={soundOn} onClick={() => setStep(step + 1)}>
-  keep going →
-</SoundButton>
+export default function App() {
+  const [step, setStep] = useState(0);
+  const [soundOn, setSoundOn] = useState(false);
+  const finished = step === chapters.length - 1;
+
+  return (
+    <main>
+      <button className="mute" aria-pressed={soundOn} onClick={() => setSoundOn(!soundOn)}>
+        {soundOn ? "sound on" : "sound off"}
+      </button>
+      {chapters.slice(0, step + 1).map((Chapter, i) => (
+        <Chapter key={i} />
+      ))}
+
+      {!finished && (
+        <SoundButton soundOn={soundOn} onClick={() => setStep(step + 1)}>
+          keep going →
+        </SoundButton>
+      )}
+    </main>
+  );
+}
 ```
 
-> Commit! Your site now moves and makes noise. That's already more than most websites do.
+Reload the page and open the first chapter in silence. Turn sound on and click **keep going** again. You should hear one click. Turn it off again and check that the final chapter still opens and the button disappears.
 
 ## Make It Yours
 
-### Don't Ship This Guide
+### Give the page your own voice
 
-This is the most important slide. Right now, if you followed every step exactly, your site is a copy of this guide. Before you go any further, go back and make sure these are all yours:
-
-1. Your own palette, not #2B4162 and #68D8F4.
-2. Your own fonts, not Gochi Hand and Nunito.
-3. Your own story and words, not hi, I'm ____ and things I made.
-4. Your own ONE action, not necessarily a keep going button.
-5. Your own sound, if you're using one.
-6. At least two or three ideas from the next slide (or your own wild ones).
-
-> Think of the code here as a sketch you trace over once, then put away. The site you ship should be one only you could have made.
+Go back to the three words in `DESIGN.md`. Do your colors, fonts, words and sound fit? Replace the example projects and `#` links with your own. Try changing the way you reveal a chapter, too.
 
 ### Ideas to Steal (and Twist)
 
@@ -590,18 +603,18 @@ Here are a bunch of ways to push it further. Pick the ones that fit your story, 
 
 > Every idea you add here is something you can brag about in your README. Write down what you added as you go!
 
-## Ship It
+## Share It
 
 ### Deploy It
 
-To ship, your site needs a live demo link, a link anyone can open. Vercel is the easiest way to put a React + Vite site online, and it's free.
+Run `npm run build` to catch any missing imports, then commit and push your changes. Here's how to get a live link with Vercel.
 
 1. Go to vercel.com and sign up with your GitHub account.
 2. Click Add New, then Project, and import your my-site repository.
 3. Vercel figures out it's a Vite app on its own. Just click Deploy.
 4. In a minute you'll get a link like my-site.vercel.app. That's your demo link!
 
-> Every time you git push, Vercel rebuilds your site by itself. Prefer GitHub Pages? That works too, check the [deploying guide](https://snowglobe.hackclub.com/portal/guides/deploying).
+> Every time you git push, Vercel rebuilds your site by itself. For GitHub Pages, see [Vite’s deployment guide](https://vite.dev/guide/static-deploy.html#github-pages).
 
 ### Write a Good README
 
@@ -614,7 +627,7 @@ You need a good README. It should show what your project is (add pictures!), how
 
 `README.md`:
 
-```markdown
+```text
 # ____'s little corner of the internet
 
 ![a screenshot of my site](screenshot.png)

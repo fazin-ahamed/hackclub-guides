@@ -12,13 +12,14 @@ difficulty: beginner
 time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28ff2-436f-770b-9cd2-244c77857461/0screenshot_2020-10-10_at_6.17.58_am.png"
 imported: true
+changed: improved
 ---
 
-We've all mashed our fingers on a piano, thinking we're creating something amazing (of course you are!). Ok, maybe that's just me. Today, I thought it'd be cool if we created a piano using HTML & JS all with the help of a great libary called [Tone.js](http://tonejs.github.io/)!
+We've all mashed our fingers on a piano, thinking we're creating something amazing (of course you are!). Ok, maybe that's just me. Today, I thought it'd be cool if we created a piano using HTML & JS all with the help of a great library called [Tone.js](https://tonejs.github.io/)!
 
 ## Getting started
 
-You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/guides/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
+You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/docs/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
 
 During this workshop, I want to focus on the JavaScript that runs the project, so I've prepared the page and its styles for you to paste in. `script.js` stays empty for now.
 
@@ -41,7 +42,7 @@ Then replace the whole `<body>` with this one. It should end up looking like thi
       Let's make some noise!
     </p>
     <p>
-      Click the <kbd>S</kbd> key to make a middle C (or C4), then
+      Press the <kbd>S</kbd> key to make a middle C (or C4), then
       <kbd>D</kbd> to make D4 and so on up until B4 with the <kbd>K</kbd> key.
     </p>
   </div>
@@ -54,12 +55,12 @@ Then replace the whole `<body>` with this one. It should end up looking like thi
     <span class="key" id="A"><strong>A</strong></span>
     <span class="key" id="B"><strong>B</strong></span>
   </div>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.52/Tone.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tone@15.1.22/build/Tone.js"></script>
   <script src="script.js"></script>
 </body>
 ```
 
-I'll quickly break this down. The class applied to the `<body>` tag ensures that the Github Markdown styles are applied. Then in the first `<div>` tag we provide a basic introduction to the site. Then in the second `div` there are a `span` element for each key we will be using. Then at the end, we add all of our Javascript scripts. This goes in `style.css`:
+I'll quickly break this down. The class applied to the `<body>` tag ensures that the Github Markdown styles are applied. Then in the first `<div>` tag we provide a basic introduction to the site. Then in the second `div` there is a `span` element for each key we will be using. Then at the end, we add all of our JavaScript scripts: first Tone.js, then our own `script.js`, which uses it. This goes in `style.css`:
 
 ```css
 body {
@@ -72,6 +73,8 @@ body {
 }
 
 .key {
+  box-sizing: border-box;
+  color: black;
   height: 400px;
   width: 14.2857142857%;
   float: left;
@@ -87,7 +90,7 @@ body {
 }
 ```
 
-First, the `body` tag is set to have a width and centered using `margin: auto;`. Secondly, we set the `#piano` div to have a height of 400px. As there is very little content in the keys, this will make sure they are big and look realistic. Next we make each key have the correct height, have a width of one seventh of the div, it has a border and a background of white. Lastly, the B key will have a right border as it comes at the end.
+First, the `body` tag is set to have a width and centered using `margin: auto;`. Secondly, we set the `#piano` div to have a height of 400px. As there is very little content in the keys, this will make sure they are big and look realistic. Next we make each key have the correct height, have a width of one seventh of the div, it has a border and a background of white. `box-sizing: border-box` counts the border and padding as part of that width and height, so all seven keys fit on one row. Lastly, the B key will have a right border as it comes at the end.
 
 I hope you understand the starter, now you may be getting bored so let's get making!
 
@@ -95,7 +98,7 @@ I hope you understand the starter, now you may be getting bored so let's get mak
 
 From here on out, we'll be writing our code in the `script.js` file so load that up in the editor.
 
-To play a note in our project we will have the user press a key on their keyboard. Javascript has an event for this: `document.onkeydown`. This is fired when ever a key is pressed down.
+To play a note in our project we will have the user press a key on their keyboard. JavaScript has an event for this: `document.onkeydown`. This is fired whenever a key is pressed down.
 
 For example, in the below snippet:
 
@@ -107,30 +110,22 @@ document.onkeydown = function (e) {
 
 Whenever a key is pressed it will log 'Key pressed!'. You can try it too! Just type this into your `script.js` file, save, click on your page and press a key. You should see the logs in the console.
 
-The next step is knowing what key we pressed, we want to get a bit more info to do that. We can do this with the following snippet. Building on top of our previous function, we are now getting data from the browser through the event. In this data we get a keyCode this can be used to identify the key that was pressed. The snippet gets all the information from the event that fired the function.
+The next step is knowing what key we pressed, we want to get a bit more info to do that. The browser passes our function an event (`e`) that describes what happened, and `e.code` tells us which physical key was pressed:
 
 ```javascript
 document.onkeydown = function (e) {
-  e = e || window.event
-  var key = e.which || e.keyCode
-  console.log(key)
+  console.log(e.code)
 }
 ```
 
-What this code does is it get's the event (the key being pressed) information happening. It then extracts the key code from that information. The use of `||` is as a browser fallback as some browsers have different APIs.
+Save, click on your page, press some keys and watch the console. Each key has its own name: the `S` key is `KeyS`, the `D` key is `KeyD`, the space bar is `Space`. `e.code` names the key by where it sits on the keyboard, so our piano keys stay next to each other even on keyboards with a different layout. ([MDN has the full story](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code).)
 
-You'll see that when running this, our key is a number!? That's because each key has it's own code. [keycode.info](https://keycode.info/) is a super handy tool to help you identify the codes for each key.
-
-<img src="https://cdn.hackclub.com/01a28ff2-3e82-7c63-a13a-60c5e3f29a89/screenshot_2020-09-17_at_7.14.26_pm.png" width="380" alt="keycode.info's UI">
-
-Now that we know how to identify the key, let's only log the event if it is the `s` key. It's keycode is `83` We'll use an if/else statement for this.
+Now that we know how to identify the key, let's only log the event if it is the `S` key. We'll use an if statement for this.
 
 ```javascript
 document.onkeydown = function (e) {
-  e = e || window.event
-  var key = e.which || e.keyCode
-  if (key === 83) {
-    console.log('S had been pressed')
+  if (e.code === 'KeyS') {
+    console.log('S has been pressed')
   }
 }
 ```
@@ -139,16 +134,25 @@ We've done it!
 
 ## Playing a sound
 
-Now it's time to play a sound with Tone.js! First let's start up Tone.js, add the following to the top of the Javascript file:
+Now it's time to play a sound with Tone.js! First let's create a synth, add the following to the top of the JavaScript file:
 
 ```javascript
-Tone.start()
 const synth = new Tone.Synth().toDestination()
 ```
 
-This starts up Tone.js and then creates a synth for us to play a note.
+This creates a synth for us to play a note. Browsers don't let a page make sound until you've clicked or pressed something on it, so we also have to start Tone.js when a key is pressed. Replace the key handler with this `async` version. `await Tone.start()` waits for the audio system to be ready before we play anything.
 
-We're going to do this in a Javascript function, to make our clean.
+```javascript
+document.onkeydown = async function (e) {
+  if (e.repeat) return
+  await Tone.start()
+  if (e.code === 'KeyS') {
+    console.log('S has been pressed')
+  }
+}
+```
+
+We're going to play the note from a JavaScript function, to make our code clean. Put it above the key function:
 
 ```javascript
 function playNote(note) {
@@ -156,7 +160,7 @@ function playNote(note) {
 }
 ```
 
-Here's how we create a function. The name of our function will be `playNote` and it will need a variable called `note` to be provided when the function is called. Then inside of that function, it plays the C4 key for the duration of 8 notes.
+Here's how we create a function. The name of our function will be `playNote` and it will need a variable called `note` to be provided when the function is called. Then inside of that function, it plays a C4 for the length of an eighth note (`'8n'`).
 
 However, we aren't using our `note` variable. Let's use this. We're going to add it in using template strings (or template literals). Template strings allow us to add variables into our strings. To do this we use the <code>`</code> character instead of <code>'</code>.
 
@@ -170,13 +174,13 @@ function playNote(note) {
 }
 ```
 
-The 4 is kept as this defines, the section of the keyboard. At the moment, we'll keep that the same.
+The 4 is kept as it defines the section of the keyboard (the octave). At the moment, we'll keep that the same.
 
 Now let's go back to our keyboard pressing event. Let's have it trigger this new function we've made.
 
-We can do this by replacing `console.log('S had been pressed')` with `playNote('C')`.
+We can do this by replacing `console.log('S has been pressed')` with `playNote('C')`.
 
-Test it out! When you click the <kbd>S</kbd> key you should hear the Middle C note!!
+Test it out! When you press the <kbd>S</kbd> key you should hear the Middle C note!!
 
 Now can you replicate this?
 
@@ -184,24 +188,24 @@ Now can you replicate this?
 - <kbd>F</kbd> should play the E note.
 - <kbd>G</kbd> should play the F note.
 - <kbd>H</kbd> should play the G note.
-- <kbd>J</kbd> should play the A note. (Yes pianos start at C...)
+- <kbd>J</kbd> should play the A note.
 - <kbd>K</kbd> should play the B note.
 
-Remember, you can use [keycode.info](https://keycode.info).
+Remember, you can log `e.code` to find the name of any key. Add each new one with an `else if`.
 
 ## Making the UI interactive
 
-How will the person know the key they clicked? Let's give them some visual confirmation! We've got each key in a seperate element so let's change the background of the key when it's hit. We can do by adding this line to our `playNote` function:
+How will the person know the key they clicked? Let's give them some visual confirmation! We've got each key in a separate element so let's change the background of the key when it's hit. We can do this by adding this line to our `playNote` function:
 
 ```javascript
 document.getElementById(note).style.background = '#33d6a6'
 ```
 
-What this does, is it gets the element with the ID of the note variable. If you see above, I set the ID of each `<span>` to be the same as their corresponding note. It then sets the background to be Hack Club Green<sup>&lt;strike>TM&lt;/strike></sup> or `#33d6a6`.
+What this does, is it gets the element with the ID of the note variable. If you see above, I set the ID of each `<span>` to be the same as their corresponding note. It then sets the background to be Hack Club Green, or `#33d6a6`.
 
 Run it! What happens?
 
-They keys turn green, but it stays green!!!! NOOOOOO..... We've got to change this, let's add this line of code:
+The key turns green, but it stays green!!!! NOOOOOO..... We've got to change this, let's add these lines of code under the last one:
 
 ```javascript
 setTimeout(() => {
@@ -215,12 +219,48 @@ This will return the background to white after 200 milliseconds.
 
 AND we've done it! Well done my friend.
 
+<details>
+<summary>Here's the finished script.js:</summary>
+
+```javascript
+const synth = new Tone.Synth().toDestination()
+
+function playNote(note) {
+  synth.triggerAttackRelease(`${note}4`, '8n')
+  document.getElementById(note).style.background = '#33d6a6'
+  setTimeout(() => {
+    document.getElementById(note).style.background = 'white'
+  }, 200)
+}
+
+document.onkeydown = async function (e) {
+  if (e.repeat) return
+  await Tone.start()
+  if (e.code === 'KeyS') {
+    playNote('C')
+  } else if (e.code === 'KeyD') {
+    playNote('D')
+  } else if (e.code === 'KeyF') {
+    playNote('E')
+  } else if (e.code === 'KeyG') {
+    playNote('F')
+  } else if (e.code === 'KeyH') {
+    playNote('G')
+  } else if (e.code === 'KeyJ') {
+    playNote('A')
+  } else if (e.code === 'KeyK') {
+    playNote('B')
+  }
+}
+```
+
+</details>
+
 ## Going beyond!
 
 We've built a basic project, now let's make it EPIC! I'm handing over control to you, but I'd like to give you some inspiration:
 
 - [A piano that gives the user more control.](https://hopeful-mclean-c9c978.netlify.app/) This version of the piano allows you to use the <kbd>SHIFT</kbd> key to type a black key and <kbd>⬅︎</kbd> or <kbd>⮕</kbd> to move down the keyboard.
-- [A piano that goes crazy.](https://optimistic-bhaskara-1870c3.netlify.app) This piano doesn't care, what ever you click it won't care about! Plays random sounds with random colours and some very kind messages!
-- A global piano, a piano where every can go play and others can hear! Built with Socket.io, I've adpated this project to power this. Try opening up the website in multiple tabs to play around :)
+- [A piano that goes crazy.](https://optimistic-bhaskara-1870c3.netlify.app) This piano doesn't care, whatever you click it won't care about! Plays random sounds with random colours and some very kind messages!
 
-Make something cool? Awesomeeee!!!! Share it on [#ship](https://hackclub.slack.com/archives/C0M8PUPU6/) in the Slack and tag me with [@sampoder](https://hackclub.slack.com/archives/DT08DHJKF/)!
+Try pressing each key once. Does the matching note light up and fade back to white? Show a friend how to play your piano!

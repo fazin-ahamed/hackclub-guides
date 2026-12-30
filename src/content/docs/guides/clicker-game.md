@@ -14,10 +14,11 @@ time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28fe8-ab01-78d0-ae9b-abaf1079a3ff/0screen_shot_2020-12-26_at_12.20.26_am.png"
 imported: true
 last_checked: "2026-12-19"
+changed: improved
 ---
 
-:::note[Updated starter]
-This workshop was first written for repl.it, and its original repls are no longer online. The starter and finished code now live in this site's repository and open in [StackBlitz](https://stackblitz.com), which runs them in your browser with nothing to install. They use [Vite](https://vite.dev) in place of Create React App, so a few file names differ from the old screenshots.
+:::note[Starter files]
+This workshop uses [Vite](https://vite.dev) and React. The filenames below match the starter project. Some screenshots show an older editor.
 :::
 
 In this workshop, we'll be building a clicker game! By the end of this workshop, you'll have your own game like this one and learn more about React along the way.
@@ -42,7 +43,7 @@ Now let's take a look at the files we already have.
 - `App.jsx` is where the magic really happens: this is where we'll build our game.
 - Finally, `main.jsx` is where all the pieces come together to draw our game into `index.html`.
 
-Let's hop into `App.jsx`. In the end, we need to be able to count many times the screen gets clicked, see how many points we have accumulated, and be able to reset our points by pressing on our keyboard. To keep track of the clicks, let's make a `count` variable and add an `onClick` handler to the main `<div>` element, like so:
+Let's hop into `App.jsx`. In the end, we need to be able to count how many times the screen gets clicked, see how many points we have accumulated, and be able to reset our points by pressing on our keyboard. To keep track of the clicks, let's make a `count` variable and add an `onClick` handler to the main `<div>` element, like so:
 
 ```jsx
 function App() {
@@ -79,16 +80,9 @@ Now, when we test, everything should work... or not? Try it out and see what hap
 
 As you can see, the variable is still being increased every time we click, which we can tell because we can see the updated count being printed to the console. But, for some reason, the page isn't updating. Why is that? Well, we have to explicitly tell React to re-render a certain component when we want to update it - otherwise, it'll stay the same as it was from the initial render when we first load the page. How do we do that? That's where the React `useState()` hook comes in. 
 
-`useState()` is a function that returns 2 things: a variable and a function. The variable acts like a regular variable and can be set to any value, but to edit the variable, you have to use the function. When you use the function to edit the variable, it also re-renders the component - so the variable will be updated everywhere in the component where the variable is used. Here's a quick example of how `useState()` works.
+[React’s `useState`](https://react.dev/reference/react/useState) gives us the value for this render and a function that requests a new value for the **next** render. If we log the value immediately after calling the setter, we still see the one from the current render.
 
-```jsx
-const [variable, setVariable] = useState("value")
-console.log(variable) // prints "value"
-setVariable("different value")
-console.log(variable) // prints "different value"
-```
-
-It's totally fine if that didn't make any sense. Let's look at another example before we use this hook in our code. If you want, you can run this example in your project - just make sure to undo the changes when you're done.
+Try the color example below to see this happen. On the first click, the handler logs green, then React runs `App` again with blue. If you try it in `App.jsx`, put the game code back afterwards.
 
 <details>
 
@@ -106,23 +100,16 @@ function App() {
     // It also defines the setColor function, which we can use to edit the bgColor variable.
     const [bgColor, setColor] = useState("green")
 
-    console.log(bgColor) // prints "green" to the console
+    console.log("render", bgColor)
 
     return (
         <div className="App">
             {/* This is an <h1> element that uses our state variable, bgColor to set its background color. */}
             <h1 style={{ backgroundColor: bgColor }}>This is some text.</h1>
 
-            {/* Using the setColor function, we can change the bgColor variable to blue, 
-                which will re-render this component and update any elements that use it - including our <h1> tag.
-                When we console.log this time, it will print blue. 
-                If the button gets clicked again, the component will re-render,
-                but the <h1> tag will have the same color because we are setting the bgColor to blue again.
-             */}
-
             <button onClick={() => {
                 setColor("blue")
-                console.log(bgColor)
+                console.log("click", bgColor) // still green on the first click
             }}>Change Color to Blue!</button>
         </div>
     )
@@ -134,7 +121,7 @@ export default App;
 
 </details>
 
-Now let's try this in our own code!
+Back in the game, change the first line of `App.jsx` to `import React, { useState } from 'react'`.
 
 At the beginning of our `App()` component, before the `return` statement, replace this...
 
@@ -148,7 +135,7 @@ with this:
 const [count, setCount] = useState(0)
 ```
 
-This new line initializes a variable named `count` and sets its initial value to 0, and gives us a function named `setCount()` that we can use to edit `count` and re-render the component. Now, let's edit the `onClick` handler in the `<div>` to use our `setCount()` function, like this:
+Now `count` starts at 0. Update the `onClick` handler to request a new count.
 
 ```jsx
 <div onClick={() => {
@@ -157,7 +144,7 @@ This new line initializes a variable named `count` and sets its initial value to
 }} className="App">
 ```
 
-Now let's see if everything works!
+Click once. The console should show `0` and the page should display `1`. The handler saw the previous count and the heading shows the next render. You can remove `console.log(count)` once you’ve checked this.
 
 ![A screen recording showing a large number on a page being incremented on click](https://cdn.hackclub.com/01a28fe8-a7ac-77a0-86d5-a276f97c1e9c/0screen_recording_2020-11-24_at_5.40.24_pm.gif)
 
@@ -180,6 +167,6 @@ Click the preview a few times, then press any key. The count should go back to 0
 Yay! Everything works! Here are some ideas you could use to change up your game:
 
 - Change the background color every time you click, or when you reach a certain score (hint: look at the example component to get started!)
-- Add sounds every time you click (check out the [`use-sound` hook here](https://github.com/joshwcomeau/use-sound), and take a look at this example)
+- Add sounds every time you click (check out the [`use-sound` hook here](https://github.com/joshwcomeau/use-sound))
 - Create a [click per second (CPS) calculator](https://cpstest.org/)
 - Edit `App.css` to completely change the styling and give your game a theme, like [this cookie clicker game?](https://orteil.dashnet.org/cookieclicker/)

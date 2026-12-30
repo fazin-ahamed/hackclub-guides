@@ -7,19 +7,21 @@ authors:
 source: "https://github.com/hackclub/printboard/blob/main/guides/tinker.html"
 topics: [CAD]
 languages: []
+ysws: printboard
 difficulty: beginner
 time: "30 minutes"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 ## Step One:
 
-Open up [TinkerCAD](https://www.tinkercad.com/) and log in or sign up to a account (Make sure to select personal account and not school) then create a new "3D Design".
+Open [Tinkercad](https://www.tinkercad.com/), sign in and create a new **3D Design**. Check that your workplane uses millimetres. We’ll use a cylinder for the arm and a letter J for the curved clip.
 
 ## Step Two:
 
-Drag in a oval, then rotate it 90° towards the ground so it is flat to the ground, then click the arrows and set the dimensions to what is shown in the image below.
+Drag a **Cylinder** onto the workplane. Rotate it 90° so it lies on its side. Click a corner handle and type **50 mm** along the cylinder and **10 mm** across it. Use the top handle to set its height to **5 mm**. Press D to drop it onto the workplane.
 
 ![A cylinder of 10 by 50 mm in Tinkercad](https://cdn.hackclub.com/01a2b4aa-3e38-766f-8215-807a30b9db67/dim1.png)
 
@@ -35,7 +37,7 @@ Click on the small down arrow on the "Cylinder" window, and then change the side
 
 ## Step Four:
 
-Click where it says basic shapes then switch it to design starters, then click the "A" to switch to letters and numbers.
+Open the shape library from **Basic Shapes** and look for **Design Starters → Letters & Numbers**. You can also use a **Text** shape and change its text to a single capital J.
 
 ![Tinkercad's shape menu set to Basic Shapes](https://cdn.hackclub.com/01a2b4aa-6051-73c1-8e98-c37ddf2f3fa7/basic.png)
 
@@ -53,7 +55,7 @@ Click "More Shapes" until you see the letter J, then drag it onto the board.
 
 ## Step Six:
 
-Rotate the J 180 degrees horizontally, and scale it to match the dimensions in the image.
+Rotate the J in the plane until its straight side points along the cylinder and the curved end faces away from it. In the example, this takes a 180° turn. Use the corner handles to set its footprint to **18 × 21 mm**. Set its thickness with the top handle so it can slide into a slot in your actual board, then press D.
 
 ![Rotating the J by 180 degrees](https://cdn.hackclub.com/01a2b4aa-8a21-782f-832b-7744c44e1dc1/rotate.png)
 
@@ -61,8 +63,12 @@ Rotate the J 180 degrees horizontally, and scale it to match the dimensions in t
 
 ## Step Seven:
 
-Drag the J over to the cylinder you created earlier to match the image.
+Move the straight stroke of the J into the end of the cylinder so the solids overlap. Keep the curved end clear. The gap between the curl and the cylinder is where the pegboard goes, so compare it with the thickness of the board.
 
 ![The J joined to the end of the cylinder, as a finished hook](https://cdn.hackclub.com/01a2b4aa-98e5-7a24-a157-21f0011ad110/image.png)
 
-Congrats! You have created a basic hook that can attach to the Ikea Skadis. you may now add onto this however you want to build your project!
+Select both pieces and choose **Group**. Rotate the view and check that there’s a continuous join and an open gap under the curl.
+
+## Test the fit
+
+Choose **Export → STL** for the grouped model. Open the file in your slicer, check the arm is 50 mm long, and preview the layers to make sure the two pieces connect. Print one test piece using the profile for your printer and material. Try it in an empty slot. If the clip binds, ungroup the model and adjust the thickness of the J or the gap before printing again.

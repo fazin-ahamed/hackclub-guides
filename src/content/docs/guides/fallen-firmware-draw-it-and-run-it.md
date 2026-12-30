@@ -1,6 +1,6 @@
 ---
 title: "Tamagotchi firmware: Draw it and run it"
-description: "Turn pixel art into sprites for your pet, then put the first code on your board."
+description: "Turn pixel art into sprites for your pet, then upload the finished sketch and test all three buttons."
 type: guide
 authors:
   - name: "Hack Club"
@@ -14,13 +14,14 @@ order: 10
 languages: ["C++"]
 difficulty: intermediate
 time: "1 hour"
-build_next: [fallen-cad-design-the-case]
+build_next: [markdown-files]
 imported: true
+changed: rewritten
 ---
 
 ## Pet Sprites
 
-This C++ firmware example targets the Seeed XIAO ESP32-C3. After uploading it, use [Write a README and Markdown files](/guides/markdown-files/) to document and share your project.
+This C++ firmware example targets the Seeed XIAO ESP32-C3. It finishes the sketch from [Set up the pet](/guides/fallen-firmware-set-up-the-pet/) and [Make it react](/guides/fallen-firmware-make-it-react/). First **delete the temporary empty `loop()`**, then paste the three blocks on this page at the bottom of the sketch, in order. A sketch with two `loop()` functions will not build.
 
 Create 1-bit sprites for the pet using [draw-to-bit](https://draw-to-bit.vercel.app/), which exports pixel art as C byte arrays.
 
@@ -112,7 +113,8 @@ const unsigned char PROGMEM petSleep[] = {
 
 - `const unsigned char PROGMEM` stores the bitmap in flash instead of RAM. See [`PROGMEM`](https://docs.arduino.cc/language-reference/en/variables/utilities/PROGMEM/).
 - Each row is two bytes (16 bits = 16 pixels wide). A `1` bit lights up that pixel; a `0` bit leaves it dark.
-- Four example expressions are defined above. Replace them with your own sprites from [draw-to-bit](https://draw-to-bit.vercel.app/).
+- Four example expressions are defined above. Replace them with your own sprites from [draw-to-bit](https://draw-to-bit.vercel.app/): set the grid to 16 by 16, draw, choose the PROGMEM (C) output and copy it. Keep the array names the same as above, or change them in `render()` too.
+- `render()` uses the happy, sad and neutral faces. `petSleep` is left for you: try showing it for a moment after the sleep button is pressed.
 
 <details>
 <summary>Can I make the pet sprite bigger?</summary>
@@ -126,6 +128,8 @@ Yes. Use a larger bitmap (e.g., 32x32) and update the `drawBitmap()` dimensions 
 Draws the sprite and stat bars. Sprite selection is based on current stats.
 
 ```cpp
+void drawBar(int x, int y, int value);
+
 void render() {
   display.clearDisplay();
 
@@ -217,8 +221,30 @@ void loop() {
 <details>
 <summary>What is a game loop?</summary>
 
-This is a standard [game loop](https://gameprogrammingpatterns.com/game-loop.html) pattern (input → update → render), common in interactive programs.
+This is a standard game loop pattern (input → update → render), common in interactive programs.
 
 </details>
 
-> Flashing not working? Try a different USB-C cable (some only charge), a different port or a different upload method. And if something is eating hours with no end in sight, it's often faster to try a totally different approach. You've got this!
+## Upload and Play
+
+You need the finished hardware for this step: your assembled board, or the XIAO, screen and three buttons wired the same way on a breadboard.
+
+1. Plug the XIAO into your computer with a USB-C data cable.
+2. Under **Tools**, check that the board is `XIAO_ESP32C3` and that **Port** is set to your board's port, as in [Set up the Arduino IDE](/guides/fallen-firmware-set-up-the-arduino-ide/#select-the-board-and-port).
+3. Click **Upload** (the right arrow button) and wait for the output panel to report that it finished.
+
+The screen shows `Tamagotchi Init...` for a second, then your pet with three bars. Every 5 seconds each bar drops a little. Press the left button to feed (hunger goes up), the middle button to play (happiness goes up, energy goes down) and the right button to sleep (energy goes up). Leave it alone until a stat drops below 30 and the face turns sad.
+
+If something goes wrong:
+
+- **The upload fails or no port appears:** try another USB-C cable (some only charge) or another USB port. Then unplug the board, hold **BOOT** while plugging it back in, let go, choose the port and upload again. Press **RESET** afterwards if the program does not start by itself.
+- **The build fails:** read the first error in the output panel. A "redefinition" error usually means a block was pasted twice or the temporary `loop()` is still there.
+- **It uploads but the screen stays blank:** check the screen's wiring and the `0x3C` address, as described in [Set up the pet](/guides/fallen-firmware-set-up-the-pet/#setup-function).
+- **A button does nothing or does the wrong thing:** check the `BTN_` pin labels against your schematic.
+
+The pet lives only in the board’s memory, so resetting the board starts a new one. When you have it running, [write a README](/guides/markdown-files/) to document and share your project.
+
+## What's next
+
+- **Get the board made:** [Ordering your PCB](/guides/ordering-your-pcb/) shows you how to send your files to a factory.
+- **Give it a case:** [Design a case](/guides/design-a-case/) shows you how to draw one around your board and 3D print it.

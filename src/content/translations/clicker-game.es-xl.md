@@ -10,33 +10,45 @@ authors:
 
 En este taller, ¡construiremos un clicker game! Al finalizar, tendrás un juego como este y aprenderás React en el camino.
 
-[Demo en vivo](/demos/clicker-game/) · [Código final](https://github.com/fazin-ahamed/hackclub-guides/tree/main/examples/clicker-game/final)
-
 ![Captura de pantalla de una página con fondo rojo y un número en el centro](https://cdn.hackclub.com/019c258d-94a1-7cff-bd6a-a2ffb8345271/0clicker.gif)
 
 ## Empezando
 
-Abre el [proyecto inicial en StackBlitz](https://stackblitz.com/github/fazin-ahamed/hackclub-guides/tree/main/examples/clicker-game/starter), que lo ejecuta todo en tu navegador, y da clic en **Fork** para guardar tu propia copia. Usa [Vite](https://vite.dev) en lugar de Create React App, así que algunos archivos se llaman distinto de los que ves aquí: `App.js` es `App.jsx`, `index.js` es `main.jsx`, y no hay `serviceWorker.js`.
+Abre la [plantilla de React en Vite](https://vite.new/react) en tu navegador. En `src/main.jsx` quita la importación de `./index.css`. Reemplaza el contenido de `src/App.css` por estos estilos.
 
-Si ves una pantalla roja con texto blanco en el centro, ¡estás listo para continuar! Por ahora, nuestro juego no hace demasiado - si le damos clic a la pantalla o presionamos cualquier tecla, no pasa nada.  
+```css
+body { margin: 0; }
+.App {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: white;
+  background: #ec3750;
+  user-select: none;
+}
+```
+
+En `src/App.jsx`, reemplaza el ejemplo de Vite por este componente.
+
+```jsx
+import './App.css'
+
+export default function App() {
+  return <div className="App"><h4>¡Da clic en donde sea!</h4></div>
+}
+```
+
+Si ves una pantalla roja con texto blanco en el centro, ¡estás listo para continuar! Por ahora, nuestro juego no hace demasiado - si le damos clic a la pantalla o presionamos cualquier tecla, no pasa nada.
 
 ## ¡Continuando!
 
-Ahora echemos un vistazo a los archivos que tenemos. 
-
-- En la raíz de nuestro proyecto, tenemos `package.json` y `yarn.lock` - estos 2 archivos contienen todos los paquetes que nuestro proyecto necesita para funcionar, incluyendo a React.
-- Luego, la carpeta `public` incluye el archivo HTML en el que nuestro juego será renderizado, favicons (los pequeños íconos en la parte superior de cada pestaña de tu navegador) y otros archivos que no hurgaremos por ahora.
-- Ahora inspeccionemos los archivos dentro de `src`. `serviceWorker.js` nos da acceso a un "service worker", que nos sirve para usar funcionalidades como notificaciones push y soporte offline, pero podemos dejar este archivo a un lado porque no usaremos ninguna de esas funcionalidades en este taller. Si quieres aprender más de service workers, da clic en este link del [sitio de Fundamentos Web de Google](https://developers.google.com/web/fundamentals/primers/service-workers).
-- `App.css` e `index.css` son archivos CSS - ahí, podemos cambiar el estilo de nuestra página. La mayoría de nuestros estilos se encuentran en `App.css`.
-- Luego tenemos `App.js`. Aquí es donde la magia sucede - es donde construiremos nuestro juego.
-- Finalmente, tenemos `index.js`. Aquí es donde todas las piezas se unen para renderizar nuestro juego en el archivo HTML.  
-
-Entremos a `App.js`. Al terminar, tenemos que ser capaces de contar cuántas veces ha sido clickeada la pantalla, ver cuántos puntos hemos acumulado y poder restablecer nuestros puntos si presionamos nuestro teclado. Para mantener cuenta de los clics, hagamos una variable `count` y agreguemos una función manejadora `onClick` al elemento `<div>` principal:
+`src/main.jsx` se encarga de mostrar nuestro componente en la página. En `src/App.jsx`, conserva la importación de `App.css` y reemplaza la función `App` por esta versión. Vamos a contar los clics con una variable llamada `count`.
 
 ```jsx
-function App() {
+export default function App() {
     // variable para contar clics
-    var count = 0;
+    let count = 0;
     return (
         <div onClick={() => {
             count++ // usa el operador de incremento para aumentar uno a nuestra variable count
@@ -66,28 +78,16 @@ Ahora todo debería de funcionar... ¿o no? Intenta y mira lo que pasa.
 
 ![Un video mostrando números siendo impresos en la consola del navegador cada que damos clic, sin que se actualice la página](https://cdn.hackclub.com/019c258b-41a6-70b0-a471-9d85a024b13f/0screen_recording_2020-11-20_at_10.04.52_pm.gif)
 
-Como puedes ver, la variable está incrementando cada que damos clic (podemos saberlo porque vemos la cuenta actualizada siendo impresa en la consola). Pero, por alguna razón, nuestra página no se actualiza. ¿Por qué? Bueno, tenemos que decirle explícitamente a React que re-renderice un cierto componente cuando queramos actualizarlo - si no, se quedará igual que como estaba en el renderizado inicial. ¿Cómo hacemos eso? Ahí es donde el hook `useState()` de React entra al juego. 
+El contador cambia en la consola, pero React no vuelve a dibujar la página al cambiar una variable local. Para eso usamos [`useState`](https://es.react.dev/reference/react/useState). Este hook devuelve el valor que vemos en el renderizado actual y una función para pedirle a React que lo cambie en el siguiente.
 
-
-`useState()` es una función que retorna 2 cosas: una variable y una función. La variable se comporta como una variable regular y podemos establecerle cualquier valor, pero para editarla, tenemos que usar la función. Cuando usas la función para editar la variable, también se re-renderiza el componente - por lo que la variable será actualizada en todos los lugares del componente donde es usada. Aquí hay un ejemplo rápido de cómo funciona `useState()`.
-
-```jsx
-const [variable, setVariable] = useState("valor inicial")
-console.log(variable) // imprime "valor inicial"
-setVariable("diferente valor")
-console.log(variable) // imprime "diferente valor"
-```
-
-Es totalmente normal si eso no tuvo nada de sentido. Veamos otro ejemplo antes de usar este hook en nuestro código. Si así lo deseas, puedes correr este ejemplo en tu proyecto - solo asegúrate de deshacer los cambios cuando acabes.
+Prueba este ejemplo en `src/App.jsx`. ¿Qué color aparece en la consola al hacer clic por primera vez? Después, deshaz los cambios para volver al contador.
 
 <details>
 
 <summary>Otro ejemplo del Hook de React</summary>
 
 ```jsx
-// Además de importar React, también tenemos que importar useState. 
-// Si no lo hacemos, ¡nuestro programa no será capaz de usar useState!
-import React, { useState } from 'react';
+import { useState } from 'react';
 import './App.css';
 
 // Aquí estamos creando un componente. 
@@ -96,23 +96,17 @@ function App() {
     // También establecemos la función setColor, que podemos usar para editar a la variable bgColor.
     const [bgColor, setColor] = useState("green")
 
-    console.log(bgColor) // imprime "green" en la consola
+    console.log(bgColor) // Primero "green". Al volver a renderizar, "blue".
 
     return (
         <div className="App">
             {/* Esto es un elemento <h1> que usa nuestra variable de estado, bgColor, para establecer su color de fondo. */}
             <h1 style={{ backgroundColor: bgColor }}>Texto cualquiera.</h1>
 
-            {/* Usando la función setColor, podemos cambiar el valor de la variable bgColor a "blue", 
-                que provocará un re-renderizado a este componente y actualizará a todos los elementos que la usen - incluyendo a nuestra etiqueta <h1>.
-                Cuando le hagamos console.log, ahora imprimirá blue. 
-                Si le volvemos a dar clic al botón, el componente se re-rendizará,
-                pero la etiqueta <h1> tendrá el mismo color porque le volvimos a asignar el valor blue a bgColor.
-             */}
 
             <button onClick={() => {
                 setColor("blue")
-                console.log(bgColor)
+                console.log(bgColor) // En el primer clic todavía dice "green".
             }}>¡Cambia el color a azul!</button>
         </div>
     )
@@ -124,12 +118,16 @@ export default App;
 
 </details>
 
-¡Ahora probemos esto en nuestro código!
+Volvamos al contador. Agrega esta importación al principio de `src/App.jsx`.
+
+```jsx
+import { useEffect, useState } from 'react'
+```
 
 Al inicio de nuestro componente `App()`, antes del `return`, reemplaza esto...
 
 ```jsx
-var count = 0;
+let count = 0;
 ```
 
 con esto:
@@ -138,28 +136,32 @@ con esto:
 const [count, setCount] = useState(0)
 ```
 
-Esta nueva línea inicializa una variable llamada `count`, le establece un valor inicial de 0 y nos da una función llamada `setCount()` que podemos usar para editar `count` y para re-renderizar el componente. Ahora, editemos la función `onClick` en el  `<div>` para que use nuestra función `setCount()`:
+Ahora `count` guarda la cuenta del renderizado actual. Cuando llamamos a `setCount`, React prepara el siguiente. Reemplaza el `div` completo dentro del `return` por este bloque. Al pasarle una función a `setCount`, sumamos uno al último valor de la cuenta en cada clic.
 
 ```jsx
-<div onClick={() => {
-    setCount(count+1)
-    console.log(count)
-}} className="App">
+<div onClick={() => setCount(actual => actual + 1)} className="App">
+    <h1>{count}</h1>
+    <h4>¡Haz clic en cualquier parte! Presiona una tecla para volver a cero.</h4>
+</div>
 ```
 
 ¡Ahora veamos si todo funciona!
 
 ![Un video mostrando una página con un número siendo incrementado por cada clic](https://cdn.hackclub.com/019c258b-42e1-767f-9107-122bf95bf9dc/0screen_recording_2020-11-24_at_5.40.24_pm.gif)
 
-Eso es cool, pero ¿si queremos resetear? Claro, podríamos refrezcar la página, pero eso no es muy sofisticado. Usemos el teclado para resetear `count` a 0, añadiendo esta línea de código antes de nuestro `return`.
+¿Y si queremos reiniciar el contador? Agrega este efecto justo después de `useState` y antes del `return`.
 
 ```jsx
-document.addEventListener("keydown", () => {setCount(0)}, false);
+useEffect(() => {
+    const reiniciar = () => setCount(0)
+    document.addEventListener("keydown", reiniciar)
+    return () => document.removeEventListener("keydown", reiniciar)
+}, [])
 ```
 
-Básicamente, esto usará nuestra función `setCount` para asignar `count` a 0 cada vez que el navegador detecte que una tecla ha sido presionada. ¡Cercioremos que todo funciona!
+El efecto escucha el teclado mientras se muestra el componente. La función que devuelve quita el manejador cuando deja de mostrarse. Con `[]` evitamos agregar otro manejador en cada clic.
 
-Si miras la vista previa, ¡deberías de ver todo funcionando!
+Haz clic varias veces en el juego y presiona una tecla sin salir de la vista previa. ¡La cuenta debería volver a cero!
 
 ## Yyyyy... ¡Acabamos!
 

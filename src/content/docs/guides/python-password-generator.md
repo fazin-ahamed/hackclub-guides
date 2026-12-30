@@ -14,28 +14,31 @@ time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28fef-7ad2-70ab-b8b1-c03e559d3418/068747470733a2f2f636c6f75642d6f763636733978726c2e76657263656c2e6170702f30616e73695f73616d706c655f70726f6772616d5f6f75747075742e706e67.png"
 imported: true
 last_checked: "2026-12-19"
+changed: improved
 ---
 
 :::note[Setup]
 This example uses only Python's standard library. Create a file named `main.py` in a project folder and run it with `python main.py` (or `python3 main.py`, depending on your system).
 :::
 
-This workshop builds a small local sign-up and sign-in demo to introduce password hashing. It does **not** generate passwords and must not be used to protect real accounts or store real passwords. The example uses a hard-coded shared salt, stores one hash in a local file, and omits the safeguards a real authentication system needs.
+This workshop builds a small local sign-up and sign-in demo to introduce password hashing. It does **not** generate passwords and must not be used to protect real accounts or store real passwords. The example stores one user's salt and hash in a local file, and omits the safeguards a real authentication system needs.
 
 ## Setting up
 Create the `main.py` file as described above. Now we're ready to start coding!
 
 ## Writing code
 
-Start by importing the `hashlib` module from the built-in Python library.
+Start by importing the `hashlib`, `hmac` and `os` modules from the built-in Python library.
 
 ```python
 import hashlib
+import hmac
+import os
 ```
 
-This module includes functions for cryptographic hashes and password-based key derivation. In this example, PBKDF2-HMAC uses SHA-256 as its underlying hash.
+`hashlib` includes functions for cryptographic hashes and password-based key derivation. In this example, PBKDF2-HMAC uses SHA-256 as its underlying hash. We'll use `os` to make random bytes.
 
-Under the import statement, add:
+Under the import statements, add:
 
 ```py
 choice = input('Are you\n(1) Signing Up\n(2) Signing In?: ')
@@ -51,20 +54,22 @@ pwd = input("Password: ")
 
 For this example, we temporarily keep the entered password in a variable so we can derive a value from it before saving anything.
 
-Under the last line you wrote, add this:
+Under the last line you wrote, add a function that turns a password into a hash:
 
 ```py
-pwd = hashlib.pbkdf2_hmac('sha256', pwd.encode('utf-8'), b'salt', 100000)
+def make_hash(password, salt):
+  key = hashlib.pbkdf2_hmac('sha256', password.encode('utf-8'), salt, 600000)
+  return key.hex()
 ```
 
-This derives a key from the password with PBKDF2-HMAC using SHA-256, the salt `b'salt'`, and 100,000 iterations. A salt is an additional value used as an input to the derivation; it is not appended to the password. This fixed salt is only for the demonstration. Real systems generate a unique random salt for each password and store it with the derived hash.
-
-Reassigning `pwd` does not guarantee that the original password has been erased from memory. It only replaces the variable's current value.
+This derives a key from the password with PBKDF2-HMAC using SHA-256, a salt, and 600,000 iterations. A salt is an additional random value used as an input to the derivation. We put this in a function because signing up and signing in both need to do exactly the same thing.
 
 - The `pbkdf2_hmac()` function's first parameter is the way we will hash the password. In our case, we use the SHA256 method.
-- The second parameter is the string we want to hash. In our case, it's the `pwd` variable. We have to encode this to 'utf-8' before passing it into the hash function.
-- The next parameter is the salt we want. We use the 'b' character before the string to convert it to bytes.
+- The second parameter is the string we want to hash. We have to encode this to 'utf-8' bytes before passing it into the hash function.
+- The next parameter is the salt, which also has to be bytes.
 - The fourth parameter is the iteration count. More iterations make each guess more expensive. The optional key length is a separate fifth parameter, which this example leaves at its default.
+
+`pbkdf2_hmac()` returns bytes, so `hex()` turns them into a string of hexadecimal characters that's easy to save in a file.
 
 Now WHAT the hanky panky is all this????
 
@@ -72,150 +77,62 @@ Now WHAT the hanky panky is all this????
 
 Unlike encryption, which is designed to be reversed with a key, a cryptographic hash is designed to be one-way. Password systems use a slow password-derivation function with a unique salt, then compare the stored derived value with the value calculated at sign-in. A weak or common password can still be guessed, so hashing alone does not make an account safe.
 
-Salting means using a unique random value as an additional input for each password. This example's fixed `b'salt'` value is not a unique salt and should not be copied into an actual authentication system.
+Salting means using a unique random value as an additional input for each password. Without it, two people with the same password would get the same hash, and attackers could look hashes up in tables they made earlier. The salt isn't a secret: it's stored next to the hash, because we need it again to check the password.
 
 ![HashingDiagram](https://cdn.hackclub.com/01a28fef-6d9f-71e2-9da3-7d2b81b895a9/0hash-plus-salt-1-1024x516.png)
 
 Whew, that was a lot of information to digest. But now that we're past it, let's keep coding!
 
-The `pbkdf2_hmac()` function returns bytes, so we need to convert these bytes to a string. Under all of the previous code you wrote, add:
+Now we will check for what to do based on the player's initial input, which we stored in the `choice` variable. To do so, we will be using the flow control 'if' statement. If the player inputted 1 as their choice, we know that they want to sign up. Under all of the previous code, add:
 
 ```py
-pwd = pwd.hex()
-```
-
-The `hex()` method returns a string containing the hexadecimal representation of those bytes.
-
-After that, we will check for what to do based on the player's initial input, which we stored in the `choice` variable. To do so, we will be using the flow control 'if' statement:
-
-```py
-if(choice == '1'):
-```
-
-If the player inputted 1 as their choice, we know that they want to sign up. Therefore, we would like to save their hashed password. Inside this if statement, add:
-
-```py
-if (choice == '1'):
+if choice == '1':
+  salt = os.urandom(16)
   results = open('save.dat', 'w')
-  results.write(pwd)
+  results.write(salt.hex() + '\n' + make_hash(pwd, salt))
   results.close()
+  print()
+  print('Sign Up Complete!')
 ```
 
+- `os.urandom(16)` makes 16 random bytes: a new salt every time someone signs up.
 - The `open()` function opens a file called `save.dat`, and sets the mode to `w`, or "write".
-- Then, we write the hashed password to the `save.dat` file.
+- Then, we write the salt on the first line and the hashed password on the second. The password itself is never saved.
 - Finally, we close the file to save our changes.
-  
-To add a little flair at the end, we will add some colored text to confirm that the user successfully signed up. Next to `main.py`, create a new file named `FColor.py`.
 
-
-The colors we will be using are referred to as ANSI escape sequences. Each sequence represents either a color, background, or style. These codes are used in terminals, including the Windows Command Prompt!
-
-![ANSIEscapeSequences](https://cdn.hackclub.com/01a28fef-70bb-7b0e-8e79-1bbda13456c4/0ansi_sample_program_output.png)
-
-Let's define some constant strings. Each string will represent an ANSI escape sequence for a certain terminal color. It is a convention to capitalize all letters in a constant variable.
-
-Let's define these colors in `FColor.py`:
-
-```py
-RED   = '\u001b[31m'
-GREEN = '\u001b[32m'
-BLUE  = '\u001b[36m'
-```
-
-The codes in the strings are known as ANSI escape codes, which allow us to bring color to the terminal!
-
-Now, go back to `main.py`, and add these lines to the end of your if statement:
-```py
-if (choice == '1'):
-  # code we wrote before
-  print()
-  print(FColor.BLUE + 'Sign Up Complete!')
-```
-
-Printing an ANSI escape code will change the terminal text color to the color we print out.
-
-In order to make this work, we need to import our `FColor` file. So, at the top of the `main.py` file, add:
-
-```py
-import hashlib
-import FColor
-```
-
-<details>
-
-<summary> Here's what your main.py file should look like so far: </summary>
-
-```py
-import hashlib
-import FColor
-
-choice = input('Are you\n(1) Signing Up\n(2) Signing In?: ')
-pwd = input("Password: ")
-
-pwd = hashlib.pbkdf2_hmac('sha256', pwd.encode('utf-8'), b'salt', 100000)
-pwd = pwd.hex()
-
-if(choice == '1'):
-  results = open('save.dat', 'w')
-  results.write(pwd)
-  results.close()
-  print()
-  print(FColor.BLUE + 'Sign Up Complete!')
-```
-
-</details>
-
-Run `python main.py`, and here's what you should see:
-
-![Signing up output](https://cdn.hackclub.com/01a28fef-72df-7f8f-ae0f-f9d2eae1953f/0c71e3ba10a973ffedf0d70027dec5942.png)
+Run `python main.py`, choose `1`, and you should see `Sign Up Complete!`. Open `save.dat` to see the two long strings. Sign up again with the same password and both will be different, because the salt changed.
 
 Now that we have created a system in which the user can save their hashed password to a file, we will create a system where the user can log in using the password they signed up with. To do so, we will create an **elif** statement under our if statement. The **elif** block will only run if the user wants to sign in.
 
 In your `main.py` file, after the `if` statement, add:
 
 ```py
-elif(choice == '2'):
+elif choice == '2':
   try:
     with open('save.dat', 'r') as file:
-      for line in file:
+      salt = bytes.fromhex(file.readline().strip())
+      saved_hash = file.readline().strip()
 ```
 
-If the user is signing in, we read the saved password from the `save.dat` file. Then, we loop through each line in the file.
+If the user is signing in, we read the two lines back from the `save.dat` file. `strip()` removes the newline at the end of a line, and `bytes.fromhex()` turns the salt back into bytes.
 
-When the program reads each line, it'll occasionally find `\n`, which denotes a new character. Let's strip each line of `\n` to get the pure text. Inside the for loop, add:
+Now we will check whether or not the password the user typed is the same as the one they signed up with. We can't turn the saved hash back into a password, so instead we hash what they typed, with the same salt, and use `hmac.compare_digest()` to compare the two hex strings. Still inside the `try` block, lined up with `with`, add:
 
 ```py
-line = line.replace('\n', '')
+    print()
+    if hmac.compare_digest(make_hash(pwd, salt), saved_hash):
+      print("Correct Password")
+    else:
+      print("Incorrect Password")
 ```
 
-This will replace every `\n`, or newline, character with a blank character `('')`.
-
-After this, let's create an empty print statement to format a newline. Still inside the for loop, add:
-
-```py
-print()
-```
-
-Now we will check whether or not the password the user initially inputted is the same as the one the user made an account with. To do so, we will compare the two variables with an if statement.
-
-Under the `print()` statement, still in the for loop, add:
-
-```py
-if(pwd == line):
-  print(FColor.GREEN + "Correct Password")
-else:
-  print(FColor.RED + f'Incorrect Password')
-```
-
-We again take advantage of our fancy terminal color setup to print in green if the password is correct and red if it's incorrect.
-
-Then, to finish off our **try** block, we will make an **except** block. If you leave a try block open without an except block, your code will error! This will only run if we fail to open up the saved password file.
+Then, to finish off our **try** block, we will make an **except** block. If you leave a try block open without an except block, your code will error! This one only runs if there's no saved password file yet.
 
 At the bottom of the file, in the same indentation as the `try` block, add:
 
 ```py
-except:
-  print(FColor.RED + "Couldn't read file 'save.dat'")
+  except FileNotFoundError:
+    print("Couldn't read file 'save.dat'. Sign up first.")
 ```
 
 <details>
@@ -224,42 +141,41 @@ except:
 
 ```py
 import hashlib
-import FColor
+import hmac
+import os
 
 choice = input('Are you\n(1) Signing Up\n(2) Signing In?: ')
 pwd = input("Password: ")
 
-pwd = hashlib.pbkdf2_hmac('sha256', pwd.encode('utf-8'), b'salt', 100000)
-pwd = pwd.hex()
+def make_hash(password, salt):
+  key = hashlib.pbkdf2_hmac('sha256', password.encode('utf-8'), salt, 600000)
+  return key.hex()
 
-if(choice == '1'):
+if choice == '1':
+  salt = os.urandom(16)
   results = open('save.dat', 'w')
-  results.write(pwd)
+  results.write(salt.hex() + '\n' + make_hash(pwd, salt))
   results.close()
   print()
-  print(FColor.BLUE + 'Sign Up Complete!')
+  print('Sign Up Complete!')
 
-elif(choice == '2'):
+elif choice == '2':
   try:
     with open('save.dat', 'r') as file:
-      for line in file:
-        line = line.replace('\n', '')
-        print()
-        if(pwd == line):
-          print(FColor.GREEN + "Correct Password")
-        else:
-          print(FColor.RED + f'Incorrect Password')
-  except:
-    print(FColor.RED + "Couldn't read file 'save.dat'")
+      salt = bytes.fromhex(file.readline().strip())
+      saved_hash = file.readline().strip()
+    print()
+    if hmac.compare_digest(make_hash(pwd, salt), saved_hash):
+      print("Correct Password")
+    else:
+      print("Incorrect Password")
+  except FileNotFoundError:
+    print("Couldn't read file 'save.dat'. Sign up first.")
 ```
 
 </details>
 
-Here's the result of running your code:
-
-![LogginInSuccess](https://cdn.hackclub.com/01a28fef-759f-7c65-9c46-480be2b3362f/07b8bfb08547ba316542db0c08b450732.png)
-
-![LogginInFailure](https://cdn.hackclub.com/01a28fef-78b2-7cfa-9582-7bc659e497d2/007490ccaf6bc9853ce2c0222a2536d6f.png)
+Run it once to sign up with a made-up password. Run it again, choose `2` and try the same password. You should see `Correct Password`. Change one letter and try again to see `Incorrect Password`.
 
 ## Hacking 🚀
 
@@ -267,8 +183,8 @@ You have completed a toy local sign-up and sign-in demo. It is not a secure pass
 
 If you want to take this project even further, here are a few examples of ways you can do so:
 
-- This example prints out the hashed password in both byte format and string format for you to see and compare!
-- Experiment with how a unique random salt is generated and stored alongside a derived password hash. Do not use MD5 for password storage.
+- Print the derived key both as bytes and as a hex string, and compare the two.
+- Use [`getpass`](https://docs.python.org/3/library/getpass.html) so the password doesn't show on screen as you type. Run it in a terminal, not IDLE.
 - Extend the demo with usernames and multiple stored records. For any real authentication system, use a well-maintained authentication library or framework rather than building password storage yourself.
 
 Happy hacking!

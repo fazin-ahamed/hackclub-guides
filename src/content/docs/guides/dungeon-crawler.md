@@ -13,6 +13,7 @@ difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fea-5e31-7169-8a5f-412b4e0bb5a0/0screenshot__1430_.png"
 imported: true
+changed: improved
 ---
 
 Dungeon crawlers are cool, so let's make our own. You can even make your own custom map! In this workshop, we will be creating a dungeon crawler overworld with Python and the turtle library.
@@ -27,7 +28,7 @@ Let's begin!
 
 <img src="https://cdn.hackclub.com/01a2b488-1b83-7176-a154-c1003ae38259/tenor.gif" width="380" alt="Bart Simpson Dancing Gif">
 
-[Set up Python](/guides/place-to-code/#python) on your own computer and make a file called `main.py`. The drawing opens in its own window, so an online editor won't do.
+[Set up Python](/docs/place-to-code/#python) on your own computer and make a file called `main.py`. The drawing opens in its own window, so an online editor won't do.
 
 Start by importing the [turtle](https://docs.python.org/3/library/turtle.html) library at the top of the `main.py` file. If you haven't used it before, Turtle allows us to easily add graphics in Python.
 
@@ -89,7 +90,7 @@ while(True):
     break
 ```
 
-This if statement is what will eventually break us out of the infinite loop. If the line being read is empty, it means we've reached the end of the file, so we beak out of the loop.
+This if statement is what will eventually break us out of the infinite loop. If the line being read is empty, it means we've reached the end of the file, so we break out of the loop.
 
 After that if statement, add:
 
@@ -116,7 +117,7 @@ while(True):
 
 Squares! Squares everywhere! Let's draw them.
 
-Outside of the while loop, create a function called `drawSquare()`, which takes in x and y coordinates, the size of the square, and the [color](https://trinket.io/docs/colors):
+Outside of the while loop, create a function called `drawSquare()`, which takes in x and y coordinates, the size of the square, and the color:
 
 ```py
 #Previous code would be here.
@@ -374,7 +375,7 @@ turtle.mainloop()
 
 Alright, we're almost there! Finally, let's add the text file that we've been writing code for throughout this workshop.
 
-In the sidebar on the left, create a new file. Call it `map.txt`. Inside, add:
+Save `map.txt` next to `main.py`. Copy only the digits below, with no blank rows.
 
 ```
 222222222222222222222222
@@ -392,7 +393,7 @@ In the sidebar on the left, create a new file. Call it `map.txt`. Inside, add:
 - 2 represents a wall
 - 1 represents a player
 
-Be sure to update the "col" and "row" values at the beginning of the program depending on where you place the player! For example, if you want to place the player of the example below 1 space to right, we would keep the row as 1, but we would set the column to 2. Remember that the index of an array starts at 0!
+The `1` is in the second row and second column. Python counts from zero, so the starting values must be `row = 1` and `col = 1`. If you move the `1` in the map, update both values in `main.py` to match it. Keep a wall of `2`s around all four edges so a move never goes outside the grid.
 
 Once you create the text file, you've finished!
 
@@ -411,7 +412,7 @@ import turtle
 
 
 myarr = []
-col = 2
+col = 1
 row = 1
 turtle.hideturtle()
 
@@ -526,7 +527,7 @@ turtle.mainloop()
 
 </details>
 
-Run the program with <kbd>F5</kbd> in IDLE, or `python main.py` in a terminal. Play around with the output and see what it's like. Then, create your own map by modifying the values in the `map.txt` file!
+Run `main.py` with F5 in IDLE or `python main.py` in the project directory. Click the drawing window, press D, then A. The yellow square should move one cell right and return, leaving just one player. Press W to check that the wall stops you.
 
 ## Hacking
 

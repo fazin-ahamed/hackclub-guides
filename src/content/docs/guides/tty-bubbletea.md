@@ -13,6 +13,7 @@ languages: ["Go"]
 difficulty: beginner
 time: "1 hour"
 imported: true
+changed: improved
 ---
 
 Hello and Welcome!
@@ -22,15 +23,14 @@ In this guide, we will be learning how to build TUIs using Go and the powerful B
 TUIs are applications which execute in the terminal, having all sorts of UI elements like inputs, menus, views etc. and perform all kinds of complex functions. Some popular examples of TUIs are [Claude Code](https://claude.com/product/claude-code), [LazyGit](https://github.com/jesseduffield/lazygit) (Git client), [Neovim](https://neovim.io/), and so much [more](https://github.com/rothgar/awesome-tuis)
 
 ### Prerequisites
-- A working knowledge of programming in The Go Programming Language.
-	- If you don't have any idea about Go, check [this](https://go.dev/tour/welcome/1) out,
-- An installation of [Go](https://go.dev/) and a code editor of your choice. (I'm using Go 1.27, but newer versions should also work just fine. Also, I like using [VSCode](https://code.visualstudio.com/) as my code editor)
-	- To ensure that Go is installed, run `go version` and the output should have `go version go1.xx.x`
+
+- Some Go experience. If you're new to it, start with [A Tour of Go](https://go.dev/tour/welcome/1).
+- [Go](https://go.dev/) and a code editor. Check your installation with `go version`.
 
 ### 3... 2... 1... and GO!
 
 Bubble Tea is a Go framework for building beautiful TUIs!
-It is primarily based on the functional design paradigms of [The Elm Architecture](https://guide.elm-lang.org/architecture/) for building applications. 
+It is primarily based on the functional design paradigms of [The Elm Architecture](https://guide.elm-lang.org/architecture/) for building applications.
 
 It is very fleshed out, with a variety of libraries to make the developer's job easy.
 
@@ -39,14 +39,14 @@ In this guide, we will be focusing on building a simple TODO application!
 
 ## The Elm Architecture
 
-Before we get started, I'll run you through a quick introduction to The Elm Architecture, just so we are on the same page. 
+Before we get started, I'll run you through a quick introduction to The Elm Architecture, just so we are on the same page.
 
 ![Elm Architecture Diagram](https://cdn.hackclub.com/01a2b5bd-dc9d-7e03-aec2-fdf8b857a9da/elm-architecture.png)
 
 This basic diagram explains the Elm Architecture as it is. The **App** produces the view that will be displayed. The **Display**, in-turn, sends any updates in the form of messages, back to the **App**, which makes the **App** update the View as required.
 
 It can be broken down into three parts.
-- **MODEL**: The current state of the application. 
+- **MODEL**: The current state of the application.
 - **VIEW**: A method to turn the **Model** (the state of the App) into the display, that will be shown
 - **UPDATE**: A method to receive the messages from the **View** and update the **Model** as required.
 
@@ -55,35 +55,30 @@ It will be more clear, once we get to actually developing the application.
 Now that we're on the same page, let's get started with the TODO application.
 We'll now set up the basic Go project.
 
-1. Create a folder named todo-app. Go inside and open the terminal to this folder. 
-2. Now run the following commands inside the folder.
-![Create the go project named todo-app](https://cdn.hackclub.com/01a2b5bd-dd79-7862-9a9c-578fc6dc9dc7/creation.png)
-3. Assuming that these commands gave no errors, now create a file named 'main.go' inside the folder. 
-4. Inside the main.go file, write the following code.
+Open your terminal and run these commands.
+
+```sh
+mkdir todo-app
+cd todo-app
+go mod init todo-app
+```
+
+Create `main.go` in this folder.
+
 ```go
 package main
 
-import (
-	"fmt"
-	"os"
-	tea "charm.land/bubbletea/v2"
-)
-
-func main(){
-	
-}
+func main() {}
 ```
 
-5. Now, in the terminal, run:
-![A terminal with the commands go mod tidy and go run main.go](https://cdn.hackclub.com/01a2b5bd-de29-7523-aa0d-0a32874e9058/imports.png)
-If you followed everything correctly, there should be no errors!
+Run `go run main.go`. You'll get your prompt back with no output. That's our first checkpoint! Go rejects unused imports, so we'll add each package when we use it.
 
 ## Part 1: The Structure
-Now, We'll get started with the MODEL. 
+Now, We'll get started with the MODEL.
 
 The MODEL contains the 'state' of the application. The state consists of all pieces of data which are dynamic or user-dependent.
 
-For our todo application, that would be the to-do's themselves! So let's get on with it.
+For our todo application, that would be the to-do's themselves! Replace the contents of `main.go` with this.
 
 ```go
 package main
@@ -103,15 +98,10 @@ func main(){
 
 Here, I've defined two structs. The `task` struct represents one TODO. And the `model` struct is our main MODEL. It has a list of tasks and it also has a cursor. The cursor represents the currently selected line.
 
-Moving on,
-```go
-...
-type model struct {
-	tasks []task
-	cursor int
-}
+Next, run `go get charm.land/bubbletea/v2`. Just after `package main`, add `import tea "charm.land/bubbletea/v2"`. Insert these functions above `func main()`.
 
-func initalModel() model {
+```go
+func initialModel() model {
 	return model{
 		tasks: []task{
 			{
@@ -142,8 +132,6 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 func (m model) View() tea.View {
 	return tea.NewView("TODO")
 }
-func main(){
-}
 ```
 
 Now, that is a lot to take in, so let's break it down
@@ -154,7 +142,17 @@ Now, that is a lot to take in, so let's break it down
 
 ## Part 2: A View!
 
-We'll now define the `Update` & `View` methods one by one, going forward. 
+Replace `Update` and `View` with the next two methods. Add `"fmt"` and `"os"` to your imports for printing the tasks and handling errors. Replace the single import line with this block.
+
+```go
+import (
+    "fmt"
+    "os"
+    tea "charm.land/bubbletea/v2"
+)
+```
+
+Here's the new `Update`.
 ```go
 func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
@@ -164,7 +162,7 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			return m, tea.Quit
 		}
 	}
-	return m, nil;
+	return m, nil
 }
 ```
 
@@ -192,23 +190,23 @@ func (m model) View() tea.View {
 
 Here, we've modified the `View` method. We're printing each task on a new line. It shows a filled box, if the task is marked, and an empty box, if the task isn't marked. We've also added an indicator for the selected line (cursor), though it does nothing for now.
 
-Now, the just a little main method.
+Finally, replace the empty `main` function.
 ```go
 func main() {
-	p := tea.NewProgram(initalModel())
+	p := tea.NewProgram(initialModel())
 	if _, err := p.Run(); err != nil {
 		fmt.Printf("There has been an err:\n%s", err)
 		os.Exit(1)
 	}
 }
 ```
-This just asks Bubble Tea to run the program, using the `initialMethod()` function we defined earlier, as our starting state. 
+This just asks Bubble Tea to run the program, using the `initialModel()` function we defined earlier, as our starting state.
 
-You can run your application now. If you did everything correctly, you should see the following terminal output:
+Run `go mod tidy`, then `go run .`. If you did everything correctly, you should see the following terminal output:
 ![The to-do app in the terminal with three open tasks](https://cdn.hackclub.com/01a2b5bd-df19-77c3-a265-ffe65d907e9a/01-view.png)
 
 ## Part 3: The Updates!
-Now, let's move on, and do something with our keys! I mean, let's add some keyboard commands. It's as simple as adding more switch-cases to the Update method. Here we go:
+Now, let's move on, and do something with our keys! I mean, let's add some keyboard commands. It's as simple as adding more switch-cases to the Update method. Replace `Update` again.
 ```go
 func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	var cmd tea.Cmd
@@ -242,10 +240,10 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 }
 ```
 
-Now, we've added some commands. If you press the up and down arrow keys on your keyboard, you can actually see a little cursor appear in front of the tasks, which we implemented in the previous step!  
+Now, we've added some commands. If you press the up and down arrow keys on your keyboard, you can actually see a little cursor appear in front of the tasks, which we implemented in the previous step!
 
 ![The to-do app with the cursor on task 2, which is ticked](https://cdn.hackclub.com/01a2b5bd-dfb7-7a14-b07c-b324d8b77a31/02-updates.png)
-If you press the spacebar on any task, you can see that it'll be marked/unmarked. And when you press 'd' on any task, you can delete that task from the list! 
+If you press the spacebar on any task, you can see that it'll be marked/unmarked. And when you press 'd' on any task, you can delete that task from the list!
 
 Moving on, let's add the input box.
 
@@ -254,7 +252,7 @@ Moving on, let's add the input box.
 
 In this guide, we'll be using the text input from Bubbles in our application.
 
-Start off by importing it!
+Run `go get charm.land/bubbles/v2/textinput` and replace your import block with this one.
 
 ```go
 import (
@@ -265,20 +263,18 @@ import (
 )
 ```
 
-Don't forget to run `$ go mod tidy` after you've added the import.
+Don't forget to run `go mod tidy` after you've added the import.
 
 Now, let's make use of it. First, let's include it in the Model. Modify your `model` struct and `initialModel()` method as follows
 ```go
-...
 type model struct {
 	textInput textinput.Model
 	tasks     []task
 	cursor    int
 }
-func initalModel() model {
+func initialModel() model {
 	ti := textinput.New()
 	ti.Placeholder = "Enter The Task"
-	ti.SetVirtualCursor(false)
 	ti.Focus()
 
 	return model{
@@ -300,23 +296,21 @@ func initalModel() model {
 		cursor: 0,
 	}
 }
-...
 ```
 
-Now, let's make it so that the text input can gain/lose focus! To do that, we'll have to modify the Update method. Add this small bit of code at the end of your Update method!
+Position 0 is now the input. In `Update`, replace the final `return m, cmd` with this block. The input should only listen when it's selected.
+
 ```go
-func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {   
-    (...rest of the code) 
-    if m.cursor == 0 {
-            m.textInput.Focus()
-        } else {
-            m.textInput.Blur()
-        }
-    m.textInput, cmd = m.textInput.Update(msg)
-    return m, cmd
+if m.cursor == 0 {
+	m.textInput.Focus()
+} else {
+	m.textInput.Blur()
 }
+m.textInput, cmd = m.textInput.Update(msg)
+return m, cmd
 ```
-However, if you run your app now, you won't see anything. This is because we haven't actually added the inputbox to the View.   
+
+However, if you run your app now, you won't see anything. This is because we haven't actually added the inputbox to the View.
 We aren't actually rendering it right now. Let's fix that by modifying the View method!
 
 ```go
@@ -339,21 +333,19 @@ func (m model) View() tea.View {
 Run your app and try it now! You'll be able to see a text input appear at the very top, which you can enter, leave and type in!
 ![The to-do app with the text field Enter The Task above the tasks](https://cdn.hackclub.com/01a2b5bd-e06c-7023-bbf3-700d2eae795d/03-final.png)
 But right now, the text input doesn't do very much. It just sits there.
-So let's change that, by making it so that pressing enter will add a new TODO. 
+So let's change that, by making it so that pressing enter will add a new TODO.
 
-To achieve that, we'll have to modify the Update method. Add a new switch-case to the Update method!
+Add this case inside `switch msg.String()`, just above `case "up":`.
 
 ```go
-...
 case "enter":
-	if m.cursor == 0 {
-	    m.tasks = append(m.tasks, task{m.textInput.Value(), false})
+	if m.cursor == 0 && m.textInput.Value() != "" {
+		m.tasks = append(m.tasks, task{m.textInput.Value(), false})
 		m.textInput.SetValue("")
 	}
-...		
 ```
 
-If you go ahead and run your app now, you will see that now you can add new tasks to the list, by typing in the text input and hitting Enter.
+Run `go run .`. Type a task and press Enter. Press Down until you reach it, Space to tick it off, and `d` to delete it. Go back up to write a second task, then press Ctrl+C to quit.
 
 ## Part 5: Conclusion
 We've now reached the end of this guide! Congrats on making it to the end. You're now left with a very simple TODO application made in Go + Bubble Tea.

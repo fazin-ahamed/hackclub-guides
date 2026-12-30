@@ -8,7 +8,7 @@ authors:
   - { name: "gabriellimma", github: "gabriellimma" }
 ---
 
-Nesta oficina, você construirá uma página de Autenticação de Login na web usando o [Firebase](https://firebase.google.com/).
+Nesta oficina, você vai criar uma página de login com o [Firebase](https://firebase.google.com/).
 
 Firebase é uma plataforma desenvolvida pela Google para a criação de aplicativos móveis e web.
 
@@ -28,24 +28,13 @@ Então, vamos lá 💨
 
 ## Criando um projeto no Firebase 💻
 
-Primeiro, você precisará  [entrar no Firebase](https://firebase.google.com/) usando uma conta do Google. Se você não tiver uma, você pode [criar uma aqui](https://accounts.google.com/signup).
-
-Após o login, você verá uma página semelhante a esta:
-
-![Firebase página principal](https://cdn.hackclub.com/01a2b5c9-da67-78bc-a50c-e797ffe1f9eb/firebase-0.png)
-
-Na imagem acima, você verá o botão `Ir para o console` no canto superior direito. Clique nele, e você será redirecionado para a seção de console.
-
-
-![Página de projetos](https://cdn.hackclub.com/01a2b5c9-dbaf-7550-9277-6746dbb42f06/firebase-1.png)
-
-Na seção de console, você verá todos os seus projetos no Firebase e o botão `Criar um projeto`. Clique no botão `Criar um projeto` para criar um novo projeto.
+Entre no [console do Firebase](https://console.firebase.google.com/) com sua conta do Google. Selecione a opção de criar um projeto. As imagens mostram uma versão anterior do console, então a posição dos botões pode variar.
 
 ![Criar um projeto](https://cdn.hackclub.com/01a2b5c9-dc7c-7040-a73f-c9a793554c34/firebase-2.png)
 
 Aqui você tem que dar um nome ao seu projeto Firebase, tipo `Login-na-web`.
 
-Essa parte é opcional onde você pode utilizar o Google Analytics no seu projeto, mas pra esse workshop, você não precisará dele. Depois de dar um nome ao seu projeto, clique no botão `continuar` para prosseguir.
+Continue sem ativar o Google Analytics. Se aparecer a opção de assistência por IA, também pode deixá-la desativada. Clique em **Criar projeto**.
 
 ![Página de analytics](https://cdn.hackclub.com/01a2b5c9-dd46-7452-9487-575afcd5132a/firebase-3.png)
 
@@ -57,60 +46,33 @@ Boaaaa! 🎉 Você acabou de criar um novo projeto Firebase.
 
 ## Conectando o Firebase à sua página web 🔗
 
-Depois de criar com sucesso o projeto Firebase, você verá o console do projeto.
-
-Na página de principal do console do projeto, você verá 'Comece adicionando Firebase ao seu aplicativo'. Abaixo disso você verá três opções de integrações:
-
-1. iOS
-2. Android
-3. `</>` (é nessa opção que você deve clicar)
-
-![Project Console](https://cdn.hackclub.com/01a2b5c9-de82-72e9-a3c5-13bbbe29993e/firebase-5.png)
-
-Após clicar em `</>` uma nova página aparecerá e te pedirá um nome para seu aplicativo. Para este workshop utilizaremos `login-na-web` como nome do aplicativo.
+Na visão geral do projeto, escolha **Adicionar app** e selecione o ícone da Web (`</>`). Dê um apelido ao app, como `login-na-web`, e clique em **Registrar app**.
 
 ![Nome do app](https://cdn.hackclub.com/01a2b5c9-df3d-7db9-8279-a80f0c991dd2/firebase-6.png)
 
-Se liga que essa parte é **importante**!
+Guarde apenas o objeto `firebaseConfig` do exemplo que aparecer, desde a chave de abertura `{` até a chave de fechamento `}`. É ele que identifica seu projeto. Vamos usá-lo uma única vez em `script.js`.
 
-Agora você verá um pouco de código JavaScript. Este código ajuda seu website a se conectar ao seu projeto Firebase. Certifique-se de copiar e colar isto em algum lugar, pois será necessário já já.
-
-Após **salvar** o código, clique em `continuar no console`.
-
-![Chaves da API](https://cdn.hackclub.com/01a2b5c9-e014-7fda-970e-4e286ff28a59/firebase-7.png)
-
-Depois disso, você precisa adicionar os usuários existentes para que eles possam fazer o login. Para isso você precisa habilitar a autenticação de **Email/Password** na seção Autenticação do seu projeto. Para fazer isso, você precisa clicar na aba `Authentication` no canto superior esquerdo da seção `Desenvolvimento`.
-
-![Página de autenticação](https://cdn.hackclub.com/01a2b5c9-e0cd-7133-9454-3b5728bed846/firebase-8.png)
-
-Aqui na página de Autenticação, você verá diferentes abas:
-
-- *Users* (Usuários)
-- *Sign-in method* (Modos de entrar)
-- *Templates* (Modelos)
-- *Usage* (Usos)
-
-Clique em *Sign-in* method.
+No console, abra **Authentication**. Se for o primeiro acesso, clique em **Começar**. Abra a aba **Método de login**.
 
 ![Sign in methods](https://cdn.hackclub.com/01a2b5c9-e172-719f-a422-72c8ede14852/firebase-9.png)
 
-Aqui você precisa habilitar **Email/Senha** na seção `Provedores de login`. Clique em **Email/Senha**, ative-o e depois salve-o.
+Ative o provedor **E-mail/senha** e clique em **Salvar**.
 
 ![Ativando email/senha](https://cdn.hackclub.com/01a2b5c9-e23c-7c13-9ab9-9d156c7dc325/firebase-10.png)
 
-Após habilitar, você precisará adicionar usuários, então clique na aba `Users`.
+Abra a aba **Usuários** e clique em **Adicionar usuário**.
 
 ![Adicionando usuário](https://cdn.hackclub.com/01a2b5c9-e35f-71fe-b7b2-da69c4f15b24/firebase-11.png)
 
-Em seguida, clique em `Adicionar usuário` e adicione um `e-mail` e uma `senha` para esse usuário. quando você terminar de preencher, clique em `Adicionar usuário`.
+Informe um e-mail seu e uma senha exclusiva para este teste. Confirme em **Adicionar usuário**. O usuário fica cadastrado no Firebase. A senha não deve aparecer no código.
 
 ![Adicionando um usuário](https://cdn.hackclub.com/01a2b5c9-e416-759a-bcf8-4590ac79d5f4/firebase-12.png)
 
 ##  Projetando uma página web 🖊️
 
-Você precisa de três arquivos: `index.html`, `style.css` e `script.js`. [Prepare uma página web](/guides/place-to-code/#a-web-page) (em inglês), no navegador ou no seu próprio computador, para ter os três.
+[Prepare uma página web](/docs/place-to-code/#a-web-page) com `index.html`, `style.css` e `script.js`. Use a prévia do StackBlitz ou o Live Server para abrir a página por HTTP. O navegador pode bloquear módulos JavaScript se você abrir o arquivo com um clique duplo.
 
-### Hora de Codar </>
+### Hora de programar
 
 #### HTML
 
@@ -119,7 +81,7 @@ Quando você der uma olhada no arquivo `index.html`, você verá a tag `<html>` 
 Você também encontrará linhas como:
 
 - `<link href="style.css" rel="stylesheet" type="text/css">`, que linka seu arquivo css (`style.css`) com o HTML.
-- `<script src="script.js"></script>`, que linka seu arquivo JavaScript (`script.js`) com o HTML. Deve ser colocado logo acima da *tag* de fechamento do "corpo" `</body>`.
+- `<script type="module" src="script.js"></script>`, no fim de `<body>`. Acrescente `type="module"` à tag que já existe para podermos importar as funções do Firebase.
 
 Na tag `<body>`, você precisará criar duas divisões. A primeira divisão é para a página de login e a segunda é para a página de logout.
 
@@ -133,16 +95,16 @@ Nesta divisão, você criará dois campos de entrada para um e-mail e senha util
 
 Você também pode adicionar o atributo `placeholder` que especifica uma pequena dica que descreve o valor esperado de um campo de entrada / área de texto.
 
-Aqui você também criará um botão de login utilizando a tag `<button>` e atribuirá a ele uma função chamada `entrar` (lembre-se dos parênteses para chamar a função) e dentro da tag, um "nome" para seu botão, no meu caso, `entrar`. Finalmente, feche sua primeira divisão utilizando o `</div>`.
+Adicione um botão com o ID `botao_entrar`. Vamos ligar esse botão à função `entrar` pelo JavaScript.
 
 Portanto, veja como deve ficar sua primeira divisão 👇:
 
 ```html
 <div class="div_principal" id="div_login">
     <h3>Faça seu Login:</h3>
-    <input type="email" placeholder="insira seu email" id="campo_de_email">
-    <input type="password" placeholder="insira sua senha" id="campo_de_senha">
-    <button onclick="entrar()">Entrar</button>
+    <input type="email" aria-label="E-mail" placeholder="Seu e-mail" id="campo_de_email">
+    <input type="password" aria-label="Senha" placeholder="Sua senha" id="campo_de_senha">
+    <button id="botao_entrar">Entrar</button>
 </div>
 ```
 
@@ -150,14 +112,14 @@ Portanto, veja como deve ficar sua primeira divisão 👇:
 
 Crie sua segunda divisão abaixo da primeira com uma classe de `div_logado` e atribua um ID de `div_usuario`.
 
-Nesta divisão, você criará um botão de sair e atribuirá a ele uma função chamada `sair` (lembre-se dos parênteses para chamar a função).
+Adicione um botão com o ID `botao_sair` e use o atributo `hidden` na segunda divisão. Assim ela começa escondida até o Firebase confirmar que há uma sessão ativa.
 
 Portanto, veja como deve ficar sua segunda divisão 👇:
 
 ```html
-<div class="div_logado" id="div_usuario">
+<div class="div_logado" id="div_usuario" hidden>
     <h3>AEEEEEEE! Você entrou com sucesso usando o Firebase 🎉🎉🎉</h3>
-    <button onclick="sair()">Sair</button>
+    <button id="botao_sair">Sair</button>
 </div>
 ```
 
@@ -167,345 +129,198 @@ Portanto, aqui está como seu código HTML deve ser até agora:
 
 ```html
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width">
-    <title>Login com firebase</title>
+    <title>Login com Firebase</title>
     <link href="style.css" rel="stylesheet" type="text/css" />
   </head>
   <body>
     <div class="div_principal" id="div_login">
       <h3>Faça seu Login:</h3>
-      <input type="email" id="campo_de_email" placeholder="insira seu email">
-      <input type="password" id="campo_de_senha" placeholder="insira sua senha">
-      <button onclick="entrar()">Entrar</button>
+      <input type="email" id="campo_de_email" aria-label="E-mail" placeholder="Seu e-mail">
+      <input type="password" id="campo_de_senha" aria-label="Senha" placeholder="Sua senha">
+      <button id="botao_entrar">Entrar</button>
     </div>
-    <div class="div_logado" id="div_usuario">
+    <div class="div_logado" id="div_usuario" hidden>
       <h3>AEEEEEEE! Você entrou com sucesso usando o Firebase 🎉🎉🎉</h3>
-      <button onclick="sair()">Sair</button>
+      <button id="botao_sair">Sair</button>
     </div>
-    <script src="script.js"></script>
-  </body>
-</html>
-```
-
-![sem JS](https://cdn.hackclub.com/01a2b5c9-e4c7-78ac-b178-44e63a6c7a1d/firebase-14.png)
-
-Como você pode ver, ambas as divisões (`<div>`) estão sendo exibidas na mesma página. É necessário exibir a segunda divisão após o login bem sucedido do usuário, pois ela contém o botão de logout.
-
-Para isso, você precisa usar o JavaScript. Mas antes de continuar, se lembra de ter salvo algumas linhas de código JavaScript do Firebase? Elas devem ser algo parecido com isto:
-```html
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script>
-  // Your web app's Firebase configuration
-  var firebaseConfig = {
-    apiKey: 'SUA_CHAVE_DE_API',
-    authDomain: 'loginauth-12.firebaseapp.com',
-    databaseURL: 'https://loginauth-12.firebaseio.com',
-    projectId: 'loginauth-12',
-    storageBucket: 'loginauth-12.appspot.com',
-    messagingSenderId: '308714255384',
-    appId: '1:308714255384:web:98e87065f0e45910f0ff6d',
-  }
-  // Initialize Firebase
-  firebase.initializeApp(firebaseConfig)
-</script>
-```
-
-Se liga que essa parte é **importante**, veja a primeira linha do código:
-
-```html
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-```
-
-Essa linha só carrega a parte principal do Firebase. Também precisamos da parte que faz o login, então acrescente a linha abaixo logo depois da primeira linha.
-
-```html
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-```
-
-Depois de adicionar essa linha, seu código deve ficar asssim: 
-
-```html
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script>
-  // Configuração do seu aplicativo no Firebase
-  var firebaseConfig = {
-    apiKey: 'SUA_CHAVE_DE_API',
-    authDomain: 'loginauth-12.firebaseapp.com',
-    databaseURL: 'https://loginauth-12.firebaseio.com',
-    projectId: 'loginauth-12',
-    storageBucket: 'loginauth-12.appspot.com',
-    messagingSenderId: '308714255384',
-    appId: '1:308714255384:web:98e87065f0e45910f0ff6d',
-  }
-  // Inicializa o Firebase
-  firebase.initializeApp(firebaseConfig)
-</script>
-```
-
-Então, cole o código acima logo após a segunda divisão.
-
-Aqui está seu código HTML final:
-
-```html
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Login com firebase</title>
-    <link href="style.css" rel="stylesheet" type="text/css" />
-  </head>
-  <body>
-    <div class="div_principal" id="div_login">
-      <h3>Faça seu Login:</h3>
-      <input type="email" placeholder="insira seu email" id="campo_de_email" />
-      <input type="password" placeholder="insira sua senha" id="campo_de_senha" />
-      <button onclick="entrar()">Entrar</button>
-    </div>
-    <div class="div_logado" id="div_usuario">
-      <h3>AEEEEEEE! Você entrou com sucesso usando o Firebase 🎉🎉🎉</h3>
-      <button onclick="sair()">Sair</button>
-    </div>
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-    <script>
-      // Configuração do seu aplicativo no Firebase
-      var firebaseConfig = {
-        apiKey: 'SUA_CHAVE_DE_API',
-        authDomain: 'loginauth-12.firebaseapp.com',
-        databaseURL: 'https://loginauth-12.firebaseio.com',
-        projectId: 'loginauth-12',
-        storageBucket: 'loginauth-12.appspot.com',
-        messagingSenderId: '308714255384',
-        appId: '1:308714255384:web:98e87065f0e45910f0ff6d',
-      }
-      // Inicializa o Firebase
-      firebase.initializeApp(firebaseConfig)
-    </script>
-    <script src="script.js"></script>
+    <script type="module" src="script.js"></script>
   </body>
 </html>
 ```
 
 #### JavaScript
 
-O javaScript está no arquivo `script.js` ao lado do arquivo `index.html`. O JavaScript se trata da lógica da sua página web.
+Em `script.js`, importe as funções de [autenticação do Firebase](https://firebase.google.com/docs/auth/web/start). No exemplo abaixo, substitua o objeto `firebaseConfig` inteiro pelo que você guardou ao registrar o app. Mantenha as linhas extras que vieram do console.
 
-Aqui você só tem que escrever uma pequena quantidade de código JavaScript porque o Firebase tem alguns métodos pré-definidos para autenticação. Dá uma olhada na [Documentação Firebase sobre autenticação web](https://firebase.google.com/docs/auth/web/start) para mais informações.
+```js
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js'
+import {
+  getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut
+} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js'
 
-Portanto, você tem que obter o usuário atualmente conectado que você criou no Firebase.
+const firebaseConfig = {
+  apiKey: 'SUA_CHAVE_WEB',
+  authDomain: 'SEU_PROJETO.firebaseapp.com',
+  projectId: 'SEU_PROJETO',
+  appId: 'ID_DO_APP'
+}
 
-No arquivo `script.js` você precisa chamar um método para [Obter o usuário atualmente conectado](https://firebase.google.com/docs/auth/web/manage-users#get_the_currently_signed-in_user), é o método que especifica se o usuário está conectado ou não.
+const app = initializeApp(firebaseConfig)
+const auth = getAuth(app)
+```
 
-```javascript
-firebase.auth().onAuthStateChanged(function (usuario) {
-  if (usuario) {
-    // Usuário está conectado
-  } else {
-    // Nenhum usuário está conectado
-  }
+A função `initializeApp` conecta o app ao projeto. Já `getAuth` nos dá acesso ao serviço de autenticação. Agora acrescente o seguinte trecho ao mesmo arquivo.
+
+```js
+const login = document.getElementById('div_login')
+const painel = document.getElementById('div_usuario')
+
+onAuthStateChanged(auth, usuario => {
+  login.hidden = Boolean(usuario)
+  painel.hidden = !usuario
 })
 ```
 
-Agora podemos mostrar a divisão com ID `div_login` na página de login e a divisão com ID `div_usuario` quando o usuário estiver conectado.
+O Firebase chama `onAuthStateChanged` ao carregar a página e sempre que a sessão muda. Se houver um usuário, escondemos o formulário e mostramos o painel. Sem usuário, acontece o contrário.
 
-Adicione essas duas linhas de código na condição `if` do código acima.
+O atributo `hidden` só muda o que aparece na tela. Para guardar dados privados, configure também as [regras de acesso do Firebase](https://firebase.google.com/docs/rules/basics).
 
-```javascript
-document.getElementById('div_usuario').style.display = 'block'
-document.getElementById('div_login').style.display = 'none'
-```
+##### Como entrar
 
-Seu código deverá se parecer com isso:
+Ao clicar em **Entrar**, lemos o e-mail e a senha dos campos. A função [`signInWithEmailAndPassword`](https://firebase.google.com/docs/auth/web/password-auth) verifica os dados do usuário que cadastramos no console. O bloco `finally` limpa o campo de senha mesmo se a tentativa falhar.
 
-```javascript
-firebase.auth().onAuthStateChanged(function (usuario) {
-  if (usuario) {
-    // Usuário está conectado
-    document.getElementById('div_usuario').style.display = 'block'
-    document.getElementById('div_login').style.display = 'none'
-  } else {
-    // Nenhum usuário está conectado
+```js
+async function entrar() {
+  const email = document.getElementById('campo_de_email').value.trim()
+  const senha = document.getElementById('campo_de_senha')
+  try {
+    await signInWithEmailAndPassword(auth, email, senha.value)
+  } catch {
+    alert('Não foi possível entrar. Confira seu e-mail, a senha e a conexão.')
+  } finally {
+    senha.value = ''
   }
-})
+}
+
+document.getElementById('botao_entrar').addEventListener('click', entrar)
 ```
 
-No código acima `block` exibirá a divisão e `none` a esconderá.
+##### Como sair
 
-Você adicionou a parte para o usuário logado, então agora você precisa adicionar a parte do `else`. Aqui é onde o usuário não está conectado. O código será o mesmo que o código no primeiro `if`, mas você precisa trocar `block` e `none` para exibir apenas `div_principal` com ID `div_login`.
+Acrescente a função `sair` e ligue-a ao segundo botão. Quando `signOut` encerrar a sessão, o mesmo observador vai mostrar o formulário de novo.
 
-
-Adicione o código a seguir à condição `else`:
-
-```javascript
-document.getElementById('div_usuario').style.display = 'none'
-document.getElementById('div_login').style.display = 'block'
-```
-
-O seu código JavaScript deve ser parecido:
-
-```javascript
-firebase.auth().onAuthStateChanged(function (usuario) {
-  if (usuario) {
-    // Usuário está conectado
-    document.getElementById('div_usuario').style.display = 'block'
-    document.getElementById('div_login').style.display = 'none'
-  } else {
-    // Nenhum usuário está conectado
-    document.getElementById('div_usuario').style.display = 'none'
-    document.getElementById('div_login').style.display = 'block'
+```js
+async function sair() {
+  try {
+    await signOut(auth)
+  } catch {
+    alert('Não foi possível sair. Tente novamente.')
   }
-})
-```
-
-Agora, olha como ficou:
-
-![com JS](https://cdn.hackclub.com/01a2b5c9-e56d-72e9-8aa8-8d1609d12ffe/firebase-15.png)
-
-Agora você precisa trabalhar em ambas as funções que foram atribuídas aos botões HTML (`entrar()` e `sair()`).
-
-#### Função entrar()
-
-Um usuário só pode fazer o login se seu registro for armazenado no Firebase. O Firebase tem um método chamado [`Login de usuários existentes`](https://firebase.google.com/docs/auth/web/start#sign_in_existing_users) que permite aos usuários existentes entrar utilizando seu endereço de e-mail e senha.
-
-Agora você precisará criar variáveis em `entrar()` chamadas `emailUsuario` e `senhaUsuario`. Eles receberão os valores de e-mail e senha dos campos de entrada (`<input>`) com IDs  `campo_de_email` e `campo_de_senha`.
-
-```javascript
-function entrar() {
-  var emailUsuario = document.getElementById('campo_de_email').value
-  var senhaUsuario = document.getElementById('campo_de_senha').value
 }
+
+document.getElementById('botao_sair').addEventListener('click', sair)
 ```
 
-Portanto, você precisa adicionar o método [`Login de usuários existentes`](https://firebase.google.com/docs/auth/web/start#sign_in_existing_users) dentro de `entrar()`.
+<details>
+<summary>Confira o script.js completo</summary>
 
-```javascript
-firebase
-  .auth()
-  .signInWithEmailAndPassword(email, password)
-  .catch(function (error) {
-    // Lide com erros aqui
-    var codigoErro = error.code
-    var mensagemErro = error.message
-    // ...
-  })
-```
+```js
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js'
+import {
+  getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut
+} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js'
 
-No código acima, substitua `email` por `emailUsuario` e `password` por `senhaUsuario`.
-
-Você também precisa exibir uma mensagem de erro quando ocorrer um erro como email ou senha incorretos, então adicione o código abaixo dentro do método `Login de usuários existentes`.
-
-
-```javascript
-window.alert('Erro : ' + mensagemErro)
-```
-
-Portanto, seu código deve ser parecido com este:
-
-```javascript
-function entrar() {
-  var emailUsuario = document.getElementById('campo_de_email').value
-  var senhaUsuario = document.getElementById('campo_de_senha').value
-  
-  //método de login de usuários existentes no firebase
-  firebase
-  .auth()
-  .signInWithEmailAndPassword(emailUsuario, senhaUsuario)
-  .catch(function (error) {
-    // Lide com erros aqui
-    var codigoErro = error.code
-    var mensagemErro = error.message
-    window.alert('Erro : ' + mensagemErro)
-    // ...
-  })
+const firebaseConfig = {
+  apiKey: 'SUA_CHAVE_WEB',
+  authDomain: 'SEU_PROJETO.firebaseapp.com',
+  projectId: 'SEU_PROJETO',
+  appId: 'ID_DO_APP'
 }
-```
 
-#### Função sair()
+const app = initializeApp(firebaseConfig)
+const auth = getAuth(app)
 
-Para a função sair, adicione o seguinte código abaixo da função de entrar():
+const login = document.getElementById('div_login')
+const painel = document.getElementById('div_usuario')
 
-```javascript
-function sair() {
-  firebase.auth().signOut()
-}
-```
-
-Here is your final JavaScript code:
-
-```javascript
-firebase.auth().onAuthStateChanged(function (usuario) {
-  if (usuario) {
-    // Usuário está conectado
-    document.getElementById('div_usuario').style.display = 'block'
-    document.getElementById('div_login').style.display = 'none'
-  } else {
-    // Nenhum usuário está conectado
-    document.getElementById('div_usuario').style.display = 'none'
-    document.getElementById('div_login').style.display = 'block'
-  }
+onAuthStateChanged(auth, usuario => {
+  login.hidden = Boolean(usuario)
+  painel.hidden = !usuario
 })
 
-function entrar() {
-  var emailUsuario = document.getElementById('campo_de_email').value
-  var senhaUsuario = document.getElementById('campo_de_senha').value
-  
-  //método de login de usuários existentes no firebase
-  firebase
-  .auth()
-  .signInWithEmailAndPassword(emailUsuario, senhaUsuario)
-  .catch(function (error) {
-    // Lide com erros aqui
-    var codigoErro = error.code
-    var mensagemErro = error.message
-    window.alert('Erro : ' + mensagemErro)
-    // ...
-  })
+async function entrar() {
+  const email = document.getElementById('campo_de_email').value.trim()
+  const senha = document.getElementById('campo_de_senha')
+  try {
+    await signInWithEmailAndPassword(auth, email, senha.value)
+  } catch {
+    alert('Não foi possível entrar. Confira seu e-mail, a senha e a conexão.')
+  } finally {
+    senha.value = ''
+  }
 }
 
-function sair() {
-  firebase.auth().signOut()
+document.getElementById('botao_entrar').addEventListener('click', entrar)
+
+async function sair() {
+  try {
+    await signOut(auth)
+  } catch {
+    alert('Não foi possível sair. Tente novamente.')
+  }
 }
+
+document.getElementById('botao_sair').addEventListener('click', sair)
 ```
+
+</details>
 
 Seu site deve se parecer com esse 👇
 
 ![live](https://cdn.hackclub.com/01a2b5c9-e5df-798f-bdc3-ded9a883030a/logingif1.gif)
 
-Tente entrar com o e-mail e a senha que você armazenou no Firebase. Se funcionou, então está tudo certo!
+Salve os arquivos. Experimente uma senha errada e depois a correta. Com a senha certa, o formulário deve dar lugar ao painel. Atualize a página para conferir a sessão e clique em **Sair**. O formulário voltou?
 
 Como você pode ver, o objetivo principal desta oficina foi completado aqui. Para que sua página web fique mais legal, você pode adicionar um pouco de CSS personalizado.
 
 
 #### CSS
 
-O arquivo `style.css` presente em seu projeto logo abaixo do `script.js` dá estilos, desenhos e cores à sua página web.
-
-Você só precisa:
-
-- Mencionar o elemento/ nome da classe/ ID. (ex: `<div>`, `div_principal`, `campo_de_email`)
-- Abrir chaves `{`.
-- Adicionar estilos.
-- Fechar chaves `}` .
-
-E aqui vai como você pode adicionar estilos à sua tag `<body>`:
+Abra `style.css`. Vamos centralizar o formulário e dar espaço aos campos. As regras de `input` e `button` valem para os dois painéis.
 
 ```css
 body {
-  background: #000000;
-  color: #fff;
-  padding: 0px;
-  margin: 0px;
-  font-family: 'Nunito', sans-serif;
-  font-size: 16px;
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #17171d;
+  color: white;
+  font-family: system-ui, sans-serif;
+}
+.div_principal, .div_logado {
+  width: min(20rem, 85vw);
+  text-align: center;
+}
+input, button {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0.4rem 0;
+  padding: 0.8rem;
+  border: 0;
+  border-radius: 0.4rem;
+  font-size: 1rem;
+}
+button {
+  background: #ba2243;
+  color: white;
+  cursor: pointer;
 }
 ```
-
-Desta forma, você pode adicionar estilos às suas divs, ids e a página web inteira.
 
 Você pode selecionar cores diferentes usando um [selecionador de cores](https://www.google.com/search?q=color+picker) para dar a sua página da web um visual colorido e legal.
 
@@ -523,16 +338,7 @@ Você terminou o Workshop de Autenticação de Login na Web completando todas as
 
 ## ⚡ O que vem agora??
 
-Agora, como você pode expandir seu projeto? Tente adicionar algumas outras características com a ajuda do [Guia Firebase](https://firebase.google.com/docs/auth/web/start?authuser=0)
-
-Aqui estão alguns exemplos 👇
-
-- `criar uma conta` para que um usuário possa criar uma nova conta.
-- Funcionalidade de `verificação de e-mail`.
-- Recurso de `Login anônimo` para que um usuário possa visitar a página sem fazer login.
-
-
-### ⭐ Como fazer cada um
+Para experimentar os recursos abaixo, importe a função correspondente de `firebase-auth.js` junto das outras, no início de `script.js`.
 
 #### Criar conta
 
@@ -550,10 +356,8 @@ O método é [`sendEmailVerification`](https://firebase.google.com/docs/auth/web
 
 Neste recurso, você pode entrar anonimamente sem digitar um e-mail ou senha.
 
-`Dica: você precisa ativar o login como anônimo no firebase`
-`Authentication  > Sign-in method > Anônimo`
-![firebase anonimo](https://cdn.hackclub.com/01a2b5c9-e6f6-7d91-a95a-deccaa764ecb/firebase-17.png)
+Antes de testar, vá até **Authentication → Método de login**, ative **Anônimo** e salve.
 
 O método é [`signInAnonymously`](https://firebase.google.com/docs/auth/web/anonymous-auth).
 
-Agora que você terminou de construir este maravilhoso projeto, compartilhe sua bela criação com outras pessoas! Lembre-se, é só mandar a URL do seu projeto!
+Ao terminar em um computador compartilhado, clique em **Sair** e confira se voltou ao formulário.

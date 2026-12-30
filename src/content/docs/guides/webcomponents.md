@@ -12,6 +12,7 @@ difficulty: beginner
 time: "45 minutes"
 imported: true
 finish: false
+changed: improved
 ---
 
 ## Before You Start
@@ -21,9 +22,31 @@ Before delving into the wonderful world of web components, you should be comfort
 1.  Tree data structures
 2.  CSS pseudo classes and pseudo elements
 3.  ES6-style JavaScript
-4.  Serving assets locally
 
-These four things are all you need to be able to start working with web components. This workshop will guide you through the process of designing your own custom elements by teaching you how to build a dummy contacts application. Start with this HTML file, remember that `type="module"` depends on `fetch`, which is not allowed when server over `file://`. This is why you need to serve your project locally.
+These three things are all you need to be able to start working with web components. This workshop will guide you through the process of designing your own custom elements by teaching you how to build a dummy contacts application.
+
+### Your folders
+
+Make a project folder that looks like this. The files start empty, and you'll fill them in as you go.
+
+```text
+contacts/
+├── index.html
+├── styles/
+│   ├── color.css
+│   ├── base.css
+│   └── contact.css
+└── scripts/
+    ├── app.js
+    ├── list.js
+    └── contact.js
+```
+
+### Serving the folder
+
+Browsers refuse to load JavaScript modules (`type="module"`) from a page you opened by double-clicking it, where the address starts with `file://`. You have to *serve* the folder, which means running a small web server that hands the files to the browser. Either install the Live Server extension in VS Code, as [Set up a web page](/docs/place-to-code/#a-web-page) describes, and click **Go Live**, or, if you have [Node.js](https://nodejs.org), open a terminal in the folder, run `npx serve` and open the address it prints.
+
+Start with this `index.html`:
 
 ```html
 <!DOCTYPE html>
@@ -36,8 +59,8 @@ These four things are all you need to be able to start working with web componen
 
 <html lang="en">
   <head>
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="IE=7" />
 
     <link rel="stylesheet" href="styles/color.css" />
     <link rel="stylesheet" href="styles/base.css" />
@@ -46,21 +69,23 @@ These four things are all you need to be able to start working with web componen
 
   <body>
     <x-app></x-app>
+
+    <script type="module">
+      import { App } from './scripts/app.js'
+      import { List } from './scripts/list.js'
+      import { Contact } from './scripts/contact.js'
+
+      customElements.define('x-contact', Contact)
+      customElements.define('x-list', List)
+      customElements.define('x-app', App)
+    </script>
   </body>
-
-  <script type="module">
-    import { App } from '/scripts/app.js'
-    import { List } from '/scripts/list.js'
-    import { Contact } from '/scripts/contact.js'
-
-    customElements.define('x-app', App)
-    customElements.define('x-list', List)
-    customElements.define('x-contact', Contact)
-  </script>
 </html>
 ```
 
-If you try to serve this, you'll find that you're getting boatloads of 404's, since this file is requesting assets that we haven't created yet. Style choice is highly subjective and largely irrelevant to the subject of learning web components. Here are some starter CSS files you could put in your styles directory.
+`<x-app>` is a tag we are inventing. Each file in `scripts` will `export` one class, the script here will `import` the three classes, and `customElements.define` tells the browser which class is behind which tag.
+
+If you serve this now, the page is blank and the browser console (press <kbd>F12</kbd>) shows errors, since the scripts don't export anything yet. Style choice is highly subjective and largely irrelevant to the subject of learning web components. Here are some starter CSS files to put in your styles directory.
 
 ```css
 /**
@@ -216,8 +241,8 @@ export class Contact extends HTMLElement {
   }
 
   attributeChangedCallback(name, oldVal, newVal) {
-    this[name] = newVal
-    this.innerHTML = this.render()
+    this[name] = newVal ?? ''
+    if (this.isConnected) this.render()
   }
 }
 ```
@@ -238,30 +263,33 @@ export class Contact extends HTMLElement {
   }
 
   attributeChangedCallback(name, oldVal, newVal) {
-    this[name] = newVal
-    this.innerHTML = this.render()
+    this[name] = newVal ?? ''
+    if (this.isConnected) this.render()
   }
 
   connectedCallback() {
-    this.innerHTML = this.render()
+    this.render()
   }
 
   render() {
-    return `
-    	<div>
-        <div>${this.name.slice(0, 1)}</div>
-        <div>
-          <div>${this.name}</div>
-          <div>${this.email}</div>
-          <div>${this.phone}</div>
-        </div>
-      </div>
-    `
+    const card = document.createElement('div')
+    const initial = document.createElement('div')
+    initial.textContent = this.name.slice(0, 1)
+    const details = document.createElement('div')
+    for (const value of [this.name, this.email, this.phone]) {
+      const line = document.createElement('div')
+      line.textContent = value
+      details.appendChild(line)
+    }
+    card.append(initial, details)
+    this.replaceChildren(card)
   }
 }
 ```
 
-And that's it! That's the entire contact component done! You will take a deeper look at the callbacks used in this component later on in this workshop. Back in your `index.html` file, you'll notice that this component is not register as 'contact', but as 'x-contact'. This is because all custom elements must contain the dash "-" character in its name.
+And that's it! Put this last version in `scripts/contact.js`. `connectedCallback` draws the contact when it's added to the page. `attributeChangedCallback` draws it again if a field changes. Using `textContent` keeps the values from the API as plain text, even if they contain HTML. `replaceChildren` swaps in the updated card so the old one doesn't stick around.
+
+You will take a deeper look at the callbacks used in this component later on in this workshop. Back in your `index.html` file, you'll notice that this component is not registered as 'contact', but as 'x-contact'. This is because all custom element names must contain a dash "-" character, which keeps them apart from built-in HTML tags.
 
 The next component that you will explore is the list component. This component will be slightly more complex. Again, you will start with the constructor.
 
@@ -281,7 +309,7 @@ export class List extends HTMLElement {
 }
 ```
 
-You will design this component to pull data from a dummy API endpoint and then push that data to the necessary contact components. Since it doesn't need to react to data passed down from higher up in the component tree, you wont need `observedAttributes` or `attributeChangedCallback`.
+You will design this component to pull data from a dummy API endpoint and then push that data to the necessary contact components. Since it doesn't need to react to data passed down from higher up in the component tree, you won't need `observedAttributes` or `attributeChangedCallback`. Put this in `scripts/list.js`:
 
 ```js
 export class List extends HTMLElement {
@@ -291,7 +319,15 @@ export class List extends HTMLElement {
   }
 
   async connectedCallback() {
-    const data = await fetch(this.url).then((r) => r.json())
+    let data
+    try {
+      const response = await fetch(this.url)
+      if (!response.ok) throw new Error('Could not load contacts')
+      data = await response.json()
+    } catch {
+      data = [{ name: 'Ada', email: 'ada@example.org', phone: '555-0100' }]
+    }
+    this.replaceChildren()
 
     for (const contact of data) {
       const el = document.createElement('x-contact')
@@ -304,7 +340,15 @@ export class List extends HTMLElement {
 }
 ```
 
-One more component left! This one is very simple, it simply acts as a wrapper for our application.
+Here is what happens when an `<x-list>` appears on the page:
+
+1. `connectedCallback` runs. It is marked `async` so that it can use `await`.
+2. `fetch(this.url)` asks [JSONPlaceholder](https://jsonplaceholder.typicode.com/), a free service with made-up data, for ten users. `response.json()` turns the reply into an array of objects, and `await` waits until that is done.
+3. The loop goes through the users. For each one, `document.createElement('x-contact')` makes a new contact component, `setAttribute` hands it the data (which is what triggers its `attributeChangedCallback`), and `appendChild` puts it inside the list.
+
+This is how components talk to each other: the parent passes data down to its children through attributes.
+
+One more component left! This one is very simple, it simply acts as a wrapper for our application. When `<x-app>` appears on the page, it puts an `<x-list>` inside itself, and the list takes it from there. Put it in `scripts/app.js`:
 
 ```js
 export class App extends HTMLElement {
@@ -314,7 +358,7 @@ export class App extends HTMLElement {
 }
 ```
 
-And that's it! Try serving up your index page to see the end result. Let's take a close look at the lifecycle hooks you have access to.
+And that's it! Reload your served page and you should see a column of ten contact cards, each with a circle showing the first letter of the name. If the service is unavailable, the `catch` block displays one local sample card for Ada. If the page is blank, check the browser console for a missing file or broken import. Let's take a close look at the lifecycle hooks you have access to.
 
 ## Lifecycle Hooks
 
@@ -341,14 +385,19 @@ class ExampleCounter extends HTMLElement {
   }
 
   increment() {
-    this.innerHTML = `<div>${this.value++}</div>`
+    this.value++
+    this.innerHTML = `<div>${this.value}</div>`
   }
 }
+
+customElements.define('example-counter', ExampleCounter)
 ```
+
+Put `<example-counter></example-counter>` on a page that runs this script, and click the number to count up. Note that `this.value++` is on its own line: written inside the template as `${this.value++}`, it would show the old number first and add one afterwards, so the screen would always be one click behind.
 
 ## Shadow DOM
 
-When working with custom elements, it's considered best practice to work with a shadow DOM instead of just injecting your markup underneath your element. Shadow DOM implementations also have the benefit of providing scoped css styles to your elements. You can add a shadow DOM to your element with `this.attachShadow({ mode: 'open' })`.
+Our cards use the ordinary document so the page's CSS can style them. If you want styles that stay inside one component, try a shadow DOM instead. You can add a shadow DOM to your element with `this.attachShadow({ mode: 'open' })`.
 
 ```js
 class ExampleElement extends HTMLElement {

@@ -12,6 +12,7 @@ difficulty: intermediate
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fec-506c-77df-b69d-1357fc2b3da2/0image.png"
 imported: true
+changed: improved
 ---
 
 Databases are often used in projects to persist and store data associated with certain users. In this workshop, you'll be building your very own database with the power of JavaScript!
@@ -27,10 +28,10 @@ Before starting this workshop, you should ideally have knowledge of:
 
 # Getting Started
 
-[Set up a Node.js project](/guides/place-to-code/#nodejs) on your own computer. Then we'll need to:
+[Set up a Node.js project](/docs/place-to-code/#nodejs) on your own computer. Then we'll need to:
 
 1. Initialize an `npm` project
-2. Install the dependencies associated with it. In this case, we'll need `express` (a web server framework) and `cors` (an express middleware).
+2. Install the dependencies associated with it. In this case, we'll need `express`, a web server framework.
 
 To do this, open a terminal in your project folder and run:
 
@@ -38,24 +39,17 @@ To do this, open a terminal in your project folder and run:
 # Initialize an npm project in the current directory. The --yes "flag" accepts default values when prompted.
 npm init --yes
 
-# Install (shorthand: i) both the express and cors packages for our project
-npm install express cors
+npm install express
 ```
 
-![Initialize npm and install dependencies](https://cdn.hackclub.com/01a2b489-3d3b-7443-844c-60199ca042aa/1npm-install-deps.png)
+Next, let's write out a basic web server. Make a file called `index.js` in your project folder. Here's what that would look like with express:
 
-You can safely ignore the warnings, they're not important to our project!
-
-Next, let's write out a basic web server. Here's what that would look like with express:
-
-```javascript
-// "Import" the express and cors modules
+```javascript title="index.js"
+// Load Express
 const express = require('express')
-const cors = require('cors')
 
 // Create our basic app
 const app = express()
-app.use(cors())
 
 // Run the server either on the PORT environment variable or, if that's not present, port 3000!
 const PORT = process.env.PORT || 3000
@@ -66,7 +60,7 @@ app.get('/', (req, res) => {
 })
 
 // Start listening on the port we specified earlier
-app.listen(PORT, () => {
+app.listen(PORT, '127.0.0.1', () => {
   console.log(`Listening on ${PORT}`)
 })
 ```
@@ -79,30 +73,18 @@ node index.js
 
 Stop it with <kbd>Ctrl</kbd>+<kbd>C</kbd>, and start it again after every change.
 
-Awesome! Open `http://localhost:3000` in your browser, and you should get a plain response.
+Awesome! Open `http://127.0.0.1:3000` in your browser, and you should get a plain response.
 
-A browser's address bar only sends `GET` requests, and we'll soon need `POST` as well. For that, open [hoppscotch](https://hoppscotch.io/), an awesome website to send HTTP requests to a server. Your server runs on your own computer, which websites can't reach by themselves, so install the [Hoppscotch browser extension](https://docs.hoppscotch.io/documentation/features/interceptor#browser-extension) and pick it as the interceptor in the settings. Then let's send a GET request to the root (`/`) of our server.
+Keep the server running. For our POST requests we’ll use the built-in `fetch` function in a second terminal. Run `node` there to start the Node.js prompt. Try this GET request and you should see `hello world!`.
 
-Set the request type to `GET` and the URL to `http://localhost:3000`. The screenshot shows the same step, with the address of my own server:
-
-![Request](https://cdn.hackclub.com/01a2b489-6f5f-7a5e-885c-b4d36db4f121/3request.png)
-
- Finally, hit `Send`! You should get a plain response like so:
-
+```js
+const base = 'http://127.0.0.1:3000'
+await fetch(base).then(response => response.text())
 ```
-hello world!
-```
-
-Alright, that was probably a lot to take in. Let's backtrack a little and answer a couple questions!
-
-- Q: Why did we install the `cors` package?
-  - A: CORS, also known as Cross-Origin Resource Sharing, is a method in which you may define external hosts (called origins) from which the server should permit resources. In this case, since we're requesting the data from `hoppscotch`, we'll need to add **middleware** for `express` to allow it to respond correctly.
-- Q: What's middleware?
-  - A: Typically, middleware is software that you can embed into some sort of pre-existing application and instruct it to execute before or after it performs an operation. In our case, we're using CORS middleware to set the correct HTTP headers before we send responses.
 
 Cool! Now, let's start working on the core of our database—the method with which we'll alter it. Before we get started, it's worth mentioning that we'll be working with a JSON file to serialize our data to. Effectively, we're using JSON as a format to translate between raw text stored in a file and our code because JavaScript has some really nice built-in abstractions for it. We're also going to be utilizing asynchronous functions from JavaScript's standard `fs` module. What does asynchronous mean? Let's take a look!
 
-Node.js is a single-threaded event-loop JavaScript runtime. Essentially, this allows it to perform non-blocking I/O by abstracting asynchronous operations with Promises. You can spawn a specific promise and attach callbacks (functions) to it and execute those once the operation has been completed. For example:
+Node.js is a single-threaded event-loop JavaScript runtime. Essentially, this allows it to perform non-blocking I/O: it starts a slow operation, such as reading a file, carries on with other work, and comes back when the result is ready. One way to say what should happen then is to pass in a callback (a function). For example:
 
 ```javascript
 const fs = require('fs')
@@ -113,7 +95,7 @@ fs.readFile('file', function (err, data) {
 })
 ```
 
-In this example, we're reading the file named `file` and execution the specified callback when this promise is _fulfilled_, or the operation is completed. However, this syntax can become quite tedious and repetitive with multiple nested callbacks. This is where the `async` and `await` keywords shine! Let's see how we can write the aforementioned snippet in "promisified" syntax:
+In this example, we're reading the file named `file` and executing the callback once the operation has completed. However, this syntax can become quite tedious and repetitive with multiple nested callbacks. This is where Promises and the `async` and `await` keywords shine! A Promise is an object that stands for a result that isn't ready yet. Let's see how we can write the aforementioned snippet in "promisified" syntax:
 
 ```javascript
 const fs = require('fs').promises
@@ -126,24 +108,34 @@ async function doCoolStuff() {
 doCoolStuff().then(console.log).catch(console.error)
 ```
 
-We're importing the `promises` module from within `fs` because it contains promisified methods for `fs`'s methods already coded for us! Here, the `await` keyword pauses the execution of its parent `async` function, `doCoolStuff`, until the promise has been fulfilled. Then, we return the `data` variable. Finally, when we execute the function, `console.log` its return value with `.then()` and catch and log any possibe errors with `.catch()`.
+We're importing the `promises` module from within `fs` because it contains promisified methods for `fs`'s methods already coded for us! Here, the `await` keyword pauses the execution of its parent `async` function, `doCoolStuff`, until the promise has been fulfilled. Then, we return the `data` variable. Finally, when we execute the function, `console.log` its return value with `.then()` and catch and log any possible errors with `.catch()`.
 
 Now... this is all super cool, but how can it be applied to our database? Let's write some basic functions!
 
-We'll need to create a new file, `db.js`, to do so. In this file, let's add some code to get all the entries in our JSON file:
+First, make a file called `store.json` next to `index.js`. This is where the data lives. Give it one entry to start with:
 
-```javascript
+```json title="store.json"
+{
+  "hello": "world"
+}
+```
+
+Don't leave this file empty: an empty file isn't valid JSON, so reading it would give you an error. An empty database is written as `{}`.
+
+Then create another new file, `db.js`. In this file, let's add some code to get all the entries in our JSON file:
+
+```javascript title="db.js"
 const fs = require('fs').promises
 
-// Create an empty file with whatever name you want; we'll be using this to store our data.
+// The file we'll be using to store our data
 const STORE = './store.json'
 
 async function getAll(_req) {
-  // Read the file into a variable (and block function execution until it's done)
-  const data = await fs.readFile(STORE)
+  // Read the file into a variable (and pause this function until it's done)
+  const data = await fs.readFile(STORE, 'utf8')
 
-  // fs.readFile returns a Buffer by default. We won't be going over exactly what a Buffer is, but we need to call the .toString() method to return the Buffer as a string
-  return data.toString()
+  // The file holds text. JSON.parse turns that text back into a JavaScript object
+  return JSON.parse(data)
 }
 ```
 
@@ -167,7 +159,7 @@ We'll implement a little handler function to make adding more endpoints easier a
 // Handle any endpoint given a request, response handler, and a method to call (from `db`)
 async function handle(req, res, method) {
   // Log any request
-  console.log('Recieved connection!')
+  console.log('Received connection!')
   try {
     // Try to call our async function (specified in `method`). If this fails, jump over to the `catch` block and send an error
     const onSuccess = await method(req)
@@ -179,7 +171,7 @@ async function handle(req, res, method) {
 }
 ```
 
-Finally, we can attach the `handle` to a handler on our app:
+Finally, we can attach the `handle` to a route on our app:
 
 ```javascript
 app.get('/getAll', async (req, res) => handle(req, res, db.getAll))
@@ -188,14 +180,12 @@ app.get('/getAll', async (req, res) => handle(req, res, db.getAll))
 Awesome! Our `index.js` should now look like this:
 
 ```javascript
-// "Import" the express and cors modules
+// Load Express
 const express = require('express')
-const cors = require('cors')
 const db = require('./db')
 
 // Create our basic app
 const app = express()
-app.use(cors())
 
 // Run the server either on the PORT environment variable or, if that's not present, port 3000!
 
@@ -203,7 +193,7 @@ const PORT = process.env.PORT || 3000
 // Handle any endpoint given a request, response handler, and a method to call (from `db`)
 async function handle(req, res, method) {
   // Log any request
-  console.log('Recieved connection!')
+  console.log('Received connection!')
   try {
     // Try to call our async function (specified in `method`). If this fails, jump over to the `catch` block and send an error
     const onSuccess = await method(req)
@@ -217,12 +207,12 @@ async function handle(req, res, method) {
 app.get('/getAll', (req, res) => handle(req, res, db.getAll))
 
 // Start listening on the port we specified earlier
-app.listen(PORT, () => {
+app.listen(PORT, '127.0.0.1', () => {
   console.log(`Listening on ${PORT}`)
 })
 ```
 
-Now, head back to `hoppscotch` and send a request to `/getAll`! You should get back whatever you put in your `STORE` file:
+Restart the server and open `http://127.0.0.1:3000/getAll` in your browser. You should get back whatever you put in your `store.json` file:
 
 ```json
 {
@@ -235,14 +225,16 @@ Now, head back to `hoppscotch` and send a request to `/getAll`! You should get b
 
 Perfect! Now, let's try to add an endpoint for setting a key in your database:
 
+Add this function to `db.js`, above `module.exports`, and add `set` to the exports:
+
 ```javascript
 async function set(req) {
-  // extract the `key` and `value` properties from our request. express takes care of serializing our JSON request body to a JavaScript object with its built-in JSON middleware
+  // extract the `key` and `value` properties from our request. express takes care of parsing our JSON request body into a JavaScript object with its built-in JSON middleware
   const { key, value } = req.body
 
   // Read our STORE
-  const file = await fs.readFile(STORE)
-  // Serialize, or parse, our JSON into an object
+  const file = await fs.readFile(STORE, 'utf8')
+  // Parse our JSON into an object
   const object = JSON.parse(file)
 
   // Merge the new object with your specified key and value. The spread (...) notation essentially expands the object in place. Because objects cannot have duplicate keys, any pre-existing keys are overwritten
@@ -262,15 +254,19 @@ async function set(req) {
 // ...
 
 module.exports = {
-  // ...
+  getAll,
   set
 }
 ```
 
-As mentioned, we'll need to add the JSON middleware to our server (in `index.js`):
+In `index.js`, just below `const app = express()`, add a middleware function to parse JSON request bodies before the routes run. We’ll also reject POST requests that don’t send JSON.
 
 ```javascript
 app.use(express.json())
+app.use((req, res, next) => {
+  if (req.method === 'POST' && !req.is('application/json')) return res.sendStatus(415)
+  next()
+})
 ```
 
 And finally, add a handler for `/set`:
@@ -281,16 +277,21 @@ app.post('/set', async (req, res) => handle(req, res, db.set))
 
 Notice that we specified `/set` as a POST request with `app.post`. This is because we'll need to provide a JSON body to this request.
 
-Awesome! We should now be able to set keys! Let's hop back over to `hoppscotch` and test it. Set the request method to POST, put `/set` at the end of the address, and add a body of:
+Restart your server. In the Node.js prompt where you defined `base`, make a helper to send JSON. Then call it with a test entry.
 
-```json
-{
-  "key": "test",
-  "value": "val"
+```js
+async function post(path, data) {
+  const response = await fetch(base + path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  })
+  return response.json()
 }
+await post('/set', { key: 'test', value: 'val' })
 ```
 
-Set the content type to `application/json`, and hit Send! The answer repeats the key and value you sent.
+Refresh `/getAll` in your browser. You should see both `hello` and `test`. Restart the server and refresh again. Both entries survive because we wrote them to disk.
 
 Now that we've got our GET and POST endpoints working, let's add one more to clear our database! All we need to do is serialize an empty object and write that to our `STORE`. Let's add another function for this in `db.js`:
 
@@ -299,8 +300,8 @@ async function clear() {
   // Write an empty object to our file
   await fs.writeFile(STORE, JSON.stringify({}))
 
-  // Return the new contents of the file ("{}")
-  return await fs.readFile(STORE)
+  // Return the new contents of the file, as an object
+  return JSON.parse(await fs.readFile(STORE, 'utf8'))
 }
 ```
 
@@ -308,7 +309,8 @@ You know the drill! Export it from the file:
 
 ```javascript
 module.exports = {
-  // ...,
+  getAll,
+  set,
   clear
 }
 ```
@@ -319,14 +321,86 @@ Add a handler:
 app.post('/clear', async (req, res) => handle(req, res, db.clear))
 ```
 
-And send a POST request from `hoppscotch`! You should be good to go with the `clear` function!
+Restart the server and run `await post('/clear', {})` in your Node.js prompt. This deletes all the practice entries, so make sure you’re using the sample file! Refresh `/getAll` and check that `response` is now `{}`.
+
+## The finished files
+
+Here are `db.js` and `index.js` in full, so you can compare them with yours.
+
+```javascript title="db.js"
+const fs = require('fs').promises
+
+const STORE = './store.json'
+
+async function getAll(_req) {
+  const data = await fs.readFile(STORE, 'utf8')
+  return JSON.parse(data)
+}
+
+async function set(req) {
+  const { key, value } = req.body
+  const file = await fs.readFile(STORE, 'utf8')
+  const object = JSON.parse(file)
+  const newObject = {
+    ...object,
+    [key]: value
+  }
+  await fs.writeFile(STORE, JSON.stringify(newObject))
+  return { [key]: value }
+}
+
+async function clear() {
+  await fs.writeFile(STORE, JSON.stringify({}))
+  return JSON.parse(await fs.readFile(STORE, 'utf8'))
+}
+
+module.exports = {
+  getAll,
+  set,
+  clear
+}
+```
+
+```javascript title="index.js"
+const express = require('express')
+const db = require('./db')
+
+const app = express()
+app.use(express.json())
+app.use((req, res, next) => {
+  if (req.method === 'POST' && !req.is('application/json')) return res.sendStatus(415)
+  next()
+})
+
+const PORT = process.env.PORT || 3000
+
+async function handle(req, res, method) {
+  console.log('Received connection!')
+  try {
+    const onSuccess = await method(req)
+    res.send({ status: 'success', response: onSuccess })
+  } catch (e) {
+    res.send({ status: 'fail', error: e.message })
+  }
+}
+
+app.get('/getAll', (req, res) => handle(req, res, db.getAll))
+app.post('/set', (req, res) => handle(req, res, db.set))
+app.post('/clear', (req, res) => handle(req, res, db.clear))
+
+app.listen(PORT, '127.0.0.1', () => {
+  console.log(`Listening on ${PORT}`)
+})
+```
+
+This database has no password, so anyone who can reach the server can read or erase it. Keep the server local and use only practice data. Send one request at a time, as simultaneous writes can overwrite one another.
 
 # Recap
 
 Let's do a quick recap of what we just did!
 
 1. Used the `express` module to create a web server to run our database's API on
-2. Used the `cors` module to implement Cross-Origin Resource Sharing middleware for our server
+2. Used Express middleware to read JSON bodies and reject the wrong content type
 3. Created GET and POST endpoints on a server:
 
 - `/getAll` (retrieve all entries from database)
@@ -343,7 +417,6 @@ Here's some things you could do to possibly go further with our database:
 2. Store your data in YAML format rather than JSON
 3. Write logging middleware for express to make it easier to see who sent requests
 
-Here are some links to help you do those!
+Here are some links to go further:
 
-2. [Use JWTs to authenticate clients](https://developer.okta.com/blog/2019/02/14/modern-token-authentication-in-node-with-express)
-3. [Example logging middleware for Express](http://expressjs.com/en/resources/middleware/morgan.html) (No need to reinvent the wheel!)
+- [Example logging middleware for Express](https://expressjs.com/en/resources/middleware/morgan/) helps with number 3 (No need to reinvent the wheel!)

@@ -16,6 +16,8 @@ imported: true
 
 Each section adds one feature to the pet from the [main Godot pet guide](/guides/playground-godot-pet/). Pick the ones you want.
 
+The examples that move the window or find the taskbar work on Windows, macOS and Linux with X11. With the Wayland display driver, the desktop positions the window and Godot reports the whole screen as usable.
+
 ## Add a keyboard shortcut in Godot
 
 ### Let's give your pet a keyboard shortcut!
@@ -470,7 +472,7 @@ var usable = DisplayServer.screen_get_usable_rect()
 var taskbar_y = usable.end.y
 ```
 
-Windows are placed by their top left corner, so to stand your pet on the taskbar, set its window’s y to `taskbar_y` minus the window’s height. If there’s empty space under your pet’s feet, take that away too.
+Windows are placed by their top left corner, so to stand your pet on the taskbar, set its window’s y to `taskbar_y` minus the window’s height. If there are 20 transparent pixels below your pet’s feet, add 20 back to the window’s y so the feet reach the taskbar.
 
 That’s it!
 
@@ -637,7 +639,8 @@ If your computer has no English voice, that list is empty, so it’s worth check
 whenever you want your pet to say something, run
 
 ```gdscript
-DisplayServer.tts_speak("hello!", voices[0])
+if not voices.is_empty():
+	DisplayServer.tts_speak("hello!", voices[0])
 ```
 
 That’s it!
@@ -820,7 +823,7 @@ Pets are more fun when they notice what you’re up to! In Godot, the clipboard 
 
 ![A pet on a Windows desktop. The cursor picks it up and drops it, and "hello, world!" shows above it for a moment. After the next drop it shows "copied again!".](https://cdn.hackclub.com/01a2b4a8-aeb9-7026-9afe-0e1b71fa6de4/result.gif)
 
-I made mine read out whatever you copied every time you drop it, but what your pet does with it, and when, is up to you.
+Try copying a short greeting for your pet. Only read the clipboard when the player asks, and let them check the text before your pet says it out loud. The last thing they copied might be private.
 
 ### Read it
 

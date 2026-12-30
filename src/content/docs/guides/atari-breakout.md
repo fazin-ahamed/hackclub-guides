@@ -32,7 +32,7 @@ Let's begin!
 
 ## Setting up
 
-You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/guides/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
+You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/docs/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
 
 ## Loading p5.js  
 To load p5.js from a CDN, start by copying the following between the `<head></head>` tags in your `index.html` file:    
@@ -49,18 +49,18 @@ I've included a reference table below of all the p5.js functions that we'll use 
 
 | Function | Description | Official Documentation | 
 | -------- | ----------- | ---------------------- | 
-| setup()  | A function that is called only once when the program starts. Defines initial environment properties | [setup()](https://p5js.org/reference/#/p5/setup) |
-| draw() | A function called directly after `setup()`, which continuously runs until the program is stopped. Used to animate objects on screen. | [draw()](https://p5js.org/reference/#/p5/draw) |
-| createCanvas(w, h) | Adds a `<canvas>` element to the document with a width of `w` and height of `h`. | [createCanvas()](https://p5js.org/reference/#/p5/createCanvas) | 
-| fill(value) | Sets the color used to fill shapes. `value` can be a string of a color name.  | [fill()](https://p5js.org/reference/#/p5/fill) |
-| rect(x, y, w, h) | Draws a rectangle at point `(x, y)` with a width of `w` and height of `h`. | [rect()](https://p5js.org/reference/#/p5/rect) |
-| noStroke() | Disables the automatic outline given to shapes. | [noStroke()](https://p5js.org/reference/#/p5/noStroke) |
-| keyPressed() | A function called everytime a key is pressed. Uses the `keyCode` variable to store the key that was pressed. | [keyPressed()](https://p5js.org/reference/#/p5/keyPressed) |
-| keyReleased() | A function called everytime a key is released. Uses the `keyCode` variable to store the key that was released. | [keyReleased()](https://p5js.org/reference/#/p5/keyReleased) | 
-| circle(x, y, d) | Draws a circle at point `(x, y)` with a diameter of `d`. | [circle()](https://p5js.org/reference/#/p5/circle) |
-| textAlign(horizAlign) | Sets current alignment for drawing text to `horizAlign`, which can be either LEFT, CENTER, or RIGHT. | [textAlign()](https://p5js.org/reference/#/p5/textAlign) |
-| textSize(size) | Sets the current font size to `size`. | [textSize()](https://p5js.org/reference/#/p5/textSize) |
-| text(str, x, y) | Draws text to the screen at point `(x, y)` with the text being `str`. | [text()](https://p5js.org/reference/#/p5/text) |   
+| setup()  | A function that is called only once when the program starts. Defines initial environment properties | [setup()](https://p5js.org/reference/p5/setup/) |
+| draw() | A function called directly after `setup()`, which continuously runs until the program is stopped. Used to animate objects on screen. | [draw()](https://p5js.org/reference/p5/draw/) |
+| createCanvas(w, h) | Adds a `<canvas>` element to the document with a width of `w` and height of `h`. | [createCanvas()](https://p5js.org/reference/p5/createCanvas/) |
+| fill(value) | Sets the color used to fill shapes. `value` can be a string of a color name.  | [fill()](https://p5js.org/reference/p5/fill/) |
+| rect(x, y, w, h) | Draws a rectangle at point `(x, y)` with a width of `w` and height of `h`. | [rect()](https://p5js.org/reference/p5/rect/) |
+| noStroke() | Disables the automatic outline given to shapes. | [noStroke()](https://p5js.org/reference/p5/noStroke/) |
+| keyPressed() | A function called everytime a key is pressed. Uses the `keyCode` variable to store the key that was pressed. | [keyPressed()](https://p5js.org/reference/p5/keyPressed/) |
+| keyReleased() | A function called everytime a key is released. Uses the `keyCode` variable to store the key that was released. | [keyReleased()](https://p5js.org/reference/p5/keyReleased/) |
+| circle(x, y, d) | Draws a circle at point `(x, y)` with a diameter of `d`. | [circle()](https://p5js.org/reference/p5/circle/) |
+| textAlign(horizAlign) | Sets current alignment for drawing text to `horizAlign`, which can be either LEFT, CENTER, or RIGHT. | [textAlign()](https://p5js.org/reference/p5/textAlign/) |
+| textSize(size) | Sets the current font size to `size`. | [textSize()](https://p5js.org/reference/p5/textSize/) |
+| text(str, x, y) | Draws text to the screen at point `(x, y)` with the text being `str`. | [text()](https://p5js.org/reference/p5/text/) |
 
 ## Getting Started
 Navigate to the `script.js` file, we'll be writing code in it for the rest of the workshop. Firstly, we'll store the dimensions of our screen in some variables. This game will be 600 x 400, but feel free to change it around. Note: Add each code segement to your `script.js` file as you go through the workshop. 
@@ -173,14 +173,14 @@ function draw() {
   }
 }
 ```
-`background()` can take in many different formats to display color, which can be found in the [documentation](https://p5js.org/reference/#/p5/background). We also added 3 more functions which we'll implement later. If you run the program now, you should see 6 rows and 10 columns of red bricks as seen below:   
+`background()` can take in many different formats to display color, which can be found in the [documentation](https://p5js.org/reference/p5/background/). We also added 3 more functions which we'll implement later. If you run the program now, you should see 6 rows and 10 columns of red bricks as seen below:
 
 ![Image of Bricks](https://cdn.hackclub.com/01a28fe7-e379-7543-a2b5-a10f0d6e1dad/0atari_breakout_workshop_ex_1.png)    
 
 ## Input Handling   
 p5.js has two functions specifically tailored for handling input: `keyPressed()` and `keyReleased()`. As the name might suggest, `keyPressed()` is automatically run whenever any key is pressed while `keyReleased()` is run whenever any key is released.   
 
-Create the `keyPressed()` function. p5.js stores whatever key was just pressed in the `keyCode` variable, which is specifically reserved for p5.js. There's a reference in the [documentation](https://p5js.org/reference/#/p5/keyPressed) that has variables reserved for the keycodes, which correspond to various keys. For example, keycode 32 represents the spacebar.  
+Create the `keyPressed()` function. p5.js stores whatever key was just pressed in the `keyCode` variable, which is specifically reserved for p5.js. There's a reference in the [documentation](https://p5js.org/reference/p5/keyPressed/) that has variables reserved for the keycodes, which correspond to various keys. For example, keycode 32 represents the spacebar.
 
 ```javascript
 function keyPressed() {

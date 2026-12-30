@@ -14,6 +14,7 @@ time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/019e030c-274a-7d90-b0f6-7f7bcde68e32/unknown__1___1_.png"
 imported: true
 last_checked: "2026-12-27"
+changed: improved
 ---
 
 I bet you have used a stopwatch many times be it racing or just for fun! Have you wondered how cool would it be if we built our own stopwatch? Well today, we will together build a simple but sweet stopwatch!
@@ -30,7 +31,7 @@ You should have a beginner understanding of:
 
 ## Part 2: Setup
 
-You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/guides/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
+You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/docs/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
 
 ### 1) Starter Code
 
@@ -84,11 +85,11 @@ body {
 .time {
   margin: 20px 0;
   font-family: monospace;
-  font-size: 4rem;
+  font-size: min(4rem, 10vw);
 }
 
 button {
-  padding: 10px 20px;
+  padding: 10px min(20px, 3vw);
   border: none;
   border-radius: 99px;
   font-size: 1rem;
@@ -105,15 +106,15 @@ button {
 We need to add some more HTML lines to build our stopwatch. We will write all our HTML code inside the `container` div. Define a `<div>` tag with a class of `main` below the `<h1>` tag.
 
 ```html
-<h1>Stopwatch</h1>
+<h1>STOPWATCH</h1>
 <div class="main"></div>
 ```
 
-Inside the `main` div, we will add a `<p>` tag with a class of `time` and seperate `<span>` tags for minutes, seconds and milliseconds respectively. Confusing? You'll get it in a minute.
+Inside the `main` div, we will add a `<p>` tag with a class of `time` and separate `<span>` tags for minutes, seconds and hundredths of a second. Confusing? You'll get it in a minute.
 
 ```html
 <p class="time">
-  <span class="minutes">00</span>:<span class="seconds">00</span>:<span class="milliseconds">00</span>
+  <span class="minutes">00</span>:<span class="seconds">00</span>:<span class="hundredths">00</span>
 </p>
 ```
 
@@ -140,7 +141,7 @@ Next, we will add some buttons for the functioning of our stopwatch. Create a `<
     <h1>STOPWATCH</h1>
     <div class="main">
       <p class="time">
-        <span class="minutes">00</span>:<span class="seconds">00</span>:<span class="milliseconds">00</span>
+        <span class="minutes">00</span>:<span class="seconds">00</span>:<span class="hundredths">00</span>
       </p>
       <div>
         <button class="start">START</button>
@@ -159,23 +160,23 @@ And this is what you'll see:
 
 ![Output after writing the HTML code](https://cdn.hackclub.com/01a28ff1-ab25-78c9-befc-7d7972af532d/0image.png)
 
-Here's a funfact! You just completed writing HTML!
+Here's a fun fact! You just completed writing HTML!
 
 As the `style.css` file was prewritten for you, we will now directly move on to the JavaScript.
 
-## 3) JavaScript
+### 3) JavaScript
 
 Navigate to your `script.js` file and let's start writing JavaScript!
 
-First we will link the milliseconds, seconds and minutes in our HTML with some JavaScript variables.
+First we will link the hundredths, seconds and minutes in our HTML with some JavaScript variables.
 
 ```js
-const millisec = document.querySelector('.milliseconds')
+const hundredth = document.querySelector('.hundredths')
 const sec = document.querySelector('.seconds')
 const min = document.querySelector('.minutes')
 ```
 
-Explanation: We define 3 variables `millisec`, `sec` and `min` using `const` and set their value to the first element that matches a specified CSS class(s) in the document. In our case, those CSS selectors are `.milliseconds` , `.seconds` , `.minutes` respectively.
+Explanation: We define 3 variables `hundredth`, `sec` and `min` using `const` and set their value to the first element that matches a specified CSS class(s) in the document. In our case, those CSS selectors are `.hundredths` , `.seconds` , `.minutes` respectively.
 
 Now, if you are wondering what is a `const` and what is a `querySelector()`, let me clear all your doubts!
 
@@ -189,26 +190,26 @@ We will ignore `var` for now as we won't use it. If we define a variable using `
 
 **What is querySelector()?** The querySelector() method returns the first element that matches a specified CSS class(s) in the document.
 
-Learn more about [query selector](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector).  
+Learn more about [query selector](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector).
 Learn more about the [types of variables](https://www.freecodecamp.org/news/var-let-and-const-whats-the-difference/).
 
 Moving ahead, we'll define 4 more variables but this time, using `let`
 
 ```js
-let milliNum = 0
+let hundredthNum = 0
 let secNum = 0
 let minNum = 0
 let INTERVAL
 ```
 
-Explanation: We'll increment the `milliNum`, `secNum` and `minNum` variables and display it on the screen when the user starts the stopwatch. The `INTERVAL` variable will be used to clear or set the intervals.
+Explanation: We'll increment the `hundredthNum`, `secNum` and `minNum` variables and display it on the screen when the user starts the stopwatch. The `INTERVAL` variable will be used to clear or set the intervals.
 
-Next up, we'll define few functions each for incrementing milliseconds, seconds and minutes and we will add them to our HTML.
+Next up, we'll define few functions each for incrementing hundredths, seconds and minutes and we will add them to our HTML.
 
 ```js
-function milliseconds() {
-  milliNum++
-  millisec.innerHTML = milliNum
+function hundredths() {
+  hundredthNum++
+  hundredth.innerHTML = hundredthNum
 }
 
 function seconds() {
@@ -228,16 +229,16 @@ Now these functions need to be called when someone presses the START button. For
 function start() {
   clearInterval(INTERVAL)
   INTERVAL = setInterval(() => {
-    milliseconds()
+    hundredths()
   }, 10)
 }
 ```
 
-Explanation: In the `start()` function, we can use the `setInterval` and `clearInterval` properties for the functioning of our stopwatch. But first of all, we'll clear all the intervals, if any, before setting a new interval. We defined the `INTERVAL` variable for this purpose.
+Explanation: In the `start()` function, we use the `setInterval` and `clearInterval` functions to run our stopwatch. But first of all, we'll clear the old interval, if any, before setting a new one, so that pressing START twice doesn't make the stopwatch run twice as fast. We defined the `INTERVAL` variable for this purpose.
 
-After we clear all the previous intervals, we set a new interval of 0.010 seconds and call the `milliseconds()` function after every 0.010 seconds.
+After we clear the previous interval, we set a new interval of 10 milliseconds and call the `hundredths()` function every 10 milliseconds.
 
-**NOTE:** 0.010 seconds = 1 millisecond
+**NOTE:** 1 second = 1000 milliseconds, so 10 milliseconds is 0.01 seconds, or one hundredth of a second. That's why `hundredthNum` will count up to 100 before it makes a whole second.
 
 Now, the `setInterval` function's syntax looks a bit weird, right? Let's break it down.
 
@@ -245,25 +246,25 @@ Now, the `setInterval` function's syntax looks a bit weird, right? Let's break i
 setInterval(func, intervalTime)
 ```
 
-The `setInterval` takes in a function and an interval time in seconds. It will call the function repeatedly after `intervalTime` seconds. So using that syntax, we pass it an arrow function (=>) which calls the `milliseconds()` function after every 1 milliseconds.
+`setInterval` takes in a function and an interval time in **milliseconds**. It asks the browser to call the function every `intervalTime` milliseconds. So using that syntax, we pass it an arrow function (=>) which calls the `hundredths()` function every 10 milliseconds.
 
-Learn more about [`setInterval()`](https://www.w3schools.com/js/js_timing.asp).
+Learn more about [`setInterval()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval).
 
 Your code so far:
 
 ```js
-const millisec = document.querySelector('.milliseconds')
+const hundredth = document.querySelector('.hundredths')
 const sec = document.querySelector('.seconds')
 const min = document.querySelector('.minutes')
 
-let milliNum = 0
+let hundredthNum = 0
 let secNum = 0
 let minNum = 0
 let INTERVAL
 
-function milliseconds() {
-  milliNum++
-  millisec.innerHTML = milliNum
+function hundredths() {
+  hundredthNum++
+  hundredth.innerHTML = hundredthNum
 }
 
 function seconds() {
@@ -279,24 +280,24 @@ function minutes() {
 function start() {
   clearInterval(INTERVAL)
   INTERVAL = setInterval(() => {
-    milliseconds()
+    hundredths()
   }, 10)
 }
 ```
 
-Now if you click **RUN** and then if you press the `start` button, nothing happens because we haven't called that function.
+Now if you save and then press the `start` button, nothing happens because we haven't called that function.
 
 For this, we will go back to our `index.html` file. We will add an `onclick` attribute to our buttons and we will call our functions.
 
 ```html
 <button onclick="start()" class="start">START</button>
-<button onclick="stop()" class="stop">STOP</button>
+<button onclick="pauseTimer()" class="stop">STOP</button>
 <button onclick="reset()" class="reset">RESET</button>
 ```
 
-Explanation: Although we haven't defined the `stop()` and the `reset()` function, we will still add them to `onclick` here and we'll define them later.
+Explanation: Although we haven't defined the `pauseTimer()` and the `reset()` function, we will still add them to `onclick` here and we'll define them later.
 
-Now whenever someone clicks the button, the `start()` function will be called!
+Now clicking START calls `start()`!
 
 Let's go back to our JavaScript file and test it out!
 
@@ -305,67 +306,67 @@ Let's go back to our JavaScript file and test it out!
 Hmm... It works, but not as expected. There are 2 flaws.
 
 1. If you notice closely, it doesn't show as '01' '02' etc. but it shows as '1' '2' etc. Now this looks really bad.
-2. Milliseconds keep on increasing and even above 100 but the seconds never increase.
+2. Hundredths keep on increasing and even above 100 but the seconds never increase.
 
 Let's fix them up.
 
-Inside our `milliseconds()` function, we'll write some `if-else` statements. So, if milliseconds are less than 10, we'll appends a 0 to it and if the milliseconds are equal to 99, we'll set the milliseconds to 0 again and we'll call the `seconds()` function.
+Inside our `hundredths()` function, we'll write some `if-else` statements. First, if `hundredthNum` has reached 100, a whole second has passed, so we'll set it back to 0 and call the `seconds()` function. Then, if it is less than 10, we'll put a `0` in front of it. The reset has to come before we update the screen, so that the display goes from 99 to 00.
 
-Your `milliseconds()` function will look like this:
+Your `hundredths()` function will look like this:
 
 ```js
-function milliseconds() {
-  milliNum++
-  if (milliNum < 10) {
-    millisec.innerHTML = '0' + milliNum
-  } else {
-    millisec.innerHTML = milliNum
+function hundredths() {
+  hundredthNum++
+  if (hundredthNum == 100) {
+    hundredthNum = 0
+    seconds()
   }
 
-  if (milliNum == 99) {
-    milliNum = 0
-    seconds()
+  if (hundredthNum < 10) {
+    hundredth.innerHTML = '0' + hundredthNum
+  } else {
+    hundredth.innerHTML = hundredthNum
   }
 }
 ```
 
 Similarly, we'll do this for the seconds and minutes too!
 
-**Challenge:** Try to implement the `if-else` statements inside the `seconds()` and `minutes()` function.  
+**Challenge:** Try to implement the `if-else` statements inside the `seconds()` and `minutes()` function.
 **Hints:**
 
-1. Seconds should not exceed 60 and should call the `minutes()` function.
+1. When the seconds reach 60, set them back to 0 and call the `minutes()` function.
 2. Minutes don't need to be checked whether they exceed or not because hours are absent in our stopwatch.
 
 <details>
 <summary>Here's the answer:</summary>
 
 ```js
-function milliseconds() {
-  milliNum++
-  if (milliNum < 10) {
-    millisec.innerHTML = '0' + milliNum
-  } else {
-    millisec.innerHTML = milliNum
+function hundredths() {
+  hundredthNum++
+  if (hundredthNum == 100) {
+    hundredthNum = 0
+    seconds()
   }
 
-  if (milliNum == 99) {
-    milliNum = 0
-    seconds()
+  if (hundredthNum < 10) {
+    hundredth.innerHTML = '0' + hundredthNum
+  } else {
+    hundredth.innerHTML = hundredthNum
   }
 }
 
 function seconds() {
   secNum++
+  if (secNum == 60) {
+    secNum = 0
+    minutes()
+  }
+
   if (secNum < 10) {
     sec.innerHTML = '0' + secNum
   } else {
     sec.innerHTML = secNum
-  }
-
-  if (secNum == 59) {
-    secNum = 0
-    minutes()
   }
 }
 
@@ -381,16 +382,16 @@ function minutes() {
 
 </details>
 
-Now **RUN** the code, click on the START button and voila! Everything is perfect!
+Save and press START. Check that `00:00:99` rolls over to `00:01:00` and `00:59:99` rolls over to `01:00:00`. A fast display can skip a frame, so try those values in the debugger if you want to see each step.
 
-Now, we have only 2 last functions to implement and we are done! They are the `stop()` function and the `reset()` function.
+Now, we have only 2 last functions to implement and we are done! They are the `pauseTimer()` function and the `reset()` function.
 
-The `stop()` function is pretty much a one-line code. You can write it in 2 different ways as you like.
+The `pauseTimer()` function is pretty much a one-line code. You can write it in 2 different ways as you like.
 
 Either in this way:
 
 ```js
-function stop() {
+function pauseTimer() {
   clearInterval(INTERVAL)
 }
 ```
@@ -398,7 +399,7 @@ function stop() {
 Or:
 
 ```js
-const stop = () => clearInterval(INTERVAL)
+const pauseTimer = () => clearInterval(INTERVAL)
 ```
 
 We just have to clear the interval and our stopwatch will stop! Also both the functions work exactly the same!
@@ -414,10 +415,10 @@ For resetting the stopwatch, we'll implement the `reset()` function which will:
 ```js
 function reset() {
   clearInterval(INTERVAL)
-  milliNum = 0
+  hundredthNum = 0
   secNum = 0
   minNum = 0
-  millisec.innerHTML = '00'
+  hundredth.innerHTML = '00'
   sec.innerHTML = '00'
   min.innerHTML = '00'
 }
@@ -429,40 +430,40 @@ After we are done implementing these 2 functions, I'm happy to say that you have
 <summary>Here's the final JavaScript code:</summary>
 
 ```js
-const millisec = document.querySelector('.milliseconds')
+const hundredth = document.querySelector('.hundredths')
 const sec = document.querySelector('.seconds')
 const min = document.querySelector('.minutes')
 
-let milliNum = 0
+let hundredthNum = 0
 let secNum = 0
 let minNum = 0
 let INTERVAL
 
-function milliseconds() {
-  milliNum++
-  if (milliNum < 10) {
-    millisec.innerHTML = '0' + milliNum
-  } else {
-    millisec.innerHTML = milliNum
+function hundredths() {
+  hundredthNum++
+  if (hundredthNum == 100) {
+    hundredthNum = 0
+    seconds()
   }
 
-  if (milliNum == 99) {
-    milliNum = 0
-    seconds()
+  if (hundredthNum < 10) {
+    hundredth.innerHTML = '0' + hundredthNum
+  } else {
+    hundredth.innerHTML = hundredthNum
   }
 }
 
 function seconds() {
   secNum++
+  if (secNum == 60) {
+    secNum = 0
+    minutes()
+  }
+
   if (secNum < 10) {
     sec.innerHTML = '0' + secNum
   } else {
     sec.innerHTML = secNum
-  }
-
-  if (secNum == 59) {
-    secNum = 0
-    minutes()
   }
 }
 
@@ -478,20 +479,20 @@ function minutes() {
 function start() {
   clearInterval(INTERVAL)
   INTERVAL = setInterval(() => {
-    milliseconds()
+    hundredths()
   }, 10)
 }
 
-function stop() {
+function pauseTimer() {
   clearInterval(INTERVAL)
 }
 
 function reset() {
   clearInterval(INTERVAL)
-  milliNum = 0
+  hundredthNum = 0
   secNum = 0
   minNum = 0
-  millisec.innerHTML = '00'
+  hundredth.innerHTML = '00'
   sec.innerHTML = '00'
   min.innerHTML = '00'
 }
@@ -505,34 +506,54 @@ Here's the final output:
 
 ## Part 4: The End
 
-If your editor asks you to create an account, make sure you do so to save this wonderful piece of creation!
+One thing to know about counting ticks is that `setInterval` isn't exact. Browsers often run it late, especially in a background tab. Time ten seconds, switch tabs for a while, then compare the result with a real clock.
+
+### Keep time even when updates run late
+
+To improve the stopwatch, keep the three `querySelector` lines at the top of `script.js` and replace everything below them with this version. [`performance.now()`](https://developer.mozilla.org/en-US/docs/Web/API/Performance/now) tells us the time in milliseconds. We subtract the start time to find how long this run has lasted, then add the time from previous runs. The interval just refreshes the display.
+
+```js
+let elapsed = 0
+let startedAt = 0
+let timer = null
+
+function display(ms) {
+  const ticks = Math.floor(ms / 10)
+  hundredth.textContent = String(ticks % 100).padStart(2, '0')
+  sec.textContent = String(Math.floor(ticks / 100) % 60).padStart(2, '0')
+  min.textContent = String(Math.floor(ticks / 6000)).padStart(2, '0')
+}
+
+function start() {
+  if (timer !== null) return
+  startedAt = performance.now()
+  timer = setInterval(() => display(elapsed + (performance.now() - startedAt)), 10)
+}
+
+function pauseTimer() {
+  if (timer === null) return
+  clearInterval(timer)
+  timer = null
+  elapsed += performance.now() - startedAt
+  display(elapsed)
+}
+
+function reset() {
+  pauseTimer()
+  elapsed = 0
+  display(0)
+}
+```
+
+The remainder operator `%` wraps the hundredths every 100 ticks and the seconds every 60 seconds. Try START twice, STOP, then START again. It should resume without speeding up. RESET should stop the clock and show `00:00:00`.
+
+If you built this on StackBlitz, sign in to save this wonderful piece of creation!
 
 Here are some things which you can do:
 
 1. Try adding hours in our stopwatch.
 2. Try to change the START button to display RESUME whenever someone clicks STOP.
-3. Make the milliseconds as 3 digits instead of 2!
+3. Display elapsed milliseconds with three digits using `Math.floor(ms) % 1000` in `display`.
 4. Try adding laps in our stopwatch which will get displayed when someone clicks STOP.
 
-Here are some more examples for you:
-
-1. Stopwatch with hours.
-2. Stopwatch with 3 digit milliseconds.
-3. Stopwatch with dynamically changing START button.
-
-Built by Hack Clubbers:
-
-1. Adrian
-2. Tanishq
-3. Eric Zhu
-
-Now that you have finished building this wonderful project, you should share your beautiful creation with other people! Remember, it's as easy as giving them your URL!
-
-You probably know the best ways to get in touch with your friends and family, but if you want to share your project with the worldwide Hack Club community there is no better place to do that than on Slack.
-
-1. In a new tab, open and follow [these directions][slack] to signup for our Slack.
-2. Then, post the link to the [`#scrapbook`](https://hackclub.slack.com/messages/scrapbook) channel to share it with everyone! Also ping me with what you've built!
-
-PS: I'm `@fayd` on Slack!
-
-[slack]: https://slack.hackclub.com/
+[Put your page online](/docs/place-to-code/#put-your-page-online) and share the link with a friend. Ask them to time the same event with another stopwatch and compare the results.

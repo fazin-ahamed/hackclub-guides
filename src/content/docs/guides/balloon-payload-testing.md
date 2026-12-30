@@ -8,26 +8,42 @@ source: "https://github.com/hackclub/apex/blob/main/real-website/src/content/res
 license: none
 topics: ["Hardware"]
 languages: []
+ysws: apex
 difficulty: beginner
-time: "10 minutes"
+time: "10 minutes plus test runs"
 finish: false
 imported: true
+changed: rewritten
 ---
 
-:::note
-First written for Apex, a Hack Club high-altitude balloon program whose repository is now archived. Its event, dates and approvals are in the past.
-:::
+Throughout the build process, it is _very important_ to test your payload! Finding a loose connector on the bench is much easier than tracking down a gap in your data after a flight.
 
-Throughout the build process, it is _very important_ to test out your payload! Here are some of the tests that needed to be run to fly on Apex.
+First, write down what you expect to record, how often, and how long the experiment needs to run. Include the wait before launch and the time it might take to recover your payload. Take a photo of the wiring and note the battery and software version. Use the same setup for each run so you can compare results.
 
-### Battery Life Test
+### Battery life test
 
-Make sure to test that your experiment can run for at least 3-5 hours on your battery supply through a full battery life test.  The more safety margin you add, the better, as things like cold temperatures and launch delays can reduce your battery life.
+1. At room temperature, run the experiment with the sensors, radio and data logging set up as they'll be used. Note the start time and confirm that the first reading was saved.
+2. Supervise the test for your planned duration plus a margin. Stay within the battery manufacturer's operating limits. Stop if a component gets unusually hot, swells or shows damage.
+3. Shut down normally and open the saved log on another device. Check the first and last timestamps and look for missing readings or unexpected restarts. A glowing power LED tells you very little about whether your experiment worked!
 
-### Cold Test
+### Cold test
 
-Batteries tend to function with much reduced capacity in cold environments. To test this, you could place your electronics in a plastic bag, turn them on, then run a full battery life test in the freezer.  A freezer is typically set to about -18°C.  To really test against the harsh conditions in the stratosphere, however, you might want to go the extra mile and use dry ice in a cooler.  Handle dry ice with insulated gloves, work somewhere well ventilated, and never seal it in an airtight container.  Temperatures in the stratosphere can get down to -45 deg. C in the Summer.  Even colder in the Winter.  Document your tests to show off later!  We will only experience these cold temperatures for about an hour.
+Check the operating temperature range of **every** part, including the battery. If you have access to a supervised lab with a suitable temperature chamber, agree on an in-range test temperature with the supervisor. Repeat the same logging test there, recording the temperature inside the enclosure. Follow the lab's procedure for warming it up and preventing condensation before opening it.
 
-### Stair Drop Test
+Compare the log with your room-temperature run. Did the clock reset or a sensor stop reporting? If you don't have suitable facilities, record cold performance as untested. Don't improvise a chamber with dry ice or put a powered payload in a household freezer.
 
-Whatever goes up must come down. The balloon will eventually fall at extremely high speeds. Thankfully, a parachute is attached to reduce the fall, but it won't slow it down completely and it could impact at any angle. To test this, turn your finished experiment on and toss your closed payload down a flight of stairs. If your experiment can survive 3 stair drops without damage, it should be good to go for launch day.  Leave yourself enough time in the schedule to rebuild the payload box if it doesn’t go well!  Record your tests to show off later!
+### Landing test
+
+Start with the empty enclosure. Use secured, inert stand-ins for the electronics and battery that match their mass and placement. Photograph the mounts. With a supervisor, clear a small test area and release the closed box from just above a padded surface. Keep hands and feet clear. Inspect the seams, mounting points and the position of the weights. Stop if anything breaks loose.
+
+Check the fit of the actual parts again with power disconnected. After any repairs, repeat the bench test. A low drop only checks for obvious mounting problems. It can't certify your payload for flight.
+
+### Keep a record
+
+For each test, save the log or photos alongside a row like this.
+
+| Test | Expected | Observed | Change and retest |
+| --- | --- | --- | --- |
+| Bench run | One reading every minute | Gap after 20 minutes | Reseat the sensor cable and repeat |
+
+Replace that example with your own results. Flag any missing tests and unresolved failures for your flight team before you make a launch decision.

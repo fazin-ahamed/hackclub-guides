@@ -14,13 +14,14 @@ time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28fef-9125-76e5-b256-bd6000e9e262/0snake.png"
 imported: true
 last_checked: "2026-12-19"
+changed: rewritten
 ---
 
 :::caution[Terminal requirements]
 This game uses `curses` to draw in a terminal, so it cannot run in a browser-only editor. `curses` is included with Python on macOS and most Linux systems. On Windows, install its compatibility package with `python -m pip install windows-curses`.
 :::
 
-Snake is a game that most of us have played on those old Nokia phones. It's also a classic coding challenge for learning a new programming language. As complicated as it may seem at first, it's rather easy to code and takes less than 50 lines. Let's try to recreate this game in the terminal.
+Snake is a game that most of us have played on those old Nokia phones. It's also a classic coding challenge for learning a new programming language. Let's make our own terminal version. You'll steer with the arrow keys and press Q to quit.
 
 ![Snake game demo](https://cdn.hackclub.com/01a28fef-81d6-78ec-8f0a-ae97dbad516c/0snakereplit.gif)
 
@@ -41,254 +42,158 @@ import curses
 
 
 ## Initialize the screen
-Below our imports let's skip a line and start our game. First, we have to somehow declare that our terminal can be used as a user interface. We'll use `curses` to set a cursor, screen width, screen height, snake speed and enable keys.
+
+We'll put the game in a function called `play`. At the end we'll use `curses.wrapper` to call it. The wrapper gives us a window, turns off key echo, and lets us read arrow keys without pressing Enter. When the game ends, the wrapper restores the terminal, even if the game hits an error.
 
 ```python
-# Define the screen
-s = curses.initscr()
-
-# Set the cursor to 0 so it's invisible
-curses.curs_set(0)
-
-# Get the width and the height
-sh, sw, = s.getmaxyx()
-
-# Create a new window from the height and width at the top left corner
-w = curses.newwin(sh, sw, 0, 0)
-
-# Enable all keys
-w.keypad(1)
-
-# Determine how fast the snake moves
-w.timeout(100)
+def play(w):
+    sh, sw = w.getmaxyx()
+    if sh < 5 or sw < 12:
+        return "Make your terminal bigger and try again."
+    w.timeout(100)
+    w.border()
 ```
 
-Great! We have defined the screen dimensions and set the cursor to be invisible in the top left corner. Let's move on to the snake logic. We'll be using these variables and definitions when creating the rest of the program.
-
-![Happy snake](https://cdn.hackclub.com/01a28fef-840a-7bb4-ac3d-b611fa3ab7b4/0snek.gif)
+`getmaxyx()` gives us the number of rows first, then the number of columns. We need room for a border and a three-block snake. The timeout tells `getch()` to wait at most 100 milliseconds for a key, so the snake keeps moving even when you don't press anything.
 
 ## Initialize the snake and food
-Skip a line from the above code and let's define the snake, its position and food.
+
+Keep the next block inside `play`. Think of the snake as a list of squares. Each square is a pair of integers in the order `(row, column)`. The first square is the head. The next two start to its left.
 
 ```python
-# The snake's initial X position
-snk_x = sw/4
-
-# The snake's initial Y position
-snk_y = sh/2
-
-# Create the initial snake body parts
-snake = [
-    [snk_y, snk_x],
-    [snk_y, snk_x - 1],
-    [snk_y, snk_x - 2]
-]
-
-# Set the first food item at the center of the screen
-food = [sh/2, sw/2]
+    x, y = sw // 4, sh // 2
+    snake = [(y, x), (y, x - 1), (y, x - 2)]
+    food = (sh // 2, sw // 2)
+    for row, col in snake:
+        w.addch(row, col, '#')
+    w.addch(*food, '*')
+    w.refresh()
 ```
 
-Think of the snake as a group of blocks. The first block is the head. The head is at the initial `snk_x` and `snk_y` positions. This means that the the next body part has to be at 1 less X position than the head. The next body part is 2 less X from the head. The next 3 and so on. Each list item in the `snake` list is an initial body part position.
+`//` divides and rounds down to a whole number, so the coordinates work even in a window with an odd number of rows. `w.addch(*food, '*')` unpacks the pair into two coordinates, then draws a star there. `refresh()` displays the changes.
 
-Let's add that food to the screen.
+## Handle movement
+
+Below that, still inside `play`, give each arrow key a direction. Rows increase as you move down, so going up means adding -1 to the row. We start out moving right.
 
 ```python
-# Add the food to the screen
-
-w.addch(int(food[0]), int(food[1]), curses.ACS_PI)
+    directions = {
+        curses.KEY_RIGHT: (0, 1),
+        curses.KEY_LEFT: (0, -1),
+        curses.KEY_UP: (-1, 0),
+        curses.KEY_DOWN: (1, 0),
+    }
+    dy, dx = directions[curses.KEY_RIGHT]
+    while True:
+        key = w.getch()
+        if key in (ord('q'), ord('Q'), curses.KEY_RESIZE):
+            return "Game over."
+        if key in directions and directions[key] != (-dy, -dx):
+            dy, dx = directions[key]
 ```
 
-In the above code, we use the food's X and Y positions as well as the ASCII PI character to set the first food. We are using PI symbol as the food.
+When there's no key, `getch()` returns -1. Since that's not in `directions`, we keep going the same way. The second check prevents an immediate U-turn into the snake's neck. Resizing the terminal ends this round because the border would move.
 
-Let's add the initial direction of the snake. We'll set it to go right.
-```python
-key = curses.KEY_RIGHT
-```
-
-![Dancing](https://cdn.hackclub.com/01a28fef-8666-7df0-b68d-8f0980ee2e51/0dancing.gif)
-
-## Handle movement and game logic
-Now, we're going to handle the game logic. We want the following code to run continuously, so we're going to put it inside an infinite loop:
-
-```python
-# Infinite loop repeating every time the snake moves
-while True:
-    next_key = w.getch()
-    key = key if next_key == -1 else next_key
-```
-
-The above code checks each next key. If the next key is equal to -1, we leave the `key` variable as is, otherwise we set the `key` variable to the `next_key` value.
-
-Let's handle the person losing. How do we lose in snake?
+Put this next block **inside the loop**. Calculate where the head would land and check the border before drawing anything. On a screen with 24 rows, the border occupies rows 0 and 23. That leaves rows 1 through 22 for the snake.
 
 ```python
-# Infinite loop repeating every time the snake moves
-while True:
-    next_key = w.getch()
-    wrong_operation = True if (next_key==-1 or next_key==curses.KEY_DOWN and key == curses.KEY_UP\
-                            or key==curses.KEY_DOWN and next_key == curses.KEY_UP \
-                            or next_key==curses.KEY_LEFT and key == curses.KEY_RIGHT\
-                            or key==curses.KEY_LEFT and next_key == curses.KEY_RIGHT) else False  
-    key = key if wrong_operation else next_key
-
-    # Handle snake losing
-    if snake[0][0] in [0, sh] or snake[0][1]  in [0, sw] or snake[0] in snake[1:]:
-        # Close the curses window and exit the program
-        curses.nocbreak()
-        s.keypad(False)
-        curses.echo()
-        curses.endwin()
-        print("Oops, you lost!")
-        break
-        quit()
+        row, col = snake[0]
+        head = (row + dy, col + dx)
+        if not (0 < head[0] < sh - 1 and 0 < head[1] < sw - 1):
+            return "Oops, you hit a wall!"
+        if head != food:
+            tail = snake.pop()
+            w.addch(*tail, ' ')
+        if head in snake:
+            return "Oops, you ran into yourself!"
+        snake.insert(0, head)
+        w.addch(*head, '#')
 ```
 
-The first couple lines of this snippet tests every possible combination we can move and where we are currently moving. We do this to make sure the game doesn't stop if, for example, we are going forward and we press to go backward.
+We remove the tail before checking for a collision so it's okay to move into a square the tail just left. When the head reaches the food, the tail stays put and the snake grows by one square.
 
-In the above code, we also define an if statement to check if:
-- The Y position of the snake is outside the boundaries of the screen
-- The X position of the snake is outside the boundaries of the screen
-- The snake is in itself
+## Place the next snack
 
-If any of the above happen, we close the curses window and quit the program.
-
-Now, let's determine the new head of the snake based on our movement.
+Finish the loop with this block. We list only squares inside the border and skip those occupied by the snake. That way the food can't land on a wall or on our tail. If there's no space left, you've won!
 
 ```python
-while True:
-    # Code that we wrote before...
-
-    new_head = [snake[0][0], snake[0][1]]
-
-    # Player presses key down
-    if key == curses.KEY_DOWN:
-        new_head[0] += 1
-    # Player presses key up
-    if key == curses.KEY_UP:
-        new_head[0] -= 1
-    # Player presses key left
-    if key == curses.KEY_LEFT:
-        new_head[1] -= 1
-    # Player presses key right
-    if key == curses.KEY_RIGHT:
-        new_head[1] += 1
-
-    # Insert the new head of the snake
-    snake.insert(0, new_head)
+        if head == food:
+            occupied = set(snake)
+            free = [(r, c) for r in range(1, sh - 1)
+                    for c in range(1, sw - 1) if (r, c) not in occupied]
+            if not free:
+                return "You filled the board!"
+            food = random.choice(free)
+            w.addch(*food, '*')
+        w.refresh()
 ```
 
-The code above is how we actually control the snake. We start by taking the old head of the snake and then checking for what key is being pressed. If key down is pressed, we take the snake's Y position and add 1 to it. If key up is pressed, we take the snake's Y position and subtract 1. If key left is pressed, we take the snake's X position and subtract 1. If key right is pressed, we take the snake's X position and add 1.
-
-After all that, we get something like this:
-![Snake food](https://cdn.hackclub.com/01a28fef-8968-7dbc-9bd7-0b6f55e5a067/0screen_shot_2020-12-22_at_9.10.17_am.png)
-
-## Handle food logic
-Now let's the handle the snake running into the food. The following code should go into the `while True` statement, below the code above.
+Finally, go back to the left margin, **outside** the function. This starts the game and prints the message it returns after `curses` restores the terminal.
 
 ```python
-# Check if the snake ran into the food
-if snake[0] == food:
-    # Since the snake ate the food, we need to set a new food position
-    food = None
-    while food is None:
-        # Randomize the position of the new food
-        nf = [
-            random.randint(1, sh-1),
-            random.randint(1, sw-1)
-        ]
-        # Set the new food is the new food is not in the snake
-        food = nf if nf not in snake else None
-    # Add the new food position to the screen
-    w.addch(food[0], food[1], curses.ACS_PI)
-else:
-    # Handle snake not running into the food
-    tail = snake.pop()
-    w.addch(int(tail[0]), int(tail[1]), ' ')
-
-try:
-    w.addch(int(snake[0][0]), int(snake[0][1]), curses.ACS_CKBOARD)
-except:
-    print("Oops, you lost!")
-w.refresh()
+print(curses.wrapper(play))
 ```
 
-In the above code, we check if the snake has ran into the food. If it has, we need to set a new food position and make the snake longer. We use the screen width and height dimensions to randomize coordinates for the new food position. These random coordinates have a chance of landing right where the snake is. So to avoid that confusion we only set the new food if it's not on the snake. Otherwise, we just repeat the loop.
+## The final product
 
-Notice at the bottom we wrap the logic for adding a body part in a try-except block. This is a hacky way of making sure that when we lose the game, the program says something and doesn't just crash. `curses` writes to a window buffer, so call `w.refresh()` after drawing each frame to display the updates.
-
-Finally, in any case, we're adding the head of the snake to the screen.
-
-## The final product:
-
-![The snake food near the the snake body](https://cdn.hackclub.com/01a28fef-8bae-7b90-96d3-3797df215f51/0image3.png)
-
-**We are done!** This is what your code should now look like:
+Here's the complete `main.py`. Run it in a terminal, then let the snake move straight ahead until it eats the first star. It should grow by one square. Turn before you reach the border!
 
 ```python
 import random
 import curses
 
-s = curses.initscr()
-curses.noecho()
-curses.cbreak()
-curses.curs_set(0)
-sh, sw = s.getmaxyx()
-w = curses.newwin(sh, sw, 0, 0)
-w.keypad(1)
-w.timeout(100)
-snk_x = sw/4
-snk_y = sh/2
-snake = [
-  [snk_y, snk_x],
-  [snk_y, snk_x-1],
-  [snk_y, snk_x-2]
-]
-food = [sh/2, sw/2]
-w.addch(int(food[0]), int(food[1]), curses.ACS_PI)
-key = curses.KEY_RIGHT
-while True:
-  next_key = w.getch()
-  wrong_operation = True if (next_key==-1 or next_key==curses.KEY_DOWN and key == curses.KEY_UP\
-                            or key==curses.KEY_DOWN and next_key == curses.KEY_UP \
-                            or next_key==curses.KEY_LEFT and key == curses.KEY_RIGHT\
-                            or key==curses.KEY_LEFT and next_key == curses.KEY_RIGHT) else False  
-  key = key if wrong_operation else next_key
-  if snake[0][0] in [0, sh] or snake[0][1] in [0, sw] or snake[0] in snake[1:]:
-    curses.nocbreak()
-    s.keypad(False)
-    curses.echo()
-    curses.endwin()
-    print("Oops, you lost!")
-    break
-    quit()
-  new_head = [snake[0][0], snake[0][1]]
-  if key == curses.KEY_DOWN:
-    new_head[0] += 1
-  if key == curses.KEY_UP:
-    new_head[0] -= 1
-  if key == curses.KEY_LEFT:
-    new_head[1] -= 1
-  if key == curses.KEY_RIGHT:
-    new_head[1] += 1
-  snake.insert(0, new_head)
-  if snake[0] == food:
-    food = None
-    while food is None:
-      nf = [
-        random.randint(1, sh-1),
-        random.randint(1, sw-1)
-      ]
-      food = nf if nf not in snake else None
-    w.addch(food[0], food[1], curses.ACS_PI)
-  else:
-    tail = snake.pop()
-    w.addch(int(tail[0]), int(tail[1]), ' ')
+def play(w):
+    sh, sw = w.getmaxyx()
+    if sh < 5 or sw < 12:
+        return "Make your terminal bigger and try again."
+    w.timeout(100)
+    w.border()
 
-  try:
-    w.addch(int(snake[0][0]), int(snake[0][1]), curses.ACS_CKBOARD)
-  except:
-    print("Oops, you lost!")
-  w.refresh()
+    x, y = sw // 4, sh // 2
+    snake = [(y, x), (y, x - 1), (y, x - 2)]
+    food = (sh // 2, sw // 2)
+    for row, col in snake:
+        w.addch(row, col, '#')
+    w.addch(*food, '*')
+    w.refresh()
+
+    directions = {
+        curses.KEY_RIGHT: (0, 1),
+        curses.KEY_LEFT: (0, -1),
+        curses.KEY_UP: (-1, 0),
+        curses.KEY_DOWN: (1, 0),
+    }
+    dy, dx = directions[curses.KEY_RIGHT]
+    while True:
+        key = w.getch()
+        if key in (ord('q'), ord('Q'), curses.KEY_RESIZE):
+            return "Game over."
+        if key in directions and directions[key] != (-dy, -dx):
+            dy, dx = directions[key]
+
+        row, col = snake[0]
+        head = (row + dy, col + dx)
+        if not (0 < head[0] < sh - 1 and 0 < head[1] < sw - 1):
+            return "Oops, you hit a wall!"
+        if head != food:
+            tail = snake.pop()
+            w.addch(*tail, ' ')
+        if head in snake:
+            return "Oops, you ran into yourself!"
+        snake.insert(0, head)
+        w.addch(*head, '#')
+
+        if head == food:
+            occupied = set(snake)
+            free = [(r, c) for r in range(1, sh - 1)
+                    for c in range(1, sw - 1) if (r, c) not in occupied]
+            if not free:
+                return "You filled the board!"
+            food = random.choice(free)
+            w.addch(*food, '*')
+        w.refresh()
+
+print(curses.wrapper(play))
 ```
 
 You should now be able to play Snake in the terminal. Run `python main.py` (or `python3 main.py`) from the project folder.

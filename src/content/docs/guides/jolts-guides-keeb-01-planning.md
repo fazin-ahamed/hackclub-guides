@@ -9,12 +9,15 @@ difficulty: beginner
 time: "1 hour"
 source: https://github.com/hackclub/jolts/blob/main/content/guides/keeb/01-planning.mdx
 license: none
+changed: improved
 ---
 
-This series uses a Raspberry Pi Pico (RP2040) as its controller.
+This series uses the original [Raspberry Pi Pico](https://www.raspberrypi.com/products/raspberry-pi-pico/) (RP2040) as its controller.
 
 The point of this step is for you to have a vision of what you want to
-make, so you can easily execute on your idea.
+make, so you can easily execute on your idea. The series takes you from
+this plan through the schematic and PCB design to the files a factory
+needs to make your board.
 
 ### Sketch your layout
 
@@ -27,7 +30,7 @@ make, so you can easily execute on your idea.
 
 ## Know your parts
 
-Before you start placing components in KiCAD, it helps to know what
+Before you start placing components in KiCad, it helps to know what
 everything actually is and how it fits together physically.
 
 ### Switches
@@ -46,8 +49,8 @@ There are three main types:
   but loud.
 
 This project uses **MX-style switches**, which is the most common
-standard. Almost all aftermarket switches, keycaps, and plates are
-compatible with it.
+standard. Check that your keycaps have MX stems and that your plate cutouts
+match the switches you choose.
 
 ### Keycaps
 
@@ -57,7 +60,8 @@ swap.
 
 Keycaps come in many profiles (the shape and height), but for this
 project **DSA keycaps** are a good choice because every key is the same
-height, which means one set fits any layout without worrying about rows.
+height. You can move them between rows. Check that your set includes
+the widths your layout needs.
 
 ### Stabilizers
 
@@ -75,11 +79,13 @@ The **Pico** is the microcontroller, the "brain" of the keyboard. It
 reads the switch matrix, figures out which key was pressed, and sends
 that keypress to your computer over USB.
 
-The Pico solders directly onto your PCB through-hole. Its USB-C port will
-hang off the edge of the board slightly so you can plug a cable in.
+For this build, mount the Pico using two rows of through-hole pin headers. Its **micro-USB**
+port will hang off the edge of the board slightly so you can plug a cable
+in. Get a micro-USB cable that carries data, not a charge-only one.
 
-It has **29 GPIO pins**, which is why we use a matrix. A 60% keyboard has
-far more keys than available pins.
+It has **26 GPIO pins** you can use, which is why we use a matrix: the
+switches are wired in rows and columns, and each row and each column
+takes one pin. A 60% keyboard has far more keys than available pins.
 
 ### Diodes (1N4148)
 
@@ -90,6 +96,23 @@ keypresses.
 
 These are through-hole components (legs go through the PCB) and are
 straightforward to solder.
+
+### Shopping list
+
+This is what a 60% keyboard with 61 keys needs. If your layout has more or fewer keys, change the number of switches, keycaps and diodes. The prices are rough, so check them before you order.
+
+| Part | How many | About | Good to know |
+|---|---|---|---|
+| Raspberry Pi Pico | 1 | $4 | The brain of the keyboard |
+| MX-style switches | 61 | $20 | Linear, tactile or clicky |
+| DSA keycaps | 61 | $15 | Every row has the same height |
+| [1N4148 diodes](https://www.lcsc.com/product-detail/C14516.html) | 61 | $2 | One per switch |
+| PCB stabilizers | 4 | $3 | For keys that are 2u or wider |
+| Micro-USB cable | 1 | $3 | It has to carry data, not only power |
+| Your PCB | 1 | $10 | From a PCB factory, with shipping |
+| 3D printed case | 1 | $5 | Printed at home or by a service |
+
+You also need a soldering iron and solder. Solder in a room with fresh air, and put the iron back in its stand every time you let go of it.
 
 ### Optional add-ons
 
@@ -104,3 +127,18 @@ If you want to go further, these parts can be added to your PCB:
 
 These are all optional. You can keep it simple and just build a clean
 typing keyboard.
+
+## Before you move on
+
+Write these down. You will need them in the later parts:
+
+- How many keys you have.
+- The width of each key that is not 1u (1u is the width of an ordinary
+  letter key). Common examples are 1.5u Tab, 2.25u left Shift and 6.25u
+  spacebar. These decide which footprints you pick in part 4.
+- A rough grid of rows and columns. The number of rows plus the number of
+  columns must be 26 or fewer. Subtract any GPIOs you need for extras
+  from that budget.
+
+[Keyboard Layout Editor](https://www.keyboard-layout-editor.com/) is a
+handy free tool for drawing a layout and seeing the key widths.

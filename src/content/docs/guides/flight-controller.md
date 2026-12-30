@@ -1,6 +1,6 @@
 ---
 title: "Flight Controller"
-description: "Design your own flight controller, from the schematic to the finished PCB."
+description: "Design an STM32 flight controller PCB in KiCad and test the prototype over USB serial."
 type: guide
 authors:
   - { name: "NotARoomba" }
@@ -15,19 +15,20 @@ tags: ["stm32"]
 difficulty: advanced
 time: "4+ hours"
 imported: true
+changed: improved
 ---
 
 Made by @NotARoomba
 
-This guide designs a flight controller around an STM32 microcontroller. The firmware uses C, and the optional LCSC helper script uses Python.
+We'll design an STM32 flight controller board, check the fabrication files, then run a little C program that sends a message over USB. The optional parts importer uses Python.
 
 This is an advanced project. I recommend learning the basics of KiCad by making a small dev board or breadboard first. That said, anyone can follow along, as I'll go **_in-depth_** on how to build a flight controller.
 
-I'm [@NotARoomba](https://github.com/notaroomba) and I have a (sort of) obsession with making flight controllers so heres a guide so that you too have the knowledge of making something [cool](https://github.com/notaroomba/athena). The files for this guide can be found [here](https://github.com/notaroomba/simpleflightcontroller)
+I'm [@NotARoomba](https://github.com/notaroomba) and I have a (sort of) obsession with making flight controllers so here's a guide so that you too have the knowledge of making something [cool](https://github.com/notaroomba/athena). The files for this guide can be found [here](https://github.com/notaroomba/simpleflightcontroller)
 
-First, define what type of flight controller you want: for a rocket or a drone? Keep that in mind when starting your own design. In this guide, we'll build a flight controller specifically for rockets.
+This is a bench prototype. Leave the battery, servos and microSD card out for the whole test. A working USB port doesn't tell us whether the charger, sensors or control software are safe for flight. The screenshots and project files show my earlier design, so follow the corrections below as you go.
 
-To start, create a new repository on GitHub and add two folders: `hardware` and `software`. These folders will hold most of the project files. Then, create a new KiCad project inside the `hardware` folder.
+Start with a project folder on your computer. Create two folders inside it, `hardware` and `software`. Create a new KiCad project in `hardware`.
 
 ![Folder Structure](https://cdn.hackclub.com/01a2b498-8a63-74e1-878f-e1f4be5933bc/2937dfbe0936703899cece511669a0edc54c7efd_folder-structure.webp)
 (Folder structure)
@@ -37,35 +38,18 @@ To start, create a new repository on GitHub and add two folders: `hardware` and 
 
 ## Feature Definition
 
-Before starting any engineering project, define the problem you're solving and the constraints you have. Imagine you want to build a rocket. All flight controllers include a `microcontroller`, which is a small computer that can be programmed to do various tasks. To control the rocket's flight, you'll use servos to move fins or a TVC system (`Thrust Vector Control`- tilting the engine nozzle to steer the rocket).
+Before starting any engineering project, define the problem you're solving and the constraints you have. What would I like to fit on this board?
 
-If you only build a board to drive servos, the rocket won't know which way it's pointing or how to correct its trajectory. You also need position and motion data (rotation and acceleration), plus altitude data. Finally, you'll want to store data persistently (even when powered off) for debugging and post-flight analysis.
-
-Now that we have the rocket's functionality defined, we also need a way to power it. We can use a battery that can power both the rocket's computer and its servos.
-
-Putting this together, we want these features in our rocket's flight controller:
-
-- Can control servos for fins or TVC
-- Can obtain position and altitude data
-- Can store data even when powered off
-- Can be powered by a battery
+- A `microcontroller`, a little computer I can program over USB.
+- A way to measure motion and air pressure.
+- Storage that keeps the data when I turn the board off.
+- Two spare servo headers and space for a battery power circuit.
 
 ## Next steps
 
-Now that we have our requirements, let's see how to meet them. Some requirements depend on others. For example, we want battery power - but how large should the battery be? That depends on the voltages and current the servos and microcontroller need, so let's define those first.
+Working backwards from the loads, I'll need a 3.3 V supply for the MCU and sensors and a separate 5 V rail for accessories. If you design for servos, check the rated voltage, signal levels and the combined stall current of the actual parts. Allow for the board's own current, too. Leave the headers empty for this build.
 
-Depending on the size of your rocket, current needs will vary because larger servos draw more current. Most hobby servos run on 5–6V and draw ~1A. A 2-cell LiPo (Lithium Polymer) battery (7.4V nominal) is common in RC applications (each cell is ~3.7V) and can be regulated down to 5V for servos.
-
-Most microcontrollers and sensors run on 3.3V, so with a 2-cell (7.4V) LiPo we have more than enough input voltage—as long as we regulate it down to a clean 3.3V line.
-
-Now, after checking off one of the features, we need to tackle the three others.
-
-- Can control servos for fins or TVC
-- Can obtain position/altitude data
-- Can store data even when powered off
-- ~~Can be powered by a battery~~
-
-After choosing servos, we need to know how to control them. Most hobby servos use `PWM (Pulse Width Modulation)`—a method of control where the microcontroller sends rapid on/off pulses, and the pulse width (duration) determines the servo's position.
+Why reserve timer pins for the headers? Many hobby servos use `PWM` (pulse width modulation). The microcontroller sends a series of pulses, and the width of each pulse tells the servo which position to aim for.
 
 ![Servo PWM Signal](https://cdn.hackclub.com/01a2b498-9ca4-768b-a365-ef2162706bc6/fbba5610e535e0bd7dd9061bdb1bca6f9520b912_servo-pwm-50hz.webp)
 
@@ -75,12 +59,7 @@ The `duty cycle` is the percentage of the period that the signal is high (on).
 
 ## What about the sensors and microcontroller?
 
-- ~~Needs to be able to control servos for fins or TVC~~
-- Needs a way to get position/altitude data
-- Needs to store data even when the rocket is off
-- ~~Needs to be able to be powered by a battery~~
-
-For position and motion data, we use an `IMU`—an Inertial Measurement Unit. The IMU measures acceleration and rotation (and some devices also estimate altitude). We'll use the `ICM-45686`. While there are many IMUs with different features, this one is robust and well-supported.
+For motion, we'll use the `ICM-45686`, an inertial measurement unit (IMU). It measures acceleration and angular velocity on three axes each. It can't tell you your absolute position on its own.
 
 For altitude, we'll use a dedicated sensor called a barometer. It measures air pressure and uses that to estimate altitude. We'll use the `BMP580`—a versatile and common choice for flight controllers.
 
@@ -88,14 +67,9 @@ Finally, to store data, we'll use a microSD card. While you can use onboard flas
 
 Now that we've defined the sensors and peripherals, we need to select a microcontroller. In this tutorial, we'll use an STM32, but you can adapt it to another MCU like the ESP32 if you want Bluetooth/Wi-Fi support. I prefer STM32 because it's relatively easy to program and widely used in flight controllers. After reviewing STM32 options, we'll use the STM32F722RET6 for its high clock speed and lots of peripherals. Feel free to choose another package or part for larger designs.
 
-- ~~Needs to be able to control servos for fins or TVC~~
-- ~~Needs a way to get position/altitude data~~
-- ~~Needs to store data even when the rocket is off~~
-- ~~Needs to be able to be powered by a battery~~
-
 ## Power Management
 
-We have two power sources: USB-C from your computer (5V) and a battery (about 7–8.4V for a 2-cell LiPo). You cannot just wire them together. They need circuitry to choose which one feeds the board and to set the right voltages. The microcontroller typically runs at 3.3V, so we must lower the voltage (from the battery or USB-C) before it reaches the MCU.
+This design has footprints for two power sources, a 5 V USB-C input and a two-cell battery pack. Never wire them straight together. Here, USB feeds the power management chip, and its system output (`VSYS` on my schematic) feeds both regulators. We'll run the bench test on USB alone.
 
 To change the voltages, we need to use a regulator. There are two common kinds of regulators you'll hear about:
 
@@ -117,24 +91,24 @@ Go to their website (https://www.ti.com/), select "Products", then "Battery Mana
 
 ![TI Battery Charger Page](https://cdn.hackclub.com/01a2b498-af24-7918-93b9-31f811e19065/d6432723b54aa82475fc61680db8eb9416ea0036_ti-battery-charger-page.webp)
 
-After looking around a bit, I found the `BQ25883`. It's a 2-cell Li-Ion/LiPo charger (which meets our requirement). You could add a more complicated battery charger if you want more cells/power, but they take up more space and are more complex to route.
+After looking around a bit, I found the [BQ25883](https://www.ti.com/lit/ds/symlink/bq25883.pdf). It has a power path that can run the system from USB with no battery attached. Actually charging a two-cell pack would require a separate review of cell protection, balancing, temperature sensing, current and voltage limits. We'll leave charging disabled.
 
 For the regulators, go back to the TI main page, then navigate to "Power Management," then "DC/DC Power Modules." Here you can find all the regulators you would ever need, complete with excellent datasheets.
 
 ![TI DC/DC Power Modules](https://cdn.hackclub.com/01a2b498-ba79-729c-84d4-47fb7406c867/5485b44bfcbdf47c671d59768d9c9ed748152a25_ti-dcdc-power-modules.webp)
 
-Here is where we can choose the right regulators for our needs. For this tutorial, we are going to use the `TPS63070`, which supports 2–16V input and can output a steady 5V with high current for the servos.
+For the 5 V rail, we'll use the fixed-output `TPS630701`. That last digit matters! The `TPS63070` in some of my screenshots is the adjustable version and needs different feedback wiring.
 
 Now all that's missing is to find another regulator for 3.3V. For this, we are going to use the `LMR51430` as it supplies a lot of amperage for the various sensors that we will be using.
 
-Now that we have the chips that we are going to use, we also need to verify that they are available on some platform like [LCSC](https://lcsc.com) or wherever else you are going to manufacture your PCB. We also might have to import certain components from LCSC into KiCad.
+Now check that the exact parts and packages are available from your supplier. We might have to import certain components from LCSC into KiCad.
 
 ## Final component list
 
 - USB-C
 - MicroSD
-- TPS63070
-- LMR51430
+- TPS630701 (fixed 5 V)
+- LMR51430XDDCR (500 kHz)
 - BQ25883
 - STM32F722RETx
 - ICM-45686
@@ -145,88 +119,35 @@ Now that we have the chips that we are going to use, we also need to verify that
 
 Now that we have the components that we are going to use, let's start importing them into our project.
 
-Although KiCad has a large selection of components, it is still a bit outdated and there are tons of chips that we would have to import in order to use them. Thankfully, there is a library called [`easyeda2kicad.py`](https://github.com/uPesy/easyeda2kicad.py) that can import these components from LCSC for us.
-
-I have made a simple helper script to import all of the LCSC IDs from a text file, so all you have to do is append the part numbers and run the script again.
+KiCad already has symbols for a lot of these parts. For the ones it doesn't, I use [easyeda2kicad](https://github.com/uPesy/easyeda2kicad.py) to import parts from LCSC.
 
 ## Adding Custom Parts
 
-Start by creating a folder called `lib` in the `/hardware` directory.
+Follow the [installation steps for easyeda2kicad](/guides/easyeda-2-kicad-guide/) to make a virtual environment and install `easyeda2kicad`. Keep that environment active. In `hardware`, create an empty `lcsc.txt` and save this helper as `lcsc.py` alongside it.
 
-Then in the `/hardware` directory, create a new file called `lcsc.txt` and leave it empty for now.
+```python
+from pathlib import Path
+import subprocess
+import sys
 
-Then create a file called `lcsc.py` (or whatever name you want) and paste this code in there:
+root = Path(__file__).resolve().parent
+library = root / "lib"
+library.mkdir(exist_ok=True)
 
-    import argparse
-    import os
-    import shutil
-    import subprocess
-    import sys
+for line in (root / "lcsc.txt").read_text(encoding="utf-8").splitlines():
+    part = line.strip()
+    if not part or part.startswith("#"):
+        continue
+    subprocess.run([
+        sys.executable, "-m", "easyeda2kicad", "--full",
+        f"--lcsc_id={part}", f"--output={library / 'lcsc'}",
+        "--project-relative",
+    ], cwd=root, check=True)
+```
 
-    def run_easyeda2kicad_from_file(input_file, output_dir="./lib/lcsc", python_exec="python"):
-        input_file = os.path.expanduser(input_file)
-        output_dir = os.path.expanduser(output_dir)
-        python_exec = python_exec or "python"
+Put one LCSC ID per line in `lcsc.txt`. On later runs, list only the **new** parts you want to add.
 
-        if not os.path.isfile(input_file):
-            print(f"Error: File not found: {input_file}")
-            return 2
-
-        # If a simple name was provided, check PATH; if an absolute path, check that file exists.
-        found = shutil.which(python_exec) if os.path.basename(python_exec) == python_exec else os.path.exists(python_exec)
-        if not found:
-            print(f"Warning: Python executable '{python_exec}' not found in PATH or as given path. Trying anyway.")
-
-        os.makedirs(output_dir, exist_ok=True)
-
-        with open(input_file, "r", encoding="utf-8") as f:
-            # ignore blank lines and comments
-            lines = [line.strip() for line in f if line.strip() and not line.lstrip().startswith("#")]
-
-        if not lines:
-            print("No LCSC IDs found in input file.")
-            return 0
-
-        for idx, lcsc_id in enumerate(lines, start=1):
-            cmd = [
-                python_exec,
-                "-m", "easyeda2kicad",
-                "--full",
-                f"--lcsc_id={lcsc_id}",
-                f"--output={output_dir}",
-            ]
-            print(f"[{idx}/{len(lines)}] Running: {' '.join(cmd)}")
-            try:
-                subprocess.run(cmd, check=True)
-            except subprocess.CalledProcessError as e:
-                print(f"❌ Error processing {lcsc_id}: {e}")
-            except FileNotFoundError as e:
-                print(f"❌ Executable not found: {e}")
-                return 3
-
-        print("✅ All commands completed.")
-        return 0
-
-    def main(argv=None):
-        parser = argparse.ArgumentParser(description="Run easyeda2kicad for a list of LCSC IDs.")
-        parser.add_argument("input_file", nargs="?", default="./hardware/lcsc.txt", help="Path to file with one LCSC ID per line")
-        parser.add_argument("output_dir", nargs="?", default="./lib/lcsc", help="Output directory")
-        parser.add_argument("--python", dest="python_exec", default="python",
-                            help="Python executable to use (default: 'python')")
-        args = parser.parse_args(argv)
-
-        return_code = run_easyeda2kicad_from_file(args.input_file, args.output_dir, args.python_exec)
-        sys.exit(return_code if isinstance(return_code, int) else 0)
-
-    if __name__ == "__main__":
-        main()
-
-
-This code basically calls the `easyeda2kicad.py` library for every line that is present in `lcsc.txt` and adds it to a KiCad library in `/hardware/lib/lcsc`. (Make sure to install it first using `pip install easyeda2kicad.py`)
-
-Now after creating both of those files, in your favorite IDE, edit `lcsc.txt` with the part numbers of the chips that you are going to use.
-
-For example, let's say I want to add a USB-C port from LCSC. Go to [`www.lcsc.com`](https://www.lcsc.com) and search for USB-C.
+For example, let's say I want to add a USB-C port from LCSC. Go to [LCSC](https://www.lcsc.com/) and search for USB-C.
 
 ![LCSC Search](https://cdn.hackclub.com/01a2b498-c452-7cb7-81a6-e0f83d2c2257/6d46cca468d8ed4fca37d81d019dec3b15a68818_lcsc.webp)
 
@@ -238,15 +159,15 @@ It should look like this:
 
 ![LCSC Search](https://cdn.hackclub.com/01a2b498-d624-7bd2-ba8e-c4aa624c3297/03e6a4678418f95bffe676e614429fed3ac59192_lcsc_txt.webp)
 
-Then run the Python script to convert that part number into a KiCad library. **IMPORTANT: YOU NEED TO RUN THE SCRIPT EVERY TIME YOU UPDATE `lcsc.txt`.** If you get an error that you can't find `lcsc.txt`, make sure to run the file from the root of your project or add arguments to specify the path of the library/lcsc txt file.
+Run `python lcsc.py` in `hardware` each time you have new parts to import.
 
-If you have done everything correctly, you should have something that looks like this:
+Check the output for each part. The helper stops if the converter reports a failure.
 
 ![LCSC Search](https://cdn.hackclub.com/01a2b498-e175-7bf8-973e-348fb207a3a1/eb221640fbec7f23837dc4350dbde769145734ef_lcsc_script.webp)
 
-If in the future you get an error that the script couldn't find/parse a 3D model, those errors are safe to ignore as you can add the 3D model later. However, if the script can't find/parse a footprint for a specific part, then you should probably find another one on LCSC.
+You can add a missing 3D model later. Always compare the symbol, pin numbers and footprint with the manufacturer's package drawing before using a part.
 
-After running the script for the first time, add the library to your KiCad project and also the footprint library (the folder that ends with .pretty). It should look like this when you are done.
+After the first import, use KiCad's Preferences menu to add `lib/lcsc.kicad_sym` under Manage Symbol Libraries and `lib/lcsc.pretty` under Manage Footprint Libraries. Use the project-specific tab and the nickname `lcsc` for both.
 
 ![LCSC Search](https://cdn.hackclub.com/01a2b498-ed24-70c9-9002-c60f6f5af654/6ff011c0b1db3493e8e85328a2df286e34758770_kicad_symbol.webp)
 ![LCSC Search](https://cdn.hackclub.com/01a2b498-f855-710a-a434-0b3048256ae0/dd6687dfd4dd4d8d7b79465750410fc3791abf5e_kicad_footprint.webp)
@@ -259,7 +180,7 @@ Keep in mind that there are some parts that KiCad already has, such as `STM32F72
 
 ![LCSC Search](https://cdn.hackclub.com/01a2b499-0cbb-7e30-8051-cdf10d564edc/393b4eb069231176b8eb76e7b6d6661feb93cd74_kicad_pre.webp)
 
-After finding the components on LCSC, my `lcsc.txt` looks like this:
+Here are some examples from my original list. Check the exact regulator variants above before importing.
 
 ![LCSC Search](https://cdn.hackclub.com/01a2b499-169b-726b-9a4c-ce7afb5b506e/64678d6f38b1e93c7c600222c4fe9a170c59b229_lcsc_done.webp)
 
@@ -269,7 +190,7 @@ Now run the script again. Once it's done, go back to KiCad and add in all of the
 
 ## USB-C and Power
 
-Now let's start wiring up the power components and USB-C. It's always good practice to start wiring the components that would be used first. In this case, it would be USB-C as it is going to receive voltage, then the battery connector as that voltage from USB-C is going to directly charge the battery. If there is no USB-C, then the battery will provide voltage, followed by the 2 regulators. Again, you can wire each component up in whatever order. I just do it like this to be a bit more organized.
+I like to follow the power path. Start with USB-C, take VBUS to the charger's input, then run its SYS output to both regulators. Keep VBUS and the regulated 5 V output on separate nets.
 
 ![LCSC Search](https://cdn.hackclub.com/01a2b499-2d98-75e9-ac03-fb11ba4f0705/3cef224c168e7de4e92507c1ede446f3412a80ef_usbc.webp)
 
@@ -277,10 +198,10 @@ This is the USB-C connector. As you can see, it has a lot of pins, but don't wor
 
 - **Shell**: This is the outer case of the USB-C port. It's usually connected to ground.
 - **GND**: Ground.
-- **VBUS**: This is the pin that supplies voltage from the device that connects to it. Usually it provides 5V at 3A, depending on the cable.
+- **VBUS** supplies 5 V for this design. Check the current available from your source, including during startup.
 - **SBU1/2**: These are low-speed lines that can be used as alternate pins for different accessories, such as AUX+ and AUX- when connected to a DisplayPort. We don't need to use them.
-- **CC1/2**: These are Configuration Channel pins. Basically, they detect if the connector is flipped and can also be used to negotiate more power out of VBUS (USB-PD). We are going to connect them to 5.1K resistors to ground as this tells the other device that we want 5V.
-- **DN/DP**: These are the USB lines that we will be connecting to the STM32. They are used to transfer data between devices.
+- **CC1/2** are the Configuration Channel pins. Give CC1 and CC2 **their own 5.1 kΩ resistors to GND**. These tell the source we're a sink. They don't grant us 3 A.
+- **DN/DP** carry USB data. Join the two D− pins at the connector, then join the two D+ pins. Run the resulting pair to the STM32.
 
 Now with that information in mind, when you finish wiring up the USB-C connector, it should look like this:
 
@@ -311,16 +232,16 @@ Here we can see the different parameters that influence the design of the schema
 ### Design Parameters Explained:
 
 - **VBUS voltage**: How much voltage the chip needs to charge the battery. Our 5V from the USB-C fits within the range, so we're good.
-- **Input current limit**: Determines how much of the available 3A current will be consumed.
+- **Input current limit** caps the current drawn from the source. The example's 3 A is specific to its supply.
 - **Fast charge current limit**: Sets how much current will be used to charge the battery.
-- **Minimum system voltage**: If the battery falls below this voltage, the internal regulator activates to maintain this voltage until the battery completely dies.
+- **Minimum system voltage** is the lower regulation target for SYS when the input can supply the load and the battery is low or absent.
 - **Battery regulation voltage**: The maximum voltage the chip will charge the batteries to. In this case: 4.2V per Li-ion cell × 2 cells = 8.4V maximum.
 
 These parameters determine the specific resistor and capacitor values needed in the schematic. If we scroll down further in the datasheet, we can see the calculations needed to determine the inductor and capacitor values:
 
 ![LCSC Search](https://cdn.hackclub.com/01a2b499-61e4-7198-92ce-3b323d11ddc9/9ea846f444e104f74bf68ad5cce77f6c93758de5_datasheet_calc.webp)
 
-If you need a chip that has a reference schematic that doesn't fit your needs, then you need to do some calculations in order to get the right component values. However, usually you don't have to do that.
+Use the tables and calculations for your actual input supply, output current and parts. Check the inductor's saturation current and the capacitors' effective capacitance under DC bias.
 
 ### Extra Info
 
@@ -342,7 +263,7 @@ Here we can see that for those pins there are descriptions like `active low`, `o
 
 Now let's talk about the different ways chips can talk to each other. There are several common protocols you'll encounter:
 
-#### I2C/I3C (Inter-Integrated Circuit)
+#### I2C (Inter-Integrated Circuit)
 
 I2C uses only **2 wires**: SDA (data) and SCL (clock). Multiple devices can share the same two wires, and each device has a unique address. Think of it like a conference call where everyone shares the same phone line, but each person has a unique ID. Both wires need one pull-up resistor each (in total) in order to function correctly.
 
@@ -369,13 +290,13 @@ SPI uses **at least 3 wires** plus one additional wire for each device: MISO (Ma
 - Much faster than I2C (can go 10 MHz+ easily).
 - Full duplex (can send and receive simultaneously).
 - Simpler protocol.
-- More reliable over longer distances.
+- Can share a clock between several nearby chips.
 
 **Cons:**
 
 - Needs more wires (especially with multiple devices).
 - No built-in error checking.
-- Only one master device allowed.
+- Each device needs a way to be selected.
 - Can use up many pins quickly with multiple devices.
 
 #### UART (Universal Asynchronous Receiver-Transmitter)
@@ -399,14 +320,14 @@ UART uses **2 wires**: TX (transmit) and RX (receive). It's a point-to-point con
 
 #### USB (Universal Serial Bus)
 
-USB uses **2 data wires** (D+ and D-) plus power and ground. It's like a smart postal system that can handle packages of different sizes and priorities.
+The USB 2.0 full-speed connection we're using has **2 data wires** (D+ and D−) plus power and ground.
 
 **Pros:**
 
 - Standardized connector and protocol.
 - Provides power to devices.
 - Hot-pluggable (can connect/disconnect while powered).
-- High speed (up to 10 Gbps on USB 3.1).
+- Up to 12 Mbit/s in full-speed mode.
 - Built-in error correction and flow control.
 - Can connect many devices through hubs.
 
@@ -420,37 +341,27 @@ USB uses **2 data wires** (D+ and D-) plus power and ground. It's like a smart p
 
 ---
 
-We will not be connecting the USB to the battery charging chip as we need to connect the STM32 to USB-C to be able to program it. Looking through the datasheet, it says that those pins are used to determine how much current can be used. However, they can also be set through the `I2C` interface that the IC has, so we can change that later with the STM32.
+Route the connector's D+ and D− to the STM32 only. The charger won't see the USB host on those lines, so don't count on automatic detection or firmware to limit startup current. Check the BQ25883's `ILIM` resistor calculation and power-on defaults against your supply. Its hardware limit starts at 500 mA. Check the board's actual draw before connecting to a computer, including before enumeration.
 
-Now that we know that the schematic suits our needs, we can start copying it in KiCad. When copying a schematic from a datasheet, any pins that can be connected externally should use `Net Labels` like so (obviously with the pull-up resistors added later):
+Use net labels for the charger's external connections, then add the I2C and interrupt pull-ups to 3.3 V.
 
 ![Net Labels Example](https://cdn.hackclub.com/01a2b499-765d-7f1c-9f06-b1dc00f29907/98a8cd4ec01d8601acdc01184249e973e61c6861_net_labels_example.webp)
 
-Also, because we are dealing with power, we have to use `separate grounds` such as `power ground` and `digital ground`. Usually, for most chips, we will use the digital ground. However, sometimes we have to work with power components and need to have a cleaner ground reference. In the datasheet, you can see that there are different symbols for ground.
+#### Why separate the grounds?
 
-**Digital ground** is used for all the digital components like microcontrollers, sensors, and logic chips. Digital circuits switch on and off rapidly, creating noise on the ground plane. This is fine for digital circuits since they only care about HIGH (1) or LOW (0), not the exact voltage.
+A charger switches quite a bit of current. If that current goes through the same narrow trace as a sensitive analog signal's return, it can change the voltage that the charger measures.
 
-![Digital Ground Symbol](https://cdn.hackclub.com/01a2b499-7f5b-709e-80d8-b3214a0ec7ea/e749ca5629229308a49ba2be4295e5ca1dde2fc0_digital_ground_symbol.webp)
+Follow the layout section of the [BQ25883 datasheet](https://www.ti.com/lit/ds/symlink/bq25883.pdf). I'll use `GND` for the main power return, including the charger's ground pins and exposed pad, and `AGND` for its local analog returns. Join `AGND` to `GND` **once**, using a 0 Ω resistor right by the exposed pad. Add that resistor to the schematic and the parts list. This keeps the two routes distinct in KiCad.
 
-**Power ground** is used for high-current circuits like motor drivers, charging circuits, and voltage regulators. These circuits can draw lots of current, creating voltage drops and noise in the ground connections. Keeping them separate prevents this noise from affecting sensitive circuits.
-
-![Power Ground Symbol](https://cdn.hackclub.com/01a2b499-8917-7d9f-a0c2-a49638749539/1f9b90df2a7fc0b422e6369a6ce3972f6bde3b4d_power_ground_symbol.webp)
-
-#### Why Separate Them?
-
-The noise from digital switching or high-current power circuits can interfere with sensitive analog measurements from the sensors.
-
-The trick is to keep these grounds separate on the PCB traces but connect them together at a single point. The datasheet says to connect them below the `thermal pad` (a conductive area under ICs to dissipate heat/reduce noise) of the chip. This gives each type of circuit its own clean ground reference while still maintaining a common ground for the entire board.
-
-Now wire up the rest of the schematic, and you should end up with something similar to this:
+Here's an earlier version of my circuit.
 
 ![Battery Charger Schematic Complete](https://cdn.hackclub.com/01a2b499-947d-7a58-8d29-29c464e18805/58ba37abb0a047fa5eea159c5f8ca476629c82ac_battery_charger_complete.webp)
 
-Note the mess, but I have different ground names for PGND and GND, although I used the same symbol. I added a battery screw terminal and also connected the battery ground to PGND, and I also shorted PGND and GND. I plan on connecting PGND and GND on the bottom of the thermal pad (this is actually the EP/Pin 25, but in the end I removed PGND and used only GND for simplicity).
+The old drawing shorts two labels (`PGND` and `GND`) together. Use the separate routes and 0 Ω link above instead. The battery terminal's negative side goes to the main `GND`. Leave the terminal empty.
 
 ### Regulators
 
-Now after finishing the battery charger, I am going to start wiring up the regulators, starting with the `TPS63070`.
+Now let's wire up the 5 V regulator. Start with the [TPS63070 family datasheet](https://www.ti.com/lit/ds/symlink/tps63070.pdf).
 
 Apply the same methodology as wiring up the battery charger: look up the datasheet, go to the `Application and Implementation` section, and look at the schematic. In this case, there are 2 schematics:
 
@@ -466,9 +377,9 @@ Really, the only difference is that for the adjustable version, there's a `volta
 
 ![Voltage Divider Circuit](https://cdn.hackclub.com/01a2b499-af86-788b-9690-616940699542/4e405900e8a68972df11b37104da2234747800e2_voltage_divider_circuit.webp)
 
-In the fixed version, we don't use a voltage divider so it stays at 5V (it's predetermined in the chip).
+On the fixed 5 V `TPS630701`, connect FB directly to VOUT.
 
-In our case, we are going to use the fixed version as it uses fewer components and also gives us the 5V that we need.
+If your part says `TPS63070`, stop here. Either select the fixed part or calculate the divider for 5 V from the adjustable circuit before continuing.
 
 ## TIP
 
@@ -477,11 +388,11 @@ When wiring things based on schematics, make sure to use the recommended size ca
 
 ---
 
-Using the fixed schematic (and taking into account the correct footprint sizes), wire it up in KiCad. You should get something like this:
+Use the fixed schematic. Check the part number in both the symbol and the bill of materials (BOM), even if your drawing looks like my old one below.
 
-![TPS63070 Schematic Complete](https://cdn.hackclub.com/01a2b499-c330-76cf-acf6-8f7f12b78927/579d30360238a3af6c4b2500296c6f77f0df82a5_tps63070_schematic_complete.webp)
+![Earlier buck-boost schematic, before correcting the part number](https://cdn.hackclub.com/01a2b499-c330-76cf-acf6-8f7f12b78927/579d30360238a3af6c4b2500296c6f77f0df82a5_tps63070_schematic_complete.webp)
 
-With VIN connecting to VSYS (battery or USB voltage) and VOUT connecting to +5V. Separate grounds are not needed here, so they are GND.
+Connect VIN to VSYS and VOUT to +5V. Follow the layout drawing for the regulator's logic and power ground connections.
 
 If you don't know what footprint size to add to the other components (resistors, inductors, etc.), don't worry. We will revise this later.
 
@@ -491,7 +402,7 @@ Repeat the same as the other 2 parts: open the datasheet and look for the `Appli
 
 ![LMR51430 Switching Frequency Tables](https://cdn.hackclub.com/01a2b499-cc80-72e8-8ed8-2d5f84ac9fb0/c2c003c8f0c2a754d10da8c861b01c4c79a9cf2e_lmr51430_switching_tables.webp)
 
-One for a switching frequency of 500 kHz and another one for 1.1 MHz (1100 kHz). With a higher switching frequency, it is less efficient and also can produce more heat. However, overall, the space it takes up is less than with the lower frequency. On the other hand, a lower switching frequency is more stable/efficient and doesn't heat up as fast. It also produces a lot less noise (which is what we need). So in this case, we will go with the lower switching frequency at 3.3V. If you want to wire it up based on the higher frequency, then feel free to do so. Just take into account the pros and cons of each one. (All of this information is from the datasheet, by the way.)
+One table is for 500 kHz and the other is for 1.1 MHz. I'm using the 500 kHz `LMR51430XDDCR`, so I'll use the 3.3 V row of the 500 kHz table in [TI's datasheet](https://www.ti.com/lit/ds/symlink/lmr51430.pdf). Match the table to the part number you're actually buying.
 
 ![LMR51430 Adjustable vs Fixed Schematic](https://cdn.hackclub.com/01a2b499-d643-7ac4-9da3-2b78838ad3b7/25e145f3104c174ecfafce4c491454cf103f6156_lmr51430_adjustable_vs_fixed.webp)
 
@@ -509,13 +420,13 @@ Now that we've got power out of the way, it's time to route the sensors and the 
 
 ### BMP580
 
-Starting with the BMP580, when I try to open the datasheet, it says that no datasheet is defined. So you have to look it up on Google and found [this](https://cdn-shop.adafruit.com/product-files/6411/BMP580.pdf).
+Starting with the BMP580, when I try to open the datasheet, it says that no datasheet is defined. So you have to look it up on Google; I found [this](https://cdn-shop.adafruit.com/product-files/6411/BMP580.pdf).
 
 Looking around the table of contents, there is no `Application and Implementation` section, but there is a `Pinout and Connection Diagrams` which is close enough:
 
 ![BMP580 Pinout Diagram](https://cdn.hackclub.com/01a2b499-e8ef-7b7e-ae0f-c5005c6cc737/fd3b0ecb0ef175d694bc3bcb97560aad700a3879_bmp580_pinout.webp)
 
-Taking a look at the different schematics, there are different ways of connecting the chip through `SPI`, `I2C`, and `I3C`. Above in the **Communication Protocols** section, I explained what each of these mean. For this chip, I plan on using `I2C` as it's the default mode of communication for this chip. (This is personal preference; feel free to use whichever mode of communication you wish.)
+The diagrams show SPI, I2C and I3C options. I'm using I2C for this chip, so follow that diagram, including the CSB and address pin connections.
 
 When implementing `I2C`, you need to have pull-up resistors on each line. However, if you recall, the battery charging circuit uses I2C as well, and we already put pull-up resistors there, so it isn't necessary to add them here.
 
@@ -529,11 +440,11 @@ I wired both VDD and VDDIO to 3.3V as that is the voltage that all of the other 
 
 ### ICM-45686
 
-Looking at the `ICM-45686` [datasheet](https://invensense.tdk.com/wp-content/uploads/documentation/DS-000577_ICM-45686.pdf), it has different modes of operation like the BMP580. However, the one that interests us is this one:
+Look up TDK InvenSense's `ICM-45686` datasheet (document `DS-000577`). Like the BMP580, it supports several interfaces. Find the four-wire SPI application circuit shown here.
 
 ![ICM-45686 SPI Schematic](https://cdn.hackclub.com/01a2b49a-0814-7dbd-9d83-ff398f12033a/91093a6afa2aab3180f57331f15e3a4953b419dc_icm45686_spi_schematic.webp)
 
-Changing things up a bit, we are going to connect the sensors to the microcontroller through SPI. This gives us the advantage of faster data and also allows us to learn how to implement it later on in code.
+Changing things up a bit, we'll connect just the IMU to the microcontroller through four-wire SPI.
 
 Also, in the schematic, looking at pin 14, it serves the dual purpose of being a SDIO or SDI. However, in our case, we want to use it as SDI to use the full capacity of SPI.
 
@@ -543,15 +454,15 @@ You should end up with something like this after:
 
 ### MicroSD Card
 
-MicroSD works on the same principle as SPI but can have more channels for faster data throughput. This form of communication is called SDIO (Secure Digital Input Output) and can work in 1-bit or 4-bit data modes (4-bit has more channels and faster data transfers).
+A microSD card can use SPI or its native SD interface. Here, we'll use the STM32's SDMMC peripheral in 4-bit SD mode.
 
 Here is an example schematic of how the SD card should be wired, but we are going to modify it a bit to fit our needs. There are 8 pins on the microSD, and here's a table showing their meaning:
 
 ![MicroSD Pinout Table](https://cdn.hackclub.com/01a2b49a-1cb1-7aef-9784-f24ca6efb086/1368ecdbe4c0da0ba65fa7630b56cef150c9a34b_microsd_pinout.webp)
 
-In SDIO (SDMMC) mode, DAT0-3 are used for data transfer, CLK for clock, and CMD for sending/receiving commands between the microcontroller and microSD card. DAT3 can also be considered a CD (Card Detect) pin, but usually, there is a 9th pin on most symbols that uses the case directly to detect if there is an SD card or not.
+DAT0 through DAT3 carry data, CLK supplies the clock, and CMD carries commands and responses. Keep DAT3 for data. If your socket has a separate card-detect switch, check which contacts close when you insert a card.
 
-Another thing to keep in mind when wiring up the microSD card: **10K PULL-UPS ARE REQUIRED FOR EVERY PIN ON THE MICROSD CARD** (excluding the 9th pin/GND/VCC).
+Another thing to keep in mind when wiring up the microSD card: **ADD 10K PULL-UPS ON CMD AND DAT0 TO DAT3.** CLK doesn't need one, because the microcontroller always drives it. (The picture below is of a module wired for SPI mode with 3.3K resistors on nearly every pin; you only need the ones listed here.)
 
 ![MicroSD Pullup Requirements](https://cdn.hackclub.com/01a2b49a-25ce-70fd-b4e5-d4bd7de4cdd2/70d9b5177979f4ed131b8acf6d75e27911024cf6_microsd_pullup_requirements.webp)
 
@@ -563,7 +474,7 @@ Now all that's left is to connect everything to the microcontroller!
 
 # Microcontroller Break
 
-Since we are using an STM32, there is a really cool piece of software called STM32CubeMX. It basically allows you to select the functions and types of communication that you need, and it automatically selects the pins so that we don't have to read the datasheet and get stuff wrong.
+STM32CubeMX lets you select peripherals and see which pins they can use. Keep the datasheet handy to check the package and pin numbers against your KiCad symbol.
 
 To start, [download it here](https://www.st.com/en/development-tools/stm32cubemx.html) and wait for it to install.
 
@@ -577,11 +488,11 @@ After searching for the MCU, you should see this screen:
 
 ![STM32CubeMX MCU Selector](https://cdn.hackclub.com/01a2b49a-4487-747b-91cc-4bda16f56a3a/b284f0aa7617463dc5a9b27c5cd6c68eb9e33c57_stm32cubemx_mcu_selector.webp)
 
-Here, it shows different variations of that version for the STM32, but we are going to select the `STM32F722RET6` version as it is the one that has the most in stock on LCSC.
+Select the `STM32F722RET6` in the LQFP64 package to match this board.
 
 ![STM32F722RET6 Selected](https://cdn.hackclub.com/01a2b49a-4e9c-7900-be83-872a78578de5/b3576e122a84ad794536c05e436f77b257198536_stm32cubemx_mcu_selected.webp)
 
-After that, hit "Start Project" at the top. If any windows pop up, say yes.
+Hit “Start Project” at the top. Install the STM32CubeF7 package if prompted.
 
 After loading/downloading the firmware, you should be greeted with this window:
 
@@ -599,17 +510,17 @@ Also, be sure to select pins on either side for the battery charger interrupt an
 
 ![STM32CubeMX BQ_INT GPIO Configuration](https://cdn.hackclub.com/01a2b49a-6bb9-79b9-9d2e-ccacab7a11c9/2e11bb87c76fd8fa537fe8948019e0184a22e424_stm32cubemx_bq_int_gpio.webp)
 
-For BQ_CE, make sure that there's a pin set to GPIO_Output. According to the datasheet, when the pin is low, charging is on, and when it's high, the battery doesn't charge. We can change this later in the code for further customization in case you don't want the battery charge controller running during flight.
+Set `BQ_CE` to GPIO_Output with the initial output level **High**. CE is active low and has an internal pull-down, so add an external pull-up to 3.3 V to keep it high while the MCU resets. Keep the battery disconnected.
 
 ![STM32CubeMX BQ_CE GPIO Configuration](https://cdn.hackclub.com/01a2b49a-756d-7af1-9aba-eca769b2f770/4d9b3b29b10020c5d9728779270ece69d9c57b01_stm32cubemx_bq_ce_gpio.webp)
 
 **MAKE SURE TO ADD THE INTERRUPT PIN FOR THE BMP580.**
 
-When selecting an interrupt, if it deletes another interrupt, choose another pin as some interrupts use multiple pins.
+Each EXTI line can only be assigned to one port at a time. If setting one interrupt replaces another, pick a pin with a different number.
 
 ![STM32CubeMX BMP580 Interrupt Configuration](https://cdn.hackclub.com/01a2b49a-804e-74bf-a9cc-975de802a91c/80c2a59bd8b85ac4a2672beabcb5ef21191ced7e_stm32cubemx_bmp_interrupt.webp)
 
-Then enable an SPI channel for the IMU. You are free to use whichever channel you wish, but I am going to select the first one. Select `Full Duplex Master` as the STM32 will be the master and the IMU the slave, and full duplex because we are using both MOSI and MISO and not just one channel for input/output (half duplex/SDIO). There is also an option under the selection to activate a `Hardware NSS Signal`. This is used if we have just one device under the SPI bus and makes it so that the STM32 manages the `Chip Select` pin instead of us having to select a GPIO for it. I enabled it as `Hardware NSS Signal Output` as the IMU will be the input. After selecting SPI, it should look like this (it can be different if you want to use a different pin for the Chip Select):
+Enable SPI1 in `Full Duplex Master` mode. Leave hardware NSS disabled and use a GPIO output initially high for the IMU's active-low chip select. That way you can pull it low for a complete transaction and high again afterwards. The screenshot shows my earlier hardware NSS choice.
 
 ![STM32CubeMX SPI Configured](https://cdn.hackclub.com/01a2b49a-8c27-75d9-b1b1-53d7ed7444f8/c500c296dc42ffa3157cd5c80eef336e9e1f6361_stm32cubemx_spi_configured.webp)
 
@@ -617,7 +528,7 @@ Also, don't forget to add the 2 interrupt pins on the IMU as GPIO_EXTIx (x is an
 
 ![STM32CubeMX IMU Interrupts](https://cdn.hackclub.com/01a2b49a-9611-7d64-9fb9-f591c7d777a2/684938f807fe0e3b58a65fbcbad5c28a4464435a_stm32cubemx_imu_interrupts.webp)
 
-After you've done that, it's time to select `USB_OTG_FS`. This means USB On-The-Go Full Speed, and it differs from `USB_OTG_HS` (USB On-The-Go High Speed) as it is slower and doesn't need any extra pins to configure. It's sufficient for our needs of flashing and sending serial data. Set it to host or device (you'll be changing this later depending on your needs). For now, I will leave it as host, and it shows where the USB pins are on the chip.
+Set `USB_OTG_FS` to **Device_Only**. Your computer is the host and the board is the device. The old screenshot shows the pin locations, but its `Host_Only` setting is wrong for this board. Check that PA11 is USB_DM and PA12 is USB_DP.
 
 ![STM32CubeMX USB OTG Configuration](https://cdn.hackclub.com/01a2b49a-9f9f-7898-943d-66eb2edc5956/644566c8defed3a1ce9f27c15f2d44ed007c04cd_stm32cubemx_usb_otg.webp)
 
@@ -625,7 +536,7 @@ Now enable `SDMMC` as this is the communication protocol that we will be using t
 
 ![STM32CubeMX SDMMC Enabled](https://cdn.hackclub.com/01a2b49a-a8e1-7abc-9af4-12905d018e90/751aeac27931452c3b6f08421b021755527600a6_stm32cubemx_sdmmc_enabled.webp)
 
-Also, remember to add an extra pin next to it for the card detect pin and make it a GPIO_Input:
+If your socket has a card-detect switch, connect it to a GPIO_Input with a pull-up if the switch closes to ground.
 
 ![STM32CubeMX SDMMC Card Detect](https://cdn.hackclub.com/01a2b49a-b1c4-7a94-b645-89de4cc59e45/70d2111b1516cdcd5ae22a58df15035460e64029_stm32cubemx_sdmmc_card_detect.webp)
 
@@ -639,7 +550,7 @@ Now go to the `Timers` section. Here is where we can edit the PWM pins for the s
 
 ![STM32CubeMX PWM Configuration](https://cdn.hackclub.com/01a2b49a-c57f-75f6-bee9-159dff942119/07ea5869e3b6401972ea540180a778eb1b73d048_stm32cubemx_pwm_config.webp)
 
-**MAKE SURE TO SAVE USING CTRL+S AND CREATE A NEW FOLDER IN THE ROOT OF YOUR GITHUB REPOSITORY CALLED `firmware` OR `firmware`.**
+**MAKE SURE TO SAVE USING CTRL+S, INTO THE `software` FOLDER YOU MADE AT THE START.**
 
 ![STM32CubeMX Save Location](https://cdn.hackclub.com/01a2b49a-cf06-7d97-b21a-ee2fde770faa/be24ef3122d8cea1d6630ebd394fa894baaf686f_stm32cubemx_save_location.webp)
 
@@ -661,11 +572,11 @@ Going to the section named `Reference Design`, we are greeted with this:
 
 ## Wiring up Power
 
-Starting with the `decoupling capacitors` (capacitors that are placed near ICs to stabilize voltage on power supply lines—they are in parallel with voltage and connect to ground), it is generally good practice to place one **100 nF** per VDD pin and then use a bigger **1 µF** capacitor per section (e.g., VDD/VDDA/VBAT). Finally, finish off with a big **4.7 µF** or **10 µF** capacitor on the main voltage line before the STM32 to handle larger voltage spikes. If you have analog voltage (VDDA), it's also good practice to put a `ferrite bead` (like a capacitor, but it suppresses high-frequency noise currents) before connecting it to VCC to prevent noise from digital switching from interfering with sensitive analog functions.
+Starting with the `decoupling capacitors` (capacitors that are placed near ICs to stabilize voltage on power supply lines—they are in parallel with voltage and connect to ground), it is generally good practice to place one **100 nF** per VDD pin and then use a bigger **1 µF** capacitor per section (e.g., VDD/VDDA/VBAT). Finally, finish off with a big **4.7 µF** or **10 µF** capacitor on the main voltage line before the STM32 to handle larger voltage spikes. If you have analog voltage (VDDA), it's also good practice to put a `ferrite bead` (a small part that passes DC but blocks high-frequency noise) between it and 3.3V, with VDDA's capacitors on the chip side of the bead, to prevent noise from digital switching from interfering with sensitive analog functions.
 
-It is also needed to place a 2.2 µF capacitor in series with VCAP and GND.
+The STM32 also needs a capacitor between each VCAP pin and GND, which steadies its internal voltage regulator.
 
-**VERY IMPORTANT: PUT A 2.2 µF DECOUPLING CAPACITOR ON EACH VCAP PIN OF THE STM32 OR IT WON'T BOOT UP.** (From experience)
+**The STM32F722RET6 in LQFP64 has a single VCAP pin.** Use one 4.7 µF capacitor from `VCAP_1` to GND, with ESR between 0.1 Ω and 0.2 Ω as specified in the [STM32F722 datasheet](https://www.st.com/resource/en/datasheet/stm32f722ie.pdf). The 2.2 µF value in my old screenshot is for packages with two VCAP pins.
 
 Based on this information (and the schematic), try to wire up your STM32's VDD/VSS pins (VSS is GND, by the way). You should get something like this:
 
@@ -677,7 +588,7 @@ I placed the capacitors off to the side to make it look cleaner, but it's the sa
 
 Looking at the reference design above, it shows that we need some buttons for the reset and boot pins. These buttons allow us to restart the MCU and allow it to boot into its bootloader to allow for programming through USB.
 
-We also have to add the 32.768 kHz and 25 MHz clocks mentioned in the datasheet. These clocks are important for PWM and other functionality that requires timing that you may want to add.
+This board uses a 25 MHz high-speed crystal (HSE) and a 32.768 kHz low-speed crystal (LSE). We selected both in CubeMX earlier. The LSE is handy for a real-time clock, though the USB demo only needs the HSE.
 
 I am going to import all of these parts from LCSC using the script that we used before (including the ferrite bead). Here are the updated part numbers:
 
@@ -694,22 +605,20 @@ Now it's time to place the crystals. These crystal oscillators use a `piezoelect
 
 ![Crystal Load Capacitors Concept](https://cdn.hackclub.com/01a2b49b-177e-7f47-ad7c-7fd4bfdd4c98/d3ba23499675e6512070856d276471b67ec2a60d_crystal_load_capacitors_concept.webp)
 
-Think of the crystal like a kid on a swing. It is going back and forth at a certain oscillation. The `load capacitors` would be weights that you add onto the swing to speed it up or slow it down to get the exact frequency. The same applies to the crystal oscillators. The capacitors are used to fine-tune the oscillations (clock speed) of the crystal.
+Each crystal's datasheet specifies its load capacitance. Even two crystals with the same frequency can have different requirements.
 
-Each crystal has a datasheet that specifies the load capacitance that it needs, and I have already looked them up for the crystals mentioned above. **REMEMBER THAT EACH CRYSTAL IS DIFFERENT EVEN IF THEY MIGHT HAVE THE SAME FREQUENCY.**
-
-The capacitors for the 25 MHz crystal should be 20 pF and for the 32 kHz should be 6.8 pF. After you're done adding them, it should look like this:
+Connect one capacitor from each crystal terminal to ground. For equal capacitors, estimate each as `2 × (specified load capacitance − stray capacitance)`. Include the chip pins and board traces in the stray capacitance and check your choices against ST's oscillator recommendations. The values in my example depend on those assumptions.
 ![KiCad Crystals Wired](https://cdn.hackclub.com/01a2b49b-2104-7eb2-99a5-4e179553daf7/7d531353b45a287cc72cf03fa251d3f715399aaa_kicad_crystals_wired.webp)
 
 ## Buttons
 
-Now for the reset and boot buttons. These are super important for flashing or working with your STM32 in general. Taking a look at the reference design above, we need to connect the reset pin to a button parallel with a capacitor to ground. For the boot pin, we need to create a button that will set the boot pin to 3.3V when we press it. (Look at the datasheet to learn more.) This allows us to change the boot configuration depending on whether the boot pin is a 1 or a 0. In the end, it should look something like this:
+Connect a momentary RESET button and a capacitor in parallel from NRST to ground as in the reference design. Pull BOOT0 down to ground with a resistor so the MCU normally starts your program. The BOOT button connects BOOT0 to 3.3 V while pressed. We'll use both buttons when we flash the board.
 
 ![KiCad Reset and Boot Buttons](https://cdn.hackclub.com/01a2b49b-2b4e-708c-8d73-bacf69227e7b/30fb452fc658a7f7d414cae4a78d54add0af4619_kicad_reset_boot_buttons.webp)
 
 ## Servo Headers
 
-Almost done, just need to add in some 3-pin headers to control the servos. They typically have a pinout of 5V - PWM - GND so it's good to keep the pinout in that same order. Mine looks like this in the end:
+For the two optional three-pin headers, label GND, 5 V and PWM on the silkscreen. Check the order against the actual connector drawing. Keep them disconnected during the USB test.
 
 ![KiCad Servo Headers](https://cdn.hackclub.com/01a2b49b-369c-7e5e-a6ff-db0f2244d821/7d3ab72b1f8376df7fe260b52a718d59f6b87dbb_kicad_servo_headers.webp)
 
@@ -719,7 +628,7 @@ Now all that's left to do is to finish the schematic by adding net labels on all
 
 ![KiCad Net Labels Schematic](https://cdn.hackclub.com/01a2b49b-429d-7815-bf79-7926c8a3392c/34c585b194b51e08bafcf92fd029c35b274fff5f_kicad_net_labels_schematic.webp)
 
-For the USB lines, DM = DN, and DP = DP.
+Use matching net labels at both ends. I'll call the pair `USB_D-` (DN to PA11/DM) and `USB_D+` (DP to PA12/DP) so KiCad recognizes the pair.
 
 For the ICM SPI lines, SDI = MOSI. (For the ICM, it's an input, so it would be MOSI (Master Out Slave In) for the STM32.) By that logic, SDO = MISO.
 
@@ -742,7 +651,7 @@ Now after organizing it a bit, your schematic should look like this:
 
 I placed text to name each block and added a title at the bottom right.
 
-**Finally, we're done with the schematic!**
+Run **Inspect → Electrical Rules Checker**. Resolve errors, review warnings and mark intentionally unused pins with no-connect flags. Verify that VBUS, VSYS, +5V and +3.3V are distinct nets, and that the only link from AGND to GND is the 0 Ω resistor.
 
 # Footprint Assignment
 
@@ -757,7 +666,7 @@ The lines in yellow are components whose footprints we have to assign:
 ![The footprint assignment window with yellow rows for parts that have no footprint yet](https://cdn.hackclub.com/01a2b49b-82de-7442-b809-043d25609a6b/1cb8be2bf72a5f041a41b00fd790e0ffd0edd4ce_footprint_assignment_list.webp)
 
 But since it's mainly resistors and capacitors, that makes it a lot easier.
-Since we're designing a flight controller, this has to be as small as possible, so I am going to be choosing the smallest footprints I can (while staying within good practices). The smaller the footprint, the more it can heat up and the less it can tolerate (for resistors and capacitors). A rule of thumb that I go by is any resistors under 80K I assign a 0201 footprint, over that and it's 0402. For capacitors, any `bulk capacitors` (capacitors that have high values like 4.7 µF or 10 µF) I usually assign 0402. Any bigger than 10 µF and I assign 0805, but it depends on the datasheet of the component. Under the application and implementation section there is usually a table that specifies which footprints/components to use. 
+Choose the parts first, then match each footprint to the package drawing. For a resistor, check power dissipation and working voltage. For a capacitor, check voltage rating and how much capacitance it keeps at the operating voltage. Pick sizes your assembler can handle. There's no rule tying a resistance value to a particular package.
 
 
 Now all that's left is to finish adding the footprints for these symbols:
@@ -836,7 +745,7 @@ Example of the USB-C connector:
 
 ![The USB-C connector with its two resistors right above the pins](https://cdn.hackclub.com/01a2b49b-fd84-7989-a0ee-b4f22bc331f4/3b629c240ec77ab266a3a0afa108f11405ccf7c3_pcb_usbc_layout_example.webp)
 
-I placed the resistors close to the pins that they need to decouple and in a good orientation so that I can connect that ground pin easily.
+I placed each CC pull-down close to its connector pin, with a short path to ground.
 
 For the 3.3V Buck converter I routed it like this:
 
@@ -874,7 +783,7 @@ For the STM32/microcontroller, it's a personal preference of mine to rotate it 4
 Also for these decoupling caps:
 ![A group of 3.3V decoupling capacitors in the schematic](https://cdn.hackclub.com/01a2b49c-5945-7739-9b37-2fbabd6af94c/76502c959ad4635ccd32438fe04be6963847d750_pcb_bulk_decoupling_caps.webp)
 
-I changed the sizes to be 0402 as they are bulk decoupling capacitors and should always be a bit bigger than the normal ones.
+I used 0402 for these after checking the parts. Your package sizes might differ.
 
 After laying out the decoupling capacitors for the STM32, it looks like this:
 
@@ -930,13 +839,13 @@ Go to the `Pre-defined Sizes` section:
 
 I am going to add `0.6mm`, `0.4mm` and `0.2mm` track widths. For vias, I usually go with vias that have `0.6mm Diameter / 0.3mm Hole` and `0.4 Diameter / 0.2mm Hole`.
 
-Now after that we have to edit the `constraints` of the board so that KiCad doesn't throw an error when we try to place them. Go to the `Board Setup` and then `Constraints`.
+Before routing, open `Board Setup → Design Rules → Constraints`. Enter the minimum sizes and spacings supported by your manufacturer for the stack-up and service you're using.
 
 ![The Board Setup button in KiCad's toolbar](https://cdn.hackclub.com/01a2b49c-d234-7a64-ab24-04b80fb9f192/1aadb0c0da8763f5512198ce4104451067d8ac24_pcb_board_setup_constraints.webp)
 
 ![The Constraints section of Board Setup with the smallest allowed sizes](https://cdn.hackclub.com/01a2b49c-dc2d-7388-b8c0-401b838a5959/151af206137f6852dc0e64675b698ed13e723c66_pcb_constraints_settings.webp)
 
-Here we are going to change a couple of settings due to the size of our board. We need to be able to place smaller vias and traces, so change the `Minimum via diameter` to `0.4mm` and the `Minimum through hole` to `0.2mm`. After that's done, click OK and you can start routing!
+The 0.4 mm diameter and 0.2 mm drill in this example are only usable if the finished hole, annular ring and clearance all meet those limits. If they don't, use a larger via and make room for it.
 
 ### How to Route
 
@@ -944,17 +853,17 @@ Basically connect each of the pads to their connections and try to use as few vi
 
 (Press x to start routing or use the buttons on the side).
 
-Starting with the USB-C data lines, these are what's known as a `differential pair`, so they have to be the same length as they carry a signal that needs to be in sync with the other and the only way for that to happen is if they're the same length. Start connecting them like so:
+Start with the USB-C data lines. They're a `differential pair`. Keep the two tracks short, close together and similar in length over an unbroken ground plane. Set the differential width and gap from your board manufacturer's stack-up for 90 Ω differential impedance. First join the matching pins at the connector.
 
 ![The two USB_DP pads joined and the two USB_DN pads joined](https://cdn.hackclub.com/01a2b49c-e6c5-70d5-ad1d-4c5e24492bb6/5007b05f91d2c46e7748ab71fafc4dd2392e53ae_pcb_usb_differential_start.webp)
 
-Then go to `Route > Route Differential Pair` 
+Then go to `Route → Route Differential Pair`
 ![KiCad's Route menu with Route Differential Pair selected](https://cdn.hackclub.com/01a2b49c-f10f-787f-ab31-45552f9e89b3/e3044760e0daa41c1c2f93a840b88a1a24e39881_pcb_route_differential_pair_menu.webp)
-and then click on the USB_DP to the far right:
+and click on `USB_D+` (`USB_DP` in the picture) to the far right.
 ![The USB pair routed from the connector to the STM32](https://cdn.hackclub.com/01a2b49c-fb4f-7700-ae02-352050f666a8/f9bda1da977a8f5bbd12305a27a8ade3f0bda3a8_pcb_usb_differential_routing.webp)
 Then route it to the STM32. That's basically the only component that needs differential routing.
 
-Moving on, just some general tips. I personally like to use `0.6mm` or `0.4mm` width for power stuff, mainly anything that runs either 5V (0.6mm) or 3.3V (0.4mm), and you can change the track width or via size from these drop downs at the top.
+Size power tracks for the current, copper thickness, allowable temperature rise and voltage drop. Use the drop-downs at the top to change the track width or via size.
 
 ![The track width menu with 0.4 mm and 0.6 mm](https://cdn.hackclub.com/01a2b49d-05ac-727a-ab58-fc1fccdb0efe/17ab1fcc961849b7c96f3142f1cb00eadc32fe91_pcb_track_width_dropdown.webp)
 
@@ -968,20 +877,15 @@ You might have to rotate components as well to get a good placement. For vias, I
 
 ![Via Placement Example](https://cdn.hackclub.com/01a2b49d-2580-7c51-b973-daef8212f9d6/333c89c3eacdae130001e62cf12007d0a4beb12a_pcb_via_placement_example.webp)
 
-Don't worry about connecting the GNDs for now, as we are going to use what's called a `ground plane` (a copper area of GND that can connect to pins/pads).
+We'll use a `ground plane` (a copper area connected to GND). Leave a continuous path under your signal tracks and keep the charger's AGND route separate.
 
-Sometimes for VBUS on USB-C or any other component, you might have vias that can't pass through, so I added a `0.3mm` track width in the board settings and it works:
+For VBUS, make room for both the power trace and the via. Here I tried a short 0.3 mm section. Check any narrow spot against the current it needs to carry.
 
 ![VBUS Routing Issue](https://cdn.hackclub.com/01a2b49d-2e09-77c3-bdba-882d1433b0f0/c6fab4f979d8a0060f953e24ba58aa6cda776e7f_pcb_vbus_routing_issue.webp)
 
 ![VBUS Routing Fixed](https://cdn.hackclub.com/01a2b49d-375c-762b-bb4e-dd1347090eb2/ac63949260b423cb9e3545a33ce7e68caa42ae54_pcb_vbus_routing_fixed.webp)
 
-If KiCad doesn't let you place a via on a pad for whatever reason, you can edit the clearance in `Board Setup > Net Classes`. I set it to 0.15, but try not to set it any lower as the minimum for JLCPCB is `0.1mm`: 
-
-![KiCad shows the clearance around a pad in light grey](https://cdn.hackclub.com/01a2b49d-40a1-7c4a-8b8f-2b55bf583673/ce45b43a0986bfd9f7c09d50e6264f37e2999a2f_pcb_net_classes_clearance.webp)
-
-![The clearance in the Net Classes section set to 0.15](https://cdn.hackclub.com/01a2b49d-4a60-785e-9c59-2f6ea3512215/907eb54dbe539772ada718d0a0494d23abd6ada0_pcb_via_on_pad_placed.webp)
-
+If KiCad won't let you place a via, check what it's too close to. Move the via just outside the pad and run a short trace to it. An ordinary open via in a solder pad can wick solder away. Check any special via or thermal pad requirements with the assembler before ordering.
 
 This is how I routed the Battery charger:
 ![The battery charger with its traces routed](https://cdn.hackclub.com/01a2b49d-544e-7e28-92d4-8327d1fa402f/f01878d60b3499c1f3119d121367adc095038a66_pcb_battery_charger_routed.webp)
@@ -998,7 +902,7 @@ Then routed the microSD card:
 
 Then finally I routed the 3.3V line, using 0.6mm tracks and then branching off into smaller 0.3mm tracks to connect to the different ICs.
 
-**REMEMBER THAT THE 3.3V MUST GO THROUGH THE DECOUPLING CAPACITORS FIRST BEFORE REACHING THE PIN LIKE SO:**
+**Keep each decoupling capacitor in parallel between 3.3 V and ground.** Minimize the loop from the supply pin through the capacitor back to ground.
 ![A 3.3V trace that goes through a decoupling capacitor before it reaches the chip's pin](https://cdn.hackclub.com/01a2b49d-70cb-784e-afae-6517c3ab7274/3b489d22eedc68b7b8af7e759accc98384f6952d_pcb_3v3_through_decoupling_caps.webp)
 
 After routing your board should look something like this:
@@ -1011,11 +915,7 @@ Go to the right and click on `Draw filled zones` and click on one corner and a w
 
 ![The Copper Zone Properties window with GND selected on both layers](https://cdn.hackclub.com/01a2b49d-84b6-7791-9c5a-e3e69e733282/c3f4c371c8fd4741834a16bd88776552bde60f16_pcb_ground_pour_settings.webp)
 
-Here you need to select both layers of copper and select the GND net. Then you need to change the clearance and minimum width to both 0.2mm and also change the `Pad connection` to `Solid` or `Thermal reliefs`. Solid allows the ground plane to connect to the pads better but Thermal reliefs is good if you need to solder/fix the board as the solid ground plane makes it difficult to heat up specific components. For this tutorial I am going to use `Solid` but feel free to use `Thermal reliefs` if you want to be able to solder it later. Press OK and start creating the zone like so:
-
-![Drawing the corners of the ground zone](https://cdn.hackclub.com/01a2b49d-8f57-7c14-9f1f-0ace0ba0ae8e/cc3274a0944f55f82864c3bea41ba4661f439a0e_pcb_ground_pour_outline.webp)
-
-You want it to look something like this:
+Select `GND` and both copper layers. Use the clearance and minimum width from your board rules. Solid connections are good for low-impedance paths, while thermal reliefs make hand-soldering easier. Keep the local AGND traces outside this fill and don't cut the return path under USB. Press OK and draw the zone like so:
 
 ![Drawing the corners of the ground zone](https://cdn.hackclub.com/01a2b49d-8f57-7c14-9f1f-0ace0ba0ae8e/cc3274a0944f55f82864c3bea41ba4661f439a0e_pcb_ground_pour_outline.webp)
 
@@ -1025,7 +925,7 @@ Then press `b` on your keyboard and it should fill the zone automatically (`Ctrl
 
 Now you should check if you have any `ratlines` (blue lines that signal unconnected pins) and fix them. In my case, I forgot to connect the servos so I will do that now.
 
-Now you need to check if there are any holes that don't have any ground plane and add a `stitching via` (via that connects ground/power planes to cover everything) like so:
+Check for isolated pieces of ground copper. If you have a disconnected GND pad, you may need a `stitching via` to join it to a continuous ground plane on the other layer.
 
 ![An area without ground plane next to a capacitor](https://cdn.hackclub.com/01a2b49d-a5ad-7a5a-93d3-d07430c3f17a/7f4ea2670025d1c5407cfa5b9f8970bd26e693bd_pcb_stitching_via_location.webp)
 
@@ -1039,14 +939,14 @@ As you can see, the ground plane connecting to Pin 18 isn't connected to the res
 
 ![A stitching via that connects that part of the ground plane](https://cdn.hackclub.com/01a2b49d-c53e-7d38-8c79-f20cd376aa83/ec259459e9e0e4c3d3ec97dab4e053765ff8d524_pcb_ground_plane_connected.webp)
 
-**SUPER IMPORTANT: FOR ANY COMPONENTS THAT HAVE A THERMAL PAD, CONNECT IT TO GND WITH A STITCHING VIA (depends on the chip but check the datasheet to be sure):**
+For each exposed pad, check the chip's datasheet for the correct net and recommended thermal via layout. The BQ25883 needs ground vias under the chip. Agree on the drill and solder-paste pattern with your assembler.
 
 ![A via in the middle of a chip's thermal pad](https://cdn.hackclub.com/01a2b49d-cf07-7503-971b-c4fa65d16ad9/70c2572d368bbde4d8af647dafe78bf1b493eb01_pcb_thermal_pad_via.webp)
-(You can edit the properties by right clicking the pad and editing the `Net name`.)
+Assign the correct net to the exposed pad through the schematic symbol and update the PCB from the schematic (`F8`). A manual net change in the PCB can disappear on the next update.
 
 ![The Pad Properties window where you change the net name](https://cdn.hackclub.com/01a2b49d-d8d0-72b0-a805-285b8c7c6cd7/3fe26fcb5a9cae8992bb10b34b497173445ac4bc_pcb_thermal_pad_net_edit.webp)
 
-Also Notice how I didn't connect the grounds together and connected both PGND and GND, that was made automatically by KiCad when I connected the EP Pin of the battery charger:
+Check the charger with the net highlighter. GND should reach the exposed pad and power returns. AGND should reach the other end of your 0 Ω resistor and the local analog returns. My old layout below didn't distinguish those paths.
 
 ![PGND and GND joined at the charger's EP pin in the schematic](https://cdn.hackclub.com/01a2b49d-e181-7efb-8888-0ee0e834bf2f/36dd873c5b6c3f7f9e4329ad3f084c63c892d65b_pcb_pgnd_gnd_connection.webp)
 
@@ -1061,11 +961,18 @@ Then click on `Run DRC`:
 
 ![The Design Rules Checker with a list of errors about the USB-C port and the card slot](https://cdn.hackclub.com/01a2b49d-ffe7-7c1c-9a3a-944d4d30e804/9a99952db4d7dcb741463d6788c673ab0329500f_pcb_drc_results.webp)
 
-Unselect the warnings and look at the errors. If there are any errors about unconnected pads then you should probably go back and make sure that everything is connected. There are some errors but those are from the parts that we imported like the USB-C and microSD card that KiCad is complaining about the holes:
+Look at the errors and unconnected items first. Go back and connect anything listed as unconnected. Then review each warning.
+
+In my run, the errors left were `Annular width` and `Hole clearance` on pads of the USB-C port and the microSD slot that have no net:
 
 ![One of the errors selected, with the mounting holes of the card slot on the board](https://cdn.hackclub.com/01a2b49e-0b0b-7645-8a6f-5d1d38efa813/ca24efa42d21abb21263b99ff999a1f61d7e940e_pcb_drc_errors_from_imports.webp)
 
-Those errors are safe to ignore but any others you should probably fix.
+Don't just ignore these. An annular width error means the copper ring around the hole doesn't meet your rules. Find those holes in the part's mechanical drawing.
+
+- If they are plain locating holes for plastic pegs, the import got their type wrong. Select the part, press `Ctrl+E` to open its footprint, double click each of those holes, set the pad type to `NPTH, mechanical` (a hole with no copper), and make the pad size the same as the hole size. Save the footprint.
+- If the datasheet shows them as soldered tabs, they need a copper ring instead: make the pad larger than the hole, following the drawing.
+
+Save any corrected footprint in your project library, update the board, refill the zones with `B` and run DRC again. Check hole positions, pad dimensions and hole clearance against the mechanical drawing and your board rules. Resolve all errors and unconnected items before continuing.
 
 And with that out of the way, congrats! You've finished the PCB!
 
@@ -1117,11 +1024,11 @@ And you're done!
 
 # Exporting Production Files
 
-To get your project ready for submission, we need to export the production files (gerbers, etc.). These files tell JLCPCB or whatever board manufacturer how to make the board and which components to place.
+Run DRC once more after the silkscreen edits. Export the Gerbers and drills for the board, plus a parts list and placement file if you want it assembled.
 
 ![The KiCad start window with Plugin and Content Manager highlighted](https://cdn.hackclub.com/01a2b49e-74d5-7228-bd7f-f39732bba2cc/a0641970cc3d80902ed1c175e30f17c2872ea231_jlcpcb_plugin_icon.webp)
 
-Thankfully, there's a plugin that KiCad has to make this export easy. Go to the `Plugin and Content Manager` in KiCad and search for `jlc`.
+For JLCPCB, fill in the `LCSC Part #` field for each part in the schematic and update the PCB. Then open KiCad's `Plugin and Content Manager` and search for **Fabrication Toolkit**.
 
 You should see this plugin show up:
 
@@ -1139,15 +1046,15 @@ It should create this directory in the `hardware` folder:
 
 ![The production folder with the BOM, positions, netlist and a ZIP file](https://cdn.hackclub.com/01a2b49e-a065-79fa-96cb-5f9909022a9c/69d6c2eb3eb07c8b5d1597a030fc1bf6048a6483_jlcpcb_production_folder.webp)
 
-But I'm going to copy it out of that folder and move it to the root so that reviewing is much easier.
+Open the Gerbers and drill files together in Gerber Viewer. Check both copper layers, the outline, masks, slots and holes. Keep the generated files together so you know which revision they came from.
 
 ![The production folder moved to the root of the project](https://cdn.hackclub.com/01a2b49e-aac1-7098-af14-c7e905280621/8352ad45cd7ccff9c36babb4455258598c247a99_production_folder_moved.webp)
 
-Now open [JLCPCB](https://jlcpcb.com/) and upload the gerbers (ZIP file that has the name of the KiCad project) in the `production` folder to see how much it costs.
+You can also upload the Gerber ZIP to [JLCPCB's quote page](https://cart.jlcpcb.com/quote). Check the board preview against your design.
 
 ![JLCPCB's order page with the flight controller uploaded](https://cdn.hackclub.com/01a2b49e-b59d-78ce-aecb-8b1015470110/7e39144c9db40181e599d0ca5d7801a4b46a2949_jlcpcb_upload_gerbers.webp)
 
-Select `PCBA` and make sure that it is only one side and that you order 2 and not 5 boards assembled to minimize cost:
+If you want assembly, select `PCBA` and choose the quantity and the side or sides that have components.
 
 ![JLCPCB's PCB Assembly options with the top side selected](https://cdn.hackclub.com/01a2b49e-bde4-7f5a-8905-03a3919301e0/89c577fe501c0d75c65cffc5779a8c087aaf1398_jlcpcb_pcba_settings.webp)
 
@@ -1159,7 +1066,7 @@ Depending on the sensors you use, you may have to use standard PCBA:
 
 ![A row in JLCPCB's parts list for a sensor that needs standard assembly](https://cdn.hackclub.com/01a2b49e-cecf-7969-835f-dbc5abdbc49f/fae08bdf789daec4ad92938e3bb98aa2ccf00408_jlcpcb_standard_pcba.webp)
 
-If there are any components that have shortfall, then you need to order them separately and add them to your library before ordering:
+If parts are out of stock, check which options are available to source them.
 
 ![JLCPCB's part search with a part that isn't in stock](https://cdn.hackclub.com/01a2b49e-d896-77c2-9627-fd7c5e956b5b/c228a66275da19d1c764edca0fd4b57594c1ec2d_jlcpcb_component_shortfall.webp)
 
@@ -1169,41 +1076,72 @@ Continue without placing the parts for now to get the general cost of the board:
 
 ![JLCPCB's final quote with the total price](https://cdn.hackclub.com/01a2b49e-ed55-7024-bbd5-2d8d984a82c6/d0959ff7ab616e8d3d994604bad7e69b68ada6ad_jlcpcb_final_cost.webp)
 
-**CONGRATS! YOU'VE MADE YOUR FIRST FLIGHT CONTROLLER!**
+## Review the design
 
-Feel free to modify this board to include more sensors, servos, peripherals, microSD cards (lmao), literally anything you can put your mind to.
+Before you order anything, work through this checklist.
+
+1. **Check every part.** A quote with parts left out is only an estimate. Verify the exact part number, footprint, pinout, ratings and tolerances of any substitute. Double-check the 5 V regulator and the VCAP capacitor.
+2. **Check the placement preview.** The pin 1 mark of every chip should match the corresponding pad, and the USB-C port should face off the edge of the board. Fix any rotation errors.
+3. **Get another pair of eyes on the power circuit.** Have someone experienced with switching supplies check the layout, grounding and current limits. The [JLCPCB settings guide](/guides/jlcpcb-order-settings/) walks through the assembly screens in more detail.
+
+## First power-up
+
+If you're here for the design, you're done! To try the firmware on an assembled prototype, keep the battery, servos and SD card disconnected.
+
+Inspect the solder joints under magnification. With the board unpowered, check for shorts between the supply rails and from each rail to GND. For first power, use a current-limited 5 V source at the USB input. Check VSYS against the charger's datasheet, then measure the 3.3 V and 5 V outputs. If the supply hits its limit, a rail is wrong or a part gets hot, disconnect immediately and investigate. Disconnect the bench supply before attaching a USB data cable.
 
 # Firmware
 
-Now you can either write your firmware through STM32CubeMX/VSCode or use [STM32duino](https://github.com/stm32duino/Arduino_Core_STM32).
-
 ## STM32CubeMX
 
-After you have received your board, you need to write the firmware to communicate with the STM32. From STM32CubeMX, go to the `Project Manager` section, then click on `Toolchain / IDE` and select `Makefile`. This allows you to use `VSCode` or any other code editor to edit the files much more easily without having to use ST's software.
+You can build the firmware even before the board arrives. Save a separate copy of the CubeMX project for this test. Keep the clocks, GPIO settings and USB, and disable unused peripherals such as SDMMC in the copy so a missing card can't stop the test. Leave BQ_CE high.
+
+In `Project Manager`, set `Toolchain / IDE` to `Makefile`. Install GNU Make and the [Arm GNU Toolchain](https://developer.arm.com/Tools%20and%20Software/GNU%20Toolchain) for bare-metal Arm (`arm-none-eabi`). Check that `make --version` and `arm-none-eabi-gcc --version` both work in your terminal.
 
 ![STM32CubeMX Toolchain Makefile](https://cdn.hackclub.com/01a2b49e-f6c4-7136-bc1b-a70972f2515d/40d409ff6b572200bf5ab31adcf420c17a31d84c_stm32cubemx_toolchain_makefile.webp)
 
+Before generating, set up a way for the board to talk to your computer:
+
+1. Set `USB_OTG_FS` to `Device_Only` and enable its global interrupt under NVIC. For this USB-powered test without a VBUS sense connection to the MCU, disable VBUS sensing. Under `Middleware → USB_DEVICE`, set `Class For FS IP` to `Communication Device Class (Virtual Port Com)`.
+2. In `Clock Configuration`, set HSE to match the 25 MHz crystal and select HSE as the PLL source. Check that the USB clock reads 48 MHz and resolve any clock warnings.
+
 Now click the `Generate Code` button at the top and download/install any packages that are required.
 
-After that's done, open `VSCode` and open the `software` directory. You're also going to want to install this extension to make building the software much easier:
+Open the generated `Core/Src/main.c` in your editor. Check that it calls `MX_USB_DEVICE_Init()` before the main loop. If you change the configuration in CubeMX, generate the code again. Keep your changes between the existing `USER CODE BEGIN` and `USER CODE END` comments so they survive regeneration.
 
-![VSCode STM32 Extension](https://cdn.hackclub.com/01a2b49e-ff43-71a6-a141-71735805d5a5/d346cc47c7e62ee781fbfc7e4bb14bc64d8d0b6c_vscode_stm32_extension.webp)
+### Your first program
 
-Then you should see this button on the side:
-![VSCode STM32 Sidebar Button](https://cdn.hackclub.com/01a2b49f-0ab3-7638-a272-f0066d1ce5bb/184dc2fabc0d05636d18ecac6742d3b23ef22e47_vscode_stm32_sidebar_button.webp)
+Start by proving that the board runs and can talk. Add the include in `main.c`:
 
-This will allow you to build and flash your flight controller all from VSCode!
+```c
+/* USER CODE BEGIN Includes */
+#include "usbd_cdc_if.h"
+/* USER CODE END Includes */
+```
 
-![VSCode STM32 Build and Flash](https://cdn.hackclub.com/01a2b49f-13c2-77ee-8877-1afca1af4811/e30b0ede9b8baeb1f998cc37b3211cf05f45cd24_vscode_stm32_build_flash.webp)
+Then, inside the `while (1)` loop in `main`, between `USER CODE BEGIN 3` and the loop's closing brace:
 
-If you need to edit the pinout or functions of any pin, remember to generate the code again from STM32CubeMX.
+```c
+    static uint8_t msg[] = "hello from the flight controller\r\n";
+    CDC_Transmit_FS(msg, sizeof(msg) - 1);
+    HAL_Delay(1000);
+```
 
-Edit `main.c` and remember to keep your code inside the commented sections that say `USER CODE BEGIN` and `USER CODE END` to prevent it from being overwritten when you generate the code again. There are many tutorials online/on YouTube on how to program with STM32, so I'd recommend looking there. You will also need files called `drivers` to control each of the chips/sensors that you use, but those can be found on the internet/GitHub and can be imported into your project easily. ([example](https://youtu.be/dnfuNT1dPiM?t=1343))
+### Flashing over USB
 
-## STM32duino
+The [STM32F722 bootloader](https://www.st.com/resource/en/application_note/an2606-introduction-to-system-memory-boot-mode-on-stm32-mcus-stmicroelectronics.pdf) supports USB device firmware upgrade (DFU). You don't need a separate programmer for this test.
 
-Follow the instructions in the [GitHub](https://github.com/stm32duino/Arduino_Core_STM32#getting-started)
+1. In the folder with the generated `Makefile`, run `make`. Check for a successful build and a `.hex` file in `build`.
+2. Install [STM32CubeProgrammer](https://www.st.com/content/st_com/en/stm32cubeprogrammer.html).
+3. Connect the checked board with a USB data cable. Hold BOOT, press and release RESET, then let go of BOOT.
+4. In STM32CubeProgrammer, choose `USB`, refresh the port list and click `Connect`.
+5. Open your `.hex` file, download it, verify the flash and disconnect in STM32CubeProgrammer.
+6. With BOOT released, press RESET. Open the new serial port in a serial monitor. You should see `hello from the flight controller` once a second.
+
+If the board doesn't show up in step 4, check the BOOT button, the USB data traces and the 25 MHz crystal, which the bootloader also needs for USB.
+
+If DFU worked but there's no serial port, check the USB device class, interrupt, 48 MHz clock and initialization call. Once the greeting repeats, you've proved that the MCU boots your code and USB serial works. Testing sensors, battery charging and flight software are separate projects.
 
 ---------
 
-If you have any questions feel free to DM me on Slack (@NotARoomba) and if you want to check out my other projects, here's my [GitHub](https://github.com/notaroomba) / [Website](https://notaroomba.dev).
+You can check out my other projects on [GitHub](https://github.com/notaroomba) or [my website](https://notaroomba.dev).

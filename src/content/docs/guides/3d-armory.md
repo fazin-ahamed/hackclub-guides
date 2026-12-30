@@ -1,6 +1,6 @@
 ---
-title: "Forge of Legends: Crafting Weapons, Shields, and Armor in TinkerCAD"
-description: "Model an awesome sword (or another item) in TinkerCAD, and learn how designers think about the objects they make."
+title: "Forge of Legends: Model a Fantasy Sword in Tinkercad"
+description: "Combine and subtract simple shapes in Tinkercad to model a blade, guard, grip and pommel."
 type: batch
 authors:
   - { name: "thesuperRL" }
@@ -23,6 +23,7 @@ parts:
     slides_source: "https://www.figma.com/file/tjUONBV4t7nCGpdYqXHfe0/Forge-of-Legends-Part-2-Presentation?node-id=0%3A1"
     slides_pdf: "https://cdn.hackclub.com/01a2b69c-9943-71e5-b639-81eb35522647/forge_of_legends_part_2_presentation__1.pdf"
     notes: "https://docs.google.com/document/d/1MsnPHKdCjI5Qz-b-30BlTOcyaVMjJLMo8Am--FTmLgA/edit"
+changed: improved
 ---
 
 
@@ -32,8 +33,6 @@ parts:
 ![Fire](https://cdn.hackclub.com/01a28fe5-dc50-71cc-80ca-92530da99b00/0image.png)
 
 (3D Modeled fire credits to Thiên Huỳnh Quốc)
-
-*(A sample completed sword blade, made with no details so you can customize it all!)*
 
 ### **Outline:**
 
@@ -46,7 +45,7 @@ parts:
 7. **The Body of the Blade** *(creating the long part of the blade)*
 8. **Forging the Blade (but actually this time)** *(making the bone of your sword)*
 9. **Sharpening the Tip** *(creating the top of the blade)*
-10. **(Optional) A Guide to the Elements** *(3D filetype guide)*
+10. **Save the blade** *(keeping a copy of your model)*
 
 #### A Handout
 
@@ -54,15 +53,7 @@ parts:
 
 ### An Introduction to Smithing: So what's CAD, and why CAD?
 
-(TLDR at the bottom because I know this is kinda long)
-
-##### What is CAD?
-
-CAD (Computer Aided Design) is the use of computers to help design (wow never would have guessed). 
-
-More specifically, it's software that replaces normal tools like pencil and paper. Instead of being forced to draw thousands of technical drawings using tools like rulers and compasses, and even then being slightly imprecise, a CAD software cuts that all out because its lines are always straight, and it can simulate things like rotations, interactions between parts, or even the physics of systems. For instance, if the design was for a house, the architect and simulate and find stress on different portions of the house, and reinforce the parts that need strength. 
-
-CAD can be split into two major types: 2D CAD and 3D CAD.
+CAD stands for computer-aided design. When you look at a complicated model, try spotting the simple shapes hiding in it. That’s the trick we’ll use to turn a couple of triangles and a pyramid into a fantasy sword.
 
 ###### 2D CAD
 
@@ -80,86 +71,11 @@ CAD can be split into two major types: 2D CAD and 3D CAD.
 
 3D CAD, on the other hand, is used far more widely. For instance, it can be used to replace blueprints. Instead of being forced to draw blueprints of every perspective, you can just look around in the simulated world of 3D CAD. The above is an application in engineering.
 
-###### CAD in Industry
-
-![Some Industry Uses](https://cdn.hackclub.com/01a28fe5-e4e2-7bc6-81c3-2d08847205ae/0image.png)
-
-(Michael Gigante, 7-15-2020, "Computer-Aided Design (CAD): State of Category," G2, https://www.g2.com/articles/computer-aided-design-cad-state-of-category)
-^ Provides a lot of cool insights about uses of CAD in the Market today
-
-These are some of CAD's applications to Industry. Learning this can open up whole new career paths to you! Even in other industries, CAD can help you visualize things.
-
-###### What will I learn?
-
-Beyond just skills with CAD design, it also provides many useful exercises to the brain. It encourages you to see many items not as base items, but as a combination (or a difference) of many different shapes. It can also help develop your visualization skills. 
-
-3D CAD (think of it like a really advanced weapon blueprint planner) is what we will be using to make the swords! TinkerCAD has multiple applications, but its first (and most common) use is in 3D modeling, with basic shapes.
-
-***TL; DR***: CAD (Computer Aided Design) is using computers to help in designing things, that are either 2D (flat) like clothes or 3D (not flat) like buildings or robots. It's got a lot of uses in industry and design. In this jam, you will learn how to make simple items like swords in TinkerCAD, an online CAD software.
-
-With that out of the way (and you hopefully more and more interested in CAD Design), let's hop in!
+In a 3D design, you can spin the model around and check it from any angle. That’s handy when two shapes look lined up from the front but one is floating halfway across the room!
 
 ### Enter the Virtual Forge
 
-The best option for online CAD is TinkerCAD, a free website CAD made by Autodesk, a big CAD company.
-
-#### But Before you enter...
-
-Prepare a mouse. TinkerCAD (and most other 3D Modeling programs) are **wayyyy** easier to use with a mouse, although it is still usable with a trackpad. To prove this point (and totally not because I'm too lazy to get my mouse,) I will make this tutorial example using my trackpad. 
-
-Personally, I wouldn't subject anyone to the hell of trackpad CAD, especially in more advanced programs.
-
-#### Create an Account
-
-Head over to the [TinkerCAD Website](https://www.tinkercad.com/) and create an account
-
-<details>
-<summary>What is TinkerCAD?</summary>
-
-
-TinkerCAD is a web-based computer aided design (CAD) software, developed by Autodesk (who makes many other CAD softwares). In simple terms, TinkerCAD lets you model in your browser, and import/export models easily. It even lets you turn a model into a Minecraft or Lego build. With the ease of its use, it has become the small beginner's workshop to all the big, magnificent forges.
-
-PROS:
-
-- Web-based free software
-    
-- Very easy to learn, and for that reason is seen as the entryway to CAD
-    
-- The one of the only 3D modeling softwares that can function fine without a mouse (of course it’s still better with one)
-
-CONS:
-- Functionality is really basic. Hard to model advanced things
-
-
-</details>
-
-<details>
-<summary>If you're unable to use TinkerCAD</summary>
-
-
-Blender and Fusion 360 are valid alternatives, though both are far harder to use.
-
-Fusion 360 requires a pretty expensive membership. Check with your school, since some private institutions may have Autodesk access for students. It's also worth a try to register <a href="https://www.autodesk.com/education/students">here</a>.
-
-Blender, on the other hand, is free and open source, though it does require a download. It regularly gets updates and improvements to both UI and functionality, and it's a bit easier to use than Fusion. It does offer a LOT of different functions, most of which people rarely use. You can download it <a href="https://www.blender.org/"> here </a>.
-
-
-</details>
-
-<details>
-<summary>Looking for CAD communities you can join?</summary>
-
-
-I found many very interesting communities on discord. All of them are filled with CAD designers ranging in all levels of knowledge. 
-
-<a href="https://discord.gg/blender"> Blender Community </a>
-
-<a href="https://discord.gg/YcX3hUq9kv"> 3D Modeling </a>
-
-<a href="https://discord.gg/3dprinters"> 3D Printing </a>
-
-
-</details>
+Open [Tinkercad](https://www.tinkercad.com/) and sign in or create an account. A mouse makes it easier to move around, though a trackpad works too.
 
 ### Navigating Your Workshop
 
@@ -167,21 +83,9 @@ Welcome to your TinkerCAD Dashboard!
 
 ![TinkerCAD Home](https://cdn.hackclub.com/01a28fe5-e7ac-74ad-ba24-bd0cf169676d/0image.png)
 
-On the left is your profile. Everything here is self explanatory, and Collections is equivalent to folders (or I guess something like an armory to store collections of items). 
-
-At the middle-top of the screen you can find many different things. From left to right, they are:
-
-- Tinker: Make a new design
-- Gallery: Browse great things others made
-- Projects: Tutorials to make projects
-- Classrooms: Set up a Google Classroom-esque system
-- Resources: Many helpful resources
-
-If you scroll down a bit, you can find the three types of things that TinkerCAD currently allows you to make. 
+Choose **Create → 3D Design** on the dashboard. If your dashboard looks different from the picture, look for the option to start a new 3D design.
 
 ![Scrolled Down](https://cdn.hackclub.com/01a28fe5-ebb8-72ec-a52a-d82560f76ae2/0image.png)
-
-We'll start with the first one, a 3D design. Create a new one, and let's hop in!
 
 ### Learning the Ways of the Craft
 
@@ -205,9 +109,7 @@ The logo just teleports you back to your dashboard.
 
 The menu button teleports your projects in front of you for quick access.
 
-The random text is a name, which TinkerCAD will randomly generate every time. It's usually just some gibberish, and you should usually rename what the file to what this project is. Just click on it to rename.
-
-... Hey, you can rename this file later. Learn the basics first. 
+Click the randomly generated name to give your design a name of its own.
 
 The little buttons are greyed out because you haven't made anything yet. From left to right, they are:
 
@@ -236,7 +138,7 @@ Invite Collaborators
 
 First, the blue buttons below let you create workplanes, rulers, and notes. 
 
-The buttons above bring up new panels where you can import and export your models. Read the guide about filetypes at the bottom for more information about those.
+The buttons above bring up new panels where you can import and export your models. We’ll export a copy at the end of Part 1.
 
 Below this is the gallery of shapes, and to the right are additional tools. We will go over both of those in Part 1.
 
@@ -280,7 +182,7 @@ For a cube, the first one indicates the radius of the circle if you wished to ro
 
 If you are ever confused about attributes, just experiment with it!
 
-We will address what Solid and Hole means in part 2! We will explore that in part 2!
+Save the **Solid** and **Hole** settings for Part 2. We’ll use them to carve out the guard.
 
 ### The Body of the Blade
 
@@ -317,7 +219,7 @@ We need a Rhombus/Diamond prism shape! 10 (virtual) blacksmith points if you wer
 
 </details>
 
-Great! That about the top, pointy part?
+Great! What about the top, pointy part?
 
 <details>
 <summary>QUIZ QUESTION 2</summary>
@@ -360,7 +262,7 @@ You can drag a shape to move it around, drag the top black arrow to move it up, 
 
 The three arrow things indicate rotations. We will be using that now.
 
-We want to rotate this so it stands upright. Click and hole on the little rotation button you see on the top right (you may want to change perspectives, since if you are just looking at the front you won't see it)
+We want to rotate this so it stands upright. Click and hold on the little rotation button you see on the top right (you may want to change perspectives, since if you are just looking at the front you won't see it)
 
 ![Rotation Ring](https://cdn.hackclub.com/01a28fe6-1596-7408-bae3-0e110da4ce99/0image.png)
 
@@ -384,7 +286,7 @@ Next, hold shift and select both shapes. Look to the top right, the group symbol
 
 ![Selected](https://cdn.hackclub.com/01a28fe6-289d-7f9f-9e3c-08f5b0e4c357/0image.png)
 
-Click it and after a while, the line between should dissapear. You've grouped a shape! 
+Click it and after a while, the line between should disappear. You've grouped a shape!
 
 ![Merged](https://cdn.hackclub.com/01a28fe6-2b88-741b-889e-c8a8567f40cd/0image.png)
 
@@ -392,7 +294,7 @@ Now just stretch it a bit with the little black dot at the bottom.
 
 ![Selected Bottom Dot](https://cdn.hackclub.com/01a28fe6-30c7-72f6-b617-c9ef3953b251/0image.png)
 
-The number indicates now long in millimeters it is. Click and type into it to indicate a length if you would like, or just drag the black dot that should have just turned red. 
+The number indicates how long in millimeters it is. Click and type into it to indicate a length if you would like, or just drag the black dot that should have just turned red.
 
 ![Stretched](https://cdn.hackclub.com/01a28fe6-3524-7315-868e-64f70e68665b/0image.png)
 
@@ -472,37 +374,11 @@ Great! You now have a blade of the legends!!!
 
 
 
-### (Optional) A Guide to the Elements
+### Save the blade
 
-**You should read this section if you have a 3D Printer, or if you plan to bring your creation to the real world in some way!**
+Give your design a name and keep it in your dashboard for Part 2. To download a copy, select the grouped blade and choose **Export**. Pick **OBJ** for another modeling app or **STL** for the shape alone. Check the units when importing the model elsewhere.
 
-There are many different elements (or as most people call it, filetypes) you can use to create your projects.
-
-#### 3D Filetypes
-
-**.obj** files are supported by a lot of 3D printers and programs. In addition to shape, it stores color, texture, and material information. The downside is that obj files do not track the size, making precise projects hard.
-
-**.stl** files are the most common types used for 3D programs. Most 3D printers also support it. Generally, default to using this file. However, it still does not track size.
-
-Although TinkerCAD does not export into **.3mf** files, it's also very common and is arguably the best filetype. The reason is simple: it tracks size. 
-
-#### 2D Filetypes
-
-**.svg** files store a 2D pattern as vectors, which tells machines like computers how to render it, and machines like Laser Cutters and CNC machines how to cut it from wood or metal.
-
-
-
-### Summary and Next Up:
-
-Thanks for choosing this Jam and for choosing the wonderful world of 3D modeling! With these skills, you can soon interact with your software in the real world!
-
-Today, you learned how to Navigate TinkerCAD, Use its tools, and Think like a CAD designer!
-
-On the next episode/step we will finish the sword by creating the hilt!
-
-See you next time!
-
-## Part 2: Crafting Weapons, Shields, and Armor in TinkerCAD
+## Part 2: Modeling the Hilt
 
 ![Excalibur?](https://cdn.hackclub.com/01a28fe6-5918-7fff-9441-102a4dfc17f8/0image.png)
 
@@ -530,7 +406,7 @@ Remember to use the handout from last time!
 
 ### Deconstructing the Hilt
 
-Let's do a similar process with 
+Let’s break down the hilt the same way we broke down the blade.
 
 ![Wikipedia Image of Sword Parts](https://cdn.hackclub.com/01a28fe6-5ed4-7cbc-9088-8e3ccf26a715/2image.png)
 
@@ -540,10 +416,7 @@ As such, let's break the hilt itself into the three key parts: the cross-guard, 
 
 Again, we have videos in the slides up top to guide you if you want to see how to make a basic hilt. But don't stick to the tutorial! We encourage putting as much creativity as you can muster into this project!
 
-Here's some good resources to look at various hilts and gain inspiration!
-http://myarmoury.com/feature_hilts.html 
-https://swordencyclopedia.com/sword-hilt/
-https://www.metmuseum.org/art/collection/search?showOnly=highlights&sortOrder=asc&sortBy=Relevance&department=4&material=Arms
+For inspiration, browse the [Met’s collection of arms and armor](https://www.metmuseum.org/art/collection/search?department=4). Look at where each grip meets the guard.
 
 #### Cross Guard
 
@@ -611,37 +484,35 @@ Great! You've made it past the most difficult part! You can stay here to decorat
 
 #### Grip
 
-This is much easier. All we need is a cylinder that shrinks as you get higher. If you want to be technical about it, this is called a frustum, or in our case a cone frustum.
-
-... Oh wait that isn't a pre-made shape? Let's make it then!
-
-If you search up frustum you will probably see diagrams like this:
+The grip is a little wider at one end. A shape like that is called a frustum.
 
 ![Cone Frustum](https://cdn.hackclub.com/01a28fe6-7d82-7366-a5c8-b3464ece7996/0image.png)
 
 Hey, isn't that just a cone but with the tip cut out? We can do that with holes!
 
-Since you already know how to use holes (and are probably tired with my rambling), I'm not going to elaborate much. I'll just show pictures.
+1. Drag a solid cone onto an empty patch of workplane. Make its base narrower than the middle of the guard.
+2. Add a box and switch it to **Hole**. Stretch the box until it covers the cone from above. Use the black arrow to lift the box so that only the point of the cone is inside it.
+3. Check from the side. The lower face of the box is where the grip will end. Select both shapes and **Group**. The point disappears, leaving a flat end for the pommel.
 
-![frust1](https://cdn.hackclub.com/01a28fe6-7fc4-7619-b207-c24977007acf/1image.png)
+![A hole cutting the tip off the cone](https://cdn.hackclub.com/01a28fe6-7fc4-7619-b207-c24977007acf/1image.png)
 
-![f2](https://cdn.hackclub.com/01a28fe6-8204-7f90-8c3a-143646b188ed/2image.png)
+![The grip with a flat end](https://cdn.hackclub.com/01a28fe6-8204-7f90-8c3a-143646b188ed/2image.png)
 
-Easy right? Shapes like this gets easier and easier to identify as you model more and more.
+If the end looks too narrow, undo the grouping and lower the box to cut off a bit more.
 
 #### Pommel
 
-The pommel is probably the most flexible bit of the sword. As such, I highly suggest you come up with your original idea.
+Try designing your own pommel, or start with this one:
 
-I'm just going to show some pictures of me making an easy cylinder pommel if you run out of cool ideas. 
+1. Drop a cylinder onto the workplane and flatten it with the top handle to make a disk. Make it just wider than the grip.
+2. Add a sphere. Select both shapes, choose **Align**, and click the two middle dots on the workplane to center the sphere over the disk.
+3. From the side, lower the sphere until it overlaps the disk. Duplicate the disk and move the copy up to cap the other side of the sphere. Select all three pieces and group them.
 
-This simple cylinder pommel is just making each part separately, aligning and fusing. The tutorial video in the slides gives an even easier example that doesn't even include the center sphere.
+![A short cylinder for the pommel](https://cdn.hackclub.com/01a28fe6-84cb-7cb7-9961-0617bcb61691/0image.png)
 
-![c1](https://cdn.hackclub.com/01a28fe6-84cb-7cb7-9961-0617bcb61691/0image.png)
+![Centering the pommel pieces](https://cdn.hackclub.com/01a28fe6-876e-7ad5-9b07-613a38abc297/1image.png)
 
-![c2](https://cdn.hackclub.com/01a28fe6-876e-7ad5-9b07-613a38abc297/1image.png)
-
-![c3](https://cdn.hackclub.com/01a28fe6-8bc5-70c9-b7ab-8143b69d75b8/2image.png)
+![The assembled pommel](https://cdn.hackclub.com/01a28fe6-8bc5-70c9-b7ab-8143b69d75b8/2image.png)
 
 
 ### Fusing the Pieces
@@ -652,7 +523,7 @@ Let's look at our inventory.
 
 (I just made all of them a bit smaller because TinkerCAD was yelling at me about a size limit... oops)
 
-A video of the fusing process is within the slides again, but this is basically just repeating what you did countless times before in order to put pieces together.
+Switch to the side view. Keep the pommel at the bottom. Lift the grip onto it, the guard onto the grip, then the blade onto the guard, with the tip pointing up. Let adjoining pieces overlap slightly. Select all four, choose **Align** and use the two middle dots on the workplane. Leave the height alignment alone or the pieces will pile up! Orbit around the model to look for gaps, then group the pieces.
 
 After some resizing and combination, we are (FINALLY) done!
 
@@ -676,49 +547,8 @@ Here's a cool website for that: <a href="https://homebrewery.naturalcrit.com/"> 
 
 If you want to move on with more modeling, there are many different ways to move forward!
 
-First, I recommend [Build your own 3D club village](../3d-club-village/), by linkai101. It uses Spline, a slightly more advanced web-based 3D modeling tool.
+First, I recommend [Build your own 3D club village](/guides/3d-club-village/), by linkai101. It uses Spline, a slightly more advanced web-based 3D modeling tool.
 
-#### Other Programs
-
-One of the most common applications used by casual modelers is Blender, a free open-sourced modeling application. It requires downloading, though. Its devs are very good, and it regularly receives updates to introduce more functionality or make your experience better. 
-
-It's website is <a href="https://www.blender.org/"> blender.org </a>. 
-
-PROS:
-1. Really good for visual things (when you want something to look cool but don’t need it to work well as a piece of something)
-2. Functionality (has everything needed and can edit shapes in ways that other software cannot)
-3. Lots of tutorials (and a great documentation) online to follow if you are stuck
-4. Always Free
-
-CONS:
-1. Cannot model parts if you are asking for precise measurement
-2. Takes a while to get used to all of its functionality
-3. Needs a download
-
-Professional and industry modelers commonly use AutoDesk's Fusion 360, a paid modeling application that's really advanced and involves multiple simulation types. It also requires downloading, and normally costs quite a lot. However, some schools that partner with AutoDesk may have those for free! Check with whoever manages tech at your school to see if you can access Fusion for free!
-
-It's website is <a href="https://www.autodesk.com/campaigns/education/fusion-360"> here </a>. 
-
-PROS:
-1. Really good for precise measurement parts
-2. Easy to learn, 99% of the time you’re using 2 functions
-3. Professional level, good for college applications or resume
-4. Lots of ways to assemble parts together within the application before you print
-
-CONS:
-1. Hard to model things that look good on the level of Blender
-2. Hard to find tutorials that address the specific issue you have
-3. Hard to start learning (but gets easier once you get the basics)
-4. Only free for students, will not be free if you continue it after you graduate
-
-Overall, AutoDesk has a lot of really good CAD applications, but most of them cost money unless you have a school subscription.
-
-#### A Word of Thanks!
-
-Thanks again for choosing this Jam and for choosing the wonderful world of 3D modeling! 
-
-Today, you built on your past skills and learned how to create the rest of the sword!
-
-Next, you can try more complicated software, like Blender or Fusion 360.
+If you’d like to try another modeling tool, check out [Blender](https://www.blender.org/) or [Autodesk Fusion](https://www.autodesk.com/products/fusion-360/overview).
 
 Now go and make your dreams come true! Happy Crafting!!

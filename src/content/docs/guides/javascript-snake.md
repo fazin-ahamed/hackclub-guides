@@ -14,6 +14,7 @@ time: "2 hours"
 thumbnail: "https://cdn.hackclub.com/01a28fec-4841-72c5-83f1-9bb71dcbc668/0javascript_snake_cover.png"
 imported: true
 last_checked: "2026-12-27"
+changed: improved
 ---
 
 Snake is addicting. We've all played the game on those tiny flip phones and as programmers, wondered the internal logic of them. But it turns out that creating one is a super easy thing to do! This workshop exists to teach you how to create your own **customizable** snake game that works smooth and looks good! **Are you excited???**
@@ -24,7 +25,7 @@ Here's what you'll be building:
 ![Final game screenshot](https://cdn.hackclub.com/01a28fec-4841-72c5-83f1-9bb71dcbc668/0javascript_snake_cover.png)
 
 ### Know this beforehand
-Although *technically*, there aren't any prerequisites, this workshop will be a whole lot more fun if you have a basic understanding of HTML, CSS, and JavaScript. But don't worry if you don't, because we all learn by doing! We'll also be using Bootstrap which as a CSS styling framework.
+You’ll get more out of this workshop if you’ve seen a little HTML, CSS and JavaScript. We’ll go through each file, so you can also learn as you go.
 
 ### What this workshop will cover, and what it won't
 Workshops get really boring when they're absurdly long, so we'll be focusing on just JavaScript for most of it. The page and its styles are ready for you to paste in, and we'll go over them first.
@@ -32,7 +33,7 @@ Workshops get really boring when they're absurdly long, so we'll be focusing on 
 ## Let's begin, shall we?
 
 ### Step 0: Get the starter template
-You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/guides/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
+You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/docs/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
 
 Then replace what's in them with these three:
 
@@ -43,14 +44,11 @@ Then replace what's in them with these three:
     <title>JS Snake</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css" integrity="sha384-TX8t27EcRE3e/ihU7zmQxVncDAy5uIKz4rEkgIXeMed4M0jlfIDPvg6uqKI2xXr2"
-      crossorigin="anonymous" />
-    <!-- Link to our style.css stylesheet -->
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div id="snake-container" class="snake-container container">
-      <div class="d-flex justify-content-between">
+    <div id="snake-container" class="snake-container">
+      <div class="stats">
         <span id="score">Score: 0</span>
         <span id="length">Length: 1</span>
       </div>
@@ -67,10 +65,16 @@ Then replace what's in them with these three:
 }
 
 .snake-container {
-  margin-top: 30px;
+  max-width: 960px;
+  margin: 30px auto;
   padding: 30px;
   border-radius: 10px;
   background-color: var(--beige);
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
 }
 
 #snake-canvas {
@@ -86,80 +90,35 @@ let snakeCanvas = document.getElementById('snake-canvas');
 let scoreDisplay = document.getElementById('score');
 let lengthDisplay = document.getElementById('length');
 
-snakeCanvas.width = snakeContainer.offsetWidth - 60;
-snakeCanvas.height = snakeCanvas.width / 2.5;
+const cellSize = Math.max(1, Math.floor((snakeContainer.offsetWidth - 60) / 40));
+snakeCanvas.width = 40 * cellSize;
+snakeCanvas.height = 16 * cellSize;
 ```
 
 Save, and you should see a beige box with a score, a length and an empty white field in it.
 
-### Step 1: Slaughter all confusion
-We need to eliminate any confusion that stems from the starter template. To do that, I'll go over the individual files one by one.
+### Step 1: How the files fit together
 
 #### The HTML file
-HTML stands for **Hyper Text Markup Language** and is used for defining the **basic structure and content** of a web page. HTML consists of opening tags followed by closing tags. Inside the two tags, we add in our content. We use HTML to define a ```<div>``` (container) for our snake game and ```<span>```/```<svg>``` elements for the play button and stats. Now lets go over it!
 
+The `<head>` includes the title, the character encoding, the viewport settings and a link to `style.css`. In the `<body>`, our outer `<div>` groups two things together:
 
-- `<!DOCTYPE html>` tells the browser to render the file as an HTML document
-- Inside ```<html lang="en">``` is where all of our content goes
-- Inside the ```<head>``` tag is where content that is more geared towards accessiblity, metadata, and the title. It is not visible on the page, except for the title.
-- Finally, the ```<body>``` houses the visible part of our program and everthing that is rendered on page load. We add JavaScript after definining our HTML elements to avoid errors orginiating from accidently accessing an HTML element before it has been loaded, and to make our pages load vital components first.
-
-This is the basic overview of an HTML document. Now lets dive into our ```<head>``` tag!
-
-First up is the ```<title>``` tag. This tag simply takes text helps web browsers display it above the search bar. I've called in JS Snake, but you can call it whatever. These ```<meta>``` tags: 
-```html
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-``` 
-are additions to any web page that should always be included. The first line tells the browser that the character encoding of characters used inside the webpage is [utf-8](https://www.fileformat.info/info/unicode/utf8.htm). This means that we can use the extensive set of characters this encoding provides and is important for the browser to know. 
-
-The second line is used for proper viewport configuration on mobile devices. The ```name``` tag tells us that we are referring to the viewport. ```content="width=device-width``` tells the browser to set the page width to the on-screen width of the device, and ```initial-scale=1``` means to set the initial zoom level to 1.
-
-```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css" integrity="sha384-TX8t27EcRE3e/ihU7zmQxVncDAy5uIKz4rEkgIXeMed4M0jlfIDPvg6uqKI2xXr2"
-	 crossorigin="anonymous" />
-<!-- Link to our styles.css stylesheet -->
-<link rel="stylesheet" href="style.css" />
-```
-These two ```<link>``` tags define CSS stylesheets that are being linked to our page. The ```rel``` attribute is an HTML attribute meaning it adds more functionality to HTML elements. In this case, it defines the purpose of the link attribute which is to link a CSS "stylesheet". Furthermore, the ```href``` attribute defines the url of the stylesheet. The first tag refers to a CSS framework we'll use called [bootstrap](https://getbootstrap.com/). It links to their stylesheet and allows us to use their styles. Our stylesheet is local on the filesystem, so we can give it a link of "style.css".
-
-We can look into the ```<body>``` tag now. Starting off with our snake's container, we define a ```<div>``` element. A ```<div>``` element is simply a box that contains other elements. It's used to group elements, and also as literal boxes. ```id``` and ```class``` are two new HTML attributes. ```id``` means that the element has a unique identifier used for referencing the element in CSS and JavaScript. ```class``` is the same thing, but it allows multiple elements to fall under the same identifier. 
-
-However, there's another great property of ```class``` in our case. Remember that Bootstrap stylesheet we used? That stylesheet contains custom styles that are refereneced under class names. Using those class names in our HTML will allow the stylesheet to select our element and the styles will be applied. Therefore, a second class we use is ```container```. This class means that the [container](https://getbootstrap.com/docs/4.5/layout/overview/#containers) will resize based on the width of our page. 
-
-To contain the score and length we use another ```<div>``` element. Since this ```<div>``` element is inside the old one, the contents won't overflow our previous one. It has different classes to become a [flex container](https://getbootstrap.com/docs/4.5/utilities/flex/) so that spacing and alignment is easier. Inside this we have two ```<span>``` elements that define inline-text. 
-
-Finally, we add an HTML ```<canvas>``` element. I want to give special attention to this because it'll be important to the understanding of our snake game. [Html canvas](https://www.w3schools.com/html/html5_canvas.asp) is a type of [bitmap](https://www.figma.com/dictionary/#bitmap) graphics implementation in which shapes and lines can be drawn easily with JavaScript. It has a coordinate system that corrolates with each pixel making it easy to place graphics accurately. It also had ```width``` and ```height``` attributes that define the maximum coordinates of the x and y axis. These attributes automatically influence the height and width of the element on the page. You can see an example here:
+- Two `<span>` elements show our score and length. Their IDs let JavaScript update each one independently.
+- The `<canvas>` is our playing field. Imagine graph paper with the origin in the top-left corner. Moving right increases x, and moving down increases y.
 
 ![Image of HTML Canvas coordinate system](https://cdn.hackclub.com/01a28fec-4ad4-7750-a8e4-e6754f93d4c7/0canvas_example.png)
 
 The last element is the ```<script>``` tag, with a ```src``` attribute that points to our own `script.js`.
 
 #### The CSS file
-CSS stands for Cascading Style Sheets and defines how the HTML elements look to the user. CSS syntax looks like this:
-```css
-element-to-modify, class/id-name {
-  property: property value
-}
-```
-You can select an element to apply styles to, or select a class/id name. This is why we added so many ids and classes to our elements!
 
-Take a look at "style.css". We add a beige variable to :root to define a single color. To modify our snake container, we access the class and change properties. We modify the ```background-color```, the ```border-radius```, and some padding. Padding is the space between the border of the element and the content of it. Margin means the space around the border of an element. We override Bootstrap padding, change the button colors and spacing, and apply a ```visibility: hidden``` property on our score and length. We do this to hide it until we show it using JavaScript (because JavaScript can access HTML and CSS properties!).
+The class `.snake-container` gives the game its beige background, rounded corners and 30 pixels of padding on each side. The `.stats` row uses flexbox to put the score and length at opposite ends. The white rectangle underneath is the canvas.
 
-#### And finally, the JavaScript file
+#### The JavaScript file
 
-The limitations of CSS and HTML is that they are one-time rendered, can't do computations, and don't have variables. JavaScript solves this by being able do just about anything. It can even modify HTML and CSS properties and elements! According to es6 standards, a ```'use strict'``` line should be included at the top of our page. JavaScript variables are declared using the ```let``` keyword. These variables are accessible inside the current *block*. A block is defined by brackets, but more on that later. The variables after ```'use strict'``` define the HTML elements by using 
-```javascript
-let snakeContainer = document.getElementById('id');
-``` 
-```document``` refers to the page object available by default in JavaScript. This object has a *method*, or function, that is called using dot notation. To use dot notation we simply refer to the object, ```document```, and add a . followed by the method name, ```getElementById()```. This method is followed by a semicolon to indicate the end of a line. Inside the method we need to pass a parameter so that it can assign the appropriate variable to ```snakeContainer```. We pass in the id of the element, "snake-container" and it successfully references the correct element. Now that we have these variables, we can modify them using dot notation!
+`document.getElementById('snake-canvas')` looks up the canvas we named in HTML. We keep a reference to it and the other elements so we can change them from JavaScript.
 
-For example, refer to this code:
-```javascript
-snakeCanvas.width = snakeContainer.offsetWidth - 60;
-snakeCanvas.height = snakeCanvas.width / 2.5;
-```
-We use dot notation to change the HTML attributes, width and height. We set the width to the container's width-60 (because of padding) and the height to the canvas's width/2.5 (that's our ratio of width to height, 5:2). offsetWidth is a method of any HTML object. Since ```snakeContainer``` is an HTML object, we can reference its width.
+The browser reports the full container width as `offsetWidth`. Subtract 60 to account for the two sides of padding and divide by 40 columns. Rounding down gives us an integer cell size. Now the canvas fits 40 columns and 16 rows exactly, so when the snake reaches a piece of food their coordinates match.
 
 ## Step 2: Game loop
 
@@ -171,7 +130,7 @@ Let me explain the processes more thoroughly:
 - First we make the game variables. These can include a snake object, a gameOver variable, etc.
 - We add an [event listener](https://www.w3schools.com/js/js_htmldom_eventlistener.asp) on the ```document``` searching for a keypress. When it's pressed, our snake can move. This event listener is documented at the bottom of the flowchart.
 - Now we get to our game loop. This loop controls the snake's movement and is run during the game. These processes go in order:
-	- JavaScript repeats our game loop every ```interval``` seconds
+	- JavaScript repeats our game loop every `interval` milliseconds.
 	- Then, we move the snake in the direction the user has selected. The direction is stored in a ```moveDirection``` variable which is controlled by the event listener. It is *emulated* because the display doesn't change, only the internal coordinates do.
 	- We run our conditionals which are just functions that run based on the snake's position. These are ```checkBounds()```, ```checkPassThrough()```, and ```checkFood()```
 	- Finally, we update our display if the game is not over. If it's over we simply stop the main loop.
@@ -189,7 +148,7 @@ const pixelsPerBlock = snakeCanvas.height / blocksY;
 let centerX = (Math.ceil(blocksX / 2) - 1) * pixelsPerBlock;
 let centerY = (Math.ceil(blocksY / 2) - 1) * pixelsPerBlock;
 ```
-This looks big! Lets tackle it step by step. ```const``` is another way to declare variables in JavaScript and it's used when the variable's value shouldn't be changed. If a ```const``` was changed, JavaScript would throw an error making it easy to avoid accidental changes. First we declare the number of blocks running accross the canvas and up and down. These have to be in a 5:2 ratio to keep every block square. 
+This looks big! Lets tackle it step by step. ```const``` is another way to declare variables in JavaScript and it's used when the variable's value shouldn't be changed. If a ```const``` was changed, JavaScript would throw an error making it easy to avoid accidental changes. First we declare the number of blocks running across the canvas and up and down. These have to be in a 5:2 ratio to keep every block square.
 
 We calculate ```pixelsPerBlock``` by dividing the height by ```blocksY```. ```pixelsPerBlock``` defines the width and height of the blocks. We calculate the center by divided the number of blocks by 2 to get half. Since our canvas rendering starts at coordinate 0, coordinate 0 is actually block 1. Therefore, we have to subtract one block and then multiply it by the pixels per block to get an accurate placement of our block. This placement is at the top left corner of the block. After we subtract one and multiply it by ```pixelsPerBlock``` we get the coordinate of the center. 
 
@@ -197,7 +156,7 @@ Now, add
 ```javascript
 const interval = 80;
 ``` 
-at the end. This just defines how much time in miliseconds to wait before repeating the game loop. 
+at the end. This just defines how much time in milliseconds to wait before repeating the game loop.
 
 ```javascript
 const eventKeysToDirection = {
@@ -226,8 +185,9 @@ Now we start to add in variables that affect our game state.  Add in
 ```javascript
 let score = 0;
 let length = 1;
+let growth = 0;
 ``` 
-to the end of your code. These are pretty self-explanatory and we'll get back to them later.
+`length` counts the blocks we can see. `growth` counts the extra blocks the snake still needs to grow after it eats.
 
 Here's a very interesting variable!
 
@@ -276,11 +236,9 @@ function render() {
     }
  }
 ```
-We declare functions by using the ```function``` keyword and then naming the function with parentheses. We then add brackets to define the body of the function (the code to be run). An if statement is used to test a condition. An if statement converts the value inputted in the parentheses to a boolean. A boolean value has a true or false state. What we are saying is that if ```gameOver``` is true then run that code. If ```gameOver``` is false, it won't run the code and it'll skip over the whole block. However the exclamation mark in front of ```gameOver``` reverses the output, making it run when it is false and skip over when it is true. 
+`!gameOver` is true while we’re playing. Each time `render()` runs, `clearRect` wipes the whole canvas. Its arguments are the starting x and y, then the width and height to clear.
 
-We declare ```canvas``` as a variable of ```snakeCanvas``` which copies the value over. Now we get a "context" object which is used to draw on a canvas. The canvas has a method to set up "context" for 2d drawing. We clear the screen for a new frame by running the ```clearRect``` method which takes a x and y coordinate for a starting position, and a x and y for the ending. It clears the area in between those. We also set the stroke color to black and the fill color to red.
-	
-Right now our ```render()``` function only sets up the canvas and sets colors. **We need it to draw the body blocks, the head block, and the food block. To do this, add this code at the end of the program but before the second to last ```}```. It should be inside the ```if``` block.**
+Add the next lines **directly after `ctx.fillStyle = 'red';` inside `render()`**, still inside the `if (!gameOver)` block. We’ll draw the head in red, the body in black and food in green.
 ```javascript	
 ctx.fillRect(snakeCoords.H.x, snakeCoords.H.y, pixelsPerBlock, pixelsPerBlock);
 ctx.fillStyle = 'black';
@@ -288,7 +246,7 @@ for (let obj of snakeCoords.B) {
     ctx.fillRect(obj.x, obj.y, pixelsPerBlock, pixelsPerBlock);
 }
 ctx.fillStyle = 'green';
-ctx.fillRect(snakeCoords.F.x,snakeCoords.F.y,pixelsPerBlock,pixelsPerBlock,);
+ctx.fillRect(snakeCoords.F.x,snakeCoords.F.y,pixelsPerBlock,pixelsPerBlock);
 scoreDisplay.innerHTML = `Score: ${score}`;
 lengthDisplay.innerHTML = `Length: ${length}`;
 ```
@@ -325,11 +283,11 @@ function main() {
   }
 }
 ```
-This is our ```main()``` function. First it calls ```moveSnake()``` to move the snake. It calls two conditionals, ```checkBounds()``` and ```checkPassThrough(obj)```. Finally, it renders the display. If the game is over, it calls a function ```clearInterval(repeat);``` [```clearInterval```](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/clearInterval) is a method used for stopping the repetition of our main loop. It takes the reptition variable to figure out which repititon to clear. Add this line after ```let moveDirection = null;```:
+`main()` moves the snake, checks for collisions and redraws the field. If the player hits a wall or the snake’s own body, `clearInterval` stops the timer. Add this line after `let moveDirection = null;` to start the timer:
 ```javascript
 let repeat = window.setInterval(main, interval);
 ```
-This line starts an interval on the ```window``` object. It repeats the function specified in its first argument and takes a duration in the second argument. Arguments in JavaScript are variables passed to a function. They can be used in a function when otherwise the variable would not be available. The ```repeat``` variable is used to clear the interval too, as seen above. Every ```interval``` miliseconds, ```main()``` will repeat automatically!
+This line starts an interval on the ```window``` object. It repeats the function specified in its first argument and takes a duration in the second argument. Arguments in JavaScript are variables passed to a function. They can be used in a function when otherwise the variable would not be available. The ```repeat``` variable is used to clear the interval too, as seen above. Every ```interval``` milliseconds, ```main()``` will repeat automatically!
 
 
 Let's create our ```moveSnake()``` function now. This function moves our snake in ```moveDirection```. Its right here and you should add it after the last bracket of ```main()```:
@@ -359,7 +317,7 @@ To move the snake, we first need to add the current head object into the body. T
 Finally we use an array's [pop](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/pop) method to remove the last object. MDN has [a list of all the array methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#instance_methods).
 
 
-That function is now done, so code this this new function after the closing bracket of the ```moveSnake()``` function:
+That function is now done, so add this new function after the closing bracket of the ```moveSnake()``` function:
 ```javascript
 function checkBounds() {
     if (
@@ -372,7 +330,7 @@ function checkBounds() {
     }
 }
 ```
-```checkBounds()``` uses ```||``` (or) statements. This means that one of the conditions either on the left or right side has to be true for the whole statement to evaluate to true. Therefore, if even one of the boundaries is true (meaning that our snake is outside of them) our whole snake is out. Then, the game is over.
+`checkBounds()` uses `||` (or) statements. This means that one of the conditions either on the left or right side has to be true for the whole statement to evaluate to true. Therefore, if even one of the boundaries is true (meaning that our snake is outside of them) our whole snake is out. Then, the game is over.
 
 For our last function we will check the passthrough of the snake relative to the body. Type this in after the closing bracket of ```checkBounds()```:
 ```javascript
@@ -396,56 +354,237 @@ In this milestone we'll add our event listener, modify our ```main()``` and ```m
 Let's create our event listener. Add this right after ```let repeat = window.setInterval(main, interval);```:
 ```javascript
 document.addEventListener('keydown', event => {
+    const direction = eventKeysToDirection[event.key];
+    if (!direction || gameOver) return;
     event.preventDefault();
-    let direction = eventKeysToDirection[event.key] || moveDirection;
-    moveDirection = direction === oppositeDirection ? moveDirection : direction;
+    if (direction !== oppositeDirection) moveDirection = direction;
 });
 ```
 
-The document gets a listener on a ```keydown``` event. Whenever the event happens, we prevent the default action which is to scroll and can be annoying. We change the direction to the ```event.key``` taken from our object, and if it is ```null``` make it equal to ```moveDirection```. We finally add a check to make sure our direction isn't opposite direction. We do this to make sure our snake can move in the direction because it can't move in on itself.
+The listener only intercepts keys in our direction map. A new direction can’t be the reverse of the last move, or we’d double back on ourselves.
 
 Now lets make our ```checkFood()``` function. Add this right before ```function render() {```:
 ```javascript
 function checkFood() {
-    if (
-        snakeCoords.H.x === snakeCoords.F.x &&
-        snakeCoords.H.y === snakeCoords.F.y &&
-        !gameOver
-    ) {
-          do {
-              snakeCoords.F = {
-                  x: Math.floor(Math.random() * blocksX) * pixelsPerBlock,
-                  y: Math.floor(Math.random() * blocksY) * pixelsPerBlock,
-              };
-          } while (
-              (snakeCoords.F.x === snakeCoords.H.x &&
-                  snakeCoords.F.y === snakeCoords.H.y) ||
-              checkPassThrough(snakeCoords.F)
-          );
-        for (let i = 0; i < 3; i++) {
-            snakeCoords.B.push(0);
+    if (gameOver || snakeCoords.H.x !== snakeCoords.F.x ||
+        snakeCoords.H.y !== snakeCoords.F.y) return;
+
+    score++;
+    growth += 3;
+    const free = [];
+    for (let x = 0; x < blocksX; x++) {
+        for (let y = 0; y < blocksY; y++) {
+            const cell = { x: x * pixelsPerBlock, y: y * pixelsPerBlock };
+            const isHead = cell.x === snakeCoords.H.x && cell.y === snakeCoords.H.y;
+            if (!isHead && !checkPassThrough(cell)) free.push(cell);
         }
-        score++;
-        length += 3;
+    }
+    if (free.length === 0) {
+        gameOver = true;
+        scoreDisplay.textContent = 'You win! Score: ' + score;
+        lengthDisplay.textContent = 'Length: ' + length;
+        return;
+    }
+    snakeCoords.F = free[Math.floor(Math.random() * free.length)];
+}
+```
+Eating adds one point and queues three blocks of growth. To find the next meal, we check each cell against the head and the body. We choose a random cell from those still free. If the snake fills the whole field, there’s nowhere to put the next meal, so we display a win.
+
+Inside `main()`, add `checkFood();` immediately after `gameOver = checkPassThrough(snakeCoords.H);`. In `moveSnake()`, **replace** the line `snakeCoords.B.pop();` with this:
+
+```js
+if (growth > 0) {
+    growth--;
+    length++;
+} else {
+    snakeCoords.B.pop();
+}
+oppositeDirection = oppositeDirections[moveDirection];
+```
+
+When there’s growth left, we keep the tail instead of removing it. The snake gets one block longer on each of its next three moves. Recording the opposite direction here means we always compare input with the last move we actually made.
+
+### Try it out
+
+Reload the page and press an arrow key or W, A, S or D. Reach a green square, check that the score increases and count the next three moves. Your length should go from 1 to 4. Run into a wall and the game should freeze. Refresh to play again.
+
+<details>
+<summary>Complete script.js</summary>
+
+```js title="script.js"
+'use strict';
+
+let snakeContainer = document.getElementById('snake-container');
+let snakeCanvas = document.getElementById('snake-canvas');
+let scoreDisplay = document.getElementById('score');
+let lengthDisplay = document.getElementById('length');
+
+const cellSize = Math.max(1, Math.floor((snakeContainer.offsetWidth - 60) / 40));
+snakeCanvas.width = 40 * cellSize;
+snakeCanvas.height = 16 * cellSize;
+
+const blocksX = 40;
+const blocksY = 16;
+const pixelsPerBlock = snakeCanvas.height / blocksY;
+let centerX = (Math.ceil(blocksX / 2) - 1) * pixelsPerBlock;
+let centerY = (Math.ceil(blocksY / 2) - 1) * pixelsPerBlock;
+
+const interval = 80;
+
+const eventKeysToDirection = {
+    w: 'up',
+    a: 'left',
+    s: 'down',
+    d: 'right',
+    ArrowRight: 'right',
+    ArrowLeft: 'left',
+    ArrowDown: 'down',
+    ArrowUp: 'up',
+};
+
+const oppositeDirections = {
+    right: 'left',
+    left: 'right',
+    up: 'down',
+    down: 'up',
+};
+
+let score = 0;
+let length = 1;
+let growth = 0;
+
+let snakeCoords = {
+    H: { x: centerX, y: centerY },
+    B: [],
+    F: {},
+};
+
+do {
+    snakeCoords.F = {
+        x: Math.floor(Math.random() * blocksX) * pixelsPerBlock,
+        y: Math.floor(Math.random() * blocksY) * pixelsPerBlock,
+    };
+} while (snakeCoords.F.x === centerX && snakeCoords.F.y === centerY);
+
+let gameOver = false;
+let oppositeDirection = null;
+let moveDirection = null;
+let repeat = window.setInterval(main, interval);
+
+document.addEventListener('keydown', event => {
+    const direction = eventKeysToDirection[event.key];
+    if (!direction || gameOver) return;
+    event.preventDefault();
+    if (direction !== oppositeDirection) moveDirection = direction;
+});
+
+function main() {
+  moveSnake();
+
+  checkBounds();
+  gameOver = checkPassThrough(snakeCoords.H);
+  checkFood();
+  render();
+  if (gameOver) {
+    clearInterval(repeat);
+  }
+}
+
+function moveSnake() {
+    if (moveDirection === null) {
+        return;
+    }
+    snakeCoords.B.unshift({ x: snakeCoords.H.x, y: snakeCoords.H.y });
+
+    if (moveDirection === 'up') {
+        snakeCoords.H.y -= pixelsPerBlock;
+    } else if (moveDirection === 'down') {
+        snakeCoords.H.y += pixelsPerBlock;
+    } else if (moveDirection === 'right') {
+        snakeCoords.H.x += pixelsPerBlock;
+    } else {
+        snakeCoords.H.x -= pixelsPerBlock;
+    }
+    if (growth > 0) {
+        growth--;
+        length++;
+    } else {
+        snakeCoords.B.pop();
+    }
+    oppositeDirection = oppositeDirections[moveDirection];
+}
+
+function checkBounds() {
+    if (
+        snakeCoords.H.x < 0 ||
+        snakeCoords.H.x > snakeCanvas.width - pixelsPerBlock ||
+        snakeCoords.H.y < 0 ||
+        snakeCoords.H.y > snakeCanvas.height - pixelsPerBlock
+    ) {
+        gameOver = true;
+    }
+}
+
+function checkPassThrough(obj) {
+    if (!gameOver) {
+        return(
+            snakeCoords.B.findIndex(item => {
+                return obj.x === item.x && obj.y === item.y;
+            }) !== -1
+        );
+    } else {
+        return gameOver;
+    }
+}
+
+function checkFood() {
+    if (gameOver || snakeCoords.H.x !== snakeCoords.F.x ||
+        snakeCoords.H.y !== snakeCoords.F.y) return;
+
+    score++;
+    growth += 3;
+    const free = [];
+    for (let x = 0; x < blocksX; x++) {
+        for (let y = 0; y < blocksY; y++) {
+            const cell = { x: x * pixelsPerBlock, y: y * pixelsPerBlock };
+            const isHead = cell.x === snakeCoords.H.x && cell.y === snakeCoords.H.y;
+            if (!isHead && !checkPassThrough(cell)) free.push(cell);
+        }
+    }
+    if (free.length === 0) {
+        gameOver = true;
+        scoreDisplay.textContent = 'You win! Score: ' + score;
+        lengthDisplay.textContent = 'Length: ' + length;
+        return;
+    }
+    snakeCoords.F = free[Math.floor(Math.random() * free.length)];
+}
+
+function render() {
+    if (!gameOver) {
+        let canvas = snakeCanvas;
+        let ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = 'black';
+        ctx.fillStyle = 'red';
+        ctx.fillRect(snakeCoords.H.x, snakeCoords.H.y, pixelsPerBlock, pixelsPerBlock);
+        ctx.fillStyle = 'black';
+        for (let obj of snakeCoords.B) {
+            ctx.fillRect(obj.x, obj.y, pixelsPerBlock, pixelsPerBlock);
+        }
+        ctx.fillStyle = 'green';
+        ctx.fillRect(snakeCoords.F.x,snakeCoords.F.y,pixelsPerBlock,pixelsPerBlock);
+        scoreDisplay.innerHTML = `Score: ${score}`;
+        lengthDisplay.innerHTML = `Length: ${length}`;
     }
 }
 ```
-First we check if our snake's head is on top of the food and make sure the game isn't over. We repeat our ```do while``` logic until the food isn't on top of our snake and isn't on our snake's head. We add *dummy data*(zeroes) at the end of our snake's body to enlarge the snake gradually and update our score/length variables.
 
-After the ```checkPassThrough(snakeCoords.H);``` line in our ```main()``` function, add ```checkFood();``` to call our food function. In our ```moveSnake();``` function, add this block of code after ```snakeCoords.B.pop();```:
-```javascript
-if (snakeCoords.B.length > 0) {
-  oppositeDirection = oppositeDirections[moveDirection];
-}
-```
-All this does is makes a ```oppositeDirection``` variable to decide where the snake can't go. We only do this if the length is bigger than one. 
-
-### And we're done!
-
+</details>
 
 Congrats! Now mess around with the result. Fiddle colors, add custom CSS, the choice is yours! If you need inspiration, here are some extensions you can try making:
 - The snake game with a play button. You don't have to refresh to play again.
 - The snake game with added sounds! Whenever the snake bumps into something or eats food it plays a sound!
 - Rainbow colors. Right now our snake is looking a bit bland.... Why don't we add rainbow colors to it??? Plus, we'll make it flash!!!
 
-Feel free to ping me with any questions/concerns on Slack (@Gurshan), or [my github](https://github.com/GurshanBrar). Show off your creations in #ship too!
+Try showing your game to a friend and see how long they can keep the snake alive.

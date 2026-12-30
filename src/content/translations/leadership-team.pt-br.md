@@ -7,29 +7,21 @@ authors:
   - { name: "Hack Club staff" }
 ---
 
-Sendo direto, seu time de liderança é a parte mais importante do seu clube. Clubes são nada mais que pessoas e elas permanecem e como resultado, as pessoas que fazem a organização determinam ou o sucesso do clube, ou sua morte.
+Organizar o clube fica bem mais fácil quando você tem com quem dividir o trabalho. Uma equipe de duas ou três pessoas já dá conta de muita coisa. Mas como saber quem convidar?
 
-Recomendamos fortemente ter um time de liderança de 2-3 co-fundadores. [artigo (em inglês)](http://www.paulgraham.com/founders.html) tem uma boa visão geral das boas práticas para selecionar co-fundadores (Foi escrito para pessoas que estão começando companhias, mas o mesmo se aplica para Hack Clubs).
+## Comece pelo próximo encontro
 
-No topo disso, temos algumas recomendações especificamente para os co-fundadores do Hack Club:
+Anote o que precisa acontecer antes, durante e depois da reunião. Se a ideia é fazer uma oficina de sites, por exemplo, alguém precisa testar o projeto, reservar a sala, divulgar o horário e receber quem nunca programou.
 
-- **Nem todos precisam saber a parte técnica**
-- Haverá uma **tonelada** de trabalho não técnico. Um dos dois co-fundadores do Reddit não sabia como programar.
-- **Seu time precisa ser representativo**
-- Diversidade na tecnologia ainda é ruim. Ao começo de cada Hack Club, a demografia dos membros se encontram com a demografia dos líderes - tendo uma proporção de gênero no time de liderança que representa uma proporção de gênero na escola é a maneira mais efetiva que encontramos para ter certeza que os Hack Clubs são de fato inclusivos.
-- **Você precisará de pelo menos um co-fundador que realmente saiba a parte técnica**
-- Não precisa de explicação.
-- **Você precisará de pelo menos um co-fundador super carismático**
-- A qualidade do seu club não importa se ninguém aparecer. Você vai querer ter ao menos um co-fundador que é extremamente carismático e que consegue deixar as pessoas com vontade de fazer o que vocês estiverem fazendo.
-- **Você deve ter cuidado com a democracia**
-- Um erro comum é criar um processo de seleção onde todos tem um voto igualitário nas decisões. Nós descobrimos que isso tende à não funcionar por que torna muito fácil para os líderes menos ativos passar por cima das decisões do presidente do clube. As pessoas têm palavra, mas faça com o que seu time possa agir e tomar decisões sem serem bloqueados.
+Convide pessoas com interesses diferentes, inclusive quem acabou de chegar. Quem gosta de apresentar projetos pode conduzir a demonstração. Quem tem mais facilidade com código pode ajudar a turma a resolver os erros. Pergunte a cada pessoa o que ela gostaria de experimentar.
 
-## Eu Posso Liderar o Clube Sozinho?
+## Façam um encontro de teste
 
-Você pode, é o seu clube. Com isso falado, e se você está...
+1. Escolham uma atividade curta e combinem quem cuida de cada tarefa e até quando. Anotem tudo num documento compartilhado.
+2. Testem a atividade em dupla. Uma pessoa segue as instruções e a outra anota onde ela travou. Guardem o exemplo pronto junto com as instruções.
+3. Combinem quem pode assumir cada tarefa se alguém faltar. Se a pessoa que preparou a oficina ficar doente, a outra consegue encontrar os arquivos e começar a reunião?
+4. No fim do encontro, perguntem à turma o que funcionou e o que ficou confuso. Antes de ir embora, escolham uma mudança para a próxima vez e decidam quem vai colocá-la em prática.
 
-- doente / estudando / viajando e não pode liderar os encontros
-- graduando e não decidiu quem vai liderar quem no próximo ano
-- estressado pelo tanto de trabalho que você tem que lidar por liderar o seu clube
+## E se eu estiver liderando o clube sozinho?
 
-É difícil liderar um bom clube por sozinho e é muito mais provável que seu clube tenha sucesso com um co-líder ou dois. Quase todos os nossos melhores clubes têm mais de um líder, então as aplicações com co-líderes vão ter uma vantagem sobre lideranças (solo).
+Comece dividindo uma tarefa pequena. Você pode perguntar a um colega “Quer me ajudar a testar a oficina de quinta e apresentar o primeiro passo comigo?”. Se der certo, troquem de papel na próxima reunião. Assim, quando chegar a época das provas ou da formatura, outra pessoa já vai saber como tocar o clube.

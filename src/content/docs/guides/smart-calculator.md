@@ -12,8 +12,8 @@ languages: ["Python"]
 difficulty: beginner
 time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28ff1-0e3b-71d3-aa41-c79881f2d913/0smart-calc.png"
-imported: true
 last_checked: 2026-12-19
+changed: improved
 ---
 
 In this workshop, we are going to make a calculator which can add, multiply, divide and subtract two numbers. But the catch is that instead of just adding those two numbers, we input a line in which we ask the program to either add, subtract, multiply, divide.
@@ -24,7 +24,7 @@ For example: *Hey calc, can you give me the lcm of 9 and 3* and it will provide 
 
 ## Getting Started
 
-[Set up Python](/guides/place-to-code/#python) and make a file called `main.py`.
+[Set up Python](/docs/place-to-code/#python) and make a file called `main.py`.
 
 The exciting part about this calculator is that it acts somewhat like a human. So, it should not just output numbers—it should welcome the user when they run it, and if it doesn't understand a prompt it should respond accordingly. Let's create some of these responses.
 
@@ -148,6 +148,7 @@ operations = {
   'PRODUCT': mul,
   'MULTIPLY': mul,
   'MULTIPLICATION': mul,
+  'DIVIDE': div,
   'DIVISION': div,
   'MOD': mod,
   'REMAINDER': mod,
@@ -217,19 +218,28 @@ while True:
     elif word.upper() in commands.keys():
       commands[word.upper()]()
       break
-    
-    else:
-      print(response[3])
+
+  else:
+    print(response[3])
 ```
+
+Look closely at the last `else`. It lines up with `for`, not with `if`. In Python, a `for` loop can have an `else`, and it only runs when the loop got to the end without a `break`. That's what we want here: the calculator should only give up after it has checked every word.
 
 - First, we again split the user input into an array of words and loop through the words.
 - If it finds a word that is in our list of operations, it extracts the two numbers using the `extract_from_text()` function we wrote earlier, and runs the corresponding operation function on those two numbers. Then, it prints the result.
 - If it finds a word that it recognizes as a command, it executes the corresponding function for that command.
-- If it can't find a word that it recognizes as an operation or a command, it prints the last response we added in the array we wrote at the beginning of this workshop.
+- If it has gone through every word and none of them is an operation or a command, it prints the last response we added in the array we wrote at the beginning of this workshop.
 
 ## Voila! You did it!
 
 ![Mission Accomplished](https://cdn.hackclub.com/01a2b495-9ddf-7ffe-bf59-2e14ec62aed5/giphy.gif)
+
+Test it with a few sentences:
+
+- [ ] `can you add 5 and 9` gives `14.0`
+- [ ] `divide 9 by 3 please` gives `3.0`
+- [ ] `what is your name` gives the name
+- [ ] `tell me a joke` gives "Sorry, this is beyond my ability", and only once
 
 That's it! You did it! Click the green "Run" button at the top of the page to see the result. The program should ask you for an input, and if you enter something with a valid operation word and two numbers, it should calculate that for you!
 
@@ -240,13 +250,5 @@ Here are a few things you can do to expand this project:
 - At the beginning of this workshop, we came up with a few basic operations—but there are many, many more operatinos you can do, both simple and very complex. Squaring, square roots, solving an equation with one variable, etc.
 - There are some edge cases that we didn't solve. For example, what happens if you include multiple operation or command words? Or an operation word _and_ a command word? You can make the UX better by solving for these edge cases
 - Add more responses! Give this calculator some personality! We only added 4 basic responses at the beginning—you can go wild, and find funny places to insert more random responses
-
-### Demos
-
-Here are a few ways I expanded this project:
-
-- Here, I made a very simple GUI version of a normal calculator.
-- This is a more advanced version of the GUI calculator as this can calculate sin, cos, tan and even square root.
-- This one is like a modular version because, here it asks the user if they want to add, subtract, multiply or divide and then asks to input numbers and finally gives the result.
 
 Happy Hacking!

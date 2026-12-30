@@ -14,44 +14,36 @@ difficulty: beginner
 time: "10 minutes"
 finish: false
 imported: true
+changed: rewritten
 ---
 
-## Recommended parts
+This example powers a small 5 V circuit from a USB-C receptacle. It assumes USB is your only power source. If you have a battery or another supply, you'll need a power circuit that prevents current from flowing back into the USB port.
 
-> - Recommended part: C2681564 (usb-a male)
-> - Recommended part: C46407 (usb-a female)
-> - Recommended part: C165948 (usb-c female)
-> - Recommended part: C840338 (usb-c male)
-
-USB 2.0 is the most common standard for USB. It can be used in the old A-type (rectangle) connectors, and in C-type (smaller pill-shaped) connectors.
-
-There are usually 4 pins on a USB connector:
-
-- GND: Ground
-- D+: Data +
-- D-: Data -
-- VCC: Power
-
-Some USBs show the shield, or EH, which is the metal casing around the connector. This is usually connected to ground.
-
-## Power transfer
-
-For powering your board, you can connect the VCC and GND pins to your circuit's power and ground, respectively.
-
-The D+ and D- pins are for data transfer, and can be left unconnected if you're only using the USB for power.
+A USB 2.0 connection has four main signals. **VBUS** supplies power, **GND** is the return path, and **D+** and **D−** carry data. The metal shell is the shield. Check the connector drawing for its separate mounting tabs.
 
 ## USB-C
 
 USB-C is a much more convenient connector that lets you plug in your cable upside down. Fortunately it's backwards compatible with USB 2.0 mentioned in the rest of this document.
 
-We recommend the TYPE-C-31-M-12 by Korean Hroparts Elec, but you can follow this with any 16 pin USB-C Connector.
+Choose a receptacle with both **CC1** and **CC2** broken out, such as the TYPE-C-31-M-12. Match the symbol and footprint to the exact connector drawing.
 
-### Power Only
+### Power only
 
-If you're only using the USB-C port for power input, without any other potential power source (like pins or a battery), you can just connect the VBUS lines to your circuit's VCC net, and ground to ground.
+Connect all VBUS pins to your 5 V input and all ground pins to ground. Leave the USB data and sideband pins unconnected for this power-only example. Use a separate 5.1 kΩ resistor from **each** CC pin to ground. Keep the two CC pins separate so the source can detect the cable orientation.
 
-To tell the USB-C port on the other end that you want 5V, we connect 5.1 kiloohm resistors between the CC pins and ground, one resistor for each CC pin. How much current you can draw (default USB power, 1.5A or 3A) depends on what the port on the other end advertises, so don't assume you'll get 3A.
+```text
+VBUS pins ────┬──── 5 V input
+              │
+            4.7 µF
+              │
+GND pins ─────┴──── GND
 
-![A USB-C connector with 5.1k resistors on CC1 and CC2, and a 100 uF capacitor](https://cdn.hackclub.com/01a2b495-fc5b-7ce0-b13c-ddb64d07267e/0image.png)
+CC1 ── 5.1 kΩ ── GND
+CC2 ── 5.1 kΩ ── GND
+```
 
-The diagram shows a 100uF capacitor on the power line. USB 2.0 limits the capacitance a device presents when plugged in to 10uF, unless it limits the inrush current.
+The 4.7 µF capacitor goes across VBUS and ground near the connector. Count **all** capacitance connected directly across that input, including the input capacitor of any regulator. Keep the total at or below 10 µF for this simple circuit. Larger loads need inrush current control.
+
+The [CC resistors](https://onlinedocs.microchip.com/oxy/GUID-DAF68E19-EB64-4E93-83DB-9E883647B776-en-US-1/GUID-02E3AD6F-2676-4B83-9D2E-31D93E162FA3.html) identify the board as a power sink. They don't tell your circuit what current the source offers. Stay within default USB power limits unless your design detects and respects the advertised current.
+
+With power disconnected, check for shorts between VBUS and GND and measure about 5.1 kΩ from each CC pin to ground. Once those checks pass, try a USB-C to USB-C cable both ways. You should measure about 5 V at the input in either orientation. If only one way works, check the connections to each CC resistor.

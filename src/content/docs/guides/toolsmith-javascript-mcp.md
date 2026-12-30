@@ -9,20 +9,13 @@ topics: ["AI", "Web"]
 category: "Use AI in your apps"
 languages: [JavaScript]
 difficulty: intermediate
-time: "2 hours"
+time: "1 hour"
+changed: improved
 ---
 
 Want to teach an AI how to check the weather? You're in the right place. This guide walks you through building a simple tool using the Model Context Protocol (MCP), which lets your code talk directly to AI assistants.
 
-We'll use Claude Desktop as an example AI client in this guide because it has built-in support for MCP — but the tool you build can work with any AI that understands MCP, like ChatGPT Desktop or Raycast AI, for example.
-
----
-
-## Setup Hackatime
-
-You'll need to use Hackatime to track your coding time. Hackatime works on all major code editors.
-
-Set it up with the instructions here: [https://hackatime.hackclub.com](https://hackatime.hackclub.com)
+We'll test our tool with a free inspector that runs in your browser, so you don't need an account with any AI company. At the end, you can connect the tool to an AI app that supports MCP. This guide shows it with Claude Desktop. Prefer Python? There's the [same guide for Python](/guides/toolsmith-python-mcp/).
 
 ---
 
@@ -48,15 +41,16 @@ In a new folder called your project name, let's initialize a project.
 
 ```bash
 npm init -y
+npm pkg set type=module
 ```
+
+The second line adds `"type": "module"` to your `package.json`. Without it, Node.js doesn't understand the `import` lines we'll write, and your tool won't start.
 
 Install the MCP SDK:
 
 ```bash
-npm install @modelcontextprotocol/sdk
+npm install @modelcontextprotocol/sdk zod
 ```
-
-> If you're on an older Node version (<18.0.0), run `npm install node-fetch` as well.
 
 ---
 
@@ -149,19 +143,28 @@ await server.connect(transport);
 
 ---
 
-## Testing it locally
+## Test it in the inspector
 
-MCP comes with a really cool inspector. To run it, simply enter the following command:
+MCP comes with a really cool inspector. It's free and needs no account. To run it, enter the following command:
 
 ```bash
 npx @modelcontextprotocol/inspector node index.js
 ```
 
-You'll get a URL in the console that you can open. Simply click the connect button on the bottom left!
+It opens in your browser, or shows you an address to open. Then:
+
+1. Click **Connect**.
+2. Open the **Tools** tab and click **List Tools**. Your `weather` tool shows up.
+3. Click it, type a city like Berlin and click **Run Tool**.
+
+- [ ] You see the weather for your city as text, with things like `temp_C` in it.
+- [ ] If you get an error about `import`, check that your `package.json` has `"type": "module"`.
 
 ---
 
-## Testing It in Claude Desktop (or another AI Client)
+## Use it in Claude Desktop (or another AI Client)
+
+You can skip this part if the inspector showed you the weather. Your tool works. Claude accounts are only for people who are 18 or older, so use another app that supports MCP if you're younger.
 
 For local development testing, if you're using Claude Desktop:
 
@@ -215,7 +218,7 @@ This tells npm to treat `index.js` as a command-line app called `mcp-weather-ser
 
 ### 2. Publish to npm
 
-**This is just a tutorial — don't actually run the publish command unless you're shipping your own version.** But if you were building your own app, you would run these to publish to npm.
+**This is just a tutorial, so don't actually run the publish command unless you're shipping your own version.** But if you were building your own app, you would run these to publish to npm.
 
 First, make sure you're logged in:
 
@@ -256,7 +259,7 @@ This approach uses `npx` to automatically download and run your published packag
 
 Now that you've got the basics, try branching out. Your AI client can use any tool — as long as you define inputs and return something usable.
 
-Here are some inspiration, but you should come up with something else!
+Here is some inspiration, but you should come up with something else!
 
 - Pull info from other APIs (Wikipedia, Crypto prices, NASA, anything)
 - Automate stuff locally (play a sound, take a screenshot, launch apps)
@@ -265,17 +268,3 @@ Here are some inspiration, but you should come up with something else!
 - Turn on your smart lights
 - Log thoughts to a text file
 - Update you on the most recent news stories
-
----
-
-## Submission requirements
-
-To submit you must:
-
-- Have all your code in a public GitHub repo
-- Publish your server to npm
-- Have a README in your GitHub repo with a description and installation instructions (including the config file)
-
-If you need any help, reach out in the [#toolsmith](https://hackclub.slack.com/archives/C094X38BFT5) Slack channel!
-
-Original: https://toolsmith.hackclub.com/guide-js.html

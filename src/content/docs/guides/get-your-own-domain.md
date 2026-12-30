@@ -1,6 +1,6 @@
 ---
 title: "Get your own domain"
-description: "Claim a free hackclub subdomain for your project by opening one pull request to the hackclub/dns repo. No prior GitHub experience needed."
+description: "Connect your deployed site to a dino.icu subdomain with a pull request to hackclub/dns."
 type: guide
 authors:
   - { name: "Macondo" }
@@ -9,22 +9,18 @@ topics: [Web]
 difficulty: beginner
 time: "30 minutes"
 source: "https://macondo.hackclub.com/docs/pull-request-guide"
+changed: rewritten
 ---
 
-Want a custom domain like `yourname.dino.icu` for your project? Hack Club gives every member free subdomains through the [hackclub/dns](https://github.com/hackclub/dns) repo on GitHub. All you have to do is open a pull request, and this guide walks you through every click.
+Want a custom domain like `yourname.dino.icu` for your project? [Hack Club's DNS repo](https://github.com/hackclub/dns) accepts requests for free `dino.icu` subdomains. All you need is a [GitHub account](https://github.com) and a site you've already deployed.
 
-Never opened a pull request before? That is completely fine. You do not need to know Git or use the command line. Everything here happens in your browser, and we go one step at a time.
+Never opened a pull request before? That's completely fine. Everything here happens in your browser.
 
-## TL;DR
+## Pick a name and tell your host
 
-- **What you will do:** fork the `hackclub/dns` repo, add one line for your subdomain, and open a pull request. A maintainer merges it and your domain goes live.
-- **What you need:** a [GitHub account](https://github.com) and a deployed project to point the domain at.
-- **How long:** about five minutes of editing, then a day or two for a volunteer to review.
+Search [dino.icu.yaml](https://github.com/hackclub/dns/blob/main/dino.icu.yaml) for your name followed by a colon. If someone already uses it, pick another. Read the guidelines at the top of the file.
 
-## What You'll Need
-
-- A [GitHub account](https://github.com)
-- A deployed project you want to point your domain to (a website, app, etc.)
+Open your project's custom domain settings at your host and add the full name, for example `yourname.dino.icu`. [On Vercel](https://vercel.com/docs/domains/working-with-domains/add-a-domain), go to **Settings → Domains → Add Existing**. Keep the DNS instructions open. Your host needs to know which project to serve when that name is requested.
 
 ## Step 1: Fork the Repo
 
@@ -43,64 +39,45 @@ Find the right spot **alphabetically** based on your subdomain name and add your
 ```yaml
 yourname: # your-email@example.com U012AB345CD
   - type: CNAME
-    value: your-deployment-url.vercel.app.
+    value: target.example.com.
 ```
 
 - Replace `yourname` with the subdomain you want (e.g., `hello` gives you `hello.dino.icu`)
-- Replace `your-deployment-url.vercel.app.` with where your site is hosted. **Don't forget the `.` at the end!**
-- If you're using an IP address instead of a domain, change `type: CNAME` to `type: A`
-- Add your contact info in the comment: an email address, Slack member ID, or both
+- Replace `target.example.com.` with the CNAME target shown by your host. Leave out `https://` and any path. End the hostname with exactly one dot.
+- If your host gives you an IPv4 address, use `type: A` and that address without a trailing dot.
+- Include a Slack member ID or email address in the comment. This file is public.
 
-## Step 3: Commit Your Changes
+### If your host asks for verification
 
-Scroll down and you'll see the **Commit changes** section. Write a short message describing what you did, like "Add yourname.dino.icu".
+Vercel may also ask for a TXT record. Use the **exact** record name and value it shows. Drop the final `.dino.icu` from the name for this file. For example, `_vercel.yourname.dino.icu` becomes `_vercel.yourname`. If the key doesn't exist, add it in alphabetical order.
 
-Make sure **"Create a new branch for this commit and start a pull request"** is selected, then click **Propose changes**.
+```yaml
+_vercel.yourname:
+  type: TXT
+  values:
+    - "vc-domain-verify=yourname.dino.icu,replace-with-your-token"
+```
+
+If the host requests `_vercel.dino.icu`, search for `_vercel:` first. If it already has a `values:` list, add **only** the indented list item. Preserve every existing record. If it has a single `value:`, ask a maintainer how to extend it in your pull request. Never add a duplicate key.
+
+## Step 3: Commit your changes
+
+Click **Commit changes**. Write a short message like “Add yourname.dino.icu”, create a new branch in your fork and confirm the commit.
 
 ## Step 4: Open the Pull Request
 
-GitHub will take you to the pull request page. You'll see your changes compared against the original repo.
+Choose **Compare & pull request** on your fork. If the banner is missing, go to **Pull requests → New pull request → compare across forks**. Set the base to `hackclub/dns` and the head to your branch in your fork. Check that only your entries changed.
 
 - Add a title (e.g., "Add yourname.dino.icu")
 - Optionally add a description
 - Click **Create pull request**
 
-That's it! Someone with contributor access will review your PR and merge it. Once merged, your domain will go live.
+Check the automated tests on your pull request. An alphabetical ordering error often means you need to move your new entry.
 
 If a reviewer asks for changes, commit to your fork instead of closing the PR and opening a new one. Your existing PR automatically picks up new commits on the same branch.
 
-## Vercel Users
+## Check your site
 
-If your site is hosted on Vercel, you'll need to verify the domain by adding a TXT record too. Vercel will show you a verification value. Add it like this:
+Once the change is merged and deployed, return to your host and retry verification. DNS changes and HTTPS certificate setup can take time. When your host shows the domain as ready, open `https://yourname.dino.icu` with your own name in a private window. You should see the same project as at your original deployment URL.
 
-```yaml
-_vercel:
-  ttl: 600
-  type: TXT
-  values:
-    - vc-domain-verify=yourname.dino.icu,abc123def456
-```
-
-## Common Record Types
-
-| Hosting | Record Type | Example Value |
-| --- | --- | --- |
-| Vercel | CNAME | `cname.vercel-dns.com.` |
-| Netlify | CNAME | `your-site.netlify.app.` |
-| GitHub Pages | CNAME | `yourusername.github.io.` |
-| Nest / Custom Server | A | `123.45.67.89` |
-
-CNAME values need a `.` at the end. A records (IP addresses) do not. Getting this wrong is one of the most common review-bounce reasons.
-
-## Tips
-
-- **Add your entry alphabetically.** Find where your subdomain name fits in the file and insert it there.
-- **Keep changes small.** One subdomain per PR. Don't bundle unrelated changes.
-- **Be patient.** Maintainers are volunteers. Give them a day or two to review.
-- **Check for errors.** Some repos have automated checks that run on your PR. If they fail, read the error and fix it.
-
-Ask in **#macondo-help** on the [Hack Club Slack](https://slack.hackclub.com). Include your fork URL and what you have already tried.
-
----
-
-*First published on [macondo.hackclub.com](https://macondo.hackclub.com/docs/pull-request-guide). Moved here with small layout changes.*
+If you see “site not found”, check that the full domain is attached to the right project. If verification stays pending, compare the record name, type and value with the host's instructions.

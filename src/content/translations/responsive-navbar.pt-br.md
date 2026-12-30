@@ -45,15 +45,20 @@ Você deve ter um conhecimento iniciante em:
 
 ### **Configurando seu ambiente de código**
 
-Você precisa de três arquivos: `index.html`, `style.css` e `script.js`. [Prepare uma página web](/guides/place-to-code/#a-web-page) (em inglês), no navegador ou no seu próprio computador, para ter os três.
+Você precisa de três arquivos: `index.html`, `style.css` e `script.js`. [Prepare uma página web](/docs/place-to-code/#a-web-page) (em inglês), no navegador ou no seu próprio computador, para ter os três.
 
 ## Parte 3: **Construindo o projeto**
 
 ### 1) HTML
 
-Vamos começar a escrever o código HTML exigido no arquivo `index.html`. Escreveremos todo nosso código dentro das tags ```<body></body>```.
+Confira se o `<head>` de `index.html` contém estas duas linhas. A primeira faz a página usar a largura real da tela no celular e a segunda carrega o CSS.
 
-NOTA: Certifique-se de que a tag ``<script>``, que está em seu “body”, esteja logo acima do fechamento da tag ``</body>`` e qualquer código que você escreva no ``<body>`` deve estar acima daquele ``<script>``, caso contrário, o código dará erro.
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="style.css" />
+```
+
+Substitua o `<body>` pelo exemplo a seguir. Deixe `script.js` no fim para que o navegador encontre todos os elementos quando executar o código.
 
 Primeiro, vamos construir uma estrutura simples da barra de navegação:
 
@@ -71,33 +76,29 @@ Primeiro, vamos construir uma estrutura simples da barra de navegação:
 </body>
 ```
 
-Explicação: No elemento ``<nav>``, criamos uma lista não-ordenada (``<ul>``) com os itens da lista (``<li>``) como links de navegação
+Dentro de `<nav>`, criamos uma lista não ordenada (`<ul>`). Cada `<li>` é um item do menu. Depois você pode incluir links nesses itens.
 
-Além disso, o elemento ``<nav>`` tem uma classe de barra de navegação ( ``<navbar>`` ), o ``<ul>`` tem uma classe de elementos, o ``<li>`` tem uma classe de nav-el e como sempre, a tag ``<script>`` está abaixo de todas estas linhas.
+Usaremos as classes `navbar`, `elementos` e `nav-el` para identificar a barra, a lista e cada item.
 
 Agora, vamos também criar um botão que só será visível para telas menores e fará com que a barra de navegação apareça de lado. Ele virá abaixo da lista não ordenada dentro do elemento ``<nav>``.
 
 ```html
 <div class="botao">
-  <div class="linhas">
-    <div class="span"></div>
-    <div class="span"></div>
-    <div class="span"></div>
-  </div>
+  <button type="button" class="linhas" aria-label="Menu" aria-expanded="false">
+    <span class="span"></span>
+    <span class="span"></span>
+    <span class="span"></span>
+  </button>
 </div>
 ```
 
-Explicação: As linhas de botão serão aninhadas dentro de duas tags ``<div>``. Da mesma forma, a primeira tag ``<div>`` tem uma classe de botão, a segunda tag ``<div>`` tem uma classe de fileiras e cada uma das linhas do botão tem uma classe de `span`.
+Cada `<span>` vai formar um traço do ícone. Usar um `<button>` permite abrir o menu também pelo teclado. O atributo `aria-expanded` indica se ele está aberto.
 
 Se você executar o código agora, você verá uma lista não ordenada na visualização semelhante a esta:
 
 ![Barra de navegação responsiva](https://cdn.hackclub.com/01a2b5c9-fd9d-7e85-9c7f-ca86803b5d40/Imagem6.png)
 
-Umm... Por que nosso botão não renderizou? Isso porque sua largura e altura padrão são de 0 pixels. Precisaremos especificar seu tamanho no CSS.
-
-O código HTML até agora:
-
-![Barra de navegação responsiva](https://cdn.hackclub.com/01a2b5c9-fe38-7689-9dd3-d5c0f2086240/Imagem7.png)
+Os traços ainda estão vazios. Vamos definir o tamanho e a cor deles no CSS.
 
 Sem mais delongas, vamos passar para o CSS!
 
@@ -152,10 +153,13 @@ Em seguida, adicionaremos algumas propriedades CSS ao `botão`, `linhas` e `span
 
 ```css
 .linhas {
+  border: 0;
+  background: transparent;
   cursor: pointer;
 }
 
 .span {
+  display: block;
   width: 30px;
   height: 4px;
   background-color: black;
@@ -204,10 +208,13 @@ O código CSS está assim até agora:
 }
 
 .linhas {
+  border: 0;
+  background: transparent;
   cursor: pointer;
 }
 
 .span {
+  display: block;
   width: 30px;
   height: 4px;
   background-color: black;
@@ -220,7 +227,7 @@ O código CSS está assim até agora:
   display: none;
 }
 ```
-A seguir, acrescentaremos `Media Queries`. Mas, o que são `Media Queries`? As `Media Queries` são úteis quando você deseja modificar seu site ou aplicativo, dependendo das características e parâmetros específicos de um dispositivo (como a resolução da tela ou a largura da janela de visualização do navegador). A largura normal de um dispositivo móvel é em torno de 450px.
+Uma media query aplica regras de CSS quando uma condição é atendida. Vamos mudar a disposição do menu quando a janela tiver até 450 px de largura.
 
 Portanto, podemos escrever a Media Query de tal forma:
 
@@ -232,7 +239,7 @@ Portanto, podemos escrever a Media Query de tal forma:
 
 Aprenda mais sobre [media-queries aqui](https://developer.mozilla.org/pt-BR/docs/Web/Guide/CSS/CSS_Media_queries).
 
-Agora, todos os estilos que são estão dentro desta `media query` só serão aplicados quando a condição de `max-width:450px` for verdadeira.
+As regras dentro de `@media (max-width: 450px)` só valem quando a largura da janela é de até 450 px.
 
 Aqui, faremos nossa barra de navegação vertical em vez de horizontal e a empurraremos para fora da tela.
 
@@ -265,10 +272,12 @@ A seguir, também tornaremos o botão visível pois ele está configurado com ``
 
 ```css
 @media (max-width: 450px) {
-  ... // rest of the code above
+  /* Mantenha aqui a regra de .elementos que acabamos de criar. */
 
   .botao {
     display: flex;
+    position: relative;
+    z-index: 1;
     flex-direction: column;
     align-items: flex-start;
     margin-left: 20px;
@@ -283,14 +292,7 @@ Isso é tudo que vamos utilizar das `Media Queries`, agora vamos testar. Veremos
 
 ![Barra de navegação responsiva](https://cdn.hackclub.com/01a2b5ca-011e-7df6-a0f8-4b401ade286d/Imagem11.gif)
 
-Fora das media queries, vamos adicionar alguns estilos às classes que nem sequer existem.
-
-Espera... o quê? por quê?
---> Para desperdiçar seu precioso tempo *MUAHAHAHA*.
-
-Ok... Ok... Estava brincando... Essas classes não existentes têm importância sim. OK? Não estou desperdiçando seu precioso tempo, pode relaxar...
-
-Vamos começar acrescentando estilos a uma classe chamada ``barra-lateral``.
+Fora da media query, crie a classe `barra-lateral`. Daqui a pouco o JavaScript vai adicioná-la e removê-la da lista.
 
 ```css
 .barra-lateral {
@@ -314,19 +316,13 @@ E mais estilos.
 }
 ```
 
-E ainda mais estilos!
-
-**Brincadeira**, é só isso 👀
-
 **Explicação:** Lembra que colocamos nossa barra de navegação fora da tela? Sim, então para trazê-la de volta à tela, definimos a classe `barra-lateral` que transformará sua posição x de -100% para 0. Posteriormente, alternaremos esta classe para nossa barra de navegação usando JavaScript.
 
 Além disso, as próximas três classes são definidas com o objetivo de trazer uma animação ao botão quando ele for clicado. Giraremos a primeira e a terceira linha do botão para que ele pareça um botão de fechamento (X). A linha do meio ficará escondida à medida que a reduzimos para 0. Isto também será alternado usando o JavaScript.
 
-E com dezenas de linhas de código CSS, vamos passar para o JavaScript.
+### 3) JavaScript
 
-Honestamente, existem apenas cerca de 10 linhas de código. Portanto, aguente firme e não se assuste!
-
-Primeiro vamos ligar a barra de navegação, o botão e cada linha do botão a algumas variáveis. Confuso? Você vai entender daqui a pouco.
+Abra `script.js` e guarde a lista, o botão e os três traços do ícone em variáveis.
 
 ```js
 const nav = document.querySelector(".elementos");
@@ -343,7 +339,7 @@ A ``querySelector()`` retorna o primeiro elemento dentro do documento que corres
 
 Assim, a ``querySelectorAll()`` retorna todos os elementos que combinam com o seletor especificado. Da mesma forma, na 3ª linha, todos os elementos com a classe de span são selecionados e são armazenados em uma ``NodeList``.
 
-Agora as ``NodeLists`` são um pouco semelhantes a ``Arrays`` e ``Objetos``, mas eles não são ``Arrays`` ou ``Objetos``. Não precisamos aprofundar, mas se você quiser saber mais sobre isso, dê uma olhada [nisso](https://developer.mozilla.org/pt-BR/docs/Web/API/NodeList).
+Uma [NodeList](https://developer.mozilla.org/pt-BR/docs/Web/API/NodeList) é uma coleção de nós. Podemos acessar cada elemento pelo índice, assim como em um array.
 
 Então isso significa que todas as 3 linhas de botão estão agora armazenadas na variável ``linhas``.
 
@@ -351,7 +347,8 @@ Em seguida, criaremos uma função ``alternar()`` para alternarmos os estilos e 
 
 ```js
 function alternar() {
-  nav.classList.toggle("barra-lateral");
+  const aberta = nav.classList.toggle("barra-lateral");
+  botao.setAttribute("aria-expanded", String(aberta));
   linhas[0].classList.toggle("linha-0");
   linhas[1].classList.toggle("linha-1");
   linhas[2].classList.toggle("linha-2");
@@ -370,7 +367,7 @@ botao.addEventListener("click", alternar);
 
 **Explicação:** Agora, sempre que o botão for clicado, a função ``alternar()`` será chamada.
 
-E com isto, terminamos nosso **projeto!** Confira o que você acabou de construir!
+Salve e reduza a largura da janela para 450 px ou menos. Clique duas vezes no botão para abrir e fechar o menu. Confira se também funciona com Tab e Enter.
 
 ![Barra de navegação responsiva](https://cdn.hackclub.com/01a2b5ca-01e0-7339-865c-dd68e4960d8a/Imagem12.gif)
 

@@ -8,10 +8,10 @@ source: "https://github.com/hackclub/hackclub/blob/main/clubs/guides/fundraising
 topics: [Clubs]
 languages: []
 difficulty: beginner
-time: "6 minutes"
+time: "5 minutes"
 finish: false
-imported: true
 license: "CC BY-SA 4.0"
+changed: improved
 ---
 
 _This article is meant to give you some ideas and actionables on how to raise money for your club. Note that, while these tips may work for hackathons, they won't raise quite enough money to be a reliable source of funding._
@@ -43,12 +43,7 @@ Given that you know your school is okay with these kinds of fundraisers, start y
 - Are people generally interested in that restaurant?
   - People are more likely to go to less expensive, more popular chain restaurants than expensive ones that people don't know about
 
-Here's a list of restaurants that you may be interested in running a fundraiser at:
-
-- [Chipotle](https://community.chipotle.com/fundraisers) - 33% back
-- [Buffalo Wild Wings](https://ewrf.buffalowildwings.com/) - 10% back
-- [Panera](http://fundraising.panerabread.com/) - 20% back
-- [Blaze Pizza](https://blazepizza.com/fundraising/) - 20% back
+Many chain restaurants have a page about fundraisers on their website. Search for the name of the restaurant together with "fundraiser", and read there how much you get back and what they ask for.
 
 Allocate enough time after you register for the fundraising since restaurants tend to reply pretty slowly. If needed, follow up with whatever contact email you have.
 
@@ -67,4 +62,4 @@ I made cupcakes and gave each person a cupcake along with a flyer and lots of pr
 
 ## Conclusion
 
-I hope this helped you learn how to fundraise! DM me on Slack @megan if I missed any information here. Good luck! 💸💵🤑💰
+I hope this helped you learn how to fundraise! Good luck! 💸💵🤑💰

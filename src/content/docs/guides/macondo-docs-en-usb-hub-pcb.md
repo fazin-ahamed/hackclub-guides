@@ -199,7 +199,7 @@ Now I'll go back to the schematic and bring in the supporting pull down resistor
   <source src="https://fallout.hackclub.com/docs-assets/guided-projects/usb-hub/20260215-1721-29.6427212.mp4" type="video/mp4">
 </video>
 
-In the end, your board should look something like this. Every power pin should have a decoupling capacitor nearby, and the USB-C connectors should have the correct pull down or pull up resistors in place.
+In the end, your board should look something like this. Every power pin should have a decoupling capacitor nearby. Check the upstream USB-C pull-downs and leave room for the downstream power circuitry.
 
 ![The board with its connectors, chip, capacitors and resistors in place](https://cdn.hackclub.com/01a2b4a4-df70-7f0f-b611-005b06a5fb3f/Pasted-20image-2020260215122404.webp)
 
@@ -226,7 +226,7 @@ Once routed, you'll see two wires running side by side as a differential pair. I
   <source src="https://fallout.hackclub.com/docs-assets/guided-projects/usb-hub/20260215-1727-27.3497844.mp4" type="video/mp4">
 </video>
 
-Now I'll exit differential routing and switch back to single routing by selecting the **Single Routing** tool or pressing **Alt + W**. Then I'll go to the USB connector and wire the **DP** and **DN** pads together as shown below.
+Now I'll exit differential routing and switch back to single routing by selecting the **Single Routing** tool or pressing **Alt + W**. At the USB-C connector, join **DP1 to DP2** and **DN1 to DN2**. Keep the two nets separate. Connecting DP to DN would short the data pair.
 
 <video controls muted playsinline>
   <source src="https://fallout.hackclub.com/docs-assets/guided-projects/usb-hub/20260215-1728-39.3746789.mp4" type="video/mp4">
@@ -254,7 +254,7 @@ Now all that's left is routing the 5V and ground lines. Before we start, let's t
   <source src="https://fallout.hackclub.com/docs-assets/guided-projects/usb-hub/20260215-1737-23.5850568.mp4" type="video/mp4">
 </video>
 
-Now for the 5V and ground connections, we'll use a copper pour since there are lots of pads to connect. A copper pour basically fills an area of the board with copper for a specific net, which in this case will be 5V on the top layer and ground on the bottom layer.
+Now for the 5V and ground connections, we'll use a copper pour since there are lots of pads to connect. Check your [downstream power switches](/guides/macondo-docs-en-usb-hub-schematics/) first. Route each switched output to its own connector and keep that net separate from the upstream `+5V` pour. The demo videos use a simplified power layout. A copper pour basically fills an area of the board with copper for a specific net, which in this case will be 5V on the top layer and ground on the bottom layer.
 
 We'll start with the 5V pour on the top layer. Select the **Copper Area** tool from the top bar and draw a rectangle covering the board. When you left-click to confirm the shape, a dialog will appear. Make sure the layer is set to **Top Layer** and the net is **+5V**, then click **Confirm**. The tool will automatically fill the area with copper connected to the 5V net.
 

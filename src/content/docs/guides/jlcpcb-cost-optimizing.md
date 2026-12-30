@@ -1,5 +1,5 @@
 ---
-title: "JLCPCB Cost optimizing"
+title: "Bring Down the Cost of a JLCPCB Order"
 description: "Bring down the cost of a JLCPCB order, from board size to assembly choices."
 type: guide
 authors:
@@ -8,44 +8,50 @@ credits:
   - { name: "Highway", for: "the program it was first written for (ended)", url: "https://github.com/hackclub/highway" }
 source: "https://github.com/hackclub/highway/blob/main/app/views/guides/JLC-cost-optimizing.md"
 license: MIT
+ysws: highway
 topics: ["Tools", "Hardware"]
 category: "Hardware"
 difficulty: beginner
 time: "30 minutes"
 imported: true
 finish: false
+changed: rewritten
 ---
 
 
-:::note[First written for Highway]
-Highway was a Hack Club program that has ended, so its points, tiers and prizes no longer apply. The guide itself still works.
-:::
-
-Written by pythonatsea / hudson
-
-FYI this guide is focused on people in the US with regards to tariffs and shipping
-
 Hi! If you're reading this you've probably mostly completed your design and you're realizing you've way underestimated the cost of PCBA at JLCPCB, and you need to cut your BOM a bit. There are a couple easy(ish) ways to do this.
 
-## Size
-JLC's prices for PCBs are locked at **$2 for 2 layer boards under 100x100mm, and 4-8 layer PCBs under 50x50mm**. After this they become quite expensive, so keep that in mind when designing your PCB.
+## Get a starting price
 
-## Quantity
-Make sure that you have 5 PCBs (the minimum), and you can also reduce the number of PCB's _assembled_ to 2, which can save a bit on parts costs. You should also consider if you _need_ PCBA, or if you can handsolder your parts. **If you only have THT parts, you don't need PCBA.**
+Open the [JLCPCB quote page](https://jlcpcb.com/) and upload the Gerber and drill files for your board. Use the layer count and thickness you designed for. If you want factory assembly (PCBA), add your bill of materials (BOM) and placement file (CPL) and match the parts.
 
-## Economic assembly
-JLC has 2 types of assembly, economic assembly and standard assembly. Standerd assembly is _considerably_ more expensive, the setup fee alone is $17 more. **You should _always_ be using ecenomic assembly**, which does mean you're limited to having parts on only one side of the board.
+Write down the costs before changing anything. I like to compare two quotes side by side. Keep the destination and currency the same for both.
+
+| Cost | Original | Revised |
+| --- | --- | --- |
+| Bare boards | | |
+| Assembly and setup | | |
+| Parts and loading fees | | |
+| Delivery and estimated taxes or duties | | |
+| Total | | |
+| Number of finished boards | | |
+
+## Size and quantity
+
+Try changing one thing at a time. Can you move the connectors in a bit without breaking the fit of the case? Check a smaller outline in the calculator before spending hours redesigning anything. Run your design checks and export fresh files if you change the board.
+
+The number of boards fabricated and the number assembled can differ. If you only need two working prototypes, check what it costs to assemble just those two. If you can hand-solder the parts, price the bare boards and components separately too.
+
+## Economic or Standard assembly?
+
+Compare the options available for **your** board. Check the sides that need parts, board dimensions and any special assembly requirements. Look at the [assembly price breakdown](https://jlcpcb.com/help/article/pcb-assembly-price) to see which fees would actually change.
 
 ## Basic parts
-JLC has 3 different types of parts, basic, preferred extended, and (non preferred) extended. For every extended part you use, they charge a **$3 loading fee**, which adds up quickly, especially after tariffs. The easiest way to to search for basic and preferred extended parts is https://lrks.github.io/jlcpcb-economic-parts/active.html, whcih has all of them in one place. For most parts you can find a comparable replacement that's a basic part. 
 
-## Poor man's panelization
-If you have 2 PCBs that both need to get assembled, you can connect them with mousebites and only pay the setup fee once. This can also save money if both PCBs together are under 100x100mm, even if you're not getting them assembled.
+A cheap part can still cost you a loading fee. Look for Extended parts in the matched BOM. In Economic assembly, [Basic and Preferred Extended parts](https://jlcpcb.com/help/article/pcb-assembly-faqs) can save you a feeder loading fee. Before swapping anything, check the datasheet, ratings, package and pinout. A cheaper part with different pins is a very expensive mistake!
 
-## Shipping
-Shipping is mostly based on weight, although UPS and FedEx also charge rural surcharges. Generally DHL is the cheapest option besides global direct standard line, which doesn't prepay tariffs and will probably cause headaches with customs. Keeping weight as low as you can is the secret to low(er) shipping costs.
+## Compare the totals
 
-## Tariffs (for the US)
-JLC charges tariffs at **60% when the order is placed**, and won't adjust it based on the actual rate the tariff is charged by customs, so once you place your order you're done. Because the tariffs are based on the order price, for every dollar you can save on the PCB you actually save $1.60.
+Enter your destination and check the delivery options. Include any costs collected on arrival, without counting prepaid charges twice. Rates vary, so use the current quote for your address.
 
-For general order checks, see the [ordering guide](/guides/ordering-your-pcb/) and [Hardware Codex ordering advice](/guides/hardware-codex-ordering/).
+Divide each total by the number of finished boards. A smaller order might cost more per board but less overall. Pick the option that gives you enough working boards within your budget and save that quote with the BOM.

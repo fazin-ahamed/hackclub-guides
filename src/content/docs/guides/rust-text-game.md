@@ -14,6 +14,7 @@ difficulty: beginner
 time: "1-2 hours"
 imported: true
 last_checked: 2026-12-19
+changed: improved
 ---
 
 Does programming and/or Rust intrigue you, yet you have no idea how to get started? Do you want to treat the nostalgia for a period that you most likely didn't get to live in?
@@ -38,9 +39,17 @@ We'll need a Rust project to get ourselves running quicker.
 
 ### Setting up your project
 
-You can use any editor with a terminal, or an online Rust environment. Create a new empty project folder to start.
+Use any editor and a terminal. Install Rust with [rustup](https://rust-lang.org/tools/install/) using the instructions for your system. It includes Cargo. Reopen your terminal, run `cargo --version` and check that it prints a version number.
 
-After doing so, run `cargo init --name rust-text-app` in the project's terminal
+From the folder where you keep your projects, run these commands one at a time.
+
+```bash
+cargo new rust-text-app
+cd rust-text-app
+cargo run
+```
+
+You should see `Hello, world!`. Stay in this folder when you run the commands below.
 
 ## Part 2: File structure and the Cargo package manager 🏗
 
@@ -54,7 +63,7 @@ src
 
 [**Cargo**](https://doc.rust-lang.org/cargo/) is the [package manager](https://en.wikipedia.org/wiki/Package_manager) that's used among the vast majority of Rust developers (also known as "Rustaceans"). It's a convenient tool that handles a lot of things, including, but not limited to the following:
 
-- **Building**: The process we use to describe the process where the [compiler](https://en.wikipedia.org/wiki/Compiler) (in this case, **cargo**) translates the code that you can write and read to a format that your computer can understand.
+- **Building** runs the Rust compiler (`rustc`) to translate your code into a program you can run.
 
 - **Installing software libraries ("crates") and dependencies**: Software depends on other software libraries. Cargo allows you to download software libraries that you've found on the internet for your projects. For example, fellow Hack Clubber [@anirudhb](https://github.com/anirudhb) used the [Serenity](https://crates.io/crates/serenity) library to interact with Discord in a much easier manner.
 
@@ -62,7 +71,7 @@ src
 
 ### Part 2.1: The Manifest (Cargo.toml)
 
-The `cargo.toml` file is your project's manifest, which describes your project & its dependencies. Here's how an example `Cargo.toml` file would look like:
+The `Cargo.toml` file is your project's manifest, which describes your project & its dependencies. Here's how an example `Cargo.toml` file would look like:
 
 `Cargo.toml`:
 
@@ -76,7 +85,7 @@ edition = "2024"
 
 - `name` defines how your program is called.
 - `version` defines the version of your program. It's particularly useful if you want to issue updates to the people who are using your program!
-- `authors` is where you put in the names of the people who wrote the program.
+- `authors` is an optional field where you put in the names of the people who wrote the program.
 - `edition` selects a set of language and compiler compatibility rules. For a new project, use the current edition (`2024`); older editions remain useful when maintaining existing projects.
 
 If you wish to add more than one author, you should separate each author with a comma and use quotation marks:
@@ -109,13 +118,13 @@ Let's have a quick rundown as to what's going on here:
 
 This is quite an important function! When programs are executed, they generally do whatever the main() tells them to do.
 
-- `println!()` is a different function that's meant to "print" information on the player's screen.
+- `println!` is a macro that prints a line of text on the screen. Notice the exclamation mark.
 
 It's called "print" because running a program didn't always involve screens— Instead, actual printers were involved!
 
 - _Semicolons_ mean the instruction ends there. They are there to give a sense of order and coherence to our code.
 
-In order to understand the importance of semicolons, I'll have the computer print two different things in one line:
+In order to understand the importance of semicolons, I'll have the computer print two different lines in one function:
 
 `src/main.rs`:
 
@@ -126,24 +135,7 @@ fn main() {
 }
 ```
 
-There are two things to gain from here;
-
-- Spaces don't matter. (But they make the whole thing look much nicer though, don't they?)
-
-- Using semicolons is like splitting the instructions that you're giving to the computer.
-
----
-
-Now, let's run the code you wrote. Open a terminal in the folder your project resides in and run the following commands:
-
-```bash
-cargo build
-./target/debug/rust-text-app
-```
-
-If you're lucky enough, you should now see a gleeful piece of text reading `Hello, world!` on your screen!
-
-**Reminder:** You can also run the program with `cargo run` from the terminal.
+Each semicolon ends a statement. Save the file and run `cargo run`. You should see your two messages on separate lines.
 
 ## Part 4: Writing the game ✍
 
@@ -153,29 +145,21 @@ Let's get started!
 
 ### Part 4.1: Output some text
 
-So right now, our code looks like this.
+Replace the contents of `src/main.rs` with this question.
 
 ```rust
 fn main() {
-  println!("Hello, World!");
+  println!("Hello brave explorer! Want to embark on an adventure?");
 }
 ```
 
-But `Hello, World!` doesn't feel like something you'd see in a game, right?. So, let's change that. Change the text inside the quotes to something else. We'll change it to `Hello brave explorer! Want to embark on an adventure?`.
-
-Now run your program again. Instead of `Hello, World`, you should see what you wrote above
+Run `cargo run` again. The game asks a question, but it exits before you can answer!
 
 ### Part 4.2: User input
 
-A game needs to give the ability the option to interact with it and affect its course.
+We'll write a function to read the answer. Anything starting with Y or y counts as yes, even "Yellow". Anything else counts as no.
 
-... After all, [it's what makes a Subaru a Subaru!](https://www.youtube.com/watch?v=aYVoAioo8Ww)
-
-So, we'll write a new function that will accept read the player's answer and react accordingly.
-
-For purposes of simplicity, the player will only be supposed to answer with a word starting with "Y", which includes words such as 'Yes', 'Yep', 'Yeah', or 'Yellow' (as a funny unintended consequence), or, likewise, "N".
-
-`src/prompts.rs`:
+Add this block **above** `fn main()` in `src/main.rs`.
 
 ```rust
 use std::io;
@@ -196,15 +180,15 @@ Now, I know that this is a lot to take in, but don't fret! Let's just go through
 
 - `fn prompt() -> bool {`
 
-  All functions are meant to return some output, which is either visible to the player, to other programs or parts of the same program. In this case, we define a new function called `prompt()`, which will return a value known as a `bool`, which stands for "boolean". Boolean data types can only accept two values, which are denoted with the words `true` or `false` in the Rust programming language. They're named after the mathematician George Boole and are possibly the simplest instance of [Boolean algebra](https://en.wikipedia.org/wiki/Boolean_algebra) in the field of computer science.
+  `prompt` returns a boolean. A `bool` has two possible values, `true` and `false`.
 
 - `let mut input = String::new();`
 
-  Here, we create a _mutable_ `String`. _Mutability_ defines whether you can change the value of a variable. Since we're _initializing_ a new string (which means that we declare that the variable `input` exists and is a `String`, but there haven't been any values that have been _declared_ to it yet.)
+  We start with an empty string. The `mut` keyword lets us change it when the player types an answer.
 
 - `io::stdin().read_line(&mut input).unwrap();`
 
-  Here, using the std's `io` module again, we capture whatever the player is typing until they hit `Enter` inside the `input` variable. The `&mut input` you see is Rust's syntax for creating a mutable _reference_ to a variable. In this case, that's how the `read_line` method is able to read from your standard input buffer; it places the bytes into the memory referenced by the mutable reference that it is passed. In this case, you're passing a mutable reference to `input`, so the resulting line will be placed _directly_ in that `String` without any new `String`s being created. Note that we explicitly had to add the `mut` specifier to our reference; Rust references and variables are instantiated as immutable unless we specify otherwise. In our case, we are specifying it as mutable so that it can be, well, mutated by the `read_line` method
+  `read_line` waits for the player to press Enter. The `&mut input` argument lets it write directly into our string. `unwrap()` stops the program if reading the line fails.
 
 - `return input.to_ascii_lowercase().starts_with("y");`
 
@@ -212,19 +196,19 @@ Now, I know that this is a lot to take in, but don't fret! Let's just go through
 
 ### Part 4.3: Checking the answer!
 
-In order to write a story, we'll have our program react based on the answers that the player gives. In other words, this is the part where you write your own game's logic! Inside the `intro` function, and under the `println!` macro (= a function whose name ends with `!`), add the following:
+Add this line inside `main`, just after the `println!` that asks the question.
 
 ```rust
 let answer = prompt();
 ```
 
-You now have an (immutable) variable called `answer`, whose type is a `bool`ean (either `true` or `false`). We can now check the player's answer and take a different course of action accordingly:
+You now have an (immutable) variable called `answer`, whose type is a boolean (either `true` or `false`). We can now check the player's answer and take a different course of action accordingly:
 
 Let's evaluate the answer that the player gave us!
 
 ```rust
 // If the player's answer was yes, print a message
-if answer == true {
+if answer {
   println!("Yay! Your aspirations will give you some very good karma later in your life.");
 // else, if the answer is no (or anything else!)
 // print a different, less friendly message
@@ -233,7 +217,7 @@ if answer == true {
 }
 ```
 
-You can now create a game by similarly adding more prompts, then using them in the `if... else` blocks of the previous prompt to connect them.
+Try `cargo run` twice, answering yes and then no. Check that you see a different response each time.
 
 ### Part 4.4: Rust modules
 
@@ -248,42 +232,9 @@ src
  └── prompts.rs
 ```
 
-In order to import the functions that we're going to write in `prompts.rs`, we should add `mod prompts;` under our first line, to inform the compiler about the existence of our new file. Your code should now look like this:
+Move the code from `src/main.rs` into `src/prompts.rs`. Rename `fn main()` to `pub fn intro()`. The new file should look like this.
 
-`src/main.rs`:
-
-```rust
-use std::io;
-mod prompts;
-
-fn prompt() -> bool {
-  let mut input = String::new();
-  io::stdin().read_line(&mut input).unwrap();
-
-  return input.to_ascii_lowercase().starts_with("y");
-}
-
-fn main() {
-  let answer = prompt();
-  // If the player's answer was yes, print a message
-  if answer == true {
-    println!("Yay! Your aspirations will give you some very good karma later in your life.");
-  // else, if the answer is no (or anything else!)
-  // print a different, less friendly message
-  } else {
-    println!("Boo, you're such a buzzkill!");
-  }
-}
-
-```
-
-You can read more about Rust modules here: https://doc.rust-lang.org/rust-by-example/mod.html
-
-We'll call `prompts::intro()` from `main.rs`, but that public function does not exist yet. Let's implement it in the `prompts` module now.
-
-Open the `src/prompts.rs` file, and paste the following:
-
-`src/prompts.rs`:
+`src/prompts.rs`
 
 ```rust
 use std::io;
@@ -296,9 +247,10 @@ fn prompt() -> bool {
 }
 
 pub fn intro() {
+  println!("Hello brave explorer! Want to embark on an adventure?");
   let answer = prompt();
   // If the player's answer was yes, print a message
-  if answer == true {
+  if answer {
     println!("Yay! Your aspirations will give you some very good karma later in your life.");
   // else, if the answer is no (or anything else!)
   // print a different, less friendly message
@@ -312,10 +264,10 @@ pub fn intro() {
 You'll notice that the code is similar, but it does have some minor changes:
 
 - The `mod prompts;` declaration belongs in `main.rs`; it does not go in `prompts.rs`.
-- We renamed the `main` function to `intro`. As `main` functions have a special naming for Rust, we had to change its name.
+- `intro` is our name for the opening scene. The program still starts in `main`.
 - We also added the `pub` modifier to `intro`, which allows `main.rs` to call it through `prompts::intro()`.
 
-Let's now use the function we wrote in `main.rs`. Replace all the code in `main.rs`'s `main` function with just a call to the intro function, like below:
+Now put these lines in the empty `src/main.rs`. The declaration `mod prompts;` tells Rust where to find the module.
 
 `src/main.rs`:
 
@@ -327,9 +279,11 @@ fn main() {
 }
 ```
 
-### Part 4.4: Writing a full game
+Run `cargo run` once more. You should still get the same two possible responses.
 
-In order to make the game more satisfying, fun and captivating, there needs to be more dialogue!
+### Part 4.5: Writing a full game
+
+Leave `src/main.rs` as it is and replace `src/prompts.rs` with the longer story below.
 
 `src/main.rs`:
 
@@ -354,7 +308,7 @@ fn prompt() -> bool {
 }
 
 // first prompt
-pub fn intro() -> () {
+pub fn intro() {
   println!("Someone's calling you, do you answer?");
 
   // if prompt() returns true, that's enough for rust to carry on!
@@ -368,7 +322,7 @@ pub fn intro() -> () {
 }
 
 // second prompt
-pub fn phone_answered() -> () {
+fn phone_answered() {
   println!("You hear the caller say: 'Hey, I know it's been a long time, you down to meet up?'");
   println!("Her voice seems vaguely familiar, and she sounds a bit distressed. Do you accept?");
 
@@ -382,7 +336,7 @@ pub fn phone_answered() -> () {
 }
 
 // third prompt
-pub fn challenge_accepted() -> () {
+fn challenge_accepted() {
   println!("You meet up with the old friend, and she hands you a bag full of cash.");
   println!("Your friend says: 'Here, don't ask questions, thanks.'");
   println!("Congratulations! You are now rich and have sufficiently covered your material necessities, but does that amount to true happiness? You may have won the game, but you haven't won at life.");
@@ -394,12 +348,7 @@ What's happening here is fairly straightforward: If the player answers their pho
 
 Not only do we trick the player by making them make the most obvious decisions, and then dropping them this moral nuclear bomb right on their faces, but we also get to set the ground for a sequel, should they decide that being given a lot of cash for free is _too good to be true!_
 
-Apart from the comments in the code itself, there are a few important details to note:
-
-- In this example, we have two possible answers, so the story takes two entirely different courses every time. Most videogames end up giving the player the illusion of choice by having them go through short-term consequences and then twisting the story in such a way so that it all works out the same way or in a slightly different way, and they ultimately end up giving you a different ending. Critically acclaimed titles, such as the **The Last of Us** and the **The Witcher** series, as well as **Night in the Woods**, **Mass Effect** or **Assassin's Creed** games do this.
-- Nevertheless, we still end up giving the player a different dialogue every time. In our case, it's just that nearly all of the wrong decisions throw the player out of the game.
-- You may want to handle all of the `if... else` clauses and the game logic in one function, instead of dealing with the logic all over the place. However, we believed that the way we wrote the example leaves room for more flexibility.
-- We also moved all the correct answers to their own function. to keep our code clearer
+Run `cargo run` three times. Try N, then Y followed by N, then Y followed by Y. Which path leads to `YOU WON!`? To make the game your own, change one ending into another question.
 
 Congrats! You've just written your first game in Rust. 🎉
 
@@ -420,8 +369,6 @@ Here are a few pointers:
 - [The Rust Programming Language - Data Types](https://doc.rust-lang.org/book/ch03-02-data-types.html)
 - [The Rust Programming Language - Patterns and Matching](https://doc.rust-lang.org/book/ch18-00-patterns.html)
 - [Are we game yet?](https://arewegameyet.rs)
-
-You can also check out this remix of this workshop's source code in case you get stuck, which implements some of the ideas:
 
 ### Part 6: Further Reading 📖
 

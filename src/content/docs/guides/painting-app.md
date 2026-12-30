@@ -8,10 +8,10 @@ source: "https://workshops.hackclub.com/painting_app/"
 license: "CC BY-SA 4.0"
 topics: [Web]
 languages: ["JavaScript", "CSS", "HTML"]
-difficulty: beginner
+difficulty: intermediate
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fed-b827-743a-bd61-5b4bce6b923b/0screen_shot_2021-01-18_at_6.21.41_pm.png"
-imported: true
+changed: improved
 ---
 
 In this workshop you'll learn how to make a painting application using HTML, CSS & JavaScript. Follow along with me and see how easy it is!
@@ -22,7 +22,7 @@ In this workshop you'll learn how to make a painting application using HTML, CSS
 
 This workshop requires some basic knowledge of HTML, CSS, & JavaScript. Don’t worry if you get stuck at some point in the workshop, everything is explained the best way for you to understand!
 
-You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/guides/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
+You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/docs/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
 
 ## HTML
 
@@ -48,7 +48,7 @@ Then, we are creating another `div` container with the class `colors`. This will
 </div>
 ```
 
-I've selected a few colors for you, but if you want to choose your own colors, Google "html hex code generator", pick a color, and replace one of the hexademical color values with whichever one you choose!
+I've selected a few colors for you, but if you want to choose your own colors, Google "html hex code generator", pick a color, and replace one of the hexadecimal color values with whichever one you choose!
 
 Finally, right after the `div` container with the class `colors`, we'll put 4 elements with the following values:
 
@@ -63,9 +63,9 @@ Finally, right after the `div` container with the class `colors`, we'll put 4 el
     <button value="#FFF"></button>
   </div>
 
-  <--! Here we put the 4 elements-->
+  <!-- Here we put the 4 elements -->
 
-  <input id="brush" type="range" value="1" min="1" max="5" step="1"></input>
+  <input id="brush" type="range" value="1" min="1" max="5" step="1">
   <button id="clear" type="button">Clear</button>
   <button id="save" type="button">Save</button>
   <br>
@@ -92,9 +92,9 @@ Now that we have our HTML document ready to go, we are going to start adding the
 So, the first thing we want to do, is to use the `onload` event, which runs a block of code when a given resource has loaded. In this case, we want our javascript file to run when the HTML document has finished loading.
 
 ```javascript
-window.onload() {
+window.onload = function () {
 
-}
+};
 ```
 
 If we don't do this, the JavaScript code we're about to write, which looks for specific elements in our HTML, may run before all of the HTML elements have loaded, and it won't find them.
@@ -365,9 +365,4 @@ Yay! you made it to the end of this workshop.
 
 You can always hack it and give it your own style. 
 
-### Live demos
-
-Here are some demos made by other people:
-- Old school painting app
-- [Painting application with more functionalities](https://github.com/bnjasim/paint-application-javascript)
-- Simplest painting app
+For more ideas, look at this [painting app with more functions](https://github.com/bnjasim/paint-application-javascript).

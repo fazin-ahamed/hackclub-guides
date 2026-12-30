@@ -1,6 +1,6 @@
 ---
 title: "Deploying a Site"
-description: "Publish a static site for free with GitHub Pages, Vercel or Netlify."
+description: "Publish a plain HTML site or a Vite build and test your live URL."
 topics: [Web]
 category: "Start here"
 order: 5
@@ -10,8 +10,9 @@ difficulty: beginner
 time: "30 minutes"
 source: https://github.com/hackclub/guide-to-web-dev/blob/main/guide/05-deploying-a-site.md
 license: none
+changed: rewritten
 ---
-Once your site works locally, "deploying" just means putting the files somewhere the public internet can reach. *Deploying* is the process of putting your code into the environment where people can see it. *Hosting* means keeping those files on a server that is always on.
+Once your site works locally, *deploying* it means putting the files somewhere the public internet can reach. *Hosting* means keeping them on a server that visitors can reach even when your computer is off.
 
 ## What you will build
 
@@ -19,101 +20,65 @@ A live web address for your site. Optionally, you will also connect your own cus
 
 ## What you need
 
-- A working static site: a folder of plain files such as `index.html` and `style.css`. A static site sends the same files to every visitor without running a server-side program.
-- A [GitHub](https://github.com) account. Your code will live in a GitHub *repository* (a project folder that Git tracks).
-- Optional: the GitHub Student Developer Pack, which gives you a free one-year custom domain from Namecheap. Hack Club's Hack Pack can get you approved for it.
+- The [click counter](/guides/guide-to-web-dev-03-javascript-basics/#worked-example) or another site you’ve made. For the counter you just need `index.html` and `app.js` in the same folder.
+- A [GitHub](https://github.com/) account and your project in a repository. Follow [Git & GitHub](/guides/guide-to-web-dev-04-git-and-github/) if you haven’t pushed it yet.
 
-If you don't have a site yet, the Hack Club workshop this guide draws on used a starter React app. Create React App is deprecated, so it uses [Vite](https://vite.dev) instead. You need [Node.js](https://nodejs.org) installed (it includes `npm`). In a terminal, type:
+## Step 1: Check what you’re deploying
 
-```shell
-npm create vite@latest my-awesome-app -- --template react
-cd my-awesome-app
+**Plain HTML, CSS and JavaScript** can go straight online. Open `index.html` locally, click the button and check that the count goes up. Make sure `index.html` is in the top level of the repository and the files it uses are on GitHub too.
+
+**Vite projects** need a build first. If you already use Vite, run these commands in the folder that contains `package.json`.
+
+```sh
 npm install
-npm run dev
+npm run build
+npm run preview
 ```
 
-You should see a preview of the app at `http://localhost:5173`. Press <kbd>Ctrl+C</kbd> in the terminal to stop it.
-
-## Step 1: Put your project on GitHub
-
-*Git* is a version control system that records changes to your files as *commits*. A *remote* is the copy of your repository on GitHub, and a *branch* is a line of commits (usually `main`).
-
-1. Turn your project folder into a Git repository and make a first commit. Stop the preview first if it's running:
-
-   ```shell
-   git init
-   git add .
-   git commit -m "Initial Commit"
-   ```
-
-   The `npm create vite@latest` command doesn't make a repository for you, so `git init` is still needed. If Git asks for your name and email address, set them once, then run the commit again:
-
-   ```shell
-   git config --global user.email "<your email>"
-   git config --global user.name "<your name>"
-   git commit -m "Initial Commit"
-   ```
-
-   You should see the commit finish without an error.
-
-2. Open [GitHub](https://www.github.com), sign in, and click the "New" button in the top left. Give the repository a unique name and click "create repository".
-
-3. On the screen that appears next, click the clipboard icon beside "…or push an existing repository" to copy the commands. Go back to your terminal, make sure you are inside your project folder, and paste them. The copied commands tell your local Git where the remote is and which branch to push to.
-
-4. When Git asks for a username and password, type your GitHub username, then paste a **personal access token** where the password goes. GitHub no longer accepts your account password here. To create a token, go to **Settings** → **Developer settings** → **Personal access tokens**, create one with access to your repository, and copy it. You can also set up an [SSH key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh) instead. In Codespaces you're usually signed in already.
-
-   You should see your files on the repository's page on GitHub. Refresh the page if they don't appear.
-
-A repository is public by default, which means anyone can copy your code. If you want the source to stay private, change the repository to private in its settings.
+Open the address printed by the preview command and test the site. Press **Ctrl+C** when you’re done. [Vite builds the site](https://vite.dev/guide/static-deploy.html) into `dist` by default. Push the source, including `package.json` and your lockfile, and let Netlify or Vercel build it again. You can leave `dist` out of Git.
 
 ## Step 2: Host the site
 
-Pick one option. Both are free and give you a live URL.
+Pick **one** of these options. Anyone with the live address may be able to see the files you publish, so check for private data first.
 
-### Option 1: GitHub Pages (great for plain static sites)
+### GitHub Pages for plain files
 
-1. In the repository, go to **Settings → Pages** (see [Git & GitHub](/guides/guide-to-web-dev-04-git-and-github/) if you need help with the repository).
-2. Under "Build and deployment", choose the branch (usually `main`) and folder (usually `/` or `/docs`).
-3. GitHub gives you a URL like `https://you.github.io/your-repo/`.
+1. In a public repository, go to **Settings → Pages**.
+2. Under **Build and deployment**, choose **Deploy from a branch**. Select `main` and `/ (root)`, then click **Save**.
+3. Give GitHub a few minutes to publish. Return to **Settings → Pages** and open **Visit site**. A project address usually looks like `https://you.github.io/your-repo/`.
 
-   You should see your site at that URL. Every time you push, the site rebuilds automatically.
+If your script or styles are missing, check the spelling and capitalization of the file names. Use a relative path such as `./app.js`. A path starting with `/` goes to the root of the domain, outside your project folder. For more help, see [GitHub’s publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
-### Option 2: Netlify or Vercel (a bit more powerful)
+### Netlify for plain files or Vite
 
-The steps below use Netlify. Vercel works the same way: sign in with GitHub, import the repository, and leave the defaults for a plain static site.
+1. Sign in to [Netlify](https://www.netlify.com/). On **Projects**, select **Add new project → Import an existing project**.
+2. Choose **GitHub**, grant access to your repository and select it. Choose the branch you pushed, usually `main`.
+3. For plain files at the root, leave the build command empty and use `.` as the publish directory. For Vite, set **Build command** to `npm run build` and **Publish directory** to `dist`.
+4. Start the deployment. When it finishes, open the address ending in `.netlify.app`. If the build fails, open the deploy log and look for the first error. Check [Netlify’s project guide](https://docs.netlify.com/manage/projects/add-new-project/) if you get stuck.
 
-1. Go to [Netlify](https://www.netlify.com), log in (or create an account), and click "New site from Git".
-2. Select "GitHub" as the provider, scroll down to find your repository, and click "Deploy Site".
-3. Click "Domain Settings". Netlify gives you a generated address that you can open to see your site.
+### Vercel for plain files or Vite
 
-   You should see your project at that address. Both Netlify and Vercel redeploy on every push and give you preview URLs for branches.
+Sign in to [Vercel](https://vercel.com/), import the GitHub repository as a new project and select **Deploy**. For a plain site at the root use the **Other** preset and leave the build command empty. For [Vite](https://vercel.com/docs/frameworks/frontend/vite), check that Vercel detected the framework and that the output directory is `dist`. Open the deployment URL when it’s ready.
 
-## Step 3: Add a custom domain (optional)
+## Step 3: Check the live page
 
-Netlify's default address is hard to remember, so you can connect your own domain. Think of DNS records as the "postage information" that tells the internet where to send requests for your domain.
+Open the live URL in a private browser window. If you deployed the click counter, try the button. In your local `index.html`, change the text inside `<title>`. If there’s no title yet, add `<title>My first deployment</title>` inside `<head>`. The counter has no `<head>` yet, so put `<head><title>Click counter</title></head>` just before `<body>`. Save the file, then commit and push from your project folder.
 
-1. Get a free one-year domain from [Namecheap Education](https://nc.me) using your GitHub account. You don't need a credit card for this.
-2. In Netlify's Domain Settings, click "Add custom domain", type the domain you got from Namecheap, and click "Verify".
-3. If Netlify says your domain already has an owner, click "Yes, add domain".
-4. Copy the `.app` link shown on the Domain Settings screen. You will register it with your domain on Namecheap.
-5. Sign in to `namecheap.com` with the account you used to get the domain. On the Dashboard, click **Manage**, then **Advanced DNS**.
-6. Click "Add New Record". Choose `CNAME` from the dropdown. Type `www` in the Host field. Paste the `.app` link into the Value field. Leave TTL on "Automatic", then click the green check mark.
+```sh
+git add index.html
+git commit -m "Update the page title"
+git push
+```
 
-   A CNAME (Canonical Name) record makes one hostname point to another. When a DNS client requests a name that is a CNAME, the lookup repeats with the new hostname. Here, `www` points to your Netlify site.
+Wait for the deployment to finish, then reload the live URL. When the title in the browser tab changes, you’ve tested the whole trip from your editor to a visitor’s browser.
 
-7. Wait a while. You should see your domain shown in green on Netlify's Domain Settings screen. Then type your new domain into a browser's address bar.
+### Add a custom domain (optional)
 
-Netlify's [custom domain docs](https://docs.netlify.com/domains-https/custom-domains/) cover more options.
+The generated address is enough to share your site. If you already own a domain and chose Netlify, open the project’s **Domain management** page and add your domain. Follow [Netlify’s DNS instructions](https://docs.netlify.com/manage/domains/get-started-with-domains/) for the exact host and value to enter at your DNS provider. For a `www` CNAME, use the target hostname without `https://` or a trailing slash. Keep existing records for other services, such as email. Check that the new address opens over HTTPS once DNS and certificate setup finish.
 
 ## What actually happens
 
 Your files (`index.html`, `style.css`, etc.) get copied onto a server that's always on and connected to the internet. Visiting the URL just downloads those files to the visitor's browser — same as opening them locally, except now anyone can reach them.
-
-## Where to go next
-
-- **Subdomain**: A subdomain such as `workshops.yoursite.com` is a separate web address from your root domain. Many sites redirect `example.com` to `www.example.com`, so check the [www vs non-www](https://seranking.com/blog/www-vs-non-www/) difference when you set up your domain.
-- **Free email forwarding**: Some domain providers, such as Namecheap, can forward mail sent to `you@yourdomain.com` to an email account you already use.
-- **Open or closed source**: If you want others to see your code, choose an [open source license](https://opensource.org/licenses) (the [choosealicense.com](https://choosealicense.com) site can help). If you don't, keep the repository private.
 
 Congrats! You now know the basics of web development.
 

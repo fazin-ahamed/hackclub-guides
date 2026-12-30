@@ -75,7 +75,7 @@ The introduction to a challenge that ran in July 2018.
 
 The introduction to a challenge Hack Club ran with repl.it. The challenge is over.
 
-Try instead: [Sketch Together](/guides/collaborative-sketch/). [Read the original](https://github.com/hackclub/hackclub/tree/main/workshops/p5_challenge).
+Try instead: [Shared Canvas API](/guides/api-canvas/). [Read the original](https://github.com/hackclub/hackclub/tree/main/workshops/p5_challenge).
 
 ## Soccer
 
@@ -99,7 +99,7 @@ A journal that stays in your browser. It needs Cloud9, which has closed.
 
 A drawing a machine learning model finishes for you. Its starter project was on Repl.it and is no longer available to copy.
 
-Try instead: [Sketch Together](/guides/collaborative-sketch/). [Read the original](https://github.com/hackclub/hackclub/tree/main/workshops/interactive_sketch).
+Try instead: [Shared Canvas API](/guides/api-canvas/). [Read the original](https://github.com/hackclub/hackclub/tree/main/workshops/interactive_sketch).
 
 ## Workshop wishlist
 

@@ -13,6 +13,7 @@ difficulty: beginner
 time: "1 hour"
 imported: true
 last_checked: 2026-12-19
+changed: improved
 ---
 
 In this workshop, we will be creating your first npm package and then we will be publishing it. This workshop will be a quick read and will be fun to do 🤠 So let’s get started!
@@ -45,9 +46,7 @@ You need to have Node.js and npm installed in your system.
 
 ### Node.js
 
-[Node.js](https://nodejs.org/en/) is an open-source cross-platform JavaScript runtime. Install a currently supported LTS release from the [Node.js download page](https://nodejs.org/en/download/); this workshop was originally written using Node 12.18.3, which is an outdated version recommendation.
-
-You can download Node.js from [here](https://nodejs.org/en/download/).
+[Node.js](https://nodejs.org/en/) is an open-source cross-platform JavaScript runtime. Install a currently supported LTS release from the [Node.js download page](https://nodejs.org/en/download/).
 
 ![node js Image](https://cdn.hackclub.com/01a28fea-ab7b-7feb-9cb0-0fdeeed2d272/7nodejs.svg)
 
@@ -59,15 +58,14 @@ To check Node.js is working fine type **node -v** in your terminal, if a version
 
 An npm account is required for publishing an npm package. So make sure you have an npm account before proceeding further.
 
-Creating an npm account is very simple, just follow instructions from this 
-<a href="https://docs.npmjs.com/creating-a-new-npm-user-account" target="blank" >link</a> to create your npm account.
+[Create an account](https://docs.npmjs.com/creating-a-new-npm-user-account), verify your email and set up [two-factor authentication](https://docs.npmjs.com/requiring-2fa-for-package-publishing-and-settings-modification/) for publishing from your terminal. Save your recovery codes somewhere safe.
 
-After that **login to your npm** via terminal using the following command:
+Run these commands one at a time. Follow the sign-in link from `npm login` and check that `npm whoami` prints your username.
+
 ```bash
 npm login
+npm whoami
 ```
-
-You can also take help from this <a href="https://docs.npmjs.com/creating-a-new-npm-user-account#testing-your-new-account-with-npm-login)" target="blank" >link</a> to login into your npm account.
 
 ![that was easy gif](https://cdn.hackclub.com/01a28fea-b0ed-784c-a4d1-74bee42e207d/3itwaseasy.gif)
 
@@ -96,7 +94,7 @@ Okay, so now we will discuss some questions that may arise from the above steps 
 
 The above command will create a **package.json** file for your project. You need to fill some meta information when you run this command like name, version and description etc. 
 
-The -y ( it is a command line flag ) **will autofill these fields** with the defualt values for them and write them to your package.json file!
+The -y ( it is a command line flag ) **will autofill these fields** with the default values for them and write them to your package.json file!
 
 ### What is this package.json file?
 
@@ -134,11 +132,11 @@ Go to [https://npmjs.com](https://npmjs.com) and then login with your npm regist
 
 Okay, so now you are wondering why we are using @username/packagename format for naming our package. For someone to install a package, npm needs to uniquely verify it. It uses the package name to verify what package the user wants to install.
 
-It is very common that the package name you want to use might already be taken away. Hence every npm user has an option to create a [scoped package](https://docs.npmjs.com/using-npm/scope.html).
+It is very common that the package name you want to use might already be taken away. Hence every npm user has an option to create a [scoped package](https://docs.npmjs.com/cli/using-npm/scope/).
 
 Each npm user/organization has its own scope, and only you can add packages to your scope. This means you don’t have to worry about someone taking your package name ahead of you.
 
-So, here in our case @username is acting as a scope and all the packages with this scope will be grouped together in a common directory. As the scope is unique for every user, hence we all will have our packages with the same name but with a differen scope! npm is so smart😎
+So, here in our case @username is acting as a scope and all the packages with this scope will be grouped together in a common directory. As the scope is unique for every user, hence we all will have our packages with the same name but with a different scope! npm is so smart😎
 
 ![smartdog gif](https://cdn.hackclub.com/01a28fea-c6f2-754c-a58d-f051ae72c043/9smartdog.gif)
 
@@ -194,7 +192,9 @@ This will make sure that we can import our arithmetic functions in another node 
 
 ## Publishing your package!
 
-Now, we will be publishing this npm package. Open your project folder inside the terminal and type:
+First, run `node -e "console.log(require('./').add(1, 2))"` in your project folder. You should see `3`. Run `npm pack --dry-run` and check that the file list includes `index.js` and no secrets.
+
+When you’re ready to make your package public, run the following command and complete npm's authentication prompt. Have your second factor handy for each publish.
 
 ```bash
 npm publish --access public
@@ -240,21 +240,9 @@ After making all these changes your file will look like this:
 
 ![indexjs2 image](https://cdn.hackclub.com/01a28fea-d6ea-76ef-a9ba-c921c00a6260/0indexjs2.png)
 
-## Now publish this change 
+## Preparing an update
 
-Now, open your project inside a terminal and type the following command to publish it:
-
-```bash
-npm publish
-```
-
-We are not adding **--access public** because during the first publish we made it clear that it is going to be a public package.
-
-Now, press the **Enter key** and see what you get.
-
-![error image](https://cdn.hackclub.com/01a28fea-d9a4-7ef6-a9cb-b23bd287d2f8/0error.png)
-
-Yes, you are right! what you have in front of you is an error. In npm we can't publish a package again with the same version. So we have to change the version number of our package before we publish the package.
+npm won't let us publish the same version twice. We've added a function, so let's pick a new version before publishing again.
 
 ### How should I decide the version number?
 
@@ -330,7 +318,7 @@ npm install @bajpai244/calculator
 
 ![testcommands image](https://cdn.hackclub.com/01a28fea-e715-71ab-a002-78daa0292560/7testcommands.png)
 
-### What happend in the above two commands?
+### What happened in the above two commands?
 
 The first command made our package.json file and second command installed our npm package to our test project.
 
@@ -382,7 +370,7 @@ This is what it will look like:
 
 ![testoutput image](https://cdn.hackclub.com/01a28fea-ec33-7fd1-b545-9887a8cb0560/4testoutput.png)
 
-We will get the output of our file logged on the terminal.
+Look for `2`, `2`, `9`, `5` and `0`, one result per line. That last zero checks the new remainder function.
 
 ## Done!
 
@@ -396,8 +384,4 @@ You will still encounter more challenges in your journey as a package-manager an
 
 ## Next Steps!
 
-I know it feels awesome to make it but don't stop here, Create whatever you can from this crazy trick and share it with us in the [`#ship`](https://app.slack.com/client/T0266FRGM/C0M8PUPU6) channel of [Hack Club's Slack](https://hackclub.com/slack/).
-
-![nailed it gif](https://cdn.hackclub.com/01a28fea-f0ec-7e5d-a1ef-5b9d190e145c/4nailedit.gif)
-
-I am available on Hack Club's Slack by the username **Harsh Bajpai**, If you have any doubt or query regarding this workshop then feel free to reach out to me!
+Try adding a power function. What version number should it get? Test it locally before you publish it.

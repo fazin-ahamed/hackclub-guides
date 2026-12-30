@@ -12,66 +12,29 @@ difficulty: intermediate
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28ff1-0946-7098-bb75-e3cf773470e3/0screen_shot_2020-12-08_at_9.38.36_am.png"
 imported: true
+changed: rewritten
 ---
 
-<s>Having a plain old profile picture is so 2020. </s> Having a Slack Profile Picture that changes throughout the day is a great way to mix things up on Slack. In this workshop, we'll be learning how to make a dynamic profile picture that changes as the day progresses. We'll be using Node.js deployed as a [Vercel](https://vercel.com) Serverless Function and triggered by [cron-job.org](https://cron-job.org/en/). You'll be learning the basics of getting a Slack User Token, creating a Node.js program and deploying that program as a serverless function.
+What if your Slack profile picture changed from a sunrise to a night sky as the day went on? We'll write a Node.js program, deploy it as a [Vercel](https://vercel.com) function and trigger it with [cron-job.org](https://cron-job.org/en/).
 
 ## Obtaining a Slack Token
 
-In my opinion this is the most painful part of this process.
+Use a Slack workspace where you can install apps and change your own photo. Save your original photo so you can put it back later.
 
-To begin you will need to be a member of a Slack Workspace. The easiest way to join one is to join [Hack Club's](https://hackclub.com/slack).
-
-Then visit the [Slack "Build" page](https://api.slack.com/apps). Click the large green button that says `Create an App` and select `From scratch` on the next screen.
-
-Name it whatever you'd like, and choose the workspace you'd like the app to be for.
-
-On the next screen, find the `Add features and functionality` section and select `Permissions`.
-
-  
-![Slack API Configuration Screen with an arrow pointing to permissions](https://cdn.hackclub.com/01a28ff0-d9f9-7ed6-bd4f-bf6c4cc9d53a/0screenshot_2020-11-19_at_11.50.18_pm.png)
-
-  
-
-On this screen, scroll down to the `User Token Scopes` section and select the button that says `Add an OAuth Scope`.
-
-  
-
-![OAuth Scope Selection on Slack API page](https://cdn.hackclub.com/01a28ff0-dc8a-734b-8923-f0e4cc3f804e/0screenshot_2020-11-19_at_11.55.09_pm.png)
-
-  
-
-In the pop-up box that follows, select `users.profile:write` and add that scope.
-
-  
-
-![OAuth Scope Selection on Slack API page completed](https://cdn.hackclub.com/01a28ff0-e082-7232-80fd-0399ccfd8ce9/0screenshot_2020-11-20_at_12.00.03_am.png)
-
-  
-
-Scroll to the top of the page, click `Install to Workspace`, then `Allow` and then you will receive a token in return.
-
-  
-
-![Sample Token from Slack](https://cdn.hackclub.com/01a28ff0-e2e8-761a-9891-3f88cb0ddf3e/0screenshot_2020-11-20_at_12.05.54_am.png)
-
-  
-
-Copy the generated token and store it in a safe space. Don't share it with anyone else (this is a fake token in the image, don't worry).
-
-  
+1. Open [Your Apps](https://api.slack.com/apps), choose **Create an App**, then **From scratch**. Give your app a name and select the workspace.
+2. Under **OAuth & Permissions**, find **User Token Scopes**. Add `users.profile:write`. This lets the app change your own profile.
+3. Install the app to your workspace and approve the permission. If your workspace requires an admin’s approval, wait for that before continuing.
+4. Copy the **User OAuth Token**. Keep it private. Anyone who has it can change your profile.
 
 ## Building our program
 
-To get started, [set up a Node.js project](/guides/place-to-code/#nodejs) on your own computer. Then add the two packages we'll use, by running this in the terminal:
+To get started, [set up a Node.js project](/docs/place-to-code/#nodejs) on your own computer. Then add the two packages we'll use, by running this in the terminal:
 
 ```sh
 npm install axios @slack/web-api
 ```
 
-Let's get going by adding your Slack token to your environment variables. What are environment variables? These are super secret variables that you don't want to store publicly.
-
-Make a file called `.env`, and paste your Slack OAuth token into it:
+Add `.env` and `node_modules` on separate lines in `.gitignore` before you commit anything. Make a file called `.env` and paste your Slack user token into it:
 
 ```sh title=".env"
 SLACK_TOKEN=paste-your-token-here
@@ -91,9 +54,9 @@ Next, let's create a data object with each of our images. Replace each URL with 
 
 ```javascript
 const images = {
-  "morning": "https://images.unsplash.com/photo-1517188206596-1e1f7c954177?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1650&q=80",
-  "afternoon": "https://images.unsplash.com/photo-1566452348683-91f934cd9051?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=2090&q=80",
-  "night": "https://images.unsplash.com/photo-1519446251021-1c4ee77fec1e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=913&q=80"
+  "morning": "https://images.unsplash.com/photo-1517188206596-1e1f7c954177?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&fm=jpg&fit=crop&w=800&h=800",
+  "afternoon": "https://images.unsplash.com/photo-1566452348683-91f934cd9051?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&fm=jpg&fit=crop&w=800&h=800",
+  "night": "https://images.unsplash.com/photo-1519446251021-1c4ee77fec1e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&fm=jpg&fit=crop&w=800&h=800"
 }
 ```
 
@@ -117,17 +80,17 @@ const image = await axios.get(images.afternoon, {
 });
 ```
 
-Awesome! We now have the image, let's set it to our profile picture on Slack. We can do this using the [users.setPhoto](https://api.slack.com/methods/users.setPhoto) API endpoint.
+Awesome! We now have the image, let's set it to our profile picture on Slack. We can do this using the [users.setPhoto](https://docs.slack.dev/reference/methods/users.setPhoto/) API endpoint.
 ```javascript
-const client = new  WebClient();
-const slackRequest = await client.users.setPhoto({
+const client = new WebClient();
+await client.users.setPhoto({
   image: image.data,
   token: process.env.SLACK_TOKEN
 });
 ```
 In the above code we are creating an instance of the Slack Web API Client. Then we make a request to the users.setPhoto API endpoint, with our image data and our token. We need the token so that Slack knows who we are and that we are allowed to make this change. We're sending the data as an array buffer, these are a bit complicated but if you're curious you can read more about them [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer).
 
-Now to run this function, just add the following to the bottom of you `index.js` file:
+Now to run this function, just add the following to the bottom of your `index.js` file:
 
 ```javascript
 setPFP()
@@ -142,21 +105,15 @@ Sooooo it may be the afternoon for you but it may not ¯\\\_(ツ)_/¯
 
 Try changing `images.afternoon` to `images.morning` and running your program. You should see a different image as your profile picture after a couple of seconds.
 
-To do so we'll need to know how many hours have passed in the day, right?
+We need the hour in your time zone. A server might be running on a different clock, so put this at the **start** of `setPFP`. I live in Singapore. Replace `Asia/Singapore` with your own time zone, like `Europe/London`.
 
 ```javascript
-var hour = new Date().getHours()
+const hour = Number(new Intl.DateTimeFormat('en', {
+  timeZone: 'Asia/Singapore', hour: 'numeric', hourCycle: 'h23'
+}).format(new Date()))
 ```
 
-Add this code to your program at the **start** of your function, it creates a variable and assigns it the value of how many hours have passed. On your own computer that's your own time. A server usually runs on UTC, though, so once this is online the hours won't be yours. That's why we'll use the UTC hour everywhere, and add or remove the offset for your region.
-
-For example, I live in Singapore so my timezone is UTC+8 and has an offset of +8 so I would write:
-
-```javascript
-var hour = (new Date().getUTCHours() + 8) % 24
-```
-
-The `% 24` starts again at 0 after midnight, so 20 + 8 becomes 4 and not 28.
+This gives a number from 0 to 23 and follows daylight saving changes for the place you picked.
 
 Now let's set the image based on hours using a couple of `if` statements and an `else` statement:
 
@@ -185,12 +142,14 @@ We want to replace our original image fetching code block with this to make our 
 const { WebClient } = require('@slack/web-api');
 const axios = require('axios').default;
 const images = {
-  "morning": "https://images.unsplash.com/photo-1517188206596-1e1f7c954177?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1650&q=80",
-  "afternoon": "https://images.unsplash.com/photo-1566452348683-91f934cd9051?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=2090&q=80",
-  "night": "https://images.unsplash.com/photo-1519446251021-1c4ee77fec1e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=913&q=80"
+  "morning": "https://images.unsplash.com/photo-1517188206596-1e1f7c954177?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&fm=jpg&fit=crop&w=800&h=800",
+  "afternoon": "https://images.unsplash.com/photo-1566452348683-91f934cd9051?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&fm=jpg&fit=crop&w=800&h=800",
+  "night": "https://images.unsplash.com/photo-1519446251021-1c4ee77fec1e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&fm=jpg&fit=crop&w=800&h=800"
 } 
 async function setPFP() {
-  var hour = (new Date().getUTCHours() + 8) % 24
+  const hour = Number(new Intl.DateTimeFormat('en', {
+    timeZone: 'Asia/Singapore', hour: 'numeric', hourCycle: 'h23'
+  }).format(new Date()))
   let image
   if (5 <= hour && hour < 12) {
     image = await axios.get(images.morning, {
@@ -208,7 +167,7 @@ async function setPFP() {
     });
   }
   const client = new WebClient();
-  const slackRequest = await client.users.setPhoto({
+  await client.users.setPhoto({
     image: image.data,
     token: process.env.SLACK_TOKEN
   });
@@ -218,93 +177,32 @@ setPFP()
 ```
 ## Making it serverless on Vercel
 
-Serverless is basically a buzz word by hosting companies that means running code server side, without managing your own server. Yep, it's not really serverless.
+A function lets us run this code when a request arrives, even if our laptop is shut.
 
-Anyhow, we'll need to move our code inside of an `api` folder. So create a new folder called `api` , create a `index.js` file in there and copy all of your code into it.
-
-Now we'll need to replace `setPFP()` with:
+Move `index.js` into a new `api` folder and rename it `photo.js`. Keep `package.json`, `.gitignore` and `.env` in the project root. Replace **only the last line**, `setPFP()`, with this handler:
 
 ```javascript
 module.exports = async (req, res) => {
+  const secret = process.env.CRON_SECRET
+  if (!secret || req.headers.authorization !== 'Bearer ' + secret) {
+    return res.status(401).send('Unauthorized')
+  }
   await setPFP()
-  res.send("Started changing your PFP!")
+  res.status(200).send('Profile picture updated!')
 }
 ```
-That's all the code changes we'll need. Now we need to deploy it!
 
-First, we'll add it to GitHub (a code hosting platform). If you don't have an account please register one [here](https://github.com) and then come back :)
+That check keeps random visitors from changing your photo. Use a password manager to generate a long random password for `CRON_SECRET`. Keep it separate from your Slack token.
 
-Before anything else, make a file called `.gitignore` so your token and your packages stay on your computer:
-
-```txt title=".gitignore"
-.env
-node_modules
-```
-
-Then put your project in a new repository. In VS Code, open **Source Control** on the left and click **Publish to GitHub**. Choose a private repository.
-
-Now head to vercel.com and register for an account.
-
-Once you have registered for Vercel, visit [vercel.com/new](https://vercel.com/new) and connect your GitHub account:
-
-![Vercel Git Repo Button](https://cdn.hackclub.com/01a28ff0-eefc-780f-a901-d4728fbb1340/0screenshot_2020-11-21_at_5.52.09_pm.png)
-
-Choose your repository from the list, click import, and then deploy!
-
-![Congrats page](https://cdn.hackclub.com/01a28ff0-f122-7c71-bf1d-c8448ae9d45e/0screenshot_2020-11-21_at_5.56.17_pm.png)
-
-If all goes to plan you should see this page, yay!! We have deployed it. Now we need to configure our environment variables. Open the dashboard up.
-
-![Click to open dashboard](https://cdn.hackclub.com/01a28ff0-f36d-777d-beff-788fa7355f52/0screenshot_2020-11-21_at_5.59.06_pm.png)
-
-Then open up the settings:
-
-![Open settings](https://cdn.hackclub.com/01a28ff0-f5bb-7044-9f46-5ea95a0f9a8e/0screenshot_2020-11-21_at_6.00.33_pm.png)
-
-Create an environment secret for your Slack token with the following settings:
-
-![Add env variable](https://cdn.hackclub.com/01a28ff0-f810-7431-9d99-1c681fd4a8cb/0screenshot_2020-11-21_at_6.05.48_pm.png)
-
-Now we need to redeploy our app. You can do this by going to Deployments:
-
-![Deployments button](https://cdn.hackclub.com/01a28ff0-fa9a-7909-ba95-f98c968a6fbd/0screenshot_2020-11-21_at_6.10.44_pm.png)
-
-Then select the top one:
-
-![Selecting the top one](https://cdn.hackclub.com/01a28ff0-fce5-7904-aded-252c89e56d31/0screenshot_2020-11-21_at_6.12.10_pm.png)
-
-Then in the top right, click the three dots and then the redeploy button.
-
-![Redeploy button location](https://cdn.hackclub.com/01a28ff0-ff53-76f3-840c-580e6c051db6/0screenshot_2020-11-21_at_6.13.35_pm.png)
-
-Now try visiting `/api` on your url. You should see your profile picture change on Slack ;) Check it out! But... we don't want to have to visit this URL every time. So, let's automate that.
+1. In VS Code, open **Source Control** and choose **Publish to GitHub**. Check that `.env` is excluded and choose a private repository.
+2. Open [New Project on Vercel](https://vercel.com/new), connect your GitHub account and import that repository.
+3. Under **Environment Variables**, add `SLACK_TOKEN` with the user token and `CRON_SECRET` with your new password. Deploy. If you add them later under **Settings → Environment Variables**, redeploy for the change to take effect.
+4. Open `/api/photo` on your production URL. You should see **Unauthorized**. That means the function rejected the request because it didn’t have the password.
 
 ## Scheduling a trigger
 
-Now let's schedule when to trigger this API. Head on over to cron-job.org and create a new account.
+Create a job on [cron-job.org](https://cron-job.org/en/). Paste your full production URL, for example `https://your-project.vercel.app/api/photo`, and choose **GET**. In the advanced settings, add a request header named `Authorization` with the value `Bearer YOUR_PASSWORD`. Replace `YOUR_PASSWORD` with the value of `CRON_SECRET` and keep the space after `Bearer`. Your Slack token stays on Vercel.
 
-Once you've logged into that account, click `Cronjobs`.
+Pick the same time zone as your code. Set the schedule to run daily at 05:00, 12:00 and 20:00, when the image changes. For a custom cron schedule, use `0 5,12,20 * * *`. Save and run a test. Check the job history for status 200 and check your photo on Slack. A 401 means you should check the header and the Vercel password.
 
-![Cronjobs button](https://cdn.hackclub.com/01a28ff1-01ed-7a06-a5ff-1e5504fddfc3/0screenshot_2020-11-22_at_1.42.39_pm.png)
-
-Then create a new one!
-
-![Create new button](https://cdn.hackclub.com/01a28ff1-0433-7024-9758-1c404086e7fb/0screenshot_2020-11-22_at_1.43.43_pm.png)
-
-Fill in the form with the following settings and click create:
-
-![Recommended Settings](https://cdn.hackclub.com/01a28ff1-0676-7a5b-98d6-a145b17e59a7/0screenshot_2020-11-22_at_1.45.03_pm.png)
-
-And wow... we're done!! Now throughout the day your profile picture will change depending on the time.
-
-## Hacking
-
-Slack profile pictures are semi-unexplored territory but there's certainly a lot of hacking potential in them! So go make something EPIC!
-
-Here are a couple of examples of cool Slack profile picture hacks:
-
- - Build a web dashboard focused on your PFP. Here's [an example](http://change-my-pfp.now.sh) of one I made, here's [the source](https://github.com/sampoder/pfp).
- - Have random photos on a cycle for your profile picture, check out [my Slack profile](https://hackclub.slack.com/archives/DT08DHJKF/) as an example and here's [the source](https://github.com/sampoder/pfp/blob/7e6294bfed50b6c7a0867e84c67b415f1213b179/pages/api/set-profile.js#L12).
- - Let others set your profile picture (WARNING: weird stuff can happen), [here's an example](https://draw.clb.li) made by Caleb and here's [the source](https://github.com/cjdenio/draw-on-avatar) for their app.
-
-Make something cool? Awesomeeee!!!! Share it on [#ship](https://hackclub.slack.com/archives/C0M8PUPU6/) in the Slack and tag me with [@sampoder](https://hackclub.slack.com/archives/DT08DHJKF/)!
+To stop the changes, disable the scheduled job and restore your original photo in Slack. You can also remove the app from your workspace.

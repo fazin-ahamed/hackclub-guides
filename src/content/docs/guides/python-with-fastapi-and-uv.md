@@ -15,23 +15,19 @@ languages: ["Python", "Bash"]
 difficulty: beginner
 time: "30 minutes"
 imported: true
+changed: improved
 ---
-
-
-:::note[First written for RaspAPI]
-RaspAPI was a Hack Club program that has ended, so its points, tiers and prizes no longer apply. The guide itself still works.
-:::
 
 Let's build a simple API with **FastAPI** with Python! Before we get started, make sure you have `uv` [installed](https://docs.astral.sh/uv/getting-started/installation/). This lets us use **virtual environments**, which keeps each project in its own isolated space.
 
-FastAPI automatically generates documentation for your API at `/docs` and `/redoc`, so that's one less requirement to worry about!
+FastAPI automatically generates documentation for your API at `/docs` and `/redoc`, so you don't have to write it by hand!
 
-To create a new project, create a new directory and navigate into it. Then, run `uv init` to set up a new uv project:
+To create a new project, create a new directory and navigate into it. Then, run `uv init --no-package` to set up a new uv project. The `--no-package` flag gives us a simple project with a `main.py` file at the top level.
 
 ```bash
 mkdir myraspapi
 cd myraspapi
-uv init
+uv init --no-package
 ```
 
 Next in our terminal, let's install FastAPI and uvicorn (the server that will run our API) into our virtual environment:
@@ -42,29 +38,31 @@ uv add fastapi uvicorn
 
 Open that folder in your editor of choice. You'll notice a few files here set up for you. Our code will sit in `main.py`, so let's open it up.
 
-> **Note:** If you ever run into an error such as `ModuleNotFoundError: No module named 'fastapi'`, try running `source .venv/bin/activate` to manually activate the virtual environment created by uv. If you use `uv run` to run your code, this shouldn't occur, but if you use `python main.py` or something similar, you might run into this issue.
-
-Next, let's add some code to `main.py` to create our very first API endpoints!
+Next, let's replace everything in `main.py` with this to create our very first API endpoint!
 
 ```python
 from fastapi import FastAPI
-import uvicorn
 
 app = FastAPI()
+
 @app.get("/hello")
 def hello():
     return {"message": "Hello, RaspAPI!"}
-
-uvicorn.run(app)
 ```
+
+`app` is your API, and `@app.get("/hello")` tells it to run the function underneath whenever someone sends a `GET` request to `/hello`. Whatever the function returns is sent back as JSON.
 
 And let's run it:
 
 ```bash
-uv run main.py --reload
+uv run uvicorn main:app --reload
 ```
 
+`main:app` means "the `app` object inside `main.py`". `uv run` runs uvicorn inside your project's virtual environment.
+
 > **Note:** The `--reload` flag makes sure the server restarts whenever you make changes to the code. When you deploy your API later, you can remove this.
+
+> **Note:** If you ever see `ModuleNotFoundError: No module named 'fastapi'`, you are probably running something outside the virtual environment. Start the command with `uv run`, as above.
 
 You should see something like:
 
@@ -85,9 +83,11 @@ Ctrl-click or open `http://localhost:8000/hello` in your browser, and you should
 
 Great! You've built your first API endpoint with FastAPI. Now, any Python code you write inside that function will run whenever someone accesses that endpoint.
 
+Leave the server running. Add each of the following snippets to the bottom of `main.py` and save, and the server will reload on its own.
+
 ## CORS
 
-Side note: CORS (Cross-Origin Resource Sharing) is a security feature in web browsers that allows requests to your API from domains of your choice (by default, none). If you want to allow requests from any domain through the browser, make sure to add the following code to your `main.py`:
+Side note: CORS (Cross-Origin Resource Sharing) is a security feature in web browsers. By default, JavaScript on a website at a different address can't read your API's responses unless your API says that address is allowed. If you want to allow requests from any website through the browser, make sure to add the following code to your `main.py`:
 
 ```python
 from fastapi.middleware.cors import CORSMiddleware
@@ -112,7 +112,7 @@ def double(x: int):
     return {"result": x * 2}
 ```
 
-Notice the type hint we added to `x`? FastAPI uses that to automatically validate the input and generate documentation. If you don't provide a value for `x` or if you provide a non-int, it'll error out with a message like this:
+Open http://localhost:8000/double?x=21 and you'll get `{"result":42}`. Notice the type hint we added to `x`? FastAPI uses that to automatically validate the input and generate documentation. If you don't provide a value for `x` or if you provide a non-int, it'll error out. Leaving `x` out gives a message like this:
 
 ```json
 {
@@ -127,6 +127,8 @@ Notice the type hint we added to `x`? FastAPI uses that to automatically validat
 }
 ```
 
+and `?x=abcdef` gives this:
+
 ```json
 {
   "detail": [
@@ -140,13 +142,15 @@ Notice the type hint we added to `x`? FastAPI uses that to automatically validat
 }
 ```
 
-Path parameters are part of the URL itself, like this: `https://raspapi.halceon.dev/guides/{type}/{guide_id}`. To parse path parameters, we also add them as function parameters, and specify that in the route.
+Path parameters are part of the URL itself, like this: `https://example.com/guides/{type}/{guide_id}`. To parse path parameters, we also add them as function parameters, and specify that in the route.
 
 ```python
 @app.get("/hello/{name}")
 def hello_name(name: str):
     return {"message": f"Hello, {name}!"}
 ```
+
+Try http://localhost:8000/hello/Sam.
 
 Body parameters are used when sending more data - you'll need this for your POST request. To parse it, we can use a library called Pydantic, which creates data models and lets us validate against them. Sounds complicated, but it's actually really easy!
 
@@ -163,9 +167,9 @@ def eat_jellybeans(jellybeans: JellyBeans):
     return {"message": f"You ate {jellybeans.quantity} {jellybeans.color} {jellybeans.flavor} jellybeans!"}
 ```
 
-These requests cannot be made easily through the browser, so I would suggest using a tool like Postman/Insomnia/etc. to test them out. My tool of choice is called Yaak, and I've heard good things about Hoppscotch (in-browser) as well.
+Typing a URL into the address bar only sends `GET` requests, so to test this one, open http://localhost:8000/docs, click `POST /eatbeans`, then **Try it out**, edit the example body and click **Execute**. You can also use a tool like Postman or Insomnia. My tool of choice is called Yaak.
 
-Lastly, a few notes on documentation - it'll automatically generate docs at `/docs` and `/redoc`. You can add a docstring for each endpoint, and it'll show up in the docs!
+Lastly, a few notes on documentation - it'll automatically generate docs at `/docs` and `/redoc`. You can add a docstring for each endpoint, and it'll show up in the docs! Replace your `eat_jellybeans` function (and the `@app.post` line above it) with this, so you don't end up with two copies:
 
 ```python
 @app.post("/eatbeans")
@@ -173,3 +177,46 @@ def eat_jellybeans(jellybeans: JellyBeans):
     """Endpoint to eat jellybeans. Expects a JSON body with flavor, color, and quantity.""" # this is a docstring
     return {"message": f"You ate {jellybeans.quantity} {jellybeans.color} {jellybeans.flavor} jellybeans!"}
 ```
+
+## The whole file
+
+If something isn't working, compare your `main.py` with this:
+
+```python
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+
+app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"], # customize this to only allow certain domains!
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+class JellyBeans(BaseModel):
+    flavor: str
+    color: str
+    quantity: int
+
+@app.get("/hello")
+def hello():
+    return {"message": "Hello, RaspAPI!"}
+
+@app.get("/double")
+def double(x: int):
+    return {"result": x * 2}
+
+@app.get("/hello/{name}")
+def hello_name(name: str):
+    return {"message": f"Hello, {name}!"}
+
+@app.post("/eatbeans")
+def eat_jellybeans(jellybeans: JellyBeans):
+    """Endpoint to eat jellybeans. Expects a JSON body with flavor, color, and quantity."""
+    return {"message": f"You ate {jellybeans.quantity} {jellybeans.color} {jellybeans.flavor} jellybeans!"}
+```
+
+When you're ready to put it online, see [Host your API on Nest](/guides/nest/).

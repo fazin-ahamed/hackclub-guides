@@ -27,100 +27,161 @@ Este workshop deve levar cerca de uma hora para ser concluído.
 
 ## Ambiente de Programação
 
-Você precisa do [Node.js](/guides/place-to-code/#nodejs) (em inglês) no seu próprio computador. Crie o projeto com Vite e copie os estilos como explica a [versão em inglês](/guides/full-stack-todo-app/#coding-environment). Lá também estão os ícones do Font Awesome que vamos usar.
+Instale a versão LTS do [Node.js](https://nodejs.org/). Abra o terminal e crie um projeto React com o Vite. Se ele oferecer a opção de instalar e iniciar o projeto automaticamente, escolha não.
 
-Quando `npm run dev` mostrar o título da página, está pronto para prosseguir.
-
-Os arquivos com componentes terminam em `.jsx`: crie `Input.jsx`, por exemplo, sempre que este workshop disser `Input.js`.
-
-## Criação de um projeto Firebase
-
-Você pode acessar o [Firebase](https://firebase.google.com) com sua conta do Google.
-
-> **Firebase**: o Firebase do Google é um Backend-as-a-Service(BaaS), o que torna mais fácil adicionar um back-end aos nossos aplicativos com o conhecimento de programação do lado do servidor.
-
-Vamos usar o Firebase Realtime Database como banco de dados para nosso aplicativo de tarefas.
-
-O **Firebase Realtime Database** é hospedado na nuvem. Os dados são armazenados como JSON e sincronizados em tempo real para cada cliente conectado. Podemos armazenar e sincronizar **dados** em todos os clientes em tempo real e permanecer disponível quando seu aplicativo ficar offline.
-
-Abra o [Firebase](https://firebase.google.com); depois de entrar, clique em `Ir para o console` no canto superior direito.
-
-
-Em seu console, se você ainda não tem nenhum projeto, ele estará limpo e vazio. Clique em `Create Project` para adicionar um novo projeto.
-
-
-Conclua todas as etapas para criar um projeto Firebase. Nomeie seu projeto como desejar.
-
-
-Depois de dar um nome ao seu projeto, clique no botão `Continue` para prosseguir. Esta é uma etapa opcional para usar o Google Analytics em seu projeto, mas você não precisará dela neste workshop. Clique em `Continue`.
-
-
-Finalmente, clique em `Criar Projeto`.
-
-
-🎉 Bingo!!! Seu projeto Firebase será criado.
-
-
-Clique no botão `Continue`.
-
-Agora, vamos configurar nosso projeto com o Firebase.
-
-## Configurando projetos com Firebase
-
-Clique no ícone `(</>)` da Web.
-
-
-Registre seu projeto com um nome.
-
-
-Essas são as credenciais do seu aplicativo. Este código ajudará seu projeto a se conectar ao projeto do Firebase.
-
-
-Certifique-se de copiar a configuração do Firebase do seu aplicativo da web (objeto `firebaseConfig`).
-
-Vá para seu projeto e crie um novo arquivo, `Firebase.js`, dentro da pasta `src`.
-
-No componente `Firebase.js`, importe o módulo `firebase`, que já está instalado, e cole os dados que você copiou do Firebase. Seu arquivo `Firebase.js` ficará assim com **suas chaves de API**.
-
-```jsx
-import firebase from 'firebase/compat/app'; // <–– importando firebase
-import 'firebase/compat/database'; // <–– e o banco de dados
-
-var firebaseConfig = {
-  apiKey: 'SUA_CHAVE_DE_API',
-  authDomain: 'todo-app-9f5a0.firebaseapp.com',
-  databaseURL: 'https://todo-app-9f5a0.firebaseio.com',
-  projectId: 'todo-app-9f5a0',
-  storageBucket: 'todo-app-9f5a0.appspot.com',
-  messagingSenderId: '235166947516',
-  appId: '1:235166947516:web:bca35a6c27a240d4bad8b9',
-  measurementId: 'G-JYGLVL9X55',
-};
-
-firebase.initializeApp(firebaseConfig); // <–– inicializando o firebase
-export default firebase;
+```sh
+npm create vite@latest app-tarefas -- --template react
+cd app-tarefas
+npm install
+npm install firebase
 ```
 
-## Criando banco de dados
+Abra a pasta `app-tarefas` no editor. Para usar os ícones, adicione esta linha ao `<head>` de `index.html`, na raiz do projeto.
 
-Agora vamos criar um banco de dados para nosso aplicativo.
+```html
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+```
 
-Abra o console do projeto Firebase. Clique em `Realtime Database` na seção `Build` na barra lateral esquerda.
+Remova a importação de `./index.css` em `src/main.jsx` e substitua o conteúdo de `src/App.css` por estes estilos.
 
+```css title="src/App.css"
+body {
+  margin: 0;
+  background: #f3f4f8;
+  font-family: system-ui, sans-serif;
+}
 
-Você verá algo assim. Clique no botão `Create Database`.
+.App {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 32px 16px;
+  color: #1f2d3d;
+}
 
+.App h1 {
+  text-align: center;
+}
 
-Utilize `Start in Test Mode` e clique em `Enable`.
+.input {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
 
+.input input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #c5cbd6;
+  border-radius: 8px;
+  font-size: 16px;
+}
 
-Em seguida, seu Realtime Database será criado e iniciado com `null` (nada).
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 12px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
 
+.add-btn {
+  background: #338eda;
+}
 
-O Firebase permite inicialmente que qualquer pessoa leia e grave o banco de dados por 30 dias. Você pode editar as regras a qualquer momento na aba `Rules`.
+.add-btn i {
+  margin-right: 8px;
+}
 
+.del-btn {
+  background: #ec3750;
+}
 
-Agora que temos um banco de dados, vamos criar um aplicativo de tarefas usando esse banco de dados.
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: white;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.task p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+```
+
+Para testar, substitua `src/App.jsx` por este componente.
+
+```jsx title="src/App.jsx"
+import './App.css'
+
+export default function App() {
+  return <div className="App"><h1>App de Tarefas</h1></div>
+}
+```
+
+Execute `npm run dev` e abra o endereço que aparecer no terminal. Apareceu o título? Podemos continuar!
+
+## Criando o projeto no Firebase
+
+No [console do Firebase](https://console.firebase.google.com/), entre com uma conta do Google e crie um projeto novo. Você pode deixar o Analytics desativado.
+
+1. Em **Authentication**, abra **Método de login**, ative **Anônimo** e salve. O [login anônimo](https://firebase.google.com/docs/auth/web/anonymous-auth) dá ao navegador um identificador de usuário. Cada pessoa terá sua própria lista.
+2. Abra **Realtime Database**, clique em **Criar banco de dados**, selecione uma região e comece no **modo bloqueado**. Copie o endereço do banco que aparece na aba **Dados**.
+3. Na aba **Regras** desse banco novo, coloque as regras abaixo e clique em **Publicar**.
+
+```json
+{
+  "rules": {
+    "tarefas": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    }
+  }
+}
+```
+
+Aqui, `$uid` é a parte do caminho que identifica o dono da lista. As [regras do banco](https://firebase.google.com/docs/database/security) só permitem ler ou gravar em `tarefas/$uid` quando o ID da sessão corresponde ao ID do caminho. Use dados de teste. Se você apagar os dados do navegador, pode perder o acesso à lista anônima.
+
+## Conectando o app
+
+Volte à visão geral do projeto, clique em **Adicionar app** e escolha o ícone da Web (`</>`). Dê um apelido ao app e registre-o. Na configuração exibida, copie o objeto `firebaseConfig`. Substitua o objeto de exemplo abaixo pelo seu e confira se `databaseURL` contém o endereço exato que você copiou. Se o campo estiver faltando, adicione-o.
+
+```js title="src/Firebase.js"
+import { initializeApp } from 'firebase/app'
+import { getAuth, signInAnonymously } from 'firebase/auth'
+import { getDatabase } from 'firebase/database'
+
+const firebaseConfig = {
+  apiKey: 'SUA_CHAVE_WEB',
+  authDomain: 'SEU_PROJETO.firebaseapp.com',
+  databaseURL: 'URL_DO_BANCO',
+  projectId: 'SEU_PROJETO',
+  appId: 'ID_DO_APP'
+}
+
+const app = initializeApp(firebaseConfig)
+export const db = getDatabase(app)
+const { user } = await signInAnonymously(getAuth(app))
+export const caminho = `tarefas/${user.uid}`
+```
+
+O SDK da Web usa essa configuração para encontrar o projeto. As regras controlam o acesso aos dados. Nunca coloque uma chave privada de conta de serviço no app. Com `await`, esperamos o login terminar antes de montar o caminho de cada lista.
+
 
 ## Operações CRUD
 
@@ -139,60 +200,43 @@ Crie uma nova pasta dentro do diretório `src` e nomeie-a como `components`. Tod
 
 ## Inserindo uma Tarefa
 
-Crie um novo arquivo na pasta `components` e nomeie-o `Input.js`. Importe `React` para o componente, crie o componente funcional e exporte-o.
+Crie `src/components/Input.jsx`. Vamos montar o componente que recebe o texto de uma tarefa e exportá-lo para usar em `App.jsx`.
 
 ```jsx
-import React from 'react';
-
 function Input() {
-  {
-    /* O código vai aqui */
-  }
+  return <div className="input"></div>;
 }
 
 export default Input;
 ```
 
-Importe também no topo do componente o arquivo `Firebase.js` que você criou antes.
+No início do arquivo, importe o banco e o caminho da lista do usuário.
 
 ```jsx
-import firebase from '../Firebase';
-```
-
-Crie um `div` com a classe `input` dentro do componente.
-
-```jsx
-import React from 'react';
-import firebase from '../Firebase';
-
-function Input() {
-  return <div className="input">{/* O código vai aqui */}</div>;
-}
-
-export default Input;
+import { db, caminho } from '../Firebase';
 ```
 
 Adicione um `input` e um botão `Adicionar Tarefa` com uma classe `add-btn` dentro do elemento `div`.
 
-```html
+```jsx
 <div className="input">
   <input type="text" placeholder="Digite uma tarefa..." />
   <button className="add-btn">
-    <i className="fa fa-plus-circle" aria-hidden="true"></i
-    ><span id="btn-text">Adicionar Tarefa</span>
+    <i className="fa fa-plus-circle" aria-hidden="true"></i>
+    <span id="btn-text">Adicionar Tarefa</span>
   </button>
 </div>
 ```
 
-Aqui, `<i className="fa fa-plus-circle">` é o [ícone de adição](https://fontawesome.com/v4.7.0/icon/plus-circle) do [Font Awesome](https://fontawesome.com/v4.7.0/icons/) No modelo inicial, o Font Awesome já estava vinculado ao arquivo `public/index.html`.
+O `<i>` exibe o ícone de adição do Font Awesome que carregamos em `index.html`.
 
-Os elementos do formulário como `<input>`, `<select>` e `<textarea>` no React são ligeiramente diferentes daqueles do HTML. Em HTML, eles próprios são responsáveis por lidar com a entrada do usuário e atualizar seus respectivos valores. Mas no React, os formulários são controlados por componentes usando o estado. Saiba mais sobre os formulários React [aqui](https://reactjs.org/docs/forms.html).
+Vamos usar um [campo controlado](https://pt-br.react.dev/reference/react-dom/components/input). O valor mostrado em `value` vem do estado do React e o evento `onChange` atualiza esse estado a cada mudança.
 
 Crie um valor de estado e atualize-o toda vez que a entrada mudar usando a função `handleChange`.
 
 ```jsx
-import React, { useState } from 'react'; // <–– importa o hook useState
-import firebase from '../Firebase';
+import { useState } from 'react';
+import { db, caminho } from '../Firebase';
 
 function Input() {
   const [tarefa, setTarefa] = useState(''); // <–– cria a variável de estado
@@ -226,52 +270,44 @@ Vamos adicionar os dados inseridos no banco de dados quando o usuário clicar no
 
 Adicione um atributo `onClick` que invoca a função `handleClick`.
 
-```html
+```jsx
 <button className="add-btn" onClick={handleClick}>
-  <i className="fa fa-plus-circle" aria-hidden="true"></i
-  ><span id="btn-text">Adicionar Tarefa</span>
+  <i className="fa fa-plus-circle" aria-hidden="true"></i>
+  <span id="btn-text">Adicionar Tarefa</span>
 </button>
 ```
 
-Agora vamos escrever a função `handleClick`.
+O [Realtime Database](https://firebase.google.com/docs/database/web/read-and-write) organiza os dados numa árvore JSON. A função `ref` aponta para um lugar dessa árvore. Com `push`, adicionamos uma tarefa com uma chave única sem sobrescrever as tarefas anteriores.
 
-Os dados no Firebase são estruturados como coleções que podemos acessar por meio de `referências`.
+Acrescente este import no início de `Input.jsx`.
 
 ```js
-function handleClick() {
-  const tarefaRef = firebase.database().ref('tarefa'); // <—— criando referência na base de dados
-  // código vai aqui
+import { ref, push } from 'firebase/database';
+```
+
+Depois de `handleChange`, dentro de `Input`, adicione esta função.
+
+```js
+async function handleClick() {
+  const texto = tarefa.trim();
+  if (!texto) return;
+  try {
+    await push(ref(db, caminho), { tarefa: texto, feita: false });
+    setTarefa('');
+  } catch {
+    alert('Não foi possível salvar a tarefa. Confira as regras do banco.');
+  }
 }
 ```
 
-Para adicionar dados ao banco de dados, você pode usar `set()` para salvar dados em uma referência especificada, substituindo quaisquer dados existentes naquele caminho.
+A função `trim` remove os espaços das pontas. Se sobrar algum texto, gravamos a tarefa com `feita: false`. Só limpamos o campo depois que a gravação termina.
 
-Usamos o método `push()` para anexar dados a uma lista em aplicativos com vários usuários. O método `push()` gera uma chave exclusiva sempre que um novo filho é adicionado à referência especificada do Firebase.
-
-**Mais informações:** Ao usar essas chaves geradas automaticamente para cada novo elemento na lista, vários clientes podem adicionar filhos ao mesmo local simultaneamente sem conflitos. A chave única gerada por `push()` é baseada em um período de tempo, sendo assim os itens da lista são automaticamente ordenados cronologicamente.
-
-⚠ **Nota**: Usar `set()` sobrescreve os dados no local especificado, incluindo qualquer nó filho.
-
-```js
-function handleClick() {
-  const tarefaRef = firebase.database().ref('tarefa');
-  const novaTarefaRef = tarefaRef.push();
-  const afazer = {
-    tarefa,
-    feita: false,
-  };
-  novaTarefaRef.set(afazer);
-  setTarefa('');
-}
-```
-
-Aqui 👆, adicionamos os dados que obtemos como entrada no banco de dados. Por padrão, o afazer não vai estar feito. Depois que os dados são adicionados ao banco de dados, o campo de entrada é limpo definindo `tarefa` para uma string vazia (`setTarefa("")`).
-
-Seu código final no arquivo Input.js deve se parecer com isso.
+Seu código final no arquivo Input.jsx deve se parecer com isso.
 
 ```jsx
-import React, { useState } from 'react';
-import firebase from '../Firebase';
+import { useState } from 'react';
+import { ref, push } from 'firebase/database';
+import { db, caminho } from '../Firebase';
 
 function Input() {
   const [tarefa, setTarefa] = useState('');
@@ -279,15 +315,15 @@ function Input() {
   function handleChange(e) {
     setTarefa(e.target.value);
   }
-  function handleClick() {
-    const tarefaRef = firebase.database().ref('tarefa');
-    const novaTarefaRef = tarefaRef.push();
-    const afazer = {
-      tarefa,
-      feita: false,
-    };
-    novaTarefaRef.set(afazer);
-    setTarefa('');
+  async function handleClick() {
+    const texto = tarefa.trim();
+    if (!texto) return;
+    try {
+      await push(ref(db, caminho), { tarefa: texto, feita: false });
+      setTarefa('');
+    } catch {
+      alert('Não foi possível salvar a tarefa. Confira as regras do banco.');
+    }
   }
 
   return (
@@ -309,11 +345,10 @@ function Input() {
 export default Input;
 ```
 
-Agora importe o `Input.js` no `App.js` e cheque a saída adicionando um pouco de dados.
+Substitua o conteúdo de `src/App.jsx` pelo código abaixo e adicione uma tarefa.
 
 ```jsx
-import React from 'react';
-import Input from './components/Input'; // <—— importando o Input.js
+import Input from './components/Input';
 import './App.css';
 
 function App() {
@@ -328,24 +363,19 @@ function App() {
 export default App;
 ```
 
-
-Parece que funciona, não é?
-
-
-Os dados que você adicionou por meio de `input` serão adicionados à nossa Firebase Database! Sensacional!
+Confira a aba **Dados** do Realtime Database. Em `tarefas`, você deve ver o ID do usuário, uma chave criada por `push` e os campos `tarefa` e `feita`. Se a página não carregar, confira o console do navegador, o endereço do banco e se o login anônimo está ativado.
 
 ## Criando listas de tarefas
 
-Crie um novo componente, `ListaDeTarefas.js`, na pasta de componentes. Importe `React`, `Firebase`, crie e exporte um componente funcional.
+Crie `src/components/ListaDeTarefas.jsx` e monte o componente que vai mostrar a lista.
 
 ```jsx
-import React, { useState, useEffect } from 'react';
-import firebase from '../Firebase';
+import { useState, useEffect } from 'react';
+import { ref, onValue } from 'firebase/database';
+import { db, caminho } from '../Firebase';
 
 function ListaDeTarefas() {
-  {
-    /*código vai aqui*/
-  }
+  // Adicione o estado e o efeito aqui.
   return <div className="todo-list"></div>;
 }
 
@@ -356,84 +386,58 @@ export default ListaDeTarefas;
 
 Vamos então ler os dados no banco de dados, buscá-los em um array e exibi-los na tela.
 
-Crie uma variável de estado `listaDeTarefas`. Este será o array vazio ao qual adicionamos os dados buscados no banco de dados.
+Dentro de `ListaDeTarefas`, antes de `return`, crie um estado para guardar a lista. Ele começa com um array vazio.
 
 ```jsx
 const [listaDeTarefas, setListaDeTarefas] = useState([]); // <—— variável de estado
 ```
 
-Leremos os dados apenas uma vez depois que o componente for renderizado. Para fazer isso, usaremos o hook `useEffect`.
+Queremos receber as tarefas assim que o componente aparecer e toda vez que a lista mudar. Para isso, use `onValue` dentro de `useEffect`, logo depois de declarar o estado.
 
 ```jsx
 useEffect(() => {
-  // código vai aqui
+  const listaRef = ref(db, caminho);
+  return onValue(listaRef, snapshot => {
+    const tarefas = snapshot.val() ?? {};
+    const lista = Object.entries(tarefas).map(([id, dados]) => ({ ...dados, id }));
+    setListaDeTarefas(lista);
+  });
 }, []);
 ```
 
-Temos nossos dados armazenados em uma referência especificada(local).
+O Firebase nos entrega uma cópia dos dados, chamada `snapshot`. Se a lista estiver vazia, `snapshot.val()` devolve `null`. Nesse caso, usamos um objeto vazio. Com `Object.entries`, obtemos pares de chave e valor. O `map` transforma cada par num objeto com os campos da tarefa e o `id` que vamos usar para alterá-la.
 
-Para ler os dados em um caminho e ouvir as alterações, usaremos o método `on()` do `firebase.database().ref()` para observar os eventos. O método `on()` é usado para sincronizar dados em tempo real.
+O retorno de `onValue` é uma função que interrompe a escuta. Ao devolvê-la de `useEffect`, garantimos que o React encerre a escuta quando o componente sair da página.
 
-```jsx
-useEffect(() => {
-  const tarefaRef = firebase.database().ref('tarefa');
-  // Sincronizando
-  tarefaRef.on();
-}, []);
-```
-
-O método `on()` recebe dois parâmetros:
-
-1. O tipo de evento -> como você controla o nível de sincronização do banco de dados em tempo real.
-
-2. A função de retorno da chamada -> o tipo de evento acima controla a função de retorno da chamada.
-
-Aqui, vamos usar o evento `value`.
-
-| Evento  | Uso típico                                                  |
-| ------- | ----------------------------------------------------------- |
-| `value` | Lê e escuta as alterações em todo o conteúdo de um caminho. |
-
-A função de retorno da chamada é chamada sempre que houver uma alteração no local especificado no banco de dados. O retorno de chamada do evento passa um `snapshot` contendo todos os dados naquele local, incluindo dados dos filhos. Se não houver dados, o snapshot retornará `null` quando você chamar `val()` nele.
-
-```jsx
-tarefaRef.on('value', (snapshot) => {
-  const tarefas = snapshot.val(); // <—— valor dos dados do snapshot
-});
-```
-
-⭐ **Importante**: O evento `value` é chamado toda vez que os dados são alterados na referência de banco de dados especificada, incluindo alterações nos filhos. Para limitar o tamanho de seus snapshots, adicione o ouvinte de evento apenas no nível mais baixo necessário para observar as mudanças. Por exemplo, adicionar o ouvinte à raiz do seu banco de dados não é recomendado.
-
-Agora precisamos dos dados como um array para colocá-los no estado. Declare um array vazio e adicione o `id` e a `tarefa` no array.
-
-```jsx
-tarefaRef.on('value', (snapshot) => {
-  const tarefas = snapshot.val();
-  const listaDeTarefas = [];
-  for (let id in tarefas) {
-    listaDeTarefas.push({ id, ...tarefas[id] }); // <—— adicionando tarefas à listaDeTarefas
-  }
-  setListaDeTarefas(listaDeTarefas); // <—— setando o estado
-});
-```
-
-Agora que temos os dados na `listaDeTarefas`, podemos mapeá-los para exibi-los.
-
-Inicialmente, vai ser um array vazio. Portanto, temos que verificar se está vazio ou não e mapear ele.
-
-Por enquanto, vamos exibir nossa lista usando a tag `<h1>`, mas mais tarde, vamos criar um componente separado para renderizá-la.
+Substitua o `return` do componente pelo trecho abaixo. Quando não houver tarefas, `map` devolverá um array vazio.
 
 ```jsx
 return (
   <div className="todo-list">
-    {listaDeTarefas
-      ? listaDeTarefas.map((afazer) => <h1> {afazer.tarefa} </h1>)
-      : null}
+    {listaDeTarefas.map(item => <p key={item.id}>{item.tarefa}</p>)}
   </div>
 );
 ```
 
-Isso exibirá os dados que são recuperados do banco de dados. Certifique-se de importar e renderizar o componente `ListaDeTarefas` no `App.js`.
+Agora mostre a lista logo depois do campo. Seu `src/App.jsx` deve ficar assim.
+
+```jsx title="src/App.jsx"
+import Input from './components/Input'
+import ListaDeTarefas from './components/ListaDeTarefas'
+import './App.css'
+
+export default function App() {
+  return (
+    <div className="App">
+      <h1>App de Tarefas</h1>
+      <Input />
+      <ListaDeTarefas />
+    </div>
+  )
+}
+```
+
+Adicione duas tarefas e atualize a página. As duas devem continuar na lista.
 
 
 Até agora, realizamos as operações **Create** e **Read**. Meio caminho feito!!!🙌
@@ -443,56 +447,51 @@ Vamos continuar a trabalhar com as operações **Update** e **Delete**.
 
 ## Criando Item Tarefa
 
-Crie outro arquivo, `Tarefa.js`, na pasta `components`. Importe React e Firebase. Além disso, crie um componente funcional que tenha um prop `tarefa`.
+Crie `src/components/Tarefa.jsx`. O componente vai receber os dados de uma tarefa pela prop `tarefa`.
 
 ```jsx
-import React from 'react';
-import firebase from '../Firebase';
+import { db, caminho } from '../Firebase';
 
 function Tarefa({ tarefa }) {
-  return <div classsName="todo-item"></div>;
+  return <div className="todo-item">{tarefa.tarefa}</div>;
 }
 
 export default Tarefa;
 ```
 
-Atualize a `ListaDeTarefas` importando `Tarefa` e renderizando-a.
+Em `ListaDeTarefas.jsx`, adicione `import Tarefa from './Tarefa'` no início e troque o `return` da lista por este trecho.
 
 ```jsx
 return (
   <div className="todo-list">
-    {listaDeTarefas ? listaDeTarefas.map((tarefa, i) => <Tarefa tarefa={ tarefa } key={ i } />) : null}
+    {listaDeTarefas.map(tarefa => <Tarefa tarefa={tarefa} key={tarefa.id} />)}
   </div>
 )
 ```
 
-Aqui, 👆 estamos renderizando um componente `Tarefa` para cada tarefa e também passando os dados para esse componente como prop, usando o método `map()`. Saiba mais sobre `map()` [aqui](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map). Se você quiser saber mais sobre a renderização de vários componentes, cheque [aqui](https://reactjs.org/docs/lists-and-keys.html#rendering-multiple-components).
+O `map` cria um componente `Tarefa` para cada item. Passamos os dados na prop `tarefa` e usamos o ID como `key` para o React identificar o item mesmo quando a lista mudar. Veja mais sobre [como renderizar listas](https://pt-br.react.dev/learn/rendering-lists).
 
 Seu componente final ListaDeTarefas deve se parecer com este:
 
 ```jsx
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import { ref, onValue } from 'firebase/database';
 import Tarefa from './Tarefa';
-import firebase from '../Firebase';
+import { db, caminho } from '../Firebase';
 
 function ListaDeTarefas() {
   const [listaDeTarefas, setListaDeTarefas] = useState([]);
   useEffect(() => {
-    const tarefaRef = firebase.database().ref('tarefa');
-    tarefaRef.on('value', (snapshot) => {
-      const tarefas = snapshot.val();
-      const listaDeTarefas = [];
-      for (let id in tarefas) {
-        listaDeTarefas.push({ id, ...tarefas[id] });
-      }
-      setListaDeTarefas(listaDeTarefas);
+    const listaRef = ref(db, caminho);
+    return onValue(listaRef, snapshot => {
+      const tarefas = snapshot.val() ?? {};
+      const lista = Object.entries(tarefas).map(([id, dados]) => ({ ...dados, id }));
+      setListaDeTarefas(lista);
     });
   }, []);
   return (
     <div className="todo-list">
-      {listaDeTarefas
-        ? listaDeTarefas.map((tarefa, i) => <Tarefa tarefa={tarefa} key={i} />)
-        : null}
+      {listaDeTarefas.map(tarefa => <Tarefa tarefa={tarefa} key={tarefa.id} />)}
     </div>
   );
 }
@@ -500,7 +499,7 @@ function ListaDeTarefas() {
 export default ListaDeTarefas;
 ```
 
-Vá para o componente `Tarefa` e vamos exibir os dados.
+Em `Tarefa.jsx`, substitua a função `Tarefa` pela versão abaixo. Mantenha as importações e a linha `export default Tarefa`.
 
 ```jsx
 function Tarefa({ tarefa }) {
@@ -511,14 +510,14 @@ function Tarefa({ tarefa }) {
         <p>{tarefa.tarefa}</p>
       </div>
       <div className="buttons">
-        <button className="del-btn"><i className="fa fa-trash" aria-hidden="true"></i></button>
+        <button aria-label="Excluir tarefa" className="del-btn"><i className="fa fa-trash" aria-hidden="true"></i></button>
       </div>
     </div>
   )
 }
 ```
 
-Isso vai exibir as tarefas com um botão `caixa de seleção` e `deletar`.
+Agora cada tarefa tem uma caixa de seleção e um botão para excluí-la.
 
 Vamos adicionar funcionalidade aos botões.
 
@@ -526,20 +525,19 @@ Vamos adicionar funcionalidade aos botões.
 
 Quando a `caixa de seleção` é marcada, a tarefa é concluída. Vamos atualizar o valor de `feita` para `true`.
 
-Adicione o atributo `onClick` à caixa de seleção que invoca a função `completarTarefa`. Se a `caixa de seleção` está marcada ou não depende do valor `feita`.
+Use `onChange` para chamar `completarTarefa` sempre que a caixa mudar. O valor de `checked` indica se a tarefa está concluída.
 
 ```jsx
-<input type="checkbox" onClick={ completarTarefa } checked={ tarefa.feita }/>
+<input type="checkbox" onChange={completarTarefa} checked={ tarefa.feita }/>
 ```
 
-Para escrever simultaneamente para filhos específicos de um nó sem sobrescrever outros filhos, podemos usar o método `update()`. Quando chamamos `update()`, ele atualiza os valores filhos de nível inferior especificando um caminho para a chave.
+No início de `Tarefa.jsx`, adicione `import { ref, update } from 'firebase/database'`. Dentro de `Tarefa`, antes do `return`, use `update` para inverter o valor de `feita` sem alterar o texto.
 
 ```jsx
 function completarTarefa() {
-  const tarefaRef = firebase.database().ref('tarefa')
-  tarefaRef.child(tarefa.id).update({ // <—— atualiza o objeto com a chave tarefa.id
-    feita: !tarefa.feita
-  })
+  const tarefaRef = ref(db, `${caminho}/${tarefa.id}`)
+  update(tarefaRef, { feita: !tarefa.feita })
+    .catch(() => alert('Não foi possível atualizar a tarefa.'))
 }
 ```
 
@@ -567,8 +565,8 @@ E aplicar esse estilo ao parágrafo que contém nossa tarefa.
 Nosso código até agora:
 
 ```jsx
-import React from 'react'
-import firebase from '../Firebase'
+import { ref, update } from 'firebase/database'
+import { db, caminho } from '../Firebase';
 
 function Tarefa({ tarefa }) {
   const feitaEstilo = { // <—— estilo para tarefa feita
@@ -577,19 +575,18 @@ function Tarefa({ tarefa }) {
     textDecoration: "line-through"
   }
   function completarTarefa() {
-    const tarefaRef = firebase.database().ref('tarefa')
-    tarefaRef.child(tarefa.id).update({
-      feita: !tarefa.feita
-    })
+    const tarefaRef = ref(db, `${caminho}/${tarefa.id}`)
+    update(tarefaRef, { feita: !tarefa.feita })
+      .catch(() => alert('Não foi possível atualizar a tarefa.'))
   }
   return (
     <div className="todo-item">
       <div className="task">
-        <input type="checkbox" onClick={completarTarefa} checked={tarefa.feita} />
+        <input type="checkbox" onChange={completarTarefa} checked={tarefa.feita} />
         <p style={tarefa.feita ? feitaEstilo : null} >{tarefa.tarefa}</p>
       </div>
       <div className="buttons">
-        <button className="del-btn"><i className="fa fa-trash" aria-hidden="true"></i></button>
+        <button aria-label="Excluir tarefa" className="del-btn"><i className="fa fa-trash" aria-hidden="true"></i></button>
       </div>
     </div>
   )
@@ -608,25 +605,25 @@ Vamos adicionar funcionalidade ao nosso botão `deletar`.
 Adicione o atributo `onClick` ao botão com a função `deletarTarefa`.
 
 ```jsx
-<button className="del-btn" onClick={ deletarTarefa }>
+<button aria-label="Excluir tarefa" className="del-btn" onClick={ deletarTarefa }>
   <i className="fa fa-trash" aria-hidden="true"></i>
 </button>
 ```
 
-A maneira mais simples de deletar dados é chamar `remove()` fazendo referência à um local de dados.
+Inclua `remove` na importação de `firebase/database`. Dentro do componente, faça a referência apontar para a tarefa escolhida, incluindo `tarefa.id`. Usar apenas o caminho da lista apagaria todas as tarefas.
 
 ```jsx
 function deletarTarefa() {
-  const tarefaRef = firebase.database().ref('tarefa')
-  tarefaRef.child(tarefa.id).remove()
+  const tarefaRef = ref(db, `${caminho}/${tarefa.id}`)
+  remove(tarefaRef).catch(() => alert('Não foi possível excluir a tarefa.'))
 }
 ```
 
 Nosso componente Tarefa vai ficar assim:
 
 ```jsx
-import React from 'react'
-import firebase from '../Firebase'
+import { ref, update, remove } from 'firebase/database'
+import { db, caminho } from '../Firebase';
 
 function Tarefa({ tarefa }) {
   const feitaEstilo = {
@@ -635,23 +632,22 @@ function Tarefa({ tarefa }) {
     textDecoration: "line-through"
   }
   function completarTarefa() {
-    const tarefaRef = firebase.database().ref('tarefa')
-    tarefaRef.child(tarefa.id).update({
-      feita: !tarefa.feita
-    })
+    const tarefaRef = ref(db, `${caminho}/${tarefa.id}`)
+    update(tarefaRef, { feita: !tarefa.feita })
+      .catch(() => alert('Não foi possível atualizar a tarefa.'))
   }
   function deletarTarefa() {
-    const tarefaRef = firebase.database().ref('tarefa')
-    tarefaRef.child(tarefa.id).remove()
+    const tarefaRef = ref(db, `${caminho}/${tarefa.id}`)
+    remove(tarefaRef).catch(() => alert('Não foi possível excluir a tarefa.'))
   }
   return (
     <div className="todo-item">
       <div className="task">
-        <input type="checkbox" onClick={completarTarefa} checked={tarefa.feita} />
+        <input type="checkbox" onChange={completarTarefa} checked={tarefa.feita} />
         <p style={tarefa.feita ? feitaEstilo : null} >{tarefa.tarefa}</p>
       </div>
       <div className="buttons">
-        <button className="del-btn" onClick={deletarTarefa}><i className="fa fa-trash" aria-hidden="true"></i></button>
+        <button aria-label="Excluir tarefa" className="del-btn" onClick={deletarTarefa}><i className="fa fa-trash" aria-hidden="true"></i></button>
       </div>
     </div>
   )
@@ -660,25 +656,13 @@ function Tarefa({ tarefa }) {
 export default Tarefa
 ```
 
-
-É isso aí, pessoal! Concluímos nosso App de Tarefas. ✌
-
+Marque uma tarefa como concluída e atualize a página. Depois, exclua só essa tarefa. A outra continua lá? Abra o app em uma janela anônima para testar se a nova sessão começa com uma lista vazia.
 
 ## Hackeando
 
 Agora é sua vez de personalizar.
 
-* Enlouqueça com os estilos. Crie seu aplicativo de tarefas totalmente customizado.
-* Adicione mais funcionalidades. Por exemplo: - alertar antes de excluir qualquer tarefa, etc.
-* Filtre as tarefas como concluídas e à fazer.
-
-Estes são alguns exemplos para inspirar seu projeto.
-
-* **Exemplo-1**: Um App de Tarefas onde você pode editar a tarefa adicionada, usando [Material UI](https://material-ui.com/) para componentes de estilo.
-
-    
-* **Exemplo-2**: Formulário de contato usando React e Firebase.
-
-* **Exemplo-3**: aplicativo de Lista telefônica (mais entradas para o banco de dados)
-
-Agora que você terminou de construir este maravilhoso projeto, compartilhe sua bela criação com outras pessoas! Lembre-se, é só mandar a URL do seu projeto!
+* Personalize as cores e o layout da lista.
+* Peça uma confirmação antes de excluir uma tarefa.
+* Adicione filtros para ver as tarefas concluídas ou pendentes.
+* Use `update` para editar o texto sem alterar o estado da caixa de seleção.

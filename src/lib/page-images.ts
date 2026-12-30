@@ -36,7 +36,7 @@ export const responsiveImages = (html: string) =>
         // A picture much narrower than the text stays as big as it is, instead of being stretched until it blurs.
         if (!asked && !tall && w < SMALL) add('style', `max-width:min(100%,${w}px)`);
         else if (!asked && !tall) shown = COLUMN;
-      }
+      } else if (!/\sheight=/i.test(tag)) add('style', `aspect-ratio:${w}/${h};height:auto`); // width="50%": keep its shape
     }
     if (!/\ssrcset=/i.test(tag) && canResize(src)) {
       const s = sized(src, shown, `(max-width: ${shown}px) 100vw, ${shown}px`, size?.[0]);

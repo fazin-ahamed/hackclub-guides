@@ -7,20 +7,11 @@ authors:
 source: "https://github.com/hackclub/hackmas-day-7/blob/main/README.md"
 topics: [Web]
 languages: ["HTML", "CSS", "JavaScript"]
+ysws: hackmas
 difficulty: beginner
 time: "1 hour"
-finish: false
-imported: true
+changed: improved
 ---
-
-*Some screenshots from the original are no longer available, so they have been left out here.*
-
-> # [!WARNING]
-> # You are NOT legally allowed to use the Phantom Sans font without a license. Do not use the font unless if you have a license. Not complying with this is violating copyright laws.
-
-The ornament and background images used below are in the [img folder of the source repository](https://github.com/hackclub/hackmas-day-7/tree/main/img).
-
-# Introduction
 
 Hey everyone! I’m Astra, and I’ll be guiding you through how to make a simple interactive Christmas tree using HTML, CSS, and JavaScript
 
@@ -30,7 +21,25 @@ Before we start, create **three files in the same directory**. The CSS and JavaS
 - `style.css`
 - `script.js`
 
-Throughout this workshop, I’ll be using those file names as an example
+Throughout this workshop, I’ll be using those file names as an example.
+
+You also need the pictures of the tree, the ornaments and the background:
+
+1. [Download the pictures as a ZIP](https://github.com/hackclub/hackmas-day-7/archive/refs/heads/main.zip) and unzip it.
+2. Inside, there's a folder called `img`. Copy that whole folder next to your `index.html`.
+
+This is how your folder should look now:
+
+```txt
+christmas-tree
+├── index.html
+├── style.css
+├── script.js
+└── img
+    ├── backgroundtile.png
+    ├── tree.png
+    └── ornaments
+```
 
 If you’re using an IDE or editor, your HTML file might start out looking like this:
 
@@ -100,13 +109,13 @@ Here's how it looks populated!
         <h2 id="date">December 19, 2025</h2>  
     </div>
     <div id="tree-container" class="container">  
-	    <img src="img/tree.png" id="tree">  
-	        <div id="star">⭐</div>  
-		        <div id="decorations">  
-					<img src="img/ornaments/1.webp" id="ornament">
-			    </div>
-	        </div>
-        <div id="footer">  
+        <img src="img/tree.png" id="tree">  
+        <div id="star">⭐</div>  
+        <div id="decorations">  
+            <img src="img/ornaments/1.webp" class="ornament">
+        </div>
+    </div>
+    <div id="footer">  
         <h3 class="important-text">workshop made by astra</h3>  
     </div>
 </body>  
@@ -121,7 +130,7 @@ To insert images, you would utilize the `<img>` tag. Unlike most HTML elements, 
 <img src="img/tree.png" id="tree">
 ```
 
-It's good practice to put images in their own directory for organization. Here's how my file tree looks!
+It's good practice to put images in their own directory for organization, like our `img` folder.
 
 Now if we try to open this and take a look...
 
@@ -146,41 +155,10 @@ In your `<head>` tag, link your CSS file like this:
 
 ### Text, colors, fonts, backgrounds
 
-First off, let's add some custom fonts and colors!
+First off, let's add a font and some colors!
 ```css
-@font-face {  
-    font-family: 'Phantom Sans';  
-    src: url('https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Regular.woff')  
-    format('woff'),  
-    url('https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Regular.woff2')  
-    format('woff2');  
-    font-weight: normal;  
-    font-style: normal;  
-    font-display: swap;  
-}  
-@font-face {  
-    font-family: 'Phantom Sans';  
-    src: url('https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Italic.woff')  
-    format('woff'),  
-    url('https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Italic.woff2')  
-    format('woff2');  
-    font-weight: normal;  
-    font-style: italic;  
-    font-display: swap;  
-}  
-@font-face {  
-    font-family: 'Phantom Sans';  
-    src: url('https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Bold.woff')  
-    format('woff'),  
-    url('https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Bold.woff2')  
-    format('woff2');  
-    font-weight: bold;  
-    font-style: normal;  
-    font-display: swap;  
-}
-
 body{  
-    font-family: 'Phantom Sans', sans-serif;  
+    font-family: sans-serif;  
     background-image: url("img/backgroundtile.png");  
     color: azure;  
 }  
@@ -190,11 +168,11 @@ body{
 }
 ```
 
-The `@font-face` sections defines a font that isn't already installed (Hint: check out hackclub.com/branding for some great fonts and colors!).
+`sans-serif` picks a clean font that every computer has. Want a fancier one? [Google Fonts](https://fonts.google.com) has lots of free ones, and shows you the line to add.
 
 The bits without a prefix (such as `body{...}`) will apply the attributes to every tag of that type
-The ones with a `#` prefix (like `#header{...}`) will apply to the tag with that **id***
-The ones with a `.` prefix (like `.decoration{...}`) will apply to all tags with that **class***
+The ones with a `#` prefix (like `#header{...}`) will apply to the tag with that **id**
+The ones with a `.` prefix (like `.decoration{...}`) will apply to all tags with that **class**
 
 Since the `body` tag encompasses the entire visible page, anything you put in there will apply to the entire page, unless overwritten by the attributes of another tag. Here, besides from setting the font using `font-family`, and font color `color`, you can set the background image by using `background-image: url("path/to/image.png")` (Alternatively, you can use `background-color` or `background-image: gradient(...)`).
 
@@ -229,7 +207,7 @@ Attributes like margin lets you declare the margin size of each direction like t
 
 #### Layering with z-index
 
-Sometimes you'll have elements that are covered by others. If you don't want that, you can try using `z-index` (it works as long as `position:static`)
+Sometimes you'll have elements that are covered by others. If you don't want that, you can try using `z-index` (it works on elements whose `position` isn't `static`, such as `relative`)
 
 ```css
 #star {
@@ -272,7 +250,7 @@ const year = date.getFullYear();
 We use this to:
 
 - show today’s date
-- decide how many ornaments to add
+- decide how many ornaments to add in December
 
 ### Accessing HTML elements
 
@@ -303,7 +281,7 @@ This adds a click event listener to `#star`.
 
 Now to implement everything!
 
-```js
+```js title="script.js"
 //getting date  
 const date = new Date();  
 const days = date.getDate();  
@@ -329,57 +307,31 @@ document.addEventListener('DOMContentLoaded', () => {
     //sets the text inside dateText to DD/MM/YY (the superior format)  
     dateText.innerText = days + "/" + month + "/" + year;  
   
-    //checks if the month is december  
-    if(month === 12){  
-        let daysTilChristmas = Math.max(25-days,0);  
+    //the example ornament from the HTML goes, and the random ones come  
+    decorations.innerHTML = "";  
   
-        //for each day til christmas; it adds another ornament to the christmas tree  
-        for(let i = 0; i < daysTilChristmas; i++){  
-            const randomImg= ornamentImg[Math.floor(Math.random()*18)]  
-            decorations.innerHTML += `<img src="img/ornaments/${randomImg}" class="ornament" id="ornament${i}">`;  
-            const ornament = document.getElementById("ornament"+i);  
-            //sets the margins to a random value between (4,3) and (14,5)  
-            ornament.style.marginLeft = (Math.random()*10+4)+"rem";  
-            ornament.style.marginTop = (Math.random()*2+3)+"rem";  
-        }  
+    //a full tree has 24 ornaments. From December 1 to 24 it has one for each day til christmas  
+    let ornaments = 24;  
+    if(month === 12 && days < 25){  
+        ornaments = 25 - days;  
+    }  
+  
+    for(let i = 0; i < ornaments; i++){  
+        const randomImg= ornamentImg[Math.floor(Math.random()*18)]  
+        decorations.innerHTML += `<img src="img/ornaments/${randomImg}" class="ornament" id="ornament${i}">`;  
+        const ornament = document.getElementById("ornament"+i);  
+        //sets the margins to a random value between (4,3) and (14,5)  
+        ornament.style.marginLeft = (Math.random()*10+4)+"rem";  
+        ornament.style.marginTop = (Math.random()*2+3)+"rem";  
     }  
   
     star.addEventListener('click', changeStar);  
 })
 ```
 
-```css
-@font-face {
-  font-family: 'Phantom Sans';
-  src: url('https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Regular.woff')
-  format('woff'),
-  url('https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Regular.woff2')
-  format('woff2');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Phantom Sans';
-  src: url('https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Italic.woff')
-  format('woff'),
-  url('https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Italic.woff2')
-  format('woff2');
-  font-weight: normal;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Phantom Sans';
-  src: url('https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Bold.woff')
-  format('woff'),
-  url('https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Bold.woff2')
-  format('woff2');
-  font-weight: bold;
-  font-style: normal;
-  font-display: swap;
-}
+And here's the whole `style.css`, so you can compare:
 
+```css title="style.css"
 body{
   font-family: sans-serif;
   background-image: url("img/backgroundtile.png");
@@ -430,5 +382,5 @@ body{
 }
 ```
 
-And we're done!
+And we're done! Your tree has ornaments all year, and in December they count down the days: 24 on December 1, and one on Christmas Eve.
 

@@ -12,6 +12,7 @@ difficulty: beginner
 time: "20 minutes"
 finish: false
 imported: true
+changed: rewritten
 ---
 
 If you've never used Git before, don't worry. Git is just a giant save button for your projects.
@@ -62,13 +63,13 @@ git config --global user.name "Ada Lovelace"
 git config --global user.email "ada@example.com"
 ```
 
-Every commit you make will be tagged with this information.
+Every commit you make will be tagged with this information. For privacy, you can use the no-reply address from your GitHub email settings.
 
 ---
 
 ## Step 3: Create a Repository
 
-Open your project folder:
+In a terminal, change into your project folder. If you don't have one yet, run `mkdir my-awesome-project` first.
 
 ```bash
 cd my-awesome-project
@@ -86,15 +87,22 @@ Git is now watching your project.
 
 ## Step 4: Make Something
 
-Create files.
+Open the folder in your editor. Create a file called `README.md` and write a couple of lines about your project. If you already have a README, add a sentence about how to start the project.
 
-Write code.
+```md
+# Potato-powered OS
 
-Break things.
+A tiny experiment in making a potato look like a computer.
+```
 
-Fix things.
+Before you stage anything, create a file called `.gitignore`. Add patterns for files you want Git to leave out. For example, these keep local secrets and installed packages out of a new JavaScript project.
 
-Build something cool.
+```text
+.env
+node_modules/
+```
+
+Save both files. Ignoring a file won't remove it from Git if you've already committed it.
 
 ---
 
@@ -106,7 +114,7 @@ Run:
 git status
 ```
 
-Git will show all files that have been added, modified, or deleted.
+Look for `README.md` and `.gitignore` in the list. If you see credentials or private files, add their paths to `.gitignore` and check again.
 
 You'll probably be seeing this command a lot.
 
@@ -117,12 +125,11 @@ You'll probably be seeing this command a lot.
 Tell Git which files you want to save:
 
 ```bash
-git add .
+git add README.md .gitignore
+git diff --staged
 ```
 
-The dot means:
-
-> "Add everything in this folder."
+If you already have project files, stage those too before committing. For a web page, for example, run `git add index.html style.css script.js` using your actual filenames. Run `git diff --staged` again and make sure everything you want to share is there. Press `q` if the output opens in a pager.
 
 ---
 
@@ -133,22 +140,10 @@ A commit is a snapshot of your project.
 Create one with:
 
 ```bash
-git commit -m "Add player movement"
+git commit -m "Describe the project and ignore local files"
 ```
 
-Or:
-
-```bash
-git commit -m "Fix login bug"
-```
-
-Or:
-
-```bash
-git commit -m "Teach toaster to speak Rust"
-```
-
-Write commit messages that describe what changed.
+Make that message describe what changed. Save “Fix login bug” or “Teach toaster to speak Rust” for the commits that do those things.
 
 Future-you will thank present-you.
 
@@ -156,7 +151,7 @@ Future-you will thank present-you.
 
 ## Step 8: Create a GitHub Repository
 
-Go to GitHub and create a new repository.
+Sign in and [create a new repository](https://github.com/new). Choose who can see it and leave the README, license and `.gitignore` options blank so the repository starts empty.
 
 You can call it whatever you want.
 
@@ -190,14 +185,16 @@ This tells Git where your project lives online.
 
 ## Step 10: Push Your Code
 
-Send your commits to GitHub:
+Your commit name and email don't sign you in. For HTTPS, install [GitHub CLI](https://cli.github.com/) and run `gh auth login`. Choose **GitHub.com**, then **HTTPS**, agree to authenticate Git and follow the browser sign-in. If a push asks for a password in the terminal, cancel with Ctrl+C, [check your Git credentials](https://docs.github.com/en/get-started/git-basics/caching-your-github-credentials-in-git) and retry. GitHub doesn't accept account passwords for Git pushes.
+
+Rename your branch to `main` and send it to GitHub. The `-u` connects the local branch to the remote one, so next time you can just run `git push`.
 
 ```bash
 git branch -M main
 git push -u origin main
 ```
 
-Your project is now online.
+Refresh the repository page. You should see the README you wrote and your first commit message.
 
 Congratulations. You've joined the global tradition of staring at terminal windows and feeling powerful.
 
@@ -205,11 +202,13 @@ Congratulations. You've joined the global tradition of staring at terminal windo
 
 ## Everyday Workflow
 
-After the initial setup, you'll usually do:
+Try adding a line to the README. For other changes, substitute the files you edited and a message that describes the change.
 
 ```bash
-git add .
-git commit -m "Describe your changes"
+git status
+git add README.md
+git diff --staged
+git commit -m "Explain how to start the project"
 git push
 ```
 

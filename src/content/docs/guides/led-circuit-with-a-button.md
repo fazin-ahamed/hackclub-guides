@@ -12,70 +12,36 @@ difficulty: beginner
 time: "1 hour"
 finish: false
 imported: true
+changed: improved
 ---
 
-**Build and Control a Circuit**
+By the end of this tutorial, you'll have a button that lights an LED only while you press it. Then we'll make the same button control several LEDs. We're building this in [Tinkercad Circuits](https://www.tinkercad.com/circuits), so you can try it without any hardware.
 
----
+## Meet the breadboard
 
-## What You Will Build
-
-By the end of this tutorial, you will power a breadboard and turn on an LED!
-
----
-
-A breadboard lets you build circuits **without soldering**.
-
-- Each **row** of holes is electrically connected **horizontally**
-- The long side rails are for **power (Voltage and GND; the PSU includes 3V3 and 5V)**
-- The center gap separates the left and right halves
-
-If two metal legs are in the same row, electricity can flow between them.
+A breadboard lets you build circuits **without soldering**. In the middle, each group of five holes on one side of the center gap is connected. The group across the gap is separate, even if it has the same row number. The long rails along the edges carry power and ground. Hover over a hole in Tinkercad to see which other holes connect to it.
 
 ![Breadboard Annotated](https://cdn.hackclub.com/019d1727-d909-7ddc-8dc8-01e7eed06d3f/image.png)
 
 ---
 
-##  LED On/Off with Button
+## Power your first LED
 
-> This project is built **in Tinkercad Circuits**, not on real hardware yet.
->
-> Tinkercad simulates real electronic behavior, so the habits you build here will transfer directly to a physical breadboard later.
+1. Sign in to Tinkercad and create a new circuit under **Circuits**.
+2. Drag a **Breadboard Small** into the workspace.
 
----
+   ![Breadboard component](https://cdn.hackclub.com/019d1727-e045-76dc-a18c-8a6c50b83c34/image.png)
+3. Add a **Power Supply**. Leave the simulation stopped and set the voltage to **5 V**.
 
-### What You Will Build
+   ![Power Supply component](https://cdn.hackclub.com/019d1727-e2a1-73bc-93a3-998226c4e601/image.png)
+4. Wire the positive output to the red rail and the negative output to the blue or black rail on the same side of the breadboard. We'll call that negative rail ground.
 
-By the end of this, you will have:
+   ![Wired breadboard](https://cdn.hackclub.com/019d1727-e4f0-7d0d-ac19-417ce88aa4b9/image.png)
+5. Place a red LED with its two legs in different groups of five. Connect the short leg (cathode) to the ground rail. Place a **220 Ω** resistor between the red rail and the group containing the long leg (anode). Check that the resistor's unit is Ω.
 
-- A button that turns an LED on only while it is pressed
-- An expanded version where one button controls multiple LEDs
+   ![LED and resistor wired](https://cdn.hackclub.com/019d1727-e754-728d-95bb-c0bc81c5638c/image.png)
 
----
-
-### Getting Started in Tinkercad
-
-1. Go to **tinkercad.com** and sign in
-2. Click **Circuits** → **Create New Circuit**
-   1. **Here, do these three tutorials! They are very useful and informative**
-      ![Tinkercad tutorials](https://cdn.hackclub.com/019d1727-dbbb-71bd-b3de-2319ee183cd5/image.png)
-   2. After finishing these, take a screenshot of the end result for each tutorial! You'll need these later.
-   3. After that, also do these! Take a screenshot of the end result for each tutorial! You'll need these later.
-      ![More Tinkercad tutorials](https://cdn.hackclub.com/019d1727-ddfb-7c5a-9571-0c5134f4449f/image.png)
-3. Now, create a **brand new project!**
-4. From the components panel:
-   - Drag in a **Breadboard** — Both the Breadboard Small and Breadboard work!
-     ![Breadboard component](https://cdn.hackclub.com/019d1727-e045-76dc-a18c-8a6c50b83c34/image.png)
-   - Drag in a **Power Supply**
-     ![Power Supply component](https://cdn.hackclub.com/019d1727-e2a1-73bc-93a3-998226c4e601/image.png)
-   - Now connect red to red and black to black. The red wire carries voltage, and the black wire is ground.
-   - Change the color of each!
-   - At the end, it should look like this:
-     ![Wired breadboard](https://cdn.hackclub.com/019d1727-e4f0-7d0d-ac19-417ce88aa4b9/image.png)
-   - Drag in one **LED** and one **resistor**. Connect them as such, then wire them! Use different rows/columns than me, just to challenge yourself.
-     ![LED and resistor wired](https://cdn.hackclub.com/019d1727-e754-728d-95bb-c0bc81c5638c/image.png)
-
-You can zoom, pan, and rotate components freely. Take your time arranging things neatly; it helps you understand the connections better.
+Trace the circuit from the red rail through the resistor and LED to the ground rail. There shouldn't be a wire directly from the positive rail to the LED.
 
 **Here's what's happening here:**
 
@@ -107,15 +73,9 @@ The LED's **cathode (short leg)** goes to the **ground rail**, completing the ci
 
 Ground is the **reference point** for the entire circuit. Think of it as the **zero level** that everything else is measured against.
 
-- Voltage is always measured **relative to ground**.
-- Current flows **from power → through components → back to ground**.
-- Without ground, the circuit has **no return path**, so nothing works.
-
-[Check this for more information!](https://www.build-electronic-circuits.com/what-is-ground/)
-
-Additionally, here's some ground!
-
-![Grass](https://cdn.hackclub.com/019d1727-e9bb-75dc-87a9-4cf6c6538862/image.png)
+- Voltage is a difference between two points. We often use ground as one of them.
+- Conventional current flows from the positive terminal, through the resistor and LED, back to the negative terminal.
+- Break that path and the LED goes out.
 
 ### What voltage is, and why it matters
 
@@ -142,35 +102,7 @@ Current is the **amount of electrical flow** through the circuit.
 - Voltage is the push
 - Current is the flow caused by that push
 
-LEDs are **current-sensitive** devices. They don't care much about voltage; they care about **how much current flows through them**.
-
-### Why too much current is bad
-
-If you let too much current flow:
-
-- The LED overheats
-- The semiconductor junction gets damaged
-- It permanently burns out
-
-This is why you add a **resistor**; it limits current to a safe level.
-
-### However,
-
-**The *reason* too much current happens is because the *voltage* is too high.**
-
-Voltage is the **push**. If the push is too strong, the LED is *forced* to draw more current than it can survive.
-
-So the real chain is:
-
-**Too much voltage → too much current → LED damage**
-
-The resistor fixes this by dropping voltage and limiting current so the LED only gets what it can safely handle.
-
-A tiny straw (LED) can only handle a small flow. If you crank up the pressure (voltage), the straw bursts. But having a huge bucket of water (a power supply capable of lots of current) is harmless. The straw only takes what it can.
-
-![Electric shock](https://cdn.hackclub.com/019d1725-77f0-7227-9fba-a307b522ab4f/electrician-electric-shock.gif)
-
----
+A small increase in voltage across a lit LED can cause a large increase in current. Too much current can damage it. A series resistor takes up some of the supply voltage and limits the current.
 
 ## How can I calculate the value I need on my resistor?
 
@@ -180,26 +112,12 @@ You only need **three numbers**:
 
 1. **Supply voltage** (what your power source provides)
 2. **LED forward voltage** (how much voltage the LED "drops")
-3. **Desired LED current** (usually 10–20 mA for typical LEDs, I'll use 20mA!)
+3. **Target LED current** (we'll use 20 mA as an example in this simulation)
 
 ![Resistor formula](https://cdn.hackclub.com/019d172b-7dbf-735d-8073-1cbba9bfae6c/image.png)
 ![LED resistor calculator](https://cdn.hackclub.com/019d172b-804e-713d-a111-8e0e22c9f958/image.png)
 
-However, this is only the minimum needed! More can be added to be on the safe side, or have a dimmer LED:
-
-![Resistor values](https://cdn.hackclub.com/019d172b-82b1-7d4c-a6c1-83e74288ca5d/image.png)
-
-Here's a table of the values you may need:
-
-| LED Color | Typical Forward Voltage (V_LED) | Target Current |
-|-----------|----------------------------------|----------------|
-| Red       | 2.0 V                            | 20 mA          |
-| Yellow    | 2.1 V                            | 20 mA          |
-| Green     | 2.2 V                            | 20 mA          |
-| Blue      | 3.0 V                            | 20 mA          |
-| White     | 3.0 V                            | 20 mA          |
-
-For this example, I will be using a red LED. **For your schematic, use a different color!**
+For a red LED, let's assume a forward voltage of 2 V. That's an example value. If you change the LED, check its forward voltage and rated current before doing the calculation again.
 
 ```
 R = (V_supply − V_f) / I
@@ -211,27 +129,7 @@ R = 3V / 0.02A
 R = 150Ω
 ```
 
-So the **minimum resistor value** we want is **150Ω**.
-
-### How resistor values are chosen
-
-Real resistors only come in standard values. The way these values are chosen is really interesting! You should read about it [here](https://eepower.com/resistor-guide/resistor-standards-and-codes/resistor-values/).
-
-Your kit includes:
-
-**10Ω, 100Ω, 220Ω, 330Ω, 1KΩ, 2KΩ, 5KΩ, 10KΩ, 100KΩ, 1MΩ**
-
-We calculated **150Ω**, but the kit does **not** include 150Ω.
-
-So we choose the **next higher safe value**:
-
-- 100Ω → too low (too much current)
-- 220Ω → safe choice
-
-**Minimum (calculated): 150Ω**  
-**Value used from the kit: 220Ω**
-
-Click on the resistor and change the resistor value to the value you calculated. I used 220Ω, as shown here:
+That gives us 150 Ω for 20 mA in this example. A larger resistance means less current. With our **220 Ω** resistor, the estimate is 3 V ÷ 220 Ω, or about **14 mA**. Click the resistor to check its value.
 
 ![Resistor value setting](https://cdn.hackclub.com/019d172b-8501-7377-bf05-1fa462d5c6aa/image.png)
 
@@ -250,17 +148,19 @@ Now click "start simulation," and watch it work!
 
 ---
 
-### Helpful Notes Before Wiring
+### Put the button in series
 
-- LED polarity matters: The anode connects toward the positive side; the cathode connects toward ground
-- The resistor protects the LED: It must be in series with the LED; it may be placed on either side
-- A complete circuit needs ground: Current must have a path back to the negative terminal! 
+1. Stop the simulation. Add a **Pushbutton** so it straddles the breadboard's center gap.
+2. Remove the direct connection from the red rail to the resistor. If the resistor leg itself is in the rail, move that leg to an unused group of holes.
+3. Connect the red rail to one button terminal. Wire the diagonally opposite leg to the now-free end of the resistor. Leave the LED and ground connection alone.
 
-With that in mind, just add the button!
+```text
++5 V → button → 220 Ω resistor → LED anode → LED cathode → ground
+```
 
 ![Button added](https://cdn.hackclub.com/019d172b-8a2b-723f-90e5-581fd86a4d5c/image.png)
 
-> **Note: MAKE SURE THE LED IS ON THE OTHER SIDE!!! OR ELSE IT WILL JUST STAY CONNECTED TO THE VOLTAGE!!!**
+The [four legs come in two connected pairs](https://learn.adafruit.com/adafruit-arduino-lesson-6-digital-inputs/push-switches). Pressing the button connects the two pairs together. Choosing opposite corners gives us one leg from each pair.
 
 ![Push button pinout](https://cdn.hackclub.com/019d172c-f758-73ba-b938-688cd157466c/push-button-pinout.gif)
 
@@ -268,7 +168,7 @@ With that in mind, just add the button!
 
 ![Button circuit](https://cdn.hackclub.com/019d172d-c146-76e2-9d66-7e31f4251c04/image.png)
 
-Here, when the button is pressed, all four sides are connected!
+Start the simulation. Press and hold the button, then let go. If the LED stays on, look for a wire bypassing the button or both wires attached to the same connected pair.
 
 ---
 
@@ -293,13 +193,13 @@ Try checking:
 
 Use **Start Simulation** to observe changes as you adjust connections.
 
-Here's an assembly I created IRL with my kit!
+Here's how my breadboard looked in real life!
 
 ![Real breadboard assembly](https://cdn.hackclub.com/019d172e-5d47-701f-9471-5a9233d0a2b9/img_0464_360.gif)
 
 ---
 
-## Part 3: Expanding to Multiple LEDs
+## Part 2: Expanding to Multiple LEDs
 
 Now you will **build on the same circuit**.
 
@@ -314,7 +214,6 @@ Now you will **build on the same circuit**.
 
 Each LED must have **its own resistor**.
 
-Even if Tinkercad allows one resistor to "work," using separate resistors is the correct and safe way to build the circuit. [Here's a detailed explanation](https://electronics.stackexchange.com/questions/22291/why-exactly-cant-a-single-resistor-be-used-for-many-parallel-leds)
 
 ![Don't share resistors](https://cdn.hackclub.com/019d172e-e12a-7d91-a64d-02bafdc2f0a0/image.webp)
 
@@ -330,7 +229,7 @@ Even if Tinkercad allows one resistor to "work," using separate resistors is the
   - One LED
   - A return to ground
 
-All LEDs should turn on and off together.
+For the second branch, connect another 220 Ω resistor to the **switched** end of the button. Its other end goes to the anode of a second red LED in a fresh group of holes. Connect that LED’s cathode to ground. Start the simulation and press the button. Both LEDs should light and go out together.
 
 ---
 

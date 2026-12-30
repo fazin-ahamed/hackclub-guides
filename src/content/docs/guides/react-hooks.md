@@ -1,6 +1,6 @@
 ---
 title: "React Hooks API"
-description: "Learn how React Hooks work, with small examples."
+description: "Build an RGB color picker that updates your browser tab as you move the sliders."
 type: workshop
 authors:
   - { name: "shmishtopher", github: "shmishtopher" }
@@ -13,7 +13,7 @@ difficulty: beginner
 time: "45 minutes"
 imported: true
 last_checked: "2026-12-19"
-finish: false
+changed: improved
 ---
 
 ## Before You Start
@@ -24,7 +24,16 @@ There are a few important concepts you should be familiar with before you start 
 2.  Lexical Scoping
 3.  Basic React
 
-This workshop assumes a basic knowledge of React, so it will not cover the mounting of components or setting up the project. These things are up to you. React Hooks are a powerful tool that can clarify and simplify your React code. This workshop will guide you through the two simplest hooks available to React developers.
+You’ll make a counter, then use the same idea to build a color picker. If you have [Node.js](/docs/place-to-code/#nodejs) on your computer, open a terminal and run these commands, one at a time. If the installer offers to install and start immediately, decline so you can do those steps yourself.
+
+```sh
+npm create vite@latest hook-lab -- --template react
+cd hook-lab
+npm install
+npm run dev
+```
+
+Open the local URL that Vite prints. Each code block below replaces all of `src/App.jsx`. Save after each one to see the change. The starter’s `main.jsx` loads the default export, so you can change the component’s name without editing another file.
 
 ## The State Hook
 
@@ -32,20 +41,20 @@ A "hook" simply gives you access to some part of React. The state hook is the mo
 
 To use the state hook, you simply need to import `useState` from React. We will start with a simple counter component and show how to augment with state via Hooks. Start with the `import` statement and a `function` component.
 
-```js
+```jsx
 import { useState } from 'react'
 
-export function Counter() {
+export default function Counter() {
   return <div>0</div>
 }
 ```
 
 This component simply renders the number `0` to the screen. To give your component state, you will need to call `useState(initialState)`, which will return two things, a reference to your state and updater that functions like `setState` would in a normal React component.
 
-```js
+```jsx
 import { useState } from 'react'
 
-export function Counter() {
+export default function Counter() {
   const [count, setCount] = useState(0)
 
   return <div>{count}</div>
@@ -54,24 +63,24 @@ export function Counter() {
 
 Now all you need to do is increment your state, which can be done using `onClick`.
 
-```js
+```jsx
 import { useState } from 'react'
 
-export function Counter() {
+export default function Counter() {
   const [count, setCount] = useState(0)
 
   return (
-    <div onClick={() => setCount(count + 1)}>{count} (click to increase)</div>
+    <button onClick={() => setCount(count + 1)}>{count} (click to increase)</button>
   )
 }
 ```
 
 That's all there is to `useState`! This simple example teaches you everything you need to know to create and set states inside of functional components. With this knowledge, let's make something slightly more advanced, like a color picker component. Again, start with a basic functional component.
 
-```js
+```jsx
 import { useState } from 'react'
 
-export function ColorPicker() {
+export default function ColorPicker() {
   return (
     <div>
       <div />
@@ -87,10 +96,10 @@ export function ColorPicker() {
 
 Your component will render one empty div (later, we'll fill it with a color) and three sliders that will be used to control the red, green, and blue channel values. The first thing you need to do is save the r, g, b values to state with `useState`.
 
-```js
+```jsx
 import { useState } from 'react'
 
-export function ColorPicker() {
+export default function ColorPicker() {
   const [red, setRed] = useState(0)
   const [green, setGreen] = useState(0)
   const [blue, setBlue] = useState(0)
@@ -108,12 +117,12 @@ export function ColorPicker() {
 }
 ```
 
-Next, sync up your state with your three slider controls. You can do this by updating state in `onChange`.
+Next, sync up your state with your three slider controls. Set `value` from state so each slider starts at zero, and update state in `onChange`. The browser gives us the selected number in `valueAsNumber`.
 
-```js
+```jsx
 import { useState } from 'react'
 
-export function ColorPicker() {
+export default function ColorPicker() {
   const [red, setRed] = useState(0)
   const [green, setGreen] = useState(0)
   const [blue, setBlue] = useState(0)
@@ -122,17 +131,9 @@ export function ColorPicker() {
     <div>
       <div />
       <div>
-        <input type="range" max={255} onInput={(e) => setRed(e.target.value)} />
-        <input
-          type="range"
-          max={255}
-          onInput={(e) => setGreen(e.target.value)}
-        />
-        <input
-          type="range"
-          max={255}
-          onInput={(e) => setBlue(e.target.value)}
-        />
+        <label>Red <input type="range" max={255} value={red} onChange={e => setRed(e.target.valueAsNumber)} /></label>
+        <label>Green <input type="range" max={255} value={green} onChange={e => setGreen(e.target.valueAsNumber)} /></label>
+        <label>Blue <input type="range" max={255} value={blue} onChange={e => setBlue(e.target.valueAsNumber)} /></label>
       </div>
     </div>
   )
@@ -141,10 +142,10 @@ export function ColorPicker() {
 
 Finally, compute the styles for the first div to render the color, like this:
 
-```js
+```jsx
 import { useState } from 'react'
 
-export function ColorPicker() {
+export default function ColorPicker() {
   const [red, setRed] = useState(0)
   const [green, setGreen] = useState(0)
   const [blue, setBlue] = useState(0)
@@ -160,17 +161,9 @@ export function ColorPicker() {
     <div>
       <div style={sx} />
       <div>
-        <input type="range" max={255} onInput={(e) => setRed(e.target.value)} />
-        <input
-          type="range"
-          max={255}
-          onInput={(e) => setGreen(e.target.value)}
-        />
-        <input
-          type="range"
-          max={255}
-          onInput={(e) => setBlue(e.target.value)}
-        />
+        <label>Red <input type="range" max={255} value={red} onChange={e => setRed(e.target.valueAsNumber)} /></label>
+        <label>Green <input type="range" max={255} value={green} onChange={e => setGreen(e.target.valueAsNumber)} /></label>
+        <label>Blue <input type="range" max={255} value={blue} onChange={e => setBlue(e.target.valueAsNumber)} /></label>
       </div>
     </div>
   )
@@ -181,76 +174,40 @@ There you go, your second component done! Now that you know how to use the state
 
 ## The Effect Hook
 
-The effect hook can be used to execute side effects from within your function components. The effect hook is similar in function to `componentDidMount` and `componentDidUpdate`.
+Our color picker already has a job for an effect. When you move a slider, let’s put the color in the browser tab so you can easily copy it later.
 
-You can use the effect hook by importing `useEffect`. We'll go back to our counter component to demonstrate.
+The tab title belongs to the browser. React won’t update it when it redraws our component, so we’ll use [`useEffect`](https://react.dev/reference/react/useEffect) to keep it in sync. Add `useEffect` to the import and compute the color once so both the tab and the square use the same string.
 
-```js
-import { useState, useEffect } from 'react'
+```jsx
+import { useEffect, useState } from 'react'
 
-export function Counter() {
-  const [count, setCount] = useState(0)
-
-  useEffect(() => {
-    alert(`You’ve clicked ${count} time(s)`)
-  })
-
-  return <div onClick={() => setCount(count + 1)}>{count}</div>
-}
-```
-
-The behavior of the effect is as if `componentDidMount` and `componentDidUpdate` were combined. You get an alert for the initial state and for every state update.
-
-The effect hook is much more powerful when used for more complex work. Let's build a component that fetches and renders people from a JSON endpoint. Start with a function component again:
-
-```js
-import { useState, useEffect } from 'react'
-
-export function List() {
-  const [people, setPeople] = useState([])
+export default function ColorPicker() {
+  const [red, setRed] = useState(0)
+  const [green, setGreen] = useState(0)
+  const [blue, setBlue] = useState(0)
+  const color = `rgb(${red}, ${green}, ${blue})`
 
   useEffect(() => {
-    fetch('https://jsonplaceholder.typicode.com/users')
-      .then((res) => res.json())
-      .then((res) => setPeople(res))
-  })
+    const previousTitle = document.title
+    document.title = color
+    return () => { document.title = previousTitle }
+  }, [color])
 
   return (
     <div>
-      {people.map((person) => (
-        <li key={person.name}>{person.name}</li>
-      ))}
+      <div style={{ background: color, width: 100, height: 100, borderRadius: 5 }} />
+      <p>{color}</p>
+      <label>Red <input type="range" max={255} value={red} onChange={e => setRed(e.target.valueAsNumber)} /></label>
+      <label>Green <input type="range" max={255} value={green} onChange={e => setGreen(e.target.valueAsNumber)} /></label>
+      <label>Blue <input type="range" max={255} value={blue} onChange={e => setBlue(e.target.valueAsNumber)} /></label>
     </div>
   )
 }
 ```
 
-You may notice a problem with this code: `useEffect` behaves like `componentDidUpdate`, and since `useEffect` is setting state and triggering an update, we have an infinite loop. `useEffect` offers a simple solution for this. You can pass in a property as a second parameter to `useEffect`, and an effect will only trigger if that property has changed.
+The array `[color]` lists the value our effect depends on. React runs the effect when the picker first appears and again when that color changes. The returned cleanup function restores the old title before the effect runs again or the picker disappears.
 
-```js
-import { useState, useEffect } from 'react'
-
-export function List() {
-  const [people, setPeople] = useState([])
-  const [run, setRun] = useState(0)
-
-  useEffect(() => {
-    fetch('https://jsonplaceholder.typicode.com/users')
-      .then((res) => res.json())
-      .then((res) => setPeople(res))
-  }, [run])
-
-  return (
-    <div>
-      {people.map((person) => (
-        <li key={person.name}>{person.name}</li>
-      ))}
-    </div>
-  )
-}
-```
-
-Now your effect will only run when the component is mounted. Since `run` never changes, the effect will only run once.
+Drag red and blue to 255 and leave green at zero. You should see a magenta square, with `rgb(255, 0, 255)` both below it and in your tab. Can you add a button that resets all three sliders?
 
 ## Other Hooks
 

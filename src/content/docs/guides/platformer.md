@@ -13,6 +13,7 @@ difficulty: beginner
 time: "2-3 hours"
 thumbnail: "https://cdn.hackclub.com/019e0326-aff8-7fc2-ac7e-f39f0d740786/unknown-8__1_.png"
 imported: true
+changed: improved
 ---
 
 What you'll build:
@@ -21,11 +22,11 @@ What you'll build:
 
 _We recommend going through this workshop in Google Chrome._
 
-In this workshop we'll continue our foray into game development in p5.js by creating a simple platformer. It should take around 60 minutes.
+In this workshop we'll continue our foray into game development in p5.js by creating a simple platformer. You'll learn how to scroll the ground, jump over obstacles and restart after a crash.
 
 ## Part I: Set-up
 
-You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/guides/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
+You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/docs/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
 
 ### Priming the HTML File
 
@@ -41,13 +42,13 @@ Clear the contents of `index.html` and put the following in its place
 </html>
 ```
 
-Load in p5.js in script tag in **body**. Beneath that, load in p5.play.js in another script tag. Beneath both of those, load in our game file (`script.js`) in a third script tag.
+Replace the empty `body` with this one. These scripts load p5.js first, then the classic p5.play library, then your code. Use the versions shown here because the newer p5play API uses different sprite and camera controls.
 
 ```html
 <body>
   <script
     type="text/javascript"
-    src="https://cdn.jsdelivr.net/npm/p5@1.0.0/lib/p5.js"
+    src="https://cdn.jsdelivr.net/npm/p5@1.11.13/lib/p5.min.js"
   ></script>
   <script
     type="text/javascript"
@@ -71,6 +72,8 @@ function draw() {}
 
 Save and refresh live preview.
 
+When a later example shows a function or variable you've already written, update it in place instead of adding a second copy.
+
 ## Part II: Building the World
 
 ### Setting the Stage
@@ -92,7 +95,7 @@ We're going to be making a scrolling floor, so we need a series of sprites to il
 p5.play has a nice way to keep these organized, with `Group`. We can declare the variable at the top and define a new Group in `setup()`, like so:
 
 ```js
-var groundSprites
+let groundSprites
 
 function setup() {
   createCanvas(400, 300)
@@ -104,9 +107,9 @@ function setup() {
 Let's set the width of a ground sprite, so we know how many to lay across the canvas. I've decided to make each ground sprite have a width of 50 pixels. We can add this line right beneath our declaration of `groundSprites`:
 
 ```js
-var groundSprites
-var GROUND_SPRITE_WIDTH = 50
-var GROUND_SPRITE_HEIGHT = 50
+let groundSprites
+const GROUND_SPRITE_WIDTH = 50
+const GROUND_SPRITE_HEIGHT = 50
 ```
 
 I've added in the ground sprite height as well.
@@ -114,10 +117,10 @@ I've added in the ground sprite height as well.
 We can now determine and set the number of ground sprites in `setup()`:
 
 ```js
-var groundSprites
-var GROUND_SPRITE_WIDTH = 50
-var GROUND_SPRITE_HEIGHT = 50
-var numGroundSprites
+let groundSprites
+const GROUND_SPRITE_WIDTH = 50
+const GROUND_SPRITE_HEIGHT = 50
+let numGroundSprites
 
 function setup() {
   createCanvas(400, 300)
@@ -137,8 +140,8 @@ function setup() {
   groundSprites = new Group()
 
   numGroundSprites = width / GROUND_SPRITE_WIDTH
-  for (var n = 0; n < numGroundSprites; n++) {
-    var groundSprite = createSprite(
+  for (let n = 0; n < numGroundSprites; n++) {
+    const groundSprite = createSprite(
       n * 50,
       height - 25,
       GROUND_SPRITE_WIDTH,
@@ -172,7 +175,7 @@ numGroundSprites = width / GROUND_SPRITE_WIDTH + 1
 Since our player will be jumping, we should introduce gravity to bring it back to the ground. We can define it at the top of the file, above `groundSprites`:
 
 ```js
-var GRAVITY = 0.3
+const GRAVITY = 0.3
 ```
 
 The value is up to you. More gravity will mean that your player jumps get less height. Less gravity will mean higher jumps. We'll use this later.
@@ -188,9 +191,9 @@ We'll be creating the player with `createSprite()`.
 Declare the variable that will store the player sprite underneath our other global variables, at the top of the file.
 
 ```js
-var numGroundSprites
+let numGroundSprites
 
-var player
+let player
 ```
 
 Let's make our sprite a 50x50 square for now. We'll give it an initial position of (100, height-75), putting it 75 pixels from the left edge of the screen, and 50 pixels above the bottom (remember that this accounts for half of the sprite's width and height), which sets it right on top of the ground. Type this line at the end of `setup()`:
@@ -246,7 +249,7 @@ What we'd like to do is modify the position of the first ground sprite so that i
 We can select the first ground sprite and store it in a variable by typing the following line in the `draw()` function. I put this logic beneath the line that sets camera x-position.
 
 ```js
-var firstGroundSprite = groundSprites[0]
+const firstGroundSprite = groundSprites[0]
 ```
 
 `[0]` refers to the sprite in the Group at [index 0](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).
@@ -260,7 +263,7 @@ We'll set up a conditional to check if the x-position of the ground sprite is le
 We will put this conditional directly beneath the definition of the `firstGroundSprite` variable;
 
 ```js
-var firstGroundSprite = groundSprites[0]
+const firstGroundSprite = groundSprites[0]
 if (firstGroundSprite.position.x <= camera.position.x - width / 2) {
 }
 ```
@@ -270,7 +273,7 @@ If it is indeed off-screen, then we must remove it from its current index in Gro
 It's like we're recycling the first ground sprite to be the last ground sprite by changing its position! We have to remove and re-add it so the "first" ground sprite in the Group is also the first ground sprite we see on screen.
 
 ```js
-var firstGroundSprite = groundSprites[0]
+const firstGroundSprite = groundSprites[0]
 if (firstGroundSprite.position.x <= camera.position.x - width / 2) {
   groundSprites.remove(firstGroundSprite)
   // firstGroundSprite.position.x = ??
@@ -281,7 +284,7 @@ if (firstGroundSprite.position.x <= camera.position.x - width / 2) {
 There's just one other thing: What do we set the x-position to? With a bit of arithmetic, we can figure out that the distance between its current x-position and position we'd like it to be is `numGroundSprites*firstGroundSprite.width`. So we should **add** that amount to its current position.
 
 ```js
-var firstGroundSprite = groundSprites[0]
+const firstGroundSprite = groundSprites[0]
 if (firstGroundSprite.position.x <= camera.position.x - width / 2) {
   groundSprites.remove(firstGroundSprite)
   firstGroundSprite.position.x =
@@ -309,58 +312,27 @@ if (
 We'll define a certain strength our player can jump at the top of the file, underneath gravity:
 
 ```js
-var JUMP = -5
+const JUMP = -6
 ```
 
 If you're wondering why this value is negative, remember that the y-axis on p5's coordinate system is flipped. Thus, higher numbers are further down, and smaller numbers are further up.
 
-Let's have the up arrow control the jumping. Place this part in `draw()`, right above the line that modifies the player's x-position:
+Add this block in `draw()`, just below `background(150, 200, 250)`. The floor starts one ground sprite above the bottom of the canvas. The player's position is measured from its centre, so subtract half its height to find the lowest position its centre can reach.
 
 ```js
-if (keyDown(UP_ARROW)) {
+const floorY = height - GROUND_SPRITE_HEIGHT - player.height / 2
+const jumpPressed = keyWentDown(UP_ARROW)
+player.velocity.y += GRAVITY
+
+if (player.position.y >= floorY) {
+  player.position.y = floorY
+  player.velocity.y = jumpPressed ? JUMP : 0
 }
 ```
 
-p5.play has this handy function `keyDown()` that will check if the up arrow key was pressed.
+The sprite library moves the player using `velocity.y` each frame. Gravity adds a little more downward speed. On landing we snap the player to the floor and set the speed to zero unless this is the frame the player pressed Up.
 
-To make the player jump, we'll modify its velocity in the y direction. p5.play has us covered, with this super straightforward `velocity` property, accessible by `player.velocity`. All we have to do is set it to `JUMP`. We'll do this within our conditional:
-
-```js
-if (keyDown(UP_ARROW)) {
-  player.velocity.y = JUMP
-}
-```
-
-Save and refresh live preview, and give it a try by pressing your up arrow key!
-
-Oops, looks like we never established gravity in our world! Place the following line within `draw()`, beneath `background(150, 200, 250)`:
-
-```js
-player.velocity.y = player.velocity.y + GRAVITY
-```
-
-That should do it. The player will definitely come back down now. Save and refresh to check it out.
-
-The player's going down, alright. In fact, it's going through the ground.
-
-We'll have to place a restriction on this. That is, we want to check if the player intersects with the ground. If so, we'd like to set the player's y-velocity back to 0, and ensure that the player rests on the ground.
-
-Add a conditional under the previous line, but before the conditional for jumping, like this:
-
-```js
-player.velocity.y = player.velocity.y + GRAVITY
-
-if (groundSprites.overlap(player)) {
-  player.velocity.y = 0
-  player.position.y = height - 50 - player.height / 2
-}
-
-if (keyDown(UP_ARROW)) {
-  player.velocity.y = JUMP
-}
-```
-
-Here, we're checking if any sprites within the Group overlap with the player. If that does happen, then we stop moving the player downwards, and stabilize the player at ground-level.
+`keyWentDown` only fires on a new press. Even a new press has no effect while the player is in the air, because the jump happens inside the floor check. Click in the preview, hold Up, then release and press it again before landing. You should see just one jump.
 
 ## Part IV: Adding Obstacles
 
@@ -373,7 +345,7 @@ Let's add some obstacles to jump over.
 For this, we'll need to make another `Group`. Let's create one at the top, under our player declaration.
 
 ```js
-var obstacleSprites
+let obstacleSprites
 ```
 
 Now we'll initialize it in `setup()`, in the same way we did `groundSprites`. Do this at the end of `setup()`, right after the creation of the player sprite:
@@ -389,82 +361,29 @@ We can set the x-coordinate as `camera.position.x + width` to ensure they're gen
 Let's type the following right above `drawSprites()`, inside `draw()`:
 
 ```js
-var obstacle = createSprite(camera.position.x + width, height - 50 - 15, 30, 30)
+const obstacle = createSprite(camera.position.x + width, height - 50 - 15, 30, 30)
 ```
 
 Gah! Too many obstacles! Remember that the `draw()` function is called repeatedly, 60 times per second!
 
-We can have randomized generation if we wrap the above line in a conditional. We'll use the [`random()`](https://p5js.org/reference/#/p5/random) function to generate a random number between 0 and 1, and create a new obstacle only if it's above 0.95. This means there's a 5% chance a new obstacle will be generated during every call of `draw()`.
-
-Let's place the previous line into a conditional:
+The player travels about 200 pixels during a jump. We need to leave enough room to land before the next obstacle. Replace the line that created an obstacle every frame with this block.
 
 ```js
-if (random() > 0.95) {
-  var obstacle = createSprite(
-    camera.position.x + width,
-    height - 50 - 15,
-    30,
-    30
-  )
-}
-```
-
-We'll also add the obstacle to our Group:
-
-```js
-if (random() > 0.95) {
-  var obstacle = createSprite(
-    camera.position.x + width,
-    height - 50 - 15,
-    30,
-    30
-  )
+const lastObstacle = obstacleSprites[obstacleSprites.length - 1]
+const spawnX = camera.position.x + width
+if (!lastObstacle || (spawnX - lastObstacle.position.x >= 250 && random() > 0.95)) {
+  const obstacle = createSprite(spawnX, height - 50 - 15, 30, 30)
   obstacleSprites.add(obstacle)
 }
 ```
 
-And we'll set up some logic to remove from the program entirely when it goes off-screen, similar to how we created a check for the ground sprites.
+With an empty group, `!lastObstacle` is true, so the first obstacle appears immediately. Once the last obstacle is at least 250 pixels away from the spawn point, there's a 5% chance per frame that we'll make another.
 
-Let's add this underneath the conditional for generation, like so:
-
-```js
-if (random() > 0.95) {
-  var obstacle = createSprite(
-    camera.position.x + width,
-    height - 50 - 15,
-    30,
-    30
-  )
-  obstacleSprites.add(obstacle)
-}
-
-var firstObstacle = obstacleSprites[0]
-if (
-  firstObstacle.position.x <=
-  camera.position.x - (width / 2 + firstObstacle.width / 2)
-) {
-  removeSprite(firstObstacle)
-}
-```
-
-First, we get the first sprite in `obstacleSprites`, and store it in a variable called `firstObstacle`. Then we check to see if it's disappeared off the screen (with offset of half the obstacle's width).
-
-If it has, then we remove it from our program.
-
-If you save and refresh live preview, you'll realize something seems to be wrong! Let's open up our external live preview and inspect. The error says `Uncaught TypeError: Cannot read property 'position' of undefined`
-
-This is because at the very beginning of the game, no obstacles have yet been generated! Our `obstacleSprites` is empty, and there are no obstacles to check the position of! To solve this, we must add the condition `obstacleSprites.length > 0` to our conditional:
-
-Here we're saying "if `obstacleSprites` has more than 0 things, AND the right edge (offsetting!) of the first obstacle is less than the left-screen bound, then get rid of it."
-
-Your modified conditional should now look like this:
+Remove obstacles once their right edges have passed the left edge of the camera. Check that the first obstacle exists before reading its position.
 
 ```js
-if (
-  obstacleSprites.length > 0 &&
-  firstObstacle.position.x <=
-    camera.position.x - (width / 2 + firstObstacle.width / 2)
-) {
+const firstObstacle = obstacleSprites[0]
+if (firstObstacle && firstObstacle.position.x + firstObstacle.width / 2 < camera.position.x - width / 2) {
   removeSprite(firstObstacle)
 }
 ```
@@ -473,7 +392,7 @@ if (
 
 Great, we've got a good assortment of randomly generated obstacles. Let's add collisions!
 
-We've used `.overlap()` with our `groundSprites` Group above, by providing just one argument. We also can use it on our `obstacleSprites` Group by providing two arguments, the thing to collide with, and a function to do something when there is a collision.
+The `overlap` method takes the sprite to check against and a function to run whenever one of the group's sprites overlaps it.
 
 Add this to the `draw()` function, right before the call for `drawSprites()`:
 
@@ -505,10 +424,10 @@ Great. Now that we've made sure that collisions get handled properly by this fun
 
 ## Part V: Ending Game
 
-Similar to what we did in Dodge, we'll be splitting the `draw()` function into two modes: game over and game not over. Let's add a variable to keep track of this at the top of the file, and initialize it as `false` at the top of `setup()`.
+We'll be splitting the `draw()` function into two modes: game over and game not over. Let's add a variable to keep track of this at the top of the file, and initialize it as `false` at the top of `setup()`.
 
 ```js
-var isGameOver
+let isGameOver
 
 function setup() {
   isGameOver = false
@@ -570,8 +489,8 @@ To bring the game back to its original state, we have to perform the following a
 - reset the x-position of each ground sprite within `groundSprites`:
 
   ```js
-  for (var n = 0; n < numGroundSprites; n++) {
-    var groundSprite = groundSprites[n]
+  for (let n = 0; n < numGroundSprites; n++) {
+    const groundSprite = groundSprites[n]
     groundSprite.position.x = n * 50
   }
   ```
@@ -581,6 +500,7 @@ To bring the game back to its original state, we have to perform the following a
   ```js
   player.position.x = 100
   player.position.y = height - 75
+  player.velocity.y = 0
   ```
 
 - clear the `obstacleSprites` Group by removing the existing obstacle sprites
@@ -594,13 +514,14 @@ You should end up with a `mouseClicked()` function that looks like this:
 ```js
 function mouseClicked() {
   if (isGameOver) {
-    for (var n = 0; n < numGroundSprites; n++) {
-      var groundSprite = groundSprites[n]
+    for (let n = 0; n < numGroundSprites; n++) {
+      const groundSprite = groundSprites[n]
       groundSprite.position.x = n * 50
     }
 
     player.position.x = 100
     player.position.y = height - 75
+    player.velocity.y = 0
 
     obstacleSprites.removeSprites()
 
@@ -634,10 +555,10 @@ function draw() {
 
 ### Keeping Track of Score
 
-Let's add the scorekeeper now. First we'll need a variable to keep track of the score. Add it to the top of the file, right under `var isGameOver;`:
+Let's add the scorekeeper now. First we'll need a variable to keep track of the score. Add it to the top of the file, right under `let isGameOver;`:
 
 ```js
-var score
+let score
 ```
 
 And initialize it to 0 in `setup()`, beneath `isGameOver`:
@@ -697,41 +618,102 @@ text(
 )
 ```
 
-## Part VII: Upgrading
+## Part VII: Check your game
 
-### Changing Y-Position of Obstacles
-
-It's not too exciting right now since all of the obstacles are at the bottom. We can give them different y-coordinate values using our familiar friend, the `random()` function!
-
-Find the line where we create obstacles and modify the argument we are passing in for the y-coordinate, like so:
+Here is the complete `script.js`. Compare it to yours if you get stuck.
 
 ```js
-var obstacle = createSprite(
-  camera.position.x + width,
-  random(0, height - 50 - 15),
-  30,
-  30
-)
+const GRAVITY = 0.3
+const JUMP = -6
+const GROUND_SPRITE_WIDTH = 50
+const GROUND_SPRITE_HEIGHT = 50
+let groundSprites, numGroundSprites, player, obstacleSprites, isGameOver, score
+
+function setup() {
+  createCanvas(400, 300)
+  isGameOver = false
+  score = 0
+  groundSprites = new Group()
+  numGroundSprites = width / GROUND_SPRITE_WIDTH + 1
+  for (let n = 0; n < numGroundSprites; n++) {
+    const groundSprite = createSprite(n * 50, height - 25, GROUND_SPRITE_WIDTH, GROUND_SPRITE_HEIGHT)
+    groundSprites.add(groundSprite)
+  }
+  player = createSprite(100, height - 75, 50, 50)
+  obstacleSprites = new Group()
+}
+
+function draw() {
+  if (isGameOver) {
+    background(0)
+    fill(255)
+    textAlign(CENTER)
+    text('Your score was: ' + score, camera.position.x, camera.position.y - 20)
+    text('Game Over! Click anywhere to restart', camera.position.x, camera.position.y)
+    return
+  }
+
+  background(150, 200, 250)
+  const floorY = height - GROUND_SPRITE_HEIGHT - player.height / 2
+  const jumpPressed = keyWentDown(UP_ARROW)
+  player.velocity.y += GRAVITY
+  if (player.position.y >= floorY) {
+    player.position.y = floorY
+    player.velocity.y = jumpPressed ? JUMP : 0
+  }
+  player.position.x += 5
+  camera.position.x = player.position.x + width / 4
+
+  const firstGroundSprite = groundSprites[0]
+  if (firstGroundSprite.position.x <= camera.position.x - (width / 2 + firstGroundSprite.width / 2)) {
+    groundSprites.remove(firstGroundSprite)
+    firstGroundSprite.position.x += numGroundSprites * firstGroundSprite.width
+    groundSprites.add(firstGroundSprite)
+  }
+
+  const lastObstacle = obstacleSprites[obstacleSprites.length - 1]
+  const spawnX = camera.position.x + width
+  if (!lastObstacle || (spawnX - lastObstacle.position.x >= 250 && random() > 0.95)) {
+    const obstacle = createSprite(spawnX, height - 50 - 15, 30, 30)
+    obstacleSprites.add(obstacle)
+  }
+
+  const firstObstacle = obstacleSprites[0]
+  if (firstObstacle && firstObstacle.position.x + firstObstacle.width / 2 < camera.position.x - width / 2) {
+    removeSprite(firstObstacle)
+  }
+  obstacleSprites.overlap(player, endGame)
+  drawSprites()
+  score += 1
+  textAlign(CENTER)
+  text(score, camera.position.x, 10)
+}
+
+function endGame() {
+  isGameOver = true
+}
+
+function mouseClicked() {
+  if (isGameOver) {
+    for (let n = 0; n < numGroundSprites; n++) {
+      groundSprites[n].position.x = n * 50
+    }
+    player.position.x = 100
+    player.position.y = height - 75
+    player.velocity.y = 0
+    obstacleSprites.removeSprites()
+    score = 0
+    isGameOver = false
+  }
+}
 ```
+
+Let the first obstacle hit you, click to restart and check that your score starts over. Try jumping when the obstacle is about 100 pixels ahead of you. If you change the speed or gravity, adjust the minimum gap between obstacles too.
 
 ## Part VIII: Customizing
 
-It's time to add in our sprite images! This exercise is left to the user.
+[Put your game online](/docs/place-to-code/#put-your-page-online) and it gets an address anyone can play it at.
 
-## Part IX: Publishing and Sharing
-
-[Put your game online](/guides/place-to-code/#put-your-page-online) and it gets an address anyone can play it at.
-
-Be sure to post your creation in the [`#ship`](https://hackclub.slack.com/messages/ship/) channel on [Slack](https://slack.hackclub.com)!
-
-## Part X: Hacking
-
-- Create a Start Screen with a title card and instructions.
+- Create a start screen with a title card and instructions.
 - Add jewels to collect for bonus points. Hint, it's just like obstacles, except instead of dying when you hit one, you gain a score boost.
-- Change the terrain
 - Modify the camera motion to be independent of the player. Instead of losing when you hit an obstacle, you lose when you get stuck and end up off-screen on the left.
-
-**Examples:**
-
-- [Gabriel's Game](http://gabriellazrak.github.io/platformer/)
-- Soul Collector

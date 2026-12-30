@@ -22,7 +22,7 @@ In this workshop, you'll learn how to make a very simple image editor using [CSS
 ## Set Up
 This workshop requires a basic knowledge of the following languages: HTML, CSS & JS. Don’t worry if you get stuck at some point in the workshop, everything is explained the best way for you to understand!
 
-You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/guides/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
+You need three files: `index.html`, `style.css` and `script.js`. [Set up a web page](/docs/place-to-code/#a-web-page) gives you all three, in your browser or on your own computer.
 
 ## HTML
 To begin, we're going to make all the elements that will be in our image editor. The layout will look like this:
@@ -47,7 +47,7 @@ Add the following code inside of your `<head>` tag. This links the HTML file to 
 - Color pink represents a row.
 - Color blue represents a column, the two last rows are divided by 3 columns.
 
-Add the following code inside your `<body>` tag:
+Replace everything inside `<body>` with this code so `script.js` loads just once.
 
 ```html
 <div class="container-fluid">
@@ -211,7 +211,7 @@ In section 2 we'll just have to add an image tag inside of the **second column**
 ## Section 3
 In this section we will put some inputs that will let the user edit the image displayed in section 2.
 
-Let's start by adding a heading and a form:
+Replace the middle column in the third row with this heading and form.
 ```html
 <div class="col-md-4 p-2" id="section_three">
   <h3 class="text-center">Image Filters</h3>
@@ -220,14 +220,14 @@ Let's start by adding a heading and a form:
 </div>
 ```
 Notes:
-- The ```p-2``` gives the column a 2px padding.
+- The `p-2` class adds `0.5rem` of padding.
 - The column has an id because we want to style the section 3 later using css.
 
 Now, inside of that form we're going to start adding range inputs that will let us play with the image filters:
 ```html
 <p>
   <label for="hue-rotate">Hue-Rotate</label>
-  <input id="hue-rotate" name="hue-rotate" type="range" min="0" max="" value="0" class="slider">
+  <input id="hue-rotate" name="hue-rotate" type="range" min="0" max="360" value="0" class="slider">
 </p>
 ```
 All of these attributes are very important and deleting them might cause problems later.
@@ -236,17 +236,17 @@ And then we'll add 3 more inputs but with different values:
 ```html
 <p>
   <label for="gs">Grayscale</label>. 
-  <input id="gs" name="gs" type="range" min="" max="100" value="0" class="slider">
+  <input id="gs" name="gs" type="range" min="0" max="100" value="0" class="slider">
 </p>
                     
 <p>
   <label for="blur">Blur</label>
-  <input id="blur" name="blur" type="range" min="0" max="" value="0" class="slider">
+  <input id="blur" name="blur" type="range" min="0" max="20" value="0" class="slider">
 </p>
 
 <p>
   <label for="sepia">Sepia</label>
-  <input id="sepia" name="sepia" type="range" min="0" max="" value="0" class="slider">
+  <input id="sepia" name="sepia" type="range" min="0" max="100" value="0" class="slider">
 </p>
 ```
 Finally we need a button that we can use to reset the filters, this button goes inside of the form too:
@@ -290,22 +290,22 @@ The classes ```btn``` & ```btn-primary``` are used to style the button.
         <form id="slider-form">
           <p>
             <label for="gs">Grayscale</label>. 
-            <input id="gs" name="gs" type="range" min="" max="100" value="0" class="slider">
+            <input id="gs" name="gs" type="range" min="0" max="100" value="0" class="slider">
           </p>
                               
           <p>
             <label for="blur">Blur</label>
-            <input id="blur" name="blur" type="range" min="0" max="" value="0" class="slider">
+            <input id="blur" name="blur" type="range" min="0" max="20" value="0" class="slider">
           </p>
 
           <p>
             <label for="hue-rotate">Hue-Rotate</label>
-            <input id="hue-rotate" name="hue-rotate" type="range" min="0" max="" value="0" class="slider">
+            <input id="hue-rotate" name="hue-rotate" type="range" min="0" max="360" value="0" class="slider">
           </p>
 
           <p>
             <label for="sepia">Sepia</label>
-            <input id="sepia" name="sepia" type="range" min="0" max="" value="0" class="slider">
+            <input id="sepia" name="sepia" type="range" min="0" max="100" value="0" class="slider">
           </p>
             
           <button type="reset" class="btn btn-primary" >Reset</button>
@@ -329,6 +329,7 @@ Open the `style.css` file on the sidebar on the left. Then, add:
 ```css
 img {
   width: 400px;
+  max-width: 100%;
 }
 
 #section_three {
@@ -459,7 +460,6 @@ Hack this workshop and share it in the [Hack Club Slack](https://hackclub.slack.
 
 ## Other examples
 - Check out this [example](https://webdevtrick.com/demos/css-filter-editor/) that contains more CSS Filters.
-- Also, check out this example that contains more CSS Filters and also has Font Awesome icons.
 
 ## Resources
 Check these resources to go even further:

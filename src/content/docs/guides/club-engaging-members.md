@@ -12,13 +12,14 @@ time: "5 minutes"
 finish: false
 imported: true
 license: "CC BY-SA 4.0"
+changed: rewritten
 ---
 
-Keeping members engaged is one of the most important attributes you can have in a club. It helps to retain members throughout the year and helps to make sure everyone is having a fun time!! Part of member engagement is creating a space where members are comfortable in participating, sharing, and talking. To do this you can ask icebreakers and play games that all members take part in either before, the middle, or after meetings. By creating a fun and friendly workspace, members will be encouraged to come to every/most meeting(s) and to share ideas about projects. They’ll also communicate better with their teammates which will make projects work smoother. You should also ask questions about the projects your members are working on. Ask about what they are doing with their website and what they want to make and what their goals are. You can also do positives at the end of your meetings where you share something positive you got out of the meeting or just share any highlights or shoutouts. They are also free to give feedback and constructive criticism.
+A quick game can help people get comfortable talking before you ask them to share unfinished code. Pick one activity and set a five-minute timer. Explain the rules, show one turn and give everyone the option to pass. If your club is big, split into groups of four to six so everyone gets a turn.
 
-## Examples of icebreakers would be…
+## Icebreakers
 
-“What color would you say the person to your right is and why?”
+“What’s something you’d like to make if you had a whole weekend free?”
 
 “If you could be anyone for 24 hours, who or what would you be?”
 
@@ -30,14 +31,16 @@ You should also encourage members to come up with checkout questions.
 
 ## Examples of games…
 
-_Fortunately Unfortunately:_ Create a story. One person says fortunately… then the next person says unfortunately. Ex. Once upon a time San Francisco was invaded by robots. Fortunately there was a team of hack club members to help save the city. Unfortunately they were greatly outnumbered. Fortunately, they were all incredibly smart and secretly had hacking super-powers. Unfortunately....
+**Fortunately, Unfortunately.** Go around the circle building a story one sentence at a time. Start with “San Francisco was invaded by robots.” The next person adds a sentence beginning with “Fortunately…” and the one after that starts with “Unfortunately…”. Keep alternating. After one lap, ask the last player to give the story an ending.
 
-_Petra_: Four groups in four corners. Each group creates their own dance and other groups have to try and do their dance. If a group can’t do it then they are out. This continues until you have a winning group.
+**Petra.** Split into four groups. Give each group a minute to invent a four-count movement everyone can do sitting down. Group one demonstrates, then the room copies it. Group two repeats the first move and adds theirs. Keep going until the room can do all four moves in order. Try it once without a leader!
 
-_Robot Maze:_ Split into two teams. One person in each team will be a robot. The rest of the team members have to code (kinda) the robot to get through an obstacle course. Which ever team’s robot finishes first wins.
+**Robot Maze.** Draw a five-by-five grid on paper. Mark opposite corners as start and finish, and shade a few obstacles, leaving a clear route. Put a coin on the start. One player is the robot. The others write a program using only “up”, “down”, “left” and “right”, one square per command. The robot follows it exactly, stopping at an obstacle or the edge. Edit the program and try again until the coin reaches the finish. Swap roles for a new maze.
 
-_PewPew:_ Everyone huddles in a circle. Everyone looks down and someone counts to 3. On 3 everyone looks up but the goal is to avoid eye contact. Last 1 or 2 player(s) win. If you make eye contact you have to dramatically die.
+**PewPew.** Stand in a circle and look down. On the count of three, everyone looks at one other player. If you both picked each other, sit out for that round. Repeat until only one or two players remain, or the timer rings. If everyone pairs up at once, call it a draw.
 
-_Play a game someone makes up_
+**Two truths, one lie.** Each player gives three statements, two true and one made up. Everyone votes on the made-up one before the speaker reveals it. Try using facts about a project if people don’t want to talk about themselves.
 
-_Two truths, One lie:_ Each person says 3 facts, 2 are true while 1 is false. Everyone tries to figure out which one is a lie
+## End with a check-in
+
+Ask “What did you try today?” or “Where could you use a hand next time?” Write down requests for help, pair people up for the next meeting and invite someone to bring next week’s opening question.

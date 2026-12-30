@@ -42,14 +42,13 @@ function resetTimer() {
 }
 
 function updateTimer() {
-  if (timeRemaining > 0) {
-    timeRemaining--;
-    updateDisplay();
-  } else {
+  timeRemaining--;
+  if (timeRemaining === 0) {
     isWorkTime = !isWorkTime;
     timeRemaining = isWorkTime ? workDuration : breakDuration;
     alert(isWorkTime ? 'Time to work!' : 'Take a break!');
   }
+  updateDisplay();
 }
 
 function updateDisplay() {
@@ -60,7 +59,7 @@ function updateDisplay() {
 
 function updateWorkDuration() {
   const minutes = Number(workInput.value);
-  if (Number.isFinite(minutes) && minutes >= 1) {
+  if (Number.isSafeInteger(minutes) && minutes >= 1) {
     workDuration = minutes * 60;
     if (isWorkTime && !isRunning) {
       timeRemaining = workDuration;
@@ -71,7 +70,7 @@ function updateWorkDuration() {
 
 function updateBreakDuration() {
   const minutes = Number(breakInput.value);
-  if (Number.isFinite(minutes) && minutes >= 1) {
+  if (Number.isSafeInteger(minutes) && minutes >= 1) {
     breakDuration = minutes * 60;
     if (!isWorkTime && !isRunning) {
       timeRemaining = breakDuration;

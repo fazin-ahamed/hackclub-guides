@@ -12,6 +12,7 @@ difficulty: beginner
 time: "45 minutes"
 imported: true
 finish: false
+changed: improved
 ---
 
 ## Getting Started
@@ -21,10 +22,10 @@ finish: false
 So who do you want to contact? You usually want to choose someone whose work you look up to, and fits the following criteria:
 
 1. Their work has personally affected you in some way
-2. They have an open door to contact (a public twitter, they share their contact info at the end of talks they give, they give an email on the about page of their website, etc)
+2. They’ve shared a way to reach them, such as a public contact page or an email at the end of a talk.
 3. Ideally they're in your area, or you're in theirs!
 
-Still don't have someone specific in mind? No need to worry - the internet has your back. There are plenty of public mentor lists filled with people willing to help from all fields. Check this out to get started!
+Still stuck? Ask your club to name three projects they admire. Look at the project credits or the speakers at a local meetup, then check whether anyone on your shortlist welcomes questions. If they don’t list a contact method, ask a teacher or club alum for an introduction.
 
 Before you email, give some thought to what you want to know from this person!
 Brainstorm a few questions you want to ask! It helps to have a clear idea of what you're getting into. I made a list on a piece of paper.
@@ -33,28 +34,26 @@ Brainstorm a few questions you want to ask! It helps to have a clear idea of wha
 
 ### Writing the Email
 
-You know who you want to talk to, and now it's time to do start reaching out. This is the scariest part of the process. But there's a logic to it!
+You know who you want to talk to, and now it's time to start reaching out. This is the scariest part of the process. But there's a logic to it!
 
 The basic structure goes:
 
-- Introduce yourself
-- Why them? How do you know their work, and what is it about their stuff that compelled you to email them? Don't be afraid to lay on the compliments, but if you're going to say something, mean it! Be sincere!
-- Say a few things you've done and are currently doing - keep it around three! As a general rule, ensure the projects you mention are relevant to the person you're contacting.
-- If you're not on social media, let them know how you got their email!
-- Make the request - ask them to go get coffee or lunch.
-- Gracefully farewell!
+- Introduce yourself.
+- Say where you found their contact information.
+- Pick one specific thing you learned from their work.
+- Mention a related project you’re working on.
+- Make a small, specific request. For a club, that could be a 15-minute video call during a meeting.
+- Thank them and sign your name.
 
 Not too complicated! And as an example...
 
-I'm going to break down an email I wrote to Jason Gregory, the lead programmer at Naughty Dog. I'll split it into six parts based on the list above and talk a little about each one.
+I'm going to break down an email I wrote to Jason Gregory about his work at Naughty Dog. I'll split it into six parts based on the list above and talk a little about each one.
 
 ![The email: Sam introduces themselves, says what Jason's work meant to them, and asks for an hour of career advice](https://cdn.hackclub.com/01a2b630-6a47-7206-ad3c-131d48180820/unknown.png)
 
 ---
 
-The artifact:
-
-Now let's start from the start.
+Here’s how the six parts fit together.
 
 1. **Greeting**  
    _Hi Jason!
@@ -90,13 +89,13 @@ Now let's start from the start.
 
 ---
 
-5. **What you do!**  
+4. **What you do!**\
    _I'm currently working on various small learning projects using Vulkan, writing a Game Boy programming library, and I'm *planning* on doing PS2 homebrew just as soon as I can figure out how to get my hands on a console (ProcGen could be fun with VUs, once I figure out how to work them)!_
 
    This just boils down to "I'm working on/learning A, B, C." Super simple! Don't write a novel here - you're not pitching an investor, you're just trying to give them a rapid overview of what you're about.
    2 things to keep in mind:
 
-   1. This shows the person you're emailing that that you're motivated and putting in work to learn things on your own.
+   1. This shows the person you're emailing that you're motivated and putting in work to learn things on your own.
    2. Unless you're trying to make a point about how diverse you are, try and keep your list relevant to the domain of the person you're emailing, and the area of knowledge you're asking about.
 
    > For me, what made my list worth mentioning:
