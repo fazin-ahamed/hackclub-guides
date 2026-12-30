@@ -15,51 +15,14 @@ imported: true
 changed: improved
 ---
 
-In this guide, you will write your own text adventure using Ren'Py, a free tool made for exactly this. You do not need any coding experience or any art skills to start. By the end (about 2-3 hours), you will have a real, playable story with choices that change what happens, saved safely on GitHub the whole way through.
+In this guide, you will write your own text adventure using Ren'Py, a free tool made for exactly this. You do not need any coding experience or any art skills to start. By the end (about 2 hours), you will have a real, playable story with choices that change what happens.
 
 ![a Ren'Py visual novel being played](https://cdn.hackclub.com/01a2b495-5e6c-73aa-b201-e24c7d6b1962/screenshot.jpg)
 
 A few things worth having open in another tab as you go:
 
 - [renpy.org](https://www.renpy.org): where Ren'Py lives
-- [desktop.github.com](https://desktop.github.com): the app you'll use to save your work
 - [code.visualstudio.com](https://code.visualstudio.com): the editor you'll write your story in
-
-## Get GitHub Ready
-
-### Make a GitHub Account
-
-GitHub is a free website where your project's history lives. Every time you save your work there, you get a backup and a timeline you can always go back to. Before writing a single line of your story, let's get this set up.
-
-1. Go to github.com and click Sign up.
-2. Pick a username, enter your email, and make a password.
-3. Confirm your email when GitHub sends you a code.
-
-### Install GitHub Desktop
-
-GitHub Desktop is an app that lets you save and upload your work by clicking buttons instead of typing commands. It is the friendliest way to use GitHub when you are just starting out.
-
-1. Go to desktop.github.com and download it for your computer.
-2. Open it once it installs, and sign in with the GitHub account you just made.
-
-### Create Your Repository
-
-A repository, repo for short, is just a project folder that GitHub keeps track of. You are going to make one now, before you even open Ren'Py, so your project has a safe home from the very first click.
-
-1. In GitHub Desktop, go to File, then New Repository.
-2. Name it something like my-renpy-game.
-3. Choose a Local Path, this is the folder on your computer where the project will live.
-4. Leave everything else as it is, and click Create Repository.
-
-> Remember the folder you chose. In a few minutes, this is exactly where your Ren'Py project is going to go.
-
-### Publish It to GitHub
-
-Right now your repository only exists on your computer. Publishing it sends a copy up to GitHub.com, so your work is backed up somewhere safe even if something happens to your laptop.
-
-1. In GitHub Desktop, click the Publish repository button near the top.
-2. Keep it Public if you want to show your game off later, or check Private if you would rather keep it to yourself for now.
-3. Click Publish Repository.
 
 ## Set Up Ren'Py
 
@@ -73,18 +36,18 @@ Ren'Py is a free tool built specifically for making visual novels and text adven
 
 ### Create Your Project
 
-Now you'll create your game, and put it exactly where GitHub is already watching.
+Now you'll create your game.
 
-1. In the launcher, open **Preferences** and set **Projects Directory** to the repository folder you just created (for example, `my-renpy-game`).
-2. Return to the launcher and choose **Create New Project**. Give your story a name like `SnowDay`, choose a resolution and pick a color scheme.
-3. Ren'Py creates a folder inside the repository. Leave it there. Your story file will be `my-renpy-game/SnowDay/game/script.rpy`.
+1. In the launcher, open **Preferences** and set **Projects Directory** to a folder you can find again, for example a new one called `renpy-games`.
+2. Return to the launcher and choose **Create New Project**. Give your story a name like `SnowDay`, choose 1920x1080 as the resolution and pick a color scheme.
+3. Ren'Py makes a folder for your story in there. Your story file will be `renpy-games/SnowDay/game/script.rpy`.
 
 ### Install VS Code
 
 VS Code is a free code editor, and it's what you'll use to open and edit script.rpy for the rest of this guide.
 
 1. Go to code.visualstudio.com and download it for your computer.
-2. Open VS Code, then go to File, then Open Folder, and choose your project's folder, the same one GitHub Desktop is tracking.
+2. Open VS Code, then go to File, then Open Folder, and choose the folder with your story's name, `SnowDay` here. Not `renpy-games`, and not the `game` folder inside it.
 3. You should see your whole project in the sidebar on the left, including the game folder inside it.
 
 > Search for a Ren'Py extension in the Extensions panel, the icon that looks like four squares, if you want script.rpy to show up in color instead of plain black and white. It's optional, but it makes your own code easier to read.
@@ -94,17 +57,6 @@ VS Code is a free code editor, and it's what you'll use to open and edit script.
 In VS Code's sidebar, open the game folder. Two things matter most while you're learning: script.rpy, where your whole story is written, and the images folder, where the art lives. A fresh project can show placeholders for missing images. We'll define two backgrounds and two expressions ourselves, so you can start without any art files.
 
 > Add your own art once you customise your story! Drop a picture into the images folder, and show it by its filename. Lowk you do not have to make a masterpiece to have a fun story though!
-
-### Save Your First Commit
-
-Time to save your progress for the first time. This is called a commit, and you should get comfortable doing this often, ideally every time you make something new work.
-
-1. Open GitHub Desktop. You should see a long list of new files, that is your fresh Ren'Py project.
-2. In the box at the bottom left, write a summary like started my Ren'Py project.
-3. Click Commit to main.
-4. Click Push origin at the top to send it up to GitHub.
-
-> A good habit from here on: commit every time you get something new working, even something small. It only takes a few seconds, and it means you can never lose more than a few minutes of work.
 
 ## Write Your Opening Scene
 
@@ -257,16 +209,20 @@ label stay:
     return
 ```
 
-### Commit Again
+### Try Both Endings
 
-Launch the project twice and try both choices. Going outside should turn the background blue and the smile into a frown. Staying should keep the warm color and smile. Both endings should return to the main menu. Now save your work. Same habit as before: open GitHub Desktop, write a short summary of what changed, commit, and push.
+Launch the project twice and try both choices. Going outside should turn the background blue and the smile into a frown. Staying should keep the warm color and smile. Both endings should return to the main menu.
 
-1. Open GitHub Desktop.
-2. Write a summary like added a choice with two endings.
-3. Click Commit to main.
-4. Click Push origin.
+## Back It Up on GitHub (Optional)
 
-> Try to commit after every big step from here on. If your game ever breaks in a way you can't fix, you can always go back to your last commit.
+GitHub is a free website that keeps a copy of your project and every version you save. You can skip this and still share your game. It helps when your laptop breaks, or when you break your story and want yesterday's version back.
+
+1. Make an account on [github.com](https://github.com), then install [GitHub Desktop](https://desktop.github.com) and sign in.
+2. Go to **File > Add Local Repository** and choose your `SnowDay` folder.
+3. GitHub Desktop says that it isn't a repository yet. Click **create a repository**, then **Create Repository**.
+4. Click **Publish repository** near the top. Check **Private** if you'd rather keep your story to yourself for now.
+
+From now on, save a version each time you get something new working. In GitHub Desktop, write a short summary like "added a choice with two endings", click **Commit to main** and then **Push origin**.
 
 ## Make It Yours
 
@@ -279,6 +235,29 @@ The base of your text adventure works, now it's your story to shape. Here are so
 3. Music, play music "file.mp3" at the top of a label plays a song in the background.
 4. A point system, default points = 0 near the top, then $ points += 1 inside a choice, then later check if points > 2: to react to how the player has been playing.
 5. Your own art, drop a picture into the images folder and show it by its filename, no drawing skills required if you find free art online (just make sure you're allowed to use it).
+
+### Draw or Find Art
+
+Drawing your own characters? Here's a rough guide to sizes, from the Storyboard quickstart by lilyn, kat and kaylee. Keep the background transparent.
+
+| Project resolution | Height (in px) | Width (in px) |
+| :---- | :---- | :---- |
+| 1280x720 | 615 | 475 |
+| 1920x1080 (recommended) | 900  | 600  |
+| 2560x1440 | 1225 | 950 |
+| 3840x2160 | 1800 | 1400 |
+
+Try a few sizes. You want to see your character's face even with the dialogue box open!
+
+Don't want to draw everything yourself? These libraries help. Read the license on each page before you use something, and credit the artist.
+
+| Library | What it's good for |
+| --- | --- |
+| [Free VN Backgrounds Starter Pack](https://potat0master.itch.io/free-visual-novel-backgrounds-starter-pack) | Backgrounds |
+| [Visual Novel Sprites (Male) by Chulang](https://chulagames.itch.io/visualnovelspritebychulang) | Building your own male characters, made without AI |
+| [Visual Novel Sprites (Female) by Chulang](https://chulagames.itch.io/visual-novel-sprites-by-chulang) | Building your own female characters, made without AI |
+| [Kinetic Text Tags](https://wattson.itch.io/kinetic-text-tags) | Text that trembles, bounces or explodes |
+| [Lemma Soft Forums](https://lemmasoft.renai.us/forums/viewtopic.php?f=52&t=17302) | Asking people who had the same problem as you |
 
 ## Share Your Game
 
@@ -304,4 +283,4 @@ itch.io is a popular, free place to share browser games like yours with anyone, 
 
 ## Congrats, you wrote your first text adventure!
 
-You went from an empty folder to a real, branching story with a character, choices, and endings only the player controls, backed up on GitHub the entire way. That's genuinely how real developers work. Keep building on this one, or start your next story completely from scratch.
+You went from an empty folder to a real, branching story with a character, choices, and endings only the player controls. Keep building on this one, or start your next story completely from scratch.

@@ -65,7 +65,7 @@ Packed your things? Let's rock this.
 
 ## Embark on your journey. 🛶
 
-> You made it to your home for the next hour. Time to set up camp.
+> You made it to your home for the next two hours. Time to set up camp.
 
 ### Create an Account
 
@@ -311,7 +311,7 @@ This tool allows you to use a layer as a "cutout" for another, and we can even a
 Here's the result:
 ![Masked layers](https://cdn.hackclub.com/01a28fed-1e53-7594-9ad4-8487a2001cec/0pasted_image_20230718114047.png)
 
-Now, we'll place in a product image (ill use the mockup we designed earlier).
+Now, we'll place in a product image. Take a photo of something you'd sell, or draw one, and drag the file into Figma. I'm using a mockup I made before.
 ![Background + Product](https://cdn.hackclub.com/01a28fed-2148-76e9-a666-a785c81b1db9/1pasted_image_20230722221003.png)
 _To make the background stars, I created 4 stars and dropped the opacity to ~60%_
 

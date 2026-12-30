@@ -1,9 +1,9 @@
 ---
 title: "Storytelling 101"
-description: "Stuck on how to write your visual novel? Or maybe just looking for some guidance? Read this awesome guide by @yunfei covering storytelling from start to finish :)"
+description: "Stuck on how to write your visual novel? Or maybe just looking for some guidance? Here's how to plan your characters, your plot and your twists, from start to finish."
 type: guide
 authors:
-  - { name: "kat", github: "ikealoverkat" }
+  - { name: "yunfei" }
 source: "https://github.com/hackclub/storyboard/blob/v3/src/lib/docs/storytelling.md"
 license: none
 ysws: storyboard
@@ -81,8 +81,17 @@ Most stories follow the same or similar **narrative patterns and structures**. T
 
 | Three Act Structure | Save the Cat | Hero's Journey |
 | ----- | ----- | ----- |
-| ![Three Act Structure](https://cdn.hackclub.com/01a2b495-ad1c-729a-9c20-e66d38150aec/images) | ![Save the Cat! Beat Sheet](https://cdn.hackclub.com/01a2b495-ba3d-7e9b-abe9-a8fbaef83455/pubcvdktacnbprdb0ooq_save_the_cat_beat_sheet_example.png)| ![Hero's Journey](https://cdn.hackclub.com/01a2b495-bc23-7d7a-9285-1135a4d2cf49/Avinish-10.png) |
+| ![Three Act Structure](https://cdn.hackclub.com/01a2b495-ad1c-729a-9c20-e66d38150aec/images) | See below| ![Hero's Journey](https://cdn.hackclub.com/01a2b495-bc23-7d7a-9285-1135a4d2cf49/Avinish-10.png) |
 | Set up a problem, complicate it, then resolve it. | Use 15 beats to plan turning points, from the opening image to the final image. | Follow a character out of familiar territory, through a test and back home changed. |
+
+### Save the Cat in a few words
+
+Save the Cat is a way to plan a film that Blake Snyder came up with. The name comes from a small trick: let your hero do something kind early on, like saving a cat, and people root for them. His 15 beats roughly go like this:
+
+- **The start:** we see the hero's normal life and what's missing in it. Then something happens that they can't ignore. They hesitate, and finally go for it.
+- **The middle:** a new world, new friends and the fun part you promised your readers. Halfway through, there's a big win or a big loss, and from then on it gets harder.
+- **The low point:** everything goes wrong and the hero seems to have lost.
+- **The end:** they understand what they had to learn, try again in a new way, and the last picture shows how much has changed.
 
 ### Try three acts with one choice
 

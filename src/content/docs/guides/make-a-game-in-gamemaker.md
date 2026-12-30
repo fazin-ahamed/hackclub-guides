@@ -11,7 +11,7 @@ tags: ["gamemaker"]
 languages: ["GML"]
 difficulty: beginner
 time: "2-3 hours"
-last_checked: "2026-12-19"
+last_checked: 2026-12-30
 license: MIT
 source: "https://github.com/purestellenium/phantom"
 changed: improved
@@ -29,12 +29,12 @@ Go to [Gamemaker](https://gamemaker.io/en/download) to download and install it. 
 Open Gamemaker and create a Blank Project.
 
 Click on **New > Game > Blank Pixel Game** and change the **Project Name**
-![Assets](https://cdn.hackclub.com/01a2b494-e97e-7374-abb0-b0a5e412ce14/make-project.png)
+![GameMaker's new project window with Game, Blank Pixel Game and a project name](https://cdn.hackclub.com/01a2b494-e97e-7374-abb0-b0a5e412ce14/make-project.png)
 
 Here is an overview on all the different things you can see when you open a new project.
 
-![Assets](https://cdn.hackclub.com/01a2b494-f12f-7fec-a5f1-14a48222536f/welcome-tab.png)
-![Assets](https://cdn.hackclub.com/01a2b494-fb55-745b-b0fb-8426226deb90/editor.png)
+![GameMaker's welcome tab with an arrow to its close button](https://cdn.hackclub.com/01a2b494-f12f-7fec-a5f1-14a48222536f/welcome-tab.png)
+![The empty GameMaker editor](https://cdn.hackclub.com/01a2b494-fb55-745b-b0fb-8426226deb90/editor.png)
 
 ## Building the Base of Your Game
 
@@ -44,10 +44,10 @@ Sprites are the images of your game. They represent your enemies, backgrounds an
 
 To make a Sprite, right click on the blank space in the **Asset Browser** and click **Create Group**
 and call it **Sprite**.
-![Assets](https://cdn.hackclub.com/01a2b495-0367-7857-9517-0d147b106d37/create-group.png)
+![The Asset Browser's right-click menu with Create Group outlined](https://cdn.hackclub.com/01a2b495-0367-7857-9517-0d147b106d37/create-group.png)
 
 Then **Right-Click** on that folder and click **Create > Sprite** and call it **sPlayer**.
-![Assets](https://cdn.hackclub.com/01a2b495-0d44-77f9-a2da-2c34658c0a60/create-sprite.png)
+![The Create menu with Sprite outlined](https://cdn.hackclub.com/01a2b495-0d44-77f9-a2da-2c34658c0a60/create-sprite.png)
 
 Open **Edit Image** and resize the canvas to **16 × 16** pixels. Use the pencil to draw a little character looking left. A colored square with an eye on the left works just fine! Leave the rest transparent. Save the image, then repeat for three more sprites.
 
@@ -64,30 +64,30 @@ Give the slime, tree and flag a **Middle Centre** origin. Keep the player's orig
 Lets make some objects now! Since Sprites are the images for your game, they cannot function by themselves. You need to attach them to objects to make them do their intended task!
 
 Create a new folder for **Objects**, and **Right-Click** on the folder and select **Create > Object** and call it **oPlayer** and assign the **sPlayer** sprite to it.
-![Assets](https://cdn.hackclub.com/01a2b495-27a2-7a55-9951-31abcdb0b302/objects.png)
+![The oPlayer object with the sprite sPlayer selected](https://cdn.hackclub.com/01a2b495-27a2-7a55-9951-31abcdb0b302/objects.png)
 
 In the same folder create **oSlime**, **oTree** and **oFlag**. In each object's **Sprite** field pick its matching sprite. The screenshot shows the first few objects. You should have four, including the flag.
 
-![Assets](https://cdn.hackclub.com/01a2b495-308f-796b-8333-1437ce58f98c/all-objects.png)
+![The Asset Browser with the objects and their sprites](https://cdn.hackclub.com/01a2b495-308f-796b-8333-1437ce58f98c/all-objects.png)
 
 ***Tip: Double Click on an Object/Sprite in the asset browser to open it***
 
 ### 3. Rooms
 
 It's time to add your very first level! Start off by double clicking **Room1** to open it. Switch the background color to a grass-like colour. In the **Inspector**, click on the **Background** layer and switch the **Colour** there.
-![Assets](https://cdn.hackclub.com/01a2b495-39f5-724b-9ece-18b3c958ec72/background.png)
+![The Background layer with its color in the Inspector](https://cdn.hackclub.com/01a2b495-39f5-724b-9ece-18b3c958ec72/background.png)
 
 The default room size is really big, so let us change it to 320x180 for this example in the **Inspector** tab.
-![Assets](https://cdn.hackclub.com/01a2b495-4213-716b-9248-c77c24ecee37/room-size.png)
+![The room settings with a width of 320 and a height of 180](https://cdn.hackclub.com/01a2b495-4213-716b-9248-c77c24ecee37/room-size.png)
 
 To make sure the game scales correctly, in the **Inspector**, scroll down and open **Viewports and Camera**, then toggle **Enable Viewports** and make **Viewport 0** Visible. Change the **Camera Properties** of **Viewport 0** to 320x180. (Not the **Viewport Properties**)
-![Assets](https://cdn.hackclub.com/01a2b495-4b0b-7d74-a1bd-b6b24627b10a/camera.png)
+![The viewport settings: viewports enabled, Viewport 0 visible, 320 by 180](https://cdn.hackclub.com/01a2b495-4b0b-7d74-a1bd-b6b24627b10a/camera.png)
 
 Also change the grid size in the top right corner of the room editor to 16x16 so that the objects snap to the grid.
-![Assets](https://cdn.hackclub.com/01a2b495-535a-75a1-a984-5ce5d5af6984/grids.png)
+![The grid settings with X and Y set to 16](https://cdn.hackclub.com/01a2b495-535a-75a1-a984-5ce5d5af6984/grids.png)
 
 Now is the time to make your level! Switch back to the **Instances** layer and add objects. Drag in the objects from the **Asset Browser** into the Room, or after selecting an object, you can hold **ALT+Click** and **Click > Drag** to paint an object into the room. This is an example!
-![Assets](https://cdn.hackclub.com/01a2b495-5e37-7e0f-bdf1-91300c0000df/level.png)
+![An example level with Heidi, trees and a slime](https://cdn.hackclub.com/01a2b495-5e37-7e0f-bdf1-91300c0000df/level.png)
 
 Place one **oPlayer** near the left, one **oFlag** near the right, and one **oSlime** in a different corner. Leave a path through the trees. Leave at least one empty grid square between each object and the edge.
 
@@ -95,7 +95,7 @@ Place one **oPlayer** near the left, one **oFlag** near the right, and one **oSl
 
 Click **Run** on your local target. Check that all four kinds of objects are visible. They won't move yet!
 
-![Assets](https://cdn.hackclub.com/01a2b495-725e-7a29-ab63-6c900df23b0b/play.png)
+![The play button in GameMaker's toolbar](https://cdn.hackclub.com/01a2b495-725e-7a29-ab63-6c900df23b0b/play.png)
 
 
 ### 5. Events
@@ -103,7 +103,7 @@ Click **Run** on your local target. Check that all four kinds of objects are vis
 Events can add code to your objects! First open the **oPlayer** object ( Double-Click on it in the asset browser), click **Add Event**, and create a **Create** Event and a **Step** event.
 
 ***Click GML Code if prompted***
-![Assets](https://cdn.hackclub.com/01a2b495-7bba-7dde-9f59-64d82522675b/events.png)
+![The oPlayer object with its Create and Step events](https://cdn.hackclub.com/01a2b495-7bba-7dde-9f59-64d82522675b/events.png)
 
 #### Create Event
 Next, add the following code to the **Create** event:
@@ -180,7 +180,7 @@ If you try this, you'll notice Heidi teleports everytime she flips, this is beca
 
 Open Heidi's Sprite and change the Origin from **Top Left** to **Middle Centre**
 
-![Assets](https://cdn.hackclub.com/01a2b495-84cd-756d-98f4-8823d5667c73/origin.png)
+![The sprite editor with the origin set to Middle Centre](https://cdn.hackclub.com/01a2b495-84cd-756d-98f4-8823d5667c73/origin.png)
 
 Now it should be working as intended!
 
@@ -192,7 +192,7 @@ First create a new object called **oSolid**. This will function as a parent obje
 
 Open **oTree** and set its **Parent** to **oSolid**. Leave **oSolid** itself without a sprite.
 
-![Assets](https://cdn.hackclub.com/01a2b495-8ef6-7ba9-a5ce-1023ae12787a/parent.png)
+![The oSolid object with oTree as its child](https://cdn.hackclub.com/01a2b495-8ef6-7ba9-a5ce-1023ae12787a/parent.png)
 
 This will serve as a parent object for all our Solid Objects, meaning we could add all sorts of things to its children like rocks and buildings. If we check that Heidi collides with **oSolid**, it will include collisions with all of its children.
 
@@ -253,7 +253,61 @@ if (keyboard_check_pressed(ord("R"))) room_goto(Room1);
 
 Run the game. Let the slime catch you to check the level restarts. Then use WASD to reach the flag and press R on the win screen. How would you make the next level harder?
 
-![Assets](https://cdn.hackclub.com/01a2b495-966c-7db1-bf4b-fc91e9d12d0a/game.gif)
+![The finished game: Heidi walks around the trees while a slime follows](https://cdn.hackclub.com/01a2b495-966c-7db1-bf4b-fc91e9d12d0a/game.gif)
+
+Something doesn't work? Here's all the code in **oPlayer**.
+
+<details>
+<summary>The whole Create event</summary>
+
+```gml
+movement_speed = 1;
+```
+
+</details>
+
+<details>
+<summary>The whole Step event</summary>
+
+```gml
+x_speed = 0;
+y_speed = 0;
+
+// WASD moves heidi
+if (keyboard_check(ord("D"))) {
+    x_speed = movement_speed;
+}
+if (keyboard_check(ord("A"))) {
+    x_speed = -movement_speed;
+}
+if (keyboard_check(ord("W"))) {
+    y_speed = -movement_speed;
+}
+if (keyboard_check(ord("S"))) {
+    y_speed = movement_speed;
+}
+
+// walk, but not through trees or out of the room
+move_and_collide(x_speed, y_speed, oSolid);
+x = clamp(x, 8, room_width - 8);
+y = clamp(y, 8, room_height - 8);
+
+// face the way she walks
+if (x_speed < 0) {
+    image_xscale = 1;
+} else if (x_speed > 0) {
+    image_xscale = -1;
+}
+
+// the slime restarts the level, the flag wins it
+if (place_meeting(x, y, oSlime)) {
+    room_restart();
+} else if (place_meeting(x, y, oFlag)) {
+    room_goto(rmWin);
+}
+```
+
+</details>
 
 ## Optional browser build
 

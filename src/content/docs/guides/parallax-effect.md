@@ -13,13 +13,14 @@ difficulty: beginner
 time: "30 minutes"
 thumbnail: "https://cdn.hackclub.com/01a2b494-fc81-749f-8513-93013577881c/image_from_ios.jpg"
 imported: true
-last_checked: "2026-12-27"
+last_checked: 2026-12-30
+changed: improved
 ---
 
 One of the most popular effects of modern web experience is **the parallax effect**. We are going to build a basic project to understand how the parallax effect works.
 To understand this workshop you will need to be familiar with HTML, CSS and JavaScript.
 
-![Final Result](https://cdn.hackclub.com/01a28fed-bb5f-776a-ae1f-4cc78a4ba67e/ezgif.com-gif-maker__2_.gif)
+![Five colored boxes move at different speeds while the page scrolls](./parallax-boxes.gif)
 
 ## Parallax
 
@@ -111,7 +112,6 @@ This `function` has three arguments.
   We will add parallax for multiple layers. That is the reason we made a function to recall it for different layers. Then we will get the element(layer) required using `querySelector`. You can use any JavaScript DOM selector as your wish. Then translate the `Y-offset` of the element using CSS `transform: translateY();` to change the speed of that layer.
   The positive value into `translateY()` translates downwards and negative value translates upwards. Discover more about `translateY()` [here](https://developer.mozilla.org/en-US/docs/web/css/transform-function/translateY).
 
-<a href="https://cdn.hackclub.com/019c258b-76ff-7d9f-a330-e9132361ec9a/screenshot_2020-09-22_184214.png"><img src="https://cdn.hackclub.com/01a28fed-c108-7df3-a883-da18b9d251e8/screenshot_2020-09-22_184214.png" alt="translateY() example" height="250px" width="auto"/></a>
 
 ## addEventListener
 
@@ -184,9 +184,35 @@ hrparallax('.l5', window.scrollY, 0.5)
 
 For rightward movement the `speed` will be negative and for leftward movement it should be positive. Here `l4` moves rightwards and `l5` moves leftwards.
 
-Then your final page looks something like this.
+Here's everything together:
 
-![Final Result](https://cdn.hackclub.com/01a28fed-bb5f-776a-ae1f-4cc78a4ba67e/ezgif.com-gif-maker__2_.gif)
+<details>
+<summary>The whole script.js</summary>
+
+```javascript
+function parallax(layer, distance, speed) {
+  const item = document.querySelector(layer)
+  item.style.transform = 'translateY(' + -distance * speed + 'px)'
+}
+
+function hrparallax(layer, distance, speed) {
+  const item = document.querySelector(layer)
+  item.style.transform = 'translateX(' + -distance * speed + 'px)'
+}
+
+document.addEventListener('scroll', function () {
+  parallax('.l1', window.scrollY, 0.5)
+  parallax('.l3', window.scrollY, -0.5)
+  hrparallax('.l4', window.scrollY, -0.5)
+  hrparallax('.l5', window.scrollY, 0.5)
+})
+```
+
+</details>
+
+Your finished page moves like this:
+
+![Five colored boxes move at different speeds while the page scrolls](./parallax-boxes.gif)
 
 That's it! You added both `vertical-parallax` and `horizontal-parallax` effects. Well done.
 

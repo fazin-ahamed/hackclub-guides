@@ -88,7 +88,7 @@ With that out of the way, we can create our main scene! It will be 2D, so select
 
 ![Main scene setup](https://cdn.hackclub.com/01a2b488-2aad-7c52-9c1f-ce6013dcea93/9.webp)
 
-What's a rhythm game without music? We need a music player to play the track for us and to track the beat of the song. In my rhythm games, I call this component the "conductor". On the scene tree, select the "+" button on the very top-left corner (or press its shortcut, Cmd/Ctrl+A), and search for "AudioStreamPlayer". Add it to your scene. (Make sure you don't select "AudioStreamPlayer2D" instead! It contains proximity features we don't need for our project.)
+What's a rhythm game without music? If you don't have a song yet, [make your own with BeepBox](/guides/shredder-beepbox-guide/). We need a music player to play the track for us and to track the beat of the song. In my rhythm games, I call this component the "conductor". On the scene tree, select the "+" button on the very top-left corner (or press its shortcut, Cmd/Ctrl+A), and search for "AudioStreamPlayer". Add it to your scene. (Make sure you don't select "AudioStreamPlayer2D" instead! It contains proximity features we don't need for our project.)
 
 ![Adding an AudioStreamPlayer](https://cdn.hackclub.com/01a2b488-35e5-7aae-b755-64ea69beef0a/10.webp)
 

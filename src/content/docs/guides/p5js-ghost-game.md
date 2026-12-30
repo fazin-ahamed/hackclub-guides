@@ -12,6 +12,7 @@ difficulty: beginner
 time: "2 hours"
 finish: false
 imported: true
+changed: improved
 ---
 
 ## Set up
@@ -208,7 +209,7 @@ function draw() {
 
 Run the sketch. The ghost should jump to a new spot about once a second.
 
-The `40` and `width - 40` keep the ghost from spawning half off the edge, and `drawGhost()` from step 4 stays at the bottom of your file.
+The `40` and `width - 40` keep the ghost from spawning half off the edge, and `drawGhost()` from [Draw your creature](#draw-your-creature) stays at the bottom of your file.
 
 ## Click to score
 
