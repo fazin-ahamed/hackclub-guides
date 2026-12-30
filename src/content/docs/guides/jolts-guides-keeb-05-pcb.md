@@ -245,10 +245,79 @@ files are the production files you send to a PCB manufacturer.
 ## Firmware
 
 Your board needs firmware before the computer will see any key presses.
-This series does not write it for you. [RMK](https://rmk.rs/docs/user_guide/guide_overview.html)
-and [KMK](https://github.com/KMKfw/kmk_firmware) both run on the Pico.
-Whichever you choose, give it the row and column pins you wrote down in
-part 3 and set the diode direction to **COL2ROW**.
+We'll use [KMK](https://github.com/KMKfw/kmk_firmware), which you write
+in Python. You can do this part once your board has arrived and
+everything is soldered.
+
+### Put KMK on the Pico
+
+1. Hold the **BOOTSEL** button on the Pico, plug it in, then let go. A
+   drive called `RPI-RP2` appears.
+2. Download [CircuitPython for the Pico](https://circuitpython.org/board/raspberry_pi_pico/)
+   and drag the `.uf2` file onto that drive. It restarts as `CIRCUITPY`.
+3. [Download KMK](https://github.com/KMKfw/kmk_firmware/archive/refs/heads/main.zip),
+   unzip it, and copy the `kmk` folder and `boot.py` onto `CIRCUITPY`.
+
+### Test every key
+
+Save this as `code.py` on `CIRCUITPY`. Change the pins to the list you
+wrote down in part 3. These are the ones from the 6 × 11 example:
+
+```python
+import board
+
+from kmk.keys import KC
+from kmk.kmk_keyboard import KMKKeyboard
+from kmk.scanners import DiodeOrientation
+
+keyboard = KMKKeyboard()
+
+# ROW0 to ROW5
+keyboard.row_pins = (
+    board.GP0, board.GP1, board.GP2, board.GP3, board.GP4, board.GP5,
+)
+# COL0 to COL10
+keyboard.col_pins = (
+    board.GP6, board.GP7, board.GP8, board.GP9, board.GP10, board.GP11,
+    board.GP12, board.GP13, board.GP14, board.GP15, board.GP16,
+)
+# the bar of every diode points towards its row
+keyboard.diode_orientation = DiodeOrientation.COL2ROW
+
+# for the test, every key types an x
+keyboard.keymap = [
+    [KC.X] * (len(keyboard.row_pins) * len(keyboard.col_pins)),
+]
+
+if __name__ == '__main__':
+    keyboard.go()
+```
+
+Open a text editor and press every key once. Each one should type a
+single `x`. If one key is dead, look at its solder joints and its diode.
+If a whole row or column is dead, check that pin.
+
+### Give the keys their letters
+
+Now replace the `keyboard.keymap` part. It's one long list: first all
+keys of `ROW0` from left to right, then `ROW1`, and so on. Where your
+layout has no key, write `KC.NO`. The start could look like this:
+
+```python
+keyboard.keymap = [
+    [
+        # ROW0
+        KC.ESC, KC.N1, KC.N2, KC.N3, KC.N4, KC.N5, KC.N6, KC.N7, KC.N8, KC.N9, KC.N0,
+        # ROW1
+        KC.TAB, KC.Q, KC.W, KC.E, KC.R, KC.T, KC.Y, KC.U, KC.I, KC.O, KC.P,
+        # ...and the rest of your rows
+    ],
+]
+```
+
+The [list of keycodes](https://github.com/KMKfw/kmk_firmware/blob/main/docs/en/keycodes.md)
+has every key, and [layers](https://github.com/KMKfw/kmk_firmware/blob/main/docs/en/layers.md)
+let one key do two things.
 
 ## Next: the case
 

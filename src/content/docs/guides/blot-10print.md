@@ -15,9 +15,8 @@ difficulty: beginner
 time: "30 minutes"
 finish: false
 imported: true
+changed: improved
 ---
-
-## Beginner, 25min
 
 _This tutorial is aimed at beginners, but it works best if you have a little prior programming experience._
 
@@ -149,6 +148,43 @@ And, lastly, make sure `drawLines(t.lines());` is still at the very end, after b
 And, you're done! If all went well, you should be seeing something like the below art:
 
 <img alt="The finished 10 PRINT drawing, a maze of diagonal lines" src="https://cdn.hackclub.com/01a2b487-6d32-7ee7-87c5-b630e8fcaa9b/0image.png" width="512"/>
+
+Not quite? Compare your code with this.
+
+<details>
+<summary>The whole program</summary>
+
+```js
+setDocDimensions(120, 120);
+const t = new bt.Turtle();
+
+const gridSize = 100;
+const gridSpacing = 5;
+
+function draw(x, y, width, height) {
+  if(Math.random() >= 0.5) {
+    t.up();
+    t.goTo([x, y]);
+    t.down();
+    t.goTo([x + width, y + height]);
+  } else {
+    t.up();
+    t.goTo([x + width, y]);
+    t.down();
+    t.goTo([x, y + height]);
+  }
+}
+
+for (let y = 0; y < gridSize; y += gridSpacing) {
+  for (let x = 0; x < gridSize; x += gridSpacing) {
+    draw(x + 10, y + 10, gridSpacing, gridSpacing);
+  }
+}
+
+drawLines(t.lines());
+```
+
+</details>
 
 Great job! You can still go farther with this, if you want.
 

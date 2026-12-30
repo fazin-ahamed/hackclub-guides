@@ -233,4 +233,8 @@ For the second branch, connect another 220 Ω resistor to the **switched** end o
 
 ---
 
+## Want light to shine through a board?
+
+On your own circuit board, an LED can sit on the back and shine through to the front. That kind is called a **reverse-mount LED**. Leave a window free of copper on every layer where the light should come through, and try it on a small sample first, because some boards let more light through than others. [PCB art](/guides/pcb-art/) shows how to draw shapes that light up like this.
+
 These are the basics of a breadboard!

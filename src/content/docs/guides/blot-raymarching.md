@@ -15,6 +15,7 @@ difficulty: advanced
 time: "2 hours"
 finish: false
 imported: true
+changed: improved
 ---
 
 The goal of this guide will be to simulate 3D environments, with realistic lighting and shadows. By the end, you should have something like this:
@@ -184,7 +185,7 @@ class Plane {
 }
 ```
 
-If you want, you can define more complex objects too. For example, here's a sphere distorted by [noise](https://en.wikipedia.org/wiki/Gradient_noise). It's identical to a sphere, except for the fact that we randomly disturb the SDF with the Haxidraw editor's built-in fractal noise function. We'll also want to offset the noise sample by some constants, to make it asymmetrical.
+If you want, you can define more complex objects too. For example, here's a sphere distorted by [noise](https://en.wikipedia.org/wiki/Gradient_noise). It's identical to a sphere, except for the fact that we randomly disturb the SDF with the Blot editor's built-in fractal noise function. We'll also want to offset the noise sample by some constants, to make it asymmetrical.
 
 ```js
 class NoisySphere {
