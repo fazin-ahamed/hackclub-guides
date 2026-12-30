@@ -73,7 +73,7 @@ const REVIEWED = {
   '/?topic=Clubs#guides': `
     /rick_roll_leader`,
   '/?topic=Games#guides': `
-    /jam/wizard-orpheus /save_hack_club_bank`,
+    /jam/wizard-orpheus /save_hack_club_bank /craps_simulator`,
   '/?topic=PCB#guides': `
     /jam/components-in-a-cap`,
   '/?topic=Software#guides': `
@@ -91,7 +91,7 @@ const REVIEWED = {
   '/guides/dashboard/': `
     /nextjs_dashboard`,
   '/guides/discord-message-bot/': `
-    /pyramid_discord_bot`,
+    /pyramid_discord_bot /hello_bot`,
   '/guides/drawing-shapes/': `
     /python_turtle`,
   '/guides/flask-login/': `
@@ -99,7 +99,7 @@ const REVIEWED = {
   '/guides/guide-to-web-dev-02-css-basics/': `
     /scrapbook_css /scrapbook_css/pt-br`,
   '/guides/guide-to-web-dev-03-javascript-basics/': `
-    /dawgshop /functional_programming_1`,
+    /dawgshop /functional_programming_1 /functional_programming_2 /functional_programming_3`,
   '/guides/kaboom-game/': `
     /kaboom`,
   '/guides/blinky-board-easyeda/': `
@@ -127,6 +127,10 @@ const REVIEWED = {
     /rock_paper_scissors`,
   '/guides/web-scraping/': `
     /read_the_internet`,
+  '/guides/quotes-generator/': `
+    /flask_quote_generator /flask_quote_generator/pt-br`,
+  '/guides/stressed-ball/': `
+    /reverse_workshop_generative_art /reverse_workshop_generative_art/es-xl`,
 };
 
 /** The id each "## Part 2: ..." heading of a guide gets on its page (src/lib/markdown.ts makes them the same way). */

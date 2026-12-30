@@ -24,16 +24,6 @@ We'll be using [Firebase](https://firebase.google.com) SDKs to help us with user
 Here's a demo of something you could build:
 ![Demo](https://cdn.hackclub.com/01a28fe8-3957-7860-85e7-547cf8d28608/0document.png)
 
-<details>
-<summary>Leader notes</summary>
-
-
-This workshop is more suited toward a collaborative environment, so try to divide participants into teams. One group could focus on designing the app, another could focus on the front end, and another could focus on the back end.
-
-
-</details>
-
-
 #### Pre-requisites
 
 Ideally, you have a basic understanding of HTML, CSS, and JavaScript, but if this is your first workshop, feel free to ask for help!
