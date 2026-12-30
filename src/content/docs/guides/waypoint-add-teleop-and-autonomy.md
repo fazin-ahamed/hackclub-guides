@@ -15,6 +15,7 @@ difficulty: intermediate
 time: "1.5 hours"
 finish: false
 imported: true
+changed: improved
 ---
 
 Your motor node already accepts `cmd_vel`, so it can work with normal ROS teleop messages. In this page you will also add your own autonomous node that publishes `Twist` commands.
@@ -188,6 +189,111 @@ def main(args=None):
 ```
 
 OrphBot's `simple_auton.py` is useful for studying the timer-driven segment idea. Your segment names, speeds, durations, and route should be yours.
+
+Here's the whole file, to compare with yours.
+
+<details>
+<summary>The whole simple_auton.py</summary>
+
+```python
+import math
+
+from geometry_msgs.msg import Twist
+import rclpy
+from rclpy.executors import ExternalShutdownException
+from rclpy.node import Node
+
+
+class SimpleAuton(Node):
+    def __init__(self):
+        super().__init__('simple_auton')
+        self.declare_parameter('forward_speed_mps', 0.10)
+        self.declare_parameter('turn_speed_rad_s', 0.35)
+        self.declare_parameter('start_delay_s', 1.0)
+        self.declare_parameter('first_forward_s', 1.0)
+        self.declare_parameter('turn_s', 0.8)
+        self.declare_parameter('second_forward_s', 1.0)
+        self.declare_parameter('stop_s', 0.5)
+
+        forward = self.read_speed('forward_speed_mps')
+        turn = self.read_speed('turn_speed_rad_s')
+        delay = self.read_duration('start_delay_s')
+        first = self.read_duration('first_forward_s')
+        turn_time = self.read_duration('turn_s')
+        second = self.read_duration('second_forward_s')
+        stop = self.read_duration('stop_s')
+
+        self.segments = [
+            ('settle', delay, 0.0, 0.0),
+            ('forward_1', first, forward, 0.0),
+            ('stop_1', stop, 0.0, 0.0),
+            ('turn_1', turn_time, 0.0, turn),
+            ('stop_2', stop, 0.0, 0.0),
+            ('forward_2', second, forward, 0.0),
+            ('done_stop', stop, 0.0, 0.0),
+        ]
+        self.segment_index = 0
+        self.segment_start = self.get_clock().now()
+        self.publisher = self.create_publisher(Twist, 'cmd_vel', 10)
+        self.timer = self.create_timer(0.05, self.tick)
+        self.publish_motion(0.0, 0.0)
+        self.get_logger().info('Simple autonomous routine armed')
+
+    def read_duration(self, name: str) -> float:
+        value = float(self.get_parameter(name).value)
+        if not math.isfinite(value) or value < 0.0:
+            raise ValueError(f'{name} must be finite and nonnegative')
+        return value
+
+    def read_speed(self, name: str) -> float:
+        value = float(self.get_parameter(name).value)
+        if not math.isfinite(value):
+            raise ValueError(f'{name} must be finite')
+        return value
+
+    def tick(self) -> None:
+        if self.segment_index >= len(self.segments):
+            self.publish_motion(0.0, 0.0)
+            self.timer.cancel()
+            self.get_logger().info('Simple autonomous routine complete')
+            return
+
+        name, duration_s, linear_mps, angular_rad_s = self.segments[self.segment_index]
+        elapsed_s = (self.get_clock().now() - self.segment_start).nanoseconds / 1e9
+
+        if elapsed_s >= duration_s:
+            self.segment_index += 1
+            self.segment_start = self.get_clock().now()
+            self.publish_motion(0.0, 0.0)
+            return
+
+        self.publish_motion(linear_mps, angular_rad_s)
+
+    def publish_motion(self, linear_mps: float, angular_rad_s: float) -> None:
+        message = Twist()
+        message.linear.x = linear_mps
+        message.angular.z = angular_rad_s
+        self.publisher.publish(message)
+
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = SimpleAuton()
+    try:
+        rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    finally:
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()
+```
+
+</details>
 
 ## Launch Autonomy Separately
 

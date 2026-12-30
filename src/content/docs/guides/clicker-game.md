@@ -13,7 +13,7 @@ difficulty: intermediate
 time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28fe8-ab01-78d0-ae9b-abaf1079a3ff/0screen_shot_2020-12-26_at_12.20.26_am.png"
 imported: true
-last_checked: "2026-12-19"
+last_checked: 2026-12-30
 changed: improved
 ---
 
@@ -161,6 +161,44 @@ useEffect(() => {
 This registers one keyboard listener when the component mounts and removes it when the component unmounts. The listener resets `count` to 0 whenever a key is pressed. Let's be sure everything works!
 
 Click the preview a few times, then press any key. The count should go back to 0.
+
+Something doesn't work? Compare your file with this one.
+
+<details>
+<summary>The whole App.jsx</summary>
+
+```jsx
+import React, { useEffect, useState } from 'react'
+import './App.css'
+
+function App() {
+  // count is the score; setCount updates it and re-renders the page
+  const [count, setCount] = useState(0)
+
+  // Register one keyboard listener that resets the score, and remove it on unmount
+  useEffect(() => {
+    const resetCount = () => setCount(0)
+    window.addEventListener('keydown', resetCount)
+    return () => window.removeEventListener('keydown', resetCount)
+  }, [])
+
+  return (
+    <div
+      onClick={() => {
+        setCount(count + 1)
+      }}
+      className="App"
+    >
+      <h1>{count}</h1>
+      <h4>Click anywhere to add to your count! Press any key to reset.</h4>
+    </div>
+  )
+}
+
+export default App
+```
+
+</details>
 
 ## Anddd... we're done!
 

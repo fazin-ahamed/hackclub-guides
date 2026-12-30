@@ -409,10 +409,7 @@ public static void drawBoard(char[,] arr)
 }
 ```
 
-This code:
-
-- Leave earlier guesses on screen so the player can read the hit and miss messages.
-- Creates an integer value that's set to 65, the [ASCII](https://en.wikipedia.org/wiki/ASCII) value for "A".
+This creates an integer that's set to 65, the [ASCII](https://en.wikipedia.org/wiki/ASCII) value for "A". We'll use it for the letters on the left.
 
 Next, add the following code:
 

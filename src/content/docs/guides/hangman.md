@@ -14,6 +14,7 @@ difficulty: intermediate
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28feb-c757-729d-abbf-8c0d55adef6a/0screen_shot_2020-11-18_at_5.48.30_pm.png"
 imported: true
+changed: improved
 ---
 
 ![screenshot of extension 1: hangman with gallows](https://cdn.hackclub.com/01a28feb-c757-729d-abbf-8c0d55adef6a/0screen_shot_2020-11-18_at_5.48.30_pm.png)
@@ -332,6 +333,125 @@ Now we’re done! In your terminal, run `javac *.java` and then `java Main`. Go 
 
 ![screenshot of hangman game with the word "hackclub"](https://cdn.hackclub.com/01a28feb-d3de-753c-88cf-df7198a6e905/0screen_shot_2020-11-18_at_5.32.09_pm.png)
 
+Something doesn't work? Compare your files with these.
+
+<details>
+<summary>The whole Man.java</summary>
+
+```java
+public class Man {
+  static final int MAX_INCORRECT = 6;
+  int numIncorrect;
+  char[] body;
+
+  public Man() {
+    body = new char[] {' ', ' ', ' ', '\n', ' ', ' ', ' ', '\n', ' ', ' ', ' ', '\n'};
+    numIncorrect = 0;
+  }
+
+  public boolean isAlive() {
+    return numIncorrect < MAX_INCORRECT;
+  }
+
+  public String toString() {
+    return new String(body);
+  }
+
+  public void hang() {
+    numIncorrect++;
+    switch(numIncorrect){
+      case 1:
+        body[1] = 'O';
+        break;
+      case 2:
+        body[5] = '|';
+        break;
+      case 3:
+        body[4] = '\\';
+        break;
+      case 4:
+        body[6] = '/';
+        break;
+      case 5:
+        body[8]='/';
+        break;
+      case 6:
+        body[10] = '\\';
+        break; 
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>The whole Main.java</summary>
+
+```java
+import java.io.Console;
+import java.util.Scanner;
+
+public class Main {
+  public static void main(String[] args) {
+    System.out.println("Welcome to the ASCII Version of Hangman!");
+
+    Console c = System.console();
+    char[] letters = c.readPassword("Please enter a secret word: ");
+    for(int i=0; i<letters.length; i++) {
+      letters[i] = Character.toUpperCase(letters[i]);
+    }
+
+    char[] puzzle = new char[letters.length];
+    for(int i = 0; i < puzzle.length; i++) {
+      puzzle[i] = '_';
+    }
+
+    Man m = new Man();
+    Scanner s = new Scanner(System.in);
+
+    while (m.isAlive()) {
+      System.out.println("Puzzle to solve: ");
+      for (int i = 0; i < puzzle.length; i++) {
+        System.out.print(puzzle[i] + " ");
+      }
+      System.out.println(); //Line of space 
+
+      System.out.print("Please guess a letter: ");
+      String input = s.nextLine();
+      if (input.isEmpty()) continue;
+      char guess = Character.toUpperCase(input.charAt(0));
+
+      boolean containsGuess = false;
+      for (int i = 0; i < letters.length && !containsGuess; i++) {
+        if (letters[i] == guess) {
+           containsGuess = true;
+           for (int j = 0; j < letters.length; j++) {
+              if (letters[j] == guess) puzzle[j] = guess;
+           }
+           break;
+        }
+      }
+
+      if (!containsGuess) m.hang();
+
+      System.out.println(m);
+
+      boolean checkUnderscore = false;
+      for (int i = 0; i < puzzle.length; i++) {
+        if(puzzle[i] == '_') checkUnderscore=true;
+      }
+      if(!checkUnderscore) break;
+    }
+
+    if (m.isAlive()) System.out.println("Success!  Player 2 wins!");
+    else System.out.println("Game over!  Player 1 wins!");
+  }
+}
+```
+
+</details>
+
 ## Part 6: Hacking
 The fun doesn’t stop here! You may already have some ideas for how to create extensions to improve your game and you should definitely try them out. So, here of some of our ideas and perhaps you can gain some inspiration for more amazing extensions:
 
@@ -339,4 +459,4 @@ The fun doesn’t stop here! You may already have some ideas for how to create e
 * Make the computer try to guess your word
 * Alternating game between you and a friend until someone loses
 
-Well, you’ve arrived at the end of our project! Try the hacks above, and once you've finished, share it in the `#scrapbook` channel in the [Hack Club Slack](https://hackclub.com/slack). Happy hacking!
+Well, you’ve arrived at the end of our project! Try the hacks above, and once you've finished, share it in the `#ship` channel in the [Hack Club Slack](https://hackclub.com/slack). Happy hacking!

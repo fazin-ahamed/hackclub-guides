@@ -331,7 +331,7 @@ def left():
   drawMap()
 ```
 
-Can you spot the differences? And, do you understand why the parts that are different are different? If not, ask someone near you or ask your club leader.
+Can you spot the differences? And, do you understand why the parts that are different are different? If not, read the two versions next to each other, line by line.
 
 ### `right()`
 
@@ -531,7 +531,7 @@ Run `main.py` with F5 in IDLE or `python main.py` in the project directory. Clic
 
 ## Hacking
 
-You're welcome to spend the rest of your club meeting making maps. Or, if you want keep coding and take this workshop even further, here are a few examples of ways you can do that:
+Now make as many maps as you like! Or, if you want to keep coding and take this workshop even further, here are a few examples of ways you can do that:
 
 - Add More Colors
 - Choose a Starting Location
