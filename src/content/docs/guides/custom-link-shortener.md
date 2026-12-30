@@ -12,19 +12,20 @@ difficulty: intermediate
 time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a29d47-d01d-7fa5-a7a5-0b7392b6a3ea/0image.png"
 imported: true
-last_checked: "2026-12-27"
+last_checked: 2026-12-30
+changed: improved
 ---
 In this workshop, you will learn how to use:
 
 - [Express JS servers](https://expressjs.com/)
-- [Key-value databases](https://en.wikipedia.org/wiki/Key%E2%80%93value_database)
+- [Files that keep your data](https://nodejs.org/api/fs.html)
 - [HTML forms](https://www.w3schools.com/html/html_forms.asp)
 
 You will be making an [API](https://en.wikipedia.org/wiki/API) that allows someone to submit a form with a link and in return, get a personalized custom short link to use in replacement of that initial long link.
 
-**Difficulty/interest level:** This workshop is designed for all level hackers in [HTML](https://www.w3schools.com/html/) and [Javascript](https://www.w3schools.com/js/). You'd be interested in this if you want to learn how to use Express JS or build a link shortener. You do not need to buy a [domain](https://en.wikipedia.org/wiki/Domain_name) for this: it works on your own computer first.
+It helps if you know a bit of [HTML](https://www.w3schools.com/html/) and [JavaScript](https://www.w3schools.com/js/). You do not need to buy a [domain](https://en.wikipedia.org/wiki/Domain_name) for this: it works on your own computer first.
 
-**Average time for completion:** You can complete this in <u>15-20 minutes</u>. You will need the following tools:
+You will need the following tools:
 
 - [Node.js](/docs/place-to-code/#nodejs) on your own computer
 - A custom domain (optional)
@@ -214,6 +215,67 @@ Start your server with `node index.js` and open `http://localhost:3000`. You sho
 2. After you change your code, stop the server with <kbd>Ctrl</kbd>+<kbd>C</kbd> and start it again.
 3. Try your short link again after restarting. `links.json` keeps it around! Before sharing this app online, protect the form and the POST route so strangers can't create or overwrite links, and use your site's public HTTPS address in the result.
 4. Anytime you enter a link that has already been used, it will override it!
+
+Something doesn't work? Compare your file with this one.
+
+<details>
+<summary>The whole index.js</summary>
+
+```javascript
+const express = require('express');
+const fs = require('fs');
+const path = require('path');
+
+const FILE = 'links.json';
+const links = new Map(
+  fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : []
+);
+
+const app = express();
+app.use(express.urlencoded({ extended: true }));
+
+app.listen(3000, 'localhost', () => {
+  console.log('Open http://localhost:3000/new');
+});
+
+app.post('/link', (req, res) => {
+
+  const { key, value } = req.body ?? {};
+  if (typeof key !== 'string' || !/^[a-z0-9_-]+$/i.test(key) || key.toLowerCase() === 'new') {
+    return res.status(400).send('Use letters, numbers, dashes or underscores. The path new is taken.');
+  }
+
+  if (typeof value !== 'string' || !/^https?:\/\//i.test(value) || !URL.canParse(value)) {
+    return res.status(400).send('The long link has to start with http:// or https://');
+  }
+
+  links.set(key, value);
+  fs.writeFileSync(FILE, JSON.stringify([...links]));
+
+  res.type('text').send('Done! Your short link is http://' + req.headers.host + '/' + key);
+
+});
+
+app.get('/new', (req, res) => {
+  res.sendFile(path.join(__dirname, 'new.html'));
+});
+
+app.use((req, res) => {
+
+  const key = req.path.substring(1);
+  const link = links.get(key);
+
+  if (link) {
+    res.redirect(link)
+  }
+  else {
+    res.sendStatus(404)
+  }
+
+});
+```
+
+</details>
 
 ## Extending the shortener
 

@@ -1,6 +1,6 @@
 ---
 title: "Give Your Website a Pulse"
-description: "Build your own custom new tab page with the NASA API: layout, styling and interactivity, then deploy it."
+description: "Build a page that shows NASA's picture of the day, style it and put it online with GitHub Pages."
 type: guide
 authors:
   - name: "Hack Club"
@@ -545,7 +545,8 @@ go to the actions tab on github and watch it run. when you see a green checkmark
 | error | cause | fix |
 | --- | --- | --- |
 | `cannot set properties of null` | `querySelector` found nothing | make sure `<div id="app">` exists in `index.html` and the script tag is below it in `<body>` |
-| blank page with no errors | fetch failed | add `.catch(err => console.log(err))` to see the error |
+| you see the practice moon instead of NASA's picture | the request to NASA failed, often because too many people use `DEMO_KEY` at once | open the console to read the reason, then try again later |
+| blank page | a typo in `main.js` stops everything | open the console. it names the file and the line |
 | still seeing vite demo page | old scaffold code still in `main.js` or `style.css` | select all and replace completely |
 | 404 on github pages | wrong base path in `vite.config.js` | make sure `base` matches your exact repo name |
 

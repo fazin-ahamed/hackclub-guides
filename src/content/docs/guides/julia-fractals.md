@@ -11,6 +11,7 @@ languages: ["JavaScript", "HTML"]
 difficulty: intermediate
 time: "2 hours"
 imported: true
+changed: improved
 ---
 
 Fractals. You've seen them. They're beautiful:
@@ -434,7 +435,7 @@ update()
 
 Let's make a few more changes to our `pointToColor` function, just to understand what's going on. First, try adding
 
-`point = point.sub(constant)`
+`point = point.div(constant)`
 
 To the top of `pointToColor`:
 

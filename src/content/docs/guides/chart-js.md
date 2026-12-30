@@ -12,7 +12,8 @@ difficulty: beginner
 time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28fe8-57cc-7938-9ec3-993fbf14a335/0screen_recording_2020-12-11_at_10.42.35_pm.gif"
 imported: true
-last_checked: "2026-12-19"
+last_checked: 2026-12-30
+changed: improved
 ---
 
 In this workshop you'll learn how to make a chart generator using [Chart.js](https://www.chartjs.org), a free open-source JavaScript library for data visualization. Follow along and see how easy it is!
@@ -33,7 +34,7 @@ Alright, the first thing we have to do is to load Chart.js into our HTML documen
 ```html
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
 ```
-This allows us to use Chart.js without having to download it. Learn about CDNs [here](https://www.cloudflare.com/es-la/learning/cdn/what-is-a-cdn/).
+This allows us to use Chart.js without having to download it. Learn about CDNs [here](https://www.cloudflare.com/learning/cdn/what-is-a-cdn/).
 
 The next thing we have to do is to create a [canvas](https://www.w3schools.com/html/html5_canvas.asp) element inside of our `body` tag, and give it an **id**. Our chart will be drawn in this canvas.
 ```html
@@ -62,7 +63,7 @@ Here's how our HTML document looks so far:
 
 ## CSS
 
-Now that we have our HTML document ready, we should style it a little bit to make it look better. So, go ahead and click on the `style.css` file located in the **Files** tab.
+Now that we have our HTML document ready, we should style it a little bit to make it look better. So, go ahead and click on your `style.css` file.
 
 First, we need to align all the input and button elements to the center.
 

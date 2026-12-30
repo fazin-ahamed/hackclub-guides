@@ -203,7 +203,7 @@ Notes on math
 </details>
 
 <details>
-<summary>One possible solution for the workshop leader</summary>
+<summary>One possible solution</summary>
 
 Replace everything between the BEGIN and END comments. Leave the timer in place.
 

@@ -14,6 +14,7 @@ languages: ["Bash", "YAML"]
 difficulty: intermediate
 time: "30 minutes"
 imported: true
+changed: improved
 ---
 
 When a container starts, it uses the files and configuration provided by its image. Each container can create, change and delete files without affecting any other container. But when the container is deleted, those changes are deleted with it.
@@ -84,7 +85,7 @@ A volume lives somewhere Docker manages. A **bind mount** uses a folder on your 
 
 ```console
 $ mkdir music
-$ docker run -d -v "$(pwd)/music:/music" deluan/navidrome
+$ docker run -d -v "$(pwd)/music:/music" navidrome/navidrome
 ```
 
 Now anything in your `music` folder shows up in the container at `/music`, and anything the container writes there appears in your folder.
@@ -121,7 +122,7 @@ Here is the same idea in a small music-server setup. The named volume keeps Navi
 ```yaml
 services:
   navidrome:
-    image: deluan/navidrome:latest
+    image: navidrome/navidrome:latest
     user: "1000:1000" # replace with the UID:GID that can read music and write app data
     ports:
       - "4533:4533"

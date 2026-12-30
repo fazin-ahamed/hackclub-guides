@@ -9,7 +9,8 @@ topics: [Web]
 difficulty: intermediate
 time: "1.5 hours"
 source: "https://macondo.hackclub.com/docs/api-homepage"
-last_checked: "2026-12-19"
+last_checked: 2026-12-30
+changed: improved
 ---
 
 By [Nico](mailto:nico@resolution.hackclub.com)
@@ -399,6 +400,59 @@ The one new thing is getting the user's location. JavaScript has `navigator.geol
 Test over HTTPS or localhost. Ask for permission before using location, and offer the example coordinates if the reader declines.
 
 Once the call returns, pick the values you want out of the JSON and stuff them into `#weather` with `.innerText`. You're free to format it any way you like, the example is `0% 50.2°F 8.2 MPH`.
+
+Prefer Celsius? Change the end of the URL from `&temperature_unit=fahrenheit&wind_speed_unit=mph` to `&temperature_unit=celsius&wind_speed_unit=kmh`, and write `°C` and `km/h` in your text.
+
+<details>
+<summary>Check your weather</summary>
+
+Add this at the end of `script.js`. It asks for your location once. If you say no, it shows the weather for New York, which are the coordinates from the example.
+
+```js
+async function getWeather(latitude, longitude) {
+  const url =
+    `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}` +
+    "&current=temperature_2m,wind_speed_10m&hourly=precipitation_probability" +
+    "&temperature_unit=fahrenheit&wind_speed_unit=mph&timeformat=unixtime&forecast_days=1&timezone=auto";
+
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`Response status: ${response.status}`);
+    }
+    return await response.json();
+  } catch (error) {
+    console.log(error.message);
+    return null;
+  }
+}
+
+async function showWeather(latitude, longitude) {
+  const weather = document.getElementById("weather");
+  const data = await getWeather(latitude, longitude);
+  if (!data) {
+    weather.innerText = "No weather right now";
+    return;
+  }
+
+  // The hourly list has one entry per hour. Find the hour we are in.
+  const now = Date.now() / 1000;
+  const hour = data.hourly.time.findLastIndex((start) => start <= now);
+  const rain = data.hourly.precipitation_probability[hour];
+
+  const { temperature_2m, wind_speed_10m } = data.current;
+  weather.innerText = `${rain}% ${temperature_2m}°F ${wind_speed_10m} MPH`;
+}
+
+navigator.geolocation.getCurrentPosition(
+  (position) => showWeather(position.coords.latitude, position.coords.longitude),
+  () => showWeather(40.7, -74.0)
+);
+```
+
+`timeformat=unixtime` asks for the times as seconds since 1970, so you can compare them with `Date.now()`, which counts milliseconds.
+
+</details>
 
 ## Common errors
 

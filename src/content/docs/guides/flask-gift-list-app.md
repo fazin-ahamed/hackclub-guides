@@ -12,6 +12,7 @@ difficulty: beginner
 time: "4 hours"
 finish: false
 imported: true
+changed: improved
 ---
 
 Hi yall! I'm Niko and we're going to build a full stack app in Python, using the Flask framework!
@@ -49,7 +50,7 @@ A full stack app is an application which consists of two parts, the frontend and
 
 The frontend is what you can see. All of the behind the scenes stuff, like storing your info, user data, and more happens on the Backend.
 
-Throughout the course of this guide, we are going to learn how to build both ends of a full stack app! If you've done previous workshops, you may know React and Hono. React is a frontend, Hono is a backend. Today, we're going to do both!
+Throughout the course of this guide, we are going to learn how to build both ends of a full stack app! Today, we're going to do both!
 
 ## Frontend
 
@@ -116,7 +117,7 @@ Our website looks a bit bland. Let's add a form so that we can add gifts, make i
 Firstly, let's start by adding an image to our website! We can use the `<img>` tag, which does not need a closing tag. The `src` attribute tells it where to find our image.
 Add this beneath your title! 
 ```html
-<img src="https://haxmas.hackclub.com/haxmas-logo.png">
+<img src="https://assets.hackclub.com/flag-orpheus-top.svg" alt="Hack Club flag" width="300">
 ```
 
 Now, we're going to want to work on a form element to take inputs.
@@ -156,7 +157,7 @@ At this point, your code will look something like this:
     <body>
         <div class="content">
             <h1>Niko's Gift Tracker!</h1>
-            <img src="https://haxmas.hackclub.com/haxmas-logo.png">
+            <img src="https://assets.hackclub.com/flag-orpheus-top.svg" alt="Hack Club flag" width="300">
             <p>Tracking gifts since 2025</p>
             <form id="giftForm">
                 <label for="name">First name: </label>
@@ -173,7 +174,7 @@ At this point, your code will look something like this:
 </html>
 ```
 
-It's alright if some text is different, but the core structure should be the same. Here's a photo of what this looks like!
+It's alright if some text is different, but the core structure should be the same. Your page should now show the title, the picture, the line of text and a form with two boxes and a button, all on the left.
 
 Okay! Now, you might notice that trying to submit the form does...nothing! Let's fix that with something called Javascript! Javascript lets us add interactivity to our website.
 
@@ -304,7 +305,7 @@ index.html:
     <body>
         <div class="content">
             <h1>Niko's Gift Tracker!</h1>
-            <img src="https://haxmas.hackclub.com/haxmas-logo.png">
+            <img src="https://assets.hackclub.com/flag-orpheus-top.svg" alt="Hack Club flag" width="300">
             <p>Tracking gifts since 2025</p>
             <form id="giftForm">
                 <label for="name">First name: </label>
@@ -753,9 +754,7 @@ Feel free to add rate limits wherever!
 
 **You MUST define limiter before all of your routes, or you will face errors!**
 
-Now, what if you wanted to replace the image? That is surprisingly simple!
-
-Head to Google images, click on an image you like, then right click it! Hit "Copy Image Address", then replace the URL with the URL you just copied. URLs that begin with `data:` should still work, but note you may run into issues.
+Want another picture? Draw one or use a photo you took yourself. Save it in the `static` folder, for example as `gifts.png`, and change the `src` of your `<img>` to `./gifts.png`. Pictures from an image search usually belong to someone, so leave those out.
 
 One important thing before you share your app! Anyone who can reach it can read and add gifts. Use made-up names and gifts for a public demo. If you want to use real data, add authentication to both `/gifts` routes first.
 

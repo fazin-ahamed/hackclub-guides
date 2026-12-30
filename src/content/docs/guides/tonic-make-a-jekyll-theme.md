@@ -352,6 +352,7 @@ For now, though, let's right-click on the `_layouts` folder and create just one 
 Put this code inside it.
 
 ```
+<!DOCTYPE html>
 <html>
   <body>
 
@@ -359,7 +360,7 @@ Put this code inside it.
 </html>
 ```
 
-This creates an HTML page with nothing in it except a **body** to hold the contents.
+The first line tells the browser to show the page the modern way. The rest creates an HTML page with nothing in it except a **body** to hold the contents.
 
 But wait... how do we actually add our content?
 

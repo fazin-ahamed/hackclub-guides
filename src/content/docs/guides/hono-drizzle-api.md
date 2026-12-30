@@ -12,11 +12,8 @@ difficulty: intermediate
 time: "1.5 hours"
 finish: false
 imported: true
+changed: improved
 ---
-
-*Some screenshots from the original are no longer available, so they have been left out here.*
-
-*Don't worry, we're building something WAY simpler than a machine learning CRM!*
 
 ## Prerequisites
 

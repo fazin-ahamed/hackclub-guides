@@ -231,4 +231,4 @@ Your journey is far from over. There are endless directions you can take this pr
 5. Randomness is fun, but controlled randomness is even more fun. Take a look at the [Paper.js docs on tool events](https://paperjs.org/reference/toolevent/). How can you use the properties of the event to play with the radius? (here’s what I came up with: try setting the radius to `event.delta.length` and see what happens)
 6. Try clearing the canvas when you press a key. Look for the `onKeyDown` event in the [Paper.js tool reference](https://paperjs.org/reference/tool/).
 
-Now, your task is to spend the rest of the meeting making this project insanely cool and totally unique!
+Now make this project insanely cool and totally yours!

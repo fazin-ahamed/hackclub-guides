@@ -121,3 +121,41 @@ Chrome supplies a default icon. To use your own, save a square 128 × 128 PNG as
 ```
 
 Reload the extension and check the icon on its card. For more sizes, see [Chrome's icon guide](https://developer.chrome.com/docs/extensions/reference/manifest/icons).
+
+## Let a script run by itself
+
+So far your script waits for a click. A content script can also run on its own, every time you open a page. Let's build a second extension that swaps the word "Rust" for "Blazing Fast".
+
+Make a new folder called `word-swapper` with two files. In `manifest.json`, `matches` lists the pages the script runs on. We start with one test page, so it leaves every other site alone.
+
+```json
+{
+  "manifest_version": 3,
+  "name": "Word Swapper",
+  "version": "1.0.0",
+  "description": "Swaps one word for another.",
+  "content_scripts": [
+    {
+      "matches": ["https://widget.hackclub.com/rust-test/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
+```
+
+In `content.js`, a `TreeWalker` visits every piece of text on the page. We skip code, styles and boxes that someone is typing in.
+
+```js
+const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+let textNode = walker.nextNode();
+
+while (textNode) {
+  const parent = textNode.parentElement;
+  if (!parent.isContentEditable && !parent.closest('script, style, textarea')) {
+    textNode.nodeValue = textNode.nodeValue.replaceAll('Rust', 'Blazing Fast');
+  }
+  textNode = walker.nextNode();
+}
+```
+
+Load the new folder the same way as the first one and open the [Rust test page](https://widget.hackclub.com/rust-test/). The words should already be swapped. Then pick your own two words and your own page.

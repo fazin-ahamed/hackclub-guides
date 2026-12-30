@@ -14,11 +14,11 @@ imported: true
 changed: improved
 ---
 
-In this workshop, you're going to use p5.js, along with 🌟 PHYSICS 🌟, to animate colorful particles. Along the way, you'll learn a little bit about:
+In this workshop, you're going to use p5.js, along with 🌟 PHYSICS 🌟, to animate colorful particles. Along the way, you'll learn a little bit about:
 
 - how to use p5.js
 - some basic physics concepts
-- how _fun_ creative coding is
+- how _fun_ creative coding is
 
 All of the different particles will act like planets in orbit. They'll all apply forces (gravity) to each other depending on their mass and their distance from each other. The main difference here is that they are much closer together than real planets. This is so you don't have to wait an entire year for one particle to orbit another.
 
@@ -28,8 +28,6 @@ When you are done with this workshop, you should end up with something similar t
 
 [Live demo](/demos/particle-physics/) · [Final code](https://github.com/fazin-ahamed/hackclub-guides/tree/main/examples/particle-physics/final).
 
-This workshop should take 30-45 minutes to complete.
-
 ## Getting Set Up
 
 First you need to set up your project. Open the [p5.js web editor](https://editor.p5js.org) and start a new sketch: it comes with the p5.js [boilerplate](https://en.wikipedia.org/wiki/Boilerplate_code) already set up, so you can start coding straight away.
@@ -38,8 +36,8 @@ First you need to set up your project. Open the [p5.js web editor](https://edito
 
 The first step in this project is to create a class to manage the particles. Before you can do this, you should create a new file to store the class for easier readability.
 
-1. Create a new file called `particle.js`
-2. Add this file in between the `<body>` `</body>` tags of the `index.html` file:
+1. Create a new file called `particle.js`
+2. Add this file in between the `<body>` `</body>` tags of the `index.html` file:
 
 ```html
 ...
@@ -50,13 +48,13 @@ The first step in this project is to create a class to manage the particles. Bef
 ...
 ```
 
-3. Add the class definition to `particle.js`
+3. Add the class definition to `particle.js`
 
 ```js
 class Particle {}
 ```
 
-A [class](https://en.wikipedia.org/wiki/Class_(computer_programming)) is just a way of connecting a set of variables and functions in one package. Now that you have a particle class, you need to define what the particle can do.
+A [class](https://en.wikipedia.org/wiki/Class_(computer_programming)) is just a way of connecting a set of variables and functions in one package. Now that you have a particle class, you need to define what the particle can do.
 
 Replace the empty `Particle` class with this skeleton. In the following examples, replace just the method shown and omit the `...` lines.
 
@@ -102,7 +100,7 @@ constructor(x, y, mass) {
 ...
 ```
 
-The [constructor](https://en.wikipedia.org/wiki/Constructor_(object-oriented_programming)) is used to create an instance of a class. In this case, we use it to set up all of the variables when we make a new particle. The [`createVector()`](https://p5js.org/reference/p5/createVector/) function is provided by p5 to easily make a [vector object](https://p5js.org/reference/p5/p5.Vector/). This is just a 2d line or position with a few helper functions to easily modify the values.
+The [constructor](https://en.wikipedia.org/wiki/Constructor_(object-oriented_programming)) is used to create an instance of a class. In this case, we use it to set up all of the variables when we make a new particle. The [`createVector()`](https://p5js.org/reference/p5/createVector/) function is provided by p5 to easily make a [vector object](https://p5js.org/reference/p5/p5.Vector/). This is just a 2d line or position with a few helper functions to easily modify the values.
 
 Next, let's add the code for drawing the particle.
 
@@ -119,7 +117,7 @@ draw() {
 ...
 ```
 
-This one is much simpler. All this function does is set the color using the [`fill()`](https://p5js.org/reference/p5/fill/) function and then draws the particle using p5's [`ellipse()`](https://p5js.org/reference/p5/ellipse/) function.
+This one is much simpler. All this function does is set the color using the [`fill()`](https://p5js.org/reference/p5/fill/) function and then draws the particle using p5's [`ellipse()`](https://p5js.org/reference/p5/ellipse/) function.
 
 Next, let's add the code for applying force to the particle.
 
@@ -132,7 +130,7 @@ applyForce(force) {
 ...
 ```
 
-Here we see the first physics formula. This calculates how much acceleration the object should have based on the force applied. We use [Newton's second law of motion](https://en.wikipedia.org/wiki/Newton%27s_laws_of_motion#Constant_Mass)—`F=ma` or `Force = mass * acceleration`— to calculate this acceleration.
+Here we see the first physics formula. This calculates how much acceleration the object should have based on the force applied. We use [Newton's second law of motion](https://en.wikipedia.org/wiki/Newton%27s_laws_of_motion#Constant_Mass)—`F=ma` or `Force = mass * acceleration`— to calculate this acceleration.
 
 Next, let's add the code for applying real-world physics to a particle.
 
@@ -167,8 +165,8 @@ This one looks complicated, but if you think about it in terms of physics it is 
 - The first line is just making sure it isn't trying to compare itself.
 - Next, we declare a few variables.
 - The second if statement is just used to stop the forces when the particles are colliding. This isn't 100% necessary, but things will probably break if they get too close.
-- The `force` variable points from the affected particle to the particle pulling on it.
-- Next the magnitude is set to the amount of force using the [gravitational formula](https://en.wikipedia.org/wiki/Newton%27s_law_of_universal_gravitation).
+- The `force` variable points from the affected particle to the particle pulling on it.
+- Next the magnitude is set to the amount of force using the [gravitational formula](https://en.wikipedia.org/wiki/Newton%27s_law_of_universal_gravitation).
 - Finally, the force is applied to the particle.
 
 Finally, let's write some code for updating the properties of the particle:
@@ -197,7 +195,7 @@ Yay! You set up the Particle class! Now you can go back to the main sketch and s
 
 ## Managing the Particles
 
-Open the `sketch.js` file in the left sidebar. Right now the code should look like this:
+Open the `sketch.js` file in the left sidebar. Right now the code should look like this:
 
 ```js
 function setup () {
@@ -209,15 +207,15 @@ function draw () {
 }
 ```
 
-The [`setup()`](https://p5js.org/reference/p5/setup/) function is run once at the beginning of the program to do any setup you might need. We use it to create the canvas using [`createCanvas()`](https://p5js.org/reference/p5/createCanvas/). This creates a 400x400 pixel canvas for us to draw on.
+The [`setup()`](https://p5js.org/reference/p5/setup/) function is run once at the beginning of the program to do any setup you might need. We use it to create the canvas using [`createCanvas()`](https://p5js.org/reference/p5/createCanvas/). This creates a 400x400 pixel canvas for us to draw on.
 
-The [`draw()`](https://p5js.org/reference/p5/draw/) function is run every frame of the program. This can be used to update the animation every frame. We will use it to perform the physics updates and draw the particles to the canvas.
+The [`draw()`](https://p5js.org/reference/p5/draw/) function is run every frame of the program. This can be used to update the animation every frame. We will use it to perform the physics updates and draw the particles to the canvas.
 
-This file is where we're going to write all the program logic, from creating the `Particle`s we just wrote, to applying physics to them and animating them.
+This file is where we're going to write all the program logic, from creating the `Particle`s we just wrote, to applying physics to them and animating them.
 
-First, we will create the array of particles we will be displaying. Then we need to update and display them every frame inside `draw()`.
+First, we will create the array of particles we will be displaying. Then we need to update and display them every frame inside `draw()`.
 
-First, we need to set some constants and create an array of particles we will be displaying. Above the `setup()` function, at the beginning of the file, add:
+First, we need to set some constants and create an array of particles we will be displaying. Above the `setup()` function, at the beginning of the file, add:
 
 ```js
 // Constants
@@ -228,9 +226,9 @@ const SCALE = 0.001
 let particles = []
 ```
 
-In physics, `G` refers to the [Gravitational Constant](https://simple.wikipedia.org/wiki/Gravitational_constant), which is 6.67 × 10⁻¹¹ N⋅m²⋅kg⁻² (which we'll write as 6.67e-11 in JS). This constant is used as the basis for all sorts of fun equations.
+In physics, `G` refers to the [Gravitational Constant](https://simple.wikipedia.org/wiki/Gravitational_constant), which is 6.67 × 10⁻¹¹ N⋅m²⋅kg⁻² (which we'll write as 6.67e-11 in JS). This constant is used as the basis for all sorts of fun equations.
 
-Now, let's set up our canvas. In the `setup()` function, add:
+Now, let's set up our canvas. In the `setup()` function, add:
 
 ```js
 function setup() {
@@ -248,9 +246,9 @@ function setup() {
 }
 ```
 
-All we're doing in the `setup()` function is creating a random location on the canvas, as well as a random mass, for the particle. Then, we create a new `Particle` with this data and add it to the array of particles we just created.
+All we're doing in the `setup()` function is creating a random location on the canvas, as well as a random mass, for the particle. Then, we create a new `Particle` with this data and add it to the array of particles we just created.
 
-All of the building blocks are in place. Finally, we're going to use the `draw()` function to animate the particles we created according to the rules of physics. In the `draw()` function, add:
+All of the building blocks are in place. Finally, we're going to use the `draw()` function to animate the particles we created according to the rules of physics. In the `draw()` function, add:
 
 ```js
 function draw() {
@@ -273,11 +271,78 @@ function draw() {
 ```
 
 - First, we set the background of our canvas to a dark gray
-- Then, we loop through the array of particles twice. If the two particles in the nested for loop are different, we use the `physics()` function we wrote earlier to apply physics to them
-- After that, we loop through the array of particles again and update each `Particle` object with the new data as a result of running `physics` on the particles.
+- Then, we loop through the array of particles twice. If the two particles in the nested for loop are different, we use the `physics()` function we wrote earlier to apply physics to them
+- After that, we loop through the array of particles again and update each `Particle` object with the new data as a result of running `physics` on the particles.
 - And finally, to see the changes, we draw the particle.
 
-We're going through this slowly and step-by-step, but don't forget that because all of this code is in the `draw()` function, it's run dozens (sometimes hundreds) of times per second. This is how the smooth animation that you'll see in a second is created.
+We're going through this slowly and step-by-step, but don't forget that because all of this code is in the `draw()` function, it's run dozens (sometimes hundreds) of times per second. This is how the smooth animation that you'll see in a second is created.
+
+<details>
+<summary>The whole particle.js</summary>
+
+```javascript
+class Particle {
+  constructor(x, y, mass) {
+    this.position = createVector(x, y)
+    this.acceleration = createVector(0, 0)
+    this.velocity = createVector(0, 0)
+    this.mass = mass
+
+    // radius = (mass / π) ** 0.5
+    this.radius = Math.sqrt(this.mass / PI) * SCALE
+    // set random color for particle
+    this.color = color(random(0, 255), random(0, 255), random(0, 255))
+  }
+
+  draw() {
+    // Remove outline
+    noStroke()
+    // Set fill to particles color
+    fill(this.color)
+    // Draw particle
+    ellipse(this.position.x, this.position.y, this.radius * 2)
+  }
+
+  applyForce(force) {
+    // acceleration = force / mass
+    this.acceleration.add(p5.Vector.div(force, this.mass))
+  }
+
+  physics(particle) {
+    // Don't apply to self
+    if (this === particle) return
+
+    // mass1 * mass2
+    let mass = this.mass * particle.mass
+    // radius1 + radius2
+    let radius = this.radius + particle.radius
+    // Distance between particles
+    let distance = this.position.dist(particle.position)
+
+    // Don't apply if particles are touching
+    if (distance <= radius) return
+
+    // force = G * mass1 * mass2 / distance ** 2
+    let force = p5.Vector.sub(this.position, particle.position)
+      .setMag(G * mass / (distance ** 2))
+
+    // Apply the force
+    particle.applyForce(force)
+  }
+
+  update() {
+    let deltaVelocity = p5.Vector.mult(this.acceleration, deltaTime)
+
+    this.velocity.set(this.velocity.add(deltaVelocity))
+
+    this.position.set(this.position.add(p5.Vector.mult(this.velocity, deltaTime)))
+
+    this.acceleration.set(0, 0)
+  }
+}
+```
+
+</details>
 
 Here's the final `sketch.js` code. Keep the `Particle` class in `particle.js`, which loads first.
 

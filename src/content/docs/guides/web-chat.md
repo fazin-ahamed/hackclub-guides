@@ -12,7 +12,8 @@ difficulty: intermediate
 time: "2 hours"
 thumbnail: "https://cdn.hackclub.com/01a29d4e-6e91-7227-a4a1-9434e4be4b1b/2cover.png"
 imported: true
-last_checked: "2026-12-27"
+last_checked: 2026-12-30
+changed: improved
 ---
 
 Today, most of us use tons of messaging apps. Whether it's Slack, WhatsApp, Discord or Signal, different friend circles will use different apps.
@@ -585,6 +586,141 @@ Here's what `users.filter()` does:
 Here, we only keep the users whose connection is still open. If the user closed the tab/window, `readyState` has another value and the user is removed from the list. Then we send the message to everyone who's left.
 
 ---
+
+<details>
+<summary>The whole index.ts</summary>
+
+```ts
+let users: WebSocket[] = []
+
+Deno.serve({ port: 8080 }, (req) => {
+    if (req.headers.get("upgrade") === "websocket") {
+        const { socket, response } = Deno.upgradeWebSocket(req)
+        handleWs(socket)
+        return response
+    }
+
+    return serveFile(new URL(req.url).pathname)
+})
+
+async function serveFile(path: string) {
+    try {
+        if (path === "/" || path === "/index.html") {
+            const data = await Deno.readTextFile("index.html")
+            return new Response(data, { headers: { "Content-Type": "text/html" } })
+        } else if (path === "/styles.css") {
+            const data = await Deno.readTextFile("styles.css")
+            return new Response(data, { headers: { "Content-Type": "text/css" } })
+        } else if (path === "/frontend.js") {
+            const data = await Deno.readTextFile("frontend.js")
+            return new Response(data, { headers: { "Content-Type": "text/javascript" } })
+        }
+    } catch (error) {
+        console.error(error)
+    }
+
+    return new Response("Not found", { status: 404 })
+}
+
+function handleWs(socket: WebSocket) {
+    socket.onmessage = (event) => {
+        let parsedEvent
+        try {
+            parsedEvent = JSON.parse(event.data)
+        } catch {
+            return
+        }
+        if (!parsedEvent) return
+        if (parsedEvent.type === "open") {
+            console.log("Connection established with a client.")
+            users.push(socket)
+
+            socket.send(JSON.stringify({
+                type: "message",
+                data: {
+                    name: "SERVER",
+                    message: "Hello, welcome to the webchat!"
+                }
+            }))
+        } else if (parsedEvent.type === "message") {
+            if (typeof parsedEvent.data?.name !== "string" ||
+                typeof parsedEvent.data?.message !== "string") return
+            users = users.filter(user => user.readyState === WebSocket.OPEN)
+            for (const user of users) {
+                user.send(JSON.stringify(parsedEvent))
+            }
+            console.log(`There ${users.length === 1 ? "is" : "are"} ${users.length} ${users.length === 1 ? "user" : "users"} online`)
+        }
+    }
+}
+```
+
+</details>
+
+<details>
+<summary>The whole frontend.js</summary>
+
+```js
+let ws
+
+document.addEventListener("DOMContentLoaded", _ => {
+    ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}`)
+
+    const name = document.getElementById("name")
+    const message = document.getElementById("message")
+
+    ws.onopen = function (event) {
+        console.log("Socket connection is open")
+        ws.send(JSON.stringify({ type: "open", data: {} }))
+    }
+
+    ws.onmessage = function (event) {
+        console.log("Message received")
+        const msg = JSON.parse(event.data)
+        console.log(msg.data)
+        addMessages(msg.data)
+    }
+
+    function addMessages(message) {
+        const line = document.createElement("p")
+        const name = document.createElement("b")
+        name.textContent = message.name
+        line.append(name, ": " + message.message)
+        document.getElementById("messageLog").append(line)
+    }
+
+    function sendMessage() {
+        if (ws.readyState !== WebSocket.OPEN) {
+            alert("Chat is disconnected. Try refreshing the page.")
+            return
+        }
+        if (name.value.trim() === "") {
+            alert("Please enter your name")
+        } else if (message.value.trim() === "") {
+            alert("Please enter your message")
+        } else {
+            ws.send(JSON.stringify({
+                type: "message",
+                data: {
+                    name: name.value,
+                    message: message.value
+                }
+            }))
+            message.value = ""
+        }
+    }
+
+    document.getElementById("send").addEventListener("click", sendMessage)
+    message.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" && !event.isComposing) {
+            event.preventDefault() // don't start a new line
+            sendMessage()
+        }
+    })
+})
+```
+
+</details>
 
 Try running the code and sending the message. You should see your message show up in the chat. 
 

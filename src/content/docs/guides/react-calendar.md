@@ -166,9 +166,9 @@ Replace `return null` with `return (...)` and put the following JSX inside the p
 </div>
 ```
 
-We won't see anything in our preview now, because our `<p>` tags are empty. By looking at the `className` you might have understood what will come there. Let's hardcode today's date in it and let's check our preview window!
+We won't see anything on our page yet, because our `<p>` tags are empty. By looking at the `className` you might have understood what will come there. Let's hardcode today's date in it and look at the page in the browser!
 
-Wait what? Nothing on the preview window? It's because we haven't followed our 5th and the 6th step yet! 
+Wait what? Still nothing? That's because we haven't exported our component yet, so nothing else can use it.
 
 It is a common mistake to forget this step while writing React, so if you ever feel your code isn't working fine, check your imports and exports first!
 
@@ -221,7 +221,7 @@ return (
 );
 ```
 
-Now if you look at the preview, you'll be amazed to see that we have correctly written our React code!
+Now if you look at the page, you'll be amazed to see that we have correctly written our React code!
 
 ![Preview of our code](https://cdn.hackclub.com/01a28fef-e4ac-7b63-85ea-9ad047464245/0image.png)
 
@@ -295,7 +295,7 @@ This is one of the way of doing it in plain JavaScript. But surprisingly, React 
 </div>
 ```
 
-We just pass the variable name in curly braces and we are done! Now if we look at the preview, we see the same thing but this time, we didn't hardcode it.
+We just pass the variable name in curly braces and we are done! Now if we look at the page, we see the same thing but this time, we didn't hardcode it.
 <details>
 <summary>Our code so far:</summary>
 
@@ -493,7 +493,7 @@ We have basically taken 2 SVGs from [Heroicons](https://heroicons.com) and inser
 
 **NOTE:** We can remove the `import` for styles from this file as it is a children of `CalendarUI` so it will eventually get the styles.
 
-This is what you'll see in the preview window now.
+This is what your page looks like now.
 
 ![Preview Image](https://cdn.hackclub.com/01a28fef-f07a-7e1c-83c5-4571deb88900/0image.png)
 

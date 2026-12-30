@@ -12,6 +12,7 @@ languages: ["HTML", "CSS", "JavaScript"]
 difficulty: beginner
 time: "45 minutes"
 imported: true
+changed: improved
 ---
 
 In this workshop we will be making a small web based IDE. This is going to be a really cool project that you can show to your friends and other Hack Club members.
@@ -364,6 +365,157 @@ Congratulations you have completed this workshop. Now run the code and do the fo
 ![Awesome GIF](https://cdn.hackclub.com/01a2b49a-0e99-7ca9-a59d-ace6e7c4d3c0/awesome.gif)
 
 See whatever HTML you create you can see it parallelly in your iframe.
+
+Something doesn't work? Compare your files with these.
+
+<details>
+<summary>The whole index.html</summary>
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hack IDE</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div id="logocontainer">
+        <img
+          id="logo"
+          src="https://raw.githubusercontent.com/bajpai244/workshopfilehosting/master/hackide/hackclublogo.png"
+          width="60px"
+        />
+      </div>
+      <div id="buttoncontainer">
+        <button onclick="buttonclick()"><b>RUN</b></button>
+      </div>
+    </header>
+    <main>
+      <div id="editor"></div>
+      <iframe id="iframe" title="Preview" sandbox="allow-scripts"></iframe>
+    </main>
+    <script
+      src="https://ajaxorg.github.io/ace-builds/src-min-noconflict/ace.js"
+      type="text/javascript"
+      charset="utf-8"
+    ></script>
+    <script src="script.js"></script>
+  </body>
+</html>
+```
+
+</details>
+
+<details>
+<summary>The whole style.css</summary>
+
+```css
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  height: 70px;
+  background-color: white;
+  display: flex;
+}
+
+#logocontainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 16px;
+}
+
+#buttoncontainer {
+  flex: 1;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  padding-right: 30px;
+}
+
+button {
+  padding-top: 16px;
+  padding-bottom: 16px;
+  padding-left: 40px;
+  padding-right: 40px;
+  border-radius: 8px;
+  background-color: #ec3750;
+  color: white;
+  cursor: pointer;
+}
+
+main {
+  display: flex;
+  flex: 1;
+  position: relative;
+}
+
+iframe {
+  flex: 1;
+}
+
+#editor {
+  flex: 1;
+}
+```
+
+</details>
+
+<details>
+<summary>The whole script.js</summary>
+
+```javascript
+var url = null
+
+const editor = ace.edit('editor')
+editor.setTheme('ace/theme/dracula')
+editor.getSession().setMode('ace/mode/html')
+
+function createUrl(html) {
+  var blob = new Blob([html], { type: 'text/html' })
+  return URL.createObjectURL(blob)
+}
+
+function removeUrl(url) {
+  URL.revokeObjectURL(url)
+}
+
+function getIframe() {
+  var iframe = document.getElementById('iframe')
+  return iframe
+}
+
+function setIframeUrl(url) {
+  var iframe = getIframe()
+  iframe.src = url
+}
+
+function getEditorCode() {
+  return editor.getValue()
+}
+
+function buttonclick() {
+  var code = getEditorCode()
+  removeUrl(url)
+  url = createUrl(code)
+  setIframeUrl(url)
+}
+```
+
+</details>
 
 ## Next Steps!
 

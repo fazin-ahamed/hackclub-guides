@@ -11,7 +11,7 @@ difficulty: intermediate
 time: "1.5 hours"
 thumbnail: "https://cdn.hackclub.com/01a28fe8-5564-741f-8b6f-21eb51df2b93/0000slide_16_9_-_3__1__50.webp"
 imported: true
-last_checked: "2026-12-19"
+last_checked: 2026-12-30
 slides: "https://www.figma.com/proto/erQf158AHyOtwmEqWUyI1p/Building-your-own-social-media-app?node-id=2-4&scaling=contain&page-id=2%3A2"
 slides_source: "https://www.figma.com/file/erQf158AHyOtwmEqWUyI1p/Building-your-own-social-media-app?node-id=2%3A2"
 slides_pdf: "https://cdn.hackclub.com/01a2b69c-9acb-7ae0-a49b-f57ee737a766/building_your_own_social_media_app.pdf"
@@ -23,8 +23,6 @@ We'll be using [Firebase](https://firebase.google.com) SDKs to help us with user
 
 Here's a demo of something you could build:
 ![Demo](https://cdn.hackclub.com/01a28fe8-3957-7860-85e7-547cf8d28608/0document.png)
-
-[Link To Live Demo](https://demo.jaden.mov)
 
 <details>
 <summary>Leader notes</summary>

@@ -17,79 +17,115 @@ changed: rewritten
 
 Tailwind CSS is a set of ready-made style classes that you use in your HTML, so you don't need a separate CSS file. A styled button that would take several lines of CSS takes one line of classes.
 
-## Install it
+In this guide you'll build a small page for a plant club: a navigation bar, a heading, three cards that rearrange themselves on a phone, and a footer. You add one part at a time and look at it after every step.
 
-You need an `index.html` file. [Set up a web page](/docs/place-to-code/#a-web-page) shows you where to write it. This line in the `<head>` adds Tailwind:
+## 1. Start the page
 
-```html
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+You need an `index.html` file. [Set up a web page](/docs/place-to-code/#a-web-page) shows you where to write it. Put this in it:
+
+```html title="index.html"
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sunny Plant Club</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="bg-slate-100 text-slate-900">
+    <h1>Grow something</h1>
+  </body>
+</html>
 ```
 
-It is Tailwind's *Play CDN*, which reads the classes on your page and makes the CSS for them in the browser. That is perfect for learning and small projects, but Tailwind's makers don't recommend it for a serious website: the [Play CDN page](https://tailwindcss.com/docs/installation/play-cdn) and the other installation guides there explain more.
+The `<script>` line adds Tailwind. It reads the classes on your page and makes the CSS for them in the browser. That is perfect for learning and small projects. For a big website, Tailwind's makers suggest [one of the other ways to install it](https://tailwindcss.com/docs/installation).
 
-Tailwind also resets the browser's usual styles, so a plain `<h1>` looks just like ordinary text until you give it classes.
+`bg-slate-100` makes the background a very light grey and `text-slate-900` makes the text almost black. The number is the shade: `50` is very light and `950` is very dark. You can swap `slate` for any of [Tailwind's colours](https://tailwindcss.com/docs/colors).
 
-## Containers
+Open the page. The background is light grey, but the heading looks like normal text. That's right: Tailwind takes away the browser's own styles, so everything looks plain until you give it classes.
 
-`container` limits the width at each breakpoint. `mx-auto` centres the container and `px-4` leaves space inside its edges.
+## 2. Give the heading some size
 
-```html
-<div class="container mx-auto px-4">
-  <!-- Content goes here -->
-</div>
-```
-
-## Colours
-
-Use `text-` followed by a colour and a shade for text, such as `text-blue-600`, and `bg-` for backgrounds. Shades run from `50` (very light) to `950` (very dark). See [all the colours](https://tailwindcss.com/docs/colors).
+Swap the `<h1>` line for this:
 
 ```html
-<h1 class="text-blue-300">Blue text</h1>
-<div class="bg-blue-300">Blue background</div>
+    <main class="container mx-auto px-4 py-8">
+      <h1 class="text-4xl font-bold">Grow something</h1>
+      <p class="mt-2 text-slate-600">Three easy plants to start with.</p>
+    </main>
 ```
 
-## Text
+- `text-4xl` makes the text big and `font-bold` makes it bold.
+- `container` stops the page from getting too wide, and `mx-auto` puts it in the middle.
+- `px-4` leaves space on the left and right, inside the box. `py-8` does the same at the top and bottom.
+- `mt-2` is a margin above the line, so space outside the box. One step is usually 4 pixels, so `mt-2` is 8.
+
+Try `text-6xl` or `mt-10` and reload, then change it back.
+
+## 3. Add a navigation bar
+
+This goes right after `<body ...>`, above `<main>`:
 
 ```html
-<h1 class="text-4xl">Big text</h1>
-<h1 class="font-bold italic">Bold and italic</h1>
-<h1 class="font-[Open_Sans]">A different font (import the font first)</h1>
+    <nav class="bg-emerald-700 text-white">
+      <div class="container mx-auto flex items-center justify-between px-4 py-3">
+        <span class="text-xl font-bold">Sunny Plant Club</span>
+        <a href="#plants" class="hover:underline">Plants</a>
+      </div>
+    </nav>
 ```
 
-## Padding and margins
+You now have a green bar. `flex` puts the name and the link next to each other, `items-center` lines up their middles, and `justify-between` pushes them to opposite ends.
 
-`px-2` adds horizontal padding and `py-4` vertical padding. `pt-`, `pb-`, `pl-` and `pr-` set one side. Margins work the same way with `m`. By default, one spacing unit is `0.25rem`, usually 4px.
+Move your mouse over the link. `hover:underline` only works while the mouse is there. You can put `hover:` in front of other classes too, like `hover:text-yellow-300`.
+
+## 4. Make one card
+
+Put this under the `<p>`, still inside `<main>`:
 
 ```html
-<div class="px-2 py-4">Padding</div>
-<div class="mx-2 my-4">Margin</div>
+      <div id="plants" class="mt-6">
+        <div class="rounded-lg bg-white p-4 shadow-sm">
+          <h2 class="text-xl font-bold">Basil</h2>
+          <p class="mt-2">Likes a sunny windowsill and damp soil.</p>
+        </div>
+      </div>
 ```
 
-## Grids
+`rounded-lg` rounds the corners, `bg-white` makes it stand out from the grey, `p-4` leaves space on all four sides and `shadow-sm` adds a faint shadow. Together they make a box look like a card. The `id` is where the link in the bar jumps to.
 
-Grid classes set columns, place items in them and control the gaps.
+## 5. Put three cards next to each other
+
+Copy the card twice inside `<div id="plants">` and change the text. Then give the outer `<div>` these classes:
 
 ```html
-<div class="grid grid-cols-4 gap-4">
-  <div>01</div>
-  <div>02</div>
-</div>
+      <div id="plants" class="mt-6 grid grid-cols-3 gap-4">
 ```
 
-## Responsive design
+`grid grid-cols-3` makes three columns and `gap-4` leaves space between them.
 
-Responsive design makes a site look good on phones and computers. The prefixes `sm:`, `md:`, `lg:`, `xl:` and `2xl:` apply a class from that screen width up.
+## 6. Make it work on a phone
+
+Pull your window as narrow as a phone. Three columns are far too tight. Change the line once more:
 
 ```html
-<div class="p-4 sm:p-6 md:p-8 lg:p-10">…</div>
-<div class="grid grid-cols-1 md:grid-cols-3">…</div>
+      <div id="plants" class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
 ```
 
-The first uses more padding on wider screens. The second shows one column on phones and three from `48rem` (usually 768px) up.
+Now it starts with one column. `md:` means "from this width up", usually 768 pixels, so wide windows still get three. Slowly make the window wider and watch the cards jump. There are also `sm:`, `lg:`, `xl:` and `2xl:` for other widths.
 
-## Put it together
+## 7. Add the footer
 
-Here is a whole page using everything above: a navigation bar, a heading, three cards and a footer. Copy it into `index.html` and open it, then make the window narrow and wide to watch the cards move.
+Under `</main>`:
+
+```html
+    <footer class="py-4 text-center text-sm text-slate-500">Made with Tailwind CSS</footer>
+```
+
+That's the whole page!
+
+<details>
+<summary>The whole index.html</summary>
 
 ```html title="index.html"
 <!DOCTYPE html>
@@ -133,15 +169,16 @@ Here is a whole page using everything above: a navigation bar, a heading, three 
 </html>
 ```
 
-Reading the classes:
+</details>
 
-- `flex items-center justify-between` puts the club's name and the link on one line, centred vertically, at opposite ends.
-- `mt-6` is a top margin of 6 units, usually 24px. Spacing between things comes from classes like this.
-- `rounded-lg` rounds the corners and `shadow-sm` adds a faint shadow, which together make a box look like a card.
-- `hover:underline` applies only while the mouse is over the link. `hover:` works in front of other classes too, the same way `md:` does.
+## Make it yours
 
-## Try it
+Change the subject and the colours, and add one more part, such as a list of questions or a big button. A button can start like this:
 
-Make the page your own: change the subject and colours, and add one more feature such as a sidebar or an FAQ. Check that it still works on a phone. To publish it, push to GitHub, open **Settings**, then **Pages**, and choose the `main` branch.
+```html
+<a href="#plants" class="inline-block rounded-lg bg-emerald-700 px-4 py-2 font-bold text-white hover:bg-emerald-800">See the plants</a>
+```
 
-The [Tailwind documentation](https://tailwindcss.com/docs/) has a search bar for anything else.
+Check that it still works on a phone. To put it online, push it to GitHub, open **Settings**, then **Pages**, and choose the `main` branch.
+
+Looking for a class? The [Tailwind documentation](https://tailwindcss.com/docs/) has a search bar.

@@ -12,6 +12,7 @@ difficulty: intermediate
 time: "1 hour"
 finish: false
 imported: true
+changed: improved
 ---
 
 Most click counter tutorials use a normal button. This one does not: no `<div>`, no `<button>`, no JSX, no build tools. Just React, a `<canvas>`, and some 2D drawing code.
@@ -325,6 +326,126 @@ We need to listen to the mouse moving, clicking down, and clicking up.
 - **`getBoundingClientRect`:** A mouse click gives us coordinates relative to the entire browser window (e.g. `e.clientX`). But our canvas might be centered or offset. This function calculates where the canvas actually is on the screen so we can subtract that offset. We scale the result back to canvas pixels in case the canvas shrank to fit a small screen.
 - **`useCallback`:** Every time React updates the state (like when `count` changes), it re-runs the `App` function. `useCallback` gives us the same function reference as long as its dependencies stay the same.
 - **`setCount((c) => c + 1)`:** Notice we didn't write `setCount(count + 1)`. By passing a function into `setCount`, React guarantees we are adding 1 to the most recent, freshest version of the state, preventing race conditions.
+
+### The whole app.js
+
+The pieces go in different places, so compare your file with this one before you run it.
+
+<details>
+<summary>The whole app.js</summary>
+
+```js
+const { useState, useRef, useEffect, useCallback } = React;
+
+const WIDTH = 600;
+const HEIGHT = 400;
+const BUTTON = { x: WIDTH / 2 - 100, y: 190, w: 200, h: 70 };
+
+function drawScene(ctx, count, hover, pressed) {
+  // Start with an empty canvas
+  ctx.clearRect(0, 0, WIDTH, HEIGHT);
+  ctx.fillStyle = '#1e1e2e';
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+  // The title
+  ctx.fillStyle = '#cdd6f4';
+  ctx.font = 'bold 32px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('Click Counter', WIDTH / 2, 60);
+
+  // The number
+  ctx.font = '48px sans-serif';
+  ctx.fillStyle = '#f5e0dc';
+  ctx.fillText(String(count), WIDTH / 2, 130);
+
+  // The button
+  const radius = 14;
+  const { x, y, w, h } = BUTTON;
+
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + w, y, x + w, y + h, radius);
+  ctx.arcTo(x + w, y + h, x, y + h, radius);
+  ctx.arcTo(x, y + h, x, y, radius);
+  ctx.arcTo(x, y, x + w, y, radius);
+  ctx.closePath();
+
+  ctx.fillStyle = pressed ? '#89b4fa' : hover ? '#a6adc8' : '#cdd6f4';
+  ctx.fill();
+
+  ctx.fillStyle = '#11111b';
+  ctx.font = 'bold 22px sans-serif';
+  ctx.fillText('Click me', x + w / 2, y + h / 2);
+}
+
+function pointInButton(x, y) {
+  return (
+    x >= BUTTON.x &&
+    x <= BUTTON.x + BUTTON.w &&
+    y >= BUTTON.y &&
+    y <= BUTTON.y + BUTTON.h
+  );
+}
+
+function App() {
+  const canvasRef = useRef(null);
+
+  const [count, setCount] = useState(0);
+  const [hover, setHover] = useState(false);
+  const [pressed, setPressed] = useState(false);
+
+  // Draw again whenever one of the three changes
+  useEffect(() => {
+    const ctx = canvasRef.current.getContext('2d');
+    drawScene(ctx, count, hover, pressed);
+  }, [count, hover, pressed]);
+
+  const getPos = useCallback((e) => {
+    const rect = canvasRef.current.getBoundingClientRect();
+    return {
+      x: (e.clientX - rect.left) * WIDTH / rect.width,
+      y: (e.clientY - rect.top) * HEIGHT / rect.height,
+    };
+  }, []);
+
+  const onMouseMove = useCallback((e) => {
+    const { x, y } = getPos(e);
+    setHover(pointInButton(x, y));
+  }, [getPos]);
+
+  const onMouseDown = useCallback((e) => {
+    const { x, y } = getPos(e);
+    if (pointInButton(x, y)) setPressed(true);
+  }, [getPos]);
+
+  const onMouseUp = useCallback((e) => {
+    const { x, y } = getPos(e);
+    if (pressed && pointInButton(x, y)) {
+      setCount((c) => c + 1);
+    }
+    setPressed(false);
+  }, [getPos, pressed]);
+
+  return React.createElement('canvas', {
+    ref: canvasRef,
+    width: WIDTH,
+    height: HEIGHT,
+    onMouseMove: onMouseMove,
+    onMouseDown: onMouseDown,
+    onMouseUp: onMouseUp,
+    onMouseLeave: () => {
+      setHover(false);
+      setPressed(false);
+    },
+  });
+}
+
+// This line always stays at the very bottom
+ReactDOM.createRoot(document.body).render(React.createElement(App));
+```
+
+</details>
 
 ## Step 9: Running it
 

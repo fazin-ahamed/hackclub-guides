@@ -20,6 +20,9 @@ This guide shows how to package your extension as a ZIP file and publish it thro
 
 You’ll need a working Manifest V3 extension. You can do the local checks and make the ZIP for free. Registration is only needed to publish in the store.
 
+> [!IMPORTANT]
+> Google only takes developers who are old enough to sign a contract where they live. If you're not, ask a parent before you start. They can make the account and publish your extension with you.
+
 ## Before you publish
 Before uploading, double-check to ensure every part of your extension works as intended.
 

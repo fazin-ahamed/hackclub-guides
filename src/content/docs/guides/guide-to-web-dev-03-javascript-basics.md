@@ -9,6 +9,7 @@ difficulty: beginner
 time: "45 minutes"
 source: https://github.com/hackclub/guide-to-web-dev/blob/main/guide/03-javascript-basics.md
 license: none
+changed: improved
 ---
 JavaScript makes a page interactive. It can respond to clicks, change content, fetch data, and more. HTML and CSS show the page. JavaScript makes the page do things.
 
@@ -50,7 +51,7 @@ console.log("Hello from app.js");
 
 `console.log` prints a message to the **console**. The console is a panel in your browser where code can print messages. To open it:
 
-- Press **F12**, or press **Ctrl+Shift+I** (Windows).
+- On Windows or Linux, press **F12** or **Ctrl+Shift+I**. On a Mac, press **Cmd+Option+J** in Chrome or **Cmd+Option+C** in Safari. Safari needs **Show features for web developers** turned on first, under **Settings > Advanced**.
 - Click the **Console** tab.
 
 **You should see:** the text `Hello from app.js` in the console. The page itself does not change yet.
@@ -155,7 +156,7 @@ document.querySelector("h1").textContent = "New title";
 
 ### Step 6: Fetch data from the web
 
-`fetch` makes a web request and gets the answer later. Replace the contents of `app.js` with this example:
+`fetch` makes a web request and gets the answer later. Your counter stays in `app.js`, because you need it in the next guide. Make a second file called `fetch.js` next to it and put this in:
 
 ```js
 async function loadTodo() {
@@ -174,6 +175,12 @@ async function loadTodo() {
 loadTodo();
 ```
 
+Then add a line for it in `index.html`, right under the one for `app.js`:
+
+```html
+<script src="fetch.js"></script>
+```
+
 - `async` lets a function use `await` to pause until a request finishes.
 - `response.ok` is false for an HTTP error such as a missing page; `fetch` does not throw for those by itself.
 - `response.json()` reads the response body and turns JSON text into JavaScript values.
@@ -185,7 +192,7 @@ This example needs an internet connection and the sample service to be available
 
 ## Worked example
 
-This is the full counter page.
+This is the full counter page. You can take the line for `fetch.js` out again, because the counter doesn't need it.
 
 `index.html`:
 
