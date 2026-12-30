@@ -7,6 +7,7 @@ authors:
 source: "https://pulsewidth.hackclub.com/guide"
 topics: [Web]
 languages: ["JavaScript"]
+ysws: pulsewidth
 difficulty: advanced
 time: "4 hours"
 finish: false

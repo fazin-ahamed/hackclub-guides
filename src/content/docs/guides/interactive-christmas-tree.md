@@ -7,6 +7,7 @@ authors:
 source: "https://github.com/hackclub/hackmas-day-7/blob/main/README.md"
 topics: [Web]
 languages: ["HTML", "CSS", "JavaScript"]
+ysws: hackmas
 difficulty: beginner
 time: "1 hour"
 changed: improved

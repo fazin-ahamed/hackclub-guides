@@ -7,6 +7,7 @@ authors:
 source: "https://github.com/hackclub/hackmas-day-5/blob/main/README.md"
 topics: [Web]
 languages: ["Python", "HTML", "CSS", "JavaScript"]
+ysws: hackmas
 difficulty: beginner
 time: "4 hours"
 finish: false

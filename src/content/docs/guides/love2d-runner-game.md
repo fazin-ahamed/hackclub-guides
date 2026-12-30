@@ -7,6 +7,7 @@ authors:
 source: "https://github.com/hackclub/hackmas-day-10/blob/main/README.md"
 topics: [Games]
 languages: ["Lua"]
+ysws: hackmas
 difficulty: beginner
 time: "1-2 hours"
 finish: false

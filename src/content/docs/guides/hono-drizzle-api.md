@@ -7,6 +7,7 @@ authors:
 source: "https://github.com/hackclub/hackmas-day-4/blob/main/README.md"
 topics: [Web]
 languages: ["TypeScript"]
+ysws: hackmas
 difficulty: beginner
 time: "1-2 hours"
 finish: false

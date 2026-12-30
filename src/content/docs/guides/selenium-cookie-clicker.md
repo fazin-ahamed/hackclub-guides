@@ -7,6 +7,7 @@ authors:
 source: "https://github.com/hackclub/hackmas-day-8/blob/main/README.md"
 topics: [Bots, Tools]
 languages: ["Python"]
+ysws: hackmas
 difficulty: beginner
 time: "30-60 minutes"
 finish: false

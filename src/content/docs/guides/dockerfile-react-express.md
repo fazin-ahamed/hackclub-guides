@@ -7,6 +7,7 @@ authors:
 source: "https://dockerize.hackclub.com/guide/dockerfile-guide"
 topics: [Web]
 languages: ["Dockerfile", "JavaScript"]
+ysws: dockerize
 difficulty: intermediate
 time: "45 minutes"
 changed: improved

@@ -9,6 +9,7 @@ authors:
 source: "https://github.com/hackclub/tonic/tree/main/learn/tasks"
 topics: [Web]
 languages: ["HTML", "CSS", "Ruby"]
+ysws: tonic
 difficulty: beginner
 time: "3 hours"
 finish: false

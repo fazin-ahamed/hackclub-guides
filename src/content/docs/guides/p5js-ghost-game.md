@@ -7,6 +7,7 @@ authors:
 source: "https://ghostship.hackclub.com/tutorial/"
 topics: [Games]
 languages: ["JavaScript"]
+ysws: ghostship
 difficulty: beginner
 time: "2 hours"
 finish: false

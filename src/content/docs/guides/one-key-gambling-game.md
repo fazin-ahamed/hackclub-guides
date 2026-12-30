@@ -7,6 +7,7 @@ authors:
 source: "https://github.com/hackclub/onekey/blob/main/src/lib/guides/gambling.md"
 topics: [Web, Games]
 languages: ["HTML", "CSS", "JavaScript"]
+ysws: onekey
 difficulty: beginner
 time: "1 hour"
 finish: false

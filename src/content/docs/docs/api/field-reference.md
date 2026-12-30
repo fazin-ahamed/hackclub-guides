@@ -25,8 +25,8 @@ The "Missing today" numbers are counts out of the 377 guides (or 68 programs) th
 | `difficulty` | string or null | `null` | `difficulty` | none |
 | `time` | string or null | `null` | `time` | none |
 | `minutes` | number or null | `null` | worked out from `time` | none |
-| `ysws` | string or null | `null` | `ysws` | 215 |
-| `program` | object or null | `null` | looked up from `ysws` | 215 |
+| `ysws` | string or null | `null` | `ysws` | 225 |
+| `program` | object or null | `null` | looked up from `ysws` | 225 |
 | `source` | string or null | `null` | `source` | none |
 | `license` | string or null | `null` | `license` | 107 |
 | `lastChecked` | string or null | `null` | `last_checked` | 301 |
