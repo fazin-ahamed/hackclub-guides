@@ -20,7 +20,7 @@ changed: improved
 One of the most popular effects of modern web experience is **the parallax effect**. We are going to build a basic project to understand how the parallax effect works.
 To understand this workshop you will need to be familiar with HTML, CSS and JavaScript.
 
-![Five colored boxes move at different speeds while the page scrolls](./parallax-boxes.gif)
+![Five colored boxes move at different speeds while the page scrolls](https://cdn.hackclub.com/01a2c8a2-09ad-74a3-9e48-ded87d5e1d28/parallax-boxes.gif)
 
 ## Parallax
 
@@ -212,7 +212,7 @@ document.addEventListener('scroll', function () {
 
 Your finished page moves like this:
 
-![Five colored boxes move at different speeds while the page scrolls](./parallax-boxes.gif)
+![Five colored boxes move at different speeds while the page scrolls](https://cdn.hackclub.com/01a2c8a2-09ad-74a3-9e48-ded87d5e1d28/parallax-boxes.gif)
 
 That's it! You added both `vertical-parallax` and `horizontal-parallax` effects. Well done.
 

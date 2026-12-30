@@ -19,7 +19,7 @@ Hi chat! I'm Ivie, and today I'm gonna be showing yall how to make a simple game
 
 You’ll use Space to jump over cacti and earn points for every second you survive. Hit a cactus and you can try again to beat your high score.
 
-![A drawing of the finished game: a dinosaur jumps over a cactus on a white background, with the score and the high score in the corner](./love2d-runner-game.png)
+![A drawing of the finished game: a dinosaur jumps over a cactus on a white background, with the score and the high score in the corner](https://cdn.hackclub.com/01a2c8a2-08f3-71f3-a843-371a42f02916/love2d-runner-game.png)
 
 ## Requirements
 
