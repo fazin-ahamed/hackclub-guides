@@ -19,15 +19,33 @@ changed: rewritten
 
 First time ordering from JLCPCB, or PCBs in general? Or do you just need a refresher on ordering PCBs? Either way, you're in the right place!
 
+## Where to order
+
+This guide uses JLCPCB, but the settings are much the same everywhere. Compare the total price with shipping to your country before you decide:
+
+- [JLCPCB](https://jlcpcb.com/) is usually very cheap.
+- [Seeed Studio](https://www.seeedstudio.com/fusion_pcb.html) can have cheaper shipping, depending on your country.
+- [PCBWay](https://www.pcbway.com/orderonline.aspx) is another big one.
+
 ## Getting Gerbers
 
 Gerbers describe the layers of your PCB. A separate drill file tells the factory where to make the holes. Run the design-rule checker first and fix errors and unconnected nets.
 
-For a bare board in KiCad, open **File → Plot** in the PCB Editor. Select **Gerber**, choose an empty output folder and include all copper layers, both solder masks, the silkscreen layers you use and **Edge.Cuts**. Click **Plot**, then **Generate Drill Files** and generate Excellon files in the same folder with the same origin. Check the layers together in Gerber Viewer, including the drill holes. Zip the files together.
+### In KiCad
+
+For a bare board, open **File → Plot** in the PCB Editor. Select **Gerber**, choose an empty output folder and include all copper layers, both solder masks, the silkscreen layers you use and **Edge.Cuts**. Click **Plot**, then **Generate Drill Files** and generate Excellon files in the same folder with the same origin. Check the layers together in Gerber Viewer, including the drill holes. Zip the files together.
+
+### In EasyEDA
+
+In EasyEDA Standard, open the PCB view and choose **File > Export > PCB Fabrication File (Gerber)**. You get one ZIP with the layers and the drill files.
+
+![EasyEDA's File menu with Export and PCB Fabrication File (Gerber)](https://cdn.hackclub.com/01a2b49c-4eef-7d12-a902-569e76a5c943/0c7636de3e8bfdc9d81aa68422c288ad41d1bf29_image.webp)
 
 ### If you want assembly too
 
-You'll need a **BOM** (which part goes at each reference like R1) and a **CPL** (where each part goes, on which side and at what rotation).
+You'll need a **BOM** (which part goes at each reference like R1) and a **CPL** (where each part goes, on which side and at what rotation). Export them from the same version of your design as the Gerbers.
+
+In EasyEDA, choose **File > Export > Bill of Materials (BOM)** and **File > Export > Pick and Place File**. The second one is the CPL. In KiCad it takes a few more steps:
 
 1. In KiCad's Schematic Editor, add an `LCSC Part #` field in the Symbol Fields Table. Enter the matching part number for each component to assemble. Save and update the PCB from the schematic.
 2. In KiCad's **Plugin and Content Manager**, install **Fabrication Toolkit** and apply the changes. Open the PCB Editor, click the toolkit button and generate the fabrication files. [JLCPCB's KiCad instructions](https://jlcpcb.com/help/article/how-to-generate-the-bom-and-centroid-file-from-kicad) show the screens.
@@ -67,7 +85,7 @@ Leave assembly off for bare boards. Turn it on if you want JLCPCB to place parts
 - **PCBA Qty**: Choose how many boards to populate. Check which side or sides have components.
 - **Confirm Parts Placement**: Check the quoted fee and whether you want to review placement before assembly.
 
-On the assembly page, upload `bom.csv` in the BOM slot and `positions.csv` in the CPL slot. Click **Process BOM & CPL**.
+On the assembly page, upload your BOM (`bom.csv` from KiCad) in the BOM slot and your CPL (`positions.csv` from KiCad) in the CPL slot. Click **Process BOM & CPL**.
 
 ![JLCPCB's bill of materials page with the matched parts](https://cdn.hackclub.com/01a2b49b-3a2e-79f5-8864-21f173574e14/BOM.png)
 
@@ -100,3 +118,5 @@ After ordering, open **My Orders** in your account and check the status. If an e
 ![An order awaiting payment on the My Orders page](https://cdn.hackclub.com/01a2b49b-5a75-73ed-b0e1-dfdd424ad074/cart.png)
 
 If you requested [production file confirmation](https://jlcpcb.com/help/article/how-to-confirm-the-production-file), download the prepared files when prompted. Open them in a Gerber viewer and compare the outline, slots, drill locations, copper and silkscreen with your original. Request a correction if anything changed unexpectedly. Approve only once they match, then check the order status for any outstanding payment or placement review.
+
+The list of shops comes from [Solder's ordering guide](https://github.com/hackclub/solder/blob/main/src/pages/ordering-your-pcb.md) by acon ([MIT License](/licenses/solder-MIT.txt)).

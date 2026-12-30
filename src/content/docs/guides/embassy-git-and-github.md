@@ -49,7 +49,14 @@ Cloning downloads the files and history. Git remembers the original repository a
 
 ### The project is only on your computer
 
-Create an **empty** GitHub repository. Skip the README, license and ignore file options. In your existing project folder, add any private files like `.env` and generated folders like `node_modules/` to a local `.gitignore`, one pattern per line. Check `git status` for anything private before staging.
+Create an **empty** GitHub repository. Skip the README, license and ignore file options. In your existing project folder, create a file called `.gitignore` and list what Git should leave out, one pattern per line. For a new JavaScript project, these keep your secrets and the installed packages out:
+
+```text
+.env
+node_modules/
+```
+
+Do this before your first commit, because ignoring a file won't remove it from Git once you've committed it. Then check `git status` for anything private before staging.
 
 ```sh
 git init

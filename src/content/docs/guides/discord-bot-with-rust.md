@@ -12,13 +12,14 @@ difficulty: advanced
 time: "4 hours"
 thumbnail: "https://cdn.hackclub.com/01a28fe9-e06f-7622-b2c7-e8f1c71f8ba3/0poll-bot-example.gif"
 imported: true
+changed: improved
 ---
 
 Discord bots are cool, right? Haven't you ever wanted to make your own?
 
 Well, today we're going to do exactly that, but this time we're using Rust! We're going to build a Discord bot that allows you to setup polls, and updates counts in real-time!
 
-Depending on how well you know Rust from an intermediate to advanced level, this workshop could take anywhere from 40 minutes to an hour to complete. Don't let that scare you, though! You'll learn a lot of new concepts about how to structure complex applications in Rust along the way :)
+Depending on how well you know Rust from an intermediate to advanced level, this workshop takes about 4 hours, or less if you've built something with async Rust before. Don't let that scare you, though! You'll learn a lot of new concepts about how to structure complex applications in Rust along the way :)
 
 ## Prerequisites
 
@@ -1100,7 +1101,7 @@ Here, we're starting a new scope. This is very important because otherwise we wo
 <details>
 <summary>Deadlock? Why?</summary>
 
-~~Consider that in order to check if a key is present in a map, we only need read access to the map. However, to modify the map, we need write access. But we can only tell if we need to modify the map if we read the map first. Therefore, this scope will be the scope that holds read access to the map. If we don't need to write to it, we will early return from here. Otherwise, we will drop our read access so that later, we can take write access without deadlocking.~~
+Consider that in order to check if a key is present in a map, we only need read access to the map. However, to modify the map, we need write access. But we can only tell if we need to modify the map if we read the map first. Therefore, this scope will be the scope that holds read access to the map. If we don't need to write to it, we will early return from here. Otherwise, we will drop our read access so that later, we can take write access without deadlocking.
 
 Sound confusing? Let me try to illustrate with an example:
 ```rust

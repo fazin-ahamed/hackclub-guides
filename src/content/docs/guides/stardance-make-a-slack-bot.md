@@ -13,6 +13,7 @@ difficulty: intermediate
 time: "2 hours"
 finish: false
 imported: true
+changed: improved
 ---
 
 ## Introduction
@@ -348,6 +349,78 @@ ${response.data.delivery}`
   }
 });
 ```
+
+### The whole bot
+
+Here's everything together, with the joke added to the help command. Change `my-cool-bot` to your own bot's name everywhere.
+
+<details>
+<summary>The whole index.js</summary>
+
+```js
+require("dotenv").config();
+
+const { App } = require("@slack/bolt");
+const axios = require("axios");
+
+const app = new App({
+  token: process.env.SLACK_BOT_TOKEN,
+  appToken: process.env.SLACK_APP_TOKEN,
+  socketMode: true
+});
+
+app.command("/my-cool-bot-ping", async ({ command, ack, respond }) => {
+  const start = Date.now();
+  await ack();
+  const latency = Date.now() - start;
+  await respond({ text: `Pong!\nLatency: ${latency}ms` });
+});
+
+app.command("/my-cool-bot-help", async ({ ack, respond }) => {
+  await ack();
+  await respond({
+    text:
+`Available Commands:
+/my-cool-bot-ping - Check that the bot is running
+/my-cool-bot-catfact - Get a cat fact
+/my-cool-bot-joke - Get a joke`
+  });
+});
+
+app.command("/my-cool-bot-catfact", async ({ ack, respond }) => {
+  await ack();
+
+  try {
+    const response = await axios.get("https://catfact.ninja/fact");
+    await respond({ text: `Cat Fact:\n${response.data.fact}` });
+  } catch (err) {
+    await respond({ text: "Failed to fetch a cat fact." });
+  }
+});
+
+app.command("/my-cool-bot-joke", async ({ ack, respond }) => {
+  await ack();
+
+  try {
+    const response = await axios.get("https://v2.jokeapi.dev/joke/Any?safe-mode&type=twopart");
+    await respond({
+      text:
+`${response.data.setup}
+
+${response.data.delivery}`
+    });
+  } catch (err) {
+    await respond({ text: "Failed to fetch a joke." });
+  }
+});
+
+(async () => {
+  await app.start();
+  console.log("bot is running!");
+})();
+```
+
+</details>
 
 ### How API commands work
 

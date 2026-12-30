@@ -52,6 +52,24 @@ _Everything._ Screenshot your work at every meaningful step, not just when it’
 
 You will make mistakes. Footprints that are off, wiring that need to be redone. Write them, fix them. A journal with no mistakes is a manual, not a journal.
 
+## A template to copy
+
+Not sure how to begin? Copy this into your notes file and fill it in after each session. Leave out what doesn't fit.
+
+```text
+Project:
+Date or session:
+
+What changed:
+How it works / why I chose this approach:
+What got tricky:
+What I learned or tested:
+Next step:
+Tools or help used (if relevant):
+```
+
+If you're stuck, write that down too. "Spent an hour testing two approaches; both fail when the file is larger than 10 MB" is a useful result: you won't try the same thing twice, and anyone who helps you knows where to start.
+
 ## In Summary
 
 | Do ✅ | Don’t ❌ |
@@ -113,3 +131,5 @@ Here's an entry from [Alex](https://github.com/qcoral/)'s [example journal](http
 > _The tl;dr_ is that raspberry pi provides the dtoverlay files for the ST7735R built in, so it's a matter of installing a framebuffer and redirecting that to the display in the /boot/config.txt file
 
 Notice how Alex names the exact display that changed, shows the trail of clues and ends with a photo of it working. Now take a vague line from your own notes. Add the reason, one thing that surprised you and a picture or test result that shows what happened. End with what you'll try next.
+
+The template comes from [The Carnival's devlog guide](https://github.com/hackclub/the-carnival/blob/main/src/app/devlog-guide/page.tsx) by Hack Club ([MIT License](/licenses/the-carnival-MIT.txt)).

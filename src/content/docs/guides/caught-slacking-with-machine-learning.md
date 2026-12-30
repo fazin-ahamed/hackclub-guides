@@ -80,8 +80,6 @@ On the original data, the authors found the following.
 - **How many timelapses have any unfocused time?** About 1 in 6.
 - **How much of all the video is unfocused?** About 4 seconds in 100.
 - **How long are the videos?** Half are under 45 seconds, most under 2 minutes, a few run past 20 minutes.
-On the original data, the authors found the following.
-
 - **How many timelapses does each `person` have?** Half have 5 or fewer, some have over 100. There are 424 people.
 
 The second answer is the whole challenge on these original clips. A model that says "focused" for every second is right 96 times in 100 and scores 0.
@@ -106,7 +104,7 @@ ffmpeg -nostdin -loglevel error -i VIDEO -vf fps=1,scale=448:-2 -start_number 0 
 
 ## What's an embedding?
 
-An embedding is a list of numbers that describes a picture. For every second of every video, we saved one, so you can train a model without opening a single video. This guide shows what they are, how to load them, and how to label them. [Train a first model](#train-a-first-model) is next.
+An embedding is a list of numbers that describes a picture. For every second of every video, we saved one, so you can train a model without opening a single video. This part shows what they are, how to load them, and how to label them. [Train a first model](#train-a-first-model) is next.
 
 ### What's in a row
 
@@ -176,7 +174,7 @@ With the practice data, you should get `[29 30 31 32 33 34]`. Use the number of 
 
 ### One table for everything
 
-Put this in a file called `data.py`. The rest of this guide uses it.
+Put this in a file called `data.py`. Everything below uses it.
 
 ```python
 import json
@@ -290,7 +288,7 @@ How it works, top to bottom:
 
 1. `load_train` gives one row per second, with its 0 or 1, and `shrink` evens them out.
 2. The model gives each test second a **chance** of being unfocused.
-3. `stretches` turns runs of high-chance seconds into `(start, end)`, which is what `predictions.csv` holds. The next guide, [From seconds to stretches](#from-seconds-to-stretches), explains why and how to tune it.
+3. `stretches` turns runs of high-chance seconds into `(start, end)`, which is what `predictions.csv` holds. The part [From seconds to stretches](#from-seconds-to-stretches), explains why and how to tune it.
 
 ### Try it on your laptop
 
@@ -512,7 +510,7 @@ Next: [Beat the baseline](#beat-the-baseline).
 
 ## Beat the baseline
 
-On the real timelapses the first model scored about 0.34. This guide has the ideas that moved the score, in order of payoff, and the ones that didn't. Every score here is from the person-grouped test in [From seconds to stretches](#from-seconds-to-stretches). Expect different results with the practice data.
+On the real timelapses the first model scored about 0.34. This part has the ideas that moved the score, in order of payoff, and the ones that didn't. Every score here is from the person-grouped test in [From seconds to stretches](#from-seconds-to-stretches). Expect different results with the practice data.
 
 | Idea | Score |
 | --- | --- |
@@ -596,7 +594,7 @@ Two things to know:
 - Boosting matters. A logistic regression on the same 10 columns scores about 0.2: "very still" is a pattern a straight line can't draw, and trees can.
 - Pasting the neighbours' 512 numbers next to each second instead (1,536 columns) scores 0.33, a little *worse* than the first model. More columns isn't more information.
 
-The best threshold is higher than before (0.6, not 0.4): a stronger model needs less coaxing. Smoothing with `width=5` helps a little now, as the last guide hinted.
+The best threshold is higher than before (0.6, not 0.4): a stronger model needs less coaxing. Smoothing with `width=5` helps a little now, as [From seconds to stretches](#from-seconds-to-stretches) hinted.
 
 ### 2. What's on screen
 
@@ -735,7 +733,7 @@ Run `python make_test.py` and `python predict.py` again. Check the new CSV for s
 
 ## Find the unfocused seconds
 
-This guide is for going past the given embeddings: your own numbers from the frames, and learning from where your model is wrong. Do these first, because they have the model, the scoring and the settings:
+This part is for going past the given embeddings: your own numbers from the frames, and learning from where your model is wrong. Do these first, because they have the model, the scoring and the settings:
 
 1. [Train a first model](#train-a-first-model)
 2. [From seconds to stretches](#from-seconds-to-stretches)

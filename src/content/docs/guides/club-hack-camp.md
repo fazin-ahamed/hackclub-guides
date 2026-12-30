@@ -12,7 +12,12 @@ time: "25 minutes"
 finish: false
 imported: true
 license: "CC BY-SA 4.0"
+changed: improved
 ---
+
+:::note
+The prices in this guide are from 2017 to 2019, so check today's prices before you plan your budget.
+:::
 
 Mason Hack Camp has been one of the most transformative experiences I've had when it comes to Hack Club events. The vigor and pressure needed to make this event happen is absolutely tiring but worth it, and it's an incredible pipeline for students to learn about Hack Club at a young age.
 
@@ -322,4 +327,4 @@ So, now that you've read all of this, hopefully you want to run a camp! Here's a
 
 ## Conclusion
 
-Gonna keep this brief. You're awesome! You can run this camp! If I missed anything here, DM me at @megan. Peace!
+Gonna keep this brief. You're awesome! You can run this camp! Peace!
