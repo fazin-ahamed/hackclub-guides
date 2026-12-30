@@ -33,7 +33,7 @@ One thing to know before you start. Some fields can be `null`, and a comparison 
 ```js
 const quick = guides.filter(
   (g) => g.difficulty === 'beginner' && g.minutes !== null && g.minutes <= 60,
-); // 227 guides
+); // 241 guides
 ```
 
 ```python
@@ -48,8 +48,8 @@ quick = [
 A guide can have several topics, and the first one is its main one. `includes` finds every guide that touches the topic. Comparing the first topic finds the guides filed under it.
 
 ```js
-const anyHardware = guides.filter((g) => g.topics.includes('Hardware')); // 84
-const mainHardware = guides.filter((g) => g.topics[0] === 'Hardware'); // 51
+const anyHardware = guides.filter((g) => g.topics.includes('Hardware')); // 99
+const mainHardware = guides.filter((g) => g.topics[0] === 'Hardware'); // 65
 ```
 
 ```python
@@ -64,7 +64,7 @@ Topic names are case sensitive here, so `Hardware`, not `hardware`. For a topic'
 Some guides list `JS` and `JavaScript` side by side, and a few spell it only one way. Compare in lower case and you won't miss any.
 
 ```js
-const js = guides.filter((g) => g.languages.some((l) => l.toLowerCase() === 'javascript')); // 125
+const js = guides.filter((g) => g.languages.some((l) => l.toLowerCase() === 'javascript')); // 140
 ```
 
 ```python
@@ -76,7 +76,7 @@ js = [g for g in guides if any(l.lower() == "javascript" for l in g["languages"]
 `program` is `null` for guides that aren't part of one, so look inside it carefully.
 
 ```js
-const live = guides.filter((g) => g.program?.status === 'running'); // 56
+const live = guides.filter((g) => g.program?.status === 'running'); // 67
 ```
 
 ```python
@@ -88,7 +88,7 @@ live = [g for g in guides if g["program"] and g["program"]["status"] == "running
 Authors are matched by their GitHub username, which not every author has.
 
 ```js
-const mine = guides.filter((g) => g.authors.some((a) => a.github === 'AD-Archer')); // 5
+const mine = guides.filter((g) => g.authors.some((a) => a.github === 'AD-Archer')); // 9
 ```
 
 ```python
@@ -233,7 +233,7 @@ How long would it take to work through all of them? Add up `minutes`, and skip t
 const hours =
   guides
     .filter((g) => g.topics.includes('Games') && g.difficulty === 'beginner' && g.minutes !== null)
-    .reduce((sum, g) => sum + g.minutes, 0) / 60; // 54.0
+    .reduce((sum, g) => sum + g.minutes, 0) / 60; // 57.0
 ```
 
 ```python
@@ -265,7 +265,7 @@ pick = random.choice(pool)
 ### Guides nobody has checked
 
 ```js
-const unchecked = guides.filter((g) => g.unverified); // 301
+const unchecked = guides.filter((g) => g.unverified); // 343
 const stale = guides.filter((g) => g.outdated); // 0
 ```
 

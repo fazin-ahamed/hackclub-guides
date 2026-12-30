@@ -26,7 +26,7 @@ A list comes wrapped like this, with the items in an array named after what they
 ```json
 {
   "apiVersion": "1.1.0",
-  "generatedAt": "2026-12-27T17:44:43.429Z",
+  "generatedAt": "2026-12-30T10:14:21.101Z",
   "count": 428,
   "guides": [ ... ]
 }
@@ -39,16 +39,16 @@ A list comes wrapped like this, with the items in an array named after what they
 ```json
 {
   "apiVersion": "1.1.0",
-  "generatedAt": "2026-12-27T17:44:43.429Z",
+  "generatedAt": "2026-12-30T10:14:21.101Z",
   "guideCount": 428,
   "programCount": 94,
   "topicCount": 11,
   "linkCount": 0,
-  "unverifiedGuideCount": 301,
+  "unverifiedGuideCount": 343,
   "outdatedGuideCount": 0,
-  "byType": { "guide": 250, "workshop": 108, "jam": 17, "batch": 2 },
-  "byDifficulty": { "beginner": 265, "intermediate": 89, "advanced": 23 },
-  "byProgramStatus": { "running": 30, "ended": 35, "upcoming": 3 }
+  "byType": { "guide": 290, "workshop": 119, "jam": 17, "batch": 2 },
+  "byDifficulty": { "beginner": 279, "intermediate": 125, "advanced": 24 },
+  "byProgramStatus": { "running": 33, "ended": 58, "upcoming": 3 }
 }
 ```
 

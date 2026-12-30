@@ -19,14 +19,14 @@ These are the uncompressed sizes from a local build.
 
 | File | Size |
 | --- | --- |
-| [`stats.json`](/api/v1/stats.json) | 470 bytes |
-| [`topics.json`](/api/v1/topics.json) | 19 KB |
-| [`programs.json`](/api/v1/programs.json) | 49 KB |
-| [`search-index.json`](/api/v1/search-index.json) | 205 KB |
-| [`guides.json`](/api/v1/guides.json) | 542 KB |
-| [`catalog.json`](/api/v1/catalog.json) | 611 KB |
+| [`stats.json`](/api/v1/stats.json) | 471 bytes |
+| [`topics.json`](/api/v1/topics.json) | 22 KB |
+| [`programs.json`](/api/v1/programs.json) | 65 KB |
+| [`search-index.json`](/api/v1/search-index.json) | 240 KB |
+| [`guides.json`](/api/v1/guides.json) | 639 KB |
+| [`catalog.json`](/api/v1/catalog.json) | 726 KB |
 
-They grow as guides are added. A bot that downloads `guides.json` every minute moves about 760 MB a day to learn nothing new, so please don't. The next sections show a better way.
+They grow as guides are added. A bot that downloads `guides.json` every minute moves about 900 MB a day to learn nothing new, so please don't. The next sections show a better way.
 
 ## What the host sends
 

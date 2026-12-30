@@ -34,11 +34,11 @@ Curly braces `{ }` hold things that have names, like `"guideCount": 428`. The na
 ```json
 {
   "apiVersion": "1.1.0",
-  "generatedAt": "2026-12-27T17:44:43.429Z",
+  "generatedAt": "2026-12-30T10:14:21.101Z",
   "guideCount": 428,
   "programCount": 94,
   "topicCount": 11,
-  "byDifficulty": { "beginner": 265, "intermediate": 89, "advanced": 23 }
+  "byDifficulty": { "beginner": 279, "intermediate": 125, "advanced": 24 }
 }
 ```
 
