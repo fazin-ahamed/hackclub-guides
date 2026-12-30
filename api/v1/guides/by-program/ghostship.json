@@ -1,0 +1,60 @@
+{
+  "apiVersion": "1.1.0",
+  "generatedAt": "2026-12-30T20:27:28.486Z",
+  "count": 1,
+  "guides": [
+    {
+      "slug": "guides/p5js-ghost-game",
+      "title": "Make a Ghost Catching Game with p5.js",
+      "description": "Draw a creature, make it move and turn it into a timed clicking game.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/p5js-ghost-game/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": "ghostship",
+      "program": {
+        "slug": "ghostship",
+        "name": "Ghost Ship",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/ghostship/",
+        "site": "https://ghostship.hackclub.com",
+        "icon": null,
+        "logo": null,
+        "art": null,
+        "color": "#1e1b4b"
+      },
+      "source": "https://ghostship.hackclub.com/tutorial/",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/p5js-ghost-game.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

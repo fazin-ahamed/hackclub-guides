@@ -1,0 +1,21 @@
+{
+  "slug": "braize",
+  "name": "Braize",
+  "description": "Build something for the browser, like an extension or a browser engine. It ended in 2026.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/braize/",
+  "site": "https://braize.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/braize/icon.png",
+  "logo": null,
+  "art": "The icon is the favicon of the program's own site.",
+  "color": "#117a7a",
+  "submit": null,
+  "help": {
+    "channel": "braize",
+    "url": "https://hackclub.slack.com/archives/C0BF9UFNEDS"
+  },
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/braize-browser-extension"
+  ]
+}

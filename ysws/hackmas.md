@@ -1,0 +1,9 @@
+# Hackmas
+
+> A Christmas series with a new project to build each day.
+
+Page: https://guides.dino.icu/ysws/hackmas/
+
+Hackmas has ended. Each day brought another small project to build. Five of them are here, like a runner game, a Christmas tree you can decorate and a script that plays Cookie Clicker.
+
+## Guides

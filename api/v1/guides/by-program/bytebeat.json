@@ -1,0 +1,60 @@
+{
+  "apiVersion": "1.1.0",
+  "generatedAt": "2026-12-30T20:27:28.486Z",
+  "count": 1,
+  "guides": [
+    {
+      "slug": "guides/bytebeat-music",
+      "title": "Make Music with One Line of Code",
+      "description": "Learn bytebeat and build a short song with drums, melody and chords.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/bytebeat-music/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Software"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "bytebeat",
+      "program": {
+        "slug": "bytebeat",
+        "name": "Bytebeat",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/bytebeat/",
+        "site": "https://bytebeat.hackclub.com",
+        "icon": null,
+        "logo": null,
+        "art": null,
+        "color": "#111111"
+      },
+      "source": "https://bytebeat.hackclub.com/guide",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/bytebeat-music.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

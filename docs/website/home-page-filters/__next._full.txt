@@ -1,0 +1,211 @@
+1:"$Sreact.fragment"
+2:I[39756,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+3:I[37457,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+4:I[22016,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],""]
+5:I[13041,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"Search"]
+10:I[68027,["/_next/static/chunks/2pbjei0e5584b.js"],"default",1]
+:HL["/_next/static/chunks/1tz3j8wyuekpe.css","style"]
+:HL["/_next/static/chunks/09-op3re2diw9.css","style"]
+:HC["/",""]
+:HL["/_next/static/media/flag-standalone.2ltiysy_0xk7b.svg","image"]
+e:X
+0:{"P":null,"c":["","docs","website","home-page-filters",""],"q":"","i":false,"f":[[["",{"children":["docs",{"children":[["slug","website/home-page-filters","oc",[]],{"children":["__PAGE__",{},"$undefined","$undefined",4608]},"$undefined","$undefined",4608]},"$undefined","$undefined",4608]},"$undefined","$undefined",4624],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1tz3j8wyuekpe.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/09-op3re2diw9.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/2pbjei0e5584b.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","dir":"ltr","data-theme":"dark","data-scroll-behavior":"smooth","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(d){var get=function(k){try{return localStorage.getItem(k)}catch(e){}};\nvar t=get('starlight-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');\nd.theme=t==='light'?'light':'dark';if(get('guides:sidebar')==='hidden')d.sidebar='hidden'})(document.documentElement.dataset)"}}]}],["$","body",null,{"children":[["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","a",null,{"className":"sl-skip-link","href":"#_top","children":"Skip to content"}],["$","div",null,{"className":"page sl-flex","children":[["$","header",null,{"className":"header","children":["$","div",null,{"className":"header-bar","children":["$undefined",["$","div",null,{"className":"rest","children":["$","div",null,{"className":"header","children":[["$","div",null,{"className":"title-wrapper sl-flex","children":["$","$L4",null,{"href":"/","className":"site-title brand","children":[["$","img",null,{"src":"/_next/static/media/flag-standalone.2ltiysy_0xk7b.svg","width":526,"height":184,"alt":"Hack Club"}],["$","span",null,{"translate":"no","children":"Workshops"}]]}]}],["$","div",null,{"className":"sl-flex print:hidden","children":["$","$L5",null,{}]}],["$","div",null,{"className":"sl-hidden md:sl-flex print:hidden right-group","children":[["$","div",null,{"className":"sl-flex social-icons","children":[["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides","rel":"me noopener noreferrer","target":"_blank","className":"sl-flex","children":[["$","span",null,{"className":"sr-only","children":"GitHub"}],["$","svg",null,{"className":"sl-icon","aria-hidden":"true","width":"16","height":"16","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"}]}]]}],["$","a",null,{"href":"https://hackclub.com/slack","rel":"me noopener noreferrer","target":"_blank","className":"sl-flex","children":[["$","span",null,{"className":"sr-only","children":"Hack Club Slack"}],["$","svg",null,{"className":"sl-icon","aria-hidden":"true","width":"16","height":"16","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52Zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313ZM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834Zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312Zm10.122 2.521a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834Zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312Zm-2.523 10.122a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52Zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313Z"}]}]]}]]}],"$L6"]}]]}]}]]}]}],"$undefined","$L7"]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}],"$L8","$L9","$La"]}]]}]]}],{"children":["$Lb",{"children":["$Lc",{"children":["$Ld",{},null,false,null]},null,false,"$e"]},null,false,null]},null,false,null],"$Lf",false]],"m":"$undefined","G":["$10",["$L11","$L12"]],"S":true,"h":null,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"MVxvIj5OeoMIZ0Lkn1ALH"}
+13:I[28093,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"ThemeMenu"]
+14:"$Sreact.view_transition"
+15:I[44213,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/0ipt7xlvm4xrg.js","/_next/static/chunks/1e21_xfvjqtlk.js"],"LostGuide"]
+16:I[27961,["/_next/static/chunks/2pbjei0e5584b.js"],"SiteScripts"]
+17:I[61143,["/_next/static/chunks/2pbjei0e5584b.js"],"IconMotion"]
+18:I[79520,["/_next/static/chunks/2pbjei0e5584b.js"],""]
+19:I[38330,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"SidebarToggle"]
+1a:I[22140,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"Sidebar"]
+1f:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"OutletBoundary"]
+20:"$Sreact.suspense"
+22:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"ViewportBoundary"]
+24:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"MetadataBoundary"]
+6:["$","$L13",null,{}]
+7:["$","div",null,{"className":"main-frame","children":["$","$14",null,{"enter":"page","exit":"page","default":"none","children":["$","div",null,{"className":"lg:sl-flex","children":["$undefined",["$","div",null,{"className":"main-pane","children":["$","main",null,{"data-pagefind-body":"$undefined","lang":"en","dir":"ltr","children":[["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":"$undefined"}]}],["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":[["$","div",null,{"className":"page-body","children":["$","div",null,{"className":"sl-markdown-content","children":["$","div",null,{"className":"standalone not-content","children":[["$","h1",null,{"id":"_top","children":[["$","span",null,{"className":"code","aria-hidden":"true","children":[["$","span",null,{"className":"digit","children":"4"}],["$","span",null,{"className":"digit zero","data-zero":"","children":"0"}],["$","span",null,{"className":"digit","children":"4"}]]}],["$","span",null,{"className":"sr-only","children":"404. "}],["$","span",null,{"className":"line","children":"Sorry, you can't find Heidi or Orpheus here."}]]}],["$","$L15",null,{"children":["$","ul",null,{"className":"actions","children":[["$","li",null,{"children":["$","$L4",null,{"className":"pill main","href":"/","children":"Back to the guides"}]}],["$","li",null,{"children":["$","$L4",null,{"className":"pill","href":"/orpheus/","children":"Meet Orpheus, Hack Club's dinosaur"}]}],["$","li",null,{"children":["$","$L4",null,{"className":"pill","href":"/heidi/","children":"Meet Heidi the raccoon"}]}]]}]}]]}]}]}],["$","footer",null,{"className":"sl-flex","children":["$","div",null,{"className":"meta sl-flex","children":["$undefined","$undefined"]}]}]]}]}]]}]}]]}]}]}]
+8:["$","$L16",null,{}]
+9:["$","$L17",null,{}]
+a:["$","$L18",null,{"src":"/code-blocks.js","strategy":"lazyOnload","type":"module"}]
+b:["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/3tuj-y5g2fp72.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/1e21_xfvjqtlk.js","async":true,"nonce":"$undefined"}]],[["$","a",null,{"className":"sl-skip-link","href":"#_top","children":"Skip to content"}],["$","div",null,{"className":"page sl-flex","children":[["$","header",null,{"className":"header","children":["$","div",null,{"className":"header-bar","children":[["$","$L19",null,{}],["$","div",null,{"className":"rest","children":["$","div",null,{"className":"header","children":[["$","div",null,{"className":"title-wrapper sl-flex","children":["$","$L4",null,{"href":"/","className":"site-title brand","children":[["$","img",null,{"src":"/_next/static/media/flag-standalone.2ltiysy_0xk7b.svg","width":526,"height":184,"alt":"Hack Club"}],["$","span",null,{"translate":"no","children":"Workshops"}]]}]}],["$","div",null,{"className":"sl-flex print:hidden","children":["$","$L5",null,{}]}],["$","div",null,{"className":"sl-hidden md:sl-flex print:hidden right-group","children":[["$","div",null,{"className":"sl-flex social-icons","children":[["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides","rel":"me noopener noreferrer","target":"_blank","className":"sl-flex","children":[["$","span",null,{"className":"sr-only","children":"GitHub"}],["$","svg",null,{"className":"sl-icon","aria-hidden":"true","width":"16","height":"16","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"}]}]]}],["$","a",null,{"href":"https://hackclub.com/slack","rel":"me noopener noreferrer","target":"_blank","className":"sl-flex","children":[["$","span",null,{"className":"sr-only","children":"Hack Club Slack"}],["$","svg",null,{"className":"sl-icon","aria-hidden":"true","width":"16","height":"16","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52Zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313ZM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834Zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312Zm10.122 2.521a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834Zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312Zm-2.523 10.122a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52Zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313Z"}]}]]}]]}],["$","$L13",null,{}]]}]]}]}]]}]}],["$","$L1a",null,{"items":[{"label":"Start","items":[{"label":"Workshops docs","href":"/docs/"},{"label":"Set up a place to code","href":"/docs/place-to-code/"},{"label":"Learning resources","href":"/docs/learning-resources/"}]},{"label":"Write a guide","items":[{"label":"Overview","href":"/docs/write/"},{"label":"Start from a template","href":"/docs/write/templates/"},{"label":"A complete example","href":"/docs/write/example/"},{"label":"Front matter (the fields)","href":"/docs/write/front-matter/"},{"label":"Difficulty and time","href":"/docs/write/difficulty-and-time/"},{"label":"Format the text","href":"/docs/write/formatting/"},{"label":"Pictures, videos and files","href":"/docs/write/media/"},{"label":"Writing style","href":"/docs/write/style/"},{"label":"Checklist before a pull request","href":"/docs/write/checklist/"},{"label":"Update a guide","href":"/docs/write/update/"}]},{"label":"Website","items":[{"label":"Overview","href":"/docs/website/"},{"label":"Run it on your computer","href":"/docs/website/run-it-locally/"},{"label":"Where the files live","href":"/docs/website/where-files-live/"},{"label":"Home page filters","href":"/docs/website/home-page-filters/"},{"label":"Programs","href":"/docs/website/programs/"},{"label":"Sidebar and search","href":"/docs/website/sidebar-and-search/"},{"label":"Search engines and assistants","href":"/docs/website/search-engines-and-assistants/"},{"label":"Embeds and media code","href":"/docs/website/embeds-and-media-code/"},{"label":"How the API is built","href":"/docs/website/how-the-api-is-built/"},{"label":"Add a field","href":"/docs/website/add-a-field/"},{"label":"Deploys and checks","href":"/docs/website/deploys-and-checks/"}]},{"label":"Workshops API","items":[{"label":"Start here","href":"/docs/api/"},{"label":"Your first request","href":"/docs/api/your-first-request/"},{"label":"What you can get","href":"/docs/api/endpoints/"},{"label":"What a guide looks like","href":"/docs/api/guides/"},{"label":"Fields at a glance","href":"/docs/api/field-reference/"},{"label":"Programs, topics and search","href":"/docs/api/programs-and-topics/"},{"label":"Filtering and sorting recipes","href":"/docs/api/recipes/"},{"label":"Examples you can copy","href":"/docs/api/examples/"},{"label":"How fresh is the data","href":"/docs/api/how-fresh-is-the-data/"},{"label":"Tips and troubleshooting","href":"/docs/api/tips/"},{"label":"Versions, OpenAPI and licences","href":"/docs/api/versions/"}]},{"label":"Make something with it","items":[{"label":"Build a search box","href":"/docs/api/build-a-search-box/"},{"label":"Build a topic page","href":"/docs/api/build-a-topic-page/"},{"label":"Post a guide a day","href":"/docs/api/post-a-guide-a-day/"},{"label":"Make a workshop handout","href":"/docs/api/make-a-workshop-handout/"},{"label":"Get told about new guides","href":"/docs/api/watch-for-new-guides/"}]}],"docs":true,"brand":"$L1b","footer":"$L1c"}],"$L1d"]}]]]}]
+c:["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+d:["$","$1","c",{"children":["$L1e",[["$","script","script-0",{"src":"/_next/static/chunks/1_lkskm9u056r.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/15tifxfsbqmeu.js","async":true,"nonce":"$undefined"}]],["$","$L1f",null,{"children":["$","$20",null,{"name":"Next.MetadataOutlet","children":"$@21"}]}]]}]
+f:["$","$1","h",{"children":[null,["$","$L22",null,{"children":"$L23"}],["$","div",null,{"hidden":true,"children":["$","$L24",null,{"children":["$","$20",null,{"name":"Next.Metadata","children":"$L25"}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+11:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1tz3j8wyuekpe.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+12:["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/09-op3re2diw9.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+e:C
+1b:["$","$L4",null,{"href":"/","className":"site-title brand","children":[["$","img",null,{"src":"/_next/static/media/flag-standalone.2ltiysy_0xk7b.svg","width":526,"height":184,"alt":"Hack Club"}],["$","span",null,{"translate":"no","children":"Workshops"}]]}]
+1c:["$","div",null,{"className":"mobile-preferences sl-flex","children":[["$","div",null,{"className":"social-icons","children":[["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides","rel":"me noopener noreferrer","target":"_blank","className":"sl-flex","children":[["$","span",null,{"className":"sr-only","children":"GitHub"}],["$","svg",null,{"className":"sl-icon","aria-hidden":"true","width":"16","height":"16","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"}]}]]}],["$","a",null,{"href":"https://hackclub.com/slack","rel":"me noopener noreferrer","target":"_blank","className":"sl-flex","children":[["$","span",null,{"className":"sr-only","children":"Hack Club Slack"}],["$","svg",null,{"className":"sl-icon","aria-hidden":"true","width":"16","height":"16","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52Zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313ZM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834Zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312Zm10.122 2.521a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834Zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312Zm-2.523 10.122a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52Zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313Z"}]}]]}]]}],["$","$L13",null,{}]]}]
+1d:["$","div",null,{"className":"main-frame","children":["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]}]
+23:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+26:I[84646,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"Toc"]
+27:T2d60,<p>Someone sends you a link to <code dir="auto">/?topic=Hardware&amp;section=PCB%20design&amp;level=beginner</code>, and the home page opens already filtered. How does that work, and where would you change it? Every choice on the home page goes into the address, and the page reads the address when it loads. That’s the whole trick.</p>
+<p>The code is <code dir="auto">src/components/library/GuideLibrary.tsx</code>. The page itself arrives with the first 24 guides, so it shows right away, and the browser fetches the rest from <code dir="auto">/library.json</code> when a filter or the search needs them.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-tabs-and-the-bar">The tabs and the bar</h2><a class="sl-anchor-link" href="#the-tabs-and-the-bar"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “The tabs and the bar”</span></a></div>
+<p>At the top there’s a row of topic tabs, each with its guide count, and under it a Filters bar. The tabs are every topic that’s some guide’s main topic, in the order of <code dir="auto">src/lib/topics.ts</code>.</p>
+<p>The bar has up to six dropdowns:</p>
+<table>
+<thead>
+<tr>
+<th>Dropdown</th>
+<th>When it shows</th>
+<th>What it filters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Section</td>
+<td>After you pick a topic that’s split into sections</td>
+<td>The topic’s subcategories, such as “Raspberry Pi” or “Linux”</td>
+</tr>
+<tr>
+<td>Program</td>
+<td>Always on the home page</td>
+<td>A YSWS program. Running programs come first, then coming soon, then ended. A program with no guides is left out.</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>When at least one language has two or more guides in the topic</td>
+<td>A guide’s main language. Only languages with at least two guides in the topic are offered.</td>
+</tr>
+<tr>
+<td>Level</td>
+<td>Always</td>
+<td><code dir="auto">beginner</code>, <code dir="auto">intermediate</code> or <code dir="auto">advanced</code></td>
+</tr>
+<tr>
+<td>Time</td>
+<td>Always</td>
+<td>One of four time bands</td>
+</tr>
+<tr>
+<td>Sort</td>
+<td>Always</td>
+<td>The order of the list</td>
+</tr>
+</tbody>
+</table>
+<p>On a phone the bar folds behind one Filters button, and the dropdowns open in a sheet from the bottom.</p>
+<p>The big search box you see on a program’s page isn’t on the home page. The header search does that job there, and its “See all matching guides” link opens the home page with <code dir="auto">q</code> filled in.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-goes-in-the-address">What goes in the address</h2><a class="sl-anchor-link" href="#what-goes-in-the-address"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “What goes in the address”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">q</code></td>
+<td>Search words</td>
+</tr>
+<tr>
+<td><code dir="auto">topic</code></td>
+<td>A topic name, such as <code dir="auto">Hardware</code>. Capitals don’t matter.</td>
+</tr>
+<tr>
+<td><code dir="auto">section</code></td>
+<td>A section of that topic. The older name <code dir="auto">category</code> still works.</td>
+</tr>
+<tr>
+<td><code dir="auto">lang</code></td>
+<td>A language</td>
+</tr>
+<tr>
+<td><code dir="auto">level</code></td>
+<td><code dir="auto">beginner</code>, <code dir="auto">intermediate</code> or <code dir="auto">advanced</code></td>
+</tr>
+<tr>
+<td><code dir="auto">time</code></td>
+<td><code dir="auto">tiny</code>, <code dir="auto">short</code>, <code dir="auto">medium</code> or <code dir="auto">long</code></td>
+</tr>
+<tr>
+<td><code dir="auto">ysws</code></td>
+<td>A program’s slug, such as <code dir="auto">tty</code></td>
+</tr>
+<tr>
+<td><code dir="auto">sort</code></td>
+<td><code dir="auto">az</code>, <code dir="auto">easy</code>, <code dir="auto">short</code> or <code dir="auto">new</code></td>
+</tr>
+</tbody>
+</table>
+<p>The page reads the address once, when it loads, and then writes it back after every change. What if a link has a value that doesn’t exist, like <code dir="auto">level=expert</code>? The page ignores it and shows the list without that filter. A <code dir="auto">ysws</code> that isn’t in the Program dropdown is ignored too, so a link never lands on an empty list. And <code dir="auto">sort=az</code> is the default, so it never appears in the address.</p>
+<p>There’s one more, <code dir="auto">focus=search</code>, which puts the cursor in the search box when the page opens. Nothing on the site links to it today, but the code still understands it.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="time-bands">Time bands</h3><a class="sl-anchor-link" href="#time-bands"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Time bands”</span></a></div>
+<p><code dir="auto">time</code> is compared with the guide’s <code dir="auto">minutes</code>, which <code dir="auto">toMinutes</code> in <code dir="auto">src/lib/guides.ts</code> works out from the <code dir="auto">time</code> text. A range counts as its lower end.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Label</th>
+<th>Minutes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">tiny</code></td>
+<td>Under 30 minutes</td>
+<td>under 30</td>
+</tr>
+<tr>
+<td><code dir="auto">short</code></td>
+<td>30 minutes to an hour</td>
+<td>30 to 59</td>
+</tr>
+<tr>
+<td><code dir="auto">medium</code></td>
+<td>1 to 3 hours</td>
+<td>60 to 180</td>
+</tr>
+<tr>
+<td><code dir="auto">long</code></td>
+<td>Longer</td>
+<td>over 180</td>
+</tr>
+</tbody>
+</table>
+<p>A guide with no readable time has no minutes, so no band matches it. A time filter hides it.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="sorting">Sorting</h3><a class="sl-anchor-link" href="#sorting"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Sorting”</span></a></div>
+<p><code dir="auto">az</code> sorts by title. <code dir="auto">easy</code> puts beginner guides first, then intermediate, then advanced, and guides with no level last. <code dir="auto">short</code> sorts by <code dir="auto">minutes</code>, shortest first, with guides that have no time at the end. <code dir="auto">new</code> puts the most recently checked guides first and the ones with no <code dir="auto">last_checked</code> date at the end.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="how-typed-words-match">How typed words match</h3><a class="sl-anchor-link" href="#how-typed-words-match"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “How typed words match”</span></a></div>
+<p>Every word you type has to match the start of a word somewhere in the guide’s title, description, topics, languages, tags or program name. They can be in any order. So <code dir="auto">ard led</code> finds an Arduino LED guide, but <code dir="auto">rduino</code> finds nothing, because it doesn’t start a word. The header search matches the same way, which is why its count and the home page’s count agree.</p>
+<p>The list shows 24 guides at a time, and a button under it adds 24 more. Any change to the filters starts the list again from the top.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="sections-and-categories">Sections and categories</h2><a class="sl-anchor-link" href="#sections-and-categories"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Sections and categories”</span></a></div>
+<p>A topic with a hundred guides is too long to scroll, so topics are split into subcategories, the sections you see in the sidebar and the Section dropdown. The sidebar, the dropdown and each guide’s breadcrumb all use <code dir="auto">src/lib/sections.ts</code>, so a guide sits in the same place everywhere.</p>
+<p>A guide picks its subcategory with <code dir="auto">category</code> in its front matter, like <code dir="auto">category: "Raspberry Pi"</code>. That always wins. A guide without one is placed by the rules in <code dir="auto">src/lib/categories.ts</code>: each topic has a list of subcategories, each with a pattern, the patterns are tried from the top, and the first one that matches the title wins. If no title matches, the description gets a turn. A guide that matches nothing lands in the topic’s leftover subcategory, such as “Web apps” or “Projects”.</p>
+<p>Inside a subcategory, guides with an <code dir="auto">order</code> come first, in that order, so a series reads part 1, part 2, part 3. The rest follow, easiest first. Picking a section on the home page keeps the same order.</p>
+<p>Two numbers at the top of <code dir="auto">sections.ts</code> decide when a split happens:</p>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Value</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">SPLIT_AT</code></td>
+<td>8</td>
+<td>A topic with more guides than this gets subcategories. A smaller one stays a flat list, unless one of its guides names a <code dir="auto">category</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">MIN_CATEGORY</code></td>
+<td>3</td>
+<td>A subcategory the rules found with fewer guides than this folds into the leftovers. A subcategory a guide names itself always shows. A topic can set its own <code dir="auto">minCategory</code> in <code dir="auto">categories.ts</code>; Games uses 2.</td>
+</tr>
+</tbody>
+</table>
+<p>One special case: guides listed in <code dir="auto">GITHUB_GUIDES</code> in <code dir="auto">sections.ts</code> come out of their topic and into a “Git and GitHub” group, which is its own group in the sidebar and a section of their topic on the home page.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="change-or-add-a-subcategory">Change or add a subcategory</h3><a class="sl-anchor-link" href="#change-or-add-a-subcategory"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Change or add a subcategory”</span></a></div>
+<p>To move one guide, set its <code dir="auto">category</code>. To add a subcategory to a topic, open <code dir="auto">categories.ts</code>, find the topic’s set, and put the new name in its <code dir="auto">order</code> (the order readers see). Give it a rule too if new guides should land there without naming it.</p>
+<p>Then check the result with <code dir="auto">npm run dev</code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-this-doesnt-cover">What this doesn’t cover</h2><a class="sl-anchor-link" href="#what-this-doesnt-cover"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “What this doesn’t cover”</span></a></div>
+<p>Matching is by words in a title, not by meaning, so a guide with no <code dir="auto">category</code> can land in the wrong place. When that happens, give it a <code dir="auto">category</code>. Nothing here is learned or guessed by a program. It’s all patterns you can read.</p>1e:["$","$14",null,{"enter":"page","exit":"page","default":"none","children":["$","div",null,{"className":"lg:sl-flex","children":[["$","$L26",null,{"items":[{"slug":"_top","text":"Overview","children":[]},{"slug":"the-tabs-and-the-bar","text":"The tabs and the bar","children":[]},{"slug":"what-goes-in-the-address","text":"What goes in the address","children":[{"slug":"time-bands","text":"Time bands","children":[]},{"slug":"sorting","text":"Sorting","children":[]},{"slug":"how-typed-words-match","text":"How typed words match","children":[]}]},{"slug":"sections-and-categories","text":"Sections and categories","children":[{"slug":"change-or-add-a-subcategory","text":"Change or add a subcategory","children":[]}]},{"slug":"what-this-doesnt-cover","text":"What this doesn’t cover","children":[]}]}],["$","div",null,{"className":"main-pane","children":["$","main",null,{"data-pagefind-body":"","lang":"en","dir":"ltr","children":[["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":["$","h1",null,{"id":"_top","children":"Home page filters"}]}]}],["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":[["$","div",null,{"className":"page-body","children":[["$","div",null,{"className":"sl-markdown-content","lang":"$undefined","dangerouslySetInnerHTML":{"__html":"$27"}}],"$L28"]}],"$L29"]}]}]]}]}]]}]}]
+2a:I[94620,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"ArticleScripts"]
+28:["$","$L2a",null,{"id":"docs/website/home-page-filters"}]
+29:["$","footer",null,{"className":"sl-flex","children":["$","div",null,{"className":"meta sl-flex","children":[["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides/edit/main/src/content/docs/docs/website/home-page-filters.md","className":"sl-flex print:hidden","children":[["$","svg",null,{"className":"sl-icon","style":{"--sl-icon-size":"1.2em"},"aria-hidden":"true","viewBox":"0 0 24 24"}],"Edit page"]}],["$","p",null,{"children":["Last updated: ",["$","time",null,{"dateTime":"2026-12-26T19:14:45.000Z","children":"Dec 26, 2026"}]]}]]}]}]
+2b:I[27201,["/_next/static/chunks/2pbjei0e5584b.js"],"IconMark"]
+21:null
+25:[["$","title","0",{"children":"Home page filters | Hack Club Workshops"}],["$","meta","1",{"name":"description","content":"How the home page's tabs and filters work, what goes in the address, and how big topics are split into sections."}],["$","meta","2",{"name":"application-name","content":"Hack Club Workshops"}],["$","link","3",{"rel":"canonical","href":"https://guides.dino.icu/docs/website/home-page-filters/"}],["$","link","4",{"rel":"alternate","type":"text/markdown","href":"https://guides.dino.icu/docs/website/home-page-filters.md"}],["$","meta","5",{"property":"og:title","content":"Home page filters"}],["$","meta","6",{"property":"og:description","content":"How the home page's tabs and filters work, what goes in the address, and how big topics are split into sections."}],["$","meta","7",{"property":"og:url","content":"https://guides.dino.icu/docs/website/home-page-filters/"}],["$","meta","8",{"property":"og:site_name","content":"Hack Club Workshops"}],["$","meta","9",{"property":"og:locale","content":"en"}],["$","meta","10",{"property":"og:image","content":"https://guides.dino.icu/og/docs/website/home-page-filters.jpg"}],["$","meta","11",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"Home page filters, on Hack Club Workshops"}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"Home page filters"}],["$","meta","18",{"name":"twitter:description","content":"How the home page's tabs and filters work, what goes in the address, and how big topics are split into sections."}],["$","meta","19",{"name":"twitter:image","content":"https://guides.dino.icu/og/docs/website/home-page-filters.jpg"}],["$","meta","20",{"name":"twitter:image:alt","content":"Home page filters, on Hack Club Workshops"}],["$","meta","21",{"name":"twitter:image:type","content":"image/jpeg"}],["$","meta","22",{"name":"twitter:image:width","content":"1200"}],["$","meta","23",{"name":"twitter:image:height","content":"630"}],["$","link","24",{"rel":"icon","href":"/favicon.png","type":"image/png"}],["$","$L2b","25",{}]]

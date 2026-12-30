@@ -1,0 +1,49 @@
+{
+  "slug": "guides/sprig-dodge",
+  "title": "Sprig Dodging Game",
+  "description": "Dodge falling obstacles. Learn how to make it using Sprig!",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/sprig-dodge/",
+  "external": null,
+  "authors": [
+    {
+      "name": "SamDev-7",
+      "github": "SamDev-7"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/sprig_dodge/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28ff1-63f5-75b6-ab62-9010e3a8e3d9/0image.png",
+  "cover": "https://cdn.hackclub.com/01a28ff1-63f5-75b6-ab62-9010e3a8e3d9/0image.png",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [
+    {
+      "locale": "pt-br",
+      "url": "https://guides.dino.icu/guides/sprig-dodge/pt-br/"
+    }
+  ],
+  "buildNext": [],
+  "finish": true
+}

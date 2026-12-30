@@ -1,0 +1,19 @@
+{
+  "slug": "ai",
+  "name": "AI",
+  "description": "Projects that learn, talk or see.",
+  "url": "https://guides.dino.icu/?topic=AI",
+  "guideCount": 10,
+  "guideSlugs": [
+    "guides/ai-docs-api-reference",
+    "guides/ai-docs-getting-started",
+    "guides/ai-docs-web-search",
+    "guides/ai-travel",
+    "guides/caught-slacking-with-machine-learning",
+    "guides/digit-recognition",
+    "guides/feature-extractor",
+    "guides/teachable-machine",
+    "guides/toolsmith-javascript-mcp",
+    "guides/toolsmith-python-mcp"
+  ]
+}

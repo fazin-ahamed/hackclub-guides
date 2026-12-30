@@ -1,0 +1,18 @@
+{
+  "slug": "bytebeat",
+  "name": "Bytebeat",
+  "description": "Make music from one line of code.",
+  "status": "running",
+  "url": "https://guides.dino.icu/ysws/bytebeat/",
+  "site": "https://bytebeat.hackclub.com",
+  "icon": null,
+  "logo": null,
+  "art": null,
+  "color": "#111111",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/bytebeat-music"
+  ]
+}

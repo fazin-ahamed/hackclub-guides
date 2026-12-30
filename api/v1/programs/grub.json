@@ -1,0 +1,18 @@
+{
+  "slug": "grub",
+  "name": "Grub",
+  "description": "Build a responsive website with Tailwind CSS, get a grant for junk food.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/grub/",
+  "site": null,
+  "icon": null,
+  "logo": null,
+  "art": null,
+  "color": "#38bdf8",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/tailwind-css"
+  ]
+}

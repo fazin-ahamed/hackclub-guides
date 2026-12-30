@@ -1,0 +1,839 @@
+{
+  "apiVersion": "1.1.0",
+  "generatedAt": "2026-12-30T20:27:28.486Z",
+  "count": 16,
+  "guides": [
+    {
+      "slug": "guides/bakebuild",
+      "title": "BakeBuild: Design a cookie cutter in Onshape",
+      "description": "Trace an outline, add a raised border and export a cookie cutter as a STEP file.",
+      "type": "jam",
+      "url": "https://guides.dino.icu/guides/bakebuild/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Kaympe20"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "CAD"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "bakebuild",
+      "program": {
+        "slug": "bakebuild",
+        "name": "BakeBuild",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/bakebuild/",
+        "site": "https://bakebuild.hackclub.com/",
+        "icon": null,
+        "logo": null,
+        "art": null,
+        "color": "#2F2B63"
+      },
+      "source": "https://jams.hackclub.com/jam/bakebuild",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fe8-06d1-77cd-82bd-804fe686c3dd/0slide1.jpg",
+      "cover": "https://cdn.hackclub.com/01a28fe8-06d1-77cd-82bd-804fe686c3dd/0slide1.jpg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": "https://youtu.be/-7EXgKwnPW8",
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/3d-club-village",
+      "title": "Build your own 3D club village",
+      "description": "Create a virtual sky village with Spline, a web-based 3D modeling tool.",
+      "type": "jam",
+      "url": "https://guides.dino.icu/guides/3d-club-village/",
+      "external": null,
+      "authors": [
+        {
+          "name": "linkai101",
+          "github": "linkai101"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "CAD"
+      ],
+      "languages": [
+        "Spline"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "60 minutes",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://jams.hackclub.com/jam/3d-club-village",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fe6-e2b3-77c5-aa93-8c47584324b3/00village_thumbnail_50.webp",
+      "cover": "https://cdn.hackclub.com/01a28fe6-e2b3-77c5-aa93-8c47584324b3/00village_thumbnail_50.webp",
+      "slides": "https://www.figma.com/proto/DYnMTevG5DWxHDcVstUzIE/Jam-Presentation---3D-Club-Village?node-id=1-2&scaling=contain&page-id=0%3A1",
+      "slidesSource": "https://www.figma.com/file/DYnMTevG5DWxHDcVstUzIE/Jam-Presentation---3D-Club-Village?node-id=0%3A1",
+      "slidesPdf": "https://cdn.hackclub.com/01a2b69c-9814-75db-adbe-c0ba9afba6b6/jam_presentation_-_3d_club_village__1.pdf",
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/stardance-blare-alarm-clock",
+      "title": "Build your own BLARE alarm clock",
+      "description": "Design and build a BLARE alarm clock: plan the parts, draw the PCB in KiCad, model the case in Onshape and write the ESP32-C3 firmware.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/stardance-blare-alarm-clock/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware",
+        "CAD"
+      ],
+      "languages": [
+        "C++"
+      ],
+      "tags": [
+        "esp32",
+        "xiao",
+        "kicad",
+        "onshape",
+        "alarm clock",
+        "pcb",
+        "cad",
+        "xiao esp32-c3"
+      ],
+      "difficulty": "intermediate",
+      "time": "8 hours",
+      "minutes": 480,
+      "ysws": "stardance",
+      "program": {
+        "slug": "stardance",
+        "name": "Stardance",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/stardance/",
+        "site": "https://stardance.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/stardance/icon.png",
+        "logo": "https://guides.dino.icu/programs/stardance/logo.webp",
+        "art": "The logo and star are from Stardance's own open source site, github.com/hackclub/stardance.",
+        "color": "#120b26"
+      },
+      "source": "https://blare.hackclub.com/docs/getting-started",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/stardance-blare-alarm-clock.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/hardware-codex-design-tips",
+      "title": "Check that your PCB fits its case",
+      "description": "Round board corners, check a full-size paper layout and test how much clearance your printed case needs.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/hardware-codex-design-tips/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Alex Ren",
+          "github": "qcoral"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Hardware Codex",
+          "for": "Hack Club hardware docs, the source of this guide",
+          "url": "https://github.com/qcoral/hardware-docs"
+        }
+      ],
+      "topics": [
+        "Tools",
+        "CAD"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/qcoral/hardware-docs/blob/main/site/src/content/docs/design/design-tips.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/hardware-codex-design-tips.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/custom-keycaps",
+      "title": "Custom Keycaps",
+      "description": "Try making your own custom keycaps!",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/custom-keycaps/",
+      "external": null,
+      "authors": [
+        {
+          "name": "egg_splats"
+        },
+        {
+          "name": "hunk egg",
+          "github": "geg-tech"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Highway",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/highway"
+        }
+      ],
+      "topics": [
+        "CAD"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": "highway",
+      "program": {
+        "slug": "highway",
+        "name": "Highway",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/highway/",
+        "site": "https://highway.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/highway/icon.png",
+        "logo": "https://guides.dino.icu/programs/highway/logo.webp",
+        "art": "The logo and icon are from Highway's own open source site, github.com/hackclub/highway (MIT).",
+        "color": "#2e2a54"
+      },
+      "source": "https://github.com/hackclub/highway/blob/main/app/views/guides/custom-keycaps.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/custom-keycaps.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/jolts-concepts-hinges-index",
+      "title": "Design a 3D-printed butt hinge",
+      "description": "Join two parts in Shapr3D with interlocking knuckles and a filament pin.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/jolts-concepts-hinges-index/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "CAD"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/jolts/blob/main/content/concepts/hinges/index.mdx",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/jolts-concepts-hinges-index.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/design-a-case",
+      "title": "Design a case",
+      "description": "Design a 3D-printable case around your PCB, from importing the board to the final shell.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/design-a-case/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Fabricate"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "CAD"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": "fabricate",
+      "program": {
+        "slug": "fabricate",
+        "name": "Fabricate",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/fabricate/",
+        "site": "https://fabricate.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/fabricate/icon.png",
+        "logo": "https://guides.dino.icu/programs/fabricate/logo.webp",
+        "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events). The icon is the program's own site icon.",
+        "color": "#1f2d3d"
+      },
+      "source": "https://fabricate.hackclub.com/docs/guides-case",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/design-a-case.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/shipfinity-freecad",
+      "title": "Design a Gridfinity Bin in FreeCAD",
+      "description": "Design a 1x2 Gridfinity bin step by step in FreeCAD, from the base sketch to the lip and the holes.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/shipfinity-freecad/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "CAD"
+      ],
+      "languages": [
+        "FreeCAD"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": "shipfinity",
+      "program": {
+        "slug": "shipfinity",
+        "name": "Shipfinity",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/shipfinity/",
+        "site": "https://shipfinity.hackclub.dev",
+        "icon": "https://shipfinity.hackclub.dev/bin3.png",
+        "logo": null,
+        "art": "The icon is the Gridfinity bin image used on Shipfinity's official site.",
+        "color": "#818cf8"
+      },
+      "source": "https://github.com/hackclub/shipfinity/blob/main/site/src/app/guide/freecad/page.tsx",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/shipfinity-freecad.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/printboard-onshape-skadis-hook",
+      "title": "Design a Pegboard Hook in Onshape",
+      "description": "Model a hook for an IKEA Skadis pegboard in Onshape, step by step.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/printboard-onshape-skadis-hook/",
+      "external": null,
+      "authors": [
+        {
+          "name": "isaacfonner"
+        },
+        {
+          "name": "DJ_Laser"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "CAD"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "printboard",
+      "program": {
+        "slug": "printboard",
+        "name": "PrintBoard",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/printboard/",
+        "site": "https://printboard.hackclub.com",
+        "icon": null,
+        "logo": null,
+        "art": null,
+        "color": "#338eda"
+      },
+      "source": "https://github.com/hackclub/printboard/blob/main/guides/onshape.html",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/printboard-onshape-skadis-hook.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/printboard-tinker-skadis-hook",
+      "title": "Design a Pegboard Hook in Tinkercad",
+      "description": "Make your first IKEA Skadis hook with basic shapes in Tinkercad.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/printboard-tinker-skadis-hook/",
+      "external": null,
+      "authors": [
+        {
+          "name": "isaacfonner"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "CAD"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "printboard",
+      "program": {
+        "slug": "printboard",
+        "name": "PrintBoard",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/printboard/",
+        "site": "https://printboard.hackclub.com",
+        "icon": null,
+        "logo": null,
+        "art": null,
+        "color": "#338eda"
+      },
+      "source": "https://github.com/hackclub/printboard/blob/main/guides/tinker.html",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/printboard-tinker-skadis-hook.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/designing-for-3d-printing",
+      "title": "Designing for 3D Printing",
+      "description": "How to design functional parts that print well on an FDM printer.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/designing-for-3d-printing/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Parker",
+          "github": "ProgrammerTurtle"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "CAD",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "atlantis",
+      "program": {
+        "slug": "atlantis",
+        "name": "Atlantis",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/atlantis/",
+        "site": "https://atlantis.hackclub.com",
+        "icon": null,
+        "logo": null,
+        "art": null,
+        "color": "#0b3d5c"
+      },
+      "source": "https://github.com/hackclub/atlantis/blob/main/atlantis/atlantis_site/templates/atlantis_site/guides/designing-for-3dp.html",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/designing-for-3d-printing.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/3d-armory",
+      "title": "Forge of Legends: Model a Fantasy Sword in Tinkercad",
+      "description": "Combine and subtract simple shapes in Tinkercad to model a blade, guard, grip and pommel.",
+      "type": "batch",
+      "url": "https://guides.dino.icu/guides/3d-armory/",
+      "external": null,
+      "authors": [
+        {
+          "name": "thesuperRL"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "CAD"
+      ],
+      "languages": [
+        "CAD"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1.5 hours",
+      "minutes": 90,
+      "ysws": null,
+      "program": null,
+      "source": "https://jams.hackclub.com/batch/3d-armory",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fe6-959e-7a3d-90ae-15aae36dfce2/0000image__4___1__50.webp",
+      "cover": "https://cdn.hackclub.com/01a28fe6-959e-7a3d-90ae-15aae36dfce2/0000image__4___1__50.webp",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [
+        {
+          "part": 1,
+          "slides": "https://www.figma.com/proto/382ID03pU0oFQhYQRHc86V/Forge-of-Legends-Part-1-Presentation?node-id=1-3&scaling=contain&page-id=0%3A1",
+          "slidesSource": "https://www.figma.com/file/382ID03pU0oFQhYQRHc86V/Forge-of-Legends-Part-1-Presentation?node-id=0-1",
+          "slidesPdf": "https://cdn.hackclub.com/01a2b69c-9d2f-76ed-8845-56ec9a777e83/forge_of_legends_part_1_presentation__2.pdf",
+          "notes": "https://docs.google.com/document/d/1MsnPHKdCjI5Qz-b-30BlTOcyaVMjJLMo8Am--FTmLgA/edit",
+          "poster": null,
+          "video": null
+        },
+        {
+          "part": 2,
+          "slides": "https://www.figma.com/proto/tjUONBV4t7nCGpdYqXHfe0/Forge-of-Legends-Part-2-Presentation?node-id=2-14&scaling=contain&page-id=0%3A1",
+          "slidesSource": "https://www.figma.com/file/tjUONBV4t7nCGpdYqXHfe0/Forge-of-Legends-Part-2-Presentation?node-id=0%3A1",
+          "slidesPdf": "https://cdn.hackclub.com/01a2b69c-9943-71e5-b639-81eb35522647/forge_of_legends_part_2_presentation__1.pdf",
+          "notes": "https://docs.google.com/document/d/1MsnPHKdCjI5Qz-b-30BlTOcyaVMjJLMo8Am--FTmLgA/edit",
+          "poster": null,
+          "video": null
+        }
+      ],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/fusion-360-ruler",
+      "title": "Make a 3D printable ruler in Fusion 360",
+      "description": "Sketch, extrude and pattern your way to a custom ruler you can 3D print.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/fusion-360-ruler/",
+      "external": null,
+      "authors": [
+        {
+          "name": "William",
+          "github": "WilliamPrime"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "CAD"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": "haxmas",
+      "program": {
+        "slug": "haxmas",
+        "name": "Haxmas",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/haxmas/",
+        "site": "https://haxmas.hackclub.com",
+        "icon": null,
+        "logo": null,
+        "art": null,
+        "color": "#ec3750"
+      },
+      "source": "https://github.com/hackclub/haxmas/blob/main/src/content/day-6.md",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/fusion-360-ruler.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/jolts-guides-keeb-06-case",
+      "title": "Mechanical Keyboard: Design the case",
+      "description": "Design a 3D-printable case that fits your keyboard PCB and switches.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/jolts-guides-keeb-06-case/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware",
+        "CAD"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/jolts/blob/main/content/guides/keeb/06-case.mdx",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/jolts-guides-keeb-06-case.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/the-anicept-vex-my-adventures-with-a-corexy-3d-printer",
+      "title": "The Anicept Vex: my adventures with a CoreXY 3D Printer",
+      "description": "How one maker designed and built a CoreXY 3D printer, with the safety rules to follow first.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/the-anicept-vex-my-adventures-with-a-corexy-3d-printer/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Anicetus"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Highway",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/highway"
+        }
+      ],
+      "topics": [
+        "CAD"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "advanced",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": "highway",
+      "program": {
+        "slug": "highway",
+        "name": "Highway",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/highway/",
+        "site": "https://highway.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/highway/icon.png",
+        "logo": "https://guides.dino.icu/programs/highway/logo.webp",
+        "art": "The logo and icon are from Highway's own open source site, github.com/hackclub/highway (MIT).",
+        "color": "#2e2a54"
+      },
+      "source": "https://github.com/hackclub/highway/blob/main/app/views/guides/anicept-vex-corexy.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/the-anicept-vex-my-adventures-with-a-corexy-3d-printer.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/jolts-guides-split-keyboard-index",
+      "title": "Wireless Split Keyboard",
+      "description": "Design a wireless split keyboard in KiCad, from the libraries and the matrix to one board that you snap in two.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/jolts-guides-split-keyboard-index/",
+      "external": null,
+      "authors": [
+        {
+          "name": "koeg"
+        },
+        {
+          "name": "Aarav J",
+          "github": "aaravjhamb"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware",
+        "CAD"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "8 hours",
+      "minutes": 480,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/jolts/blob/main/content/guides/split-keyboard/index.mdx",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/jolts-guides-split-keyboard-index.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

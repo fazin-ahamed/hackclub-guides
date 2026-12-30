@@ -1,0 +1,7 @@
+:HL["/_next/static/chunks/1tz3j8wyuekpe.css","style"]
+:HL["/_next/static/chunks/09-op3re2diw9.css","style"]
+:HC["/",""]
+:HL["/_next/static/media/flag-standalone.2ltiysy_0xk7b.svg","image"]
+:HL["https://cdn.hackclub.com/01a2b487-5cf7-7520-98d6-20c974ee024e/766c5aee15a8c57b1bd57467f3382fc68c0a627c_unnamed.gif","image",{"fetchPriority":"high"}]
+:HL["/programs/forge/icon.png","image"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"(library)","param":null,"prefetchHints":4096,"slots":{"children":{"name":"guides","param":null,"prefetchHints":4160,"slots":{"children":{"name":"slug","param":{"type":"d","key":"blinky-board-easyeda","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}}}},"staleTime":300,"buildId":"MVxvIj5OeoMIZ0Lkn1ALH"}

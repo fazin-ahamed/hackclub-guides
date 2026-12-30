@@ -1,0 +1,222 @@
+1:"$Sreact.fragment"
+2:"$Sreact.view_transition"
+3:I[84646,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"Toc"]
+4:T3b5e,<p>You’ve made a new file and you’re not sure what goes at the very top. That part is the front matter, the lines between the two <code dir="auto">---</code> marks, and it’s how the site learns a guide’s title, topics, difficulty and time. The script writes it for you. But if you’re making the file by hand, start from this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="md"><code><div class="ec-line"><div class="code">---</div></div><div class="ec-line"><div class="code"><span class="tk23">title</span>: <span class="tk1">"</span><span class="tk7">Make a weather station</span><span class="tk1">"</span></div></div><div class="ec-line"><div class="code"><span class="tk23">description</span>: <span class="tk1">"</span><span class="tk7">Read temperature with an ESP32 and show it on a web page.</span><span class="tk1">"</span></div></div><div class="ec-line"><div class="code"><span class="tk23">type</span>: <span class="tk11">guide</span></div></div><div class="ec-line"><div class="code"><span class="tk23">authors</span>:</div></div><div class="ec-line"><div class="code">  - <span class="tk23">name</span>: <span class="tk1">"</span><span class="tk7">Orpheus</span><span class="tk1">"</span></div></div><div class="ec-line"><div class="code">    <span class="tk23">github</span>: <span class="tk1">"</span><span class="tk7">orpheus</span><span class="tk1">"</span></div></div><div class="ec-line"><div class="code"><span class="tk23">ysws</span>: <span class="tk11">forge</span></div></div><div class="ec-line"><div class="code"><span class="tk23">topics</span>: [<span class="tk1">"</span><span class="tk7">Hardware</span><span class="tk1">"</span>, <span class="tk1">"</span><span class="tk7">Web</span><span class="tk1">"</span>]</div></div><div class="ec-line"><div class="code"><span class="tk23">languages</span>: [<span class="tk1">"</span><span class="tk7">C++</span><span class="tk1">"</span>, <span class="tk1">"</span><span class="tk7">Arduino</span><span class="tk1">"</span>]</div></div><div class="ec-line"><div class="code"><span class="tk23">difficulty</span>: <span class="tk11">beginner</span></div></div><div class="ec-line"><div class="code"><span class="tk23">time</span>: <span class="tk1">"</span><span class="tk7">2 hours</span><span class="tk1">"</span></div></div><div class="ec-line"><div class="code"><span class="tk23">last_checked</span>: <span class="tk2">2026-12-18</span></div></div><div class="ec-line"><div class="code">---</div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!"><div></div></button></div></figure></div>
+<p>Put text in quotes, especially text with a colon in it, because a colon in bare text can break the file. A list can sit in <code dir="auto">[ ]</code> on one line, or run down the page with a <code dir="auto">-</code> before each item.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="every-guide-needs">Every guide needs</h2><a class="sl-anchor-link" href="#every-guide-needs"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Every guide needs”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What goes in it</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">title</code></td>
+<td>Up to 120 characters. The script turns it into the file name.</td>
+<td><code dir="auto">"Make a weather station"</code></td>
+</tr>
+<tr>
+<td><code dir="auto">description</code></td>
+<td>One line about what the reader makes, up to 200 characters. It shows on the guide’s card and under its title.</td>
+<td><code dir="auto">"Read temperature with an ESP32…"</code></td>
+</tr>
+<tr>
+<td><code dir="auto">authors</code></td>
+<td>A list of people. Each has a <code dir="auto">name</code>, and a <code dir="auto">github</code> username if you want your picture and a link to your profile.</td>
+<td><code dir="auto">- name: "Orpheus"</code></td>
+</tr>
+<tr>
+<td><code dir="auto">topics</code></td>
+<td>One or more topics, main one first: Web, Games, Hardware, Software, CAD, PCB, Bots, Terminal, AI, Clubs or Tools (shown as Tools and resources).</td>
+<td><code dir="auto">["Hardware", "Web"]</code></td>
+</tr>
+<tr>
+<td><code dir="auto">difficulty</code></td>
+<td><code dir="auto">beginner</code>, <code dir="auto">intermediate</code> or <code dir="auto">advanced</code>. <a href="/docs/write/difficulty-and-time/">How to choose.</a></td>
+<td><code dir="auto">beginner</code></td>
+</tr>
+<tr>
+<td><code dir="auto">time</code></td>
+<td>How long a beginner needs, with a unit. <a href="/docs/write/difficulty-and-time/">How to work it out.</a></td>
+<td><code dir="auto">"45 minutes"</code>, <code dir="auto">"2-3 hours"</code></td>
+</tr>
+<tr>
+<td><code dir="auto">last_checked</code></td>
+<td>The day you last made sure the guide works, as <code dir="auto">YYYY-MM-DD</code>.</td>
+<td><code dir="auto">2026-12-18</code></td>
+</tr>
+</tbody>
+</table>
+<p>Which of these does the build actually insist on? Only <code dir="auto">title</code>, <code dir="auto">topics</code>, <code dir="auto">difficulty</code> and <code dir="auto">time</code>. A missing <code dir="auto">description</code>, <code dir="auto">authors</code> or <code dir="auto">last_checked</code> goes through, but each one leaves a gap. A guide with no <code dir="auto">authors</code> is credited to Hack Club. One with no <code dir="auto">last_checked</code> is marked unverified and sorts last under “Recently checked”. And one whose date is more than a year old shows a notice saying a step may have changed.</p>
+<p>The first topic is the main one. It decides which sidebar group and breadcrumb the guide sits under. A topic that isn’t in the script’s list is accepted by the build, but it gets no description and a gray tile on the home page, so stick to the list.</p>
+<p><code dir="auto">time</code> can be anything the site can read as a length: <code dir="auto">"45 minutes"</code>, <code dir="auto">"2 hours"</code>, <code dir="auto">"2-3 hours"</code>, <code dir="auto">"1h30m"</code>. The Time filter and the “Shortest first” sort use it, and a range counts as its lower end. The script turns down a time with no unit, and anything over 30 characters.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="optional-fields">Optional fields</h2><a class="sl-anchor-link" href="#optional-fields"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Optional fields”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">type</code></td>
+<td><code dir="auto">guide</code> (the default), or <code dir="auto">link</code> for a guide on another site. <code dir="auto">workshop</code>, <code dir="auto">jam</code> and <code dir="auto">batch</code> are also accepted and appear on older guides.</td>
+<td><code dir="auto">link</code></td>
+</tr>
+<tr>
+<td><code dir="auto">url</code></td>
+<td>For <code dir="auto">type: link</code>: where the card goes. It has to start with <code dir="auto">https://</code> or <code dir="auto">http://</code>.</td>
+<td><code dir="auto">"https://example.com/guide"</code></td>
+</tr>
+<tr>
+<td><code dir="auto">author</code></td>
+<td>One name, if you don’t need <code dir="auto">authors</code>.</td>
+<td><code dir="auto">"Orpheus"</code></td>
+</tr>
+<tr>
+<td><code dir="auto">category</code></td>
+<td>The subcategory inside the main topic, such as <code dir="auto">Raspberry Pi</code> under Hardware or <code dir="auto">Servers and self-hosting</code> under Web. The lists are in <code dir="auto">src/lib/categories.ts</code>. Leave it out and the site picks one from the title.</td>
+<td><code dir="auto">"Raspberry Pi"</code></td>
+</tr>
+<tr>
+<td><code dir="auto">order</code></td>
+<td>The guide’s place in a series inside its subcategory: 1, 2, 3. Guides with an order come first, in that order.</td>
+<td><code dir="auto">2</code></td>
+</tr>
+<tr>
+<td><code dir="auto">languages</code></td>
+<td>Languages and tools, spelled the way other guides spell them. <code dir="auto">js</code> and <code dir="auto">ts</code> count as JavaScript and TypeScript.</td>
+<td><code dir="auto">["Python"]</code></td>
+</tr>
+<tr>
+<td><code dir="auto">tags</code></td>
+<td>Extra words the search matches, shown as chips.</td>
+<td><code dir="auto">["version control", "pcb"]</code></td>
+</tr>
+<tr>
+<td><code dir="auto">ysws</code></td>
+<td>The file name, without <code dir="auto">.mdx</code>, of a program in <code dir="auto">src/content/docs/ysws/</code>.</td>
+<td><code dir="auto">tty</code></td>
+</tr>
+<tr>
+<td><code dir="auto">credits</code></td>
+<td>Anyone else to thank, such as for art, photos or testing. Each has a <code dir="auto">name</code>, a <code dir="auto">for</code> and an optional <code dir="auto">url</code>.</td>
+<td><code dir="auto">[{ name: "Orpheus", for: "the photos" }]</code></td>
+</tr>
+<tr>
+<td><code dir="auto">source</code></td>
+<td>Where the guide first appeared, if you moved it here.</td>
+<td><code dir="auto">"https://workshops.hackclub.com/…"</code></td>
+</tr>
+<tr>
+<td><code dir="auto">thumbnail</code></td>
+<td>A picture for the guide’s card and banner: a web address, or a path to a file in <code dir="auto">public/</code>. Without one, the card gets a drawing in its topic’s color. A <code dir="auto">./cover.png</code> next to the guide only shows once the image upload has run after a merge.</td>
+<td><code dir="auto">"https://cdn.hackclub.com/…"</code></td>
+</tr>
+<tr>
+<td><code dir="auto">video</code></td>
+<td>A walkthrough, shown above the guide. It has to be a YouTube link or a link to an <code dir="auto">.mp4</code>, <code dir="auto">.webm</code> or <code dir="auto">.mov</code> file. A Vimeo link here shows nothing, so put it in the body instead.</td>
+<td><code dir="auto">"https://youtu.be/…"</code></td>
+</tr>
+<tr>
+<td><code dir="auto">slides</code></td>
+<td>A slide deck, shown above the guide. Google Slides, Figma, Canva, Pitch and Slides.com links, OneDrive or SharePoint embed links, and PowerPoint files at a web address play in the page. Any other link, such as Keynote, shows as an “Open the slides” link.</td>
+<td><code dir="auto">"https://docs.google.com/presentation/…"</code></td>
+</tr>
+<tr>
+<td><code dir="auto">slides_source</code></td>
+<td>The same deck where people can copy and edit it, when that’s another address. Shows as “Edit your own copy”.</td>
+<td><code dir="auto">"https://www.figma.com/file/…"</code></td>
+</tr>
+<tr>
+<td><code dir="auto">slides_pdf</code></td>
+<td>The deck as a PDF, for when the deck’s site is slow or blocked.</td>
+<td><code dir="auto">"https://cdn.hackclub.com/…"</code></td>
+</tr>
+<tr>
+<td><code dir="auto">notes</code></td>
+<td>Speaker notes, or a sheet to hand out.</td>
+<td><code dir="auto">"https://cdn.hackclub.com/…"</code></td>
+</tr>
+<tr>
+<td><code dir="auto">poster</code></td>
+<td>A poster to hang up before the workshop.</td>
+<td><code dir="auto">"https://cdn.hackclub.com/…"</code></td>
+</tr>
+<tr>
+<td><code dir="auto">parts</code></td>
+<td>For a workshop in parts: the slides, notes and video of each part. <code dir="auto">part: 2</code> belongs to the heading <code dir="auto">## Part 2: …</code>.</td>
+<td><code dir="auto">[{ part: 1, slides: "https://…" }]</code></td>
+</tr>
+<tr>
+<td><code dir="auto">build_next</code></td>
+<td>Up to 3 guide file names, without <code dir="auto">.md</code>, for “What to build next”. Leave it out and the site picks guides for you.</td>
+<td><code dir="auto">["dodge", "pico-8-maze"]</code></td>
+</tr>
+<tr>
+<td><code dir="auto">finish</code></td>
+<td>Set it to <code dir="auto">false</code> to hide the “You built it” card at the end. Reference guides do this.</td>
+<td><code dir="auto">false</code></td>
+</tr>
+<tr>
+<td><code dir="auto">license</code></td>
+<td>The original’s licence, if the guide isn’t under this repo’s. Write <code dir="auto">none</code> if the source has no open licence.</td>
+<td><code dir="auto">"CC BY-SA 4.0"</code></td>
+</tr>
+<tr>
+<td><code dir="auto">changed</code></td>
+<td>Set it when the guide here isn’t the author’s own version any more: <code dir="auto">improved</code> for fixes and new steps, <code dir="auto">rewritten</code> when most of the text is new. The page says so under its title and links the <code dir="auto">source</code>.</td>
+<td><code dir="auto">improved</code></td>
+</tr>
+<tr>
+<td><code dir="auto">imported</code></td>
+<td>Set by the import script on guides it copied in. Leave it off your own.</td>
+<td><code dir="auto">true</code></td>
+</tr>
+</tbody>
+</table>
+<p>A link guide gets no Credits box and no “You built it” card, so <code dir="auto">finish</code> doesn’t matter for it.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-the-build-checks">What the build checks</h2><a class="sl-anchor-link" href="#what-the-build-checks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “What the build checks”</span></a></div>
+<p>The build fails when:</p>
+<ul>
+<li>a guide has no <code dir="auto">difficulty</code>, no <code dir="auto">time</code> or no <code dir="auto">topics</code> (a link guide is exempt from all three),</li>
+<li>a link guide has no <code dir="auto">url</code>, or its <code dir="auto">url</code> doesn’t start with <code dir="auto">http://</code> or <code dir="auto">https://</code>,</li>
+<li><code dir="auto">ysws</code> isn’t the name of a program page,</li>
+<li><code dir="auto">build_next</code> names a guide that doesn’t exist, or lists more than three,</li>
+<li>a field has the wrong kind of value, like a <code dir="auto">difficulty</code> that isn’t one of the three words.</li>
+</ul>
+<p>The message names the file and what to change. What it doesn’t check is topic names. A typo in <code dir="auto">topics</code> goes straight through, so a reviewer has to catch it.</p>
+<p>Under every guide, a Credits box shows <code dir="auto">authors</code>, <code dir="auto">credits</code>, <code dir="auto">source</code>, <code dir="auto">license</code> and the program, with a link to everyone who has edited the file on GitHub.</p>
+<aside aria-label="Linking to a guide on another site?" class="starlight-aside starlight-aside--tip"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" class="starlight-aside__icon"></svg>Linking to a guide on another site?</p><div class="starlight-aside__content"><p>Set <code dir="auto">type: link</code> and <code dir="auto">url:</code>. The guide shows up in the library like any other, and its card opens the link. Give it <code dir="auto">topics</code>, <code dir="auto">difficulty</code> and <code dir="auto">time</code> too, so it turns up under the right topic and filters. The script asks for them anyway.</p></div></aside>b:X
+10:X
+10:C
+0:{"buildId":"MVxvIj5OeoMIZ0Lkn1ALH","data":[{"rsc":["$","$1","c",{"children":[["$","$2",null,{"enter":"page","exit":"page","default":"none","children":["$","div",null,{"className":"lg:sl-flex","children":[["$","$L3",null,{"items":[{"slug":"_top","text":"Overview","children":[]},{"slug":"every-guide-needs","text":"Every guide needs","children":[]},{"slug":"optional-fields","text":"Optional fields","children":[]},{"slug":"what-the-build-checks","text":"What the build checks","children":[]}]}],["$","div",null,{"className":"main-pane","children":["$","main",null,{"data-pagefind-body":"","lang":"en","dir":"ltr","children":[["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":["$","h1",null,{"id":"_top","children":"Front matter (the fields)"}]}]}],["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":[["$","div",null,{"className":"page-body","children":[["$","div",null,{"className":"sl-markdown-content","dangerouslySetInnerHTML":{"__html":"$4"}}],"$L5"]}],"$L6"]}]}]]}]}]]}]}],["$L7","$L8"],"$L9"]}],"isPartial":"$@a","staleTime":"$b","varyParams":null},{"rsc":"$Lc","isPartial":"$@d","staleTime":"$b","varyParams":null},{"rsc":"$Le","isPartial":"$@f","staleTime":"$b","varyParams":"$10"}],"isUpgradeableISRFallback":false,"a":"$@11","rootVaryParams":null,"needsRuntimeRequest":"$@12"}
+13:I[94620,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"ArticleScripts"]
+14:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"OutletBoundary"]
+15:"$Sreact.suspense"
+17:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"ViewportBoundary"]
+18:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"MetadataBoundary"]
+19:I[27201,["/_next/static/chunks/2pbjei0e5584b.js"],"IconMark"]
+1a:I[39756,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+1b:I[37457,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+5:["$","$L13",null,{"id":"docs/write/front-matter"}]
+6:["$","footer",null,{"className":"sl-flex","children":["$","div",null,{"className":"meta sl-flex","children":[["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides/edit/main/src/content/docs/docs/write/front-matter.md","className":"sl-flex print:hidden","children":[["$","svg",null,{"className":"sl-icon","style":{"--sl-icon-size":"1.2em"},"aria-hidden":"true","viewBox":"0 0 24 24"}],"Edit page"]}],["$","p",null,{"children":["Last updated: ",["$","time",null,{"dateTime":"2026-12-29T15:25:25.000Z","children":"Dec 29, 2026"}]]}]]}]}]
+7:["$","script","script-0",{"src":"/_next/static/chunks/1_lkskm9u056r.js","async":true}]
+8:["$","script","script-1",{"src":"/_next/static/chunks/15tifxfsbqmeu.js","async":true}]
+9:["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]
+c:["$","$1","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L18",null,{"children":["$","$15",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Front matter (the fields) | Hack Club Workshops"}],["$","meta","1",{"name":"description","content":"Every field at the top of a guide, what it's for, the values it accepts, and what the build checks."}],["$","meta","2",{"name":"application-name","content":"Hack Club Workshops"}],["$","link","3",{"rel":"canonical","href":"https://guides.dino.icu/docs/write/front-matter/"}],["$","link","4",{"rel":"alternate","type":"text/markdown","href":"https://guides.dino.icu/docs/write/front-matter.md"}],["$","meta","5",{"property":"og:title","content":"Front matter (the fields)"}],["$","meta","6",{"property":"og:description","content":"Every field at the top of a guide, what it's for, the values it accepts, and what the build checks."}],["$","meta","7",{"property":"og:url","content":"https://guides.dino.icu/docs/write/front-matter/"}],["$","meta","8",{"property":"og:site_name","content":"Hack Club Workshops"}],["$","meta","9",{"property":"og:locale","content":"en"}],["$","meta","10",{"property":"og:image","content":"https://guides.dino.icu/og/docs/write/front-matter.jpg"}],["$","meta","11",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"Front matter (the fields), on Hack Club Workshops"}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"Front matter (the fields)"}],["$","meta","18",{"name":"twitter:description","content":"Every field at the top of a guide, what it's for, the values it accepts, and what the build checks."}],["$","meta","19",{"name":"twitter:image","content":"https://guides.dino.icu/og/docs/write/front-matter.jpg"}],["$","meta","20",{"name":"twitter:image:alt","content":"Front matter (the fields), on Hack Club Workshops"}],["$","meta","21",{"name":"twitter:image:type","content":"image/jpeg"}],["$","meta","22",{"name":"twitter:image:width","content":"1200"}],["$","meta","23",{"name":"twitter:image:height","content":"630"}],["$","link","24",{"rel":"icon","href":"/favicon.png","type":"image/png"}],["$","$L19","25",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+e:["$","$1","c",{"children":[null,["$","$L1a",null,{"parallelRouterKey":"children","template":["$","$L1b",null,{}]}]]}]
+12:true
+16:null
+b:300
+b:C
+11:0
+d:"$undefined"
+f:"$undefined"
+a:"$undefined"

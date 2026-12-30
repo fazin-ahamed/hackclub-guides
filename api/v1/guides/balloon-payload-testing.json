@@ -1,0 +1,51 @@
+{
+  "slug": "guides/balloon-payload-testing",
+  "title": "Test a high-altitude balloon payload",
+  "description": "Check battery life, cold and drop survival before your payload flies.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/balloon-payload-testing/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "10 minutes plus test runs",
+  "minutes": 10,
+  "ysws": "apex",
+  "program": {
+    "slug": "apex",
+    "name": "Apex",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/apex/",
+    "site": "https://apex.hackclub.com",
+    "icon": null,
+    "logo": null,
+    "art": null,
+    "color": "#1d4ed8"
+  },
+  "source": "https://github.com/hackclub/apex/blob/main/real-website/src/content/resources/testing.md",
+  "license": "none",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/balloon-payload-testing.svg",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": false
+}

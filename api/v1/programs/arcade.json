@@ -1,0 +1,16 @@
+{
+  "slug": "arcade",
+  "name": "Arcade",
+  "description": "Log the hours you spend on projects and trade the tickets for prizes. It ended in 2024.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/arcade/",
+  "site": "https://hackclub.com/arcade",
+  "icon": null,
+  "logo": "https://guides.dino.icu/programs/arcade/logo.webp",
+  "art": "The logo and background are from the program's listing on hackclub.com/programs.",
+  "color": "#faefd6",
+  "submit": null,
+  "help": null,
+  "guideCount": 0,
+  "guideSlugs": []
+}

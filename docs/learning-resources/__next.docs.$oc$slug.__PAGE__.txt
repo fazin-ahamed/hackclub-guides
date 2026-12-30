@@ -1,0 +1,116 @@
+1:"$Sreact.fragment"
+2:"$Sreact.view_transition"
+3:I[84646,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"Toc"]
+4:T30cc,<p>When a guide stops being enough, these are good places to keep learning. Everything here is free to use (some sites ask you to sign up first). Each topic has its own section, so jump to the one you’re working on.</p>
+<p>Found something great that isn’t here? <a href="/docs/write/update/">Add it</a>: this list is meant to grow.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="web">Web</h2><a class="sl-anchor-link" href="#web"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Web”</span></a></div>
+<ul>
+<li><a href="https://developer.mozilla.org/">MDN Web Docs</a>: the reference for HTML, CSS and JavaScript. When you wonder what a tag or property does, look here first.</li>
+<li><a href="https://web.dev/learn/css/">web.dev Learn CSS</a>: a free course on CSS, from the basics to layout.</li>
+<li><a href="https://javascript.info">javascript.info</a>: the whole JavaScript language, one short chapter at a time.</li>
+<li><a href="https://www.theodinproject.com">The Odin Project</a> and <a href="https://www.freecodecamp.org/learn">freeCodeCamp</a>: full free courses that take you from your first page to full web apps.</li>
+<li><a href="https://flexboxfroggy.com">Flexbox Froggy</a> and <a href="https://cssgridgarden.com">Grid Garden</a>: games that teach CSS layout.</li>
+<li><a href="https://neocities.org/browse">Neocities</a>: browse personal sites for layout ideas.</li>
+</ul>
+<p>On this site: <a href="/guides/guide-to-web-dev-01-html-basics/">HTML Basics</a>, <a href="/guides/guide-to-web-dev-02-css-basics/">CSS Basics</a>, <a href="/guides/guide-to-web-dev-03-javascript-basics/">JavaScript Basics</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="games">Games</h2><a class="sl-anchor-link" href="#games"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Games”</span></a></div>
+<ul>
+<li><a href="https://itch.io/game-assets">itch.io free assets</a>: sprites, tilesets and music with clear licences.</li>
+<li><a href="https://opengameart.org/">OpenGameArt</a>: a large library of free game assets.</li>
+<li><a href="https://kenney.nl/assets">Kenney assets</a>: consistent free art packs that work well in prototypes.</li>
+<li><a href="https://docs.godotengine.org/">Godot documentation</a> and the <a href="https://manual.gamemaker.io/">GameMaker manual</a>.</li>
+<li><a href="https://sprig.hackclub.com">Sprig</a>: Hack Club’s tiny game console, with a browser editor and a gallery of games to remix.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="graphics-and-rendering">Graphics and rendering</h2><a class="sl-anchor-link" href="#graphics-and-rendering"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Graphics and rendering”</span></a></div>
+<ul>
+<li><a href="https://thebookofshaders.com">The Book of Shaders</a>: a gentle, step-by-step introduction to fragment shaders.</li>
+<li><a href="https://www.shadertoy.com">Shadertoy</a>: thousands of shaders you can read and edit in the browser.</li>
+<li><a href="https://lodev.org/cgtutor/raycasting.html">Raycasting tutorial by Lode Vandevenne</a>: how a 3D-looking world can be drawn from a 2D map.</li>
+<li><a href="https://jtsorlinis.github.io/rendering-tutorial/">Rasterisation by Jason Tsorlinis</a>: how triangles become pixels.</li>
+<li><a href="https://www.youtube.com/watch?v=CHYxjpYep_M">Rendering techniques</a> and <a href="https://youtu.be/rUKsjo1nReE">rotation matrices</a>, two video explainers.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="hardware-and-electronics">Hardware and electronics</h2><a class="sl-anchor-link" href="#hardware-and-electronics"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Hardware and electronics”</span></a></div>
+<ul>
+<li><a href="https://hwdocs.hackclub.dev/">Hack Club hardware docs</a>: a collection of hardware guides.</li>
+<li><a href="https://docs.kicad.org/">KiCad documentation</a>: schematic and PCB design references.</li>
+<li><a href="https://learn.adafruit.com/">Adafruit Learn</a> and <a href="https://learn.sparkfun.com/tutorials">SparkFun tutorials</a>: beginner-friendly wiring and component explanations.</li>
+<li><a href="https://docs.arduino.cc/">Arduino docs</a> and <a href="https://www.raspberrypi.com/documentation/">Raspberry Pi documentation</a>: the official guides for both boards.</li>
+<li><a href="https://www.falstad.com/circuit/">Falstad circuit simulator</a>: try a circuit in your browser before you build it.</li>
+</ul>
+<p>On this site, start with <a href="/guides/coral-starting-a-hardware-project/">Starting a hardware project</a>. For design feedback and references, see <a href="/guides/hardware-codex-design-tips/">Design tips</a> and <a href="/guides/macondo-hardware-tools-and-software/">Hardware tools and software</a>.</p>
+<p>When you’re ready to order, <a href="/guides/make-a-bom/">Make a Bill of Materials</a> helps you list and find the parts, and <a href="/guides/jlcpcb-order-settings/">What the JLCPCB order settings mean</a> covers the board. Prices change, so check them before you pay.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="cad-and-3d-printing">CAD and 3D printing</h2><a class="sl-anchor-link" href="#cad-and-3d-printing"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “CAD and 3D printing”</span></a></div>
+<ul>
+<li><a href="https://learn.onshape.com/">Onshape Learning Center</a>: free courses for Onshape, a CAD tool that runs in the browser.</li>
+<li><a href="https://help.autodesk.com/view/fusion360/ENU/courses/">Fusion learning courses</a>: Autodesk’s own step-by-step courses for Fusion.</li>
+<li><a href="https://www.tinkercad.com/learn">Tinkercad lessons</a>: the easiest place to start 3D design.</li>
+<li><a href="https://www.youtube.com/@ProductDesignOnline">Product Design Online</a>: YouTube playlists that teach Fusion from scratch.</li>
+<li><a href="https://www.youtube.com/@MakersMuse">Maker’s Muse</a> and <a href="https://www.youtube.com/@CNCKitchen">CNC Kitchen</a>: YouTube channels on designing parts that print well, and testing how strong prints are.</li>
+<li><a href="https://www.printables.com">Printables</a>: free models to print, remix and learn from.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="python-and-the-terminal">Python and the terminal</h2><a class="sl-anchor-link" href="#python-and-the-terminal"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Python and the terminal”</span></a></div>
+<ul>
+<li><a href="https://docs.python.org/3/tutorial/">The Python tutorial</a>: the official introduction to Python.</li>
+<li><a href="https://automatetheboringstuff.com">Automate the Boring Stuff with Python</a>: a free book of useful Python scripts.</li>
+<li><a href="https://missing.csail.mit.edu">The Missing Semester</a>: MIT’s free course on the shell, editors, Git and other tools nobody teaches.</li>
+<li><a href="https://explainshell.com">explainshell</a>: paste a terminal command to see what each part does.</li>
+<li><a href="https://doc.rust-lang.org/book/">The Rust Book</a> and <a href="https://go.dev/tour/">A Tour of Go</a>: the official ways in to Rust and Go.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="servers-and-self-hosting">Servers and self-hosting</h2><a class="sl-anchor-link" href="#servers-and-self-hosting"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Servers and self-hosting”</span></a></div>
+<ul>
+<li><a href="https://docs.docker.com/get-started/">Docker’s getting started guide</a>: containers explained, with hands-on steps.</li>
+<li><a href="https://github.com/awesome-selfhosted/awesome-selfhosted">awesome-selfhosted</a> and <a href="https://selfh.st">selfh.st</a>: huge lists of software you can run on your own server.</li>
+</ul>
+<p>On this site: the <a href="/?topic=Web&amp;section=Servers%20and%20APIs#guides">Servers and APIs</a> guides, starting with <a href="/guides/cloudfall-self-hosting-basics/">Self-hosting basics</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="apis">APIs</h2><a class="sl-anchor-link" href="#apis"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “APIs”</span></a></div>
+<ul>
+<li><a href="https://github.com/public-apis/public-apis">Public APIs</a>: a long list of free APIs to build with, sorted by subject.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch">MDN’s guide to fetch</a>: how to call an API from JavaScript.</li>
+</ul>
+<p>On this site: start with <a href="/guides/learn-how-to-use-an-api/">Learn how to use an API</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="ai">AI</h2><a class="sl-anchor-link" href="#ai"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “AI”</span></a></div>
+<ul>
+<li><a href="https://course.fast.ai">Practical Deep Learning for Coders</a>: a free course that gets you training models in the first lesson.</li>
+<li><a href="https://huggingface.co/learn">Hugging Face Learn</a>: free courses on language models, agents and more.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="writing-and-shipping">Writing and shipping</h2><a class="sl-anchor-link" href="#writing-and-shipping"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Writing and shipping”</span></a></div>
+<ul>
+<li><a href="https://www.markdownguide.org/cheat-sheet/">Markdown Guide cheat sheet</a>: a quick Markdown reference for a README.</li>
+<li><a href="https://choosealicense.com/">Choose a License</a>: help choosing an open-source licence.</li>
+<li><a href="https://git-scm.com/docs">Git reference</a>, <a href="https://learngitbranching.js.org">Learn Git Branching</a> (a visual game) and <a href="https://skills.github.com">GitHub Skills</a> (hands-on courses on GitHub).</li>
+</ul>
+<p>On this site: <a href="/guides/markdown-files/">Write a README and Markdown files</a>.</p>
+<p>For project documentation, see <a href="/guides/trek-journaling/">Keep a Useful Project Journal</a>. It was written for Trek, so treat its review requirements as program-specific.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="hack-club">Hack Club</h2><a class="sl-anchor-link" href="#hack-club"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Hack Club”</span></a></div>
+<ul>
+<li><a href="https://hackclub.com/slack/">Hack Club Slack</a>: ask questions and share what you build with thousands of teenagers who code.</li>
+<li><a href="https://jams.hackclub.com">Hack Club Jams</a> and the <a href="https://www.youtube.com/@hackclubhq">Hack Club YouTube channel</a>: more projects and recorded workshops.</li>
+</ul>
+<p>On this site, explore <a href="/guides/pixl-130-first-site/">Your first site</a>, <a href="/guides/godot-platformer/">a Godot platformer</a>, <a href="/guides/make-a-game-in-gamemaker/">a GameMaker platformer</a>, and <a href="/guides/markdown-files/">Write a README and Markdown files</a>.</p>
+<p>This list started from <a href="https://github.com/hackclub/embassy/blob/main/content/guides/more-resources.md">Embassy’s resources page</a>, copyright (c) 2026 cloudglides. The source repository’s <a href="https://github.com/hackclub/embassy/blob/main/LICENSE">MIT License</a> is also included <a href="/licenses/embassy-MIT.txt">here</a>.</p>b:X
+10:X
+10:C
+0:{"buildId":"MVxvIj5OeoMIZ0Lkn1ALH","data":[{"rsc":["$","$1","c",{"children":[["$","$2",null,{"enter":"page","exit":"page","default":"none","children":["$","div",null,{"className":"lg:sl-flex","children":[["$","$L3",null,{"items":[{"slug":"_top","text":"Overview","children":[]},{"slug":"web","text":"Web","children":[]},{"slug":"games","text":"Games","children":[]},{"slug":"graphics-and-rendering","text":"Graphics and rendering","children":[]},{"slug":"hardware-and-electronics","text":"Hardware and electronics","children":[]},{"slug":"cad-and-3d-printing","text":"CAD and 3D printing","children":[]},{"slug":"python-and-the-terminal","text":"Python and the terminal","children":[]},{"slug":"servers-and-self-hosting","text":"Servers and self-hosting","children":[]},{"slug":"apis","text":"APIs","children":[]},{"slug":"ai","text":"AI","children":[]},{"slug":"writing-and-shipping","text":"Writing and shipping","children":[]},{"slug":"hack-club","text":"Hack Club","children":[]}]}],["$","div",null,{"className":"main-pane","children":["$","main",null,{"data-pagefind-body":"","lang":"en","dir":"ltr","children":[["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":["$","h1",null,{"id":"_top","children":"Learning resources"}]}]}],["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":[["$","div",null,{"className":"page-body","children":[["$","div",null,{"className":"sl-markdown-content","dangerouslySetInnerHTML":{"__html":"$4"}}],"$L5"]}],"$L6"]}]}]]}]}]]}]}],["$L7","$L8"],"$L9"]}],"isPartial":"$@a","staleTime":"$b","varyParams":null},{"rsc":"$Lc","isPartial":"$@d","staleTime":"$b","varyParams":null},{"rsc":"$Le","isPartial":"$@f","staleTime":"$b","varyParams":"$10"}],"isUpgradeableISRFallback":false,"a":"$@11","rootVaryParams":null,"needsRuntimeRequest":"$@12"}
+13:I[94620,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"ArticleScripts"]
+14:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"OutletBoundary"]
+15:"$Sreact.suspense"
+17:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"ViewportBoundary"]
+18:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"MetadataBoundary"]
+19:I[27201,["/_next/static/chunks/2pbjei0e5584b.js"],"IconMark"]
+1a:I[39756,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+1b:I[37457,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+5:["$","$L13",null,{"id":"docs/learning-resources"}]
+6:["$","footer",null,{"className":"sl-flex","children":["$","div",null,{"className":"meta sl-flex","children":[["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides/edit/main/src/content/docs/docs/learning-resources.md","className":"sl-flex print:hidden","children":[["$","svg",null,{"className":"sl-icon","style":{"--sl-icon-size":"1.2em"},"aria-hidden":"true","viewBox":"0 0 24 24"}],"Edit page"]}],["$","p",null,{"children":["Last updated: ",["$","time",null,{"dateTime":"2026-12-30T19:56:52.000Z","children":"Dec 30, 2026"}]]}]]}]}]
+7:["$","script","script-0",{"src":"/_next/static/chunks/1_lkskm9u056r.js","async":true}]
+8:["$","script","script-1",{"src":"/_next/static/chunks/15tifxfsbqmeu.js","async":true}]
+9:["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]
+c:["$","$1","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L18",null,{"children":["$","$15",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Learning resources | Hack Club Workshops"}],["$","meta","1",{"name":"description","content":"Free places to keep learning, grouped by topic: web, games, graphics, hardware, CAD and 3D printing, Python and the terminal, servers, APIs, AI, and shipping your project."}],["$","meta","2",{"name":"application-name","content":"Hack Club Workshops"}],["$","link","3",{"rel":"canonical","href":"https://guides.dino.icu/docs/learning-resources/"}],["$","link","4",{"rel":"alternate","type":"text/markdown","href":"https://guides.dino.icu/docs/learning-resources.md"}],["$","meta","5",{"property":"og:title","content":"Learning resources"}],["$","meta","6",{"property":"og:description","content":"Free places to keep learning, grouped by topic: web, games, graphics, hardware, CAD and 3D printing, Python and the terminal, servers, APIs, AI, and shipping your project."}],["$","meta","7",{"property":"og:url","content":"https://guides.dino.icu/docs/learning-resources/"}],["$","meta","8",{"property":"og:site_name","content":"Hack Club Workshops"}],["$","meta","9",{"property":"og:locale","content":"en"}],["$","meta","10",{"property":"og:image","content":"https://guides.dino.icu/og/docs/learning-resources.jpg"}],["$","meta","11",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"Learning resources, on Hack Club Workshops"}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"Learning resources"}],["$","meta","18",{"name":"twitter:description","content":"Free places to keep learning, grouped by topic: web, games, graphics, hardware, CAD and 3D printing, Python and the terminal, servers, APIs, AI, and shipping your project."}],["$","meta","19",{"name":"twitter:image","content":"https://guides.dino.icu/og/docs/learning-resources.jpg"}],["$","meta","20",{"name":"twitter:image:alt","content":"Learning resources, on Hack Club Workshops"}],["$","meta","21",{"name":"twitter:image:type","content":"image/jpeg"}],["$","meta","22",{"name":"twitter:image:width","content":"1200"}],["$","meta","23",{"name":"twitter:image:height","content":"630"}],["$","link","24",{"rel":"icon","href":"/favicon.png","type":"image/png"}],["$","$L19","25",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+e:["$","$1","c",{"children":[null,["$","$L1a",null,{"parallelRouterKey":"children","template":["$","$L1b",null,{}]}]]}]
+12:true
+16:null
+b:300
+b:C
+11:0
+d:"$undefined"
+f:"$undefined"
+a:"$undefined"

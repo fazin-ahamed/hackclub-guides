@@ -1,0 +1,55 @@
+{
+  "slug": "guides/raycast-extension-macos",
+  "title": "Build a Raycast extension",
+  "description": "Build a weather extension for Raycast on a Mac or on Windows and learn how extensions work.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/raycast-extension-macos/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Sam Liu",
+      "github": "samdev-7"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "TypeScript",
+    "React"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": "cmd-k",
+  "program": {
+    "slug": "cmd-k",
+    "name": "cmd + k",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/cmd-k/",
+    "site": "https://cmd-k.hackclub.com",
+    "icon": null,
+    "logo": null,
+    "art": null,
+    "color": "#ff6363"
+  },
+  "source": "https://github.com/hackclub/cmd-k/blob/main/src/routes/guide/mac/+page.svx",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/raycast-extension-macos.svg",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": false
+}

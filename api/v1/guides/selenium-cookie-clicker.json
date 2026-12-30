@@ -1,0 +1,54 @@
+{
+  "slug": "guides/selenium-cookie-clicker",
+  "title": "Automate Cookie Clicker with Python and Selenium",
+  "description": "Write a script that drives a real browser to click cookies and buy buildings.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/selenium-cookie-clicker/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Aditya"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Bots",
+    "Tools"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": "hackmas",
+  "program": {
+    "slug": "hackmas",
+    "name": "Hackmas",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/hackmas/",
+    "site": null,
+    "icon": null,
+    "logo": null,
+    "art": null,
+    "color": "#14532d"
+  },
+  "source": "https://github.com/hackclub/hackmas-day-8/blob/main/README.md",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/selenium-cookie-clicker.svg",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": false
+}

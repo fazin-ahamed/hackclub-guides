@@ -1,0 +1,171 @@
+1:"$Sreact.fragment"
+2:I[39756,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+3:I[37457,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+4:I[22016,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],""]
+5:I[13041,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"Search"]
+10:I[68027,["/_next/static/chunks/2pbjei0e5584b.js"],"default",1]
+:HL["/_next/static/chunks/1tz3j8wyuekpe.css","style"]
+:HL["/_next/static/chunks/09-op3re2diw9.css","style"]
+:HC["/",""]
+:HL["/_next/static/media/flag-standalone.2ltiysy_0xk7b.svg","image"]
+e:X
+0:{"P":null,"c":["","conduct","chinese",""],"q":"","i":false,"f":[[["",{"children":["(plain)",{"children":[["path","conduct/chinese","c",["api","covers","docs","external-preview","guides","hackclub","heidi","library.json","llms-full.txt","llms.txt","md","og","orpheus","preview","workshops.json","ysws"]],{"children":["__PAGE__",{},"$undefined","$undefined",4608]},"$undefined","$undefined",4608]},"$undefined","$undefined",4608]},"$undefined","$undefined",4624],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1tz3j8wyuekpe.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/09-op3re2diw9.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/2pbjei0e5584b.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","dir":"ltr","data-theme":"dark","data-scroll-behavior":"smooth","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(d){var get=function(k){try{return localStorage.getItem(k)}catch(e){}};\nvar t=get('starlight-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');\nd.theme=t==='light'?'light':'dark';if(get('guides:sidebar')==='hidden')d.sidebar='hidden'})(document.documentElement.dataset)"}}]}],["$","body",null,{"children":[["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","a",null,{"className":"sl-skip-link","href":"#_top","children":"Skip to content"}],["$","div",null,{"className":"page sl-flex","children":[["$","header",null,{"className":"header","children":["$","div",null,{"className":"header-bar","children":["$undefined",["$","div",null,{"className":"rest","children":["$","div",null,{"className":"header","children":[["$","div",null,{"className":"title-wrapper sl-flex","children":["$","$L4",null,{"href":"/","className":"site-title brand","children":[["$","img",null,{"src":"/_next/static/media/flag-standalone.2ltiysy_0xk7b.svg","width":526,"height":184,"alt":"Hack Club"}],["$","span",null,{"translate":"no","children":"Workshops"}]]}]}],["$","div",null,{"className":"sl-flex print:hidden","children":["$","$L5",null,{}]}],["$","div",null,{"className":"sl-hidden md:sl-flex print:hidden right-group","children":[["$","div",null,{"className":"sl-flex social-icons","children":[["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides","rel":"me noopener noreferrer","target":"_blank","className":"sl-flex","children":[["$","span",null,{"className":"sr-only","children":"GitHub"}],["$","svg",null,{"className":"sl-icon","aria-hidden":"true","width":"16","height":"16","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"}]}]]}],["$","a",null,{"href":"https://hackclub.com/slack","rel":"me noopener noreferrer","target":"_blank","className":"sl-flex","children":[["$","span",null,{"className":"sr-only","children":"Hack Club Slack"}],["$","svg",null,{"className":"sl-icon","aria-hidden":"true","width":"16","height":"16","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52Zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313ZM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834Zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312Zm10.122 2.521a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834Zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312Zm-2.523 10.122a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52Zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313Z"}]}]]}]]}],"$L6"]}]]}]}]]}]}],"$undefined","$L7"]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}],"$L8","$L9","$La"]}]]}]]}],{"children":["$Lb",{"children":["$Lc",{"children":["$Ld",{},null,false,null]},null,false,"$e"]},null,false,null]},null,false,null],"$Lf",false]],"m":"$undefined","G":["$10",["$L11","$L12"]],"S":true,"h":null,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"MVxvIj5OeoMIZ0Lkn1ALH"}
+13:I[28093,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"ThemeMenu"]
+14:"$Sreact.view_transition"
+15:I[44213,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/0ipt7xlvm4xrg.js","/_next/static/chunks/1e21_xfvjqtlk.js"],"LostGuide"]
+16:I[27961,["/_next/static/chunks/2pbjei0e5584b.js"],"SiteScripts"]
+17:I[61143,["/_next/static/chunks/2pbjei0e5584b.js"],"IconMotion"]
+18:I[79520,["/_next/static/chunks/2pbjei0e5584b.js"],""]
+1f:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"OutletBoundary"]
+20:"$Sreact.suspense"
+22:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"ViewportBoundary"]
+24:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"MetadataBoundary"]
+6:["$","$L13",null,{}]
+7:["$","div",null,{"className":"main-frame","children":["$","$14",null,{"enter":"page","exit":"page","default":"none","children":["$","div",null,{"className":"lg:sl-flex","children":["$undefined",["$","div",null,{"className":"main-pane","children":["$","main",null,{"data-pagefind-body":"$undefined","lang":"en","dir":"ltr","children":[["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":"$undefined"}]}],["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":[["$","div",null,{"className":"page-body","children":["$","div",null,{"className":"sl-markdown-content","children":["$","div",null,{"className":"standalone not-content","children":[["$","h1",null,{"id":"_top","children":[["$","span",null,{"className":"code","aria-hidden":"true","children":[["$","span",null,{"className":"digit","children":"4"}],["$","span",null,{"className":"digit zero","data-zero":"","children":"0"}],["$","span",null,{"className":"digit","children":"4"}]]}],["$","span",null,{"className":"sr-only","children":"404. "}],["$","span",null,{"className":"line","children":"Sorry, you can't find Heidi or Orpheus here."}]]}],["$","$L15",null,{"children":["$","ul",null,{"className":"actions","children":[["$","li",null,{"children":["$","$L4",null,{"className":"pill main","href":"/","children":"Back to the guides"}]}],["$","li",null,{"children":["$","$L4",null,{"className":"pill","href":"/orpheus/","children":"Meet Orpheus, Hack Club's dinosaur"}]}],["$","li",null,{"children":["$","$L4",null,{"className":"pill","href":"/heidi/","children":"Meet Heidi the raccoon"}]}]]}]}]]}]}]}],["$","footer",null,{"className":"sl-flex","children":["$","div",null,{"className":"meta sl-flex","children":["$undefined","$undefined"]}]}]]}]}]]}]}]]}]}]}]
+8:["$","$L16",null,{}]
+9:["$","$L17",null,{}]
+a:["$","$L18",null,{"src":"/code-blocks.js","strategy":"lazyOnload","type":"module"}]
+b:["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/3tuj-y5g2fp72.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/1e21_xfvjqtlk.js","async":true,"nonce":"$undefined"}]],[["$","a",null,{"className":"sl-skip-link","href":"#_top","children":"Skip to content"}],["$","div",null,{"className":"page sl-flex","children":[["$","header",null,{"className":"header","children":["$","div",null,{"className":"header-bar","children":["$undefined",["$","div",null,{"className":"rest","children":["$","div",null,{"className":"header","children":[["$","div",null,{"className":"title-wrapper sl-flex","children":["$","$L4",null,{"href":"/","className":"site-title brand","children":[["$","img",null,{"src":"/_next/static/media/flag-standalone.2ltiysy_0xk7b.svg","width":526,"height":184,"alt":"Hack Club"}],["$","span",null,{"translate":"no","children":"Workshops"}]]}]}],["$","div",null,{"className":"sl-flex print:hidden","children":["$","$L5",null,{}]}],["$","div",null,{"className":"sl-hidden md:sl-flex print:hidden right-group","children":[["$","div",null,{"className":"sl-flex social-icons","children":[["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides","rel":"me noopener noreferrer","target":"_blank","className":"sl-flex","children":[["$","span",null,{"className":"sr-only","children":"GitHub"}],["$","svg",null,{"className":"sl-icon","aria-hidden":"true","width":"16","height":"16","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"}]}]]}],["$","a",null,{"href":"https://hackclub.com/slack","rel":"me noopener noreferrer","target":"_blank","className":"sl-flex","children":[["$","span",null,{"className":"sr-only","children":"Hack Club Slack"}],["$","svg",null,{"className":"sl-icon","aria-hidden":"true","width":"16","height":"16","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52Zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313ZM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834Zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312Zm10.122 2.521a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834Zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312Zm-2.523 10.122a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52Zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313Z"}]}]]}]]}],["$","$L13",null,{}]]}]]}]}]]}]}],"$undefined",["$","div",null,{"className":"main-frame","children":["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","a",null,{"className":"sl-skip-link","href":"#_top","children":"Skip to content"}],["$","div",null,{"className":"page sl-flex","children":[["$","header",null,{"className":"header","children":["$","div",null,{"className":"header-bar","children":["$undefined",["$","div",null,{"className":"rest","children":["$","div",null,{"className":"header","children":[["$","div",null,{"className":"title-wrapper sl-flex","children":["$","$L4",null,{"href":"/","className":"site-title brand","children":["$L19","$L1a"]}]}],"$L1b","$L1c"]}]}]]}]}],"$undefined","$L1d"]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]]]}]
+c:["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+d:["$","$1","c",{"children":["$L1e",[["$","script","script-0",{"src":"/_next/static/chunks/1_lkskm9u056r.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/15tifxfsbqmeu.js","async":true,"nonce":"$undefined"}]],["$","$L1f",null,{"children":["$","$20",null,{"name":"Next.MetadataOutlet","children":"$@21"}]}]]}]
+f:["$","$1","h",{"children":[null,["$","$L22",null,{"children":"$L23"}],["$","div",null,{"hidden":true,"children":["$","$L24",null,{"children":["$","$20",null,{"name":"Next.Metadata","children":"$L25"}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+11:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1tz3j8wyuekpe.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+12:["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/09-op3re2diw9.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+e:C
+19:["$","img",null,{"src":"/_next/static/media/flag-standalone.2ltiysy_0xk7b.svg","width":526,"height":184,"alt":"Hack Club"}]
+1a:["$","span",null,{"translate":"no","children":"Workshops"}]
+1b:["$","div",null,{"className":"sl-flex print:hidden","children":["$","$L5",null,{}]}]
+1c:["$","div",null,{"className":"sl-hidden md:sl-flex print:hidden right-group","children":[["$","div",null,{"className":"sl-flex social-icons","children":[["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides","rel":"me noopener noreferrer","target":"_blank","className":"sl-flex","children":[["$","span",null,{"className":"sr-only","children":"GitHub"}],["$","svg",null,{"className":"sl-icon","aria-hidden":"true","width":"16","height":"16","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"}]}]]}],["$","a",null,{"href":"https://hackclub.com/slack","rel":"me noopener noreferrer","target":"_blank","className":"sl-flex","children":[["$","span",null,{"className":"sr-only","children":"Hack Club Slack"}],["$","svg",null,{"className":"sl-icon","aria-hidden":"true","width":"16","height":"16","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52Zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313ZM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834Zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312Zm10.122 2.521a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834Zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312Zm-2.523 10.122a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52Zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313Z"}]}]]}]]}],["$","$L13",null,{}]]}]
+1d:["$","div",null,{"className":"main-frame","children":["$","$14",null,{"enter":"page","exit":"page","default":"none","children":["$","div",null,{"className":"lg:sl-flex","children":["$undefined",["$","div",null,{"className":"main-pane","children":["$","main",null,{"data-pagefind-body":"$undefined","lang":"en","dir":"ltr","children":[["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":"$undefined"}]}],["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":[["$","div",null,{"className":"page-body","children":["$","div",null,{"className":"sl-markdown-content","children":["$","div",null,{"className":"standalone not-content","children":[["$","h1",null,{"id":"_top","children":[["$","span",null,{"className":"code","aria-hidden":"true","children":[["$","span",null,{"className":"digit","children":"4"}],["$","span",null,{"className":"digit zero","data-zero":"","children":"0"}],["$","span",null,{"className":"digit","children":"4"}]]}],["$","span",null,{"className":"sr-only","children":"404. "}],["$","span",null,{"className":"line","children":"Sorry, you can't find Heidi or Orpheus here."}]]}],["$","$L15",null,{"children":["$","ul",null,{"className":"actions","children":[["$","li",null,{"children":["$","$L4",null,{"className":"pill main","href":"/","children":"Back to the guides"}]}],["$","li",null,{"children":["$","$L4",null,{"className":"pill","href":"/orpheus/","children":"Meet Orpheus, Hack Club's dinosaur"}]}],["$","li",null,{"children":["$","$L4",null,{"className":"pill","href":"/heidi/","children":"Meet Heidi the raccoon"}]}]]}]}]]}]}]}],["$","footer",null,{"className":"sl-flex","children":["$","div",null,{"className":"meta sl-flex","children":["$undefined","$undefined"]}]}]]}]}]]}]}]]}]}]}]
+23:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+26:I[84646,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"Toc"]
+27:T30e3,<div class="sl-heading-wrapper level-h2"><h2 id="tldr-简述">TL;DR (简述)</h2><a class="sl-anchor-link" href="#tldr-简述"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “TL;DR (简述)”</span></a></div>
+<ul>
+<li>以尊重和善意对待每个人。</li>
+<li>在沟通时要深思熟虑。</li>
+<li>不要进行破坏性或煽动性的行为。</li>
+<li>如果您遇到问题，请发送邮件至 <a href="mailto:conduct@hackclub.com">conduct@hackclub.com</a>。</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="为什么要有行为准则">为什么要有行为准则？</h2><a class="sl-anchor-link" href="#为什么要有行为准则"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “为什么要有行为准则？”</span></a></div>
+<p>Hack Club 的社区包括来自不同背景的人。Hack Club 贡献者致力于为所有人提供一个友好、安全和受欢迎的环境，无论年龄、残疾、性别、国籍、种族、宗教、性取向或类似的个人特征。</p>
+<p>行为准则的第一个目标是指定一个基本的行为标准，使具有不同社会价值观和沟通风格的人能够有效、富有成效和相互尊重地进行交流。</p>
+<p>第二个目标是在社区中出现冲突时提供解决机制。</p>
+<p>行为准则的第三个目标是让我们的社区欢迎来自不同背景的人。多样性对于建立一个繁荣的社区至关重要；为了 Hack Club 的成功，它需要来自各种背景的黑客。</p>
+<p>话虽如此，一个健康的社区必须允许分歧和辩论。行为准则不是人们用来压制与他们意见不同的人的机制。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="行为准则适用于哪里">行为准则适用于哪里？</h2><a class="sl-anchor-link" href="#行为准则适用于哪里"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “行为准则适用于哪里？”</span></a></div>
+<p><a id="where-does-the-code-of-conduct-apply"></a></p>
+<p>如果您以任何方式加入或为 Hack Club 生态系统做出贡献，我们鼓励您在这样做时遵守行为准则。</p>
+<p>行为准则的明确执行适用于所有官方的 Hack Club 在线团体、面对面会议和活动，包括：</p>
+<ul>
+<li><a href="https://hackclub.com/slack/">Slack</a></li>
+<li><a href="https://events.hackclub.com/">活动</a>，包括 <a href="https://hackclub.com/amas/">AMA</a>、<a href="https://hackclub.com/night/">Hack Night</a> 和 Slack 上的 Zoom 通话</li>
+<li><a href="https://github.com/hackclub">GitHub 项目</a></li>
+<li>俱乐部会议</li>
+</ul>
+<p>任何与 HQ 相关的人都必须在所有情况下遵守和示范行为准则，包括明确执行的地方和其他空间。对于任何与 HQ 相关的人，标准更高。</p>
+<p>鼓励其他 Hack Club 团体（如黑客马拉松、会议、聚会和其他非官方论坛）采用此行为准则。这些团体必须提供自己的版主和/或工作组（见下文）。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="黑客价值观">黑客价值观</h2><a class="sl-anchor-link" href="#黑客价值观"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “黑客价值观”</span></a></div>
+<p>这些是 Hack Club 社区中的人们应该追求的价值观。</p>
+<ul>
+<li>友好和热情</li>
+<li>有耐心
+<ul>
+<li>记住，人们有不同的沟通风格，并非每个人都在使用母语（意思和语气可能在翻译中丢失）。</li>
+</ul>
+</li>
+<li>深思熟虑
+<ul>
+<li>富有成效的沟通需要努力。想想您的话会如何被解释。</li>
+<li>记住，有时最好完全不发表评论。</li>
+</ul>
+</li>
+<li>尊重他人
+<ul>
+<li>特别是尊重意见分歧。</li>
+</ul>
+</li>
+<li>宽容大度
+<ul>
+<li>善意地解释他人的论点，不要刻意寻求分歧。</li>
+<li>当我们确实有分歧时，试着理解为什么。</li>
+</ul>
+</li>
+<li>避免破坏性行为：
+<ul>
+<li>跑题：保持话题；如果您想谈论其他事情，请开始新的对话。</li>
+<li>非建设性批评：不要仅仅谴责现状；提供——或至少征求——关于如何改进事物的建议。</li>
+<li>讽刺（简洁、无益、尖刻的评论）</li>
+<li>讨论可能令人反感或敏感的话题；这往往会导致不必要的冲突。</li>
+<li>微侵犯：简短而常见的言语、行为和环境侮辱，向个人或群体传达敌意、贬低或负面的轻视和侮辱。</li>
+</ul>
+</li>
+</ul>
+<p>人是复杂的。您应该预期会被误解并误解他人；当这不可避免地发生时，请抵制防御或归咎的冲动。尽量不要在没有冒犯意图的地方感到被冒犯。给人们以怀疑的好处。即使意图是挑衅，也不要上当。_所有各方_都有责任在冲突出现时缓和冲突。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="不受欢迎的行为">不受欢迎的行为</h2><a class="sl-anchor-link" href="#不受欢迎的行为"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “不受欢迎的行为”</span></a></div>
+<p>这些行为在 Hack Club 空间中是明确禁止的：</p>
+<ul>
+<li>表达或煽动：
+<ul>
+<li>侮辱性、贬低性、仇恨性或威胁性言论；</li>
+<li>基于年龄、国籍、种族、（残）疾、性别（身份或表达）、性取向、宗教或类似个人特征的歧视；</li>
+<li>欺凌或系统性骚扰；</li>
+<li>不受欢迎的性挑逗，包括露骨的性内容。</li>
+</ul>
+</li>
+<li>为活动、公司、组织等做广告或招募 - 除非得到 Hack Club HQ 的特别许可。</li>
+<li>发布破坏社区环境的垃圾邮件类内容。</li>
+<li>通过虚假信息、身份或借口收集资金或资源来欺诈 Hack Club，包括 HCB。这被视为<strong>第三次违规</strong>，可能导致致电<strong>您的学校管理部门</strong>。</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="管理和执行">管理和执行</h2><a class="sl-anchor-link" href="#管理和执行"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “管理和执行”</span></a></div>
+<p>请理解，言语和行为会产生后果，不可接受的行为将不会被容忍。当您参与<a href="#where-does-the-code-of-conduct-apply">行为准则适用的区域</a>时，您应该本着”黑客价值观”的精神行事。如果您的行为明确被行为准则禁止，您将收到警告并被要求停止，您的消息可能会被社区版主删除。重复违规可能导致暂时或永久禁止进入社区。</p>
+<ul>
+<li>在您第一次违规时，您将收到我们社区版主的书面通知。根据报告行为的严重程度，您可能会被要求道歉，无论是公开还是直接向您冒犯的一方道歉。</li>
+<li>第二次违规时，您将被暂时从社区中移除。临时禁令的期限可能从 3 天到一个月不等，根据报告行为的严重性决定。请注意，此禁令<strong>并不表示您不再受社区欢迎</strong> - 它代表对您行为的正式警告。</li>
+<li>第三次违规时，您可能会被要求离开社区。您的帐户可能会被无限期暂停，您可能会被公开识别。</li>
+</ul>
+<p>此程序仅作为我们社区行为管理和执行的一般指南。在任何情况下，工作组或 Hack Club 的工作人员都可以采取我们认为适当的任何行动，包括立即从社区中移除。被禁止进入 Hack Club 社区也可能会阻止您参加我们的社区活动，包括但不限于：当地俱乐部会议、黑客马拉松或挑战。</p>
+<p>请理解，我们在任何情况下都不会限制您联系<a href="#working-group">行为准则工作组</a>的能力。如果您对我们的决定有任何疑问或担忧，请直接与我们联系。如果您的 Slack 帐户被暂停，请直接发送电子邮件至 <a href="mailto:conduct@hackclub.com">conduct@hackclub.com</a>。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="工作组">工作组</h2><a class="sl-anchor-link" href="#工作组"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “工作组”</span></a></div>
+<p><a id="working-group"></a></p>
+<p>工作组负责处理与行为相关的问题。他们的使命是缓和冲突，并尝试解决问题，使各方满意。对于所有<a href="#where-does-the-code-of-conduct-apply">与 Hack Club HQ 相关和/或维护的项目</a>，工作组由 <a href="https://hackclub.com/team/">Hack Club 员工团队</a>和<a href="https://app.slack.com/client/T0266FRGM/C01D7AHKMPF">消防部门</a>组成。处理每次违规的具体团队成员取决于问题的位置和性质。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="报告问题">报告问题</h2><a class="sl-anchor-link" href="#报告问题"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “报告问题”</span></a></div>
+<p>如果您遇到与行为相关的问题，您应该使用下面描述的流程向工作组报告。<strong>不要</strong>公开发布有关该问题的信息或试图煽动针对特定个人或团体的情绪。</p>
+<ul>
+<li>发送邮件至 <a href="mailto:conduct@hackclub.com">conduct@hackclub.com</a>
+<ul>
+<li>您的消息将到达工作组。</li>
+<li>报告在工作组内是保密的。</li>
+<li>如果您选择保持匿名，那么工作组无法通知您报告的结果。</li>
+<li>如果您不愿意联系整个小组，可以直接联系小组的一名成员。然后，该成员将向整个工作组提出问题，保护报告者的隐私（如果需要）。</li>
+<li>如果您的报告涉及工作组的成员，他们将被排除在工作组关于该报告的讨论之外。</li>
+<li>工作组将努力谨慎和敏感地处理报告，保护相关各方的隐私，并避免利益冲突。</li>
+</ul>
+</li>
+<li>您应该在 48 小时内收到回复（可能更快）。（如果您选择联系单个工作组成员，可能需要更长时间才能收到回复。）</li>
+<li>工作组将开会审查事件并确定发生了什么。
+<ul>
+<li>在报告事件的人允许的情况下，工作组可能会联系其他社区成员以获取更多背景信息。</li>
+<li>工作组将决定如何采取行动。这些可能包括：
+<ul>
+<li>什么都不做。</li>
+<li>要求私下或公开道歉。</li>
+<li>私下或公开警告。</li>
+<li>强制休假（例如，要求某人在一周内不使用 Slack 或 GitHub 项目）。</li>
+<li>永久或临时禁止进入部分或所有 Hack Club 空间。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>工作组将联系原始报告者，让他们知道决定。</li>
+<li>可以向工作组或其任何成员直接提出对决定的上诉。</li>
+</ul>
+<p><strong>请注意，行为准则和工作组的目标是以最和谐的方式解决冲突</strong>。我们希望在大多数情况下，问题可以通过礼貌的讨论和相互协议来解决。禁令和其他强制措施只能作为最后的手段。</p>
+<p>对行为准则的更改应通过<a href="https://github.com/hackclub/hackclub/issues/new">创建 issue</a> 或对此文档进行 pull request 来提出。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="致谢">致谢</h2><a class="sl-anchor-link" href="#致谢"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “致谢”</span></a></div>
+<p>这改编自 <a href="https://github.com/golang/go/commit/aa487e66f869785837275ee20441a53888a51bb2">Go 的行为准则</a>。值得注意的是，Go 行为准则的许多部分都是从 Django、FreeBSD 和 Rust 项目的行为准则文档中采用的。</p>1e:["$","$14",null,{"enter":"page","exit":"page","default":"none","children":["$","div",null,{"className":"lg:sl-flex","children":[["$","$L26",null,{"items":[{"slug":"_top","text":"Overview","children":[]},{"slug":"tldr-简述","text":"TL;DR (简述)","children":[]},{"slug":"为什么要有行为准则","text":"为什么要有行为准则？","children":[]},{"slug":"行为准则适用于哪里","text":"行为准则适用于哪里？","children":[]},{"slug":"黑客价值观","text":"黑客价值观","children":[]},{"slug":"不受欢迎的行为","text":"不受欢迎的行为","children":[]},{"slug":"管理和执行","text":"管理和执行","children":[]},{"slug":"工作组","text":"工作组","children":[]},{"slug":"报告问题","text":"报告问题","children":[]},{"slug":"致谢","text":"致谢","children":[]}]}],["$","div",null,{"className":"main-pane","children":["$","main",null,{"data-pagefind-body":"$undefined","lang":"en","dir":"ltr","children":[["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":["$","div",null,{"className":"guide-head plain-head not-content","children":["$undefined",["$","h1",null,{"id":"_top","lang":"zh","children":"行为准则"}],"$undefined","$undefined",["$","nav",null,{"className":"languages not-content","aria-label":"Languages","data-pagefind-ignore":"","children":["$","ul",null,{"children":[["$","li","/conduct/",{"children":["$","$L4",null,{"href":"/conduct/","lang":"en","hrefLang":"en","prefetch":false,"aria-current":"$undefined","children":"English"}]}],["$","li","/conduct/chinese/",{"children":["$","$L4",null,{"href":"/conduct/chinese/","lang":"zh","hrefLang":"zh","prefetch":false,"aria-current":"page","children":"中文"}]}],["$","li","/conduct/dutch/",{"children":["$","$L4",null,{"href":"/conduct/dutch/","lang":"nl","hrefLang":"nl","prefetch":false,"aria-current":"$undefined","children":"Nederlands"}]}],["$","li","/conduct/french/",{"children":["$","$L4",null,{"href":"/conduct/french/","lang":"fr","hrefLang":"fr","prefetch":false,"aria-current":"$undefined","children":"Français"}]}],["$","li","/conduct/german/",{"children":["$","$L4",null,{"href":"/conduct/german/","lang":"de","hrefLang":"de","prefetch":false,"aria-current":"$undefined","children":"Deutsch"}]}],["$","li","/conduct/italian/",{"children":["$","$L4",null,{"href":"/conduct/italian/","lang":"it","hrefLang":"it","prefetch":false,"aria-current":"$undefined","children":"Italiano"}]}],["$","li","/conduct/japanese/",{"children":["$","$L4",null,{"href":"/conduct/japanese/","lang":"ja","hrefLang":"ja","prefetch":false,"aria-current":"$undefined","children":"日本語"}]}],["$","li","/conduct/korean/",{"children":["$","$L4",null,{"href":"/conduct/korean/","lang":"ko","hrefLang":"ko","prefetch":false,"aria-current":"$undefined","children":"한국어"}]}],["$","li","/conduct/portuguese/",{"children":["$","$L4",null,{"href":"/conduct/portuguese/","lang":"pt","hrefLang":"pt","prefetch":false,"aria-current":"$undefined","children":"Português"}]}],["$","li","/conduct/spanish/",{"children":["$","$L4",null,{"href":"/conduct/spanish/","lang":"es","hrefLang":"es","prefetch":false,"aria-current":"$undefined","children":"Español"}]}],["$","li","/conduct/swedish/",{"children":["$","$L4",null,{"href":"/conduct/swedish/","lang":"sv","hrefLang":"sv","prefetch":false,"aria-current":"$undefined","children":"Svenska"}]}]]}]}]]}]}]}],["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":[[["$","div",null,{"className":"page-body","children":[["$","div",null,{"className":"sl-markdown-content","lang":"zh","dangerouslySetInnerHTML":{"__html":"$27"}}],"$L28"]}],"$undefined"],"$L29"]}]}]]}]}]]}]}]
+2a:I[94620,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"ArticleScripts"]
+28:["$","$L2a",null,{"id":"conduct/chinese"}]
+29:["$","footer",null,{"className":"sl-flex","children":["$","div",null,{"className":"meta sl-flex","children":["$undefined","$undefined"]}]}]
+2b:I[27201,["/_next/static/chunks/2pbjei0e5584b.js"],"IconMark"]
+21:null
+25:[["$","title","0",{"children":"行为准则 | Hack Club Workshops"}],["$","meta","1",{"name":"application-name","content":"Hack Club Workshops"}],["$","link","2",{"rel":"canonical","href":"https://workshops.hackclub.com/conduct/"}],["$","link","3",{"rel":"icon","href":"/favicon.png","type":"image/png"}],["$","$L2b","4",{}]]

@@ -1,0 +1,51 @@
+{
+  "slug": "guides/bakebuild",
+  "title": "BakeBuild: Design a cookie cutter in Onshape",
+  "description": "Trace an outline, add a raised border and export a cookie cutter as a STEP file.",
+  "type": "jam",
+  "url": "https://guides.dino.icu/guides/bakebuild/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Kaympe20"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "CAD"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "bakebuild",
+  "program": {
+    "slug": "bakebuild",
+    "name": "BakeBuild",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/bakebuild/",
+    "site": "https://bakebuild.hackclub.com/",
+    "icon": null,
+    "logo": null,
+    "art": null,
+    "color": "#2F2B63"
+  },
+  "source": "https://jams.hackclub.com/jam/bakebuild",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe8-06d1-77cd-82bd-804fe686c3dd/0slide1.jpg",
+  "cover": "https://cdn.hackclub.com/01a28fe8-06d1-77cd-82bd-804fe686c3dd/0slide1.jpg",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": "https://youtu.be/-7EXgKwnPW8",
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": true
+}

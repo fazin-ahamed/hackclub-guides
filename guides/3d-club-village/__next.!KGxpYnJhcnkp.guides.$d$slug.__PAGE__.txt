@@ -1,0 +1,398 @@
+1:"$Sreact.fragment"
+2:"$Sreact.view_transition"
+3:I[84646,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/0tvg2ahaq_lqh.js","/_next/static/chunks/15tifxfsbqmeu.js"],"Toc"]
+4:I[22016,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/0tvg2ahaq_lqh.js","/_next/static/chunks/15tifxfsbqmeu.js"],""]
+5:I[84487,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/0tvg2ahaq_lqh.js","/_next/static/chunks/15tifxfsbqmeu.js"],"Avatar"]
+f:X
+14:X
+14:C
+0:{"buildId":"MVxvIj5OeoMIZ0Lkn1ALH","data":[{"rsc":["$","$1","c",{"children":[["$","$2",null,{"enter":"page","exit":"page","default":"none","children":["$","div",null,{"className":"lg:sl-flex","children":[["$","$L3",null,{"items":[{"slug":"_top","text":"Overview","children":[]},{"slug":"getting-started-with-spline","text":"Getting started with Spline","children":[]},{"slug":"important-controls-️","text":"Important controls 🕹️","children":[]},{"slug":"creating-your-island-️","text":"Creating your island 🏝️","children":[]},{"slug":"optional-activity-making-assets-","text":"Optional activity: making assets! 📦","children":[{"slug":"the-task","text":"The Task","children":[]}]},{"slug":"customizing-your-island-","text":"Customizing your island 🎀","children":[{"slug":"splines-asset-library","text":"Spline’s asset library","children":[]}]},{"slug":"build-a-collaborative-sky-village-by-linking-islands-","text":"Build a collaborative sky village by linking islands 🌉","children":[]},{"slug":"whats-next-","text":"What’s next 🔮","children":[{"slug":"exporting","text":"Exporting","children":[]},{"slug":"another-project-to-try","text":"Another project to try","children":[]}]}]}],["$","div",null,{"className":"main-pane","children":["$","main",null,{"data-pagefind-body":"","lang":"en","dir":"ltr","children":[["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":["$","div",null,{"className":"guide-head not-content","children":[["$","nav",null,{"className":"trail not-content","aria-label":"Breadcrumb","children":["$","ol",null,{"children":[["$","li","/",{"children":[false,["$","$L4",null,{"href":"/","prefetch":false,"children":"Workshops"}]]}],["$","li","/?topic=CAD#guides",{"children":[["$","span",null,{"className":"sep","aria-hidden":"true","children":"/"}],["$","$L4",null,{"href":"/?topic=CAD#guides","prefetch":false,"children":"CAD"}]]}],["$","li","/?topic=CAD&section=Things%20to%20design#guides",{"children":[["$","span",null,{"className":"sep","aria-hidden":"true","children":"/"}],["$","$L4",null,{"href":"/?topic=CAD&section=Things%20to%20design#guides","prefetch":false,"children":"Things to design"}]]}]]}]}],["$","h1",null,{"id":"_top","children":"Build your own 3D club village"}],["$","p",null,{"className":"lede","children":"Create a virtual sky village with Spline, a web-based 3D modeling tool."}],["$","div",null,{"className":"byline guide-by","data-pagefind-ignore":"","children":[["$","span",null,{"className":"faces","children":[["$","$L5","linkai101",{"github":"linkai101","initial":"L"}]]}],["$","ul",null,{"className":"facts","children":["$","li",null,{"className":"who-line","children":["by"," ",[["$","$1","linkai101",{"children":[false,["$","a",null,{"className":"who","href":"https://github.com/linkai101","children":"linkai101"}]]}]]]}]}],["$","a",null,{"className":"edit","href":"https://github.com/fazin-ahamed/hackclub-guides/edit/main/src/content/docs/guides/3d-club-village.md","title":"Fix or update this guide on GitHub. See /docs/write/update/ for the format.","children":[["$","svg",null,{"viewBox":"0 0 24 24","width":16,"height":16,"fill":"none","overflow":"visible","className":"kubai-icon kubai-line kubai-icon-pencil","aria-hidden":"true","data-ki":"line:pencil","dangerouslySetInnerHTML":{"__html":"<g data-l=\"all\"><g data-l=\"pencil\"><path d=\"M4.877 21.207C3.504 21.72 2.856 21.962 2.447 21.553C2.038 21.144 2.28 20.496 2.793 19.123L3.742 16.581L17.106 3.217C17.599 2.724 18.199 2.124 18.945 2.124C19.69 2.124 20.29 2.724 20.783 3.217L20.783 3.217C21.276 3.71 21.876 4.31 21.876 5.055C21.876 5.801 21.276 6.401 20.783 6.894L7.419 20.258Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g><g data-l=\"band\"><path d=\"M15.834 4.489L19.511 8.166\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g></g>"}}],"Edit"]}],["$","a",null,{"className":"edit report","href":"https://github.com/fazin-ahamed/hackclub-guides/issues/new?template=guide-update.yml&title=Update%203d-club-village%3A%20&guide=https%3A%2F%2Fguides.dino.icu%2Fguides%2F3d-club-village%2F","children":[["$","svg",null,{"viewBox":"0 0 24 24","width":16,"height":16,"fill":"none","overflow":"visible","className":"kubai-icon kubai-line kubai-icon-message-circle-question","aria-hidden":"true","data-ki":"line:message-circle-question","dangerouslySetInnerHTML":{"__html":"<g data-l=\"all\"><g data-l=\"ring\"><path d=\"M2 12A10 10 0 1 1 12 22H2Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g><g data-l=\"hook\"><path d=\"M9.344 8.388A2.75 2.75 0 1 1 12 11.85V13.05\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g><g data-l=\"dot\"><path d=\"M10.4 17.15A1.6 1.6 0 1 1 13.6 17.15A1.6 1.6 0 1 1 10.4 17.15Z\" fill=\"currentColor\"/></g></g>"}}],"Report a problem"]}]]}],"$L6",false,"$L7","$L8","$L9"]}]}]}],"$La"]}]}]]}]}],["$Lb","$Lc"],"$Ld"]}],"isPartial":"$@e","staleTime":"$f","varyParams":null},{"rsc":"$L10","isPartial":"$@11","staleTime":"$f","varyParams":null},{"rsc":"$L12","isPartial":"$@13","staleTime":"$f","varyParams":"$14"},{"rsc":"$L15","isPartial":"$@16","staleTime":"$f","varyParams":"$14"}],"isUpgradeableISRFallback":false,"a":"$@17","rootVaryParams":null,"needsRuntimeRequest":"$@18"}
+19:I[70660,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/0tvg2ahaq_lqh.js","/_next/static/chunks/15tifxfsbqmeu.js"],"Presenter"]
+25:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"OutletBoundary"]
+26:"$Sreact.suspense"
+28:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"ViewportBoundary"]
+29:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"MetadataBoundary"]
+2a:I[27201,["/_next/static/chunks/2pbjei0e5584b.js"],"IconMark"]
+2b:I[39756,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+2c:I[37457,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+:HL["https://cdn.hackclub.com/01a28fe6-e2b3-77c5-aa93-8c47584324b3/00village_thumbnail_50.webp","image",{"imageSizes":"(max-width: 48rem) 100vw, 48rem","fetchPriority":"high"}]
+6:["$","p",null,{"className":"origin","data-pagefind-ignore":"","children":["$undefined",["This guide was improved for this site."," ",["$","a",null,{"href":"https://jams.hackclub.com/jam/3d-club-village","children":"See the original"}],"."]]}]
+7:["$","div",null,{"className":"banner","children":["$","$2",null,{"name":"cover-guides/3d-club-village","share":"cover","default":"none","children":["$","img",null,{"className":"cover","src":"https://cdn.hackclub.com/01a28fe6-e2b3-77c5-aa93-8c47584324b3/00village_thumbnail_50.webp","sizes":"(max-width: 48rem) 100vw, 48rem","alt":"","fetchPriority":"high"}]}]}]
+8:["$","ul",null,{"className":"stats","style":{"--n":3},"children":[["$","li","Level",{"children":[["$","span",null,{"className":"ic","children":["$","svg",null,{"viewBox":"0 0 24 24","width":20,"height":20,"fill":"none","overflow":"visible","className":"kubai-icon kubai-line kubai-icon-gauge","aria-hidden":"true","data-ki":"line:gauge","dangerouslySetInnerHTML":{"__html":"<g data-l=\"all\"><g data-l=\"dial\"><path d=\"M3.808 19.736A10 10 0 1 1 20.192 19.736\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g><g data-l=\"needle\"><path d=\"M12 14L7.985 9.541\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g><g data-l=\"hub\"><path d=\"M10 14A2 2 0 1 1 14 14A2 2 0 1 1 10 14Z\" fill=\"currentColor\"/></g></g>"}}]}],["$","span",null,{"className":"k","children":"Level"}],["$","span",null,{"className":"v","children":["Beginner",["$","span",null,{"className":"pips","aria-hidden":"true","children":[["$","i","0",{"className":"on"}],["$","i","1",{"className":""}],["$","i","2",{"className":""}]]}]]}]]}],["$","li","Time",{"children":[["$","span",null,{"className":"ic","children":["$","svg",null,{"viewBox":"0 0 24 24","width":20,"height":20,"fill":"none","overflow":"visible","className":"kubai-icon kubai-line kubai-icon-clock","aria-hidden":"true","data-ki":"line:clock","dangerouslySetInnerHTML":{"__html":"<g data-l=\"all\"><g data-l=\"face\"><path d=\"M2.25 12A9.75 9.75 0 1 1 21.75 12A9.75 9.75 0 1 1 2.25 12Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g><g data-l=\"min\"><path d=\"M12 12L12 6.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g><g data-l=\"hour\"><path d=\"M12 12L16.3 14.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g></g>"}}]}],["$","span",null,{"className":"k","children":"Time"}],["$","span",null,{"className":"v","children":["60 minutes",false]}]]}],["$","li","Language",{"children":[["$","span",null,{"className":"ic","children":["$","svg",null,{"viewBox":"0 0 24 24","width":20,"height":20,"fill":"none","overflow":"visible","className":"kubai-icon kubai-line kubai-icon-braces","aria-hidden":"true","data-ki":"line:braces","dangerouslySetInnerHTML":{"__html":"<g data-l=\"all\"><g data-l=\"left\"><path d=\"M10 3H9A3 3 0 0 0 6 6V9A3 3 0 0 1 3 12A3 3 0 0 1 6 15V18A3 3 0 0 0 9 21H10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g><g data-l=\"right\"><path d=\"M14 3H15A3 3 0 0 1 18 6V9A3 3 0 0 0 21 12A3 3 0 0 0 18 15V18A3 3 0 0 1 15 21H14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g></g>"}}]}],["$","span",null,{"className":"k","children":"Language"}],["$","span",null,{"className":"v","children":["Spline",false]}]]}]]}]
+9:["$","div",null,{"className":"go","children":["$undefined","$undefined"]}]
+1a:T44b,<g data-l="all"><g data-l="c0"><path d="M3 7V6A3 3 0 0 1 6 3H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></g><g data-l="c1"><path d="M21 7V6A3 3 0 0 0 18 3H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></g><g data-l="c2"><path d="M21 17V18A3 3 0 0 1 18 21H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></g><g data-l="c3"><path d="M3 17V18A3 3 0 0 0 6 21H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></g><g data-l="screen"><path d="M7 10.7C7 9.585 7 8.879 7.439 8.439C7.879 8 8.585 8 9.7 8L14.3 8C15.415 8 16.121 8 16.561 8.439C17 8.879 17 9.585 17 10.7L17 13.3C17 14.415 17 15.121 16.561 15.561C16.121 16 15.415 16 14.3 16L9.7 16C8.585 16 7.879 16 7.439 15.561C7 15.121 7 14.415 7 13.3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></g></g>a:["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":[[["$","$L19",null,{"lessons":[{"part":0,"title":"Build your own 3D club village","deck":"https://embed.figma.com/proto/DYnMTevG5DWxHDcVstUzIE?embed-host=hackclub-workshops&node-id=1-2&page-id=0%3A1&scaling=contain","pdf":"https://cdn.hackclub.com/01a2b69c-9814-75db-adbe-c0ba9afba6b6/jam_presentation_-_3d_club_village__1.pdf","links":[{"icon":"open","label":"Open in Figma","href":"https://www.figma.com/proto/DYnMTevG5DWxHDcVstUzIE/Jam-Presentation---3D-Club-Village?node-id=1-2&scaling=contain&page-id=0%3A1"},{"icon":"copy","label":"Edit your own copy","href":"https://www.figma.com/file/DYnMTevG5DWxHDcVstUzIE/Jam-Presentation---3D-Club-Village?node-id=0%3A1"},{"icon":"pdf","label":"Download as PDF","href":"https://cdn.hackclub.com/01a2b69c-9814-75db-adbe-c0ba9afba6b6/jam_presentation_-_3d_club_village__1.pdf","download":true}]}],"title":"Build your own 3D club village","icons":{"present":["$","svg",null,{"viewBox":"0 0 24 24","width":18,"height":18,"fill":"none","overflow":"visible","className":"kubai-icon kubai-line kubai-icon-fullscreen","aria-hidden":"true","data-ki":"line:fullscreen","dangerouslySetInnerHTML":{"__html":"$1a"}}],"close":["$","svg",null,{"viewBox":"0 0 24 24","width":22,"height":22,"fill":"none","overflow":"visible","className":"kubai-icon kubai-line kubai-icon-x","aria-hidden":"true","data-ki":"line:x","dangerouslySetInnerHTML":{"__html":"<g data-l=\"all\"><g data-l=\"x\"><path d=\"M4.9 4.9L19.1 19.1M19.1 4.9L4.9 19.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g></g>"}}],"prev":["$","svg",null,{"viewBox":"0 0 24 24","width":22,"height":22,"fill":"none","overflow":"visible","className":"kubai-icon kubai-line kubai-icon-chevron-left","aria-hidden":"true","data-ki":"line:chevron-left","dangerouslySetInnerHTML":{"__html":"<g data-l=\"all\"><g data-l=\"chev\"><path d=\"M15 5L8 12L15 19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g></g>"}}],"next":["$","svg",null,{"viewBox":"0 0 24 24","width":22,"height":22,"fill":"none","overflow":"visible","className":"kubai-icon kubai-line kubai-icon-chevron-right","aria-hidden":"true","data-ki":"line:chevron-right","dangerouslySetInnerHTML":{"__html":"<g data-l=\"all\"><g data-l=\"chev\"><path d=\"M9 19L16 12L9 5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g></g>"}}],"open":"$L1b","copy":"$L1c","pdf":"$L1d","notes":"$L1e","poster":"$L1f"},"cover":"$L20"}],"$L21","$L22","$L23"],"$L24"]}]}]
+b:["$","script","script-0",{"src":"/_next/static/chunks/0tvg2ahaq_lqh.js","async":true}]
+c:["$","script","script-1",{"src":"/_next/static/chunks/15tifxfsbqmeu.js","async":true}]
+d:["$","$L25",null,{"children":["$","$26",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+10:["$","$1","h",{"children":[null,["$","$L28",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L29",null,{"children":["$","$26",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Build your own 3D club village | Hack Club Workshops"}],["$","meta","1",{"name":"description","content":"Create a virtual sky village with Spline, a web-based 3D modeling tool."}],["$","meta","2",{"name":"application-name","content":"Hack Club Workshops"}],["$","meta","3",{"name":"keywords","content":"Hack Club,CAD,Spline"}],["$","link","4",{"rel":"canonical","href":"https://guides.dino.icu/guides/3d-club-village/"}],["$","link","5",{"rel":"alternate","type":"text/markdown","href":"https://guides.dino.icu/guides/3d-club-village.md"}],["$","link","6",{"rel":"alternate","type":"application/json","href":"https://guides.dino.icu/api/v1/guides/3d-club-village.json"}],["$","meta","7",{"property":"og:title","content":"Build your own 3D club village"}],["$","meta","8",{"property":"og:description","content":"Create a virtual sky village with Spline, a web-based 3D modeling tool."}],["$","meta","9",{"property":"og:url","content":"https://guides.dino.icu/guides/3d-club-village/"}],["$","meta","10",{"property":"og:site_name","content":"Hack Club Workshops"}],["$","meta","11",{"property":"og:locale","content":"en"}],["$","meta","12",{"property":"og:image","content":"https://guides.dino.icu/og/guides/3d-club-village.jpg"}],["$","meta","13",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","14",{"property":"og:image:width","content":"1200"}],["$","meta","15",{"property":"og:image:height","content":"630"}],["$","meta","16",{"property":"og:image:alt","content":"Build your own 3D club village, on Hack Club Workshops"}],["$","meta","17",{"property":"og:type","content":"article"}],["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","19",{"name":"twitter:title","content":"Build your own 3D club village"}],["$","meta","20",{"name":"twitter:description","content":"Create a virtual sky village with Spline, a web-based 3D modeling tool."}],["$","meta","21",{"name":"twitter:image","content":"https://guides.dino.icu/og/guides/3d-club-village.jpg"}],["$","meta","22",{"name":"twitter:image:alt","content":"Build your own 3D club village, on Hack Club Workshops"}],["$","meta","23",{"name":"twitter:image:type","content":"image/jpeg"}],["$","meta","24",{"name":"twitter:image:width","content":"1200"}],["$","meta","25",{"name":"twitter:image:height","content":"630"}],["$","link","26",{"rel":"icon","href":"/favicon.png","type":"image/png"}],["$","$L2a","27",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+12:["$","$1","c",{"children":[null,["$","$L2b",null,{"parallelRouterKey":"children","template":["$","$L2c",null,{}]}]]}]
+15:["$","$1","c",{"children":[null,["$","$L2b",null,{"parallelRouterKey":"children","template":["$","$L2c",null,{}]}]]}]
+18:true
+1b:["$","svg",null,{"viewBox":"0 0 24 24","width":18,"height":18,"fill":"none","overflow":"visible","className":"kubai-icon kubai-line kubai-icon-external-link","aria-hidden":"true","data-ki":"line:external-link","dangerouslySetInnerHTML":{"__html":"<g data-l=\"all\"><g data-l=\"box\"><path d=\"M11 6H6A3 3 0 0 0 3 9V18A3 3 0 0 0 6 21H15A3 3 0 0 0 18 18V13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g><g data-l=\"arrow\"><path d=\"M10 14L21 3M14.636 3L21 3L21 9.364\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g></g>"}}]
+1c:["$","svg",null,{"viewBox":"0 0 24 24","width":18,"height":18,"fill":"none","overflow":"visible","className":"kubai-icon kubai-line kubai-icon-pencil","aria-hidden":"true","data-ki":"line:pencil","dangerouslySetInnerHTML":{"__html":"<g data-l=\"all\"><g data-l=\"pencil\"><path d=\"M4.877 21.207C3.504 21.72 2.856 21.962 2.447 21.553C2.038 21.144 2.28 20.496 2.793 19.123L3.742 16.581L17.106 3.217C17.599 2.724 18.199 2.124 18.945 2.124C19.69 2.124 20.29 2.724 20.783 3.217L20.783 3.217C21.276 3.71 21.876 4.31 21.876 5.055C21.876 5.801 21.276 6.401 20.783 6.894L7.419 20.258Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g><g data-l=\"band\"><path d=\"M15.834 4.489L19.511 8.166\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g></g>"}}]
+1d:["$","svg",null,{"viewBox":"0 0 24 24","width":18,"height":18,"fill":"none","overflow":"visible","className":"kubai-icon kubai-line kubai-icon-download","aria-hidden":"true","data-ki":"line:download","dangerouslySetInnerHTML":{"__html":"<g data-l=\"all\"><g data-l=\"tray\"><path d=\"M3 14.5V18A3 3 0 0 0 6 21H18A3 3 0 0 0 21 18V14.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g><g data-l=\"shaft\"><path d=\"M12 3L12 16.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g><g data-l=\"head\"><path d=\"M6.5 10.7L12 16.2L17.5 10.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g></g>"}}]
+1e:["$","svg",null,{"viewBox":"0 0 24 24","width":18,"height":18,"fill":"none","overflow":"visible","className":"kubai-icon kubai-line kubai-icon-notebook","aria-hidden":"true","data-ki":"line:notebook","dangerouslySetInnerHTML":{"__html":"<g data-l=\"all\"><g data-l=\"cover\"><path d=\"M7 6.95C7 4.907 7 3.611 7.805 2.805C8.611 2 9.907 2 11.95 2L15.05 2C17.093 2 18.389 2 19.195 2.805C20 3.611 20 4.907 20 6.95L20 17.05C20 19.093 20 20.389 19.195 21.195C18.389 22 17.093 22 15.05 22L11.95 22C9.907 22 8.611 22 7.805 21.195C7 20.389 7 19.093 7 17.05Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g><g data-l=\"rings\"><path d=\"M4 6L7 6M4 12L7 12M4 18L7 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g><g data-l=\"l1\"><path d=\"M11 7L16 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g><g data-l=\"l2\"><path d=\"M11 11L13.75 11\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g></g>"}}]
+1f:["$","svg",null,{"viewBox":"0 0 24 24","width":18,"height":18,"fill":"none","overflow":"visible","className":"kubai-icon kubai-line kubai-icon-image","aria-hidden":"true","data-ki":"line:image","dangerouslySetInnerHTML":{"__html":"<g data-l=\"all\"><g data-l=\"frame\"><path d=\"M2 9.85C2 7.435 2 5.904 2.952 4.952C3.904 4 5.435 4 7.85 4L16.15 4C18.565 4 20.096 4 21.048 4.952C22 5.904 22 7.435 22 9.85L22 14.15C22 16.565 22 18.096 21.048 19.048C20.096 20 18.565 20 16.15 20L7.85 20C5.435 20 3.904 20 2.952 19.048C2 18.096 2 16.565 2 14.15Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g><g data-l=\"hill\"><path d=\"M6.589 20A12.8 12.8 0 0 1 22 13.641\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g><g data-l=\"sun\"><path d=\"M5.6 9.44A1.84 1.84 0 1 1 9.28 9.44A1.84 1.84 0 1 1 5.6 9.44Z\" fill=\"currentColor\"/></g></g>"}}]
+20:["$","img",null,{"src":"https://cdn.hackclub.com/01a28fe6-e2b3-77c5-aa93-8c47584324b3/00village_thumbnail_50.webp","sizes":"(max-width: 46rem) 100vw, 46rem","alt":"","loading":"lazy"}]
+2d:T5341,<p>Imagine a world where you have the power to shape the landscape and design your dream buildings. <strong>Today, we’ll dive into the fundamentals of 3D modeling by building our own sky islands and collaborate by merging them into a community sky village.</strong></p>
+<p>Here’s an example of what you’ll be able to make:
+<img loading="lazy" decoding="async" width="1283" height="663" src="https://cdn.hackclub.com/01a28fe6-9847-7df5-8be9-b2d991821649/0image.png" alt="Individual demo">
+<a href="https://app.spline.design/file/dd7decef-bf50-4ca5-bff5-d76ba64513c4">Individual island demo</a></p>
+<p>And… here’s an example of a sky village if you put multiple islands together!
+<img loading="lazy" decoding="async" width="1915" height="952" src="https://cdn.hackclub.com/01a28fe6-9bae-78ac-969e-4f286727343a/0image.png" alt="Group collab demo">
+<a href="https://app.spline.design/file/652cf287-958a-4b01-a818-b6a09868f645">Collaborative village demo</a></p>
+<p>So without further ado, let’s get started!</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="getting-started-with-spline">Getting started with Spline</h2><a class="sl-anchor-link" href="#getting-started-with-spline"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Getting started with Spline”</span></a></div>
+<ol>
+<li>
+<p>Head over to <a href="https://spline.design">spline.design</a> and create an account. Select “New File” to get started.
+<img loading="lazy" decoding="async" width="2024" height="1074" src="https://cdn.hackclub.com/01a29050-d308-7874-9aac-6ab0c89488b0/1gettingstarted-1.png" alt="Getting started - Step 1"></p>
+</li>
+<li>
+<p>Play around with the UI and controls!
+<img loading="lazy" decoding="async" width="2005" height="1062" src="https://cdn.hackclub.com/01a29050-de05-72aa-9e04-2c0c1ab376ba/0gettingstarted-2.png" alt="Getting started - Step 2">
+<strong>Toolbar:</strong> Add shapes, select/view modes, and edit tools.</p>
+</li>
+</ol>
+<ul>
+<li>Press “+” for more tools and objects to add to the scene.</li>
+<li>Press “▷” to access Play mode.<br>
+<strong>Left sidebar:</strong> objects and layers in the scene.<br>
+<strong>Right sidebar:</strong> property panels. Change properties of objects or the scene.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="important-controls-️">Important controls 🕹️</h2><a class="sl-anchor-link" href="#important-controls-️"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Important controls 🕹️”</span></a></div>
+<div class="jam-grid">
+<div>
+<p><strong>Orbit:</strong> <code dir="auto">alt</code>/<code dir="auto">⌥</code> + <code dir="auto">drag</code></p>
+</div>
+<div>
+<p><strong>Zoom:</strong> <code dir="auto">scroll</code></p>
+</div>
+<div>
+<p><strong>Pan:</strong> <code dir="auto">space</code> + <code dir="auto">drag</code> OR <code dir="auto">scroll wheel drag</code></p>
+</div>
+</div>
+<div class="sl-heading-wrapper level-h2"><h2 id="creating-your-island-️">Creating your island 🏝️</h2><a class="sl-anchor-link" href="#creating-your-island-️"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Creating your island 🏝️”</span></a></div>
+<p>Start thinking about what you want on your own island: your dream mansion on a mountaintop, a treehouse in the forest, an amusement park—the sky’s the limit!</p>
+<blockquote>
+<p>We’re going to start by building a basic house. Afterwards, you can transform it to make it your own!</p>
+</blockquote>
+<details>
+<summary>1. Let's start by adding the ground.</summary>
+<div class="jam-grid">
+<div>
+<figure class="media"><img width="800" height="800" loading="lazy" decoding="async" src="https://cdn.hackclub.com/01a28fe6-a185-7f0e-ad7d-d79a88288684/9creatingisland-1a.gif" alt="Creating your island - Step 1A"></figure>
+</div>
+<div>
+<p>Select the square in the scene. If your scene is empty, use the <strong>Rectangle</strong> tool to draw one. In the right sidebar, rotate it flat and set its dimensions.</p>
+<ul>
+<li>Rotation: X90</li>
+<li>Size: X500, Y500</li>
+</ul>
+</div>
+<div>
+<figure class="media"><img width="800" height="800" loading="lazy" decoding="async" src="https://cdn.hackclub.com/01a28fe6-a657-7838-8ccd-ebee3d67181c/8creatingisland-1b.gif" alt="Creating your island - Step 1B"></figure>
+</div>
+<div>
+<p>Select (single-click) the square.
+Extrude the square by 50 and add some roundness.</p>
+<ul>
+<li>Extrusion: 50</li>
+<li>Corner: 100</li>
+<li>Bevel: 16</li>
+<li>Bevel Sides: 6</li>
+</ul>
+<aside class="jam-comment">
+<p class="jam-comment-by">A note from @linkai101</p>
+<p>Keep in mind that you can always change these settings anytime as you add more structures and decorations!</p>
+</aside>
+</div>
+</div>
+</details>
+<details>
+<summary>2. Create the base house model.</summary>
+<div class="jam-grid">
+<div>
+<figure class="media"><img width="800" height="800" loading="lazy" decoding="async" src="https://cdn.hackclub.com/01a28fe6-aa05-73f1-9ccd-a225272d2835/7creatingisland-2a.gif" alt="Creating your island - Step 2A"></figure>
+</div>
+<div>
+<blockquote>
+<p>We’ll start with the body of the house.</p>
+</blockquote>
+<p>Press “+” in the toolbar, then “Cube”. Select the top of the base so it highlights red.
+Adjust settings:</p>
+<ul>
+<li>Size: X200, Y200, Z200</li>
+<li>Corner: 0</li>
+<li>Position: X0, Y150, Z0</li>
+</ul>
+</div>
+<div>
+<figure class="media"><img width="800" height="800" loading="lazy" decoding="async" src="https://cdn.hackclub.com/01a28fe6-ae47-770b-a585-80ef76cdedf8/6creatingisland-2b.gif" alt="Creating your island - Step 2B"></figure>
+</div>
+<div>
+<p>Select the cube and choose <a href="https://docs.spline.design/designing-in-3-d/modeling/3d-modeling-tools">Smooth &amp; Edit</a> in the Shape panel on the right.</p>
+<ul>
+<li>Subdivision Modifier > Level: 0</li>
+</ul>
+<aside class="jam-comment">
+<p class="jam-comment-by">A note from @linkai101</p>
+<p><strong>Editing mode</strong> is accessed when double-clicking on an object. This allows you to modify vertices, edges, faces, and more! Getting the hang of it?</p>
+</aside>
+<p>Double-click the cube.
+In the toolbar, select the <code dir="auto">Loop Cut (C)</code> tool. Make a vertical subdivision.
+In the toolbar, select the <code dir="auto">Vertex (V)</code> select tool.</p>
+<ul>
+<li>Leave the two new top vertices in the middle in place. Select the four original top corners, including the ones at the back.</li>
+<li>Drag those corners down together. The two middle vertices form the high ridge of your roof. Orbit around the cube to check both slopes.</li>
+</ul>
+</div>
+<div>
+<figure class="media"><img width="800" height="800" loading="lazy" decoding="async" src="https://cdn.hackclub.com/01a28fe6-b1a7-74de-9271-722b949bbdd9/5creatingisland-2c.gif" alt="Creating your island - Step 2C"></figure>
+</div>
+<div>
+<blockquote>
+<p>Now, let’s make the roof.</p>
+</blockquote>
+<p>Duplicate the cube and drag the copy up.</p>
+<ul>
+<li><code dir="auto">Ctrl</code>/<code dir="auto">⌘</code>+<code dir="auto">D</code> OR right-click > Duplicate</li>
+</ul>
+<p>In vertex mode, move the bottom vertices of the copy up toward the ridge and the eaves to make a thin roof. Add a loop cut through the bottom face if you need a middle edge to lift. Leave a little thickness between the inner and outer slopes. Exit edit mode, widen the copy slightly to make an overhang and lower it onto the walls.</p>
+</div>
+<div>
+<figure class="media"><img width="800" height="800" loading="lazy" decoding="async" src="https://cdn.hackclub.com/01a28fe6-b684-75bc-aded-472fa5d694d0/4creatingisland-2d.gif" alt="Creating your island - Step 2D"></figure>
+</div>
+<div>
+<blockquote>
+<p>Let’s add some roundness to the roof.</p>
+</blockquote>
+<p>Select (single-click) the roof. Adjust settings:</p>
+<ul>
+<li>Subdivision Modifier > Level: 2
+In the toolbar, select the <code dir="auto">Loop Cut (C)</code> tool.</li>
+<li>Add subdivisions throughout to shape the roof.</li>
+</ul>
+<aside class="jam-comment">
+<p class="jam-comment-by">A note from @linkai101</p>
+<p><strong>Subdivisions</strong> act as anchors in the shape for where the edges get rounded. Add and move the subdivisions to see how they affect the rounding!</p>
+</aside>
+</div>
+<div>
+<figure class="media"><img width="800" height="800" loading="lazy" decoding="async" src="https://cdn.hackclub.com/01a28fe6-bd62-76db-ad57-709f2ab30250/3creatingisland-2e.gif" alt="Creating your island - Step 2E"></figure>
+</div>
+<div>
+<blockquote>
+<p>Now some roundness for the walls.</p>
+</blockquote>
+<p>Repeat the above steps on the body.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>3. Add colors!</summary>
+<div class="jam-grid">
+<div>
+<figure class="media"><img width="800" height="800" loading="lazy" decoding="async" src="https://cdn.hackclub.com/01a28fe6-c242-7f1a-b34d-243a7e26e191/2creatingisland-3a.gif" alt="Creating your island - Step 3A"></figure>
+</div>
+<div>
+<blockquote>
+<p>Our scene desperately needs a makeover. Let’s start with the background!</p>
+</blockquote>
+<p>Click the background to deselect all objects. Adjust scene settings:</p>
+<ul>
+<li>Frame > BG Color: any color you want!</li>
+</ul>
+</div>
+<div>
+<figure class="media"><img width="800" height="800" loading="lazy" decoding="async" src="https://cdn.hackclub.com/01a28fe6-c5bf-7551-bfb0-4ed7bdaabcf7/1creatingisland-3b.gif" alt="Creating your island - Step 3B"></figure>
+</div>
+<div>
+<aside class="jam-comment">
+<p class="jam-comment-by">A note from @linkai101</p>
+<p>The <strong>Depth</strong> material type creates a gradient of color along an axis. In “Ramp”, you can adjust and add the color stops. Try it out!</p>
+</aside>
+<blockquote>
+<p>Now, let’s make the ground look like grass and dirt.</p>
+</blockquote>
+<p>Select (single-click) the ground. Adjust settings:</p>
+<ul>
+<li>Material > Depth</li>
+<li>Type: Linear</li>
+<li>Direction: X0 Y0 Z1</li>
+</ul>
+<p>Adjust the start and end positions of the depth layer.
+In “Ramp”, select colors for dirt and grass and adjust their positions.</p>
+</div>
+<div>
+<figure class="media"><img width="800" height="800" loading="lazy" decoding="async" src="https://cdn.hackclub.com/01a28fe6-c95e-75e4-9fdf-cd08ec45e5e3/0creatingisland-3c.gif" alt="Creating your island - Step 3C"></figure>
+</div>
+<div>
+<p>Repeat for the walls and the roof. Make it your own!</p>
+</div>
+</div>
+</details>
+<details>
+<summary>4. Add doors, windows, and doorknobs.</summary>
+<div class="jam-grid">
+<div>
+<figure class="media"><img width="713" height="713" loading="lazy" decoding="async" src="https://cdn.hackclub.com/01a28fe6-cd52-738a-aa48-ea36e35b249c/4creatingisland-4.png" alt="Creating your island - Step 4"></figure>
+</div>
+<div>
+<ol>
+<li>Face the front wall. Choose <strong>Rectangle</strong> and drag from the foot of the wall upward to draw a door. Give it a contrasting colour and a little extrusion so it stands out.</li>
+<li>Draw a smaller rectangle beside the door for a window. Duplicate it with Ctrl+D or Cmd+D, then drag the copy to the other side. Change their material to a pale blue.</li>
+<li>Draw a small <strong>Ellipse</strong> on the door near its outer edge. Extrude it slightly for a knob. Orbit the house to make sure the details sit on the wall. If a shape flickers, move it a little farther out.</li>
+</ol>
+</div>
+</div>
+</details>
+<details>
+<summary>5. Add trees.</summary>
+<div class="jam-grid">
+<div>
+<figure class="media"><img width="812" height="812" loading="lazy" decoding="async" src="https://cdn.hackclub.com/01a28fe6-cfdb-7961-9a7e-f3579188afde/3creatingisland-5.png" alt="Creating your island - Step 5"></figure>
+</div>
+<div>
+<ol>
+<li>Add a <strong>Cylinder</strong> on a patch of ground beside the house. Make it narrow and tall, colour it brown, and move its base onto the ground. That’s the trunk.</li>
+<li>Add a <strong>Cube</strong> above it. Make the cube wider than the trunk, round the corners, and turn it green. Check from the front and the side that the trunk meets the leaves.</li>
+<li>Select both shapes, duplicate them and move the copy across the island. Vary the height or the shade of green for a second tree.</li>
+</ol>
+</div>
+</div>
+</details>
+<details>
+<summary>6. Add shadows influenced by surrounding color.</summary>
+<div class="jam-grid">
+<div>
+<figure class="media"><img width="800" height="800" loading="lazy" decoding="async" src="https://cdn.hackclub.com/01a28fe6-d365-74bd-8efa-a4c2fd316e4a/2creatingisland-6.gif" alt="Creating your island - Step 6"></figure>
+</div>
+<div>
+<blockquote>
+<p>Let’s add a green glow effect coming from the trees!</p>
+</blockquote>
+<aside class="jam-comment">
+<p class="jam-comment-by">A note from @linkai101</p>
+<p>Materials can consist of multiple layers! See how the <strong>Depth</strong> layer adds a green glow to the house illuminating the tree.</p>
+</aside>
+<p>Select (left-click) the body of the house. In Material:</p>
+<ul>
+<li>Click the “+” icon to add a new layer.</li>
+<li>Select Depth</li>
+</ul>
+<p>Drag the origin of the layer to the tree and adjust the end position.</p>
+<ul>
+<li>In “Ramp”, set the left slider to the tree color and the right slider to white.</li>
+<li>Click the icon in “Depth” that looks like two overlapping circles, and select “Multiply”</li>
+</ul>
+<blockquote>
+<p>Repeat this for the other tree.</p>
+</blockquote>
+</div>
+</div>
+</details>
+<details>
+<summary>7. Build a stone path to the door.</summary>
+<div class="jam-grid">
+<div>
+<figure class="media"><img width="800" height="800" loading="lazy" decoding="async" src="https://cdn.hackclub.com/01a28fe6-d737-7580-a764-72f9780dbd0d/1creatingisland-7.gif" alt="Creating your island - Step 7"></figure>
+</div>
+<div>
+<blockquote>
+<p>Let’s build a stone path toward the door!</p>
+</blockquote>
+<p>In the toolbar, select the <code dir="auto">Vector</code> tool. Draw the vertices to form a stone step. Adjust settings:</p>
+<ul>
+<li>Corner: 8</li>
+<li>Extrusion: 2</li>
+<li>Position: Y50</li>
+<li>Bevel: 1</li>
+<li>Material > Color: any color you want!</li>
+</ul>
+<blockquote>
+<p>Repeat this for the rest of the stones in the path.</p>
+</blockquote>
+</div>
+</div>
+</details>
+<div class="sl-heading-wrapper level-h2"><h2 id="optional-activity-making-assets-">Optional activity: making assets! 📦</h2><a class="sl-anchor-link" href="#optional-activity-making-assets-"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Optional activity: making assets! 📦”</span></a></div>
+<p>If you’re working in a group and have extra time, this could be really fun to spice up the collaboration: making custom assets to use in each of your islands!</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="the-task">The Task</h3><a class="sl-anchor-link" href="#the-task"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “The Task”</span></a></div>
+<p>Each person will create a single asset from scratch—it could be anything from a funny-looking lawn chair to a giant mushroom sculpture! The assets that everyone makes will be available for others to use to customize their islands in the following steps.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="customizing-your-island-">Customizing your island 🎀</h2><a class="sl-anchor-link" href="#customizing-your-island-"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Customizing your island 🎀”</span></a></div>
+<p>Now you know the basics of Spline, <strong>it’s time to start making the island your own</strong>. Transform this basic house into your dream mansion, expand your island with more structures, or start from scratch to build something unique!</p>
+<blockquote>
+<p>Here are some ideas for what to make:</p>
+<ul>
+<li>A park</li>
+<li>A town in the wild west</li>
+<li>Your dream house or resort</li>
+<li>A space station</li>
+<li>Recreate a building from your favorite movie or video game</li>
+<li>Your school/the building you’re currently in</li>
+</ul>
+</blockquote>
+<div class="sl-heading-wrapper level-h3"><h3 id="splines-asset-library">Spline’s asset library</h3><a class="sl-anchor-link" href="#splines-asset-library"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Spline’s asset library”</span></a></div>
+<p>Spline has a <em><strong>huge</strong></em> library of 3D models and scenes for you to use in your project! Sprinkle little details into your island or add full building prefabs to form towns and parks.</p>
+<figure class="media"><img width="1989" height="1049" loading="lazy" decoding="async" src="https://cdn.hackclub.com/01a28fe6-db05-78e4-9a5a-14a1d615952f/0splinelibrary.png" alt="Spline&#x27;s asset library"></figure>
+<div class="sl-heading-wrapper level-h2"><h2 id="build-a-collaborative-sky-village-by-linking-islands-">Build a collaborative sky village by linking islands 🌉</h2><a class="sl-anchor-link" href="#build-a-collaborative-sky-village-by-linking-islands-"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Build a collaborative sky village by linking islands 🌉”</span></a></div>
+<p>Collaboration is one of the most fun and fulfilling aspects of design and making, and Spline makes it super easy! If you’re working with a group or wanna collab with a few friends, let’s build a sky village!</p>
+<aside class="jam-comment">
+<p class="jam-comment-by">A note from @linkai101</p>
+<p>If your group runs out of editor seats, have one person collect the islands in a single file while everyone else suggests where the bridges should go.</p>
+</aside>
+<ol>
+<li>
+<p>Create a new file on Spline. Share it with the rest of the group with editing privileges.
+<img loading="lazy" decoding="async" width="1969" height="1042" src="https://cdn.hackclub.com/01a28fe6-dd85-7000-8bec-8b3e35d18e40/0image.png" alt="Linking islands - Step 1"></p>
+</li>
+<li>
+<p>Copy and paste each island into this master file. Connect them with bridges in the asset library or find your own creative way to link the islands!
+<img loading="lazy" decoding="async" width="1915" height="952" src="https://cdn.hackclub.com/01a28fe6-9bae-78ac-969e-4f286727343a/0image.png" alt="Group collab demo"></p>
+</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="whats-next-">What’s next 🔮</h2><a class="sl-anchor-link" href="#whats-next-"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “What’s next 🔮”</span></a></div>
+<p>3D modeling literally has limitless possibilities. Here are a few:</p>
+<ul>
+<li>Visualize and manipulate 3D models in HTML with <a href="https://threejs.org/">three.js</a></li>
+<li>3D printing and inventing</li>
+<li>Use them in Unity, Unreal Engine, or other 3D game development applications</li>
+<li>Augmented/virtual reality (AR/VR)</li>
+<li>Just for fun or for the sake of art—create and showcase a portfolio!</li>
+</ul>
+<p>I wonder what you’ll build next with 3D! 😁</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="exporting">Exporting</h3><a class="sl-anchor-link" href="#exporting"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Exporting”</span></a></div>
+<p>Often in big projects like making 3D games and websites, 3D modeling is only one side of the story. You’ll eventually need to export them into another app, and here’s how you do it:</p>
+<aside class="jam-comment">
+<p class="jam-comment-by">A note from @linkai101</p>
+<p>Keep in mind that some export options are only available to the paid tiers. 😐 You should be able to get by though!</p>
+</aside>
+<ol>
+<li>In the toolbar, click on “Export”. There will be options on the left-hand side for various file formats to export to.
+<img loading="lazy" decoding="async" width="1958" height="1036" src="https://cdn.hackclub.com/01a28fe6-e05d-723d-b499-40bd57a181e9/0image.png" alt="Exporting"></li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="another-project-to-try">Another project to try</h3><a class="sl-anchor-link" href="#another-project-to-try"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Another project to try”</span></a></div>
+<p><a href="/guides/3d-armory/">Model a fantasy sword in Tinkercad</a> by combining and subtracting simple 3D shapes.</p>21:["$","div",null,{"className":"page-body","children":[["$","div",null,{"className":"sl-markdown-content","dangerouslySetInnerHTML":{"__html":"$2d"}}],"$L2e"]}]
+2f:T1362,<defs><linearGradient id="loS-kisr3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 62.9%,#fff)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 74.7%,#fff)"/></linearGradient><linearGradient id="upS-kisr3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 29.6%,#fff)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 47.9%,#fff)"/></linearGradient><filter id="sh-kisr3" x="-22" y="-22" width="66" height="66" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dy="2" result="o"/><feFlood style="flood-color:color-mix(in srgb,var(--ki-c,currentColor) 67.8%,#fff)" flood-opacity="0.21"/><feComposite in2="o" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="hi-kisr3" x="-22" y="-22" width="66" height="66" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="a"/><feOffset in="a" dy="0.7"/><feGaussianBlur stdDeviation="0.35"/><feComposite in2="a" operator="arithmetic" k2="-1" k3="1"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.5 0"/><feBlend in2="SourceGraphic" mode="overlay"/></filter><mask id="ol-kisr3-0" maskUnits="userSpaceOnUse" x="-40" y="-40" width="111" height="109"><rect x="-40" y="-40" width="111" height="109" fill="#fff"/><path d="M13.4 18.408Q13.4 12.6 19.208 12.6L20.792 12.6Q26.6 12.6 26.6 18.408L26.6 19.8Q26.6 22 24.4 22L15.6 22Q13.4 22 13.4 19.8Z" fill="#000"/></mask><mask id="ol-kisr3-1" maskUnits="userSpaceOnUse" x="-40" y="-40" width="111" height="109"><rect x="-40" y="-40" width="111" height="109" fill="#fff"/><path d="M16.5 5.1A3.5 3.5 0 1 0 23.5 5.1A3.5 3.5 0 1 0 16.5 5.1Z" fill="#000"/></mask><mask id="ol-kisr3-2" maskUnits="userSpaceOnUse" x="-40" y="-40" width="111" height="109"><rect x="-40" y="-40" width="111" height="109" fill="#fff"/><path d="M4.1 22Q4.1 15.8 10.3 15.8L13.3 15.8Q19.5 15.8 19.5 22L19.5 22.2Q19.5 24.4 17.3 24.4L6.3 24.4Q4.1 24.4 4.1 22.2Z" fill="#000"/></mask><mask id="ol-kisr3-3" maskUnits="userSpaceOnUse" x="-40" y="-40" width="111" height="109"><rect x="-40" y="-40" width="111" height="109" fill="#fff"/><path d="M7.9 7.9A3.9 3.9 0 1 0 15.7 7.9A3.9 3.9 0 1 0 7.9 7.9Z" fill="#000"/></mask></defs><g data-n="b" transform="translate(0 0)"><path d="M13.4 18.408Q13.4 12.6 19.208 12.6L20.792 12.6Q26.6 12.6 26.6 18.408L26.6 19.8Q26.6 22 24.4 22L15.6 22Q13.4 22 13.4 19.8Z" fill="none" stroke-width="1" data-under="0" stroke="url(#loS-kisr3)"/><g filter="url(#sh-kisr3)"><g filter="url(#hi-kisr3)"><path d="M13.4 18.408Q13.4 12.6 19.208 12.6L20.792 12.6Q26.6 12.6 26.6 18.408L26.6 19.8Q26.6 22 24.4 22L15.6 22Q13.4 22 13.4 19.8Z" fill="url(#loS-kisr3)" data-over="0"/></g></g><path d="M13.4 18.408Q13.4 12.6 19.208 12.6L20.792 12.6Q26.6 12.6 26.6 18.408L26.6 19.8Q26.6 22 24.4 22L15.6 22Q13.4 22 13.4 19.8Z" mask="url(#ol-kisr3-0)" fill="none" stroke-width="2" style="stroke:var(--ki-e,var(--ki-c,currentColor))"/><g data-n="bh" transform="translate(0 0)"><path d="M16.5 5.1A3.5 3.5 0 1 0 23.5 5.1A3.5 3.5 0 1 0 16.5 5.1Z" fill="none" stroke-width="1" data-under="1" stroke="url(#loS-kisr3)"/><g filter="url(#sh-kisr3)"><g filter="url(#hi-kisr3)"><path d="M16.5 5.1A3.5 3.5 0 1 0 23.5 5.1A3.5 3.5 0 1 0 16.5 5.1Z" fill="url(#loS-kisr3)" data-over="1"/></g></g><path d="M16.5 5.1A3.5 3.5 0 1 0 23.5 5.1A3.5 3.5 0 1 0 16.5 5.1Z" mask="url(#ol-kisr3-1)" fill="none" stroke-width="2" style="stroke:var(--ki-e,var(--ki-c,currentColor))"/></g></g><g data-n="fr" transform="translate(0 0)"><path d="M4.1 22Q4.1 15.8 10.3 15.8L13.3 15.8Q19.5 15.8 19.5 22L19.5 22.2Q19.5 24.4 17.3 24.4L6.3 24.4Q4.1 24.4 4.1 22.2Z" fill="none" stroke-width="1" data-under="2" stroke="url(#upS-kisr3)"/><g filter="url(#sh-kisr3)"><g filter="url(#hi-kisr3)"><path d="M4.1 22Q4.1 15.8 10.3 15.8L13.3 15.8Q19.5 15.8 19.5 22L19.5 22.2Q19.5 24.4 17.3 24.4L6.3 24.4Q4.1 24.4 4.1 22.2Z" fill="url(#upS-kisr3)" data-over="2"/></g></g><path d="M4.1 22Q4.1 15.8 10.3 15.8L13.3 15.8Q19.5 15.8 19.5 22L19.5 22.2Q19.5 24.4 17.3 24.4L6.3 24.4Q4.1 24.4 4.1 22.2Z" mask="url(#ol-kisr3-2)" fill="none" stroke-width="2" style="stroke:var(--ki-e,var(--ki-c,currentColor))"/><g data-n="fh" transform="translate(0 0)"><path d="M7.9 7.9A3.9 3.9 0 1 0 15.7 7.9A3.9 3.9 0 1 0 7.9 7.9Z" fill="none" stroke-width="1" data-under="3" stroke="url(#upS-kisr3)"/><g filter="url(#sh-kisr3)"><g filter="url(#hi-kisr3)"><path d="M7.9 7.9A3.9 3.9 0 1 0 15.7 7.9A3.9 3.9 0 1 0 7.9 7.9Z" fill="url(#upS-kisr3)" data-over="3"/></g></g><path d="M7.9 7.9A3.9 3.9 0 1 0 15.7 7.9A3.9 3.9 0 1 0 7.9 7.9Z" mask="url(#ol-kisr3-3)" fill="none" stroke-width="2" style="stroke:var(--ki-e,var(--ki-c,currentColor))"/></g></g>22:[["$","section",null,{"className":"credits not-content","aria-labelledby":"credits-title","data-pagefind-ignore":"","children":[["$","h2",null,{"id":"credits-title","children":"Credits"}],["$","dl",null,{"children":[["$","div",null,{"children":[["$","dt",null,{"children":[["$","svg",null,{"viewBox":"0 -3 31 31","width":22,"height":22,"fill":"none","overflow":"visible","className":"kubai-icon kubai-icon-users","style":{"color":"var(--hc-red)"},"aria-hidden":"true","data-ki":"layered:users","dangerouslySetInnerHTML":{"__html":"$2f"}}],"Written by"]}],"$L30"]}],false,"$L31","$undefined","$undefined","$L32"]}]]}],"$L33","$L34","$L35"]
+36:T4cb,{"@context":"https://schema.org","@type":"LearningResource","name":"Build your own 3D club village","headline":"Build your own 3D club village","description":"Create a virtual sky village with Spline, a web-based 3D modeling tool.","url":"https://guides.dino.icu/guides/3d-club-village/","image":"https://guides.dino.icu/og/guides/3d-club-village.jpg","inLanguage":"en","learningResourceType":"Guide","isAccessibleForFree":true,"keywords":"CAD, Spline","educationalLevel":"beginner","timeRequired":"PT1H","dateModified":"2026-12-30","author":[{"@type":"Person","name":"linkai101","url":"https://github.com/linkai101"}],"isPartOf":{"@type":"WebSite","name":"Hack Club Workshops","alternateName":"Hack Club Guides","url":"https://guides.dino.icu/","publisher":{"@type":"Organization","name":"Hack Club","url":"https://hackclub.com/","logo":"https://assets.hackclub.com/flag-standalone.png","sameAs":["https://github.com/hackclub","https://en.wikipedia.org/wiki/Hack_Club"]}},"publisher":{"@type":"Organization","name":"Hack Club","url":"https://hackclub.com/","logo":"https://assets.hackclub.com/flag-standalone.png","sameAs":["https://github.com/hackclub","https://en.wikipedia.org/wiki/Hack_Club"]},"about":["Hack Club","CAD"]}23:[["$","script","0",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$36"}}],["$","script","1",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Hack Club Workshops\",\"item\":\"https://guides.dino.icu/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"CAD\",\"item\":\"https://guides.dino.icu/?topic=CAD#guides\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Build your own 3D club village\",\"item\":\"https://guides.dino.icu/guides/3d-club-village/\"}]}"}}]]
+24:["$","footer",null,{"className":"sl-flex","children":["$","div",null,{"className":"meta sl-flex","children":[["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides/edit/main/src/content/docs/guides/3d-club-village.md","className":"sl-flex print:hidden","children":[["$","svg",null,{"className":"sl-icon","style":{"--sl-icon-size":"1.2em"},"aria-hidden":"true","viewBox":"0 0 24 24"}],"Edit page"]}],["$","p",null,{"children":["Last updated: ",["$","time",null,{"dateTime":"2026-12-30T19:55:29.000Z","children":"Dec 30, 2026"}]]}]]}]}]
+27:null
+37:I[94620,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/0tvg2ahaq_lqh.js","/_next/static/chunks/15tifxfsbqmeu.js"],"ArticleScripts"]
+f:300
+2e:["$","$L37",null,{"id":"guides/3d-club-village"}]
+30:["$","dd",null,{"children":[["$","$1","linkai101",{"children":[false,["$","a",null,{"className":"person","href":"https://github.com/linkai101","children":[["$","img",null,{"src":"https://github.com/linkai101.png?size=48","alt":"","width":"24","height":"24","loading":"lazy"}],"linkai101"]}]]}]]}]
+38:T9a0,<defs><linearGradient id="loS-kisr7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 62.9%,#fff)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 74.7%,#fff)"/></linearGradient><linearGradient id="upS-kisr7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 29.6%,#fff)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 47.9%,#fff)"/></linearGradient><filter id="sh-kisr7" x="-22" y="-22" width="66" height="66" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dy="2" result="o"/><feFlood style="flood-color:color-mix(in srgb,var(--ki-c,currentColor) 67.8%,#fff)" flood-opacity="0.21"/><feComposite in2="o" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="hi-kisr7" x="-22" y="-22" width="66" height="66" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="a"/><feOffset in="a" dy="0.7"/><feGaussianBlur stdDeviation="0.35"/><feComposite in2="a" operator="arithmetic" k2="-1" k3="1"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.5 0"/><feBlend in2="SourceGraphic" mode="overlay"/></filter><mask id="ol-kisr7-0" maskUnits="userSpaceOnUse" x="-40" y="-40" width="111" height="109"><rect x="-40" y="-40" width="111" height="109" fill="#fff"/><path d="M4 12.5A11.5 11.5 0 1 0 27 12.5A11.5 11.5 0 1 0 4 12.5Z" fill="#000"/></mask></defs><clipPath id="gl-kisr7"><path d="M4 12.5A11.5 11.5 0 1 0 27 12.5A11.5 11.5 0 1 0 4 12.5Z"/></clipPath><path d="M4 12.5A11.5 11.5 0 1 0 27 12.5A11.5 11.5 0 1 0 4 12.5Z" fill="none" stroke-width="1" data-under="0" stroke="url(#loS-kisr7)"/><g filter="url(#sh-kisr7)"><g filter="url(#hi-kisr7)"><path d="M4 12.5A11.5 11.5 0 1 0 27 12.5A11.5 11.5 0 1 0 4 12.5Z" fill="url(#loS-kisr7)" data-over="0"/></g></g><g clip-path="url(#gl-kisr7)" fill="none" stroke-width="1.6" style="stroke:var(--ki-w,#fff)"><path d="M3 12.5H28"/><path data-n="mer" d="M10.9 12.5A4.6 11.5 0 1 0 20.1 12.5A4.6 11.5 0 1 0 10.9 12.5Z"/></g><path d="M4 12.5A11.5 11.5 0 1 0 27 12.5A11.5 11.5 0 1 0 4 12.5Z" mask="url(#ol-kisr7-0)" fill="none" stroke-width="2" style="stroke:var(--ki-e,var(--ki-c,currentColor))"/>31:["$","div",null,{"children":[["$","dt",null,{"children":[["$","svg",null,{"viewBox":"0 -3 31 31","width":22,"height":22,"fill":"none","overflow":"visible","className":"kubai-icon kubai-icon-globe","style":{"color":"var(--hc-red)"},"aria-hidden":"true","data-ki":"layered:globe","dangerouslySetInnerHTML":{"__html":"$38"}}],"First published on"]}],["$","dd",null,{"children":["$","a",null,{"href":"https://jams.hackclub.com/jam/3d-club-village","children":"jams.hackclub.com"}]}]]}]
+39:Tfa6,<defs><linearGradient id="loS-kisr8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 62.9%,#fff)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 74.7%,#fff)"/></linearGradient><linearGradient id="upS-kisr8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 29.6%,#fff)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 47.9%,#fff)"/></linearGradient><filter id="sh-kisr8" x="-22" y="-22" width="66" height="66" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dy="2" result="o"/><feFlood style="flood-color:color-mix(in srgb,var(--ki-c,currentColor) 67.8%,#fff)" flood-opacity="0.21"/><feComposite in2="o" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="hi-kisr8" x="-22" y="-22" width="66" height="66" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="a"/><feOffset in="a" dy="0.7"/><feGaussianBlur stdDeviation="0.35"/><feComposite in2="a" operator="arithmetic" k2="-1" k3="1"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.5 0"/><feBlend in2="SourceGraphic" mode="overlay"/></filter><mask id="ol-kisr8-0" maskUnits="userSpaceOnUse" x="-40" y="-40" width="111" height="109"><rect x="-40" y="-40" width="111" height="109" fill="#fff"/><path d="M-3.2 0A3.2 3.2 0 1 0 3.2 0A3.2 3.2 0 1 0 -3.2 0Z" fill="#000"/></mask><mask id="ol-kisr8-1" maskUnits="userSpaceOnUse" x="-40" y="-40" width="111" height="109"><rect x="-40" y="-40" width="111" height="109" fill="#fff"/><path d="M-3.2 0A3.2 3.2 0 1 0 3.2 0A3.2 3.2 0 1 0 -3.2 0Z" fill="#000"/></mask><mask id="ol-kisr8-2" maskUnits="userSpaceOnUse" x="-40" y="-40" width="111" height="109"><rect x="-40" y="-40" width="111" height="109" fill="#fff"/><path d="M-3.2 0A3.2 3.2 0 1 0 3.2 0A3.2 3.2 0 1 0 -3.2 0Z" fill="#000"/></mask></defs><path d="M9.4 4.6V20.4" fill="none" stroke-width="2.2" stroke-linecap="round" style="stroke:color-mix(in srgb,var(--ki-e,var(--ki-c,currentColor)) 72.9%,#000)"/><path data-n="bl" fill="none" stroke-width="2.2" stroke-linecap="round" d="M21.4 7C21.4 14 9.4 10.6 9.4 16.4" style="stroke:color-mix(in srgb,var(--ki-e,var(--ki-c,currentColor)) 72.9%,#000)"/><g data-n="a" transform="translate(9.4 4.6)"><path d="M-3.2 0A3.2 3.2 0 1 0 3.2 0A3.2 3.2 0 1 0 -3.2 0Z" fill="none" stroke-width="1" data-under="0" stroke="url(#loS-kisr8)"/><g filter="url(#sh-kisr8)"><g filter="url(#hi-kisr8)"><path d="M-3.2 0A3.2 3.2 0 1 0 3.2 0A3.2 3.2 0 1 0 -3.2 0Z" fill="url(#loS-kisr8)" data-over="0"/></g></g><path d="M-3.2 0A3.2 3.2 0 1 0 3.2 0A3.2 3.2 0 1 0 -3.2 0Z" mask="url(#ol-kisr8-0)" fill="none" stroke-width="2" style="stroke:var(--ki-e,var(--ki-c,currentColor))"/></g><g data-n="b" transform="translate(9.4 20.4)"><path d="M-3.2 0A3.2 3.2 0 1 0 3.2 0A3.2 3.2 0 1 0 -3.2 0Z" fill="none" stroke-width="1" data-under="1" stroke="url(#loS-kisr8)"/><g filter="url(#sh-kisr8)"><g filter="url(#hi-kisr8)"><path d="M-3.2 0A3.2 3.2 0 1 0 3.2 0A3.2 3.2 0 1 0 -3.2 0Z" fill="url(#loS-kisr8)" data-over="1"/></g></g><path d="M-3.2 0A3.2 3.2 0 1 0 3.2 0A3.2 3.2 0 1 0 -3.2 0Z" mask="url(#ol-kisr8-1)" fill="none" stroke-width="2" style="stroke:var(--ki-e,var(--ki-c,currentColor))"/></g><g data-n="c" transform="translate(21.4 7)"><path d="M-3.2 0A3.2 3.2 0 1 0 3.2 0A3.2 3.2 0 1 0 -3.2 0Z" fill="none" stroke-width="1" data-under="2" stroke="url(#upS-kisr8)"/><g filter="url(#sh-kisr8)"><g filter="url(#hi-kisr8)"><path d="M-3.2 0A3.2 3.2 0 1 0 3.2 0A3.2 3.2 0 1 0 -3.2 0Z" fill="url(#upS-kisr8)" data-over="2"/></g></g><path d="M-3.2 0A3.2 3.2 0 1 0 3.2 0A3.2 3.2 0 1 0 -3.2 0Z" mask="url(#ol-kisr8-2)" fill="none" stroke-width="2" style="stroke:var(--ki-e,var(--ki-c,currentColor))"/></g>32:["$","div",null,{"children":[["$","dt",null,{"children":[["$","svg",null,{"viewBox":"0 -3 31 31","width":22,"height":22,"fill":"none","overflow":"visible","className":"kubai-icon kubai-icon-git-branch","style":{"color":"var(--hc-red)"},"aria-hidden":"true","data-ki":"layered:git-branch","dangerouslySetInnerHTML":{"__html":"$39"}}],"Everyone who changed it"]}],"$L3a"]}]
+3b:Tfa9,<defs><linearGradient id="loS-kisr9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 62.9%,#fff)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 74.7%,#fff)"/></linearGradient><linearGradient id="upS-kisr9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 29.6%,#fff)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 47.9%,#fff)"/></linearGradient><filter id="sh-kisr9" x="-22" y="-22" width="66" height="66" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dy="2" result="o"/><feFlood style="flood-color:color-mix(in srgb,var(--ki-c,currentColor) 67.8%,#fff)" flood-opacity="0.21"/><feComposite in2="o" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="hi-kisr9" x="-22" y="-22" width="66" height="66" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="a"/><feOffset in="a" dy="0.7"/><feGaussianBlur stdDeviation="0.35"/><feComposite in2="a" operator="arithmetic" k2="-1" k3="1"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.5 0"/><feBlend in2="SourceGraphic" mode="overlay"/></filter><mask id="ol-kisr9-0" maskUnits="userSpaceOnUse" x="-40" y="-40" width="111" height="109"><rect x="-40" y="-40" width="111" height="109" fill="#fff"/><path d="M5.144 23.809Q3.8 24.2 4.232 22.868L8.491 9.751Q8.8 8.8 9.507 9.507L18.893 18.893Q19.6 19.6 18.64 19.88Z" fill="#000"/></mask><mask id="ol-kisr9-1" maskUnits="userSpaceOnUse" x="-40" y="-40" width="111" height="109"><rect x="-40" y="-40" width="111" height="109" fill="#fff"/><path d="M8.798 8.798A7.64 2.6 45 1 0 19.602 19.602A7.64 2.6 45 1 0 8.798 8.798Z" fill="#000"/></mask></defs><g data-n="cn" transform="translate(0 0)"><path d="M5.144 23.809Q3.8 24.2 4.232 22.868L8.491 9.751Q8.8 8.8 9.507 9.507L18.893 18.893Q19.6 19.6 18.64 19.88Z" fill="none" stroke-width="1" data-under="0" stroke="url(#loS-kisr9)"/><g filter="url(#sh-kisr9)"><g filter="url(#hi-kisr9)"><path d="M5.144 23.809Q3.8 24.2 4.232 22.868L8.491 9.751Q8.8 8.8 9.507 9.507L18.893 18.893Q19.6 19.6 18.64 19.88Z" fill="url(#loS-kisr9)" data-over="0"/></g></g><path d="M5.144 23.809Q3.8 24.2 4.232 22.868L8.491 9.751Q8.8 8.8 9.507 9.507L18.893 18.893Q19.6 19.6 18.64 19.88Z" mask="url(#ol-kisr9-0)" fill="none" stroke-width="2" style="stroke:var(--ki-e,var(--ki-c,currentColor))"/><path d="M7.2 15.6L12.4 20.8" stroke-linecap="round" fill="none" stroke-width="1.6" style="stroke:var(--ki-w,#fff)"/><path d="M8.798 8.798A7.64 2.6 45 1 0 19.602 19.602A7.64 2.6 45 1 0 8.798 8.798Z" fill="none" stroke-width="1" data-under="1" stroke="url(#upS-kisr9)"/><g filter="url(#hi-kisr9)"><path d="M8.798 8.798A7.64 2.6 45 1 0 19.602 19.602A7.64 2.6 45 1 0 8.798 8.798Z" fill="url(#upS-kisr9)" data-over="1"/></g><path d="M8.798 8.798A7.64 2.6 45 1 0 19.602 19.602A7.64 2.6 45 1 0 8.798 8.798Z" mask="url(#ol-kisr9-1)" fill="none" stroke-width="2" style="stroke:var(--ki-e,var(--ki-c,currentColor))"/></g><circle data-n="b0" r="1.5" cx="0" cy="0" transform="translate(21.4 4.6)" style="fill:color-mix(in srgb,var(--ki-e,var(--ki-c,currentColor)) 72.9%,#000)"/><circle data-n="b1" r="1.5" cx="0" cy="0" transform="translate(25.8 13.4)" style="fill:color-mix(in srgb,var(--ki-e,var(--ki-c,currentColor)) 72.9%,#000)"/><path data-n="b2" d="M0 0Q-1.6 -2 0 -4" fill="none" stroke-width="2.2" stroke-linecap="round" transform="translate(17 4) rotate(0)" style="stroke:color-mix(in srgb,var(--ki-e,var(--ki-c,currentColor)) 72.9%,#000)"/><path data-n="b3" d="M0 0Q2.4 -1.8 4.4 -0.6" fill="none" stroke-width="2.2" stroke-linecap="round" transform="translate(22.4 9.8) rotate(0)" style="stroke:color-mix(in srgb,var(--ki-e,var(--ki-c,currentColor)) 72.9%,#000)"/>33:["$","aside",null,{"className":"finish not-content","aria-label":"You finished the guide","data-pagefind-ignore":"","children":[["$","svg",null,{"viewBox":"0 -3 31 31","width":48,"height":48,"fill":"none","overflow":"visible","className":"cheer kubai-icon kubai-icon-party-popper","style":{"color":"var(--hc-red)"},"aria-hidden":"true","data-ki":"layered:party-popper","dangerouslySetInnerHTML":{"__html":"$3b"}}],"$L3c","$L3d"]}]
+34:["$","nav",null,{"className":"pn not-content","aria-label":"Previous and next guides in CAD","children":[["$","$L4",null,{"className":"prev","href":"/guides/bakebuild/","rel":"prev","children":[["$","span",null,{"className":"k","children":["Previous in ","CAD"]}],["$","span",null,{"className":"t","children":"BakeBuild: Design a cookie cutter in Onshape"}]]}],["$","$L4",null,{"className":"next","href":"/guides/custom-keycaps/","rel":"next","children":[["$","span",null,{"className":"k","children":["Next in ","CAD"]}],["$","span",null,{"className":"t","children":"Custom Keycaps"}]]}]]}]
+35:["$","section",null,{"className":"next not-content","aria-labelledby":"next-title","data-pagefind-ignore":"","children":[["$","h2",null,{"id":"next-title","children":"What to build next"}],["$","ul",null,{"children":[["$","li","guides/hardware-codex-design-tips",{"children":["$","$L4",null,{"href":"/guides/hardware-codex-design-tips/","children":[["$","span",null,{"className":"pic","children":["$","img",null,{"src":"/covers/hardware-codex-design-tips.svg","alt":"","loading":"lazy"}]}],["$","span",null,{"className":"t","children":"Check that your PCB fits its case"}],["$","span",null,{"className":"m","children":["Beginner · 30 minutes","$undefined"]}]]}]}],["$","li","guides/printboard-tinker-skadis-hook",{"children":["$","$L4",null,{"href":"/guides/printboard-tinker-skadis-hook/","children":[["$","span",null,{"className":"pic","children":["$","img",null,{"src":"/covers/printboard-tinker-skadis-hook.svg","alt":"","loading":"lazy"}]}],["$","span",null,{"className":"t","children":"Design a Pegboard Hook in Tinkercad"}],["$","span",null,{"className":"m","children":["Beginner · 30 minutes","$undefined"]}]]}]}],["$","li","guides/designing-for-3d-printing",{"children":["$","$L4",null,{"href":"/guides/designing-for-3d-printing/","children":[["$","span",null,{"className":"pic","children":["$","img",null,{"src":"/covers/designing-for-3d-printing.svg","alt":"","loading":"lazy"}]}],["$","span",null,{"className":"t","children":"Designing for 3D Printing"}],["$","span",null,{"className":"m","children":["Beginner · 30 minutes","$undefined"]}]]}]}]]}]]}]
+f:C
+3a:["$","dd",null,{"children":["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides/commits/main/src/content/docs/guides/3d-club-village.md","children":"See every edit on GitHub"}]}]
+3c:["$","div",null,{"className":"say","children":[["$","p",null,{"className":"big","children":"You built it!"}],["$","p",null,{"children":"Want feedback? Share what you made in the #ship channel on the Hack Club Slack."}]]}]
+3d:["$","div",null,{"className":"actions","children":[["$","a",null,{"className":"btn primary","href":"https://hackclub.slack.com/messages/ship","children":"Share in #ship"}],["$","a",null,{"className":"btn","href":"https://github.com/fazin-ahamed/hackclub-guides/edit/main/src/content/docs/guides/3d-club-village.md","children":[["$","svg",null,{"viewBox":"0 0 24 24","width":17,"height":17,"fill":"none","overflow":"visible","className":"kubai-icon kubai-line kubai-icon-pencil","aria-hidden":"true","data-ki":"line:pencil","dangerouslySetInnerHTML":{"__html":"<g data-l=\"all\"><g data-l=\"pencil\"><path d=\"M4.877 21.207C3.504 21.72 2.856 21.962 2.447 21.553C2.038 21.144 2.28 20.496 2.793 19.123L3.742 16.581L17.106 3.217C17.599 2.724 18.199 2.124 18.945 2.124C19.69 2.124 20.29 2.724 20.783 3.217L20.783 3.217C21.276 3.71 21.876 4.31 21.876 5.055C21.876 5.801 21.276 6.401 20.783 6.894L7.419 20.258Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g><g data-l=\"band\"><path d=\"M15.834 4.489L19.511 8.166\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g></g>"}}],"Improve this guide"]}]]}]
+17:0
+11:"$undefined"
+13:"$undefined"
+16:"$undefined"
+e:"$undefined"

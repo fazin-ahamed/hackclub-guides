@@ -1,0 +1,1282 @@
+{
+  "apiVersion": "1.1.0",
+  "generatedAt": "2026-12-30T20:27:28.486Z",
+  "count": 24,
+  "guides": [
+    {
+      "slug": "guides/bash-conditionals",
+      "title": "Bash conditionals",
+      "description": "If, else, elif and case statements in Bash, with an exercise to try them out.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/bash-conditionals/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Terminal"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "bashed",
+      "program": {
+        "slug": "bashed",
+        "name": "Bashed",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/bashed/",
+        "site": "https://bashed.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/bashed/icon.png",
+        "logo": "https://guides.dino.icu/programs/bashed/logo-api.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#2b2e38"
+      },
+      "source": "https://bashed.hackclub.com/guides/bash-conditionals",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/bash-conditionals.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/textual-terminal-app",
+      "title": "Build a terminal app with Textual",
+      "description": "Make an advent calendar that runs in your terminal, style it and publish it to TestPyPI.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/textual-terminal-app/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Niko Yu"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Terminal"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": "haxmas",
+      "program": {
+        "slug": "haxmas",
+        "name": "Haxmas",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/haxmas/",
+        "site": "https://haxmas.hackclub.com",
+        "icon": null,
+        "logo": null,
+        "art": null,
+        "color": "#ec3750"
+      },
+      "source": "https://github.com/hackclub/haxmas/blob/main/src/content/day-9.md",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/textual-terminal-app.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/cli-app-with-nodejs",
+      "title": "CLI App",
+      "description": "Craft your own CLI App using Node.js.",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/cli-app-with-nodejs/",
+      "external": null,
+      "authors": [
+        {
+          "name": "aaryanporwal",
+          "github": "aaryanporwal"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Terminal"
+      ],
+      "languages": [
+        "JavaScript",
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/cli_app_with_nodejs/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fe8-9e56-757e-8e25-86ffdbd40902/0image.png",
+      "cover": "https://cdn.hackclub.com/01a28fe8-9e56-757e-8e25-86ffdbd40902/0image.png",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/story-game",
+      "title": "Crafting a Build Your Own Adventure Game!",
+      "description": "Make a Choose Your Own Adventure game in Python, with music and choices.",
+      "type": "jam",
+      "url": "https://guides.dino.icu/guides/story-game/",
+      "external": null,
+      "authors": [
+        {
+          "name": "necode2",
+          "github": "necode2"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games",
+        "Terminal"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": null,
+      "program": null,
+      "source": "https://jams.hackclub.com/jam/story-game",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fe5-d5ed-7dcc-a6b1-bfecf67eaf28/story-game.webp",
+      "cover": "https://cdn.hackclub.com/01a28fe5-d5ed-7dcc-a6b1-bfecf67eaf28/story-game.webp",
+      "slides": "https://www.figma.com/proto/GzkGDAybZ9hO1AHfWMMvAR/CYOA-New-Jam-Presentation?node-id=5-2343&scaling=min-zoom&page-id=0%3A1",
+      "slidesSource": "https://www.figma.com/file/GzkGDAybZ9hO1AHfWMMvAR/CYOA-New-Jam-Presentation?node-id=0%3A1",
+      "slidesPdf": "https://cdn.hackclub.com/01a2b69c-a3ef-7b28-bf68-023ffaab0c3c/cyoa_new_jam_presentation.pdf",
+      "notes": null,
+      "poster": "https://cdn.hackclub.com/019c5a65-0aee-7186-ba44-5cf0782dcf8d/build_a_choose_your_own_adventure_game_.pdf",
+      "video": "https://cdn.hackclub.com/01a2b69c-ad0d-7bf4-835c-ce88a0a98712/0coose_your_own_adventure_game.mp4",
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/ros2-workspace-setup",
+      "title": "Create a ROS 2 Python workspace",
+      "description": "Create, build, and run a small ROS 2 Python package.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/ros2-workspace-setup/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Logan Peterson"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Waypoint",
+          "for": "the original ROS 2 workspace guide",
+          "url": "https://github.com/hackclub/waypoint"
+        }
+      ],
+      "topics": [
+        "Hardware",
+        "Terminal"
+      ],
+      "languages": [
+        "Bash",
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "waypoint",
+      "program": {
+        "slug": "waypoint",
+        "name": "Waypoint",
+        "status": "upcoming",
+        "url": "https://guides.dino.icu/ysws/waypoint/",
+        "site": "https://waypoint.hackclub.com",
+        "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+        "logo": null,
+        "art": "Waypoint's star icon from its official site.",
+        "color": "#a633d6"
+      },
+      "source": "https://github.com/hackclub/waypoint/blob/main/website/src/content/docs/guides/ros2-package-guide/workspace.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/ros2-workspace-setup.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/nest",
+      "title": "Host your API on Nest",
+      "description": "Put your API online with Nest, Hack Club's free hosting.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/nest/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Nihaal"
+        },
+        {
+          "name": "Sahil Deshmukh",
+          "github": "sadeshmukh"
+        }
+      ],
+      "credits": [
+        {
+          "name": "RaspAPI",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/raspapi"
+        }
+      ],
+      "topics": [
+        "Web",
+        "Terminal"
+      ],
+      "languages": [
+        "Bash",
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour plus the wait to get in",
+      "minutes": 60,
+      "ysws": "raspapi",
+      "program": {
+        "slug": "raspapi",
+        "name": "RaspAPI",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/raspapi/",
+        "site": "https://raspapi.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/raspapi/icon.png",
+        "logo": "https://guides.dino.icu/programs/raspapi/logo.png",
+        "art": "The icon is the program's own site icon.",
+        "color": "#3d0516"
+      },
+      "source": "https://github.com/hackclub/raspapi/blob/main/src/content/guides/hosting/nest.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/nest.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/navidrome",
+      "title": "Host your own music server with Navidrome",
+      "description": "Browse and play your local music collection in a browser with Navidrome and Docker.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/navidrome/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Ad-archer",
+          "github": "AD-Archer"
+        }
+      ],
+      "credits": [
+        {
+          "name": "CloudFALL",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/stern-docs"
+        }
+      ],
+      "topics": [
+        "Web",
+        "Terminal"
+      ],
+      "languages": [
+        "Bash",
+        "YAML"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "cloudfall",
+      "program": {
+        "slug": "cloudfall",
+        "name": "CloudFALL",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/cloudfall/",
+        "site": "https://cloudfall.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/cloudfall/icon.png",
+        "logo": "https://guides.dino.icu/programs/cloudfall/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#ec3750"
+      },
+      "source": "https://github.com/hackclub/stern-docs/blob/main/content/cloudfall/guides/navidrome.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/navidrome.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/nest-systemd",
+      "title": "Keeping Apps Running with systemd",
+      "description": "Run a project around the clock on a Linux server as a systemd service.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/nest-systemd/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Terminal"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "20 minutes",
+      "minutes": 20,
+      "ysws": null,
+      "program": null,
+      "source": "https://guides.hackclub.app/index.php/Systemd",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/nest-systemd.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/nest-pm2",
+      "title": "Keeping Bots Running with PM2",
+      "description": "Keep a bot or script alive in the background and across reboots with PM2.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/nest-pm2/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Terminal"
+      ],
+      "languages": [
+        "JavaScript",
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "15 minutes",
+      "minutes": 15,
+      "ysws": null,
+      "program": null,
+      "source": "https://guides.hackclub.app/index.php/PM2",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/nest-pm2.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/linux-basics",
+      "title": "Linux basics",
+      "description": "What Linux is and how to move around it from the terminal.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/linux-basics/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Terminal"
+      ],
+      "languages": [
+        "Shell"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": null,
+      "program": null,
+      "source": "https://guides.hackclub.app/index.php/Linux",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/linux-basics.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/tty-bubbletea",
+      "title": "Making your first TUI with Bubble Tea",
+      "description": "A todo app in your terminal using Go and Bubble Tea.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/tty-bubbletea/",
+      "external": null,
+      "authors": [
+        {
+          "name": "readsack",
+          "github": "readsack"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Terminal"
+      ],
+      "languages": [
+        "Go"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "tty",
+      "program": {
+        "slug": "tty",
+        "name": "TTY",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/tty/",
+        "site": "https://tty.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/tty/icon.png",
+        "logo": "https://guides.dino.icu/programs/tty/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#ec3750"
+      },
+      "source": "https://github.com/hackclub/tty/blob/main/guides/bubbletea.mdx",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/tty-bubbletea.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/tty-opentui",
+      "title": "Making your first TUI with OpenTUI",
+      "description": "A todo app in your terminal using React, Bun and OpenTUI.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/tty-opentui/",
+      "external": null,
+      "authors": [
+        {
+          "name": "cloudglides",
+          "github": "cloudglides"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Terminal",
+        "Web"
+      ],
+      "languages": [
+        "TypeScript",
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": "tty",
+      "program": {
+        "slug": "tty",
+        "name": "TTY",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/tty/",
+        "site": "https://tty.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/tty/icon.png",
+        "logo": "https://guides.dino.icu/programs/tty/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#ec3750"
+      },
+      "source": "https://github.com/hackclub/tty/blob/main/guides/opentui.mdx",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/tty-opentui.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/tty-kovid",
+      "title": "Notes from Kovid Goyal",
+      "description": "Reference notes on terminal design, with advice and project ideas from the author of kitty.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/tty-kovid/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Kovid Goyal"
+        },
+        {
+          "name": "cloudglides",
+          "github": "cloudglides"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Terminal"
+      ],
+      "languages": [],
+      "tags": [
+        "Advice",
+        "Project ideas",
+        "Reference"
+      ],
+      "difficulty": "intermediate",
+      "time": "15 minutes",
+      "minutes": 15,
+      "ysws": "tty",
+      "program": {
+        "slug": "tty",
+        "name": "TTY",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/tty/",
+        "site": "https://tty.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/tty/icon.png",
+        "logo": "https://guides.dino.icu/programs/tty/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#ec3750"
+      },
+      "source": "https://github.com/hackclub/tty/blob/main/guides/kovid.mdx",
+      "license": "MIT",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/tty-kovid.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/persisting-container-data",
+      "title": "Persisting container data",
+      "description": "Keep a container's data when the container is deleted: Docker volumes, bind mounts, Docker Compose, backups, and which one to use.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/persisting-container-data/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Ad-archer",
+          "github": "AD-Archer"
+        }
+      ],
+      "credits": [
+        {
+          "name": "CloudFALL",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/stern-docs"
+        }
+      ],
+      "topics": [
+        "Web",
+        "Terminal"
+      ],
+      "languages": [
+        "Bash",
+        "YAML"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "cloudfall",
+      "program": {
+        "slug": "cloudfall",
+        "name": "CloudFALL",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/cloudfall/",
+        "site": "https://cloudfall.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/cloudfall/icon.png",
+        "logo": "https://guides.dino.icu/programs/cloudfall/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#ec3750"
+      },
+      "source": "https://github.com/hackclub/stern-docs/blob/main/content/cloudfall/guides/persisting-container-data.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/persisting-container-data.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/firstnpmpackage",
+      "title": "Publish Your First npm Package",
+      "description": "Learn how to create an npm package and then publish it!",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/firstnpmpackage/",
+      "external": null,
+      "authors": [
+        {
+          "name": "bajpai244",
+          "github": "bajpai244"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Terminal"
+      ],
+      "languages": [
+        "Bash",
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/firstnpmpackage/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/firstnpmpackage.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/ship-docs-cli",
+      "title": "Publishing a Command Line Tool",
+      "description": "Publish a CLI to npm, PyPI, Crates.io or Go, or ship standalone binaries.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/ship-docs-cli/",
+      "external": null,
+      "authors": [
+        {
+          "name": "ObayM"
+        },
+        {
+          "name": "Eric Zilvytis"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Terminal",
+        "Software"
+      ],
+      "languages": [
+        "JavaScript",
+        "Python",
+        "Rust",
+        "Go"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes per language",
+      "minutes": 30,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/ship/blob/main/content/docs/cli/cli.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/ship-docs-cli.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/cloudflare-tunnels-selfhosted",
+      "title": "Put your API online with Cloudflare Tunnel",
+      "description": "Give the API on your own computer a public address with Cloudflare Tunnel or ngrok, with or without a domain.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/cloudflare-tunnels-selfhosted/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Sahil Deshmukh",
+          "github": "sadeshmukh"
+        }
+      ],
+      "credits": [
+        {
+          "name": "RaspAPI",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/raspapi"
+        }
+      ],
+      "topics": [
+        "Web",
+        "Terminal"
+      ],
+      "languages": [
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "raspapi",
+      "program": {
+        "slug": "raspapi",
+        "name": "RaspAPI",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/raspapi/",
+        "site": "https://raspapi.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/raspapi/icon.png",
+        "logo": "https://guides.dino.icu/programs/raspapi/logo.png",
+        "art": "The icon is the program's own site icon.",
+        "color": "#3d0516"
+      },
+      "source": "https://github.com/hackclub/raspapi/blob/main/src/content/guides/hosting/cf-tunnels.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/cloudflare-tunnels-selfhosted.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/ros2-fundamentals",
+      "title": "ROS 2 fundamentals",
+      "description": "Learn the ROS 2 environment, nodes, topics, message types, and Python nodes.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/ros2-fundamentals/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Logan Peterson"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Waypoint",
+          "for": "the original ROS 2 guide",
+          "url": "https://github.com/hackclub/waypoint"
+        }
+      ],
+      "topics": [
+        "Hardware",
+        "Terminal"
+      ],
+      "languages": [
+        "Bash",
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "waypoint",
+      "program": {
+        "slug": "waypoint",
+        "name": "Waypoint",
+        "status": "upcoming",
+        "url": "https://guides.dino.icu/ysws/waypoint/",
+        "site": "https://waypoint.hackclub.com",
+        "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+        "logo": null,
+        "art": "Waypoint's star icon from its official site.",
+        "color": "#a633d6"
+      },
+      "source": "https://github.com/hackclub/waypoint/blob/main/website/src/content/docs/guides/ros2-package-guide/fundamentals.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/ros2-fundamentals.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/nest-docker",
+      "title": "Running a Project with Docker Compose",
+      "description": "Install Docker on a Linux server and run your app with a compose file.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/nest-docker/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Terminal"
+      ],
+      "languages": [
+        "YAML"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": null,
+      "program": null,
+      "source": "https://guides.hackclub.app/index.php/Docker",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/nest-docker.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/rust-ratatui-tui",
+      "title": "Rust: Build a Terminal UI with ratatui",
+      "description": "Build a GitHub pull request comment viewer that runs in your terminal.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/rust-ratatui-tui/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Terminal"
+      ],
+      "languages": [
+        "Rust"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1.5 hours",
+      "minutes": 90,
+      "ysws": "resolution",
+      "program": {
+        "slug": "resolution",
+        "name": "Resolution",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/resolution/",
+        "site": "https://resolution.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/resolution/icon.png",
+        "logo": null,
+        "art": "The icon is from the program's own open source site, github.com/hackclub/resolution.",
+        "color": "#000005"
+      },
+      "source": "https://rust.resolution.hackclub.com/guides/tui-app",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/rust-ratatui-tui.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/rust-getting-started",
+      "title": "Rust: Your First Command Line Tool",
+      "description": "Install Rust, learn the basics and build a terminal viewer for top Hacker News stories.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/rust-getting-started/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Terminal"
+      ],
+      "languages": [
+        "Rust"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "resolution",
+      "program": {
+        "slug": "resolution",
+        "name": "Resolution",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/resolution/",
+        "site": "https://resolution.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/resolution/icon.png",
+        "logo": null,
+        "art": "The icon is from the program's own open source site, github.com/hackclub/resolution.",
+        "color": "#000005"
+      },
+      "source": "https://rust.resolution.hackclub.com/guides/getting-started",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/rust-getting-started.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/set-up-bash-on-windows-with-wsl",
+      "title": "Set up Bash on Windows with WSL",
+      "description": "Install WSL so you can write and run Bash scripts on a Windows PC without setting up a virtual machine yourself.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/set-up-bash-on-windows-with-wsl/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Terminal"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "bashed",
+      "program": {
+        "slug": "bashed",
+        "name": "Bashed",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/bashed/",
+        "site": "https://bashed.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/bashed/icon.png",
+        "logo": "https://guides.dino.icu/programs/bashed/logo-api.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#2b2e38"
+      },
+      "source": "https://bashed.hackclub.com/guides/windows",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/set-up-bash-on-windows-with-wsl.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/ubuntu-setup-for-ros",
+      "title": "Set up Ubuntu for ROS 2",
+      "description": "Install Ubuntu 24.04 tools and ROS 2 Jazzy on a development computer.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/ubuntu-setup-for-ros/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Logan Peterson"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Waypoint",
+          "for": "the original ROS 2 setup reference",
+          "url": "https://github.com/hackclub/waypoint"
+        }
+      ],
+      "topics": [
+        "Hardware",
+        "Terminal"
+      ],
+      "languages": [
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes plus the download",
+      "minutes": 30,
+      "ysws": "waypoint",
+      "program": {
+        "slug": "waypoint",
+        "name": "Waypoint",
+        "status": "upcoming",
+        "url": "https://guides.dino.icu/ysws/waypoint/",
+        "site": "https://waypoint.hackclub.com",
+        "icon": "https://waypoint.hackclub.com/images/waypoint/waypoint-star.png",
+        "logo": null,
+        "art": "Waypoint's star icon from its official site.",
+        "color": "#a633d6"
+      },
+      "source": "https://github.com/hackclub/waypoint/blob/main/website/src/content/docs/reference/set-up-ubuntu-for-ros.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/ubuntu-setup-for-ros.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/tty-ideas",
+      "title": "Terminal App Ideas",
+      "description": "A reference list of 30 terminal app project prompts, from a few hours to a bigger build.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/tty-ideas/",
+      "external": null,
+      "authors": [
+        {
+          "name": "cloudglides",
+          "github": "cloudglides"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Terminal"
+      ],
+      "languages": [],
+      "tags": [
+        "Project ideas",
+        "Reference"
+      ],
+      "difficulty": "beginner",
+      "time": "10 minutes",
+      "minutes": 10,
+      "ysws": "tty",
+      "program": {
+        "slug": "tty",
+        "name": "TTY",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/tty/",
+        "site": "https://tty.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/tty/icon.png",
+        "logo": "https://guides.dino.icu/programs/tty/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#ec3750"
+      },
+      "source": "https://github.com/hackclub/tty/blob/main/guides/ideas.mdx",
+      "license": "MIT",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/tty-ideas.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

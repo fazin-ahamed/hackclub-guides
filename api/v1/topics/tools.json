@@ -1,0 +1,32 @@
+{
+  "slug": "tools",
+  "name": "Tools",
+  "description": "Setup guides, checklists and references for software and hardware.",
+  "url": "https://guides.dino.icu/?topic=Tools",
+  "guideCount": 23,
+  "guideSlugs": [
+    "guides/beautiful-readmes",
+    "guides/coral-how-to-present-different-project-types",
+    "guides/draw-a-dino",
+    "guides/embassy-git-and-github",
+    "guides/folktale-setting-up-spaces-and-python",
+    "guides/hardware-codex-design-tips",
+    "guides/hardware-codex-schematic-practices",
+    "guides/jlcpcb-cost-optimizing",
+    "guides/jlcpcb-order-settings",
+    "guides/macondo-hardware-tools-and-software",
+    "guides/make-a-bom",
+    "guides/markdown-files",
+    "guides/pixl-300-hackatime",
+    "guides/selenium-cookie-clicker",
+    "guides/share-your-project",
+    "guides/ship-docs-extenstions-hackatime",
+    "guides/ship-docs-extenstions-vscode",
+    "guides/shredder-beepbox-guide",
+    "guides/software-setup",
+    "guides/stardance-good-git-commits",
+    "guides/stardance-great-readme",
+    "guides/stern-docs-syncthing",
+    "guides/trek-journaling"
+  ]
+}

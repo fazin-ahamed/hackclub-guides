@@ -1,0 +1,61 @@
+{
+  "apiVersion": "1.1.0",
+  "generatedAt": "2026-12-30T20:27:28.486Z",
+  "count": 1,
+  "guides": [
+    {
+      "slug": "guides/gamemaker-platformer-heidi-jump",
+      "title": "Make a platformer in GameMaker: Heidi Jump",
+      "description": "Build your first platformer in GameMaker, with movement, gravity, collisions, spikes and a goal flag.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/gamemaker-platformer-heidi-jump/",
+      "external": null,
+      "authors": [
+        {
+          "name": "rishabh",
+          "github": "shaubby"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "GML"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": "campfire",
+      "program": {
+        "slug": "campfire",
+        "name": "Campfire",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/campfire/",
+        "site": "https://campfire.hackclub.com",
+        "icon": null,
+        "logo": null,
+        "art": null,
+        "color": "#7c2d12"
+      },
+      "source": "https://github.com/hackclub/campfire-overdrive/blob/main/platformer/index.html",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/gamemaker-platformer-heidi-jump.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

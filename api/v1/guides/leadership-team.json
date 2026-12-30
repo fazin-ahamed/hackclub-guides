@@ -1,0 +1,46 @@
+{
+  "slug": "guides/leadership-team",
+  "title": "Leadership Team",
+  "description": "Form a team to lead your club.",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/leadership-team/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Hack Club staff"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Clubs"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "15 minutes",
+  "minutes": 15,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/leadership_team/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/leadership-team.svg",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [
+    {
+      "locale": "pt-br",
+      "url": "https://guides.dino.icu/guides/leadership-team/pt-br/"
+    }
+  ],
+  "buildNext": [],
+  "finish": false
+}

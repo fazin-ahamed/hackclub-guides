@@ -1,0 +1,57 @@
+{
+  "slug": "guides/quotes-generator",
+  "title": "Quotes Generator",
+  "description": "Build a random quotes generator with ReactJS.",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/quotes-generator/",
+  "external": null,
+  "authors": [
+    {
+      "name": "faisalsayed10",
+      "github": "faisalsayed10"
+    },
+    {
+      "name": "s1ntaxe770r",
+      "github": "s1ntaxe770r"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/quotes_generator/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-30",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fef-c1cf-7db5-aed3-e27e874c3911/0quotes-generator.png",
+  "cover": "https://cdn.hackclub.com/01a28fef-c1cf-7db5-aed3-e27e874c3911/0quotes-generator.png",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [
+    {
+      "locale": "es-xl",
+      "url": "https://guides.dino.icu/guides/quotes-generator/es-xl/"
+    },
+    {
+      "locale": "pt-br",
+      "url": "https://guides.dino.icu/guides/quotes-generator/pt-br/"
+    }
+  ],
+  "buildNext": [],
+  "finish": true
+}

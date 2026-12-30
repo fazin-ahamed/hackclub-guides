@@ -1,0 +1,1223 @@
+{
+  "apiVersion": "1.1.0",
+  "generatedAt": "2026-12-30T20:27:28.486Z",
+  "count": 23,
+  "guides": [
+    {
+      "slug": "guides/selenium-cookie-clicker",
+      "title": "Automate Cookie Clicker with Python and Selenium",
+      "description": "Write a script that drives a real browser to click cookies and buy buildings.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/selenium-cookie-clicker/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Aditya"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Bots",
+        "Tools"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": "hackmas",
+      "program": {
+        "slug": "hackmas",
+        "name": "Hackmas",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/hackmas/",
+        "site": null,
+        "icon": null,
+        "logo": null,
+        "art": null,
+        "color": "#14532d"
+      },
+      "source": "https://github.com/hackclub/hackmas-day-8/blob/main/README.md",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/selenium-cookie-clicker.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/shredder-beepbox-guide",
+      "title": "BeepBox guide",
+      "description": "Use BeepBox to set up a song, edit patterns and notes, choose instruments and export audio for a game.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/shredder-beepbox-guide/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Kibb"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games",
+        "Tools"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": "shredder",
+      "program": {
+        "slug": "shredder",
+        "name": "Shredder",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/shredder/",
+        "site": "https://shredder.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/shredder/icon.png",
+        "logo": "https://guides.dino.icu/programs/shredder/logo-api.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#DD1440"
+      },
+      "source": "https://shredder.hackclub.com/guides/music/beepbox",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/shredder-beepbox-guide.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/jlcpcb-cost-optimizing",
+      "title": "Bring Down the Cost of a JLCPCB Order",
+      "description": "Bring down the cost of a JLCPCB order, from board size to assembly choices.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/jlcpcb-cost-optimizing/",
+      "external": null,
+      "authors": [
+        {
+          "name": "PythonAtSea",
+          "github": "PythonAtSea"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Highway",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/highway"
+        }
+      ],
+      "topics": [
+        "Tools",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "20 minutes",
+      "minutes": 20,
+      "ysws": "highway",
+      "program": {
+        "slug": "highway",
+        "name": "Highway",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/highway/",
+        "site": "https://highway.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/highway/icon.png",
+        "logo": "https://guides.dino.icu/programs/highway/logo.webp",
+        "art": "The logo and icon are from Highway's own open source site, github.com/hackclub/highway (MIT).",
+        "color": "#2e2a54"
+      },
+      "source": "https://github.com/hackclub/highway/blob/main/app/views/guides/JLC-cost-optimizing.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/jlcpcb-cost-optimizing.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/hardware-codex-design-tips",
+      "title": "Check that your PCB fits its case",
+      "description": "Round board corners, check a full-size paper layout and test how much clearance your printed case needs.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/hardware-codex-design-tips/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Alex Ren",
+          "github": "qcoral"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Hardware Codex",
+          "for": "Hack Club hardware docs, the source of this guide",
+          "url": "https://github.com/qcoral/hardware-docs"
+        }
+      ],
+      "topics": [
+        "Tools",
+        "CAD"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/qcoral/hardware-docs/blob/main/site/src/content/docs/design/design-tips.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/hardware-codex-design-tips.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/embassy-git-and-github",
+      "title": "Git and GitHub from the terminal",
+      "description": "Install Git, clone a repository, commit, branch and fix common mistakes.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/embassy-git-and-github/",
+      "external": null,
+      "authors": [
+        {
+          "name": "cloudglides"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Utkarsh Chandel",
+          "for": "the .gitignore example, from Alchemize's Git guide",
+          "url": "https://github.com/hackclub/Alchemize"
+        }
+      ],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [
+        "Git"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "embassy",
+      "program": {
+        "slug": "embassy",
+        "name": "Embassy",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/embassy/",
+        "site": "https://embassy.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/embassy/icon.png",
+        "logo": "https://guides.dino.icu/programs/embassy/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#000000"
+      },
+      "source": "https://github.com/hackclub/embassy/blob/main/content/guides/git-and-github.md",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/embassy-git-and-github.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/ship-docs-extenstions-hackatime",
+      "title": "Hackatime Extension",
+      "description": "Build an editor extension that tracks your coding time for Hackatime.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/ship-docs-extenstions-hackatime/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "advanced",
+      "time": "1.5 hours",
+      "minutes": 90,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/ship/blob/main/content/docs/extenstions/hackatime.mdx",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/ship-docs-extenstions-hackatime.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/pixl-300-hackatime",
+      "title": "Hackatime setup",
+      "description": "Set up Hackatime so your coding hours are tracked automatically while you build.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/pixl-300-hackatime/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Pixl",
+          "for": "original guide and MIT copyright holder (2026)",
+          "url": "https://github.com/hackclub/pixl"
+        }
+      ],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "10 minutes",
+      "minutes": 10,
+      "ysws": "pixl",
+      "program": {
+        "slug": "pixl",
+        "name": "Pixl",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/pixl/",
+        "site": "https://pixl.hackclub.com",
+        "icon": "https://raw.githubusercontent.com/hackclub/pixl/main/apps/game/icon.svg",
+        "logo": "https://raw.githubusercontent.com/hackclub/pixl/main/apps/pixl-dashboard/public/pixl-logo.png",
+        "art": "The icon and wordmark link to the official Pixl repository.",
+        "color": "#F5EED2"
+      },
+      "source": "https://github.com/hackclub/pixl/blob/main/docs/300-hackatime.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/pixl-300-hackatime.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/macondo-hardware-tools-and-software",
+      "title": "Hardware tools and software",
+      "description": "Choose browser-based or desktop CAD and PCB tools for a hardware project.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/macondo-hardware-tools-and-software/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "15 minutes",
+      "minutes": 15,
+      "ysws": "macondo",
+      "program": {
+        "slug": "macondo",
+        "name": "Macondo",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/macondo/",
+        "site": "https://macondo.hackclub.com",
+        "icon": null,
+        "logo": "https://guides.dino.icu/programs/macondo/logo.webp",
+        "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events).",
+        "color": "#3a5a40"
+      },
+      "source": "https://github.com/hackclub/macondo/blob/main/content/docs/en/hardware-setup.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/macondo-hardware-tools-and-software.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/beautiful-readmes",
+      "title": "How to make beautiful READMEs",
+      "description": "Lay out a README with images, badges and sections so people want to read it.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/beautiful-readmes/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Anicetus"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [
+        "Markdown",
+        "HTML"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "20 minutes",
+      "minutes": 20,
+      "ysws": "highway",
+      "program": {
+        "slug": "highway",
+        "name": "Highway",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/highway/",
+        "site": "https://highway.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/highway/icon.png",
+        "logo": "https://guides.dino.icu/programs/highway/logo.webp",
+        "art": "The logo and icon are from Highway's own open source site, github.com/hackclub/highway (MIT).",
+        "color": "#2e2a54"
+      },
+      "source": "https://highway.hackclub.com/guides/beautiful-readmes",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/beautiful-readmes.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/coral-how-to-present-different-project-types",
+      "title": "How to present different project types",
+      "description": "Choose clear demo materials for a website, game, app, command-line tool, hardware project, or creative work.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/coral-how-to-present-different-project-types/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "10 minutes",
+      "minutes": 10,
+      "ysws": "coral",
+      "program": {
+        "slug": "coral",
+        "name": "Coral",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/coral/",
+        "site": "https://coral.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/coral/icon.png",
+        "logo": "https://guides.dino.icu/programs/coral/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#F9F1E6"
+      },
+      "source": "https://coral.hackclub.com/docs/shipping/how-to-present-different-project-types",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/coral-how-to-present-different-project-types.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/trek-journaling",
+      "title": "Keep a Useful Project Journal",
+      "description": "Use a real build journal to practice documenting build decisions, progress and lessons learned.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/trek-journaling/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "15 minutes",
+      "minutes": 15,
+      "ysws": "trek",
+      "program": {
+        "slug": "trek",
+        "name": "Trek",
+        "status": "upcoming",
+        "url": "https://guides.dino.icu/ysws/trek/",
+        "site": "https://ysws-sigma.vercel.app/",
+        "icon": "https://raw.githubusercontent.com/hackclub/trek-ysws/main/images/logo.png",
+        "logo": "https://raw.githubusercontent.com/hackclub/trek-ysws/main/images/logo.png",
+        "art": "The icon and logo link to Trek's image asset in its official repository.",
+        "color": "#338eda"
+      },
+      "source": "https://github.com/hackclub/trek-ysws/blob/main/docs/design/how-to-journal.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/trek-journaling.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/make-a-bom",
+      "title": "Make a Bill of Materials",
+      "description": "List, link, and cost the parts needed to build a hardware project.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/make-a-bom/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Sam Liu",
+          "github": "samdev-7"
+        },
+        {
+          "name": "Shaurya Tamang",
+          "github": "GoTouchGra55"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Blueprint",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/blueprint"
+        }
+      ],
+      "topics": [
+        "Tools",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "20 minutes",
+      "minutes": 20,
+      "ysws": "blueprint",
+      "program": {
+        "slug": "blueprint",
+        "name": "Blueprint",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/blueprint/",
+        "site": "https://blueprint.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/blueprint/icon.png",
+        "logo": "https://guides.dino.icu/programs/blueprint/logo.webp",
+        "art": "The logo and icon are from Blueprint's public site repo, github.com/hackclub/blueprint.",
+        "color": "#338eda"
+      },
+      "source": "https://github.com/hackclub/blueprint/blob/main/docs/resources/bom.md",
+      "license": "none",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/make-a-bom.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/draw-a-dino",
+      "title": "Make your first pull request: draw a dino",
+      "description": "Draw a dinosaur and open your first pull request on Hack Club's dinosaurs repo.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/draw-a-dino/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [
+        "Markdown"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "20 minutes",
+      "minutes": 20,
+      "ysws": null,
+      "program": null,
+      "source": "https://draw-dino.hackclub.com/",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/draw-a-dino.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/ship-docs-extenstions-vscode",
+      "title": "Publishing a VS Code Extension",
+      "description": "Package a VS Code extension and publish it to the Marketplace, Open VSX or GitHub.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/ship-docs-extenstions-vscode/",
+      "external": null,
+      "authors": [
+        {
+          "name": "CoolCream"
+        },
+        {
+          "name": "Eric Zilvytis"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [
+        "JavaScript",
+        "TypeScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/ship/blob/main/content/docs/extenstions/vscode.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/ship-docs-extenstions-vscode.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/hardware-codex-schematic-practices",
+      "title": "Schematic best practices",
+      "description": "This guide is based on the amazing video from EEVBLOG.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/hardware-codex-schematic-practices/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Alex Ren",
+          "github": "qcoral"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Hardware Codex",
+          "for": "Hack Club hardware docs, the source of this guide",
+          "url": "https://github.com/qcoral/hardware-docs"
+        }
+      ],
+      "topics": [
+        "Tools",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "15 minutes",
+      "minutes": 15,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/qcoral/hardware-docs/blob/main/site/src/content/docs/user-contrib-guides/schematic-practices.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/hardware-codex-schematic-practices.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/folktale-setting-up-spaces-and-python",
+      "title": "Setting up Spaces and Python",
+      "description": "Check Python in a browser-based VS Code workspace and run your first Python file.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/folktale-setting-up-spaces-and-python/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "folktale",
+      "program": {
+        "slug": "folktale",
+        "name": "Folktale",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/folktale/",
+        "site": "https://folktale.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/folktale/icon.png",
+        "logo": "https://guides.dino.icu/programs/folktale/logo.webp",
+        "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+        "color": "#2b1e3f"
+      },
+      "source": "https://folktale.hackclub.com/guide/3",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/folktale-setting-up-spaces-and-python.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/share-your-project",
+      "title": "Share Your Project So People Notice",
+      "description": "Polish your repository, write a technical post and launch on Reddit and Hacker News.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/share-your-project/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Kai Pereira"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "20 minutes",
+      "minutes": 20,
+      "ysws": null,
+      "program": null,
+      "source": "https://share.hackclub.com/docs",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/share-your-project.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/software-setup",
+      "title": "Software setup",
+      "description": "Install GitHub Desktop and VS Code, edit a README, and publish your first commit.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/software-setup/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Macondo"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "macondo",
+      "program": {
+        "slug": "macondo",
+        "name": "Macondo",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/macondo/",
+        "site": "https://macondo.hackclub.com",
+        "icon": null,
+        "logo": "https://guides.dino.icu/programs/macondo/logo.webp",
+        "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events).",
+        "color": "#3a5a40"
+      },
+      "source": "https://macondo.hackclub.com/docs/environment",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/software-setup.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/stern-docs-syncthing",
+      "title": "Syncthing",
+      "description": "Keep folders in sync across your devices with Syncthing, peer to peer.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/stern-docs-syncthing/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "cloudfall",
+      "program": {
+        "slug": "cloudfall",
+        "name": "CloudFALL",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/cloudfall/",
+        "site": "https://cloudfall.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/cloudfall/icon.png",
+        "logo": "https://guides.dino.icu/programs/cloudfall/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#ec3750"
+      },
+      "source": "https://github.com/hackclub/stern-docs/blob/main/content/cloudfall/guides/syncthing.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/stern-docs-syncthing.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/jlcpcb-order-settings",
+      "title": "What the JLCPCB order settings mean",
+      "description": "Upload your Gerbers and understand each board and assembly option before you pay.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/jlcpcb-order-settings/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "onboard",
+      "program": {
+        "slug": "onboard",
+        "name": "OnBoard",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/onboard/",
+        "site": "https://hackclub.com/onboard",
+        "icon": "https://guides.dino.icu/programs/onboard/icon.png",
+        "logo": null,
+        "art": "The icon is from Hack Club's YSWS catalog, github.com/hackclub/YSWS-Catalog.",
+        "color": "#52131c"
+      },
+      "source": "https://github.com/hackclub/OnBoard/blob/main/docs/ordering_from_JLCPCB.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/jlcpcb-order-settings.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/markdown-files",
+      "title": "Write a README and Markdown files",
+      "description": "Explain what your project does, show how to try and run it, and use Markdown for clear READMEs and project journals.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/markdown-files/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Taran The Idiot"
+        },
+        {
+          "name": "Alex Ren",
+          "github": "qcoral"
+        },
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Highway",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/highway"
+        },
+        {
+          "name": "Violet",
+          "for": "original README guide for Phantom",
+          "url": "https://github.com/purestellenium/phantom"
+        },
+        {
+          "name": "cloudglides",
+          "for": "original README guide for Embassy and MIT copyright holder (2026)",
+          "url": "https://github.com/cloudglides"
+        }
+      ],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [
+        "Markdown"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": "highway",
+      "program": {
+        "slug": "highway",
+        "name": "Highway",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/highway/",
+        "site": "https://highway.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/highway/icon.png",
+        "logo": "https://guides.dino.icu/programs/highway/logo.webp",
+        "art": "The logo and icon are from Highway's own open source site, github.com/hackclub/highway (MIT).",
+        "color": "#2e2a54"
+      },
+      "source": "https://github.com/hackclub/highway/blob/main/app/views/guides/markdown.md",
+      "license": "MIT",
+      "lastChecked": "2026-12-30",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/markdown-files.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/stardance-great-readme",
+      "title": "Write a README people read",
+      "description": "A structure for a project README, section by section, and the mistakes to avoid.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/stardance-great-readme/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [
+        "Markdown"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "10 minutes",
+      "minutes": 10,
+      "ysws": "stardance",
+      "program": {
+        "slug": "stardance",
+        "name": "Stardance",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/stardance/",
+        "site": "https://stardance.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/stardance/icon.png",
+        "logo": "https://guides.dino.icu/programs/stardance/logo.webp",
+        "art": "The logo and star are from Stardance's own open source site, github.com/hackclub/stardance.",
+        "color": "#120b26"
+      },
+      "source": "https://stardance.hackclub.com/resources/great_readme",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/stardance-great-readme.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/stardance-good-git-commits",
+      "title": "Write good git commits",
+      "description": "One change per commit, messages the next reader understands, and the mistakes worth avoiding.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/stardance-good-git-commits/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [
+        "Shell"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "15 minutes",
+      "minutes": 15,
+      "ysws": "stardance",
+      "program": {
+        "slug": "stardance",
+        "name": "Stardance",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/stardance/",
+        "site": "https://stardance.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/stardance/icon.png",
+        "logo": "https://guides.dino.icu/programs/stardance/logo.webp",
+        "art": "The logo and star are from Stardance's own open source site, github.com/hackclub/stardance.",
+        "color": "#120b26"
+      },
+      "source": "https://stardance.hackclub.com/resources/good_git_commits",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/stardance-good-git-commits.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

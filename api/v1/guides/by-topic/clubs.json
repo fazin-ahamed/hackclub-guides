@@ -1,0 +1,689 @@
+{
+  "apiVersion": "1.1.0",
+  "generatedAt": "2026-12-30T20:27:28.486Z",
+  "count": 16,
+  "guides": [
+    {
+      "slug": "guides/club-ctf-meetings",
+      "title": "CTF and Cyber Security Meetings",
+      "description": "Run a club meeting around capture the flag security challenges.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/club-ctf-meetings/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Dina Elhanan"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Clubs"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "8 minutes",
+      "minutes": 8,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/hackclub/blob/main/clubs/guides/meeting_models/ctfs.md",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/club-ctf-meetings.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/club-development-teams",
+      "title": "Development Teams",
+      "description": "Split your club into small teams that build real projects for your community.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/club-development-teams/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Jack Margeson"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Clubs"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "8 minutes",
+      "minutes": 8,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/hackclub/blob/main/clubs/guides/meeting_models/development-teams.md",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/club-development-teams.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/mentorship-outreach",
+      "title": "Emailing Mentors",
+      "description": "Write to people you look up to and ask them to mentor your club.",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/mentorship-outreach/",
+      "external": null,
+      "authors": [
+        {
+          "name": "SamNChiet",
+          "github": "SamNChiet"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Clubs"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/mentorship_outreach/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/mentorship-outreach.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/club-explaining-hacking",
+      "title": "Explaining Hacking to Teachers",
+      "description": "Ways to answer teachers and admins who worry about the word hack.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/club-explaining-hacking/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Mingjie Jiang"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Clubs"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "5 minutes",
+      "minutes": 5,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/hackclub/blob/main/clubs/guides/explaining-hacking.md",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/club-explaining-hacking.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/guide-hack-day",
+      "title": "Hack Days",
+      "description": "A suggested schedule and plan for running a Hack Day.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/guide-hack-day/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Clubs"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "90 minutes",
+      "minutes": 90,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/guide/blob/main/docs/meetings/hack_day.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/guide-hack-day.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/club-engaging-members",
+      "title": "Keeping Members Engaged",
+      "description": "Icebreakers, games and habits that keep club members coming back.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/club-engaging-members/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Eureka Soriano"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Clubs"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "5 minutes",
+      "minutes": 5,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/hackclub/blob/main/clubs/guides/engaging-members.md",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/club-engaging-members.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/leadership-team",
+      "title": "Leadership Team",
+      "description": "Form a team to lead your club.",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/leadership-team/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club staff"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Clubs"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "15 minutes",
+      "minutes": 15,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/leadership_team/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": "2026-12-19",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/leadership-team.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [
+        {
+          "locale": "pt-br",
+          "url": "https://guides.dino.icu/guides/leadership-team/pt-br/"
+        }
+      ],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/club-marketing",
+      "title": "Marketing Your Club",
+      "description": "Pitch your club and get people to the meetings with fairs, announcements and posters.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/club-marketing/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Clubs"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "10 minutes",
+      "minutes": 10,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/hackclub/blob/main/clubs/guides/marketing-for-your-club-video.md",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/club-marketing.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/club-fundraising",
+      "title": "Raising Money for Your Club",
+      "description": "Raise seed money through donations, swag and restaurant fundraisers.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/club-fundraising/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Megan Cui"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Clubs"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "5 minutes",
+      "minutes": 5,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/hackclub/blob/main/clubs/guides/fundraising.md",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/club-fundraising.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/club-hack-camp",
+      "title": "Running a Hack Camp",
+      "description": "Plan and run a week long summer coding camp for younger students.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/club-hack-camp/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Megan Cui"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Clubs"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "25 minutes",
+      "minutes": 25,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/hackclub/blob/main/clubs/guides/hack-camps.md",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/club-hack-camp.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/running-a-sprig-workshop",
+      "title": "Running a Sprig Workshop",
+      "description": "Spice up your club meetings or hackathon with Sprig.",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/running-a-sprig-workshop/",
+      "external": null,
+      "authors": [
+        {
+          "name": "leomcelroy",
+          "github": "leomcelroy"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Clubs"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/sprig/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a294f2-945d-78a1-8bfb-ebffd539599b/192053140-3bf9cc19-0aa4-4cdb-9845-e4fdf04f2286.jpg",
+      "cover": "https://cdn.hackclub.com/01a294f2-945d-78a1-8bfb-ebffd539599b/192053140-3bf9cc19-0aa4-4cdb-9845-e4fdf04f2286.jpg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [
+        {
+          "locale": "es-xl",
+          "url": "https://guides.dino.icu/guides/running-a-sprig-workshop/es-xl/"
+        },
+        {
+          "locale": "pt-br",
+          "url": "https://guides.dino.icu/guides/running-a-sprig-workshop/pt-br/"
+        }
+      ],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/guide-teacher-sponsor",
+      "title": "Teacher Sponsor and Space",
+      "description": "How to find a teacher sponsor and a meeting space for your school Hack Club.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/guide-teacher-sponsor/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Clubs"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "5 minutes",
+      "minutes": 5,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/guide/blob/main/docs/plan/teacher_sponsor.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/guide-teacher-sponsor.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/club-teaching-kids-to-code",
+      "title": "Teaching Kids to Code",
+      "description": "How to teach middle and elementary school students and run your first event for them.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/club-teaching-kids-to-code/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Jack Margeson"
+        },
+        {
+          "name": "Ava Scherocman"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Clubs"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "15 minutes",
+      "minutes": 15,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/hackclub/blob/main/clubs/guides/teaching-kids-to-code.md",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/club-teaching-kids-to-code.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/guide-first-meeting",
+      "title": "The First Meeting",
+      "description": "How to run your club's first meeting, step by step.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/guide-first-meeting/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Clubs"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1.5 hours",
+      "minutes": 90,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/guide/blob/main/docs/meetings/first_meeting.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/guide-first-meeting.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/guide-second-meeting",
+      "title": "The Second Meeting",
+      "description": "How to run your club's second meeting, picking up where the first one left off.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/guide-second-meeting/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Clubs"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1.5 hours",
+      "minutes": 90,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/guide/blob/main/docs/meetings/second_meeting.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/guide-second-meeting.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/guide-workshop-day",
+      "title": "Workshop Days",
+      "description": "A suggested schedule and plan for a Hack Club workshop day.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/guide-workshop-day/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Clubs"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "90 minutes",
+      "minutes": 90,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/guide/blob/main/docs/meetings/workshop_day.md",
+      "license": "MIT",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/guide-workshop-day.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

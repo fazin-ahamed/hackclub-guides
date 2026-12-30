@@ -1,0 +1,45 @@
+{
+  "slug": "guides/story-game",
+  "title": "Crafting a Build Your Own Adventure Game!",
+  "description": "Make a Choose Your Own Adventure game in Python, with music and choices.",
+  "type": "jam",
+  "url": "https://guides.dino.icu/guides/story-game/",
+  "external": null,
+  "authors": [
+    {
+      "name": "necode2",
+      "github": "necode2"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games",
+    "Terminal"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "2 hours",
+  "minutes": 120,
+  "ysws": null,
+  "program": null,
+  "source": "https://jams.hackclub.com/jam/story-game",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe5-d5ed-7dcc-a6b1-bfecf67eaf28/story-game.webp",
+  "cover": "https://cdn.hackclub.com/01a28fe5-d5ed-7dcc-a6b1-bfecf67eaf28/story-game.webp",
+  "slides": "https://www.figma.com/proto/GzkGDAybZ9hO1AHfWMMvAR/CYOA-New-Jam-Presentation?node-id=5-2343&scaling=min-zoom&page-id=0%3A1",
+  "slidesSource": "https://www.figma.com/file/GzkGDAybZ9hO1AHfWMMvAR/CYOA-New-Jam-Presentation?node-id=0%3A1",
+  "slidesPdf": "https://cdn.hackclub.com/01a2b69c-a3ef-7b28-bf68-023ffaab0c3c/cyoa_new_jam_presentation.pdf",
+  "notes": null,
+  "poster": "https://cdn.hackclub.com/019c5a65-0aee-7186-ba44-5cf0782dcf8d/build_a_choose_your_own_adventure_game_.pdf",
+  "video": "https://cdn.hackclub.com/01a2b69c-ad0d-7bf4-835c-ce88a0a98712/0coose_your_own_adventure_game.mp4",
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": true
+}

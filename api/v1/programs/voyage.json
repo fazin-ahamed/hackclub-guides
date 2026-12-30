@@ -1,0 +1,18 @@
+{
+  "slug": "voyage",
+  "name": "Voyage",
+  "description": "Explore Treasure Island with friends, join campaigns and win prizes.",
+  "status": "running",
+  "url": "https://guides.dino.icu/ysws/voyage/",
+  "site": "https://voyage.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/voyage/icon.png",
+  "logo": "https://guides.dino.icu/programs/voyage/logo.webp",
+  "art": "The icon is the program's own site icon.",
+  "color": "#6FBE55",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/prepare-your-hardware-project-repository"
+  ]
+}

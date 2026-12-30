@@ -1,0 +1,18 @@
+{
+  "slug": "bitstream",
+  "name": "Bitstream",
+  "description": "Learn FPGAs, build projects, unlock chip design!",
+  "status": "running",
+  "url": "https://guides.dino.icu/ysws/bitstream/",
+  "site": "https://bitstream.hackclub.com",
+  "icon": null,
+  "logo": null,
+  "art": null,
+  "color": "#0f172a",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/verilog-vga-stripes"
+  ]
+}

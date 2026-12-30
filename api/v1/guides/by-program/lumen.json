@@ -1,0 +1,343 @@
+{
+  "apiVersion": "1.1.0",
+  "generatedAt": "2026-12-30T20:27:28.486Z",
+  "count": 6,
+  "guides": [
+    {
+      "slug": "guides/minecraft-shaders-1-getting-oriented",
+      "title": "Minecraft shaders 1: getting oriented",
+      "description": "Learn what fragment and vertex shaders do before writing a Minecraft shader pack.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/minecraft-shaders-1-getting-oriented/",
+      "external": null,
+      "authors": [
+        {
+          "name": "ascpixi"
+        },
+        {
+          "name": "Echo"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "GLSL"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "20 minutes",
+      "minutes": 20,
+      "ysws": "lumen",
+      "program": {
+        "slug": "lumen",
+        "name": "Lumen",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/lumen/",
+        "site": "https://lumen.hackcraft.hackclub.com",
+        "icon": null,
+        "logo": null,
+        "art": null,
+        "color": "#1e1f22"
+      },
+      "source": "https://github.com/hackclub/lumen/blob/main/src/content/docs/guides/01-getting-oriented.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/minecraft-shaders-1-getting-oriented.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/minecraft-shaders-2-hello-world",
+      "title": "Minecraft shaders 2: hello, world",
+      "description": "Set up a shader pack template, run it in Minecraft and invert the colours.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/minecraft-shaders-2-hello-world/",
+      "external": null,
+      "authors": [
+        {
+          "name": "ascpixi"
+        },
+        {
+          "name": "Echo"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "GLSL"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": "lumen",
+      "program": {
+        "slug": "lumen",
+        "name": "Lumen",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/lumen/",
+        "site": "https://lumen.hackcraft.hackclub.com",
+        "icon": null,
+        "logo": null,
+        "art": null,
+        "color": "#1e1f22"
+      },
+      "source": "https://github.com/hackclub/lumen/blob/main/src/content/docs/guides/02-hello-world.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/minecraft-shaders-2-hello-world.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/minecraft-shaders-3-passes",
+      "title": "Minecraft shaders 3: passes",
+      "description": "See how shader passes, uniforms, textures, light levels and render targets fit together.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/minecraft-shaders-3-passes/",
+      "external": null,
+      "authors": [
+        {
+          "name": "ascpixi"
+        },
+        {
+          "name": "Echo"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "GLSL"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": "lumen",
+      "program": {
+        "slug": "lumen",
+        "name": "Lumen",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/lumen/",
+        "site": "https://lumen.hackcraft.hackclub.com",
+        "icon": null,
+        "logo": null,
+        "art": null,
+        "color": "#1e1f22"
+      },
+      "source": "https://github.com/hackclub/lumen/blob/main/src/content/docs/guides/03-passes.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/minecraft-shaders-3-passes.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/minecraft-shaders-4-lighting",
+      "title": "Minecraft shaders 4: lighting",
+      "description": "Add normals, sunlight, a sky light colour and gamma correction.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/minecraft-shaders-4-lighting/",
+      "external": null,
+      "authors": [
+        {
+          "name": "ascpixi"
+        },
+        {
+          "name": "Echo"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "GLSL"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "lumen",
+      "program": {
+        "slug": "lumen",
+        "name": "Lumen",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/lumen/",
+        "site": "https://lumen.hackcraft.hackclub.com",
+        "icon": null,
+        "logo": null,
+        "art": null,
+        "color": "#1e1f22"
+      },
+      "source": "https://github.com/hackclub/lumen/blob/main/src/content/docs/guides/04-making-it-fancy.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/minecraft-shaders-4-lighting.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/minecraft-shaders-5-shadows",
+      "title": "Minecraft shaders 5: shadows",
+      "description": "Cast sharp, distorted and coloured shadows using a shadow map.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/minecraft-shaders-5-shadows/",
+      "external": null,
+      "authors": [
+        {
+          "name": "ascpixi"
+        },
+        {
+          "name": "Echo"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "GLSL"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1-2 hours",
+      "minutes": 60,
+      "ysws": "lumen",
+      "program": {
+        "slug": "lumen",
+        "name": "Lumen",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/lumen/",
+        "site": "https://lumen.hackcraft.hackclub.com",
+        "icon": null,
+        "logo": null,
+        "art": null,
+        "color": "#1e1f22"
+      },
+      "source": "https://github.com/hackclub/lumen/blob/main/src/content/docs/guides/05-shadows.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/minecraft-shaders-5-shadows.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/minecraft-shaders-6-fog",
+      "title": "Minecraft shaders 6: fog",
+      "description": "Add distance fog to finish your first shader pack.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/minecraft-shaders-6-fog/",
+      "external": null,
+      "authors": [
+        {
+          "name": "ascpixi"
+        },
+        {
+          "name": "Echo"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "GLSL"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "lumen",
+      "program": {
+        "slug": "lumen",
+        "name": "Lumen",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/lumen/",
+        "site": "https://lumen.hackcraft.hackclub.com",
+        "icon": null,
+        "logo": null,
+        "art": null,
+        "color": "#1e1f22"
+      },
+      "source": "https://github.com/hackclub/lumen/blob/main/src/content/docs/guides/06-fog.mdx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/minecraft-shaders-6-fog.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "guides/webcomponents",
+  "title": "Intro to Web Components",
+  "description": "Learn to make your own HTML elements with web components.",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/webcomponents/",
+  "external": null,
+  "authors": [
+    {
+      "name": "shmishtopher",
+      "github": "shmishtopher"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "CSS",
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/webcomponents/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/webcomponents.svg",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": false
+}

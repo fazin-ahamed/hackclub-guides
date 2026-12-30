@@ -1,0 +1,78 @@
+1:"$Sreact.fragment"
+2:"$Sreact.view_transition"
+3:I[84646,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"Toc"]
+4:T231a,<p>Someone asks for <code dir="auto">/api/v1/guides/javascript-snake.json</code>, and a file comes back. There’s no server working it out when they ask. So where did the file come from? It was written when the site was built, the same way every other page was. This page is about the code that writes it. If you want to use the API, the <a href="/docs/api/">API docs</a> are what you need.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="one-catalog-many-slices">One catalog, many slices</h2><a class="sl-anchor-link" href="#one-catalog-many-slices"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “One catalog, many slices”</span></a></div>
+<p>Everything starts in <code dir="auto">src/lib/api.ts</code>. A function called <code dir="auto">getApiCatalog()</code> loads every guide and program, turns each into an API record, works out the topics and the counts, and returns one object with <code dir="auto">apiVersion</code>, <code dir="auto">generatedAt</code>, <code dir="auto">stats</code>, <code dir="auto">guides</code>, <code dir="auto">programs</code> and <code dir="auto">topics</code>. The result is cached for the rest of the build, so it’s made once.</p>
+<p>Every route is a slice of that catalog. <code dir="auto">guides.json</code> is its <code dir="auto">guides</code> array in a wrapper. <code dir="auto">search-index.json</code> is the same guides with fewer fields. <code dir="auto">stats.json</code> is its <code dir="auto">stats</code>. A detail route finds one record with <code dir="auto">.find()</code>. Because they all read the same object, they can’t disagree with each other.</p>
+<p>A few rules worth knowing, since they explain what clients see:</p>
+<ul>
+<li>Guides come out sorted by title, and programs with the running ones first, then by name.</li>
+<li>A guide with a redirect in <code dir="auto">src/lib/redirects.mjs</code> isn’t in the catalog.</li>
+<li><code dir="auto">minutes</code> is <code dir="auto">null</code> when the time can’t be read. Inside the site the same value is <code dir="auto">9999</code>, a number that sorts last, and the API turns it into <code dir="auto">null</code> before it leaves.</li>
+<li>Every address and image in a record is a full URL, built from <code dir="auto">SITE</code> in <code dir="auto">src/lib/site.ts</code>.</li>
+<li>A topic’s slug is its name in lower case with anything that isn’t a letter or number turned into a hyphen, by <code dir="auto">topicSlug()</code>.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="routes">Routes</h2><a class="sl-anchor-link" href="#routes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Routes”</span></a></div>
+<p>One file, <code dir="auto">src/app/api/v1/[...path]/route.ts</code>, makes them all:</p>
+<table>
+<thead>
+<tr>
+<th>Part of the file</th>
+<th>Address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">single</code></td>
+<td>The files with one name: <code dir="auto">index</code>, <code dir="auto">catalog</code>, <code dir="auto">guides</code>, <code dir="auto">programs</code>, <code dir="auto">topics</code>, <code dir="auto">search-index</code>, <code dir="auto">stats</code> and <code dir="auto">openapi</code>, each at <code dir="auto">/api/v1/&lt;name>.json</code></td>
+</tr>
+<tr>
+<td><code dir="auto">folders</code></td>
+<td>One file per record: <code dir="auto">guides/&lt;slug>.json</code>, <code dir="auto">programs/&lt;slug>.json</code>, <code dir="auto">topics/&lt;slug>.json</code>, <code dir="auto">guides/by-program/&lt;slug>.json</code>, <code dir="auto">guides/by-topic/&lt;slug>.json</code> and <code dir="auto">programs/status/&lt;status>.json</code></td>
+</tr>
+</tbody>
+</table>
+<p><code dir="auto">generateStaticParams()</code> lists every address, and <code dir="auto">dynamic = 'force-static'</code> has Next.js write each one at build time. An address that isn’t in the list gets the site’s 404 page, not JSON, because of <code dir="auto">dynamicParams = false</code>.</p>
+<p>The older feeds, <code dir="auto">/api/guides.json</code>, <code dir="auto">/api/programs.json</code> and <code dir="auto">/api/topics.json</code>, are in <code dir="auto">src/app/api/[file]/route.ts</code> and don’t use the catalog. They read the guides directly and have fewer fields. Leave their shape as it is, because apps depend on it.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="headers">Headers</h2><a class="sl-anchor-link" href="#headers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Headers”</span></a></div>
+<p><code dir="auto">next.config.ts</code> sets three headers for every address under <code dir="auto">/api/</code>: <code dir="auto">Access-Control-Allow-Origin: *</code>, <code dir="auto">Access-Control-Allow-Methods: GET, HEAD</code> and <code dir="auto">Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400</code>. So a page on any other site can read the API. <code dir="auto">apiJson()</code> in <code dir="auto">api.ts</code> sets the same ones on each answer, along with <code dir="auto">Content-Type</code>. The live site is made of plain files, which carry no headers, so the server on Nest has to add the same three. Its settings aren’t in this repository, but in Caddy they look like this:</p>
+<div class="expressive-code"><figure class="frame has-title not-content"><figcaption class="header"><span class="title">Caddyfile</span></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code">@api path /api/*</div></div><div class="ec-line"><div class="code">header @api {</div></div><div class="ec-line"><div class="code">  Access-Control-Allow-Origin "*"</div></div><div class="ec-line"><div class="code">  Access-Control-Allow-Methods "GET, HEAD"</div></div><div class="ec-line"><div class="code">  Cache-Control "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400"</div></div><div class="ec-line"><div class="code">}</div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!"><div></div></button></div></figure></div>
+<p>If you change them in one place, change them in all three. A request for <code dir="auto">/api/v1/stats.json</code> with an <code dir="auto">Origin</code> header shows what the live site sends.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="add-an-endpoint">Add an endpoint</h2><a class="sl-anchor-link" href="#add-an-endpoint"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Add an endpoint”</span></a></div>
+<p>Most of the time you don’t need one, since the lists already carry every field. Add a route when a client would otherwise have to download something big to find something small.</p>
+<ol>
+<li>Put the logic in <code dir="auto">api.ts</code>, as a function that slices the catalog and returns the wrapper (<code dir="auto">apiVersion</code>, <code dir="auto">generatedAt</code>, <code dir="auto">count</code> and the array).</li>
+<li>Add it to <code dir="auto">single</code> in <code dir="auto">src/app/api/v1/[...path]/route.ts</code>, or to <code dir="auto">folders</code> if there’s one file per guide, program or topic. A new folder also goes in <code dir="auto">generateStaticParams()</code>.</li>
+<li>Add its address to <code dir="auto">endpoints</code> in the same file, and to <code dir="auto">paths</code> in <code dir="auto">src/lib/openapi.ts</code>, with a schema if it returns a new shape.</li>
+<li>Describe it in <a href="/docs/api/endpoints/">What you can get</a>, and in <a href="/docs/api/field-reference/">Fields at a glance</a> if it has new fields.</li>
+<li>Open its address with <code dir="auto">npm run dev</code>, then run <code dir="auto">npm run build</code> and look in <code dir="auto">.next/server/app/api/v1/</code> for the new file.</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-this-doesnt-cover">What this doesn’t cover</h2><a class="sl-anchor-link" href="#what-this-doesnt-cover"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “What this doesn’t cover”</span></a></div>
+<p>Nothing here is a server. Filtering, paging or writing would need one, which is a hosting change and a new API design, and that’s a bigger decision than a pull request. The same goes for a changelog or a “date added” on guides. The API can’t tell you when a guide first appeared, because nothing in the content records it.</p>b:X
+10:X
+10:C
+0:{"buildId":"MVxvIj5OeoMIZ0Lkn1ALH","data":[{"rsc":["$","$1","c",{"children":[["$","$2",null,{"enter":"page","exit":"page","default":"none","children":["$","div",null,{"className":"lg:sl-flex","children":[["$","$L3",null,{"items":[{"slug":"_top","text":"Overview","children":[]},{"slug":"one-catalog-many-slices","text":"One catalog, many slices","children":[]},{"slug":"routes","text":"Routes","children":[]},{"slug":"headers","text":"Headers","children":[]},{"slug":"add-an-endpoint","text":"Add an endpoint","children":[]},{"slug":"what-this-doesnt-cover","text":"What this doesn’t cover","children":[]}]}],["$","div",null,{"className":"main-pane","children":["$","main",null,{"data-pagefind-body":"","lang":"en","dir":"ltr","children":[["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":["$","h1",null,{"id":"_top","children":"How the API is built"}]}]}],["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":[["$","div",null,{"className":"page-body","children":[["$","div",null,{"className":"sl-markdown-content","dangerouslySetInnerHTML":{"__html":"$4"}}],"$L5"]}],"$L6"]}]}]]}]}]]}]}],["$L7","$L8"],"$L9"]}],"isPartial":"$@a","staleTime":"$b","varyParams":null},{"rsc":"$Lc","isPartial":"$@d","staleTime":"$b","varyParams":null},{"rsc":"$Le","isPartial":"$@f","staleTime":"$b","varyParams":"$10"}],"isUpgradeableISRFallback":false,"a":"$@11","rootVaryParams":null,"needsRuntimeRequest":"$@12"}
+13:I[94620,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"ArticleScripts"]
+14:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"OutletBoundary"]
+15:"$Sreact.suspense"
+17:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"ViewportBoundary"]
+18:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"MetadataBoundary"]
+19:I[27201,["/_next/static/chunks/2pbjei0e5584b.js"],"IconMark"]
+1a:I[39756,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+1b:I[37457,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+5:["$","$L13",null,{"id":"docs/website/how-the-api-is-built"}]
+6:["$","footer",null,{"className":"sl-flex","children":["$","div",null,{"className":"meta sl-flex","children":[["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides/edit/main/src/content/docs/docs/website/how-the-api-is-built.md","className":"sl-flex print:hidden","children":[["$","svg",null,{"className":"sl-icon","style":{"--sl-icon-size":"1.2em"},"aria-hidden":"true","viewBox":"0 0 24 24"}],"Edit page"]}],["$","p",null,{"children":["Last updated: ",["$","time",null,{"dateTime":"2026-12-27T17:56:40.000Z","children":"Dec 27, 2026"}]]}]]}]}]
+7:["$","script","script-0",{"src":"/_next/static/chunks/1_lkskm9u056r.js","async":true}]
+8:["$","script","script-1",{"src":"/_next/static/chunks/15tifxfsbqmeu.js","async":true}]
+9:["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]
+c:["$","$1","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L18",null,{"children":["$","$15",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"How the API is built | Hack Club Workshops"}],["$","meta","1",{"name":"description","content":"Where the JSON API comes from, how its routes work, which headers are set, and how to add one."}],["$","meta","2",{"name":"application-name","content":"Hack Club Workshops"}],["$","link","3",{"rel":"canonical","href":"https://guides.dino.icu/docs/website/how-the-api-is-built/"}],["$","link","4",{"rel":"alternate","type":"text/markdown","href":"https://guides.dino.icu/docs/website/how-the-api-is-built.md"}],["$","meta","5",{"property":"og:title","content":"How the API is built"}],["$","meta","6",{"property":"og:description","content":"Where the JSON API comes from, how its routes work, which headers are set, and how to add one."}],["$","meta","7",{"property":"og:url","content":"https://guides.dino.icu/docs/website/how-the-api-is-built/"}],["$","meta","8",{"property":"og:site_name","content":"Hack Club Workshops"}],["$","meta","9",{"property":"og:locale","content":"en"}],["$","meta","10",{"property":"og:image","content":"https://guides.dino.icu/og/docs/website/how-the-api-is-built.jpg"}],["$","meta","11",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"How the API is built, on Hack Club Workshops"}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"How the API is built"}],["$","meta","18",{"name":"twitter:description","content":"Where the JSON API comes from, how its routes work, which headers are set, and how to add one."}],["$","meta","19",{"name":"twitter:image","content":"https://guides.dino.icu/og/docs/website/how-the-api-is-built.jpg"}],["$","meta","20",{"name":"twitter:image:alt","content":"How the API is built, on Hack Club Workshops"}],["$","meta","21",{"name":"twitter:image:type","content":"image/jpeg"}],["$","meta","22",{"name":"twitter:image:width","content":"1200"}],["$","meta","23",{"name":"twitter:image:height","content":"630"}],["$","link","24",{"rel":"icon","href":"/favicon.png","type":"image/png"}],["$","$L19","25",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+e:["$","$1","c",{"children":[null,["$","$L1a",null,{"parallelRouterKey":"children","template":["$","$L1b",null,{}]}]]}]
+12:true
+16:null
+b:300
+b:C
+11:0
+d:"$undefined"
+f:"$undefined"
+a:"$undefined"

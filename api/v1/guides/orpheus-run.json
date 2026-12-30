@@ -1,0 +1,47 @@
+{
+  "slug": "guides/orpheus-run",
+  "title": "Orpheus Run",
+  "description": "Create an endless running game with just HTML, CSS and some JavaScript!",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/orpheus-run/",
+  "external": null,
+  "authors": [
+    {
+      "name": "faisalsayed10",
+      "github": "faisalsayed10"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games",
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "CSS",
+    "HTML"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/orpheus_run/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fed-7572-7a04-b50f-e2fd758c32cb/0image.png",
+  "cover": "https://cdn.hackclub.com/01a28fed-7572-7a04-b50f-e2fd758c32cb/0image.png",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": true
+}

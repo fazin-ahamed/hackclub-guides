@@ -1,0 +1,44 @@
+{
+  "slug": "guides/glsl-shaders",
+  "title": "Create INFINITE ART with MATH (and code)",
+  "description": "Draw the Mandelbrot set and other fractals in real time with ShaderToy.",
+  "type": "jam",
+  "url": "https://guides.dino.icu/guides/glsl-shaders/",
+  "external": null,
+  "authors": [
+    {
+      "name": "NalinPlad"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "GLSL",
+    "C"
+  ],
+  "tags": [],
+  "difficulty": "advanced",
+  "time": "1.5 hours",
+  "minutes": 90,
+  "ysws": null,
+  "program": null,
+  "source": "https://jams.hackclub.com/jam/glsl-shaders",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28feb-7904-706c-a845-d166c5bd85fe/00render-min.gif",
+  "cover": "https://cdn.hackclub.com/01a28feb-7904-706c-a845-d166c5bd85fe/00render-min.gif",
+  "slides": "https://www.figma.com/proto/KTFep6bY1tTuoI72RPVKrJ/GLSL-Fractals?page-id=0%3A1&node-id=103-2&scaling=contain",
+  "slidesSource": "https://www.figma.com/file/KTFep6bY1tTuoI72RPVKrJ/GLSL-Fractals",
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": true
+}

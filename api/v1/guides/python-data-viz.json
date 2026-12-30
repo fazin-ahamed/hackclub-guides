@@ -1,0 +1,49 @@
+{
+  "slug": "guides/python-data-viz",
+  "title": "Python Data Viz",
+  "description": "Use Python to make graphs from real data.",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/python-data-viz/",
+  "external": null,
+  "authors": [
+    {
+      "name": "maddieWillett-boop",
+      "github": "maddieWillett-boop"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/python_data_viz/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fef-6677-7230-9019-2a53a379bd33/0image_from_ios.jpg",
+  "cover": "https://cdn.hackclub.com/01a28fef-6677-7230-9019-2a53a379bd33/0image_from_ios.jpg",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [
+    {
+      "locale": "pt-br",
+      "url": "https://guides.dino.icu/guides/python-data-viz/pt-br/"
+    }
+  ],
+  "buildNext": [],
+  "finish": true
+}

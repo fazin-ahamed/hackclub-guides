@@ -1,0 +1,21 @@
+{
+  "slug": "haxmas",
+  "name": "Haxmas",
+  "description": "Do workshops, get prizes! Repeat til Christmas!",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/haxmas/",
+  "site": "https://haxmas.hackclub.com",
+  "icon": null,
+  "logo": null,
+  "art": null,
+  "color": "#ec3750",
+  "submit": null,
+  "help": null,
+  "guideCount": 4,
+  "guideSlugs": [
+    "guides/astro-markdown-blog",
+    "guides/christmas-ornament-pcb",
+    "guides/fusion-360-ruler",
+    "guides/textual-terminal-app"
+  ]
+}

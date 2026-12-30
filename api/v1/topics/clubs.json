@@ -1,0 +1,25 @@
+{
+  "slug": "clubs",
+  "name": "Clubs",
+  "description": "Run your club: first meetings, leaders and workshops for your members.",
+  "url": "https://guides.dino.icu/?topic=Clubs",
+  "guideCount": 16,
+  "guideSlugs": [
+    "guides/club-ctf-meetings",
+    "guides/club-development-teams",
+    "guides/club-engaging-members",
+    "guides/club-explaining-hacking",
+    "guides/club-fundraising",
+    "guides/club-hack-camp",
+    "guides/club-marketing",
+    "guides/club-teaching-kids-to-code",
+    "guides/guide-first-meeting",
+    "guides/guide-hack-day",
+    "guides/guide-second-meeting",
+    "guides/guide-teacher-sponsor",
+    "guides/guide-workshop-day",
+    "guides/leadership-team",
+    "guides/mentorship-outreach",
+    "guides/running-a-sprig-workshop"
+  ]
+}

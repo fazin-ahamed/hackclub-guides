@@ -1,0 +1,18 @@
+{
+  "slug": "keyframe",
+  "name": "Keyframe",
+  "description": "Code an animation, get free art supplies!",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/keyframe/",
+  "site": "https://keyframe.hackclub.com",
+  "icon": null,
+  "logo": null,
+  "art": null,
+  "color": "#db2777",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/p5js-snowman"
+  ]
+}

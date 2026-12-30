@@ -1,0 +1,33 @@
+{
+  "slug": "terminal",
+  "name": "Terminal",
+  "description": "Linux, your shell and the apps you build for the terminal.",
+  "url": "https://guides.dino.icu/?topic=Terminal",
+  "guideCount": 24,
+  "guideSlugs": [
+    "guides/bash-conditionals",
+    "guides/cli-app-with-nodejs",
+    "guides/cloudflare-tunnels-selfhosted",
+    "guides/firstnpmpackage",
+    "guides/linux-basics",
+    "guides/navidrome",
+    "guides/nest",
+    "guides/nest-docker",
+    "guides/nest-pm2",
+    "guides/nest-systemd",
+    "guides/persisting-container-data",
+    "guides/ros2-fundamentals",
+    "guides/ros2-workspace-setup",
+    "guides/rust-getting-started",
+    "guides/rust-ratatui-tui",
+    "guides/set-up-bash-on-windows-with-wsl",
+    "guides/ship-docs-cli",
+    "guides/story-game",
+    "guides/textual-terminal-app",
+    "guides/tty-bubbletea",
+    "guides/tty-ideas",
+    "guides/tty-kovid",
+    "guides/tty-opentui",
+    "guides/ubuntu-setup-for-ros"
+  ]
+}

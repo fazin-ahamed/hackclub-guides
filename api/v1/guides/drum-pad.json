@@ -1,0 +1,51 @@
+{
+  "slug": "guides/drum-pad",
+  "title": "Drum Pad",
+  "description": "Create a drum pad with HTML, CSS and JavaScript.",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/drum-pad/",
+  "external": null,
+  "authors": [
+    {
+      "name": "emmanuel39hanks",
+      "github": "emmanuel39hanks"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/drum_pad/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-30",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fea-5675-7351-9d86-9618b6b10d01/0screencapture-drum-emmanuel39hanks-repl-co-2020-11-07-23_43_18.png",
+  "cover": "https://cdn.hackclub.com/01a28fea-5675-7351-9d86-9618b6b10d01/0screencapture-drum-emmanuel39hanks-repl-co-2020-11-07-23_43_18.png",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [
+    {
+      "locale": "pt-br",
+      "url": "https://guides.dino.icu/guides/drum-pad/pt-br/"
+    }
+  ],
+  "buildNext": [],
+  "finish": true
+}

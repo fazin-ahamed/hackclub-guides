@@ -1,0 +1,49 @@
+{
+  "slug": "guides/3d-mountain",
+  "title": "3D Mountain",
+  "description": "Create a 3D mountain with Python data viz tools.",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/3d-mountain/",
+  "external": null,
+  "authors": [
+    {
+      "name": "shivesh01",
+      "github": "shivesh01"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/3d_mountain/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-27",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a29d45-cb57-78a8-87b7-59b81d1d8faf/0workshop1.gif",
+  "cover": "https://cdn.hackclub.com/01a29d45-cb57-78a8-87b7-59b81d1d8faf/0workshop1.gif",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [
+    {
+      "locale": "es-xl",
+      "url": "https://guides.dino.icu/guides/3d-mountain/es-xl/"
+    }
+  ],
+  "buildNext": [],
+  "finish": true
+}

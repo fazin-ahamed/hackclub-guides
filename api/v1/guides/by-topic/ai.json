@@ -1,0 +1,473 @@
+{
+  "apiVersion": "1.1.0",
+  "generatedAt": "2026-12-30T20:27:28.486Z",
+  "count": 10,
+  "guides": [
+    {
+      "slug": "guides/toolsmith-javascript-mcp",
+      "title": "Build an MCP Tool in JavaScript",
+      "description": "Follow Toolsmith's JavaScript tutorial for creating a Model Context Protocol tool.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/toolsmith-javascript-mcp/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "AI",
+        "Web"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "toolsmith",
+      "program": {
+        "slug": "toolsmith",
+        "name": "Toolsmith",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/toolsmith/",
+        "site": "https://toolsmith.hackclub.com/",
+        "icon": null,
+        "logo": null,
+        "art": "The official Toolsmith repo uses an inline mark and has no separate icon or logo image.",
+        "color": "#10b981"
+      },
+      "source": "https://toolsmith.hackclub.com/guide-js.html",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/toolsmith-javascript-mcp.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/toolsmith-python-mcp",
+      "title": "Build an MCP Tool in Python",
+      "description": "Follow Toolsmith's Python tutorial for creating a Model Context Protocol tool.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/toolsmith-python-mcp/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "AI",
+        "Web"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "toolsmith",
+      "program": {
+        "slug": "toolsmith",
+        "name": "Toolsmith",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/toolsmith/",
+        "site": "https://toolsmith.hackclub.com/",
+        "icon": null,
+        "logo": null,
+        "art": "The official Toolsmith repo uses an inline mark and has no separate icon or logo image.",
+        "color": "#10b981"
+      },
+      "source": "https://toolsmith.hackclub.com/guide-python.html",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/toolsmith-python-mcp.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/feature-extractor",
+      "title": "Feature Extractor",
+      "description": "Build your first ML app, with just a little JavaScript.",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/feature-extractor/",
+      "external": null,
+      "authors": [
+        {
+          "name": "jajoosam",
+          "github": "jajoosam"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "AI"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/feature_extractor/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": "2026-12-30",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/feature-extractor.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/caught-slacking-with-machine-learning",
+      "title": "Find unfocused moments in timelapses with machine learning",
+      "description": "Use CLIP embeddings and scikit-learn to find the stretches of a coding timelapse where someone stopped working.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/caught-slacking-with-machine-learning/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Haggle"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "AI"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "advanced",
+      "time": "6 hours",
+      "minutes": 360,
+      "ysws": "haggle",
+      "program": {
+        "slug": "haggle",
+        "name": "Haggle",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/haggle/",
+        "site": "https://haggle.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/haggle/icon.png",
+        "logo": null,
+        "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events).",
+        "color": "#6b2d2d"
+      },
+      "source": "https://haggle.hackclub.com/guides/slacking-start/",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/caught-slacking-with-machine-learning.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/ai-docs-getting-started",
+      "title": "Get started with Hack Club AI",
+      "description": "Make an API key, send requests and stay within the rules and rate limits.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/ai-docs-getting-started/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "AI"
+      ],
+      "languages": [
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "15 minutes",
+      "minutes": 15,
+      "ysws": null,
+      "program": null,
+      "source": "https://docs.ai.hackclub.com/guide/authentication.html",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/ai-docs-getting-started.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/ai-docs-api-reference",
+      "title": "Hack Club AI API reference",
+      "description": "Every endpoint: chat, embeddings, images, OCR, moderation and more.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/ai-docs-api-reference/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "AI"
+      ],
+      "languages": [
+        "Python",
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "10 minutes",
+      "minutes": 10,
+      "ysws": null,
+      "program": null,
+      "source": "https://docs.ai.hackclub.com/api/chat-completions.html",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/ai-docs-api-reference.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/digit-recognition",
+      "title": "Handwriting Recognition",
+      "description": "Meet machine learning by teaching a computer to read handwritten numbers, with TensorFlow and Keras.",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/digit-recognition/",
+      "external": null,
+      "authors": [
+        {
+          "name": "rpalakkal",
+          "github": "rpalakkal"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "AI"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/digit_recognition/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fe9-d5be-7f65-ad28-badf1928e346/0image.png",
+      "cover": "https://cdn.hackclub.com/01a28fe9-d5be-7f65-ad28-badf1928e346/0image.png",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/ai-travel",
+      "title": "Make an AI Trip Planner",
+      "description": "Build a trip planner with a browser form and a server endpoint that keeps your AI provider key private.",
+      "type": "jam",
+      "url": "https://guides.dino.icu/guides/ai-travel/",
+      "external": null,
+      "authors": [
+        {
+          "name": "ShubhamPatilsd"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "AI"
+      ],
+      "languages": [
+        "HTML",
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1.5 hours",
+      "minutes": 90,
+      "ysws": null,
+      "program": null,
+      "source": "https://jams.hackclub.com/jam/ai-travel",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28fe7-65c1-7c95-bd71-d8e020addff5/00000image__2___1_-2_50.webp",
+      "cover": "https://cdn.hackclub.com/01a28fe7-65c1-7c95-bd71-d8e020addff5/00000image__2___1_-2_50.webp",
+      "slides": "https://www.figma.com/proto/eT0znn6hYdESlhCSfmmwBG/Untitled?node-id=1-2&scaling=contain&page-id=0%3A1",
+      "slidesSource": "https://www.figma.com/file/eT0znn6hYdESlhCSfmmwBG/Untitled?node-id=1%3A2",
+      "slidesPdf": "https://cdn.hackclub.com/01a2b69c-9c8e-7f8c-8467-00308730a195/ai_trip_itinerary_planner.pdf",
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/teachable-machine",
+      "title": "Teachable Machine",
+      "description": "Easily get started with machine learning—no coding required.",
+      "type": "workshop",
+      "url": "https://guides.dino.icu/guides/teachable-machine/",
+      "external": null,
+      "authors": [
+        {
+          "name": "MatthewStanciu",
+          "github": "MatthewStanciu"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "AI"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": null,
+      "program": null,
+      "source": "https://workshops.hackclub.com/teachable_machine/",
+      "license": "CC BY-SA 4.0",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": "https://cdn.hackclub.com/01a28ff2-09fd-7f00-97a0-181cfae79ff1/0demo-3.png",
+      "cover": "https://cdn.hackclub.com/01a28ff2-09fd-7f00-97a0-181cfae79ff1/0demo-3.png",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/ai-docs-web-search",
+      "title": "Web Search for AI",
+      "description": "Add real-time web search to an AI app using the Hack Club AI API.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/ai-docs-web-search/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "AI"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": null,
+      "program": null,
+      "source": "https://github.com/hackclub/ai-docs/blob/main/guide/web-search.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/ai-docs-web-search.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "tonic",
+  "name": "Tonic",
+  "description": "Make a Jekyll theme. Show it to the world.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/tonic/",
+  "site": "https://tonic.hackclub.com",
+  "icon": null,
+  "logo": null,
+  "art": null,
+  "color": "#0f766e",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/tonic-make-a-jekyll-theme"
+  ]
+}

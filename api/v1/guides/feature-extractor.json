@@ -1,0 +1,44 @@
+{
+  "slug": "guides/feature-extractor",
+  "title": "Feature Extractor",
+  "description": "Build your first ML app, with just a little JavaScript.",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/feature-extractor/",
+  "external": null,
+  "authors": [
+    {
+      "name": "jajoosam",
+      "github": "jajoosam"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "AI"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/feature_extractor/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-30",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/feature-extractor.svg",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": true
+}

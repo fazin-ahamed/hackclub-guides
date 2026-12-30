@@ -1,0 +1,21 @@
+{
+  "slug": "easel",
+  "name": "Easel",
+  "description": "Build a programming language, get fudge.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/easel/",
+  "site": "https://easel.hackclub.com",
+  "icon": null,
+  "logo": null,
+  "art": null,
+  "color": "#ec3750",
+  "submit": null,
+  "help": null,
+  "guideCount": 4,
+  "guideSlugs": [
+    "guides/create-your-own-programming-language",
+    "guides/easel-writing-a-lexer",
+    "guides/easel-writing-a-parser",
+    "guides/easel-writing-an-interpreter"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "slug": "guides/custom-devboard",
+  "title": "Design an RP2040 devboard",
+  "description": "Design your own RP2040 devboard, from the schematic to the finished PCB.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/custom-devboard/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Kai Pereira"
+    },
+    {
+      "name": "Aarav J",
+      "github": "aaravjhamb"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "PCB",
+    "Hardware"
+  ],
+  "languages": [],
+  "tags": [
+    "rp2040"
+  ],
+  "difficulty": "intermediate",
+  "time": "8 hours",
+  "minutes": 480,
+  "ysws": "forge",
+  "program": {
+    "slug": "forge",
+    "name": "Forge",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/forge/",
+    "site": "https://forge.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/forge/icon.png",
+    "logo": "https://guides.dino.icu/programs/forge/logo.webp",
+    "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+    "color": "#f6efe6"
+  },
+  "source": "https://github.com/hackclub/forge/blob/main/guides/devboard/guide.md",
+  "license": "none",
+  "lastChecked": "2026-12-18",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/custom-devboard.svg",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": true
+}

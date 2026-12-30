@@ -1,0 +1,18 @@
+{
+  "slug": "apex",
+  "name": "Apex",
+  "description": "A three-month journey to fly projects to 100,000 feet on a balloon.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/apex/",
+  "site": "https://apex.hackclub.com",
+  "icon": null,
+  "logo": null,
+  "art": null,
+  "color": "#1d4ed8",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/balloon-payload-testing"
+  ]
+}

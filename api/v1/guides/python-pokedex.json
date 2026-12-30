@@ -1,0 +1,44 @@
+{
+  "slug": "guides/python-pokedex",
+  "title": "Pokedex with Python",
+  "description": "Create a Pokemon Simulator with Python.",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/python-pokedex/",
+  "external": null,
+  "authors": [
+    {
+      "name": "ryanchou-dev",
+      "github": "ryanchou-dev"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Software"
+  ],
+  "languages": [
+    "Python"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/python_pokedex/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-19",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a2b495-17e4-7746-b782-c47202862429/photo-1605979257913-1704eb7b6246",
+  "cover": "https://cdn.hackclub.com/01a2b495-17e4-7746-b782-c47202862429/photo-1605979257913-1704eb7b6246",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": true
+}

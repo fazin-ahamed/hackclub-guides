@@ -1,0 +1,18 @@
+{
+  "slug": "pulsewidth",
+  "name": "Pulsewidth",
+  "description": "Pulsewidth has ended. Its guide turns any text into a drum and bass beat.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/pulsewidth/",
+  "site": "https://pulsewidth.hackclub.com",
+  "icon": null,
+  "logo": null,
+  "art": null,
+  "color": "#4c1d95",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/yubikey-drum-and-bass"
+  ]
+}

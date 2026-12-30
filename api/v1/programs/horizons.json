@@ -1,0 +1,16 @@
+{
+  "slug": "horizons",
+  "name": "Horizons",
+  "description": "Hack Club's flagship hackathons for high schoolers around the world. It has closed.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/horizons/",
+  "site": "https://horizons.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/horizons/icon.png",
+  "logo": "https://guides.dino.icu/programs/horizons/logo.png",
+  "art": "The icon is the program's own site icon.",
+  "color": "#3a5bd9",
+  "submit": null,
+  "help": null,
+  "guideCount": 0,
+  "guideSlugs": []
+}

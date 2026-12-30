@@ -1,0 +1,18 @@
+{
+  "slug": "the-zoo",
+  "name": "The Zoo",
+  "description": "Build an animal-themed Svelte site, get an IKEA animal plushie.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/the-zoo/",
+  "site": "https://zoo.hackclub.com",
+  "icon": null,
+  "logo": null,
+  "art": null,
+  "color": "#3a5a40",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/sveltekit-animal-site"
+  ]
+}

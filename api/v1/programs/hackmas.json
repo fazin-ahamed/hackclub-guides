@@ -1,0 +1,22 @@
+{
+  "slug": "hackmas",
+  "name": "Hackmas",
+  "description": "A Christmas series with a new project to build each day.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/hackmas/",
+  "site": null,
+  "icon": null,
+  "logo": null,
+  "art": null,
+  "color": "#14532d",
+  "submit": null,
+  "help": null,
+  "guideCount": 5,
+  "guideSlugs": [
+    "guides/flask-gift-list-app",
+    "guides/hono-drizzle-api",
+    "guides/interactive-christmas-tree",
+    "guides/love2d-runner-game",
+    "guides/selenium-cookie-clicker"
+  ]
+}

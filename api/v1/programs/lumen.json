@@ -1,0 +1,23 @@
+{
+  "slug": "lumen",
+  "name": "Lumen",
+  "description": "Make a Minecraft shader pack, get Minecraft and a GPU.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/lumen/",
+  "site": "https://lumen.hackcraft.hackclub.com",
+  "icon": null,
+  "logo": null,
+  "art": null,
+  "color": "#1e1f22",
+  "submit": null,
+  "help": null,
+  "guideCount": 6,
+  "guideSlugs": [
+    "guides/minecraft-shaders-1-getting-oriented",
+    "guides/minecraft-shaders-2-hello-world",
+    "guides/minecraft-shaders-3-passes",
+    "guides/minecraft-shaders-4-lighting",
+    "guides/minecraft-shaders-5-shadows",
+    "guides/minecraft-shaders-6-fog"
+  ]
+}

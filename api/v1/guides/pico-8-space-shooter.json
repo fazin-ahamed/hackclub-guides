@@ -1,0 +1,58 @@
+{
+  "slug": "guides/pico-8-space-shooter",
+  "title": "Build a space shooter in PICO-8",
+  "description": "Make a small arcade shooter in PICO-8 with movement, bullets, enemies, collisions and a score.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/pico-8-space-shooter/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Gus Ruben",
+      "github": "gusruben"
+    },
+    {
+      "name": "genr234",
+      "github": "genr234"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "Lua"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "3 hours",
+  "minutes": 180,
+  "ysws": "downscale",
+  "program": {
+    "slug": "downscale",
+    "name": "Downscale",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/downscale/",
+    "site": "https://downscale.hackclub.com",
+    "icon": null,
+    "logo": null,
+    "art": null,
+    "color": "#1d2b53"
+  },
+  "source": "https://github.com/hackclub/downscale/blob/main/src/routes/guide/+page.svx",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/pico-8-space-shooter.svg",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": false
+}

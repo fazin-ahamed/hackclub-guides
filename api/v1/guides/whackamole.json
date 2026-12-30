@@ -1,0 +1,46 @@
+{
+  "slug": "guides/whackamole",
+  "title": "Whackamole!",
+  "description": "Build your own whack-a-mole game for the browser.",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/whackamole/",
+  "external": null,
+  "authors": [
+    {
+      "name": "sohamb117",
+      "github": "sohamb117"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/whackamole/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-30",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a29d4e-2270-7a90-b390-224421d629a2/0whackamole_.png",
+  "cover": "https://cdn.hackclub.com/01a29d4e-2270-7a90-b390-224421d629a2/0whackamole_.png",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": true
+}

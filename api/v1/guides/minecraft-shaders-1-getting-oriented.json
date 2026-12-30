@@ -1,0 +1,56 @@
+{
+  "slug": "guides/minecraft-shaders-1-getting-oriented",
+  "title": "Minecraft shaders 1: getting oriented",
+  "description": "Learn what fragment and vertex shaders do before writing a Minecraft shader pack.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/minecraft-shaders-1-getting-oriented/",
+  "external": null,
+  "authors": [
+    {
+      "name": "ascpixi"
+    },
+    {
+      "name": "Echo"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "GLSL"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "20 minutes",
+  "minutes": 20,
+  "ysws": "lumen",
+  "program": {
+    "slug": "lumen",
+    "name": "Lumen",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/lumen/",
+    "site": "https://lumen.hackcraft.hackclub.com",
+    "icon": null,
+    "logo": null,
+    "art": null,
+    "color": "#1e1f22"
+  },
+  "source": "https://github.com/hackclub/lumen/blob/main/src/content/docs/guides/01-getting-oriented.mdx",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/minecraft-shaders-1-getting-oriented.svg",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": false
+}

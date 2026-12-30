@@ -1,0 +1,18 @@
+{
+  "slug": "ghostship",
+  "name": "Ghost Ship",
+  "description": "Build a spooky game. Get candy!",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/ghostship/",
+  "site": "https://ghostship.hackclub.com",
+  "icon": null,
+  "logo": null,
+  "art": null,
+  "color": "#1e1b4b",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/p5js-ghost-game"
+  ]
+}

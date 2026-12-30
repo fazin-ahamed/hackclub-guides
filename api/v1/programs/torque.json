@@ -1,0 +1,18 @@
+{
+  "slug": "torque",
+  "name": "Torque",
+  "description": "Build a project with motors, get it funded and earn tools in the shop.",
+  "status": "running",
+  "url": "https://guides.dino.icu/ysws/torque/",
+  "site": "https://torque.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/torque/icon.png",
+  "logo": "https://guides.dino.icu/programs/torque/logo.png",
+  "art": "The icon is the program's own site icon.",
+  "color": "#535965",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/torque-what-makes-a-good-project"
+  ]
+}

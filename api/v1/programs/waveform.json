@@ -1,0 +1,18 @@
+{
+  "slug": "waveform",
+  "name": "Waveform",
+  "description": "Build an audio visualizer, get a grant for music.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/waveform/",
+  "site": "https://waveform.hackclub.com",
+  "icon": null,
+  "logo": null,
+  "art": null,
+  "color": "#1f2d3d",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/make-your-own-music-visualizer"
+  ]
+}

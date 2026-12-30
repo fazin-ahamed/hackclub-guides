@@ -1,0 +1,19 @@
+{
+  "slug": "printboard",
+  "name": "PrintBoard",
+  "description": "Design a 3D part for the IKEA SKÅDIS pegboard, get the pegboard.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/printboard/",
+  "site": "https://printboard.hackclub.com",
+  "icon": null,
+  "logo": null,
+  "art": null,
+  "color": "#338eda",
+  "submit": null,
+  "help": null,
+  "guideCount": 2,
+  "guideSlugs": [
+    "guides/printboard-onshape-skadis-hook",
+    "guides/printboard-tinker-skadis-hook"
+  ]
+}

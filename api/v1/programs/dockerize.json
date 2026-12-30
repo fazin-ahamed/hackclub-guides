@@ -1,0 +1,18 @@
+{
+  "slug": "dockerize",
+  "name": "Dockerize",
+  "description": "Ship an app with Docker, get a t-shirt!",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/dockerize/",
+  "site": "https://dockerize.hackclub.com",
+  "icon": null,
+  "logo": null,
+  "art": null,
+  "color": "#1d63ed",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/dockerfile-react-express"
+  ]
+}

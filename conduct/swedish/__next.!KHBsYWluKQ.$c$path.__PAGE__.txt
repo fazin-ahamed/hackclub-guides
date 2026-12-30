@@ -1,0 +1,164 @@
+1:"$Sreact.fragment"
+2:"$Sreact.view_transition"
+3:I[84646,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"Toc"]
+4:I[22016,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],""]
+5:T39fd,<div class="sl-heading-wrapper level-h2"><h2 id="tldr-sammanfattning">TL;DR (Sammanfattning)</h2><a class="sl-anchor-link" href="#tldr-sammanfattning"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “TL;DR (Sammanfattning)”</span></a></div>
+<ul>
+<li>Behandla alla med respekt och vänlighet.</li>
+<li>Var eftertänksam i hur du kommunicerar.</li>
+<li>Var inte destruktiv eller uppviglande.</li>
+<li>Om du stöter på ett problem, vänligen maila <a href="mailto:conduct@hackclub.com">conduct@hackclub.com</a>.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="varför-ha-en-uppförandekod">Varför ha en uppförandekod?</h2><a class="sl-anchor-link" href="#varför-ha-en-uppförandekod"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Varför ha en uppförandekod?”</span></a></div>
+<p>Hack Clubs community inkluderar människor från många olika bakgrunder. Hack Club-bidragsgivarna är engagerade i att tillhandahålla en vänlig, säker och välkomnande miljö för alla, oavsett ålder, funktionsnedsättning, kön, nationalitet, ras, religion, sexualitet eller liknande personliga egenskaper.</p>
+<p>Det första målet med uppförandekoden är att specificera en grundläggande standard för beteende så att människor med olika sociala värderingar och kommunikationsstilar kan kommunicera effektivt, produktivt och respektfullt.</p>
+<p>Det andra målet är att tillhandahålla en mekanism för att lösa konflikter i communityn när de uppstår.</p>
+<p>Det tredje målet med uppförandekoden är att göra vår community välkomnande för människor från olika bakgrunder. Mångfald är avgörande för att vi ska kunna bygga en blomstrande community; för att Hack Club ska lyckas behöver det hackers från alla bakgrunder.</p>
+<p>Med det sagt måste en hälsosam community tillåta oenighet och debatt. Uppförandekoden är inte en mekanism för människor att tysta andra som de inte håller med.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="var-gäller-uppförandekoden">Var gäller uppförandekoden?</h2><a class="sl-anchor-link" href="#var-gäller-uppförandekoden"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Var gäller uppförandekoden?”</span></a></div>
+<p><a id="where-does-the-code-of-conduct-apply"></a></p>
+<p>Om du deltar i eller bidrar till Hack Club-ekosystemet på något sätt uppmuntras du att följa uppförandekoden medan du gör det.</p>
+<p>Explicit tillämpning av uppförandekoden gäller för alla officiella Hack Club-onlinegrupper, personliga möten och evenemang inklusive:</p>
+<ul>
+<li><a href="https://hackclub.com/slack/">Slack</a></li>
+<li><a href="https://events.hackclub.com/">Evenemangen</a>, inklusive <a href="https://hackclub.com/amas/">AMAs</a>, <a href="https://hackclub.com/night/">Hack Night</a>, och Zoom-samtal på Slack</li>
+<li><a href="https://github.com/hackclub">GitHub-projekten</a></li>
+<li>Klubbmöten</li>
+</ul>
+<p>Alla som är associerade med HQ är skyldiga att följa och föregå med gott exempel för uppförandekoden i alla situationer, inklusive platser med explicit tillämpning och även i andra utrymmen. Det finns en högre ribba för alla som är associerade med HQ.</p>
+<p>Andra Hack Club-grupper (som hackathons, konferenser, meetups och andra inofficiella forum) uppmuntras att anta denna uppförandekod. Dessa grupper måste tillhandahålla sina egna moderatorer och/eller arbetsgrupp (se nedan).</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="hackervärderingar">Hackervärderingar</h2><a class="sl-anchor-link" href="#hackervärderingar"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Hackervärderingar”</span></a></div>
+<p>Detta är de värderingar som människor i Hack Club-communityn bör sträva efter.</p>
+<ul>
+<li>Var vänlig och välkomnande</li>
+<li>Var tålmodig
+<ul>
+<li>Kom ihåg att människor har olika kommunikationsstilar och att inte alla använder sitt modersmål (mening och ton kan gå förlorade i översättning).</li>
+</ul>
+</li>
+<li>Var eftertänksam
+<ul>
+<li>Produktiv kommunikation kräver ansträngning. Tänk på hur dina ord kommer att tolkas.</li>
+<li>Kom ihåg att det ibland är bäst att helt avstå från att kommentera.</li>
+</ul>
+</li>
+<li>Var respektfull
+<ul>
+<li>I synnerhet, respektera åsiktsskillnader.</li>
+</ul>
+</li>
+<li>Var välvillig
+<ul>
+<li>Tolka andras argument i god tro, sök inte att vara oense.</li>
+<li>När vi är oense, försök att förstå varför.</li>
+</ul>
+</li>
+<li>Undvik destruktivt beteende:
+<ul>
+<li>Spåra ur: håll dig till ämnet; om du vill prata om något annat, starta en ny konversation.</li>
+<li>Okonstruktiv kritik: fördöm inte bara det nuvarande tillståndet; erbjud—eller åtminstone efterfråga—förslag på hur saker kan förbättras.</li>
+<li>Sarkastiska kommentarer (kärnfulla, improduktiva, spydiga kommentarer)</li>
+<li>Diskutera potentiellt stötande eller känsliga ämnen; detta leder alltför ofta till onödiga konflikter.</li>
+<li>Mikroaggressioner: korta och vanliga verbala, beteendemässiga och miljömässiga kränkningar som kommunicerar fientliga, nedsättande eller negativa förolämpningar mot en person eller grupp.</li>
+</ul>
+</li>
+</ul>
+<p>Människor är komplicerade. Du bör förvänta dig att bli missförstådd och att missförstå andra; när detta oundvikligen inträffar, motstå impulsen att vara defensiv eller lägga skuld. Försök att inte ta anstöt där ingen anstöt var avsedd. Ge människor tvivlets fördel. Även om avsikten var att provocera, gå inte på det. Det är <em>alla parters</em> ansvar att deeskalera konflikter när de uppstår.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="ovälkommet-beteende">Ovälkommet beteende</h2><a class="sl-anchor-link" href="#ovälkommet-beteende"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Ovälkommet beteende”</span></a></div>
+<p>Dessa handlingar är uttryckligen förbjudna i Hack Club-utrymmen:</p>
+<ul>
+<li>Uttrycka eller provocera:
+<ul>
+<li>förolämpande, förnedrande, hatiska eller hotfulla kommentarer;</li>
+<li>diskriminering baserad på ålder, nationalitet, ras, (funktions)nedsättning, kön (identitet eller uttryck), sexualitet, religion eller liknande personliga egenskaper;</li>
+<li>mobbning eller systematisk trakasserier;</li>
+<li>ovälkomna sexuella närmanden, inklusive sexuellt explicit innehåll.</li>
+</ul>
+</li>
+<li>Reklam eller rekrytering för evenemang, företag, organisationer etc - såvida inte specifikt tillstånd ges av Hack Club HQ.</li>
+<li>Publicera spam-liknande innehåll som stör miljön i communityn.</li>
+<li>Bedra Hack Club, inklusive HCB, genom att samla in pengar eller resurser under falsk information, identitet eller förevändningar. Detta behandlas som en <strong>tredje förseelse</strong> och kan resultera i ett samtal till <strong>din skoladministration</strong>.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="moderering-och-tillämpning">Moderering och tillämpning</h2><a class="sl-anchor-link" href="#moderering-och-tillämpning"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Moderering och tillämpning”</span></a></div>
+<p>Vänligen förstå att tal och handlingar har konsekvenser, och oacceptabelt beteende kommer inte att tolereras. När du deltar i <a href="#where-does-the-code-of-conduct-apply">områden där uppförandekoden gäller</a>, bör du agera i “Hackervärderingarnas” anda. Om du beter dig på ett sätt som uttryckligen är förbjudet av uppförandekoden kommer du att varnas och uppmanas att sluta, och dina meddelanden kan tas bort av community-moderatorer. Upprepade överträdelser kan resultera i ett tillfälligt eller permanent förbud från communityn.</p>
+<ul>
+<li>Vid din första överträdelse kommer du att få ett skriftligt meddelande från en av våra community-moderatorer. Beroende på graden av det rapporterade beteendet kan du bli ombedd att be om ursäkt, antingen offentligt eller direkt till den part som du har förolämpat.</li>
+<li>Vid en andra överträdelse kommer du tillfälligt att tas bort från communityn. Perioden för det tillfälliga förbudet kan variera från 3 dagar till en månad, beslutat baserat på allvaret i det rapporterade beteendet. Observera att detta förbud <strong>inte indikerar att du inte längre är välkommen i communityn</strong> - det representerar en officiell varning för ditt beteende.</li>
+<li>Vid en tredje överträdelse kan du bli ombedd att lämna communityn. Ditt konto kan stängas av på obestämd tid, och du kan bli offentligt identifierad.</li>
+</ul>
+<p>Denna procedur fungerar endast som en allmän riktlinje för moderering och tillämpning av vår community-uppförande. Under alla omständigheter kan arbetsgruppen eller Hack Clubs personalmedlemmar vidta alla åtgärder vi anser lämpliga, inklusive omedelbar borttagning från communityn. Att bli avstängd från Hack Club-communityn kan också hindra dig från att delta i våra community-evenemang, inklusive men inte begränsat till: lokala klubbmöten, hackathons eller utmaningar.</p>
+<p>Vänligen förstå att vi inte kommer att begränsa din förmåga att kontakta <a href="#working-group">uppförandekodens arbetsgrupp</a> under några omständigheter. Om du har några frågor eller funderingar om vårt beslut, vänligen kontakta oss direkt. Om ditt Slack-konto är avstängt, maila oss direkt på <a href="mailto:conduct@hackclub.com">conduct@hackclub.com</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="arbetsgrupp">Arbetsgrupp</h2><a class="sl-anchor-link" href="#arbetsgrupp"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Arbetsgrupp”</span></a></div>
+<p><a id="working-group"></a></p>
+<p>Arbetsgruppen ansvarar för att hantera uppföranderelaterade frågor. Deras uppdrag är att deeskalera konflikter och försöka lösa problem till alla parters belåtenhet. För alla <a href="#where-does-the-code-of-conduct-apply">projekt relaterade till och/eller underhållna av Hack Club HQ</a>, består arbetsgruppen av <a href="https://hackclub.com/team/">Hack Clubs personalteam</a> och <a href="https://app.slack.com/client/T0266FRGM/C01D7AHKMPF">Brandkåren</a>. De specifika teammedlemmar som hanterar varje överträdelse beror på platsen och arten av problemet.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="rapportera-problem">Rapportera problem</h2><a class="sl-anchor-link" href="#rapportera-problem"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Rapportera problem”</span></a></div>
+<p>Om du stöter på ett uppföranderelaterat problem bör du rapportera det till arbetsgruppen med hjälp av processen som beskrivs nedan. <strong>Publicera inte</strong> om problemet offentligt eller försök att samla opinion mot en viss individ eller grupp.</p>
+<ul>
+<li>Maila <a href="mailto:conduct@hackclub.com">conduct@hackclub.com</a>
+<ul>
+<li>Ditt meddelande kommer att nå arbetsgruppen.</li>
+<li>Rapporter är konfidentiella inom arbetsgruppen.</li>
+<li>Om du väljer att förbli anonym kan arbetsgruppen inte meddela dig resultatet av din rapport.</li>
+<li>Du kan kontakta en medlem av gruppen direkt om du inte känner dig bekväm med att kontakta gruppen som helhet. Den medlemmen kommer sedan att ta upp frågan med arbetsgruppen som helhet, och bevara rapportörens integritet (om så önskas).</li>
+<li>Om din rapport gäller en medlem av arbetsgruppen kommer de att uteslutas från arbetsgruppens diskussioner om rapporten.</li>
+<li>Arbetsgruppen kommer att sträva efter att hantera rapporter med diskretion och känslighet, för att skydda de inblandade parternas integritet och undvika intressekonflikter.</li>
+</ul>
+</li>
+<li>Du bör få ett svar inom 48 timmar (troligen tidigare). (Om du väljer att kontakta en enskild arbetsgruppmedlem kan det ta längre tid att få ett svar.)</li>
+<li>Arbetsgruppen kommer att träffas för att granska incidenten och fastställa vad som hände.
+<ul>
+<li>Med tillstånd från personen som rapporterar incidenten kan arbetsgruppen kontakta andra communitymedlemmar för mer sammanhang.</li>
+<li>Arbetsgruppen kommer att fatta ett beslut om hur man ska agera. Dessa kan inkludera:
+<ul>
+<li>Ingenting.</li>
+<li>En begäran om en privat eller offentlig ursäkt.</li>
+<li>En privat eller offentlig varning.</li>
+<li>En påtvingad semester (till exempel be någon att avstå från Slack eller ett GitHub-projekt i en vecka).</li>
+<li>Ett permanent eller tillfälligt förbud från vissa eller alla Hack Club-utrymmen.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Arbetsgruppen kommer att kontakta den ursprungliga rapportören för att meddela beslutet.</li>
+<li>Överklaganden av beslutet kan göras till arbetsgruppen eller till någon av dess medlemmar direkt.</li>
+</ul>
+<p><strong>Observera att målet med uppförandekoden och arbetsgruppen är att lösa konflikter på det mest harmoniska sättet som möjligt.</strong> Vi hoppas att i de flesta fall kan problem lösas genom artig diskussion och ömsesidig överenskommelse. Avstängningar och andra kraftfulla åtgärder ska endast användas som en sista utväg.</p>
+<p>Ändringar av uppförandekoden bör föreslås genom att <a href="https://github.com/hackclub/hackclub/issues/new">skapa ett issue</a> eller göra en pull request till detta dokument.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="erkännanden">Erkännanden</h2><a class="sl-anchor-link" href="#erkännanden"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Erkännanden”</span></a></div>
+<p>Detta anpassades från <a href="https://github.com/golang/go/commit/aa487e66f869785837275ee20441a53888a51bb2">Gos uppförandekod</a>. Det bör noteras att många delar av Gos uppförandekod är antagna från uppförandekodsdokumenten för Django-, FreeBSD- och Rust-projekten.</p>c:X
+11:X
+11:C
+0:{"buildId":"MVxvIj5OeoMIZ0Lkn1ALH","data":[{"rsc":["$","$1","c",{"children":[["$","$2",null,{"enter":"page","exit":"page","default":"none","children":["$","div",null,{"className":"lg:sl-flex","children":[["$","$L3",null,{"items":[{"slug":"_top","text":"Overview","children":[]},{"slug":"tldr-sammanfattning","text":"TL;DR (Sammanfattning)","children":[]},{"slug":"varför-ha-en-uppförandekod","text":"Varför ha en uppförandekod?","children":[]},{"slug":"var-gäller-uppförandekoden","text":"Var gäller uppförandekoden?","children":[]},{"slug":"hackervärderingar","text":"Hackervärderingar","children":[]},{"slug":"ovälkommet-beteende","text":"Ovälkommet beteende","children":[]},{"slug":"moderering-och-tillämpning","text":"Moderering och tillämpning","children":[]},{"slug":"arbetsgrupp","text":"Arbetsgrupp","children":[]},{"slug":"rapportera-problem","text":"Rapportera problem","children":[]},{"slug":"erkännanden","text":"Erkännanden","children":[]}]}],["$","div",null,{"className":"main-pane","children":["$","main",null,{"lang":"en","dir":"ltr","children":[["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":["$","div",null,{"className":"guide-head plain-head not-content","children":["$undefined",["$","h1",null,{"id":"_top","lang":"sv","children":"Uppförandekod"}],"$undefined","$undefined",["$","nav",null,{"className":"languages not-content","aria-label":"Languages","data-pagefind-ignore":"","children":["$","ul",null,{"children":[["$","li","/conduct/",{"children":["$","$L4",null,{"href":"/conduct/","lang":"en","hrefLang":"en","prefetch":false,"children":"English"}]}],["$","li","/conduct/chinese/",{"children":["$","$L4",null,{"href":"/conduct/chinese/","lang":"zh","hrefLang":"zh","prefetch":false,"children":"中文"}]}],["$","li","/conduct/dutch/",{"children":["$","$L4",null,{"href":"/conduct/dutch/","lang":"nl","hrefLang":"nl","prefetch":false,"children":"Nederlands"}]}],["$","li","/conduct/french/",{"children":["$","$L4",null,{"href":"/conduct/french/","lang":"fr","hrefLang":"fr","prefetch":false,"children":"Français"}]}],["$","li","/conduct/german/",{"children":["$","$L4",null,{"href":"/conduct/german/","lang":"de","hrefLang":"de","prefetch":false,"children":"Deutsch"}]}],["$","li","/conduct/italian/",{"children":["$","$L4",null,{"href":"/conduct/italian/","lang":"it","hrefLang":"it","prefetch":false,"children":"Italiano"}]}],["$","li","/conduct/japanese/",{"children":["$","$L4",null,{"href":"/conduct/japanese/","lang":"ja","hrefLang":"ja","prefetch":false,"children":"日本語"}]}],["$","li","/conduct/korean/",{"children":["$","$L4",null,{"href":"/conduct/korean/","lang":"ko","hrefLang":"ko","prefetch":false,"children":"한국어"}]}],["$","li","/conduct/portuguese/",{"children":["$","$L4",null,{"href":"/conduct/portuguese/","lang":"pt","hrefLang":"pt","prefetch":false,"children":"Português"}]}],["$","li","/conduct/spanish/",{"children":["$","$L4",null,{"href":"/conduct/spanish/","lang":"es","hrefLang":"es","prefetch":false,"children":"Español"}]}],["$","li","/conduct/swedish/",{"children":["$","$L4",null,{"href":"/conduct/swedish/","lang":"sv","hrefLang":"sv","prefetch":false,"aria-current":"page","children":"Svenska"}]}]]}]}]]}]}]}],["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":[[["$","div",null,{"className":"page-body","children":[["$","div",null,{"className":"sl-markdown-content","lang":"sv","dangerouslySetInnerHTML":{"__html":"$5"}}],"$L6"]}],"$undefined"],"$L7"]}]}]]}]}]]}]}],["$L8","$L9"],"$La"]}],"isPartial":"$@b","staleTime":"$c","varyParams":null},{"rsc":"$Ld","isPartial":"$@e","staleTime":"$c","varyParams":null},{"rsc":"$Lf","isPartial":"$@10","staleTime":"$c","varyParams":"$11"},{"rsc":"$L12","isPartial":"$@13","staleTime":"$c","varyParams":null}],"isUpgradeableISRFallback":false,"a":"$@14","rootVaryParams":null,"needsRuntimeRequest":"$@15"}
+16:I[94620,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"ArticleScripts"]
+17:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"OutletBoundary"]
+18:"$Sreact.suspense"
+1a:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"ViewportBoundary"]
+1b:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"MetadataBoundary"]
+1c:I[27201,["/_next/static/chunks/2pbjei0e5584b.js"],"IconMark"]
+1d:I[39756,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+1e:I[37457,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+1f:I[13041,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"Search"]
+20:I[28093,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"ThemeMenu"]
+:HL["/_next/static/media/flag-standalone.2ltiysy_0xk7b.svg","image"]
+6:["$","$L16",null,{"id":"conduct/swedish"}]
+7:["$","footer",null,{"className":"sl-flex","children":["$","div",null,{"className":"meta sl-flex","children":["$undefined","$undefined"]}]}]
+8:["$","script","script-0",{"src":"/_next/static/chunks/1_lkskm9u056r.js","async":true}]
+9:["$","script","script-1",{"src":"/_next/static/chunks/15tifxfsbqmeu.js","async":true}]
+a:["$","$L17",null,{"children":["$","$18",null,{"name":"Next.MetadataOutlet","children":"$@19"}]}]
+d:["$","$1","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L1b",null,{"children":["$","$18",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Uppförandekod | Hack Club Workshops"}],["$","meta","1",{"name":"application-name","content":"Hack Club Workshops"}],["$","link","2",{"rel":"canonical","href":"https://workshops.hackclub.com/conduct/"}],["$","link","3",{"rel":"icon","href":"/favicon.png","type":"image/png"}],["$","$L1c","4",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+f:["$","$1","c",{"children":[null,["$","$L1d",null,{"parallelRouterKey":"children","template":["$","$L1e",null,{}]}]]}]
+12:["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/3tuj-y5g2fp72.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/1e21_xfvjqtlk.js","async":true}]],[["$","a",null,{"className":"sl-skip-link","href":"#_top","children":"Skip to content"}],["$","div",null,{"className":"page sl-flex","children":[["$","header",null,{"className":"header","children":["$","div",null,{"className":"header-bar","children":["$undefined",["$","div",null,{"className":"rest","children":["$","div",null,{"className":"header","children":[["$","div",null,{"className":"title-wrapper sl-flex","children":["$","$L4",null,{"href":"/","className":"site-title brand","children":[["$","img",null,{"src":"/_next/static/media/flag-standalone.2ltiysy_0xk7b.svg","width":526,"height":184,"alt":"Hack Club"}],["$","span",null,{"translate":"no","children":"Workshops"}]]}]}],["$","div",null,{"className":"sl-flex print:hidden","children":["$","$L1f",null,{}]}],["$","div",null,{"className":"sl-hidden md:sl-flex print:hidden right-group","children":[["$","div",null,{"className":"sl-flex social-icons","children":[["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides","rel":"me noopener noreferrer","target":"_blank","className":"sl-flex","children":[["$","span",null,{"className":"sr-only","children":"GitHub"}],["$","svg",null,{"className":"sl-icon","aria-hidden":"true","width":"16","height":"16","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"}]}]]}],["$","a",null,{"href":"https://hackclub.com/slack","rel":"me noopener noreferrer","target":"_blank","className":"sl-flex","children":[["$","span",null,{"className":"sr-only","children":"Hack Club Slack"}],["$","svg",null,{"className":"sl-icon","aria-hidden":"true","width":"16","height":"16","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52Zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313ZM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834Zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312Zm10.122 2.521a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834Zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312Zm-2.523 10.122a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52Zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313Z"}]}]]}]]}],["$","$L20",null,{}]]}]]}]}]]}]}],"$undefined",["$","div",null,{"className":"main-frame","children":["$","$L1d",null,{"parallelRouterKey":"children","template":["$","$L1e",null,{}],"notFound":[[["$","a",null,{"className":"sl-skip-link","href":"#_top","children":"Skip to content"}],["$","div",null,{"className":"page sl-flex","children":[["$","header",null,{"className":"header","children":["$","div",null,{"className":"header-bar","children":["$undefined",["$","div",null,{"className":"rest","children":["$","div",null,{"className":"header","children":[["$","div",null,{"className":"title-wrapper sl-flex","children":["$","$L4",null,{"href":"/","className":"site-title brand","children":[["$","img",null,{"src":"/_next/static/media/flag-standalone.2ltiysy_0xk7b.svg","width":526,"height":184,"alt":"Hack Club"}],"$L21"]}]}],"$L22","$L23"]}]}]]}]}],"$undefined","$L24"]}]],[]]}]}]]}]]]}]
+15:true
+25:I[44213,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/0ipt7xlvm4xrg.js","/_next/static/chunks/1e21_xfvjqtlk.js"],"LostGuide"]
+19:null
+21:["$","span",null,{"translate":"no","children":"Workshops"}]
+22:["$","div",null,{"className":"sl-flex print:hidden","children":["$","$L1f",null,{}]}]
+23:["$","div",null,{"className":"sl-hidden md:sl-flex print:hidden right-group","children":[["$","div",null,{"className":"sl-flex social-icons","children":[["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides","rel":"me noopener noreferrer","target":"_blank","className":"sl-flex","children":[["$","span",null,{"className":"sr-only","children":"GitHub"}],["$","svg",null,{"className":"sl-icon","aria-hidden":"true","width":"16","height":"16","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"}]}]]}],["$","a",null,{"href":"https://hackclub.com/slack","rel":"me noopener noreferrer","target":"_blank","className":"sl-flex","children":[["$","span",null,{"className":"sr-only","children":"Hack Club Slack"}],["$","svg",null,{"className":"sl-icon","aria-hidden":"true","width":"16","height":"16","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52Zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313ZM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834Zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312Zm10.122 2.521a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834Zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312Zm-2.523 10.122a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52Zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313Z"}]}]]}]]}],["$","$L20",null,{}]]}]
+24:["$","div",null,{"className":"main-frame","children":["$","$2",null,{"enter":"page","exit":"page","default":"none","children":["$","div",null,{"className":"lg:sl-flex","children":["$undefined",["$","div",null,{"className":"main-pane","children":["$","main",null,{"lang":"en","dir":"ltr","children":[["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container"}]}],["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":[["$","div",null,{"className":"page-body","children":["$","div",null,{"className":"sl-markdown-content","children":["$","div",null,{"className":"standalone not-content","children":[["$","h1",null,{"id":"_top","children":[["$","span",null,{"className":"code","aria-hidden":"true","children":[["$","span",null,{"className":"digit","children":"4"}],["$","span",null,{"className":"digit zero","data-zero":"","children":"0"}],["$","span",null,{"className":"digit","children":"4"}]]}],["$","span",null,{"className":"sr-only","children":"404. "}],["$","span",null,{"className":"line","children":"Sorry, you can't find Heidi or Orpheus here."}]]}],["$","$L25",null,{"children":["$","ul",null,{"className":"actions","children":[["$","li",null,{"children":["$","$L4",null,{"className":"pill main","href":"/","children":"Back to the guides"}]}],["$","li",null,{"children":["$","$L4",null,{"className":"pill","href":"/orpheus/","children":"Meet Orpheus, Hack Club's dinosaur"}]}],["$","li",null,{"children":["$","$L4",null,{"className":"pill","href":"/heidi/","children":"Meet Heidi the raccoon"}]}]]}]}]]}]}]}],["$","footer",null,{"className":"sl-flex","children":["$","div",null,{"className":"meta sl-flex","children":["$undefined","$undefined"]}]}]]}]}]]}]}]]}]}]}]
+c:300
+c:C
+14:0
+e:"$undefined"
+10:"$undefined"
+13:"$undefined"
+b:"$undefined"

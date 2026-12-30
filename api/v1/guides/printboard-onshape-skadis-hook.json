@@ -1,0 +1,54 @@
+{
+  "slug": "guides/printboard-onshape-skadis-hook",
+  "title": "Design a Pegboard Hook in Onshape",
+  "description": "Model a hook for an IKEA Skadis pegboard in Onshape, step by step.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/printboard-onshape-skadis-hook/",
+  "external": null,
+  "authors": [
+    {
+      "name": "isaacfonner"
+    },
+    {
+      "name": "DJ_Laser"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "CAD"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": "printboard",
+  "program": {
+    "slug": "printboard",
+    "name": "PrintBoard",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/printboard/",
+    "site": "https://printboard.hackclub.com",
+    "icon": null,
+    "logo": null,
+    "art": null,
+    "color": "#338eda"
+  },
+  "source": "https://github.com/hackclub/printboard/blob/main/guides/onshape.html",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/printboard-onshape-skadis-hook.svg",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": false
+}

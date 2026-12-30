@@ -1,0 +1,62 @@
+{
+  "apiVersion": "1.1.0",
+  "generatedAt": "2026-12-30T20:27:28.486Z",
+  "count": 1,
+  "guides": [
+    {
+      "slug": "guides/verilog-vga-stripes",
+      "title": "Draw animated stripes with Verilog",
+      "description": "Write your first Verilog module and draw moving colour stripes on a simulated VGA screen.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/verilog-vga-stripes/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Charlie Nicholson",
+          "github": "crnicholson"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware",
+        "Software"
+      ],
+      "languages": [
+        "Verilog"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": "bitstream",
+      "program": {
+        "slug": "bitstream",
+        "name": "Bitstream",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/bitstream/",
+        "site": "https://bitstream.hackclub.com",
+        "icon": null,
+        "logo": null,
+        "art": null,
+        "color": "#0f172a"
+      },
+      "source": "https://github.com/hackclub/bitstream/blob/main/website/app/tutorials/stripes/page.tsx",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/verilog-vga-stripes.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

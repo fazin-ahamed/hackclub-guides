@@ -1,0 +1,45 @@
+{
+  "slug": "guides/thunderstorm",
+  "title": "Thunderstorm",
+  "description": "Make a thunderstorm in your browser.",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/thunderstorm/",
+  "external": null,
+  "authors": [
+    {
+      "name": "polytroper",
+      "github": "polytroper"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/thunderstorm/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-30",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a29d4d-ea64-746a-8ac9-be369aae826e/0screenshot_2023-04-15_at_1.17.54_pm.png",
+  "cover": "https://cdn.hackclub.com/01a29d4d-ea64-746a-8ac9-be369aae826e/0screenshot_2023-04-15_at_1.17.54_pm.png",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": true
+}

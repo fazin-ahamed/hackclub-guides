@@ -1,0 +1,63 @@
+{
+  "apiVersion": "1.1.0",
+  "generatedAt": "2026-12-30T20:27:28.486Z",
+  "count": 1,
+  "guides": [
+    {
+      "slug": "guides/one-key-gambling-game",
+      "title": "Make a one key gambling game",
+      "description": "Build a random number game controlled by a single key with HTML, CSS and JavaScript.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/one-key-gambling-game/",
+      "external": null,
+      "authors": [
+        {
+          "name": "maxstellar"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Web",
+        "Games"
+      ],
+      "languages": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1.5 hours",
+      "minutes": 90,
+      "ysws": "onekey",
+      "program": {
+        "slug": "onekey",
+        "name": "One Key",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/onekey/",
+        "site": "https://onekey.hackclub.com",
+        "icon": null,
+        "logo": null,
+        "art": null,
+        "color": "#3f3f46"
+      },
+      "source": "https://github.com/hackclub/onekey/blob/main/src/lib/guides/gambling.md",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/one-key-gambling-game.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

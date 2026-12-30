@@ -1,0 +1,56 @@
+{
+  "slug": "guides/flask-gift-list-app",
+  "title": "Build a full stack app with Flask",
+  "description": "Make a gift list with a web page, a Flask API, a SQLite database and rate limiting, then deploy it.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/flask-gift-list-app/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Niko Yu"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "Python",
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "4 hours",
+  "minutes": 240,
+  "ysws": "hackmas",
+  "program": {
+    "slug": "hackmas",
+    "name": "Hackmas",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/hackmas/",
+    "site": null,
+    "icon": null,
+    "logo": null,
+    "art": null,
+    "color": "#14532d"
+  },
+  "source": "https://github.com/hackclub/hackmas-day-5/blob/main/README.md",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/flask-gift-list-app.svg",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": false
+}

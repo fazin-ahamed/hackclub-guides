@@ -1,0 +1,18 @@
+{
+  "slug": "onekey",
+  "name": "One Key",
+  "description": "Make a program that only uses one key, get a one-key macropad!",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/onekey/",
+  "site": "https://onekey.hackclub.com",
+  "icon": null,
+  "logo": null,
+  "art": null,
+  "color": "#3f3f46",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/one-key-gambling-game"
+  ]
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c8c5a"/><stop offset="1" stop-color="#1c6a42"/></linearGradient>
+<pattern id="d" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#fff" opacity="0.16"/></pattern>
+</defs>
+<rect width="800" height="450" fill="url(#g)"/>
+<rect width="800" height="450" fill="url(#d)"/>
+<rect transform="translate(11 141) rotate(5)" x="-36.5" y="-36.5" width="73" height="73" rx="14.6" fill="#ffffff" opacity="0.21"/>
+<circle transform="translate(768 152) rotate(6)" r="48.333333333333336" fill="none" stroke="#ffffff" stroke-width="16.571428571428573" opacity="0.20"/>
+<circle transform="translate(16 98) rotate(56)" r="73.5" fill="#f1c40f" opacity="0.9"/>
+<path transform="translate(744 390) rotate(27)" d="M0 -46.11111111111111L41.5 25.9375L-41.5 25.9375Z" fill="#ffffff" stroke="#ffffff" stroke-width="10.375" stroke-linejoin="round" opacity="0.15"/>
+<circle transform="translate(96 176) rotate(24)" r="62.91666666666667" fill="none" stroke="#ffffff" stroke-width="21.571428571428573" opacity="0.21"/>
+<circle cx="406" cy="235" r="86" fill="#000" opacity="0.12"/>
+<circle cx="400" cy="225" r="86" fill="#fff"/>
+<svg x="354" y="179" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="92" height="92" fill="none" overflow="visible" style="color:#2c8c5a"><g data-l="all"><g data-l="board"><path d="M2.75 10.4C2.75 7.242 2.75 5.24 3.995 3.995C5.24 2.75 7.242 2.75 10.4 2.75L13.6 2.75C16.758 2.75 18.76 2.75 20.005 3.995C21.25 5.24 21.25 7.242 21.25 10.4L21.25 13.6C21.25 16.758 21.25 18.76 20.005 20.005C18.76 21.25 16.758 21.25 13.6 21.25L10.4 21.25C7.242 21.25 5.24 21.25 3.995 20.005C2.75 18.76 2.75 16.758 2.75 13.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></g><g data-l="t1"><path d="M11 9H12A2 2 0 0 0 14 7V2.75" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></g><g data-l="t2"><path d="M10 21.25V17A2 2 0 0 1 12 15H13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></g><g data-l="p1"><path d="M7 9A2 2 0 1 1 11 9A2 2 0 1 1 7 9Z" fill="currentColor"/></g><g data-l="p2"><path d="M13 15A2 2 0 1 1 17 15A2 2 0 1 1 13 15Z" fill="currentColor"/></g></g></svg>
+</svg>

@@ -1,0 +1,60 @@
+{
+  "apiVersion": "1.1.0",
+  "generatedAt": "2026-12-30T20:27:28.486Z",
+  "count": 1,
+  "guides": [
+    {
+      "slug": "guides/p5js-snowman",
+      "title": "p5.js Basics: Draw a Snowman",
+      "description": "Learn p5.js drawing, input and images by animating a snowman who is scared of the dark.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/p5js-snowman/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Web"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "keyframe",
+      "program": {
+        "slug": "keyframe",
+        "name": "Keyframe",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/keyframe/",
+        "site": "https://keyframe.hackclub.com",
+        "icon": null,
+        "logo": null,
+        "art": null,
+        "color": "#db2777"
+      },
+      "source": "https://keyframe.hackclub.com/docs/p5js/",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/p5js-snowman.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    }
+  ]
+}

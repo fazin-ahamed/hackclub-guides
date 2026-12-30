@@ -1,0 +1,399 @@
+1:"$Sreact.fragment"
+2:"$Sreact.view_transition"
+3:I[84646,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/0tvg2ahaq_lqh.js","/_next/static/chunks/15tifxfsbqmeu.js"],"Toc"]
+4:I[22016,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/0tvg2ahaq_lqh.js","/_next/static/chunks/15tifxfsbqmeu.js"],""]
+f:X
+14:X
+14:C
+0:{"buildId":"MVxvIj5OeoMIZ0Lkn1ALH","data":[{"rsc":["$","$1","c",{"children":[["$","$2",null,{"enter":"page","exit":"page","default":"none","children":["$","div",null,{"className":"lg:sl-flex","children":[["$","$L3",null,{"items":[{"slug":"_top","text":"Overview","children":[]},{"slug":"the-math-section","text":"The Math Section","children":[{"slug":"decimal-base-10","text":"Decimal (Base 10)","children":[]},{"slug":"binary-base-2","text":"Binary (Base 2)","children":[]},{"slug":"hexadecimal-base-16","text":"Hexadecimal (Base 16)","children":[]}]},{"slug":"boolean-logic","text":"Boolean logic","children":[{"slug":"and","text":"AND","children":[]},{"slug":"or","text":"OR","children":[]},{"slug":"not","text":"NOT","children":[]},{"slug":"nand","text":"NAND","children":[]},{"slug":"nor","text":"NOR","children":[]},{"slug":"xor","text":"XOR","children":[]},{"slug":"xnor","text":"XNOR","children":[]},{"slug":"adding-numbers","text":"Adding Numbers","children":[]}]}]}],["$","div",null,{"className":"main-pane","children":["$","main",null,{"data-pagefind-body":"","lang":"en","dir":"ltr","children":[["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":["$","div",null,{"className":"guide-head not-content","children":[["$","nav",null,{"className":"trail not-content","aria-label":"Breadcrumb","children":["$","ol",null,{"children":[["$","li","/",{"children":[false,["$","$L4",null,{"href":"/","prefetch":false,"children":"Workshops"}]]}],["$","li","/?topic=Software#guides",{"children":[["$","span",null,{"className":"sep","aria-hidden":"true","children":"/"}],["$","$L4",null,{"href":"/?topic=Software#guides","prefetch":false,"children":"Software"}]]}],["$","li","/?topic=Software&section=How%20computers%20work#guides",{"children":[["$","span",null,{"className":"sep","aria-hidden":"true","children":"/"}],["$","$L4",null,{"href":"/?topic=Software&section=How%20computers%20work#guides","prefetch":false,"children":"How computers work"}]]}]]}]}],["$","h1",null,{"id":"_top","children":"Some Assembly Required 2: Number Systems and Logic"}],["$","p",null,{"className":"lede","children":"Decimal, binary, hexadecimal and boolean logic for low level programming."}],["$","div",null,{"className":"byline guide-by","data-pagefind-ignore":"","children":[["$","span",null,{"className":"faces","children":[["$","span","Jessica Card",{"className":"avatar initial","data-initial":"J","aria-hidden":"true"}],["$","span","Javier Zaleta Martínez",{"className":"avatar initial","data-initial":"J","aria-hidden":"true"}],["$","span","Belle",{"className":"avatar initial","data-initial":"B","aria-hidden":"true"}],["$","span","Hack Club contributors",{"className":"avatar initial","data-initial":"H","aria-hidden":"true"}]]}],["$","ul",null,{"className":"facts","children":["$","li",null,{"className":"who-line","children":["by"," ",[["$","$1","Jessica Card",{"children":[false,["$","strong",null,{"children":"Jessica Card"}]]}],["$","$1","Javier Zaleta Martínez",{"children":[", ",["$","strong",null,{"children":"Javier Zaleta Martínez"}]]}],["$","$1","Belle",{"children":[", ",["$","strong",null,{"children":"Belle"}]]}],["$","$1","Hack Club contributors",{"children":[" and ",["$","strong",null,{"children":"Hack Club contributors"}]]}]]]}]}],["$","a",null,{"className":"edit","href":"https://github.com/fazin-ahamed/hackclub-guides/edit/main/src/content/docs/guides/some-assembly-required-math.md","title":"Fix or update this guide on GitHub. See /docs/write/update/ for the format.","children":[["$","svg",null,{"viewBox":"0 0 24 24","width":16,"height":16,"fill":"none","overflow":"visible","className":"kubai-icon kubai-line kubai-icon-pencil","aria-hidden":"true","data-ki":"line:pencil","dangerouslySetInnerHTML":{"__html":"<g data-l=\"all\"><g data-l=\"pencil\"><path d=\"M4.877 21.207C3.504 21.72 2.856 21.962 2.447 21.553C2.038 21.144 2.28 20.496 2.793 19.123L3.742 16.581L17.106 3.217C17.599 2.724 18.199 2.124 18.945 2.124C19.69 2.124 20.29 2.724 20.783 3.217L20.783 3.217C21.276 3.71 21.876 4.31 21.876 5.055C21.876 5.801 21.276 6.401 20.783 6.894L7.419 20.258Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g><g data-l=\"band\"><path d=\"M15.834 4.489L19.511 8.166\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g></g>"}}],"Edit"]}],"$L5"]}],"$L6",false,"$L7","$L8","$L9"]}]}]}],"$La"]}]}]]}]}],["$Lb","$Lc"],"$Ld"]}],"isPartial":"$@e","staleTime":"$f","varyParams":null},{"rsc":"$L10","isPartial":"$@11","staleTime":"$f","varyParams":null},{"rsc":"$L12","isPartial":"$@13","staleTime":"$f","varyParams":"$14"},{"rsc":"$L15","isPartial":"$@16","staleTime":"$f","varyParams":"$14"}],"isUpgradeableISRFallback":false,"a":"$@17","rootVaryParams":null,"needsRuntimeRequest":"$@18"}
+1e:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"OutletBoundary"]
+1f:"$Sreact.suspense"
+21:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"ViewportBoundary"]
+22:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"MetadataBoundary"]
+23:I[27201,["/_next/static/chunks/2pbjei0e5584b.js"],"IconMark"]
+24:I[39756,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+25:I[37457,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+:HL["/covers/some-assembly-required-math.svg","image",{"fetchPriority":"high"}]
+5:["$","a",null,{"className":"edit report","href":"https://github.com/fazin-ahamed/hackclub-guides/issues/new?template=guide-update.yml&title=Update%20some-assembly-required-math%3A%20&guide=https%3A%2F%2Fguides.dino.icu%2Fguides%2Fsome-assembly-required-math%2F","children":[["$","svg",null,{"viewBox":"0 0 24 24","width":16,"height":16,"fill":"none","overflow":"visible","className":"kubai-icon kubai-line kubai-icon-message-circle-question","aria-hidden":"true","data-ki":"line:message-circle-question","dangerouslySetInnerHTML":{"__html":"<g data-l=\"all\"><g data-l=\"ring\"><path d=\"M2 12A10 10 0 1 1 12 22H2Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g><g data-l=\"hook\"><path d=\"M9.344 8.388A2.75 2.75 0 1 1 12 11.85V13.05\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g><g data-l=\"dot\"><path d=\"M10.4 17.15A1.6 1.6 0 1 1 13.6 17.15A1.6 1.6 0 1 1 10.4 17.15Z\" fill=\"currentColor\"/></g></g>"}}],"Report a problem"]}]
+6:["$","p",null,{"className":"origin","data-pagefind-ignore":"","children":["$undefined",["This guide was improved for this site."," ",["$","a",null,{"href":"https://github.com/hackclub/some-assembly-required/blob/main/guide/math/number-systems.md","children":"See the original"}],"."]]}]
+7:["$","div",null,{"className":"banner drawn","children":["$","$2",null,{"name":"cover-guides/some-assembly-required-math","share":"cover","default":"none","children":["$","img",null,{"className":"cover","src":"/covers/some-assembly-required-math.svg","alt":"","fetchPriority":"high"}]}]}]
+8:["$","ul",null,{"className":"stats","style":{"--n":3},"children":[["$","li","Level",{"children":[["$","span",null,{"className":"ic","children":["$","svg",null,{"viewBox":"0 0 24 24","width":20,"height":20,"fill":"none","overflow":"visible","className":"kubai-icon kubai-line kubai-icon-gauge","aria-hidden":"true","data-ki":"line:gauge","dangerouslySetInnerHTML":{"__html":"<g data-l=\"all\"><g data-l=\"dial\"><path d=\"M3.808 19.736A10 10 0 1 1 20.192 19.736\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g><g data-l=\"needle\"><path d=\"M12 14L7.985 9.541\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g><g data-l=\"hub\"><path d=\"M10 14A2 2 0 1 1 14 14A2 2 0 1 1 10 14Z\" fill=\"currentColor\"/></g></g>"}}]}],["$","span",null,{"className":"k","children":"Level"}],["$","span",null,{"className":"v","children":["Beginner",["$","span",null,{"className":"pips","aria-hidden":"true","children":[["$","i","0",{"className":"on"}],["$","i","1",{"className":""}],["$","i","2",{"className":""}]]}]]}]]}],["$","li","Time",{"children":[["$","span",null,{"className":"ic","children":["$","svg",null,{"viewBox":"0 0 24 24","width":20,"height":20,"fill":"none","overflow":"visible","className":"kubai-icon kubai-line kubai-icon-clock","aria-hidden":"true","data-ki":"line:clock","dangerouslySetInnerHTML":{"__html":"<g data-l=\"all\"><g data-l=\"face\"><path d=\"M2.25 12A9.75 9.75 0 1 1 21.75 12A9.75 9.75 0 1 1 2.25 12Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g><g data-l=\"min\"><path d=\"M12 12L12 6.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g><g data-l=\"hour\"><path d=\"M12 12L16.3 14.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g></g>"}}]}],["$","span",null,{"className":"k","children":"Time"}],["$","span",null,{"className":"v","children":["30 minutes",false]}]]}],["$","li","Language",{"children":[["$","span",null,{"className":"ic","children":["$","svg",null,{"viewBox":"0 0 24 24","width":20,"height":20,"fill":"none","overflow":"visible","className":"kubai-icon kubai-line kubai-icon-braces","aria-hidden":"true","data-ki":"line:braces","dangerouslySetInnerHTML":{"__html":"<g data-l=\"all\"><g data-l=\"left\"><path d=\"M10 3H9A3 3 0 0 0 6 6V9A3 3 0 0 1 3 12A3 3 0 0 1 6 15V18A3 3 0 0 0 9 21H10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g><g data-l=\"right\"><path d=\"M14 3H15A3 3 0 0 1 18 6V9A3 3 0 0 0 21 12A3 3 0 0 0 18 15V18A3 3 0 0 1 15 21H14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/></g></g>"}}]}],["$","span",null,{"className":"k","children":"Language"}],["$","span",null,{"className":"v","children":["Assembly",false]}]]}]]}]
+9:["$","div",null,{"className":"go","children":["$undefined","$undefined"]}]
+19:T69eb,<div class="sl-heading-wrapper level-h2"><h2 id="the-math-section">The Math Section</h2><a class="sl-anchor-link" href="#the-math-section"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “The Math Section”</span></a></div>
+<p>In <a href="/guides/some-assembly-required-how-a-cpu-works/">How a CPU Works</a>, we didn’t need to dive into any big math concepts! However, for deeper understanding of how our computers are working, there are some fundamentals worth talking about.</p>
+<p>Like, how numbers are made up. There, I said it.</p>
+<p>But really, the numbers you and I think about, (1, 2, 3, etc.) are symbols that we have created in order to represent the things we see around us. We most commonly represent these numbers in something called <strong>base 10</strong>, meaning we have 10 digits to represent our numbers.</p>
+<p align="center">
+  <br>
+  <img loading="lazy" decoding="async" width="405" alt="Two hands with the fingers numbered from 0 to 9" height="250" src="https://cdn.hackclub.com/019c1f10-dc0c-7835-8d33-037acf5c9209/image.png">
+  <br>
+  <span>
+    <em>
+      Why 10? Well, it's because we have 10 fingers!
+    </em>
+  </span>
+</p>
+<br>
+<div class="sl-heading-wrapper level-h3"><h3 id="decimal-base-10">Decimal (Base 10)</h3><a class="sl-anchor-link" href="#decimal-base-10"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Decimal (Base 10)”</span></a></div>
+<p>Base 10, also known as decimal, is something called a number system. The most common way we refer to numbers is in base 10, and it means that we have 10 digits we can use to represent any number.</p>
+<p>Those digits are 0 - 9. So, what happens when we run out of digits? We shift over to the left by 1 place, and we start all over again. For example:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code">  0</div></div><div class="ec-line"><div class="code">  1</div></div><div class="ec-line"><div class="code">  2</div></div><div class="ec-line"><div class="code">  3</div></div><div class="ec-line"><div class="code">  4</div></div><div class="ec-line"><div class="code">  5</div></div><div class="ec-line"><div class="code">  6</div></div><div class="ec-line"><div class="code">  7</div></div><div class="ec-line"><div class="code">  8</div></div><div class="ec-line"><div class="code">  9</div></div><div class="ec-line"><div class="code"> 10 // Note that we shifted over by 1 place</div></div><div class="ec-line"><div class="code"> 11</div></div><div class="ec-line"><div class="code"> 12</div></div><div class="ec-line"><div class="code">...</div></div><div class="ec-line"><div class="code"> 98</div></div><div class="ec-line"><div class="code"> 99</div></div><div class="ec-line"><div class="code">100 // Note that we shifted over by 1 place</div></div><div class="ec-line"><div class="code">101</div></div><div class="ec-line"><div class="code">102</div></div><div class="ec-line"><div class="code">...</div></div><div class="ec-line"><div class="code">108</div></div><div class="ec-line"><div class="code">109</div></div><div class="ec-line"><div class="code">110 // Since we ran out of digits in the "ones" place, we increment the "tens" place and start the "ones" place over</div></div><div class="ec-line"><div class="code">111</div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!"><div></div></button></div></figure></div>
+<p>This looks obvious to you, I know. We all do this without thinking about it. But how it works is important, because as I’m sure you’ve guessed, there’s more than one number system. You’ve actually been hearing about one a lot throughout this guide. Remember all of our <strong>1</strong>s and <strong>0</strong>s we’ve been talking about?</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="binary-base-2">Binary (Base 2)</h3><a class="sl-anchor-link" href="#binary-base-2"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Binary (Base 2)”</span></a></div>
+<p>It’s helpful to be able to decode binary when we’re talking at this low of a level. You and I know how to communicate in base 10, but binary is base 2, which is what the computer understands.</p>
+<p>As we already know with binary, there are only two digits represented: <strong>0</strong> and <strong>1</strong>. Now, what’s nice about number bases is they all work the same way. Once we run out of digits, we shift over by one place. So let’s try it out:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code">0 // 0</div></div><div class="ec-line"><div class="code">1 // 1</div></div><div class="ec-line"><div class="code">10 // 2 - Note that we shifted over by 1 place</div></div><div class="ec-line"><div class="code">11 // 3</div></div><div class="ec-line"><div class="code">100 // 4 - Note that we shifted over by 1 place</div></div><div class="ec-line"><div class="code">101 // 5</div></div><div class="ec-line"><div class="code">110 // 6 - Since we ran out of digits in the "ones" place, we increment the "twos" place and start the "ones" place over</div></div><div class="ec-line"><div class="code">111 // 7</div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!"><div></div></button></div></figure></div>
+<details>
+<summary><i>Given this pattern we're seeing, what will 8 be in binary?</i></summary>
+<p>Since we’ve run out of digits to use, we have to shift 1 place over. 8 in binary is <code dir="auto">1000</code>.</p>
+</details>
+<p>So if we follow this simple pattern, we can count up our numbers without too much hassle.</p>
+<p>But, let’s say we need to read a random number in binary, like <code dir="auto">10011</code>. We wouldn’t want to have to count up to that number to figure out what it is. Let’s talk about some rules that can help us figure out what that number adds up to in base 10.</p>
+<p>Going from right to left, each digit is the value of the digit (<code dir="auto">0</code> or <code dir="auto">1</code>) times <strong>2</strong> to the power of the position of the digit, counting the rightmost as position 0. This is because, if you recall, we’re working in <strong>base 2</strong>. That means 2 is the base of our equation!</p>
+<p>So let’s try this out. <code dir="auto">10011</code> would translate to, from right to left:</p>
+<ul>
+<li><code dir="auto">1 × 2^0 = 1</code></li>
+<li><code dir="auto">1 × 2^1 = 2</code></li>
+<li><code dir="auto">0 × 2^2 = 0</code></li>
+<li><code dir="auto">0 × 2^3 = 0</code></li>
+<li><code dir="auto">1 × 2^4 = 16</code></li>
+<li><code dir="auto">1 + 2 + 0 + 0 + 16 = 19</code></li>
+</ul>
+<p>So <code dir="auto">10011</code> equals <strong>19</strong> in base 10!</p>
+<p>Now, for those extra credit readers, you could try calculating <code dir="auto">1011001</code> into base 10 on your own if you’re so inclined.</p>
+<details>
+<summary><i>What is <code dir="auto">1011001</code> in base 10?</i></summary>
+<p>As a reminder, we’re calculating from right to left.</p>
+<ul>
+<li><code dir="auto">1 × 2^0 = 1</code></li>
+<li><code dir="auto">0 × 2^1 = 0</code></li>
+<li><code dir="auto">0 × 2^2 = 0</code></li>
+<li><code dir="auto">1 × 2^3 = 8</code></li>
+<li><code dir="auto">1 × 2^4 = 16</code></li>
+<li><code dir="auto">0 × 2^5 = 0</code></li>
+<li><code dir="auto">1 × 2^6 = 64</code></li>
+<li><code dir="auto">1 + 0 + 0 + 8 + 16 + 0 + 64 = 89</code></li>
+</ul>
+<p>So <code dir="auto">1011001</code> is 89 in base 10.</p>
+</details>
+<p>Congratulations, you smartie you! You officially know how to read binary!</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="hexadecimal-base-16">Hexadecimal (Base 16)</h3><a class="sl-anchor-link" href="#hexadecimal-base-16"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Hexadecimal (Base 16)”</span></a></div>
+<p>Let’s try one more number system, base 16. Base 16 is also known as hexadecimal and commonly shortened to hex.</p>
+<p>We’re going to talk about hex because binary is often shortened to hex. This is because, when we’re talking about the size of registers, we can easily substitute binary with hex to make everything shorter and easier to read. For example, on a 64-bit machine, a register might look like:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code">10000001 00010011 00000000 11110000 10101000 11000111 01111101 00000001</div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!"><div></div></button></div></figure></div>
+<p>The same numbers in hex would end up looking like:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code">81 13 00 F0 A8 C7 7D 01</div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!"><div></div></button></div></figure></div>
+<p><em>Whoa whoa whoa. Now wait a minute. Why are there letters?</em></p>
+<p>Well, we have to remember - our base is 16. That means we have 16 digits to represent our numbers. Those digits are:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code">0</div></div><div class="ec-line"><div class="code">1</div></div><div class="ec-line"><div class="code">2</div></div><div class="ec-line"><div class="code">3</div></div><div class="ec-line"><div class="code">4</div></div><div class="ec-line"><div class="code">5</div></div><div class="ec-line"><div class="code">6</div></div><div class="ec-line"><div class="code">7</div></div><div class="ec-line"><div class="code">8</div></div><div class="ec-line"><div class="code">9</div></div><div class="ec-line"><div class="code">A // 10 - In base 10, we'd have to shift over because we run out of digits. In base 16, we have more digits to use!</div></div><div class="ec-line"><div class="code">B // 11</div></div><div class="ec-line"><div class="code">C // 12</div></div><div class="ec-line"><div class="code">D // 13</div></div><div class="ec-line"><div class="code">E // 14</div></div><div class="ec-line"><div class="code">F // 15</div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!"><div></div></button></div></figure></div>
+<p>So those letters map to numbers! Each hex digit represents four bits. Take <code dir="auto">11110000</code> and split it into <code dir="auto">1111</code> and <code dir="auto">0000</code>. Those are <code dir="auto">15</code> and <code dir="auto">0</code> in decimal, so the byte is <code dir="auto">F0</code> in hex. That last character is a zero.</p>
+<p>So what would happen if we went past 15? We do the same thing we did before - shift over by 1 and start over. Let’s try it out.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code">...</div></div><div class="ec-line"><div class="code"> 8</div></div><div class="ec-line"><div class="code"> 9</div></div><div class="ec-line"><div class="code"> A // 10</div></div><div class="ec-line"><div class="code"> B // 11</div></div><div class="ec-line"><div class="code"> C // 12</div></div><div class="ec-line"><div class="code"> D // 13</div></div><div class="ec-line"><div class="code"> E // 14</div></div><div class="ec-line"><div class="code"> F // 15</div></div><div class="ec-line"><div class="code">10 // 16 - Note that we shifted over by 1 place</div></div><div class="ec-line"><div class="code">11 // 17</div></div><div class="ec-line"><div class="code">12 // 18</div></div><div class="ec-line"><div class="code">13 // 19</div></div><div class="ec-line"><div class="code">14 // 20</div></div><div class="ec-line"><div class="code">15 // 21</div></div><div class="ec-line"><div class="code">16 // 22</div></div><div class="ec-line"><div class="code">17 // 23</div></div><div class="ec-line"><div class="code">18 // 24</div></div><div class="ec-line"><div class="code">19 // 25</div></div><div class="ec-line"><div class="code">1A // 26</div></div><div class="ec-line"><div class="code">1B // 27</div></div><div class="ec-line"><div class="code">1C // 28</div></div><div class="ec-line"><div class="code">1D // 29</div></div><div class="ec-line"><div class="code">1E // 30</div></div><div class="ec-line"><div class="code">1F // 31</div></div><div class="ec-line"><div class="code">20 // 32</div></div><div class="ec-line"><div class="code">...</div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!"><div></div></button></div></figure></div>
+<p>It’s really weird, I know. Your brain <em>wants</em> to parse it as decimal, or base 10. But since the math behind the base is completely different, numbers that look like something in base 10 mean completely different things in base 16!</p>
+<hr>
+<p>Let’s calculate our binary to hex example from above into decimal. For a reminder, our binary was:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code">10000001 00010011 00000000 11110000 10101000 11000111 01111101 00000001</div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!"><div></div></button></div></figure></div>
+<p>And our hex digits are:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code">81 13 00 F0 A8 C7 7D 01</div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!"><div></div></button></div></figure></div>
+<p>This part works the same as the binary part, but with 16 as our base instead of 2. So let’s take one of our bytes from above, <code dir="auto">7D</code>, as an example. We’re going to go from right to left, just like in our binary example. You can also think of it as least significant digit to most significant digit, just like in decimal.</p>
+<p>Our number is <strong>7D</strong>.</p>
+<ul>
+<li><code dir="auto">D</code> maps to <code dir="auto">13</code>
+<ul>
+<li><code dir="auto">13 × 16^0 = 13</code></li>
+</ul>
+</li>
+<li><code dir="auto">7</code> maps to <code dir="auto">7</code>
+<ul>
+<li><code dir="auto">7 × 16^1 = 112</code></li>
+</ul>
+</li>
+<li><code dir="auto">13 + 112 = 125</code></li>
+</ul>
+<p>So <strong>7D</strong> is <strong>125</strong> in base 10!</p>
+<hr>
+<p>Want a challenge? Try converting hexadecimal number <code dir="auto">B1</code> to base 10!</p>
+<details>
+<summary><i>What's <code dir="auto">B1</code> in base 10?</i></summary>
+<p>As a reminder, we’re calculating from right to left.</p>
+<p>Our number is <code dir="auto">B1</code>.</p>
+<ul>
+<li><code dir="auto">1</code> maps to <code dir="auto">1</code>
+<ul>
+<li><code dir="auto">1 × 16^0 = 1</code></li>
+</ul>
+</li>
+<li><code dir="auto">B</code> maps to <code dir="auto">11</code>
+<ul>
+<li><code dir="auto">11 × 16^1 = 176</code></li>
+</ul>
+</li>
+<li><code dir="auto">1 + 176 = 177</code></li>
+</ul>
+<p>So <code dir="auto">B1</code> is 177 in base 10.</p>
+</details>
+<hr>
+<br>
+<p>You’ll often see hex numbers associated with assembly, registers, and even in higher level concepts like hex color codes like <code dir="auto">#FF8800</code>. Now you have the tools you need to recognize these numbers and decode them!</p>
+<p>For more number system goodness, check out <a href="https://www.mathsisfun.com/binary-number-system.html">this site</a> for more information and an animated explanation.</p>
+<br>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="boolean-logic">Boolean logic</h2><a class="sl-anchor-link" href="#boolean-logic"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Boolean logic”</span></a></div>
+<p>If you’ve done a bit of programming, you’ve probably seen the word <strong>boolean</strong> before. Boolean is a very cute word for a very simple concept! A boolean is something that can only have one of two values:</p>
+<ul>
+<li>true</li>
+<li>false</li>
+</ul>
+<p>True or false can also be represented with numbers: <strong>1</strong> for true, <strong>0</strong> for false. We’ve dabbled in this concept a bit in previous sections, but it’s an important foundational concept for what’s happening physically inside the CPU.</p>
+<p>Since we represent data in the physical world with high and low voltage levels, we can use something called <strong>boolean functions</strong> to calculate the results of simple conditional statements like <code dir="auto">b &amp;&amp; c</code> or <code dir="auto">!a</code>.</p>
+<p>Why would we ever use this? Great question! Let me let you in on another secret.</p>
+<p>Remember earlier, how we learned that all code has to end up as numbers for the computer to understand it?</p>
+<p>Well that’s because your computer is running those numbers through these logical operations. <strong>Every single one.</strong> The numbers are represented by electrical signals, and those electrical signals are passed through physical pieces of hardware that perform these boolean functions and send out new electrical signals representing their results.</p>
+<p>All the math your processor can do, it’s done by combining a few of these operations together. So you send it some electrical signals, it goes through a few of these hardware “logic gates”, in the physical form of transistors, and BAM! You have an answer at the end. You combine a bunch of these small answers through more transistors, and then you have a larger answer! This is how math ends up being done, and how data ends up getting stored.</p>
+<p>Let’s walk through these logical operations, they’re actually quite simple!</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="and">AND</h3><a class="sl-anchor-link" href="#and"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “AND”</span></a></div>
+<img loading="lazy" decoding="async" width="71" alt="The symbol of an AND gate" height="75" src="https://cdn.hackclub.com/019c1f0b-6e97-7ace-b6c6-310850c1675d/image.png">
+<p>This image is a representation of an <code dir="auto">AND</code> logic gate, where the inputs are the wires on the left and the result is the wire coming out of the right.</p>
+<p><code dir="auto">AND</code> is always false unless both inputs are true.</p>
+<table>
+<thead>
+<tr>
+<th>In</th>
+<th>Out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00</td>
+<td>0</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0</td>
+</tr>
+<tr>
+<td>01</td>
+<td>0</td>
+</tr>
+<tr>
+<td>11</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="or">OR</h3><a class="sl-anchor-link" href="#or"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “OR”</span></a></div>
+<img loading="lazy" decoding="async" width="83" alt="The symbol of an OR gate" height="75" src="https://cdn.hackclub.com/019c1f0c-1108-7872-b9c1-f4b38aa9a722/image.png">
+<p><code dir="auto">OR</code> is always true unless both of the inputs are false.</p>
+<table>
+<thead>
+<tr>
+<th>In</th>
+<th>Out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00</td>
+<td>0</td>
+</tr>
+<tr>
+<td>10</td>
+<td>1</td>
+</tr>
+<tr>
+<td>01</td>
+<td>1</td>
+</tr>
+<tr>
+<td>11</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="not">NOT</h3><a class="sl-anchor-link" href="#not"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “NOT”</span></a></div>
+<img loading="lazy" decoding="async" width="103" alt="The symbol of a NOT gate" height="75" src="https://cdn.hackclub.com/019c1f0c-be6a-7e47-9bb5-8f669741746a/image.png">
+<p><code dir="auto">NOT</code> only requires a single input, and it flips the input.</p>
+<table>
+<thead>
+<tr>
+<th>In</th>
+<th>Out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="nand">NAND</h3><a class="sl-anchor-link" href="#nand"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “NAND”</span></a></div>
+<img loading="lazy" decoding="async" width="89" alt="The symbol of a NAND gate" height="75" src="https://cdn.hackclub.com/019c1f0d-6828-78ef-a0b5-4925ff12e328/image.png">
+<p><code dir="auto">NAND</code> is always true unless both inputs are true. <code dir="auto">NAND</code> is the opposite of <code dir="auto">AND</code>.</p>
+<table>
+<thead>
+<tr>
+<th>In</th>
+<th>Out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00</td>
+<td>1</td>
+</tr>
+<tr>
+<td>10</td>
+<td>1</td>
+</tr>
+<tr>
+<td>01</td>
+<td>1</td>
+</tr>
+<tr>
+<td>11</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<br>
+<hr>
+<blockquote>
+<p><strong>NAND is special</strong></p>
+<p>Here’s a fun fact: You only need the NAND gate (AND gate followed by NOT) to do every single possible logic operation ever.</p>
+<p>That means that every possible logic circuit can be made to use only NAND! Try sending the same input to both pins of a NAND gate. You’ve made a NOT gate! Check out the free course <a href="https://www.nand2tetris.org/">From Nand2 to Tetris</a> to build an entire computer system using just these principles.</p>
+</blockquote>
+<hr>
+<br>
+<div class="sl-heading-wrapper level-h3"><h3 id="nor">NOR</h3><a class="sl-anchor-link" href="#nor"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “NOR”</span></a></div>
+<img loading="lazy" decoding="async" width="117" alt="The symbol of a NOR gate" height="75" src="https://cdn.hackclub.com/019c1f0e-2319-7eee-9a37-29d57e3c94d0/image.png">
+<p><code dir="auto">NOR</code> is always false unless both inputs are false. <code dir="auto">NOR</code> is the opposite of <code dir="auto">OR</code>.</p>
+<table>
+<thead>
+<tr>
+<th>In</th>
+<th>Out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00</td>
+<td>1</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0</td>
+</tr>
+<tr>
+<td>01</td>
+<td>0</td>
+</tr>
+<tr>
+<td>11</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="xor">XOR</h3><a class="sl-anchor-link" href="#xor"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “XOR”</span></a></div>
+<img loading="lazy" decoding="async" width="102" alt="The symbol of an XOR gate" height="75" src="https://cdn.hackclub.com/019c1f0f-6f72-7896-815c-46bd74978061/image.png">
+<p><code dir="auto">XOR</code> is true if the inputs are different, false if they’re the same.</p>
+<table>
+<thead>
+<tr>
+<th>In</th>
+<th>Out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00</td>
+<td>0</td>
+</tr>
+<tr>
+<td>10</td>
+<td>1</td>
+</tr>
+<tr>
+<td>01</td>
+<td>1</td>
+</tr>
+<tr>
+<td>11</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="xnor">XNOR</h3><a class="sl-anchor-link" href="#xnor"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “XNOR”</span></a></div>
+<img loading="lazy" decoding="async" width="93" alt="The symbol of an XNOR gate" height="75" src="https://cdn.hackclub.com/019c1f0f-e9bf-7bdb-a885-783e5f242fac/image.png">
+<p><code dir="auto">XNOR</code> is true if the inputs are the same, false if they’re different. <code dir="auto">XNOR</code> is the opposite of <code dir="auto">XOR</code>.</p>
+<table>
+<thead>
+<tr>
+<th>In</th>
+<th>Out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00</td>
+<td>1</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0</td>
+</tr>
+<tr>
+<td>01</td>
+<td>0</td>
+</tr>
+<tr>
+<td>11</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="adding-numbers">Adding Numbers</h3><a class="sl-anchor-link" href="#adding-numbers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Adding Numbers”</span></a></div>
+<p>Now that you know about all the different boolean functions, check this out!</p>
+<p align="center">
+  <br>
+  <img loading="lazy" decoding="async" width="566" alt="An adder: A, B and carry in go through XOR, AND and OR gates to a sum and a carry out" height="250" src="https://cdn.hackclub.com/019c1f0e-c583-72c2-a7de-7f4f72b0394f/image.png">
+</p>
+<br>
+<p>The diagram shows a <strong>full adder</strong>. It adds two bits, A and B, and a carry from the previous column. It gives us one bit to write down and one bit to carry into the next column.</p>
+<p>Try adding <code dir="auto">1 + 1</code> with the carry-in set to <code dir="auto">0</code>. The first XOR gives <code dir="auto">0</code> because the inputs match. The next XOR combines that <code dir="auto">0</code> with the carry-in, so the sum bit stays <code dir="auto">0</code>. Meanwhile <code dir="auto">1 AND 1</code> gives <code dir="auto">1</code>, so the OR gate sends a carry of <code dir="auto">1</code> to the next column. Put the carry next to the sum and you get <code dir="auto">10</code> in binary. That’s two!</p>
+<details>
+<summary>What if the carry-in is 1 too?</summary>
+<p>The first XOR still gives <code dir="auto">0</code>. The second now gives <code dir="auto">1</code>, and the carry-out stays <code dir="auto">1</code>. That’s <code dir="auto">11</code> in binary, or three in decimal.</p>
+</details>a:["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":[[null,["$","div",null,{"className":"page-body","children":[["$","div",null,{"className":"sl-markdown-content","dangerouslySetInnerHTML":{"__html":"$19"}}],"$L1a"]}],"$L1b","$L1c"],"$L1d"]}]}]
+b:["$","script","script-0",{"src":"/_next/static/chunks/0tvg2ahaq_lqh.js","async":true}]
+c:["$","script","script-1",{"src":"/_next/static/chunks/15tifxfsbqmeu.js","async":true}]
+d:["$","$L1e",null,{"children":["$","$1f",null,{"name":"Next.MetadataOutlet","children":"$@20"}]}]
+10:["$","$1","h",{"children":[null,["$","$L21",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L22",null,{"children":["$","$1f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Some Assembly Required 2: Number Systems and Logic | Hack Club Workshops"}],["$","meta","1",{"name":"description","content":"Decimal, binary, hexadecimal and boolean logic for low level programming."}],["$","meta","2",{"name":"application-name","content":"Hack Club Workshops"}],["$","meta","3",{"name":"keywords","content":"Hack Club,Software,Assembly"}],["$","link","4",{"rel":"canonical","href":"https://guides.dino.icu/guides/some-assembly-required-math/"}],["$","link","5",{"rel":"alternate","type":"text/markdown","href":"https://guides.dino.icu/guides/some-assembly-required-math.md"}],["$","link","6",{"rel":"alternate","type":"application/json","href":"https://guides.dino.icu/api/v1/guides/some-assembly-required-math.json"}],["$","meta","7",{"property":"og:title","content":"Some Assembly Required 2: Number Systems and Logic"}],["$","meta","8",{"property":"og:description","content":"Decimal, binary, hexadecimal and boolean logic for low level programming."}],["$","meta","9",{"property":"og:url","content":"https://guides.dino.icu/guides/some-assembly-required-math/"}],["$","meta","10",{"property":"og:site_name","content":"Hack Club Workshops"}],["$","meta","11",{"property":"og:locale","content":"en"}],["$","meta","12",{"property":"og:image","content":"https://guides.dino.icu/og/guides/some-assembly-required-math.jpg"}],["$","meta","13",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","14",{"property":"og:image:width","content":"1200"}],["$","meta","15",{"property":"og:image:height","content":"630"}],["$","meta","16",{"property":"og:image:alt","content":"Some Assembly Required 2: Number Systems and Logic, on Hack Club Workshops"}],["$","meta","17",{"property":"og:type","content":"article"}],["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","19",{"name":"twitter:title","content":"Some Assembly Required 2: Number Systems and Logic"}],["$","meta","20",{"name":"twitter:description","content":"Decimal, binary, hexadecimal and boolean logic for low level programming."}],["$","meta","21",{"name":"twitter:image","content":"https://guides.dino.icu/og/guides/some-assembly-required-math.jpg"}],["$","meta","22",{"name":"twitter:image:alt","content":"Some Assembly Required 2: Number Systems and Logic, on Hack Club Workshops"}],["$","meta","23",{"name":"twitter:image:type","content":"image/jpeg"}],["$","meta","24",{"name":"twitter:image:width","content":"1200"}],["$","meta","25",{"name":"twitter:image:height","content":"630"}],["$","link","26",{"rel":"icon","href":"/favicon.png","type":"image/png"}],["$","$L23","27",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+12:["$","$1","c",{"children":[null,["$","$L24",null,{"parallelRouterKey":"children","template":["$","$L25",null,{}]}]]}]
+15:["$","$1","c",{"children":[null,["$","$L24",null,{"parallelRouterKey":"children","template":["$","$L25",null,{}]}]]}]
+18:true
+26:I[94620,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/0tvg2ahaq_lqh.js","/_next/static/chunks/15tifxfsbqmeu.js"],"ArticleScripts"]
+1a:["$","$L26",null,{"id":"guides/some-assembly-required-math"}]
+27:T137e,<defs><linearGradient id="loS-kis81a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 62.9%,#fff)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 74.7%,#fff)"/></linearGradient><linearGradient id="upS-kis81a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 29.6%,#fff)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 47.9%,#fff)"/></linearGradient><filter id="sh-kis81a" x="-22" y="-22" width="66" height="66" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dy="2" result="o"/><feFlood style="flood-color:color-mix(in srgb,var(--ki-c,currentColor) 67.8%,#fff)" flood-opacity="0.21"/><feComposite in2="o" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="hi-kis81a" x="-22" y="-22" width="66" height="66" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="a"/><feOffset in="a" dy="0.7"/><feGaussianBlur stdDeviation="0.35"/><feComposite in2="a" operator="arithmetic" k2="-1" k3="1"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.5 0"/><feBlend in2="SourceGraphic" mode="overlay"/></filter><mask id="ol-kis81a-0" maskUnits="userSpaceOnUse" x="-40" y="-40" width="111" height="109"><rect x="-40" y="-40" width="111" height="109" fill="#fff"/><path d="M13.4 18.408Q13.4 12.6 19.208 12.6L20.792 12.6Q26.6 12.6 26.6 18.408L26.6 19.8Q26.6 22 24.4 22L15.6 22Q13.4 22 13.4 19.8Z" fill="#000"/></mask><mask id="ol-kis81a-1" maskUnits="userSpaceOnUse" x="-40" y="-40" width="111" height="109"><rect x="-40" y="-40" width="111" height="109" fill="#fff"/><path d="M16.5 5.1A3.5 3.5 0 1 0 23.5 5.1A3.5 3.5 0 1 0 16.5 5.1Z" fill="#000"/></mask><mask id="ol-kis81a-2" maskUnits="userSpaceOnUse" x="-40" y="-40" width="111" height="109"><rect x="-40" y="-40" width="111" height="109" fill="#fff"/><path d="M4.1 22Q4.1 15.8 10.3 15.8L13.3 15.8Q19.5 15.8 19.5 22L19.5 22.2Q19.5 24.4 17.3 24.4L6.3 24.4Q4.1 24.4 4.1 22.2Z" fill="#000"/></mask><mask id="ol-kis81a-3" maskUnits="userSpaceOnUse" x="-40" y="-40" width="111" height="109"><rect x="-40" y="-40" width="111" height="109" fill="#fff"/><path d="M7.9 7.9A3.9 3.9 0 1 0 15.7 7.9A3.9 3.9 0 1 0 7.9 7.9Z" fill="#000"/></mask></defs><g data-n="b" transform="translate(0 0)"><path d="M13.4 18.408Q13.4 12.6 19.208 12.6L20.792 12.6Q26.6 12.6 26.6 18.408L26.6 19.8Q26.6 22 24.4 22L15.6 22Q13.4 22 13.4 19.8Z" fill="none" stroke-width="1" data-under="0" stroke="url(#loS-kis81a)"/><g filter="url(#sh-kis81a)"><g filter="url(#hi-kis81a)"><path d="M13.4 18.408Q13.4 12.6 19.208 12.6L20.792 12.6Q26.6 12.6 26.6 18.408L26.6 19.8Q26.6 22 24.4 22L15.6 22Q13.4 22 13.4 19.8Z" fill="url(#loS-kis81a)" data-over="0"/></g></g><path d="M13.4 18.408Q13.4 12.6 19.208 12.6L20.792 12.6Q26.6 12.6 26.6 18.408L26.6 19.8Q26.6 22 24.4 22L15.6 22Q13.4 22 13.4 19.8Z" mask="url(#ol-kis81a-0)" fill="none" stroke-width="2" style="stroke:var(--ki-e,var(--ki-c,currentColor))"/><g data-n="bh" transform="translate(0 0)"><path d="M16.5 5.1A3.5 3.5 0 1 0 23.5 5.1A3.5 3.5 0 1 0 16.5 5.1Z" fill="none" stroke-width="1" data-under="1" stroke="url(#loS-kis81a)"/><g filter="url(#sh-kis81a)"><g filter="url(#hi-kis81a)"><path d="M16.5 5.1A3.5 3.5 0 1 0 23.5 5.1A3.5 3.5 0 1 0 16.5 5.1Z" fill="url(#loS-kis81a)" data-over="1"/></g></g><path d="M16.5 5.1A3.5 3.5 0 1 0 23.5 5.1A3.5 3.5 0 1 0 16.5 5.1Z" mask="url(#ol-kis81a-1)" fill="none" stroke-width="2" style="stroke:var(--ki-e,var(--ki-c,currentColor))"/></g></g><g data-n="fr" transform="translate(0 0)"><path d="M4.1 22Q4.1 15.8 10.3 15.8L13.3 15.8Q19.5 15.8 19.5 22L19.5 22.2Q19.5 24.4 17.3 24.4L6.3 24.4Q4.1 24.4 4.1 22.2Z" fill="none" stroke-width="1" data-under="2" stroke="url(#upS-kis81a)"/><g filter="url(#sh-kis81a)"><g filter="url(#hi-kis81a)"><path d="M4.1 22Q4.1 15.8 10.3 15.8L13.3 15.8Q19.5 15.8 19.5 22L19.5 22.2Q19.5 24.4 17.3 24.4L6.3 24.4Q4.1 24.4 4.1 22.2Z" fill="url(#upS-kis81a)" data-over="2"/></g></g><path d="M4.1 22Q4.1 15.8 10.3 15.8L13.3 15.8Q19.5 15.8 19.5 22L19.5 22.2Q19.5 24.4 17.3 24.4L6.3 24.4Q4.1 24.4 4.1 22.2Z" mask="url(#ol-kis81a-2)" fill="none" stroke-width="2" style="stroke:var(--ki-e,var(--ki-c,currentColor))"/><g data-n="fh" transform="translate(0 0)"><path d="M7.9 7.9A3.9 3.9 0 1 0 15.7 7.9A3.9 3.9 0 1 0 7.9 7.9Z" fill="none" stroke-width="1" data-under="3" stroke="url(#upS-kis81a)"/><g filter="url(#sh-kis81a)"><g filter="url(#hi-kis81a)"><path d="M7.9 7.9A3.9 3.9 0 1 0 15.7 7.9A3.9 3.9 0 1 0 7.9 7.9Z" fill="url(#upS-kis81a)" data-over="3"/></g></g><path d="M7.9 7.9A3.9 3.9 0 1 0 15.7 7.9A3.9 3.9 0 1 0 7.9 7.9Z" mask="url(#ol-kis81a-3)" fill="none" stroke-width="2" style="stroke:var(--ki-e,var(--ki-c,currentColor))"/></g></g>1b:[["$","section",null,{"className":"credits not-content","aria-labelledby":"credits-title","data-pagefind-ignore":"","children":[["$","h2",null,{"id":"credits-title","children":"Credits"}],["$","dl",null,{"children":[["$","div",null,{"children":[["$","dt",null,{"children":[["$","svg",null,{"viewBox":"0 -3 31 31","width":22,"height":22,"fill":"none","overflow":"visible","className":"kubai-icon kubai-icon-users","style":{"color":"var(--hc-red)"},"aria-hidden":"true","data-ki":"layered:users","dangerouslySetInnerHTML":{"__html":"$27"}}],"Written by"]}],"$L28"]}],false,"$L29","$L2a","$undefined","$L2b"]}]]}],false,"$L2c","$L2d"]
+2e:T5a4,{"@context":"https://schema.org","@type":"LearningResource","name":"Some Assembly Required 2: Number Systems and Logic","headline":"Some Assembly Required 2: Number Systems and Logic","description":"Decimal, binary, hexadecimal and boolean logic for low level programming.","url":"https://guides.dino.icu/guides/some-assembly-required-math/","image":"https://guides.dino.icu/og/guides/some-assembly-required-math.jpg","inLanguage":"en","learningResourceType":"Guide","isAccessibleForFree":true,"keywords":"Software, Assembly","educationalLevel":"beginner","timeRequired":"PT30M","dateModified":"2026-12-29","license":"CC BY-SA 4.0, code MIT","author":[{"@type":"Person","name":"Jessica Card"},{"@type":"Person","name":"Javier Zaleta Martínez"},{"@type":"Person","name":"Belle"},{"@type":"Person","name":"Hack Club contributors"}],"isPartOf":{"@type":"WebSite","name":"Hack Club Workshops","alternateName":"Hack Club Guides","url":"https://guides.dino.icu/","publisher":{"@type":"Organization","name":"Hack Club","url":"https://hackclub.com/","logo":"https://assets.hackclub.com/flag-standalone.png","sameAs":["https://github.com/hackclub","https://en.wikipedia.org/wiki/Hack_Club"]}},"publisher":{"@type":"Organization","name":"Hack Club","url":"https://hackclub.com/","logo":"https://assets.hackclub.com/flag-standalone.png","sameAs":["https://github.com/hackclub","https://en.wikipedia.org/wiki/Hack_Club"]},"about":["Hack Club","Software"]}1c:[["$","script","0",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2e"}}],["$","script","1",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Hack Club Workshops\",\"item\":\"https://guides.dino.icu/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Software\",\"item\":\"https://guides.dino.icu/?topic=Software#guides\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Some Assembly Required 2: Number Systems and Logic\",\"item\":\"https://guides.dino.icu/guides/some-assembly-required-math/\"}]}"}}]]
+1d:["$","footer",null,{"className":"sl-flex","children":["$","div",null,{"className":"meta sl-flex","children":[["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides/edit/main/src/content/docs/guides/some-assembly-required-math.md","className":"sl-flex print:hidden","children":[["$","svg",null,{"className":"sl-icon","style":{"--sl-icon-size":"1.2em"},"aria-hidden":"true","viewBox":"0 0 24 24"}],"Edit page"]}],["$","p",null,{"children":["Last updated: ",["$","time",null,{"dateTime":"2026-12-29T15:25:25.000Z","children":"Dec 29, 2026"}]]}]]}]}]
+20:null
+f:300
+28:["$","dd",null,{"children":[["$","$1","Jessica Card",{"children":[false,["$","span",null,{"className":"person","children":"Jessica Card"}]]}],["$","$1","Javier Zaleta Martínez",{"children":[", ",["$","span",null,{"className":"person","children":"Javier Zaleta Martínez"}]]}],["$","$1","Belle",{"children":[", ",["$","span",null,{"className":"person","children":"Belle"}]]}],["$","$1","Hack Club contributors",{"children":[" and ",["$","span",null,{"className":"person","children":"Hack Club contributors"}]]}]]}]
+2f:T9ac,<defs><linearGradient id="loS-kis81b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 62.9%,#fff)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 74.7%,#fff)"/></linearGradient><linearGradient id="upS-kis81b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 29.6%,#fff)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 47.9%,#fff)"/></linearGradient><filter id="sh-kis81b" x="-22" y="-22" width="66" height="66" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dy="2" result="o"/><feFlood style="flood-color:color-mix(in srgb,var(--ki-c,currentColor) 67.8%,#fff)" flood-opacity="0.21"/><feComposite in2="o" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="hi-kis81b" x="-22" y="-22" width="66" height="66" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="a"/><feOffset in="a" dy="0.7"/><feGaussianBlur stdDeviation="0.35"/><feComposite in2="a" operator="arithmetic" k2="-1" k3="1"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.5 0"/><feBlend in2="SourceGraphic" mode="overlay"/></filter><mask id="ol-kis81b-0" maskUnits="userSpaceOnUse" x="-40" y="-40" width="111" height="109"><rect x="-40" y="-40" width="111" height="109" fill="#fff"/><path d="M4 12.5A11.5 11.5 0 1 0 27 12.5A11.5 11.5 0 1 0 4 12.5Z" fill="#000"/></mask></defs><clipPath id="gl-kis81b"><path d="M4 12.5A11.5 11.5 0 1 0 27 12.5A11.5 11.5 0 1 0 4 12.5Z"/></clipPath><path d="M4 12.5A11.5 11.5 0 1 0 27 12.5A11.5 11.5 0 1 0 4 12.5Z" fill="none" stroke-width="1" data-under="0" stroke="url(#loS-kis81b)"/><g filter="url(#sh-kis81b)"><g filter="url(#hi-kis81b)"><path d="M4 12.5A11.5 11.5 0 1 0 27 12.5A11.5 11.5 0 1 0 4 12.5Z" fill="url(#loS-kis81b)" data-over="0"/></g></g><g clip-path="url(#gl-kis81b)" fill="none" stroke-width="1.6" style="stroke:var(--ki-w,#fff)"><path d="M3 12.5H28"/><path data-n="mer" d="M10.9 12.5A4.6 11.5 0 1 0 20.1 12.5A4.6 11.5 0 1 0 10.9 12.5Z"/></g><path d="M4 12.5A11.5 11.5 0 1 0 27 12.5A11.5 11.5 0 1 0 4 12.5Z" mask="url(#ol-kis81b-0)" fill="none" stroke-width="2" style="stroke:var(--ki-e,var(--ki-c,currentColor))"/>29:["$","div",null,{"children":[["$","dt",null,{"children":[["$","svg",null,{"viewBox":"0 -3 31 31","width":22,"height":22,"fill":"none","overflow":"visible","className":"kubai-icon kubai-icon-globe","style":{"color":"var(--hc-red)"},"aria-hidden":"true","data-ki":"layered:globe","dangerouslySetInnerHTML":{"__html":"$2f"}}],"First published on"]}],["$","dd",null,{"children":["$","a",null,{"href":"https://github.com/hackclub/some-assembly-required/blob/main/guide/math/number-systems.md","children":"github.com"}]}]]}]
+30:T33e7,<defs><linearGradient id="loS-kis81c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 62.9%,#fff)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 74.7%,#fff)"/></linearGradient><linearGradient id="upS-kis81c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 29.6%,#fff)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 47.9%,#fff)"/></linearGradient><filter id="sh-kis81c" x="-22" y="-22" width="66" height="66" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dy="2" result="o"/><feFlood style="flood-color:color-mix(in srgb,var(--ki-c,currentColor) 67.8%,#fff)" flood-opacity="0.21"/><feComposite in2="o" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="hi-kis81c" x="-22" y="-22" width="66" height="66" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="a"/><feOffset in="a" dy="0.7"/><feGaussianBlur stdDeviation="0.35"/><feComposite in2="a" operator="arithmetic" k2="-1" k3="1"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.5 0"/><feBlend in2="SourceGraphic" mode="overlay"/></filter><mask id="ol-kis81c-0" maskUnits="userSpaceOnUse" x="-40" y="-40" width="111" height="109"><rect x="-40" y="-40" width="111" height="109" fill="#fff"/><path d="M4 4.6Q4 2.4 6.2 2.4L24.8 2.4Q27 2.4 27 4.6L27 16.8Q27 19 24.8 19L6.2 19Q4 19 4 16.8Z" fill="#000"/></mask><mask id="ol-kis81c-1" maskUnits="userSpaceOnUse" x="-40" y="-40" width="111" height="109"><rect x="-40" y="-40" width="111" height="109" fill="#fff"/><path d="M-1.634 0.399Q-1.6 0 -1.2 0L1.2 0Q1.6 0 1.566 0.399L1.034 6.601Q1 7 0.699 6.737L-0.374 5.798Q-0.6 5.6 -0.826 5.798L-1.899 6.737Q-2.2 7 -2.166 6.601Z" fill="#000"/></mask><mask id="ol-kis81c-2" maskUnits="userSpaceOnUse" x="-40" y="-40" width="111" height="109"><rect x="-40" y="-40" width="111" height="109" fill="#fff"/><path d="M-1.566 0.399Q-1.6 0 -1.2 0L1.2 0Q1.6 0 1.634 0.399L2.166 6.601Q2.2 7 1.899 6.737L0.826 5.798Q0.6 5.6 0.374 5.798L-0.699 6.737Q-1 7 -1.034 6.601Z" fill="#000"/></mask><mask id="ol-kis81c-3" maskUnits="userSpaceOnUse" x="-40" y="-40" width="111" height="109"><rect x="-40" y="-40" width="111" height="109" fill="#fff"/><path d="M20.222 12.55Q20.606 12.447 20.698 12.032L20.698 12.032Q20.791 11.618 21.2 11.618L21.2 11.618Q21.609 11.618 21.702 12.032L21.702 12.032Q21.794 12.447 22.178 12.55L22.178 12.55Q22.562 12.652 22.849 12.34L22.849 12.34Q23.137 12.028 23.491 12.232L23.491 12.232Q23.845 12.437 23.718 12.842L23.718 12.842Q23.591 13.247 23.872 13.528L23.872 13.528Q24.153 13.809 24.558 13.682L24.558 13.682Q24.963 13.555 25.168 13.909L25.168 13.909Q25.372 14.263 25.06 14.551L25.06 14.551Q24.748 14.838 24.85 15.222L24.85 15.222Q24.953 15.606 25.368 15.698L25.368 15.698Q25.782 15.791 25.782 16.2L25.782 16.2Q25.782 16.609 25.368 16.702L25.368 16.702Q24.953 16.794 24.85 17.178L24.85 17.178Q24.748 17.562 25.06 17.849L25.06 17.849Q25.372 18.137 25.168 18.491L25.168 18.491Q24.963 18.845 24.558 18.718L24.558 18.718Q24.153 18.591 23.872 18.872L23.872 18.872Q23.591 19.153 23.718 19.558L23.718 19.558Q23.845 19.963 23.491 20.168L23.491 20.168Q23.137 20.372 22.849 20.06L22.849 20.06Q22.562 19.748 22.178 19.85L22.178 19.85Q21.794 19.953 21.702 20.368L21.702 20.368Q21.609 20.782 21.2 20.782L21.2 20.782Q20.791 20.782 20.698 20.368L20.698 20.368Q20.606 19.953 20.222 19.85L20.222 19.85Q19.838 19.748 19.551 20.06L19.551 20.06Q19.263 20.372 18.909 20.168L18.909 20.168Q18.555 19.963 18.682 19.558L18.682 19.558Q18.809 19.153 18.528 18.872L18.528 18.872Q18.247 18.591 17.842 18.718L17.842 18.718Q17.437 18.845 17.232 18.491L17.232 18.491Q17.028 18.137 17.34 17.849L17.34 17.849Q17.652 17.562 17.55 17.178L17.55 17.178Q17.447 16.794 17.032 16.702L17.032 16.702Q16.618 16.609 16.618 16.2L16.618 16.2Q16.618 15.791 17.032 15.698L17.032 15.698Q17.447 15.606 17.55 15.222L17.55 15.222Q17.652 14.838 17.34 14.551L17.34 14.551Q17.028 14.263 17.232 13.909L17.232 13.909Q17.437 13.555 17.842 13.682L17.842 13.682Q18.247 13.809 18.528 13.528L18.528 13.528Q18.809 13.247 18.682 12.842L18.682 12.842Q18.555 12.437 18.909 12.232L18.909 12.232Q19.263 12.028 19.551 12.34L19.551 12.34Q19.838 12.652 20.222 12.55Z" fill="#000"/></mask></defs><path d="M4 4.6Q4 2.4 6.2 2.4L24.8 2.4Q27 2.4 27 4.6L27 16.8Q27 19 24.8 19L6.2 19Q4 19 4 16.8Z" fill="none" stroke-width="1" data-under="0" stroke="url(#loS-kis81c)"/><g filter="url(#sh-kis81c)"><g filter="url(#hi-kis81c)"><path d="M4 4.6Q4 2.4 6.2 2.4L24.8 2.4Q27 2.4 27 4.6L27 16.8Q27 19 24.8 19L6.2 19Q4 19 4 16.8Z" fill="url(#loS-kis81c)" data-over="0"/></g></g><path d="M4 4.6Q4 2.4 6.2 2.4L24.8 2.4Q27 2.4 27 4.6L27 16.8Q27 19 24.8 19L6.2 19Q4 19 4 16.8Z" mask="url(#ol-kis81c-0)" fill="none" stroke-width="2" style="stroke:var(--ki-e,var(--ki-c,currentColor))"/><path d="M8 6.6H23M8 10.6H15.6" fill="none" stroke-width="1.6" stroke-linecap="round" style="stroke:var(--ki-w,#fff)"/><g data-n="rib" transform="rotate(0 21.2 16.2)"><g transform="translate(19.2 16.2) rotate(14)"><path d="M-1.634 0.399Q-1.6 0 -1.2 0L1.2 0Q1.6 0 1.566 0.399L1.034 6.601Q1 7 0.699 6.737L-0.374 5.798Q-0.6 5.6 -0.826 5.798L-1.899 6.737Q-2.2 7 -2.166 6.601Z" fill="none" stroke-width="1" data-under="1" stroke="url(#loS-kis81c)"/><path d="M-1.634 0.399Q-1.6 0 -1.2 0L1.2 0Q1.6 0 1.566 0.399L1.034 6.601Q1 7 0.699 6.737L-0.374 5.798Q-0.6 5.6 -0.826 5.798L-1.899 6.737Q-2.2 7 -2.166 6.601Z" fill="url(#loS-kis81c)" data-over="1"/><path d="M-1.634 0.399Q-1.6 0 -1.2 0L1.2 0Q1.6 0 1.566 0.399L1.034 6.601Q1 7 0.699 6.737L-0.374 5.798Q-0.6 5.6 -0.826 5.798L-1.899 6.737Q-2.2 7 -2.166 6.601Z" mask="url(#ol-kis81c-1)" fill="none" stroke-width="2" style="stroke:var(--ki-e,var(--ki-c,currentColor))"/></g><g transform="translate(23.2 16.2) rotate(-14)"><path d="M-1.566 0.399Q-1.6 0 -1.2 0L1.2 0Q1.6 0 1.634 0.399L2.166 6.601Q2.2 7 1.899 6.737L0.826 5.798Q0.6 5.6 0.374 5.798L-0.699 6.737Q-1 7 -1.034 6.601Z" fill="none" stroke-width="1" data-under="2" stroke="url(#loS-kis81c)"/><path d="M-1.566 0.399Q-1.6 0 -1.2 0L1.2 0Q1.6 0 1.634 0.399L2.166 6.601Q2.2 7 1.899 6.737L0.826 5.798Q0.6 5.6 0.374 5.798L-0.699 6.737Q-1 7 -1.034 6.601Z" fill="url(#loS-kis81c)" data-over="2"/><path d="M-1.566 0.399Q-1.6 0 -1.2 0L1.2 0Q1.6 0 1.634 0.399L2.166 6.601Q2.2 7 1.899 6.737L0.826 5.798Q0.6 5.6 0.374 5.798L-0.699 6.737Q-1 7 -1.034 6.601Z" mask="url(#ol-kis81c-2)" fill="none" stroke-width="2" style="stroke:var(--ki-e,var(--ki-c,currentColor))"/></g></g><g filter="url(#sh-kis81c)"><g filter="url(#hi-kis81c)"><g data-n="ros" transform="rotate(0 21.2 16.2)"><path d="M20.222 12.55Q20.606 12.447 20.698 12.032L20.698 12.032Q20.791 11.618 21.2 11.618L21.2 11.618Q21.609 11.618 21.702 12.032L21.702 12.032Q21.794 12.447 22.178 12.55L22.178 12.55Q22.562 12.652 22.849 12.34L22.849 12.34Q23.137 12.028 23.491 12.232L23.491 12.232Q23.845 12.437 23.718 12.842L23.718 12.842Q23.591 13.247 23.872 13.528L23.872 13.528Q24.153 13.809 24.558 13.682L24.558 13.682Q24.963 13.555 25.168 13.909L25.168 13.909Q25.372 14.263 25.06 14.551L25.06 14.551Q24.748 14.838 24.85 15.222L24.85 15.222Q24.953 15.606 25.368 15.698L25.368 15.698Q25.782 15.791 25.782 16.2L25.782 16.2Q25.782 16.609 25.368 16.702L25.368 16.702Q24.953 16.794 24.85 17.178L24.85 17.178Q24.748 17.562 25.06 17.849L25.06 17.849Q25.372 18.137 25.168 18.491L25.168 18.491Q24.963 18.845 24.558 18.718L24.558 18.718Q24.153 18.591 23.872 18.872L23.872 18.872Q23.591 19.153 23.718 19.558L23.718 19.558Q23.845 19.963 23.491 20.168L23.491 20.168Q23.137 20.372 22.849 20.06L22.849 20.06Q22.562 19.748 22.178 19.85L22.178 19.85Q21.794 19.953 21.702 20.368L21.702 20.368Q21.609 20.782 21.2 20.782L21.2 20.782Q20.791 20.782 20.698 20.368L20.698 20.368Q20.606 19.953 20.222 19.85L20.222 19.85Q19.838 19.748 19.551 20.06L19.551 20.06Q19.263 20.372 18.909 20.168L18.909 20.168Q18.555 19.963 18.682 19.558L18.682 19.558Q18.809 19.153 18.528 18.872L18.528 18.872Q18.247 18.591 17.842 18.718L17.842 18.718Q17.437 18.845 17.232 18.491L17.232 18.491Q17.028 18.137 17.34 17.849L17.34 17.849Q17.652 17.562 17.55 17.178L17.55 17.178Q17.447 16.794 17.032 16.702L17.032 16.702Q16.618 16.609 16.618 16.2L16.618 16.2Q16.618 15.791 17.032 15.698L17.032 15.698Q17.447 15.606 17.55 15.222L17.55 15.222Q17.652 14.838 17.34 14.551L17.34 14.551Q17.028 14.263 17.232 13.909L17.232 13.909Q17.437 13.555 17.842 13.682L17.842 13.682Q18.247 13.809 18.528 13.528L18.528 13.528Q18.809 13.247 18.682 12.842L18.682 12.842Q18.555 12.437 18.909 12.232L18.909 12.232Q19.263 12.028 19.551 12.34L19.551 12.34Q19.838 12.652 20.222 12.55Z" fill="none" stroke-width="1" data-under="3" stroke="url(#upS-kis81c)"/><path d="M20.222 12.55Q20.606 12.447 20.698 12.032L20.698 12.032Q20.791 11.618 21.2 11.618L21.2 11.618Q21.609 11.618 21.702 12.032L21.702 12.032Q21.794 12.447 22.178 12.55L22.178 12.55Q22.562 12.652 22.849 12.34L22.849 12.34Q23.137 12.028 23.491 12.232L23.491 12.232Q23.845 12.437 23.718 12.842L23.718 12.842Q23.591 13.247 23.872 13.528L23.872 13.528Q24.153 13.809 24.558 13.682L24.558 13.682Q24.963 13.555 25.168 13.909L25.168 13.909Q25.372 14.263 25.06 14.551L25.06 14.551Q24.748 14.838 24.85 15.222L24.85 15.222Q24.953 15.606 25.368 15.698L25.368 15.698Q25.782 15.791 25.782 16.2L25.782 16.2Q25.782 16.609 25.368 16.702L25.368 16.702Q24.953 16.794 24.85 17.178L24.85 17.178Q24.748 17.562 25.06 17.849L25.06 17.849Q25.372 18.137 25.168 18.491L25.168 18.491Q24.963 18.845 24.558 18.718L24.558 18.718Q24.153 18.591 23.872 18.872L23.872 18.872Q23.591 19.153 23.718 19.558L23.718 19.558Q23.845 19.963 23.491 20.168L23.491 20.168Q23.137 20.372 22.849 20.06L22.849 20.06Q22.562 19.748 22.178 19.85L22.178 19.85Q21.794 19.953 21.702 20.368L21.702 20.368Q21.609 20.782 21.2 20.782L21.2 20.782Q20.791 20.782 20.698 20.368L20.698 20.368Q20.606 19.953 20.222 19.85L20.222 19.85Q19.838 19.748 19.551 20.06L19.551 20.06Q19.263 20.372 18.909 20.168L18.909 20.168Q18.555 19.963 18.682 19.558L18.682 19.558Q18.809 19.153 18.528 18.872L18.528 18.872Q18.247 18.591 17.842 18.718L17.842 18.718Q17.437 18.845 17.232 18.491L17.232 18.491Q17.028 18.137 17.34 17.849L17.34 17.849Q17.652 17.562 17.55 17.178L17.55 17.178Q17.447 16.794 17.032 16.702L17.032 16.702Q16.618 16.609 16.618 16.2L16.618 16.2Q16.618 15.791 17.032 15.698L17.032 15.698Q17.447 15.606 17.55 15.222L17.55 15.222Q17.652 14.838 17.34 14.551L17.34 14.551Q17.028 14.263 17.232 13.909L17.232 13.909Q17.437 13.555 17.842 13.682L17.842 13.682Q18.247 13.809 18.528 13.528L18.528 13.528Q18.809 13.247 18.682 12.842L18.682 12.842Q18.555 12.437 18.909 12.232L18.909 12.232Q19.263 12.028 19.551 12.34L19.551 12.34Q19.838 12.652 20.222 12.55Z" fill="url(#upS-kis81c)" data-over="3"/></g></g></g><g data-n="rosO" transform="rotate(0 21.2 16.2)"><path d="M20.222 12.55Q20.606 12.447 20.698 12.032L20.698 12.032Q20.791 11.618 21.2 11.618L21.2 11.618Q21.609 11.618 21.702 12.032L21.702 12.032Q21.794 12.447 22.178 12.55L22.178 12.55Q22.562 12.652 22.849 12.34L22.849 12.34Q23.137 12.028 23.491 12.232L23.491 12.232Q23.845 12.437 23.718 12.842L23.718 12.842Q23.591 13.247 23.872 13.528L23.872 13.528Q24.153 13.809 24.558 13.682L24.558 13.682Q24.963 13.555 25.168 13.909L25.168 13.909Q25.372 14.263 25.06 14.551L25.06 14.551Q24.748 14.838 24.85 15.222L24.85 15.222Q24.953 15.606 25.368 15.698L25.368 15.698Q25.782 15.791 25.782 16.2L25.782 16.2Q25.782 16.609 25.368 16.702L25.368 16.702Q24.953 16.794 24.85 17.178L24.85 17.178Q24.748 17.562 25.06 17.849L25.06 17.849Q25.372 18.137 25.168 18.491L25.168 18.491Q24.963 18.845 24.558 18.718L24.558 18.718Q24.153 18.591 23.872 18.872L23.872 18.872Q23.591 19.153 23.718 19.558L23.718 19.558Q23.845 19.963 23.491 20.168L23.491 20.168Q23.137 20.372 22.849 20.06L22.849 20.06Q22.562 19.748 22.178 19.85L22.178 19.85Q21.794 19.953 21.702 20.368L21.702 20.368Q21.609 20.782 21.2 20.782L21.2 20.782Q20.791 20.782 20.698 20.368L20.698 20.368Q20.606 19.953 20.222 19.85L20.222 19.85Q19.838 19.748 19.551 20.06L19.551 20.06Q19.263 20.372 18.909 20.168L18.909 20.168Q18.555 19.963 18.682 19.558L18.682 19.558Q18.809 19.153 18.528 18.872L18.528 18.872Q18.247 18.591 17.842 18.718L17.842 18.718Q17.437 18.845 17.232 18.491L17.232 18.491Q17.028 18.137 17.34 17.849L17.34 17.849Q17.652 17.562 17.55 17.178L17.55 17.178Q17.447 16.794 17.032 16.702L17.032 16.702Q16.618 16.609 16.618 16.2L16.618 16.2Q16.618 15.791 17.032 15.698L17.032 15.698Q17.447 15.606 17.55 15.222L17.55 15.222Q17.652 14.838 17.34 14.551L17.34 14.551Q17.028 14.263 17.232 13.909L17.232 13.909Q17.437 13.555 17.842 13.682L17.842 13.682Q18.247 13.809 18.528 13.528L18.528 13.528Q18.809 13.247 18.682 12.842L18.682 12.842Q18.555 12.437 18.909 12.232L18.909 12.232Q19.263 12.028 19.551 12.34L19.551 12.34Q19.838 12.652 20.222 12.55Z" mask="url(#ol-kis81c-3)" fill="none" stroke-width="2" style="stroke:var(--ki-e,var(--ki-c,currentColor))"/></g><path d="M19.599999999999998 16.2l1.2 1.2l2.2 -2.4" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="stroke:color-mix(in srgb,var(--ki-e,var(--ki-c,currentColor)) 72.9%,#000)"/>2a:["$","div",null,{"children":[["$","dt",null,{"children":[["$","svg",null,{"viewBox":"0 -3 31 31","width":22,"height":22,"fill":"none","overflow":"visible","className":"kubai-icon kubai-icon-certificate","style":{"color":"var(--hc-red)"},"aria-hidden":"true","data-ki":"layered:certificate","dangerouslySetInnerHTML":{"__html":"$30"}}],"Licence"]}],"$L31"]}]
+32:Tfbc,<defs><linearGradient id="loS-kis81d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 62.9%,#fff)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 74.7%,#fff)"/></linearGradient><linearGradient id="upS-kis81d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 29.6%,#fff)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ki-c,currentColor) 47.9%,#fff)"/></linearGradient><filter id="sh-kis81d" x="-22" y="-22" width="66" height="66" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dy="2" result="o"/><feFlood style="flood-color:color-mix(in srgb,var(--ki-c,currentColor) 67.8%,#fff)" flood-opacity="0.21"/><feComposite in2="o" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="hi-kis81d" x="-22" y="-22" width="66" height="66" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="a"/><feOffset in="a" dy="0.7"/><feGaussianBlur stdDeviation="0.35"/><feComposite in2="a" operator="arithmetic" k2="-1" k3="1"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.5 0"/><feBlend in2="SourceGraphic" mode="overlay"/></filter><mask id="ol-kis81d-0" maskUnits="userSpaceOnUse" x="-40" y="-40" width="111" height="109"><rect x="-40" y="-40" width="111" height="109" fill="#fff"/><path d="M-3.2 0A3.2 3.2 0 1 0 3.2 0A3.2 3.2 0 1 0 -3.2 0Z" fill="#000"/></mask><mask id="ol-kis81d-1" maskUnits="userSpaceOnUse" x="-40" y="-40" width="111" height="109"><rect x="-40" y="-40" width="111" height="109" fill="#fff"/><path d="M-3.2 0A3.2 3.2 0 1 0 3.2 0A3.2 3.2 0 1 0 -3.2 0Z" fill="#000"/></mask><mask id="ol-kis81d-2" maskUnits="userSpaceOnUse" x="-40" y="-40" width="111" height="109"><rect x="-40" y="-40" width="111" height="109" fill="#fff"/><path d="M-3.2 0A3.2 3.2 0 1 0 3.2 0A3.2 3.2 0 1 0 -3.2 0Z" fill="#000"/></mask></defs><path d="M9.4 4.6V20.4" fill="none" stroke-width="2.2" stroke-linecap="round" style="stroke:color-mix(in srgb,var(--ki-e,var(--ki-c,currentColor)) 72.9%,#000)"/><path data-n="bl" fill="none" stroke-width="2.2" stroke-linecap="round" d="M21.4 7C21.4 14 9.4 10.6 9.4 16.4" style="stroke:color-mix(in srgb,var(--ki-e,var(--ki-c,currentColor)) 72.9%,#000)"/><g data-n="a" transform="translate(9.4 4.6)"><path d="M-3.2 0A3.2 3.2 0 1 0 3.2 0A3.2 3.2 0 1 0 -3.2 0Z" fill="none" stroke-width="1" data-under="0" stroke="url(#loS-kis81d)"/><g filter="url(#sh-kis81d)"><g filter="url(#hi-kis81d)"><path d="M-3.2 0A3.2 3.2 0 1 0 3.2 0A3.2 3.2 0 1 0 -3.2 0Z" fill="url(#loS-kis81d)" data-over="0"/></g></g><path d="M-3.2 0A3.2 3.2 0 1 0 3.2 0A3.2 3.2 0 1 0 -3.2 0Z" mask="url(#ol-kis81d-0)" fill="none" stroke-width="2" style="stroke:var(--ki-e,var(--ki-c,currentColor))"/></g><g data-n="b" transform="translate(9.4 20.4)"><path d="M-3.2 0A3.2 3.2 0 1 0 3.2 0A3.2 3.2 0 1 0 -3.2 0Z" fill="none" stroke-width="1" data-under="1" stroke="url(#loS-kis81d)"/><g filter="url(#sh-kis81d)"><g filter="url(#hi-kis81d)"><path d="M-3.2 0A3.2 3.2 0 1 0 3.2 0A3.2 3.2 0 1 0 -3.2 0Z" fill="url(#loS-kis81d)" data-over="1"/></g></g><path d="M-3.2 0A3.2 3.2 0 1 0 3.2 0A3.2 3.2 0 1 0 -3.2 0Z" mask="url(#ol-kis81d-1)" fill="none" stroke-width="2" style="stroke:var(--ki-e,var(--ki-c,currentColor))"/></g><g data-n="c" transform="translate(21.4 7)"><path d="M-3.2 0A3.2 3.2 0 1 0 3.2 0A3.2 3.2 0 1 0 -3.2 0Z" fill="none" stroke-width="1" data-under="2" stroke="url(#upS-kis81d)"/><g filter="url(#sh-kis81d)"><g filter="url(#hi-kis81d)"><path d="M-3.2 0A3.2 3.2 0 1 0 3.2 0A3.2 3.2 0 1 0 -3.2 0Z" fill="url(#upS-kis81d)" data-over="2"/></g></g><path d="M-3.2 0A3.2 3.2 0 1 0 3.2 0A3.2 3.2 0 1 0 -3.2 0Z" mask="url(#ol-kis81d-2)" fill="none" stroke-width="2" style="stroke:var(--ki-e,var(--ki-c,currentColor))"/></g>2b:["$","div",null,{"children":[["$","dt",null,{"children":[["$","svg",null,{"viewBox":"0 -3 31 31","width":22,"height":22,"fill":"none","overflow":"visible","className":"kubai-icon kubai-icon-git-branch","style":{"color":"var(--hc-red)"},"aria-hidden":"true","data-ki":"layered:git-branch","dangerouslySetInnerHTML":{"__html":"$32"}}],"Everyone who changed it"]}],"$L33"]}]
+2c:["$","nav",null,{"className":"pn not-content","aria-label":"Previous and next guides in Software","children":[["$","$L4",null,{"className":"prev","href":"/guides/some-assembly-required-how-a-cpu-works/","rel":"prev","children":[["$","span",null,{"className":"k","children":["Previous in ","Software"]}],["$","span",null,{"className":"t","children":"Some Assembly Required 1: How a CPU Works"}]]}],["$","$L4",null,{"className":"next","href":"/guides/blot-square-disarray/","rel":"next","children":[["$","span",null,{"className":"k","children":["Next in ","Software"]}],["$","span",null,{"className":"t","children":"Square Disarray with Blot"}]]}]]}]
+2d:["$","section",null,{"className":"next not-content","aria-labelledby":"next-title","data-pagefind-ignore":"","children":[["$","h2",null,{"id":"next-title","children":"What to build next"}],["$","ul",null,{"children":[["$","li","guides/cpu-land-slice-dat-time",{"children":["$","$L4",null,{"href":"/guides/cpu-land-slice-dat-time/","children":[["$","span",null,{"className":"pic","children":["$","img",null,{"src":"/covers/cpu-land-slice-dat-time.svg","alt":"","loading":"lazy"}]}],["$","span",null,{"className":"t","children":"Putting the You in CPU 2: Slice Dat Time"}],["$","span",null,{"className":"m","children":["Intermediate · 15 minutes","$undefined"]}]]}]}],["$","li","guides/blot-triangle-mesh",{"children":["$","$L4",null,{"href":"/guides/blot-triangle-mesh/","children":[["$","span",null,{"className":"pic","children":["$","img",null,{"src":"/covers/blot-triangle-mesh.svg","alt":"","loading":"lazy"}]}],["$","span",null,{"className":"t","children":"Draw a triangle mesh"}],["$","span",null,{"className":"m","children":["Beginner · 20 minutes",["$","img",null,{"className":"plate","src":"/programs/blot/icon.svg","alt":"Blot","title":"A Blot guide","style":{"background":"#383854"},"loading":"lazy"}]]}]]}]}],["$","li","guides/blot-10print",{"children":["$","$L4",null,{"href":"/guides/blot-10print/","children":[["$","span",null,{"className":"pic","children":["$","img",null,{"src":"/covers/blot-10print.svg","alt":"","loading":"lazy"}]}],["$","span",null,{"className":"t","children":"10PRINT"}],["$","span",null,{"className":"m","children":["Beginner · 30 minutes",["$","img",null,{"className":"plate","src":"/programs/blot/icon.svg","alt":"Blot","title":"A Blot guide","style":{"background":"#383854"},"loading":"lazy"}]]}]]}]}]]}]]}]
+f:C
+31:["$","dd",null,{"children":["CC BY-SA 4.0, code MIT",", moved here from the original, with fixes and new steps for this site",". This page is shared under the same licence."]}]
+33:["$","dd",null,{"children":["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides/commits/main/src/content/docs/guides/some-assembly-required-math.md","children":"See every edit on GitHub"}]}]
+17:0
+11:"$undefined"
+13:"$undefined"
+16:"$undefined"
+e:"$undefined"

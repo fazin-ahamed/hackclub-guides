@@ -1,0 +1,18 @@
+{
+  "slug": "waffles",
+  "name": "Waffles",
+  "description": "Ship a website with HTML, CSS and JavaScript, get waffles.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/waffles/",
+  "site": "https://waffles.hackclub.com",
+  "icon": null,
+  "logo": null,
+  "art": null,
+  "color": "#c05621",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/waffles-javascript"
+  ]
+}

@@ -1,0 +1,88 @@
+1:"$Sreact.fragment"
+2:"$Sreact.view_transition"
+3:I[84646,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"Toc"]
+4:T277d,<p>Your program ran fine yesterday and today it throws an error you don’t understand. Or it runs, and a title comes out as <code dir="auto">undefined</code>. Nearly every problem with this API is one of the four on this page: a field that was empty, an address with a typo, a copy that’s out of date, or a browser rule.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="empty-fields">Empty fields</h2><a class="sl-anchor-link" href="#empty-fields"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Empty fields”</span></a></div>
+<p>Many guides leave fields out, so check before you use them. <code dir="auto">difficulty</code>, <code dir="auto">time</code>, <code dir="auto">minutes</code>, <code dir="auto">ysws</code>, <code dir="auto">program</code>, <code dir="auto">source</code>, <code dir="auto">license</code>, <code dir="auto">lastChecked</code>, <code dir="auto">thumbnail</code>, <code dir="auto">slides</code> and <code dir="auto">video</code> can all be <code dir="auto">null</code>. <code dir="auto">external</code> is <code dir="auto">null</code> for every guide except the link guides. <code dir="auto">minutes</code> is <code dir="auto">null</code> when <code dir="auto">time</code> is missing or can’t be read as a length, so compare with <code dir="auto">!== null</code> before you do any maths on it.</p>
+<p><code dir="auto">topics</code>, <code dir="auto">languages</code>, <code dir="auto">tags</code>, <code dir="auto">credits</code> and <code dir="auto">buildNext</code> are arrays, and they can be empty. Test them with <code dir="auto">.includes()</code> or <code dir="auto">.length</code>. A third of the guides have an empty <code dir="auto">languages</code> list.</p>
+<p>Here’s the trap people hit most. Say you want guides of an hour or less, and you write <code dir="auto">g.minutes &lt;= 60</code>. In JavaScript, <code dir="auto">null &lt;= 60</code> is <code dir="auto">true</code>, so a guide with no time sneaks in. The same filter in Python raises an error, because <code dir="auto">None &lt;= 60</code> isn’t allowed. Check for <code dir="auto">null</code> first in both.</p>
+<p>Then there’s a rarer one. A <code dir="auto">time</code> can be text that isn’t a time at all. One guide has <code dir="auto">"n/a"</code>, and its <code dir="auto">minutes</code> is <code dir="auto">null</code>. Show <code dir="auto">time</code> to readers and sort on <code dir="auto">minutes</code>, and the two won’t clash.</p>
+<p>Most guides have <code dir="auto">unverified: true</code>. Does that mean they’re wrong? No. It means nobody has put a <code dir="auto">lastChecked</code> date on them yet. And a <code dir="auto">license</code> other than the site’s own is the licence the original source states, so read it before you reuse text or pictures.</p>
+<p><a href="/docs/api/field-reference/">Fields at a glance</a> has a table of which field can be empty and how often.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="errors">Errors</h2><a class="sl-anchor-link" href="#errors"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Errors”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>What you ask for</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A file that exists</td>
+<td><code dir="auto">200 OK</code> with a JSON body</td>
+</tr>
+<tr>
+<td>A slug that doesn’t exist, like <code dir="auto">/api/v1/guides/nope.json</code>, or a status other than <code dir="auto">running</code>, <code dir="auto">upcoming</code> or <code dir="auto">ended</code></td>
+<td><code dir="auto">404 Not Found</code>. The body is the site’s normal “Page not found” page, as HTML, not JSON.</td>
+</tr>
+<tr>
+<td>An address without <code dir="auto">.json</code>, or with a slash on the end</td>
+<td><code dir="auto">404</code></td>
+</tr>
+<tr>
+<td>A slug in capitals, like <code dir="auto">/api/v1/topics/Hardware.json</code></td>
+<td><code dir="auto">404</code>. Slugs are lower case.</td>
+</tr>
+<tr>
+<td><code dir="auto">http://</code> instead of <code dir="auto">https://</code></td>
+<td>A redirect to the <code dir="auto">https://</code> address</td>
+</tr>
+<tr>
+<td>Anything but <code dir="auto">GET</code> or <code dir="auto">HEAD</code></td>
+<td>Not part of the API. The live host answers a <code dir="auto">POST</code> with the same file and changes nothing.</td>
+</tr>
+</tbody>
+</table>
+<p>The files are static, so there’s no such thing as a bad request. A typo in the address is a 404, and that’s the only error the server itself gives you. The rest come from your code or your network.</p>
+<p>What does a 404 look like to your code? If you call <code dir="auto">res.json()</code> on it, JavaScript throws an error that mentions <code dir="auto">Unexpected token '&lt;'</code>, because the body starts with <code dir="auto">&lt;!DOCTYPE html></code>. Python’s <code dir="auto">urlopen</code> raises <code dir="auto">HTTPError</code> first. In both cases the fix is the same: check the status before you read the body. <a href="/docs/api/your-first-request/#test-it">Your first request</a> shows how.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="when-the-network-fails">When the network fails</h3><a class="sl-anchor-link" href="#when-the-network-fails"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “When the network fails”</span></a></div>
+<p>A download can fail without a 404: the Wi-Fi drops, or the host is down for a minute. The request throws, and your program stops. For a script you run by hand, run it again. For something unattended, catch the error, wait, and try once or twice more before giving up. Keep the last good copy so a failed download doesn’t leave the bot with nothing, and <a href="/docs/api/how-fresh-is-the-data/#keep-a-copy">How fresh is the data</a> shows one way.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="fresh-data">Fresh data</h2><a class="sl-anchor-link" href="#fresh-data"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Fresh data”</span></a></div>
+<p>The files change when the site is rebuilt, which happens whenever a guide is added or changed. If you want to know whether anything is new, compare <code dir="auto">generatedAt</code> with the last time you fetched.</p>
+<p>Keep a copy in your own app. Fetching <code dir="auto">guides.json</code> when the app starts, or once a day, is plenty. <a href="/docs/api/how-fresh-is-the-data/">How fresh is the data</a> has the details, including a script that downloads the big file only when something has changed.</p>
+<p>The live host asks caches to hold an API file for five minutes in the browser and an hour in a shared cache (<code dir="auto">Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400</code>). It also sends an <code dir="auto">ETag</code> and a <code dir="auto">Last-Modified</code>, so a cache can check cheaply whether a file changed.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="from-a-web-page">From a web page</h2><a class="sl-anchor-link" href="#from-a-web-page"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “From a web page”</span></a></div>
+<p>The API has no cookies and no logins, so any program can read it. A web page on another site is a different matter. Imagine you put a <code dir="auto">fetch</code> in your club’s page and the console fills with a CORS error. The browser only lets a page read a response from another site when the server sends an <code dir="auto">Access-Control-Allow-Origin</code> header.</p>
+<p>The live host, <code dir="auto">guides.dino.icu</code>, sends <code dir="auto">Access-Control-Allow-Origin: *</code> on every API file, so a <code dir="auto">fetch</code> from a page on any site works. You can check what it sends:</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span class="tk2">curl -sI -H </span><span class="tk1">"</span><span class="tk7">Origin: https://example.com</span><span class="tk1">" </span><span class="tk11">https://guides.dino.icu/api/v1/stats.json</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!"><div></div></button></div></figure></div>
+<p>The output should have an <code dir="auto">access-control-allow-origin: *</code> line. If a page still shows an error, read the message in the console: a 404 means the address is wrong, and a network error means the page couldn’t reach the site at all.</p>
+<p>A page served from the same address as the API, such as a script you run in the console of <code dir="auto">guides.dino.icu</code> itself, never needs the header at all.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-this-doesnt-cover">What this doesn’t cover</h2><a class="sl-anchor-link" href="#what-this-doesnt-cover"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “What this doesn’t cover”</span></a></div>
+<p>There’s no status page for the API, and we don’t promise an uptime. It’s a set of static files on the same host as the site. If the site is up, so is the API. If you find a field that’s wrong or an address that’s gone, open an issue on the <a href="https://github.com/fazin-ahamed/hackclub-guides">GitHub repository</a>.</p>b:X
+10:X
+10:C
+0:{"buildId":"MVxvIj5OeoMIZ0Lkn1ALH","data":[{"rsc":["$","$1","c",{"children":[["$","$2",null,{"enter":"page","exit":"page","default":"none","children":["$","div",null,{"className":"lg:sl-flex","children":[["$","$L3",null,{"items":[{"slug":"_top","text":"Overview","children":[]},{"slug":"empty-fields","text":"Empty fields","children":[]},{"slug":"errors","text":"Errors","children":[{"slug":"when-the-network-fails","text":"When the network fails","children":[]}]},{"slug":"fresh-data","text":"Fresh data","children":[]},{"slug":"from-a-web-page","text":"From a web page","children":[]},{"slug":"what-this-doesnt-cover","text":"What this doesn’t cover","children":[]}]}],["$","div",null,{"className":"main-pane","children":["$","main",null,{"data-pagefind-body":"","lang":"en","dir":"ltr","children":[["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":["$","h1",null,{"id":"_top","children":"Tips and troubleshooting"}]}]}],["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":[["$","div",null,{"className":"page-body","children":[["$","div",null,{"className":"sl-markdown-content","dangerouslySetInnerHTML":{"__html":"$4"}}],"$L5"]}],"$L6"]}]}]]}]}]]}]}],["$L7","$L8"],"$L9"]}],"isPartial":"$@a","staleTime":"$b","varyParams":null},{"rsc":"$Lc","isPartial":"$@d","staleTime":"$b","varyParams":null},{"rsc":"$Le","isPartial":"$@f","staleTime":"$b","varyParams":"$10"}],"isUpgradeableISRFallback":false,"a":"$@11","rootVaryParams":null,"needsRuntimeRequest":"$@12"}
+13:I[94620,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"ArticleScripts"]
+14:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"OutletBoundary"]
+15:"$Sreact.suspense"
+17:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"ViewportBoundary"]
+18:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"MetadataBoundary"]
+19:I[27201,["/_next/static/chunks/2pbjei0e5584b.js"],"IconMark"]
+1a:I[39756,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+1b:I[37457,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+5:["$","$L13",null,{"id":"docs/api/tips"}]
+6:["$","footer",null,{"className":"sl-flex","children":["$","div",null,{"className":"meta sl-flex","children":[["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides/edit/main/src/content/docs/docs/api/tips.md","className":"sl-flex print:hidden","children":[["$","svg",null,{"className":"sl-icon","style":{"--sl-icon-size":"1.2em"},"aria-hidden":"true","viewBox":"0 0 24 24"}],"Edit page"]}],["$","p",null,{"children":["Last updated: ",["$","time",null,{"dateTime":"2026-12-27T10:42:53.000Z","children":"Dec 27, 2026"}]]}]]}]}]
+7:["$","script","script-0",{"src":"/_next/static/chunks/1_lkskm9u056r.js","async":true}]
+8:["$","script","script-1",{"src":"/_next/static/chunks/15tifxfsbqmeu.js","async":true}]
+9:["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]
+c:["$","$1","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L18",null,{"children":["$","$15",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Tips and troubleshooting | Hack Club Workshops"}],["$","meta","1",{"name":"description","content":"Empty fields, errors, caching and calling the guides API from a browser."}],["$","meta","2",{"name":"application-name","content":"Hack Club Workshops"}],["$","link","3",{"rel":"canonical","href":"https://guides.dino.icu/docs/api/tips/"}],["$","link","4",{"rel":"alternate","type":"text/markdown","href":"https://guides.dino.icu/docs/api/tips.md"}],["$","meta","5",{"property":"og:title","content":"Tips and troubleshooting"}],["$","meta","6",{"property":"og:description","content":"Empty fields, errors, caching and calling the guides API from a browser."}],["$","meta","7",{"property":"og:url","content":"https://guides.dino.icu/docs/api/tips/"}],["$","meta","8",{"property":"og:site_name","content":"Hack Club Workshops"}],["$","meta","9",{"property":"og:locale","content":"en"}],["$","meta","10",{"property":"og:image","content":"https://guides.dino.icu/og/docs/api/tips.jpg"}],["$","meta","11",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"Tips and troubleshooting, on Hack Club Workshops"}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"Tips and troubleshooting"}],["$","meta","18",{"name":"twitter:description","content":"Empty fields, errors, caching and calling the guides API from a browser."}],["$","meta","19",{"name":"twitter:image","content":"https://guides.dino.icu/og/docs/api/tips.jpg"}],["$","meta","20",{"name":"twitter:image:alt","content":"Tips and troubleshooting, on Hack Club Workshops"}],["$","meta","21",{"name":"twitter:image:type","content":"image/jpeg"}],["$","meta","22",{"name":"twitter:image:width","content":"1200"}],["$","meta","23",{"name":"twitter:image:height","content":"630"}],["$","link","24",{"rel":"icon","href":"/favicon.png","type":"image/png"}],["$","$L19","25",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+e:["$","$1","c",{"children":[null,["$","$L1a",null,{"parallelRouterKey":"children","template":["$","$L1b",null,{}]}]]}]
+12:true
+16:null
+b:300
+b:C
+11:0
+d:"$undefined"
+f:"$undefined"
+a:"$undefined"

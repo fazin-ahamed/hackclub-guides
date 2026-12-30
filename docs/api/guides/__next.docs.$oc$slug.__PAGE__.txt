@@ -1,0 +1,225 @@
+1:"$Sreact.fragment"
+2:"$Sreact.view_transition"
+3:I[84646,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"Toc"]
+4:T4ea7,<p>You’ve downloaded <code dir="auto">guides.json</code> and you’re staring at a wall of braces. What’s in one guide, and which parts can you count on? This page takes one real record apart, then goes through the fields that catch people out. For a quick lookup table, <a href="/docs/api/field-reference/">Fields at a glance</a> has one.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="an-example">An example</h2><a class="sl-anchor-link" href="#an-example"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “An example”</span></a></div>
+<p>This is a real record, from <a href="/api/v1/guides/atari-breakout.json"><code dir="auto">/api/v1/guides/atari-breakout.json</code></a>. Open the live file to see how it looks today.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code">{</div></div><div class="ec-line"><div class="code">  <span class="tk3">"slug"</span>: <span class="tk1">"</span><span class="tk13">guides/atari-breakout</span><span class="tk1">"</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"title"</span>: <span class="tk1">"</span><span class="tk13">Atari Breakout</span><span class="tk1">"</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"description"</span>: <span class="tk1">"</span><span class="tk13">Build the classic Atari Breakout game using p5.js.</span><span class="tk1">"</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"type"</span>: <span class="tk1">"</span><span class="tk13">workshop</span><span class="tk1">"</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"url"</span>: <span class="tk1">"</span><span class="tk13">https://guides.dino.icu/guides/atari-breakout/</span><span class="tk1">"</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"external"</span>: <span class="tk21">null</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"authors"</span>: [{ <span class="tk3">"name"</span>: <span class="tk1">"</span><span class="tk13">shayanhalder</span><span class="tk1">"</span>, <span class="tk3">"github"</span>: <span class="tk1">"</span><span class="tk13">shayanhalder</span><span class="tk1">"</span> }],</div></div><div class="ec-line"><div class="code">  <span class="tk3">"credits"</span>: [],</div></div><div class="ec-line"><div class="code">  <span class="tk3">"topics"</span>: [<span class="tk1">"</span><span class="tk13">Games</span><span class="tk1">"</span>, <span class="tk1">"</span><span class="tk13">Web</span><span class="tk1">"</span>],</div></div><div class="ec-line"><div class="code">  <span class="tk3">"languages"</span>: [<span class="tk1">"</span><span class="tk13">JavaScript</span><span class="tk1">"</span>, <span class="tk1">"</span><span class="tk13">HTML</span><span class="tk1">"</span>],</div></div><div class="ec-line"><div class="code">  <span class="tk3">"tags"</span>: [],</div></div><div class="ec-line"><div class="code">  <span class="tk3">"difficulty"</span>: <span class="tk1">"</span><span class="tk13">beginner</span><span class="tk1">"</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"time"</span>: <span class="tk1">"</span><span class="tk13">45 minutes</span><span class="tk1">"</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"minutes"</span>: <span class="tk5">45</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"ysws"</span>: <span class="tk21">null</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"program"</span>: <span class="tk21">null</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"source"</span>: <span class="tk1">"</span><span class="tk13">https://workshops.hackclub.com/atari_breakout/</span><span class="tk1">"</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"license"</span>: <span class="tk1">"</span><span class="tk13">CC BY-SA 4.0</span><span class="tk1">"</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"lastChecked"</span>: <span class="tk1">"</span><span class="tk13">2026-12-19</span><span class="tk1">"</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"unverified"</span>: <span class="tk21">false</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"outdated"</span>: <span class="tk21">false</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"thumbnail"</span>: <span class="tk1">"</span><span class="tk13">https://cdn.hackclub.com/01a28fe7-e862-72bd-acee-417cb1a40dc4/0atari_breakout_workshop_cover_image.png</span><span class="tk1">"</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"cover"</span>: <span class="tk1">"</span><span class="tk13">https://cdn.hackclub.com/01a28fe7-e862-72bd-acee-417cb1a40dc4/0atari_breakout_workshop_cover_image.png</span><span class="tk1">"</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"slides"</span>: <span class="tk21">null</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"slidesSource"</span>: <span class="tk21">null</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"slidesPdf"</span>: <span class="tk21">null</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"notes"</span>: <span class="tk21">null</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"poster"</span>: <span class="tk21">null</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"video"</span>: <span class="tk21">null</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"parts"</span>: [],</div></div><div class="ec-line"><div class="code">  <span class="tk3">"translations"</span>: [],</div></div><div class="ec-line"><div class="code">  <span class="tk3">"buildNext"</span>: [],</div></div><div class="ec-line"><div class="code">  <span class="tk3">"finish"</span>: <span class="tk21">true</span></div></div><div class="ec-line"><div class="code">}</div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="fields">Fields</h2><a class="sl-anchor-link" href="#fields"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Fields”</span></a></div>
+<p>Every guide in <code dir="auto">guides.json</code>, <code dir="auto">catalog.json</code>, <code dir="auto">guides/{slug}.json</code> and the <code dir="auto">by-program</code> and <code dir="auto">by-topic</code> lists has these fields. Where a type says “or null”, check the value before you use it.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">slug</code></td>
+<td>string</td>
+<td>The page ID, such as <code dir="auto">guides/atari-breakout</code>. For the single-guide address, drop the <code dir="auto">guides/</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">title</code></td>
+<td>string</td>
+<td>The title shown on the site.</td>
+</tr>
+<tr>
+<td><code dir="auto">description</code></td>
+<td>string</td>
+<td>A one-line summary. It can be an empty string.</td>
+</tr>
+<tr>
+<td><code dir="auto">type</code></td>
+<td>string</td>
+<td><code dir="auto">guide</code>, <code dir="auto">workshop</code>, <code dir="auto">jam</code>, <code dir="auto">batch</code> or <code dir="auto">link</code>. Everything except <code dir="auto">link</code> is a normal guide page.</td>
+</tr>
+<tr>
+<td><code dir="auto">url</code></td>
+<td>string</td>
+<td>The guide’s page on this site.</td>
+</tr>
+<tr>
+<td><code dir="auto">external</code></td>
+<td>string or null</td>
+<td>For <code dir="auto">type: "link"</code>, the address the card opens. <code dir="auto">null</code> for every other type.</td>
+</tr>
+<tr>
+<td><code dir="auto">authors</code></td>
+<td>array</td>
+<td>One entry per author, each with a <code dir="auto">name</code> and, when the author has one, a <code dir="auto">github</code> username. A guide that names no author is credited to Hack Club.</td>
+</tr>
+<tr>
+<td><code dir="auto">credits</code></td>
+<td>array</td>
+<td>Other contributions. Each has <code dir="auto">name</code>, <code dir="auto">for</code> (what the person did) and, if there is one, a <code dir="auto">url</code>. Empty when there are none.</td>
+</tr>
+<tr>
+<td><code dir="auto">topics</code></td>
+<td>string array</td>
+<td>The topics the guide belongs to, main one first, such as <code dir="auto">["Web", "Games"]</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">languages</code></td>
+<td>string array</td>
+<td>The languages and tools used, such as <code dir="auto">["Python"]</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">tags</code></td>
+<td>string array</td>
+<td>Extra search words from the guide’s front matter.</td>
+</tr>
+<tr>
+<td><code dir="auto">difficulty</code></td>
+<td>string or null</td>
+<td><code dir="auto">beginner</code>, <code dir="auto">intermediate</code> or <code dir="auto">advanced</code>. <code dir="auto">null</code> when the guide doesn’t say, which only happens for link guides.</td>
+</tr>
+<tr>
+<td><code dir="auto">time</code></td>
+<td>string or null</td>
+<td>The author’s own wording, such as <code dir="auto">"2 hours"</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">minutes</code></td>
+<td>number or null</td>
+<td><code dir="auto">time</code> as a number of minutes. A range like <code dir="auto">"2-3 hours"</code> gives its lower end. <code dir="auto">null</code> when <code dir="auto">time</code> is missing or can’t be read.</td>
+</tr>
+<tr>
+<td><code dir="auto">ysws</code></td>
+<td>string or null</td>
+<td>The slug of the program the guide belongs to, such as <code dir="auto">embassy</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">program</code></td>
+<td>object or null</td>
+<td>A short program record: <code dir="auto">slug</code>, <code dir="auto">name</code>, <code dir="auto">status</code>, <code dir="auto">url</code>, <code dir="auto">site</code>, <code dir="auto">icon</code>, <code dir="auto">logo</code>, <code dir="auto">art</code> and <code dir="auto">color</code>. <a href="/docs/api/programs-and-topics/">Programs, topics and search</a> explains them.</td>
+</tr>
+<tr>
+<td><code dir="auto">source</code></td>
+<td>string or null</td>
+<td>Where the guide first appeared, when it was moved here.</td>
+</tr>
+<tr>
+<td><code dir="auto">license</code></td>
+<td>string or null</td>
+<td>The licence the source states, such as <code dir="auto">"CC BY-SA 4.0"</code> or <code dir="auto">"MIT"</code>. A source with no open licence says <code dir="auto">"none"</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">lastChecked</code></td>
+<td>string or null</td>
+<td>The date, as <code dir="auto">YYYY-MM-DD</code>, when someone last checked that the guide works.</td>
+</tr>
+<tr>
+<td><code dir="auto">unverified</code></td>
+<td>boolean</td>
+<td><code dir="auto">true</code> when there’s no <code dir="auto">lastChecked</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">outdated</code></td>
+<td>boolean</td>
+<td><code dir="auto">true</code> when <code dir="auto">lastChecked</code> is more than a year old. An unverified guide isn’t marked outdated.</td>
+</tr>
+<tr>
+<td><code dir="auto">thumbnail</code></td>
+<td>string or null</td>
+<td>The guide’s own picture, as a full address, when it has one.</td>
+</tr>
+<tr>
+<td><code dir="auto">cover</code></td>
+<td>string</td>
+<td>A picture to show for the guide: its <code dir="auto">thumbnail</code>, or a drawing made for its topic when it has none. Always set.</td>
+</tr>
+<tr>
+<td><code dir="auto">slides</code></td>
+<td>string or null</td>
+<td>A link to the slides people present.</td>
+</tr>
+<tr>
+<td><code dir="auto">slidesSource</code></td>
+<td>string or null</td>
+<td>The same slides where they can be copied and edited.</td>
+</tr>
+<tr>
+<td><code dir="auto">slidesPdf</code></td>
+<td>string or null</td>
+<td>The slides as a PDF.</td>
+</tr>
+<tr>
+<td><code dir="auto">notes</code></td>
+<td>string or null</td>
+<td>Speaker notes or a sheet to hand out.</td>
+</tr>
+<tr>
+<td><code dir="auto">poster</code></td>
+<td>string or null</td>
+<td>A poster to hang up before the workshop.</td>
+</tr>
+<tr>
+<td><code dir="auto">video</code></td>
+<td>string or null</td>
+<td>A link to a video of the guide.</td>
+</tr>
+<tr>
+<td><code dir="auto">parts</code></td>
+<td>array</td>
+<td>For a workshop in parts: one entry per part, with its number in <code dir="auto">part</code> and the same six fields as above. Empty for every other guide.</td>
+</tr>
+<tr>
+<td><code dir="auto">translations</code></td>
+<td>array</td>
+<td>The guide in other languages. Each has a <code dir="auto">locale</code>, such as <code dir="auto">pt-br</code>, and a <code dir="auto">url</code>. Empty when there are none.</td>
+</tr>
+<tr>
+<td><code dir="auto">buildNext</code></td>
+<td>string array</td>
+<td>Slugs, like <code dir="auto">guides/dodge</code>, of guides the author suggests next. Empty when the author left it to the site to choose.</td>
+</tr>
+<tr>
+<td><code dir="auto">finish</code></td>
+<td>boolean</td>
+<td><code dir="auto">false</code> when the guide has no “You built it” card at the end. Link guides have none.</td>
+</tr>
+</tbody>
+</table>
+<p>Image addresses are full URLs, so you can use them as they are.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="a-link-guide">A link guide</h2><a class="sl-anchor-link" href="#a-link-guide"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “A link guide”</span></a></div>
+<p>A card can also open another site, and that record looks a little different: its <code dir="auto">type</code> is <code dir="auto">link</code>. No guide is one today, but writers can add them, so your code should expect them:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code">{</div></div><div class="ec-line"><div class="code">  <span class="tk3">"slug"</span>: <span class="tk1">"</span><span class="tk13">guides/example-link</span><span class="tk1">"</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"title"</span>: <span class="tk1">"</span><span class="tk13">A guide on another site</span><span class="tk1">"</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"type"</span>: <span class="tk1">"</span><span class="tk13">link</span><span class="tk1">"</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"url"</span>: <span class="tk1">"</span><span class="tk13">https://guides.dino.icu/guides/example-link/</span><span class="tk1">"</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"external"</span>: <span class="tk1">"</span><span class="tk13">https://example.com/guide</span><span class="tk1">"</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"difficulty"</span>: <span class="tk21">null</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"time"</span>: <span class="tk21">null</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"minutes"</span>: <span class="tk21">null</span>,</div></div><div class="ec-line"><div class="code">  <span class="tk3">"finish"</span>: <span class="tk21">false</span></div></div><div class="ec-line"><div class="code">}</div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!"><div></div></button></div></figure></div>
+<p>Three things to take from it. <code dir="auto">external</code> is where the card really goes, so link to that and not to <code dir="auto">url</code>, which is a stub page on this site. <code dir="auto">difficulty</code>, <code dir="auto">time</code> and <code dir="auto">minutes</code> can be <code dir="auto">null</code>, because a link guide doesn’t have to carry them. And <code dir="auto">finish</code> is <code dir="auto">false</code>, since there’s no “You built it” card on a guide that lives somewhere else.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="fields-that-need-a-closer-look">Fields that need a closer look</h2><a class="sl-anchor-link" href="#fields-that-need-a-closer-look"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Fields that need a closer look”</span></a></div>
+<p><strong><code dir="auto">unverified</code> and <code dir="auto">outdated</code>.</strong> <code dir="auto">unverified: true</code> is the normal state for most guides today. It only means nobody has put a <code dir="auto">lastChecked</code> date on the guide. It says nothing about whether the guide works. <code dir="auto">outdated: true</code> means a date exists and it’s more than a year old, and it’s the better signal that a guide needs a look.</p>
+<p><strong><code dir="auto">thumbnail</code> and <code dir="auto">cover</code>.</strong> A guide can have a picture of its own, and most don’t. When <code dir="auto">thumbnail</code> is <code dir="auto">null</code>, <code dir="auto">cover</code> is a drawing the site makes for the guide’s topic, like <code dir="auto">https://guides.dino.icu/covers/shipfinity-onshape.svg</code>. <code dir="auto">cover</code> is never empty, so use it when you need something to show.</p>
+<p><strong><code dir="auto">buildNext</code>.</strong> It lists the guides an author picked for “What to build next”, with <code dir="auto">guides/</code> added to each name. Most guides leave it to the site. The site’s own suggestions on a guide’s page aren’t in the API, so an empty <code dir="auto">buildNext</code> doesn’t mean the page has no suggestions.</p>
+<p><strong><code dir="auto">finish</code>.</strong> It’s <code dir="auto">true</code> for guides that end with a “You built it” card, and <code dir="auto">false</code> for reference pages, tips and link guides. It’s a good hint that a guide isn’t a project to make. Nearly half of the guides have it set to <code dir="auto">false</code>.</p>
+<p><strong><code dir="auto">minutes</code> and <code dir="auto">time</code>.</strong> They can disagree. <code dir="auto">time</code> is the writer’s words, so it can say something the site can’t turn into a number, like <code dir="auto">"a weekend"</code>. Then <code dir="auto">minutes</code> is <code dir="auto">null</code> and <code dir="auto">time</code> isn’t. Sort and filter on <code dir="auto">minutes</code>, and show <code dir="auto">time</code> to people.</p>
+<p><strong><code dir="auto">topics</code>.</strong> The first one is the main one, and the guide’s place in the sidebar is under it. A guide with two topics shows up in both topics’ lists.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-this-doesnt-cover">What this doesn’t cover</h2><a class="sl-anchor-link" href="#what-this-doesnt-cover"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “What this doesn’t cover”</span></a></div>
+<p>The record describes a guide. It doesn’t hold the guide’s text, its steps or its pictures, apart from the cover. For those, send people to <code dir="auto">url</code>. And it can’t tell you whether a guide is good, only the things its writer and the site have filled in.</p>b:X
+10:X
+10:C
+0:{"buildId":"MVxvIj5OeoMIZ0Lkn1ALH","data":[{"rsc":["$","$1","c",{"children":[["$","$2",null,{"enter":"page","exit":"page","default":"none","children":["$","div",null,{"className":"lg:sl-flex","children":[["$","$L3",null,{"items":[{"slug":"_top","text":"Overview","children":[]},{"slug":"an-example","text":"An example","children":[]},{"slug":"fields","text":"Fields","children":[]},{"slug":"a-link-guide","text":"A link guide","children":[]},{"slug":"fields-that-need-a-closer-look","text":"Fields that need a closer look","children":[]},{"slug":"what-this-doesnt-cover","text":"What this doesn’t cover","children":[]}]}],["$","div",null,{"className":"main-pane","children":["$","main",null,{"data-pagefind-body":"","lang":"en","dir":"ltr","children":[["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":["$","h1",null,{"id":"_top","children":"What a guide looks like"}]}]}],["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":[["$","div",null,{"className":"page-body","children":[["$","div",null,{"className":"sl-markdown-content","dangerouslySetInnerHTML":{"__html":"$4"}}],"$L5"]}],"$L6"]}]}]]}]}]]}]}],["$L7","$L8"],"$L9"]}],"isPartial":"$@a","staleTime":"$b","varyParams":null},{"rsc":"$Lc","isPartial":"$@d","staleTime":"$b","varyParams":null},{"rsc":"$Le","isPartial":"$@f","staleTime":"$b","varyParams":"$10"}],"isUpgradeableISRFallback":false,"a":"$@11","rootVaryParams":null,"needsRuntimeRequest":"$@12"}
+13:I[94620,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"ArticleScripts"]
+14:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"OutletBoundary"]
+15:"$Sreact.suspense"
+17:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"ViewportBoundary"]
+18:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"MetadataBoundary"]
+19:I[27201,["/_next/static/chunks/2pbjei0e5584b.js"],"IconMark"]
+1a:I[39756,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+1b:I[37457,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+5:["$","$L13",null,{"id":"docs/api/guides"}]
+6:["$","footer",null,{"className":"sl-flex","children":["$","div",null,{"className":"meta sl-flex","children":[["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides/edit/main/src/content/docs/docs/api/guides.md","className":"sl-flex print:hidden","children":[["$","svg",null,{"className":"sl-icon","style":{"--sl-icon-size":"1.2em"},"aria-hidden":"true","viewBox":"0 0 24 24"}],"Edit page"]}],["$","p",null,{"children":["Last updated: ",["$","time",null,{"dateTime":"2026-12-27T15:47:45.000Z","children":"Dec 27, 2026"}]]}]]}]}]
+7:["$","script","script-0",{"src":"/_next/static/chunks/1_lkskm9u056r.js","async":true}]
+8:["$","script","script-1",{"src":"/_next/static/chunks/15tifxfsbqmeu.js","async":true}]
+9:["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]
+c:["$","$1","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L18",null,{"children":["$","$15",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"What a guide looks like | Hack Club Workshops"}],["$","meta","1",{"name":"description","content":"Every field of a guide in the guides API, with an example."}],["$","meta","2",{"name":"application-name","content":"Hack Club Workshops"}],["$","link","3",{"rel":"canonical","href":"https://guides.dino.icu/docs/api/guides/"}],["$","link","4",{"rel":"alternate","type":"text/markdown","href":"https://guides.dino.icu/docs/api/guides.md"}],["$","meta","5",{"property":"og:title","content":"What a guide looks like"}],["$","meta","6",{"property":"og:description","content":"Every field of a guide in the guides API, with an example."}],["$","meta","7",{"property":"og:url","content":"https://guides.dino.icu/docs/api/guides/"}],["$","meta","8",{"property":"og:site_name","content":"Hack Club Workshops"}],["$","meta","9",{"property":"og:locale","content":"en"}],["$","meta","10",{"property":"og:image","content":"https://guides.dino.icu/og/docs/api/guides.jpg"}],["$","meta","11",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"What a guide looks like, on Hack Club Workshops"}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"What a guide looks like"}],["$","meta","18",{"name":"twitter:description","content":"Every field of a guide in the guides API, with an example."}],["$","meta","19",{"name":"twitter:image","content":"https://guides.dino.icu/og/docs/api/guides.jpg"}],["$","meta","20",{"name":"twitter:image:alt","content":"What a guide looks like, on Hack Club Workshops"}],["$","meta","21",{"name":"twitter:image:type","content":"image/jpeg"}],["$","meta","22",{"name":"twitter:image:width","content":"1200"}],["$","meta","23",{"name":"twitter:image:height","content":"630"}],["$","link","24",{"rel":"icon","href":"/favicon.png","type":"image/png"}],["$","$L19","25",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+e:["$","$1","c",{"children":[null,["$","$L1a",null,{"parallelRouterKey":"children","template":["$","$L1b",null,{}]}]]}]
+12:true
+16:null
+b:300
+b:C
+11:0
+d:"$undefined"
+f:"$undefined"
+a:"$undefined"

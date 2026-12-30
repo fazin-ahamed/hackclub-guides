@@ -1,0 +1,42 @@
+{
+  "slug": "guides/guide-to-web-dev-05-deploying-a-site",
+  "title": "Deploying a Site",
+  "description": "Publish a plain HTML site or a Vite build and test your live URL.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/guide-to-web-dev-05-deploying-a-site/",
+  "external": null,
+  "authors": [
+    {
+      "name": "aaryanporwal",
+      "github": "aaryanporwal"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": null,
+  "program": null,
+  "source": "https://github.com/hackclub/guide-to-web-dev/blob/main/guide/05-deploying-a-site.md",
+  "license": "none",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/guide-to-web-dev-05-deploying-a-site.svg",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": true
+}

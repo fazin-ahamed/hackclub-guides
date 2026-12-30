@@ -1,0 +1,61 @@
+{
+  "apiVersion": "1.1.0",
+  "generatedAt": "2026-12-30T20:27:28.486Z",
+  "count": 1,
+  "guides": [
+    {
+      "slug": "guides/dockerfile-react-express",
+      "title": "Write a Dockerfile for React and Express",
+      "description": "A line by line Dockerfile for a React and Express app with SQLite, and how to build and run it.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/dockerfile-react-express/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Web"
+      ],
+      "languages": [
+        "Dockerfile",
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": "dockerize",
+      "program": {
+        "slug": "dockerize",
+        "name": "Dockerize",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/dockerize/",
+        "site": "https://dockerize.hackclub.com",
+        "icon": null,
+        "logo": null,
+        "art": null,
+        "color": "#1d63ed"
+      },
+      "source": "https://dockerize.hackclub.com/guide/dockerfile-guide",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/dockerfile-react-express.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    }
+  ]
+}

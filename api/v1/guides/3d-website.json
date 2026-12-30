@@ -1,0 +1,46 @@
+{
+  "slug": "guides/3d-website",
+  "title": "Making 3D Worlds in HTML",
+  "description": "Build a 3D scene for your browser with A-Frame and plain HTML.",
+  "type": "jam",
+  "url": "https://guides.dino.icu/guides/3d-website/",
+  "external": null,
+  "authors": [
+    {
+      "name": "shubhampatilsd",
+      "github": "shubhampatilsd"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://jams.hackclub.com/jam/3d-website",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe7-3bbc-742f-afe3-3fcaecd786d0/0slide_16_9_-_1thumbnail.png",
+  "cover": "https://cdn.hackclub.com/01a28fe7-3bbc-742f-afe3-3fcaecd786d0/0slide_16_9_-_1thumbnail.png",
+  "slides": "https://www.figma.com/proto/mxwZ1xrkPSWKDvU3VTX9Au/Hackaccino-Slides?page-id=0%3A1&node-id=1-2&scaling=contain&content-scaling=fixed",
+  "slidesSource": "https://www.figma.com/design/mxwZ1xrkPSWKDvU3VTX9Au/Hackaccino-Slides?node-id=1-2",
+  "slidesPdf": "https://cdn.hackclub.com/01a2b69c-9fb0-7b38-a78f-4fe92683b886/hackaccino_slides.pdf",
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": true
+}

@@ -1,0 +1,53 @@
+{
+  "slug": "guides/yubikey-drum-and-bass",
+  "title": "Build a Drum and Bass Generator with Web Audio",
+  "description": "Build a React app that turns any string into a repeatable drum and bass beat.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/yubikey-drum-and-bass/",
+  "external": null,
+  "authors": [
+    {
+      "name": "lou"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "advanced",
+  "time": "5 hours",
+  "minutes": 300,
+  "ysws": "pulsewidth",
+  "program": {
+    "slug": "pulsewidth",
+    "name": "Pulsewidth",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/pulsewidth/",
+    "site": "https://pulsewidth.hackclub.com",
+    "icon": null,
+    "logo": null,
+    "art": null,
+    "color": "#4c1d95"
+  },
+  "source": "https://pulsewidth.hackclub.com/guide",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/yubikey-drum-and-bass.svg",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": false
+}

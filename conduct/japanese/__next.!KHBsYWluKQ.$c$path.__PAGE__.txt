@@ -1,0 +1,164 @@
+1:"$Sreact.fragment"
+2:"$Sreact.view_transition"
+3:I[84646,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"Toc"]
+4:I[22016,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],""]
+5:T4550,<div class="sl-heading-wrapper level-h2"><h2 id="tldr要約">TL;DR（要約）</h2><a class="sl-anchor-link" href="#tldr要約"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “TL;DR（要約）”</span></a></div>
+<ul>
+<li>すべての人に敬意と優しさを持って接しましょう。</li>
+<li>コミュニケーションの取り方に思慮深くありましょう。</li>
+<li>破壊的または扇動的な行動を取らないでください。</li>
+<li>問題に遭遇した場合は、<a href="mailto:conduct@hackclub.com">conduct@hackclub.com</a>にメールしてください。</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="なぜ行動規範が必要なのか">なぜ行動規範が必要なのか？</h2><a class="sl-anchor-link" href="#なぜ行動規範が必要なのか"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “なぜ行動規範が必要なのか？”</span></a></div>
+<p>Hack Clubのコミュニティには、さまざまな背景を持つ人々が参加しています。Hack Clubの貢献者は、年齢、障害、性別、国籍、人種、宗教、性的指向、その他の個人的特性に関わらず、すべての人にとって友好的で安全で歓迎される環境を提供することに取り組んでいます。</p>
+<p>行動規範の第一の目標は、異なる社会的価値観やコミュニケーションスタイルを持つ人々が効果的に、生産的に、そして敬意を持ってコミュニケーションできるように、基本的な行動基準を指定することです。</p>
+<p>第二の目標は、コミュニティで紛争が発生した際に解決するためのメカニズムを提供することです。</p>
+<p>行動規範の第三の目標は、私たちのコミュニティをさまざまな背景を持つ人々にとって歓迎される場所にすることです。多様性は繁栄するコミュニティを構築するために不可欠です。Hack Clubが成功するためには、あらゆる背景のハッカーが必要です。</p>
+<p>とはいえ、健全なコミュニティは意見の相違や議論を許容する必要があります。行動規範は、意見が合わない他の人を黙らせるためのメカニズムではありません。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="行動規範はどこで適用されるか">行動規範はどこで適用されるか？</h2><a class="sl-anchor-link" href="#行動規範はどこで適用されるか"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “行動規範はどこで適用されるか？”</span></a></div>
+<p><a id="where-does-the-code-of-conduct-apply"></a>
+Hack Clubのエコシステムに何らかの形で参加または貢献する場合、その際に行動規範に従うことが推奨されます。</p>
+<p>行動規範の明示的な施行は、以下を含むすべての公式のHack Clubオンライングループ、対面会議、イベントに適用されます：</p>
+<ul>
+<li><a href="https://hackclub.com/slack/">Slack</a></li>
+<li><a href="https://events.hackclub.com/">イベント</a>（<a href="https://hackclub.com/amas/">AMA</a>、<a href="https://hackclub.com/night/">Hack Night</a>、SlackでのZoomコールを含む）</li>
+<li><a href="https://github.com/hackclub">GitHubプロジェクト</a></li>
+<li>クラブミーティング</li>
+</ul>
+<p>HQに関連するすべての人は、明示的な施行がある場所だけでなく、他の場所でも、すべての状況で行動規範に従い、模範となる必要があります。HQに関連する人には、より高い基準があります。</p>
+<p>他のHack Clubグループ（ハッカソン、カンファレンス、ミートアップ、その他の非公式フォーラムなど）は、この行動規範を採用することが推奨されます。それらのグループは、独自のモデレーターや作業部会を提供する必要があります（以下参照）。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="ハッカーの価値観">ハッカーの価値観</h2><a class="sl-anchor-link" href="#ハッカーの価値観"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “ハッカーの価値観”</span></a></div>
+<p>これらは、Hack Clubコミュニティの人々が目指すべき価値観です。</p>
+<ul>
+<li>フレンドリーで歓迎的であること</li>
+<li>忍耐強くあること
+<ul>
+<li>人々には様々なコミュニケーションスタイルがあり、誰もが母国語を使用しているわけではないことを忘れないでください（意味や口調が翻訳で失われる可能性があります）。</li>
+</ul>
+</li>
+<li>思慮深くあること
+<ul>
+<li>生産的なコミュニケーションには努力が必要です。あなたの言葉がどのように解釈されるか考えてください。</li>
+<li>時にはコメントすることを完全に控えるのが最善であることを忘れないでください。</li>
+</ul>
+</li>
+<li>敬意を持つこと
+<ul>
+<li>特に、意見の相違を尊重してください。</li>
+</ul>
+</li>
+<li>寛大であること
+<ul>
+<li>他人の議論を善意で解釈し、意見の相違を求めないでください。</li>
+<li>意見が合わない時は、なぜそうなのか理解しようとしてください。</li>
+</ul>
+</li>
+<li>破壊的な行動を避けること：
+<ul>
+<li>脱線：話題を守ってください。他のことについて話したい場合は、新しい会話を始めてください。</li>
+<li>非建設的な批判：現状を単に非難するだけでなく、物事がどのように改善できるかについての提案を提供するか、少なくとも求めてください。</li>
+<li>皮肉（簡潔で非生産的な、辛辣なコメント）</li>
+<li>潜在的に不快または敏感な問題について議論すること。これはあまりにも頻繁に不必要な紛争につながります。</li>
+<li>マイクロアグレッション：個人またはグループに対して敵対的、軽蔑的、または否定的な侮辱や侮辱を伝える、短く一般的な言語的、行動的、環境的な尊厳の侵害。</li>
+</ul>
+</li>
+</ul>
+<p>人は複雑です。誤解されることや他人を誤解することを予期すべきです。これが必然的に起こった時、防御的になったり責任を押し付けたりする衝動に抵抗してください。侮辱の意図がないところで気分を害さないようにしてください。人々に疑いの利益を与えてください。たとえ挑発する意図があったとしても、それに乗らないでください。紛争が発生した時、それをエスカレートさせないようにすることは_すべての当事者_の責任です。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="歓迎されない行動">歓迎されない行動</h2><a class="sl-anchor-link" href="#歓迎されない行動"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “歓迎されない行動”</span></a></div>
+<p>これらの行動はHack Clubの空間で明示的に禁止されています：</p>
+<ul>
+<li>以下を表現または誘発すること：
+<ul>
+<li>侮辱的、屈辱的、憎悪に満ちた、または脅迫的な発言</li>
+<li>年齢、国籍、人種、（障害）、性別（アイデンティティまたは表現）、性的指向、宗教、または類似の個人的特性に基づく差別</li>
+<li>いじめまたは組織的な嫌がらせ</li>
+<li>性的に露骨なコンテンツを含む、歓迎されない性的な誘い</li>
+</ul>
+</li>
+<li>Hack Club HQから特別に許可を得ていない限り、イベント、企業、組織などの広告や勧誘</li>
+<li>コミュニティの環境を乱すスパムのようなコンテンツの投稿</li>
+<li>虚偽の情報、身元、または口実で資金やリソースを集めることによって、HCBを含むHack Clubを詐取すること。これは<strong>3回目の違反</strong>として扱われ、<strong>学校の管理者</strong>への連絡につながる可能性があります。</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="モデレーションと施行">モデレーションと施行</h2><a class="sl-anchor-link" href="#モデレーションと施行"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “モデレーションと施行”</span></a></div>
+<p>言葉と行動には結果が伴い、受け入れられない行動は容認されないことを理解してください。<a href="#where-does-the-code-of-conduct-apply">行動規範が適用される場所</a>に参加する時は、「ハッカーの価値観」の精神で行動すべきです。行動規範で明示的に禁止されている方法で行動した場合、警告を受け、停止を求められ、あなたのメッセージはコミュニティのモデレーターによって削除される可能性があります。繰り返しの違反は、コミュニティからの一時的または永久的な追放につながる可能性があります。</p>
+<ul>
+<li>最初の違反では、コミュニティモデレーターの一人から書面による通知を受けます。報告された行動の程度に応じて、公の場で、または侮辱した相手に直接、謝罪を求められる場合があります。</li>
+<li>2回目の違反では、一時的にコミュニティから削除されます。一時的な禁止期間は3日から1か月まで様々で、報告された行動の深刻さに基づいて決定されます。この禁止は<strong>あなたがコミュニティでもはや歓迎されていないことを示すものではない</strong>ことに注意してください - これはあなたの行動に対する公式の警告を表しています。</li>
+<li>3回目の違反では、コミュニティを離れるよう求められる場合があります。あなたのアカウントは無期限に停止される可能性があり、公に特定される可能性があります。</li>
+</ul>
+<p>この手順は、私たちのコミュニティ行動のモデレーションと施行のための一般的なガイドラインとしてのみ機能します。すべての状況において、ワーキンググループまたはHack Clubのスタッフメンバーは、コミュニティからの即時削除を含む、適切と思われるあらゆる行動を取ることができます。Hack Clubコミュニティから追放されると、地元のクラブミーティング、ハッカソン、チャレンジなど、私たちのコミュニティイベントへの参加も妨げられる可能性があります。</p>
+<p>いかなる状況においても、<a href="#working-group">行動規範ワーキンググループ</a>に連絡する能力を制限しないことを理解してください。私たちの決定について質問や懸念がある場合は、直接私たちに連絡してください。Slackアカウントが停止されている場合は、<a href="mailto:conduct@hackclub.com">conduct@hackclub.com</a>に直接メールを送ってください。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="ワーキンググループ">ワーキンググループ</h2><a class="sl-anchor-link" href="#ワーキンググループ"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “ワーキンググループ”</span></a></div>
+<p><a id="working-group"></a>
+ワーキンググループは、行動に関連する問題を処理する責任があります。彼らの使命は、紛争をエスカレート解除し、すべての当事者が満足するように問題を解決しようとすることです。<a href="#where-does-the-code-of-conduct-apply">Hack Club HQに関連する、および/またはHack Club HQによって維持されているすべてのプロジェクト</a>について、ワーキンググループは<a href="https://hackclub.com/team/">Hack Clubスタッフチーム</a>と<a href="https://app.slack.com/client/T0266FRGM/C01D7AHKMPF">消防署</a>で構成されています。各違反を処理する特定のチームメンバーは、問題の場所と性質によって異なります。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="問題の報告">問題の報告</h2><a class="sl-anchor-link" href="#問題の報告"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “問題の報告”</span></a></div>
+<p>行動に関連する問題に遭遇した場合は、以下に説明するプロセスを使用してワーキンググループに報告する必要があります。問題について公に投稿したり、特定の個人やグループに対する感情を集めようとしたり<strong>しないでください</strong>。</p>
+<ul>
+<li><a href="mailto:conduct@hackclub.com">conduct@hackclub.com</a>にメールを送信
+<ul>
+<li>あなたのメッセージはワーキンググループに届きます。</li>
+<li>報告はワーキンググループ内で機密扱いされます。</li>
+<li>匿名を選択した場合、ワーキンググループは報告の結果を通知できません。</li>
+<li>グループ全体に連絡することに不快感を感じる場合は、グループのメンバーに直接連絡することができます。そのメンバーは、報告者のプライバシーを保持しながら（希望する場合）、ワーキンググループ全体に問題を提起します。</li>
+<li>あなたの報告がワーキンググループのメンバーに関するものである場合、彼らは報告に関するワーキンググループの議論から外されます。</li>
+<li>ワーキンググループは、関係者のプライバシーを保護し、利益相反を避けるため、報告を慎重かつ配慮を持って処理するよう努めます。</li>
+</ul>
+</li>
+<li>48時間以内に応答を受け取るはずです（おそらくもっと早く）。（単一のワーキンググループメンバーに連絡することを選択した場合、応答を受け取るまでに時間がかかる場合があります。）</li>
+<li>ワーキンググループは会合を開き、インシデントをレビューし、何が起こったかを判断します。
+<ul>
+<li>インシデントを報告する人の許可を得て、ワーキンググループは他のコミュニティメンバーに連絡して、より多くのコンテキストを得ることができます。</li>
+<li>ワーキンググループは、どのように行動するかを決定します。これらには以下が含まれる場合があります：
+<ul>
+<li>何もしない。</li>
+<li>プライベートまたはパブリックな謝罪の要求。</li>
+<li>プライベートまたはパブリックな警告。</li>
+<li>強制的な休暇（例えば、SlackやGitHubプロジェクトから1週間控えるよう誰かに求める）。</li>
+<li>一部またはすべてのHack Clubスペースからの永久的または一時的な禁止。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>ワーキンググループは元の報告者に連絡して決定を知らせます。</li>
+<li>決定に対する異議申し立ては、ワーキンググループまたはそのメンバーのいずれかに直接行うことができます。</li>
+</ul>
+<p><strong>行動規範とワーキンググループの目標は、可能な限り調和のとれた方法で紛争を解決することであることに注意してください</strong>。ほとんどの場合、問題は礼儀正しい議論と相互の合意によって解決できることを願っています。追放やその他の強制的な措置は、最後の手段としてのみ使用されるべきです。</p>
+<p>行動規範への変更は、<a href="https://github.com/hackclub/hackclub/issues/new">issueを作成する</a>か、このドキュメントにプルリクエストを作成することによって提案されるべきです。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="謝辞">謝辞</h2><a class="sl-anchor-link" href="#謝辞"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “謝辞”</span></a></div>
+<p>これは<a href="https://github.com/golang/go/commit/aa487e66f869785837275ee20441a53888a51bb2">Goの行動規範</a>から適応されました。Goの行動規範の多くの部分は、Django、FreeBSD、およびRustプロジェクトの行動規範文書から採用されていることに注意してください。</p>c:X
+11:X
+11:C
+0:{"buildId":"MVxvIj5OeoMIZ0Lkn1ALH","data":[{"rsc":["$","$1","c",{"children":[["$","$2",null,{"enter":"page","exit":"page","default":"none","children":["$","div",null,{"className":"lg:sl-flex","children":[["$","$L3",null,{"items":[{"slug":"_top","text":"Overview","children":[]},{"slug":"tldr要約","text":"TL;DR（要約）","children":[]},{"slug":"なぜ行動規範が必要なのか","text":"なぜ行動規範が必要なのか？","children":[]},{"slug":"行動規範はどこで適用されるか","text":"行動規範はどこで適用されるか？","children":[]},{"slug":"ハッカーの価値観","text":"ハッカーの価値観","children":[]},{"slug":"歓迎されない行動","text":"歓迎されない行動","children":[]},{"slug":"モデレーションと施行","text":"モデレーションと施行","children":[]},{"slug":"ワーキンググループ","text":"ワーキンググループ","children":[]},{"slug":"問題の報告","text":"問題の報告","children":[]},{"slug":"謝辞","text":"謝辞","children":[]}]}],["$","div",null,{"className":"main-pane","children":["$","main",null,{"lang":"en","dir":"ltr","children":[["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":["$","div",null,{"className":"guide-head plain-head not-content","children":["$undefined",["$","h1",null,{"id":"_top","lang":"ja","children":"行動規範"}],"$undefined","$undefined",["$","nav",null,{"className":"languages not-content","aria-label":"Languages","data-pagefind-ignore":"","children":["$","ul",null,{"children":[["$","li","/conduct/",{"children":["$","$L4",null,{"href":"/conduct/","lang":"en","hrefLang":"en","prefetch":false,"children":"English"}]}],["$","li","/conduct/chinese/",{"children":["$","$L4",null,{"href":"/conduct/chinese/","lang":"zh","hrefLang":"zh","prefetch":false,"children":"中文"}]}],["$","li","/conduct/dutch/",{"children":["$","$L4",null,{"href":"/conduct/dutch/","lang":"nl","hrefLang":"nl","prefetch":false,"children":"Nederlands"}]}],["$","li","/conduct/french/",{"children":["$","$L4",null,{"href":"/conduct/french/","lang":"fr","hrefLang":"fr","prefetch":false,"children":"Français"}]}],["$","li","/conduct/german/",{"children":["$","$L4",null,{"href":"/conduct/german/","lang":"de","hrefLang":"de","prefetch":false,"children":"Deutsch"}]}],["$","li","/conduct/italian/",{"children":["$","$L4",null,{"href":"/conduct/italian/","lang":"it","hrefLang":"it","prefetch":false,"children":"Italiano"}]}],["$","li","/conduct/japanese/",{"children":["$","$L4",null,{"href":"/conduct/japanese/","lang":"ja","hrefLang":"ja","prefetch":false,"aria-current":"page","children":"日本語"}]}],["$","li","/conduct/korean/",{"children":["$","$L4",null,{"href":"/conduct/korean/","lang":"ko","hrefLang":"ko","prefetch":false,"children":"한국어"}]}],["$","li","/conduct/portuguese/",{"children":["$","$L4",null,{"href":"/conduct/portuguese/","lang":"pt","hrefLang":"pt","prefetch":false,"children":"Português"}]}],["$","li","/conduct/spanish/",{"children":["$","$L4",null,{"href":"/conduct/spanish/","lang":"es","hrefLang":"es","prefetch":false,"children":"Español"}]}],["$","li","/conduct/swedish/",{"children":["$","$L4",null,{"href":"/conduct/swedish/","lang":"sv","hrefLang":"sv","prefetch":false,"children":"Svenska"}]}]]}]}]]}]}]}],["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":[[["$","div",null,{"className":"page-body","children":[["$","div",null,{"className":"sl-markdown-content","lang":"ja","dangerouslySetInnerHTML":{"__html":"$5"}}],"$L6"]}],"$undefined"],"$L7"]}]}]]}]}]]}]}],["$L8","$L9"],"$La"]}],"isPartial":"$@b","staleTime":"$c","varyParams":null},{"rsc":"$Ld","isPartial":"$@e","staleTime":"$c","varyParams":null},{"rsc":"$Lf","isPartial":"$@10","staleTime":"$c","varyParams":"$11"},{"rsc":"$L12","isPartial":"$@13","staleTime":"$c","varyParams":null}],"isUpgradeableISRFallback":false,"a":"$@14","rootVaryParams":null,"needsRuntimeRequest":"$@15"}
+16:I[94620,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"ArticleScripts"]
+17:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"OutletBoundary"]
+18:"$Sreact.suspense"
+1a:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"ViewportBoundary"]
+1b:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"MetadataBoundary"]
+1c:I[27201,["/_next/static/chunks/2pbjei0e5584b.js"],"IconMark"]
+1d:I[39756,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+1e:I[37457,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+1f:I[13041,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"Search"]
+20:I[28093,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"ThemeMenu"]
+:HL["/_next/static/media/flag-standalone.2ltiysy_0xk7b.svg","image"]
+6:["$","$L16",null,{"id":"conduct/japanese"}]
+7:["$","footer",null,{"className":"sl-flex","children":["$","div",null,{"className":"meta sl-flex","children":["$undefined","$undefined"]}]}]
+8:["$","script","script-0",{"src":"/_next/static/chunks/1_lkskm9u056r.js","async":true}]
+9:["$","script","script-1",{"src":"/_next/static/chunks/15tifxfsbqmeu.js","async":true}]
+a:["$","$L17",null,{"children":["$","$18",null,{"name":"Next.MetadataOutlet","children":"$@19"}]}]
+d:["$","$1","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L1b",null,{"children":["$","$18",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"行動規範 | Hack Club Workshops"}],["$","meta","1",{"name":"application-name","content":"Hack Club Workshops"}],["$","link","2",{"rel":"canonical","href":"https://workshops.hackclub.com/conduct/"}],["$","link","3",{"rel":"icon","href":"/favicon.png","type":"image/png"}],["$","$L1c","4",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+f:["$","$1","c",{"children":[null,["$","$L1d",null,{"parallelRouterKey":"children","template":["$","$L1e",null,{}]}]]}]
+12:["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/3tuj-y5g2fp72.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/1e21_xfvjqtlk.js","async":true}]],[["$","a",null,{"className":"sl-skip-link","href":"#_top","children":"Skip to content"}],["$","div",null,{"className":"page sl-flex","children":[["$","header",null,{"className":"header","children":["$","div",null,{"className":"header-bar","children":["$undefined",["$","div",null,{"className":"rest","children":["$","div",null,{"className":"header","children":[["$","div",null,{"className":"title-wrapper sl-flex","children":["$","$L4",null,{"href":"/","className":"site-title brand","children":[["$","img",null,{"src":"/_next/static/media/flag-standalone.2ltiysy_0xk7b.svg","width":526,"height":184,"alt":"Hack Club"}],["$","span",null,{"translate":"no","children":"Workshops"}]]}]}],["$","div",null,{"className":"sl-flex print:hidden","children":["$","$L1f",null,{}]}],["$","div",null,{"className":"sl-hidden md:sl-flex print:hidden right-group","children":[["$","div",null,{"className":"sl-flex social-icons","children":[["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides","rel":"me noopener noreferrer","target":"_blank","className":"sl-flex","children":[["$","span",null,{"className":"sr-only","children":"GitHub"}],["$","svg",null,{"className":"sl-icon","aria-hidden":"true","width":"16","height":"16","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"}]}]]}],["$","a",null,{"href":"https://hackclub.com/slack","rel":"me noopener noreferrer","target":"_blank","className":"sl-flex","children":[["$","span",null,{"className":"sr-only","children":"Hack Club Slack"}],["$","svg",null,{"className":"sl-icon","aria-hidden":"true","width":"16","height":"16","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52Zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313ZM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834Zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312Zm10.122 2.521a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834Zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312Zm-2.523 10.122a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52Zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313Z"}]}]]}]]}],["$","$L20",null,{}]]}]]}]}]]}]}],"$undefined",["$","div",null,{"className":"main-frame","children":["$","$L1d",null,{"parallelRouterKey":"children","template":["$","$L1e",null,{}],"notFound":[[["$","a",null,{"className":"sl-skip-link","href":"#_top","children":"Skip to content"}],["$","div",null,{"className":"page sl-flex","children":[["$","header",null,{"className":"header","children":["$","div",null,{"className":"header-bar","children":["$undefined",["$","div",null,{"className":"rest","children":["$","div",null,{"className":"header","children":[["$","div",null,{"className":"title-wrapper sl-flex","children":["$","$L4",null,{"href":"/","className":"site-title brand","children":[["$","img",null,{"src":"/_next/static/media/flag-standalone.2ltiysy_0xk7b.svg","width":526,"height":184,"alt":"Hack Club"}],"$L21"]}]}],"$L22","$L23"]}]}]]}]}],"$undefined","$L24"]}]],[]]}]}]]}]]]}]
+15:true
+25:I[44213,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/0ipt7xlvm4xrg.js","/_next/static/chunks/1e21_xfvjqtlk.js"],"LostGuide"]
+19:null
+21:["$","span",null,{"translate":"no","children":"Workshops"}]
+22:["$","div",null,{"className":"sl-flex print:hidden","children":["$","$L1f",null,{}]}]
+23:["$","div",null,{"className":"sl-hidden md:sl-flex print:hidden right-group","children":[["$","div",null,{"className":"sl-flex social-icons","children":[["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides","rel":"me noopener noreferrer","target":"_blank","className":"sl-flex","children":[["$","span",null,{"className":"sr-only","children":"GitHub"}],["$","svg",null,{"className":"sl-icon","aria-hidden":"true","width":"16","height":"16","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"}]}]]}],["$","a",null,{"href":"https://hackclub.com/slack","rel":"me noopener noreferrer","target":"_blank","className":"sl-flex","children":[["$","span",null,{"className":"sr-only","children":"Hack Club Slack"}],["$","svg",null,{"className":"sl-icon","aria-hidden":"true","width":"16","height":"16","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52Zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313ZM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834Zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312Zm10.122 2.521a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834Zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312Zm-2.523 10.122a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52Zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313Z"}]}]]}]]}],["$","$L20",null,{}]]}]
+24:["$","div",null,{"className":"main-frame","children":["$","$2",null,{"enter":"page","exit":"page","default":"none","children":["$","div",null,{"className":"lg:sl-flex","children":["$undefined",["$","div",null,{"className":"main-pane","children":["$","main",null,{"lang":"en","dir":"ltr","children":[["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container"}]}],["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":[["$","div",null,{"className":"page-body","children":["$","div",null,{"className":"sl-markdown-content","children":["$","div",null,{"className":"standalone not-content","children":[["$","h1",null,{"id":"_top","children":[["$","span",null,{"className":"code","aria-hidden":"true","children":[["$","span",null,{"className":"digit","children":"4"}],["$","span",null,{"className":"digit zero","data-zero":"","children":"0"}],["$","span",null,{"className":"digit","children":"4"}]]}],["$","span",null,{"className":"sr-only","children":"404. "}],["$","span",null,{"className":"line","children":"Sorry, you can't find Heidi or Orpheus here."}]]}],["$","$L25",null,{"children":["$","ul",null,{"className":"actions","children":[["$","li",null,{"children":["$","$L4",null,{"className":"pill main","href":"/","children":"Back to the guides"}]}],["$","li",null,{"children":["$","$L4",null,{"className":"pill","href":"/orpheus/","children":"Meet Orpheus, Hack Club's dinosaur"}]}],["$","li",null,{"children":["$","$L4",null,{"className":"pill","href":"/heidi/","children":"Meet Heidi the raccoon"}]}]]}]}]]}]}]}],["$","footer",null,{"className":"sl-flex","children":["$","div",null,{"className":"meta sl-flex","children":["$undefined","$undefined"]}]}]]}]}]]}]}]]}]}]}]
+c:300
+c:C
+14:0
+e:"$undefined"
+10:"$undefined"
+13:"$undefined"
+b:"$undefined"

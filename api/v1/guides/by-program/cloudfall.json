@@ -1,0 +1,596 @@
+{
+  "apiVersion": "1.1.0",
+  "generatedAt": "2026-12-30T20:27:28.486Z",
+  "count": 10,
+  "guides": [
+    {
+      "slug": "guides/tube-archivist",
+      "title": "Archive YouTube videos with Tube Archivist",
+      "description": "Run your own searchable archive of YouTube videos and channels with Tube Archivist and Docker.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/tube-archivist/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Ad-archer",
+          "github": "AD-Archer"
+        }
+      ],
+      "credits": [
+        {
+          "name": "CloudFALL",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/stern-docs"
+        }
+      ],
+      "topics": [
+        "Web"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": "cloudfall",
+      "program": {
+        "slug": "cloudfall",
+        "name": "CloudFALL",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/cloudfall/",
+        "site": "https://cloudfall.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/cloudfall/icon.png",
+        "logo": "https://guides.dino.icu/programs/cloudfall/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#ec3750"
+      },
+      "source": "https://github.com/hackclub/stern-docs/blob/main/content/cloudfall/guides/tubearchivist.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/tube-archivist.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/pi-hole",
+      "title": "Block ads on your network with Pi-hole",
+      "description": "Run Pi-hole in Docker and test DNS blocking on one device before changing your network.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/pi-hole/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Ad-archer",
+          "github": "AD-Archer"
+        }
+      ],
+      "credits": [
+        {
+          "name": "CloudFALL",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/stern-docs"
+        }
+      ],
+      "topics": [
+        "Web"
+      ],
+      "languages": [
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": "cloudfall",
+      "program": {
+        "slug": "cloudfall",
+        "name": "CloudFALL",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/cloudfall/",
+        "site": "https://cloudfall.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/cloudfall/icon.png",
+        "logo": "https://guides.dino.icu/programs/cloudfall/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#ec3750"
+      },
+      "source": "https://github.com/hackclub/stern-docs/blob/main/content/cloudfall/guides/pi-hole.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/pi-hole.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/jellyfin",
+      "title": "Host your own media server with Jellyfin",
+      "description": "Put your films, shows and music on your own server, and watch them on any device at home.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/jellyfin/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Ad-archer",
+          "github": "AD-Archer"
+        }
+      ],
+      "credits": [
+        {
+          "name": "CloudFALL",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/stern-docs"
+        }
+      ],
+      "topics": [
+        "Web"
+      ],
+      "languages": [
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "cloudfall",
+      "program": {
+        "slug": "cloudfall",
+        "name": "CloudFALL",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/cloudfall/",
+        "site": "https://cloudfall.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/cloudfall/icon.png",
+        "logo": "https://guides.dino.icu/programs/cloudfall/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#ec3750"
+      },
+      "source": "https://github.com/hackclub/stern-docs/blob/main/content/cloudfall/guides/jellyfin.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/jellyfin.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/navidrome",
+      "title": "Host your own music server with Navidrome",
+      "description": "Browse and play your local music collection in a browser with Navidrome and Docker.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/navidrome/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Ad-archer",
+          "github": "AD-Archer"
+        }
+      ],
+      "credits": [
+        {
+          "name": "CloudFALL",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/stern-docs"
+        }
+      ],
+      "topics": [
+        "Web",
+        "Terminal"
+      ],
+      "languages": [
+        "Bash",
+        "YAML"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "cloudfall",
+      "program": {
+        "slug": "cloudfall",
+        "name": "CloudFALL",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/cloudfall/",
+        "site": "https://cloudfall.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/cloudfall/icon.png",
+        "logo": "https://guides.dino.icu/programs/cloudfall/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#ec3750"
+      },
+      "source": "https://github.com/hackclub/stern-docs/blob/main/content/cloudfall/guides/navidrome.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/navidrome.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/immich",
+      "title": "Host your own photo library with Immich",
+      "description": "Start your own photo library with Docker, upload a first photo and back it up.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/immich/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Ad-archer",
+          "github": "AD-Archer"
+        }
+      ],
+      "credits": [
+        {
+          "name": "CloudFALL",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/stern-docs"
+        }
+      ],
+      "topics": [
+        "Web"
+      ],
+      "languages": [
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": "cloudfall",
+      "program": {
+        "slug": "cloudfall",
+        "name": "CloudFALL",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/cloudfall/",
+        "site": "https://cloudfall.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/cloudfall/icon.png",
+        "logo": "https://guides.dino.icu/programs/cloudfall/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#ec3750"
+      },
+      "source": "https://github.com/hackclub/stern-docs/blob/main/content/cloudfall/guides/immich.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/immich.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/persisting-container-data",
+      "title": "Persisting container data",
+      "description": "Keep a container's data when the container is deleted: Docker volumes, bind mounts, Docker Compose, backups, and which one to use.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/persisting-container-data/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Ad-archer",
+          "github": "AD-Archer"
+        }
+      ],
+      "credits": [
+        {
+          "name": "CloudFALL",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/stern-docs"
+        }
+      ],
+      "topics": [
+        "Web",
+        "Terminal"
+      ],
+      "languages": [
+        "Bash",
+        "YAML"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "cloudfall",
+      "program": {
+        "slug": "cloudfall",
+        "name": "CloudFALL",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/cloudfall/",
+        "site": "https://cloudfall.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/cloudfall/icon.png",
+        "logo": "https://guides.dino.icu/programs/cloudfall/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#ec3750"
+      },
+      "source": "https://github.com/hackclub/stern-docs/blob/main/content/cloudfall/guides/persisting-container-data.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/persisting-container-data.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/minecraft-server",
+      "title": "Run your own Minecraft server",
+      "description": "Host your own Minecraft server with Paper and Docker Compose, and manage updates, backups, access, and plugins.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/minecraft-server/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Ad-archer",
+          "github": "AD-Archer"
+        }
+      ],
+      "credits": [
+        {
+          "name": "CloudFALL",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/stern-docs"
+        }
+      ],
+      "topics": [
+        "Web",
+        "Games"
+      ],
+      "languages": [
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "cloudfall",
+      "program": {
+        "slug": "cloudfall",
+        "name": "CloudFALL",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/cloudfall/",
+        "site": "https://cloudfall.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/cloudfall/icon.png",
+        "logo": "https://guides.dino.icu/programs/cloudfall/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#ec3750"
+      },
+      "source": "https://github.com/hackclub/stern-docs/blob/main/content/cloudfall/guides/minecraft-server.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/minecraft-server.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/cloudfall-self-hosting-basics",
+      "title": "Self-hosting basics",
+      "description": "Set up a small home server with Docker Compose, reach it safely with Tailscale, and keep a separate backup.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/cloudfall-self-hosting-basics/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Archer",
+          "github": "AD-Archer"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Web"
+      ],
+      "languages": [
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": "cloudfall",
+      "program": {
+        "slug": "cloudfall",
+        "name": "CloudFALL",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/cloudfall/",
+        "site": "https://cloudfall.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/cloudfall/icon.png",
+        "logo": "https://guides.dino.icu/programs/cloudfall/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#ec3750"
+      },
+      "source": "https://sterndocs.hackclub.com/cloudfall/self-hosting-basics",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/cloudfall-self-hosting-basics.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/stern-docs-syncthing",
+      "title": "Syncthing",
+      "description": "Keep folders in sync across your devices with Syncthing, peer to peer.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/stern-docs-syncthing/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club",
+          "github": "hackclub"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "cloudfall",
+      "program": {
+        "slug": "cloudfall",
+        "name": "CloudFALL",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/cloudfall/",
+        "site": "https://cloudfall.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/cloudfall/icon.png",
+        "logo": "https://guides.dino.icu/programs/cloudfall/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#ec3750"
+      },
+      "source": "https://github.com/hackclub/stern-docs/blob/main/content/cloudfall/guides/syncthing.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/stern-docs-syncthing.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/what-is-a-container",
+      "title": "What is a container?",
+      "description": "Run a web server in a Docker container, open it in your browser and stop it from the terminal.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/what-is-a-container/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Ad-archer",
+          "github": "AD-Archer"
+        }
+      ],
+      "credits": [
+        {
+          "name": "CloudFALL",
+          "for": "the program it was first written for (ended)",
+          "url": "https://github.com/hackclub/stern-docs"
+        }
+      ],
+      "topics": [
+        "Web"
+      ],
+      "languages": [
+        "Bash"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "cloudfall",
+      "program": {
+        "slug": "cloudfall",
+        "name": "CloudFALL",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/cloudfall/",
+        "site": "https://cloudfall.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/cloudfall/icon.png",
+        "logo": "https://guides.dino.icu/programs/cloudfall/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#ec3750"
+      },
+      "source": "https://github.com/hackclub/stern-docs/blob/main/content/cloudfall/guides/what-is-a-container.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/what-is-a-container.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

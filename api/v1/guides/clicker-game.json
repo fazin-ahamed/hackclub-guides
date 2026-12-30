@@ -1,0 +1,50 @@
+{
+  "slug": "guides/clicker-game",
+  "title": "Clicker Game",
+  "description": "Build your own clicker game using React!",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/clicker-game/",
+  "external": null,
+  "authors": [
+    {
+      "name": "jasonappah",
+      "github": "jasonappah"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games",
+    "Web"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/clicker_game/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-30",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fe8-ab01-78d0-ae9b-abaf1079a3ff/0screen_shot_2020-12-26_at_12.20.26_am.png",
+  "cover": "https://cdn.hackclub.com/01a28fe8-ab01-78d0-ae9b-abaf1079a3ff/0screen_shot_2020-12-26_at_12.20.26_am.png",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [
+    {
+      "locale": "es-xl",
+      "url": "https://guides.dino.icu/guides/clicker-game/es-xl/"
+    }
+  ],
+  "buildNext": [],
+  "finish": true
+}

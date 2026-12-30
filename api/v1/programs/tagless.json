@@ -1,0 +1,23 @@
+{
+  "slug": "tagless",
+  "name": "Tagless",
+  "description": "Ship a website without writing HTML tags and get a luggage tag. It ended in 2026.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/tagless/",
+  "site": "https://tagless.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/tagless/icon.png",
+  "logo": "https://guides.dino.icu/programs/tagless/logo.webp",
+  "art": "The logo and background are from the program's listing on hackclub.com/programs, and the icon is from its own site.",
+  "color": "#ffffff",
+  "submit": null,
+  "help": {
+    "channel": "tagless",
+    "url": "https://hackclub.slack.com/archives/C0B620CBDDW"
+  },
+  "guideCount": 3,
+  "guideSlugs": [
+    "guides/tagless-canvas-snake",
+    "guides/tagless-css-only-site",
+    "guides/tagless-react-canvas-counter"
+  ]
+}

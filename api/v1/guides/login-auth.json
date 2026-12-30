@@ -1,0 +1,51 @@
+{
+  "slug": "guides/login-auth",
+  "title": "Web Login",
+  "description": "Build a secure web login page using Firebase & JavaScript.",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/login-auth/",
+  "external": null,
+  "authors": [
+    {
+      "name": "tanishq-soni",
+      "github": "tanishq-soni"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript",
+    "HTML",
+    "CSS"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/login_auth/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": "2026-12-27",
+  "unverified": false,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/019e0761-f957-7667-a508-5e6bb5af0f27/unknown-2__1___1_.png",
+  "cover": "https://cdn.hackclub.com/019e0761-f957-7667-a508-5e6bb5af0f27/unknown-2__1___1_.png",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [
+    {
+      "locale": "pt-br",
+      "url": "https://guides.dino.icu/guides/login-auth/pt-br/"
+    }
+  ],
+  "buildNext": [],
+  "finish": true
+}

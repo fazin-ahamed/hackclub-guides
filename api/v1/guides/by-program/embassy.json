@@ -1,0 +1,66 @@
+{
+  "apiVersion": "1.1.0",
+  "generatedAt": "2026-12-30T20:27:28.486Z",
+  "count": 1,
+  "guides": [
+    {
+      "slug": "guides/embassy-git-and-github",
+      "title": "Git and GitHub from the terminal",
+      "description": "Install Git, clone a repository, commit, branch and fix common mistakes.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/embassy-git-and-github/",
+      "external": null,
+      "authors": [
+        {
+          "name": "cloudglides"
+        }
+      ],
+      "credits": [
+        {
+          "name": "Utkarsh Chandel",
+          "for": "the .gitignore example, from Alchemize's Git guide",
+          "url": "https://github.com/hackclub/Alchemize"
+        }
+      ],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [
+        "Git"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "embassy",
+      "program": {
+        "slug": "embassy",
+        "name": "Embassy",
+        "status": "running",
+        "url": "https://guides.dino.icu/ysws/embassy/",
+        "site": "https://embassy.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/embassy/icon.png",
+        "logo": "https://guides.dino.icu/programs/embassy/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#000000"
+      },
+      "source": "https://github.com/hackclub/embassy/blob/main/content/guides/git-and-github.md",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/embassy-git-and-github.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    }
+  ]
+}

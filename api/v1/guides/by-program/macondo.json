@@ -1,0 +1,212 @@
+{
+  "apiVersion": "1.1.0",
+  "generatedAt": "2026-12-30T20:27:28.486Z",
+  "count": 4,
+  "guides": [
+    {
+      "slug": "guides/get-your-own-domain",
+      "title": "Get your own domain",
+      "description": "Connect your deployed site to a dino.icu subdomain with a pull request to hackclub/dns.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/get-your-own-domain/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Macondo"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Web"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "30 minutes plus the review",
+      "minutes": 30,
+      "ysws": "macondo",
+      "program": {
+        "slug": "macondo",
+        "name": "Macondo",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/macondo/",
+        "site": "https://macondo.hackclub.com",
+        "icon": null,
+        "logo": "https://guides.dino.icu/programs/macondo/logo.webp",
+        "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events).",
+        "color": "#3a5a40"
+      },
+      "source": "https://macondo.hackclub.com/docs/pull-request-guide",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/get-your-own-domain.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/macondo-hardware-tools-and-software",
+      "title": "Hardware tools and software",
+      "description": "Choose browser-based or desktop CAD and PCB tools for a hardware project.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/macondo-hardware-tools-and-software/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools",
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "15 minutes",
+      "minutes": 15,
+      "ysws": "macondo",
+      "program": {
+        "slug": "macondo",
+        "name": "Macondo",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/macondo/",
+        "site": "https://macondo.hackclub.com",
+        "icon": null,
+        "logo": "https://guides.dino.icu/programs/macondo/logo.webp",
+        "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events).",
+        "color": "#3a5a40"
+      },
+      "source": "https://github.com/hackclub/macondo/blob/main/content/docs/en/hardware-setup.md",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/macondo-hardware-tools-and-software.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/learn-how-to-use-an-api",
+      "title": "Learn how to use an API",
+      "description": "Build a new-tab page with NASA's photo of the day, a live clock and your local weather, and learn to call REST APIs.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/learn-how-to-use-an-api/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Macondo"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Web"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1.5 hours",
+      "minutes": 90,
+      "ysws": "macondo",
+      "program": {
+        "slug": "macondo",
+        "name": "Macondo",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/macondo/",
+        "site": "https://macondo.hackclub.com",
+        "icon": null,
+        "logo": "https://guides.dino.icu/programs/macondo/logo.webp",
+        "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events).",
+        "color": "#3a5a40"
+      },
+      "source": "https://macondo.hackclub.com/docs/api-homepage",
+      "license": null,
+      "lastChecked": "2026-12-30",
+      "unverified": false,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/learn-how-to-use-an-api.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    },
+    {
+      "slug": "guides/software-setup",
+      "title": "Software setup",
+      "description": "Install GitHub Desktop and VS Code, edit a README, and publish your first commit.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/software-setup/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Macondo"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Tools"
+      ],
+      "languages": [],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "macondo",
+      "program": {
+        "slug": "macondo",
+        "name": "Macondo",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/macondo/",
+        "site": "https://macondo.hackclub.com",
+        "icon": null,
+        "logo": "https://guides.dino.icu/programs/macondo/logo.webp",
+        "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events).",
+        "color": "#3a5a40"
+      },
+      "source": "https://macondo.hackclub.com/docs/environment",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/software-setup.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    }
+  ]
+}

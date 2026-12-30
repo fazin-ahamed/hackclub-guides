@@ -1,0 +1,61 @@
+{
+  "slug": "guides/flight-controller",
+  "title": "Flight Controller",
+  "description": "Design an STM32 flight controller PCB in KiCad and test the prototype over USB serial.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/flight-controller/",
+  "external": null,
+  "authors": [
+    {
+      "name": "NotARoomba"
+    },
+    {
+      "name": "Aarav J",
+      "github": "aaravjhamb"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "PCB",
+    "Hardware"
+  ],
+  "languages": [
+    "C",
+    "Python"
+  ],
+  "tags": [
+    "stm32"
+  ],
+  "difficulty": "advanced",
+  "time": "15 hours",
+  "minutes": 900,
+  "ysws": "forge",
+  "program": {
+    "slug": "forge",
+    "name": "Forge",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/forge/",
+    "site": "https://forge.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/forge/icon.png",
+    "logo": "https://guides.dino.icu/programs/forge/logo.webp",
+    "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
+    "color": "#f6efe6"
+  },
+  "source": "https://github.com/hackclub/forge/blob/main/guides/flightcontroller/guide.md",
+  "license": "none",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/flight-controller.svg",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": true
+}

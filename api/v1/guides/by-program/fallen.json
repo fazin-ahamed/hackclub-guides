@@ -1,0 +1,572 @@
+{
+  "apiVersion": "1.1.0",
+  "generatedAt": "2026-12-30T20:27:28.486Z",
+  "count": 10,
+  "guides": [
+    {
+      "slug": "guides/fallen-firmware-draw-it-and-run-it",
+      "title": "Tamagotchi firmware: Draw it and run it",
+      "description": "Turn pixel art into sprites for your pet, then upload the finished sketch and test all three buttons.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/fallen-firmware-draw-it-and-run-it/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [
+        "C++"
+      ],
+      "tags": [
+        "xiao esp32-c3",
+        "arduino"
+      ],
+      "difficulty": "intermediate",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "fallen",
+      "program": {
+        "slug": "fallen",
+        "name": "Fallen",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/fallen/",
+        "site": "https://fallen.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/fallen/icon.png",
+        "logo": "https://guides.dino.icu/programs/fallen/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#E98C21"
+      },
+      "source": "https://github.com/hackclub/fallen/blob/main/platform/app/frontend/guides/tamagotchi-firmware/draw-it-and-run-it.mdx",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/fallen-firmware-draw-it-and-run-it.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [
+        "guides/markdown-files"
+      ],
+      "finish": true
+    },
+    {
+      "slug": "guides/fallen-firmware-make-it-react",
+      "title": "Tamagotchi firmware: Make it react",
+      "description": "Make your pet's stats fall over time, and let the buttons bring them back up.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/fallen-firmware-make-it-react/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [
+        "C++"
+      ],
+      "tags": [
+        "xiao esp32-c3",
+        "arduino"
+      ],
+      "difficulty": "intermediate",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": "fallen",
+      "program": {
+        "slug": "fallen",
+        "name": "Fallen",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/fallen/",
+        "site": "https://fallen.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/fallen/icon.png",
+        "logo": "https://guides.dino.icu/programs/fallen/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#E98C21"
+      },
+      "source": "https://github.com/hackclub/fallen/blob/main/platform/app/frontend/guides/tamagotchi-firmware/make-it-react.mdx",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/fallen-firmware-make-it-react.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [
+        "guides/fallen-firmware-draw-it-and-run-it"
+      ],
+      "finish": true
+    },
+    {
+      "slug": "guides/fallen-firmware-match-the-pins-to-your-schematic",
+      "title": "Tamagotchi firmware: Match the pins to your schematic",
+      "description": "Read the pin numbers from your schematic, so the code talks to the right parts.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/fallen-firmware-match-the-pins-to-your-schematic/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [
+        "C++"
+      ],
+      "tags": [
+        "xiao esp32-c3",
+        "arduino"
+      ],
+      "difficulty": "beginner",
+      "time": "15 minutes",
+      "minutes": 15,
+      "ysws": "fallen",
+      "program": {
+        "slug": "fallen",
+        "name": "Fallen",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/fallen/",
+        "site": "https://fallen.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/fallen/icon.png",
+        "logo": "https://guides.dino.icu/programs/fallen/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#E98C21"
+      },
+      "source": "https://github.com/hackclub/fallen/blob/main/platform/app/frontend/guides/tamagotchi-firmware/match-the-pins-to-your-schematic.mdx",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/fallen-firmware-match-the-pins-to-your-schematic.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [
+        "guides/fallen-firmware-set-up-the-pet"
+      ],
+      "finish": true
+    },
+    {
+      "slug": "guides/fallen-firmware-set-up-the-arduino-ide",
+      "title": "Tamagotchi firmware: Set up the Arduino IDE",
+      "description": "Install the Arduino IDE and get it ready for the board in your Tamagotchi.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/fallen-firmware-set-up-the-arduino-ide/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [
+        "C++"
+      ],
+      "tags": [
+        "xiao esp32-c3",
+        "arduino"
+      ],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "fallen",
+      "program": {
+        "slug": "fallen",
+        "name": "Fallen",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/fallen/",
+        "site": "https://fallen.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/fallen/icon.png",
+        "logo": "https://guides.dino.icu/programs/fallen/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#E98C21"
+      },
+      "source": "https://github.com/hackclub/fallen/blob/main/platform/app/frontend/guides/tamagotchi-firmware/set-up-the-arduino-ide.mdx",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/fallen-firmware-set-up-the-arduino-ide.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [
+        "guides/fallen-firmware-match-the-pins-to-your-schematic"
+      ],
+      "finish": true
+    },
+    {
+      "slug": "guides/fallen-firmware-set-up-the-pet",
+      "title": "Tamagotchi firmware: Set up the pet",
+      "description": "Add the required includes and configure the display and pin constants.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/fallen-firmware-set-up-the-pet/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [
+        "C++"
+      ],
+      "tags": [
+        "xiao esp32-c3",
+        "arduino"
+      ],
+      "difficulty": "intermediate",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": "fallen",
+      "program": {
+        "slug": "fallen",
+        "name": "Fallen",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/fallen/",
+        "site": "https://fallen.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/fallen/icon.png",
+        "logo": "https://guides.dino.icu/programs/fallen/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#E98C21"
+      },
+      "source": "https://github.com/hackclub/fallen/blob/main/platform/app/frontend/guides/tamagotchi-firmware/set-up-the-pet.mdx",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/fallen-firmware-set-up-the-pet.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [
+        "guides/fallen-firmware-make-it-react"
+      ],
+      "finish": true
+    },
+    {
+      "slug": "guides/fallen-tamagotchi-customize-your-board",
+      "title": "Tamagotchi: Customize your board",
+      "description": "Add your own name and art to your Tamagotchi board, then look at it in 3D.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/fallen-tamagotchi-customize-your-board/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [
+        "xiao esp32-c3"
+      ],
+      "difficulty": "beginner",
+      "time": "15 minutes",
+      "minutes": 15,
+      "ysws": "fallen",
+      "program": {
+        "slug": "fallen",
+        "name": "Fallen",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/fallen/",
+        "site": "https://fallen.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/fallen/icon.png",
+        "logo": "https://guides.dino.icu/programs/fallen/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#E98C21"
+      },
+      "source": "https://github.com/hackclub/fallen/blob/main/platform/app/frontend/guides/tamagotchi/finish.mdx",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/fallen-tamagotchi-customize-your-board.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [
+        "guides/fallen-firmware-set-up-the-arduino-ide"
+      ],
+      "finish": true
+    },
+    {
+      "slug": "guides/fallen-tamagotchi-design-the-board",
+      "title": "Tamagotchi: Design the board",
+      "description": "Place the parts of your Tamagotchi on a PCB and connect them with traces.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/fallen-tamagotchi-design-the-board/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [
+        "xiao esp32-c3"
+      ],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "fallen",
+      "program": {
+        "slug": "fallen",
+        "name": "Fallen",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/fallen/",
+        "site": "https://fallen.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/fallen/icon.png",
+        "logo": "https://guides.dino.icu/programs/fallen/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#E98C21"
+      },
+      "source": "https://github.com/hackclub/fallen/blob/main/platform/app/frontend/guides/tamagotchi/pcb.mdx",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/fallen-tamagotchi-design-the-board.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [
+        "guides/fallen-tamagotchi-customize-your-board"
+      ],
+      "finish": true
+    },
+    {
+      "slug": "guides/fallen-tamagotchi-draw-the-schematic",
+      "title": "Tamagotchi: Draw the schematic",
+      "description": "Draw the wiring diagram of your Tamagotchi in KiCad: the screen, buttons and battery.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/fallen-tamagotchi-draw-the-schematic/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [
+        "xiao esp32-c3"
+      ],
+      "difficulty": "beginner",
+      "time": "2 hours",
+      "minutes": 120,
+      "ysws": "fallen",
+      "program": {
+        "slug": "fallen",
+        "name": "Fallen",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/fallen/",
+        "site": "https://fallen.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/fallen/icon.png",
+        "logo": "https://guides.dino.icu/programs/fallen/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#E98C21"
+      },
+      "source": "https://github.com/hackclub/fallen/blob/main/platform/app/frontend/guides/tamagotchi/schematic.mdx",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/fallen-tamagotchi-draw-the-schematic.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [
+        "guides/fallen-tamagotchi-design-the-board"
+      ],
+      "finish": true
+    },
+    {
+      "slug": "guides/fallen-tamagotchi-how-to-make-your-own-tamagotchi-pet",
+      "title": "Tamagotchi: How to make your own Tamagotchi pet",
+      "description": "Design a real circuit board for your own Tamagotchi, with a screen, three buttons and a battery. No experience needed.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/fallen-tamagotchi-how-to-make-your-own-tamagotchi-pet/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [
+        "xiao esp32-c3"
+      ],
+      "difficulty": "beginner",
+      "time": "5 minutes",
+      "minutes": 5,
+      "ysws": "fallen",
+      "program": {
+        "slug": "fallen",
+        "name": "Fallen",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/fallen/",
+        "site": "https://fallen.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/fallen/icon.png",
+        "logo": "https://guides.dino.icu/programs/fallen/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#E98C21"
+      },
+      "source": "https://github.com/hackclub/fallen/blob/main/platform/app/frontend/guides/tamagotchi/overview.mdx",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/fallen-tamagotchi-how-to-make-your-own-tamagotchi-pet.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [
+        "guides/fallen-tamagotchi-setup"
+      ],
+      "finish": true
+    },
+    {
+      "slug": "guides/fallen-tamagotchi-setup",
+      "title": "Tamagotchi: Setup",
+      "description": "Install KiCad and the part libraries you need to design your Tamagotchi's board.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/fallen-tamagotchi-setup/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Hack Club"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Hardware"
+      ],
+      "languages": [],
+      "tags": [
+        "xiao esp32-c3"
+      ],
+      "difficulty": "beginner",
+      "time": "30 minutes",
+      "minutes": 30,
+      "ysws": "fallen",
+      "program": {
+        "slug": "fallen",
+        "name": "Fallen",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/fallen/",
+        "site": "https://fallen.hackclub.com",
+        "icon": "https://guides.dino.icu/programs/fallen/icon.png",
+        "logo": "https://guides.dino.icu/programs/fallen/logo.webp",
+        "art": "The icon is the program's own site icon.",
+        "color": "#E98C21"
+      },
+      "source": "https://github.com/hackclub/fallen/blob/main/platform/app/frontend/guides/tamagotchi/setup.mdx",
+      "license": "none",
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/fallen-tamagotchi-setup.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [
+        "guides/fallen-tamagotchi-draw-the-schematic"
+      ],
+      "finish": true
+    }
+  ]
+}

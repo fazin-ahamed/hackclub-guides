@@ -1,0 +1,18 @@
+{
+  "slug": "boot",
+  "name": "Boot",
+  "description": "Build an OS, get hardware to run it.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/boot/",
+  "site": "https://boot.hackclub.com",
+  "icon": null,
+  "logo": null,
+  "art": null,
+  "color": "#111827",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/bootos-make-a-bootloader"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "dongle",
+  "name": "Dongle",
+  "description": "Design a PCB that plugs into your laptop, get prizes!",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/dongle/",
+  "site": "https://dongle.hackclub.com",
+  "icon": null,
+  "logo": null,
+  "art": null,
+  "color": "#14532d",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/usb-led-dongle"
+  ]
+}

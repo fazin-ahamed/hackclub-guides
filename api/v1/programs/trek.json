@@ -1,0 +1,18 @@
+{
+  "slug": "trek",
+  "name": "Trek",
+  "description": "Design and build a hardware project for land, water or air.",
+  "status": "upcoming",
+  "url": "https://guides.dino.icu/ysws/trek/",
+  "site": "https://ysws-sigma.vercel.app/",
+  "icon": "https://raw.githubusercontent.com/hackclub/trek-ysws/main/images/logo.png",
+  "logo": "https://raw.githubusercontent.com/hackclub/trek-ysws/main/images/logo.png",
+  "art": "The icon and logo link to Trek's image asset in its official repository.",
+  "color": "#338eda",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/trek-journaling"
+  ]
+}

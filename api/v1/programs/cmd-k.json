@@ -1,0 +1,18 @@
+{
+  "slug": "cmd-k",
+  "name": "cmd + k",
+  "description": "Build a Raycast extension, get Raycast Pro and stickers.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/cmd-k/",
+  "site": "https://cmd-k.hackclub.com",
+  "icon": null,
+  "logo": null,
+  "art": null,
+  "color": "#ff6363",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/raycast-extension-macos"
+  ]
+}

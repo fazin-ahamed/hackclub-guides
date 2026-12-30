@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8492a6"/><stop offset="1" stop-color="#5f6b7c"/></linearGradient>
+<pattern id="d" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#fff" opacity="0.16"/></pattern>
+</defs>
+<rect width="800" height="450" fill="url(#g)"/>
+<rect width="800" height="450" fill="url(#d)"/>
+<circle transform="translate(24 373) rotate(8)" r="48.75" fill="none" stroke="#ffffff" stroke-width="16.714285714285715" opacity="0.21"/>
+<circle transform="translate(666 87) rotate(68)" r="34.5" fill="#ffffff" opacity="0.16"/>
+<path transform="translate(219 140) rotate(82)" d="M0 -50L45 28.125L-45 28.125Z" fill="#338eda" stroke="#338eda" stroke-width="11.25" stroke-linejoin="round" opacity="0.9"/>
+<circle transform="translate(663 149) rotate(79)" r="63.5" fill="#ffffff" opacity="0.14"/>
+<circle transform="translate(111 273) rotate(85)" r="63.75" fill="none" stroke="#ffffff" stroke-width="21.857142857142858" opacity="0.16"/>
+<circle cx="406" cy="235" r="86" fill="#000" opacity="0.12"/>
+<circle cx="400" cy="225" r="86" fill="#fff"/>
+<svg x="354" y="179" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="92" height="92" fill="none" overflow="visible" style="color:#8492a6"><g data-l="all"><g data-l="handle"><path d="M8.75 8.75V7A3.25 3.25 0 0 1 15.25 7V8.75" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></g><g data-l="box"><path d="M1.75 14.15C1.75 11.921 1.75 10.507 2.629 9.629C3.507 8.75 4.921 8.75 7.15 8.75L16.85 8.75C19.079 8.75 20.493 8.75 21.371 9.629C22.25 10.507 22.25 11.921 22.25 14.15L22.25 14.85C22.25 17.079 22.25 18.493 21.371 19.371C20.493 20.25 19.079 20.25 16.85 20.25L7.15 20.25C4.921 20.25 3.507 20.25 2.629 19.371C1.75 18.493 1.75 17.079 1.75 14.85Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></g><g data-l="lid"><path d="M1.75 13L22.25 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></g><g data-l="latch"><path d="M10 13.8C10 13.057 10 12.586 10.293 12.293C10.586 12 11.057 12 11.8 12L12.2 12C12.943 12 13.414 12 13.707 12.293C14 12.586 14 13.057 14 13.8L14 14.2C14 14.943 14 15.414 13.707 15.707C13.414 16 12.943 16 12.2 16L11.8 16C11.057 16 10.586 16 10.293 15.707C10 15.414 10 14.943 10 14.2Z" fill="currentColor"/></g></g></svg>
+</svg>

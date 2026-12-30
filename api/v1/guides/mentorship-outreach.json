@@ -1,0 +1,42 @@
+{
+  "slug": "guides/mentorship-outreach",
+  "title": "Emailing Mentors",
+  "description": "Write to people you look up to and ask them to mentor your club.",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/mentorship-outreach/",
+  "external": null,
+  "authors": [
+    {
+      "name": "SamNChiet",
+      "github": "SamNChiet"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Clubs"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/mentorship_outreach/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/mentorship-outreach.svg",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": false
+}

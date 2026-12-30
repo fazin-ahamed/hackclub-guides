@@ -1,0 +1,52 @@
+{
+  "slug": "guides/shredder-beepbox-guide",
+  "title": "BeepBox guide",
+  "description": "Use BeepBox to set up a song, edit patterns and notes, choose instruments and export audio for a game.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/shredder-beepbox-guide/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Kibb"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games",
+    "Tools"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": "shredder",
+  "program": {
+    "slug": "shredder",
+    "name": "Shredder",
+    "status": "running",
+    "url": "https://guides.dino.icu/ysws/shredder/",
+    "site": "https://shredder.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/shredder/icon.png",
+    "logo": "https://guides.dino.icu/programs/shredder/logo-api.webp",
+    "art": "The icon is the program's own site icon.",
+    "color": "#DD1440"
+  },
+  "source": "https://shredder.hackclub.com/guides/music/beepbox",
+  "license": "none",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/shredder-beepbox-guide.svg",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": false
+}

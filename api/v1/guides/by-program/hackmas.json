@@ -1,0 +1,278 @@
+{
+  "apiVersion": "1.1.0",
+  "generatedAt": "2026-12-30T20:27:28.486Z",
+  "count": 5,
+  "guides": [
+    {
+      "slug": "guides/selenium-cookie-clicker",
+      "title": "Automate Cookie Clicker with Python and Selenium",
+      "description": "Write a script that drives a real browser to click cookies and buy buildings.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/selenium-cookie-clicker/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Aditya"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Bots",
+        "Tools"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "45 minutes",
+      "minutes": 45,
+      "ysws": "hackmas",
+      "program": {
+        "slug": "hackmas",
+        "name": "Hackmas",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/hackmas/",
+        "site": null,
+        "icon": null,
+        "logo": null,
+        "art": null,
+        "color": "#14532d"
+      },
+      "source": "https://github.com/hackclub/hackmas-day-8/blob/main/README.md",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/selenium-cookie-clicker.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/flask-gift-list-app",
+      "title": "Build a full stack app with Flask",
+      "description": "Make a gift list with a web page, a Flask API, a SQLite database and rate limiting, then deploy it.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/flask-gift-list-app/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Niko Yu"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Web"
+      ],
+      "languages": [
+        "Python",
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "4 hours",
+      "minutes": 240,
+      "ysws": "hackmas",
+      "program": {
+        "slug": "hackmas",
+        "name": "Hackmas",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/hackmas/",
+        "site": null,
+        "icon": null,
+        "logo": null,
+        "art": null,
+        "color": "#14532d"
+      },
+      "source": "https://github.com/hackclub/hackmas-day-5/blob/main/README.md",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/flask-gift-list-app.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/love2d-runner-game",
+      "title": "Build a runner game in LÖVE with Lua",
+      "description": "Make an endless runner with jumping, obstacles, collisions and a score.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/love2d-runner-game/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Ivie"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Games"
+      ],
+      "languages": [
+        "Lua"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "hackmas",
+      "program": {
+        "slug": "hackmas",
+        "name": "Hackmas",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/hackmas/",
+        "site": null,
+        "icon": null,
+        "logo": null,
+        "art": null,
+        "color": "#14532d"
+      },
+      "source": "https://github.com/hackclub/hackmas-day-10/blob/main/README.md",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/love2d-runner-game.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/hono-drizzle-api",
+      "title": "Build your own API with Hono, SQLite and Drizzle",
+      "description": "Write a small web API in TypeScript that stores its data in a SQLite database.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/hono-drizzle-api/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Deployor"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Web"
+      ],
+      "languages": [
+        "TypeScript"
+      ],
+      "tags": [],
+      "difficulty": "intermediate",
+      "time": "1.5 hours",
+      "minutes": 90,
+      "ysws": "hackmas",
+      "program": {
+        "slug": "hackmas",
+        "name": "Hackmas",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/hackmas/",
+        "site": null,
+        "icon": null,
+        "logo": null,
+        "art": null,
+        "color": "#14532d"
+      },
+      "source": "https://github.com/hackclub/hackmas-day-4/blob/main/README.md",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/hono-drizzle-api.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": false
+    },
+    {
+      "slug": "guides/interactive-christmas-tree",
+      "title": "Make an interactive Christmas tree website",
+      "description": "Use HTML, CSS and JavaScript to build a tree that you can decorate in the browser.",
+      "type": "guide",
+      "url": "https://guides.dino.icu/guides/interactive-christmas-tree/",
+      "external": null,
+      "authors": [
+        {
+          "name": "Astra"
+        }
+      ],
+      "credits": [],
+      "topics": [
+        "Web"
+      ],
+      "languages": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "tags": [],
+      "difficulty": "beginner",
+      "time": "1 hour",
+      "minutes": 60,
+      "ysws": "hackmas",
+      "program": {
+        "slug": "hackmas",
+        "name": "Hackmas",
+        "status": "ended",
+        "url": "https://guides.dino.icu/ysws/hackmas/",
+        "site": null,
+        "icon": null,
+        "logo": null,
+        "art": null,
+        "color": "#14532d"
+      },
+      "source": "https://github.com/hackclub/hackmas-day-7/blob/main/README.md",
+      "license": null,
+      "lastChecked": null,
+      "unverified": true,
+      "outdated": false,
+      "thumbnail": null,
+      "cover": "https://guides.dino.icu/covers/interactive-christmas-tree.svg",
+      "slides": null,
+      "slidesSource": null,
+      "slidesPdf": null,
+      "notes": null,
+      "poster": null,
+      "video": null,
+      "parts": [],
+      "translations": [],
+      "buildNext": [],
+      "finish": true
+    }
+  ]
+}

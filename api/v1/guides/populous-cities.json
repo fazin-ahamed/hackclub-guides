@@ -1,0 +1,44 @@
+{
+  "slug": "guides/populous-cities",
+  "title": "Populous Cities",
+  "description": "Map the 50 largest city populations in the GeoNames dataset using React Leaflet.",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/populous-cities/",
+  "external": null,
+  "authors": [
+    {
+      "name": "faisalsayed10",
+      "github": "faisalsayed10"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/populous_cities/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fee-93b5-7159-a41f-179ebf8ed469/0image.png",
+  "cover": "https://cdn.hackclub.com/01a28fee-93b5-7159-a41f-179ebf8ed469/0image.png",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": true
+}

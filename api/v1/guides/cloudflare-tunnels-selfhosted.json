@@ -1,0 +1,61 @@
+{
+  "slug": "guides/cloudflare-tunnels-selfhosted",
+  "title": "Put your API online with Cloudflare Tunnel",
+  "description": "Give the API on your own computer a public address with Cloudflare Tunnel or ngrok, with or without a domain.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/cloudflare-tunnels-selfhosted/",
+  "external": null,
+  "authors": [
+    {
+      "name": "Sahil Deshmukh",
+      "github": "sadeshmukh"
+    }
+  ],
+  "credits": [
+    {
+      "name": "RaspAPI",
+      "for": "the program it was first written for (ended)",
+      "url": "https://github.com/hackclub/raspapi"
+    }
+  ],
+  "topics": [
+    "Web",
+    "Terminal"
+  ],
+  "languages": [
+    "Bash"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": "raspapi",
+  "program": {
+    "slug": "raspapi",
+    "name": "RaspAPI",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/raspapi/",
+    "site": "https://raspapi.hackclub.com",
+    "icon": "https://guides.dino.icu/programs/raspapi/icon.png",
+    "logo": "https://guides.dino.icu/programs/raspapi/logo.png",
+    "art": "The icon is the program's own site icon.",
+    "color": "#3d0516"
+  },
+  "source": "https://github.com/hackclub/raspapi/blob/main/src/content/guides/hosting/cf-tunnels.md",
+  "license": "none",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/cloudflare-tunnels-selfhosted.svg",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": true
+}

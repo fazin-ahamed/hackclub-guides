@@ -1,0 +1,170 @@
+1:"$Sreact.fragment"
+2:"$Sreact.view_transition"
+3:I[84646,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"Toc"]
+4:T48a2,<p>Choose the language your workshop uses. Once you have a file that runs, return to the workshop.</p>
+<table>
+<thead>
+<tr>
+<th>The workshop makes</th>
+<th>Go to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A web page or a browser game</td>
+<td><a href="#a-web-page">A web page</a></td>
+</tr>
+<tr>
+<td>A server, a bot or a command-line tool in JavaScript</td>
+<td><a href="#nodejs">Node.js</a></td>
+</tr>
+<tr>
+<td>Anything in Python, turtle drawings included</td>
+<td><a href="#python">Python</a></td>
+</tr>
+<tr>
+<td>A C# program</td>
+<td><a href="#c">C#</a></td>
+</tr>
+<tr>
+<td>A Java program</td>
+<td><a href="#java">Java</a></td>
+</tr>
+<tr>
+<td>A Rust program</td>
+<td><a href="#rust">Rust</a></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="a-web-page">A web page</h2><a class="sl-anchor-link" href="#a-web-page"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “A web page”</span></a></div>
+<p>You need three files that know about each other: <code dir="auto">index.html</code> for what’s on the page, <code dir="auto">style.css</code> for how it looks and <code dir="auto">script.js</code> for what it does.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="in-your-browser">In your browser</h3><a class="sl-anchor-link" href="#in-your-browser"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “In your browser”</span></a></div>
+<ol>
+<li>Open a <a href="https://stackblitz.com/fork/web-platform">blank web page on StackBlitz</a>. Your files are on the left, and the page itself is on the right.</li>
+<li>Delete <code dir="auto">page2.html</code>, and rename <code dir="auto">styles.css</code> to <code dir="auto">style.css</code>. Empty <code dir="auto">style.css</code> and <code dir="auto">script.js</code>.</li>
+<li>Replace everything in <code dir="auto">index.html</code> with the starter below.</li>
+<li>Save with <kbd>Ctrl</kbd>+<kbd>S</kbd> (<kbd>Cmd</kbd>+<kbd>S</kbd> on a Mac). The page on the right updates each time you save.</li>
+</ol>
+<p>Sign in to StackBlitz if you want to keep your project. To add a picture or a sound, drag it from your computer onto the list of files.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="on-your-own-computer">On your own computer</h3><a class="sl-anchor-link" href="#on-your-own-computer"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “On your own computer”</span></a></div>
+<ol>
+<li>Install <a href="https://code.visualstudio.com">VS Code</a>, make a new folder and open it with <strong>File > Open Folder</strong>.</li>
+<li>Make three files in it: <code dir="auto">index.html</code>, <code dir="auto">style.css</code> and <code dir="auto">script.js</code>. Paste the starter below into <code dir="auto">index.html</code>.</li>
+<li>Install the <a href="https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer">Live Server</a> extension, then click <strong>Go Live</strong> in the bottom right corner. Your page opens in the browser and reloads each time you save.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="the-starter">The starter</h3><a class="sl-anchor-link" href="#the-starter"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “The starter”</span></a></div>
+<div class="expressive-code"><figure class="frame has-title not-content"><figcaption class="header"><span class="title">index.html</span></figcaption><pre data-language="html"><code><div class="ec-line"><div class="code"><span class="tk4">&lt;!</span><span class="tk9">DOCTYPE </span><span class="tk6">html</span><span class="tk4">></span></div></div><div class="ec-line"><div class="code"><span class="tk4">&lt;</span><span class="tk9">html </span><span class="tk6">lang</span><span class="tk4">=</span><span class="tk1">"</span><span class="tk7">en</span><span class="tk1">"</span><span class="tk4">></span></div></div><div class="ec-line"><div class="code">  <span class="tk4">&lt;</span><span class="tk9">head</span><span class="tk4">></span></div></div><div class="ec-line"><div class="code">    <span class="tk4">&lt;</span><span class="tk9">meta </span><span class="tk6">charset</span><span class="tk4">=</span><span class="tk1">"</span><span class="tk7">utf-8</span><span class="tk1">"</span><span class="tk4"> /></span></div></div><div class="ec-line"><div class="code">    <span class="tk4">&lt;</span><span class="tk9">meta </span><span class="tk6">name</span><span class="tk4">=</span><span class="tk1">"</span><span class="tk7">viewport</span><span class="tk1">" </span><span class="tk6">content</span><span class="tk4">=</span><span class="tk1">"</span><span class="tk7">width=device-width, initial-scale=1</span><span class="tk1">"</span><span class="tk4"> /></span></div></div><div class="ec-line"><div class="code">    <span class="tk4">&lt;</span><span class="tk9">title</span><span class="tk4">></span>My project<span class="tk4">&lt;/</span><span class="tk9">title</span><span class="tk4">></span></div></div><div class="ec-line"><div class="code">    <span class="tk4">&lt;</span><span class="tk9">link </span><span class="tk6">rel</span><span class="tk4">=</span><span class="tk1">"</span><span class="tk7">stylesheet</span><span class="tk1">" </span><span class="tk6">href</span><span class="tk4">=</span><span class="tk1">"</span><span class="tk7">style.css</span><span class="tk1">"</span><span class="tk4"> /></span></div></div><div class="ec-line"><div class="code">  <span class="tk4">&lt;/</span><span class="tk9">head</span><span class="tk4">></span></div></div><div class="ec-line"><div class="code">  <span class="tk4">&lt;</span><span class="tk9">body</span><span class="tk4">></span></div></div><div class="ec-line"><div class="code">    <span class="tk4">&lt;</span><span class="tk9">script </span><span class="tk6">src</span><span class="tk4">=</span><span class="tk1">"</span><span class="tk7">script.js</span><span class="tk1">"</span><span class="tk4">>&lt;/</span><span class="tk9">script</span><span class="tk4">></span></div></div><div class="ec-line"><div class="code">  <span class="tk4">&lt;/</span><span class="tk9">body</span><span class="tk4">></span></div></div><div class="ec-line"><div class="code"><span class="tk4">&lt;/</span><span class="tk9">html</span><span class="tk4">></span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!"><div></div></button></div></figure></div>
+<p>The <code dir="auto">&lt;script></code> line stays last in the <code dir="auto">&lt;body></code>, so the page is there before your code goes looking for it.</p>
+<p><strong>Page not changing?</strong> Save the file, then reload. <strong>Code not running?</strong> Press <kbd>F12</kbd> (<kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>I</kbd> on a Mac) and open <strong>Console</strong>. The mistake is written there in red, with its line number.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="put-your-page-online">Put your page online</h3><a class="sl-anchor-link" href="#put-your-page-online"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Put your page online”</span></a></div>
+<p>Download your project first if it’s on StackBlitz: the cloud with an arrow, above the list of files. Then drop the unzipped folder on <a href="https://app.netlify.com/drop">Netlify Drop</a>, which gives you an address to share. If your code is on GitHub, <a href="https://docs.github.com/en/pages/quickstart">GitHub Pages</a> does the same from your repository.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="nodejs">Node.js</h2><a class="sl-anchor-link" href="#nodejs"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Node.js”</span></a></div>
+<p>Node.js runs JavaScript outside the browser. Servers, bots and command-line tools need it.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="in-your-browser-1">In your browser</h3><a class="sl-anchor-link" href="#in-your-browser-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “In your browser”</span></a></div>
+<p>Open a <a href="https://stackblitz.com/fork/node">blank Node.js project on StackBlitz</a>. Type commands in the terminal at the bottom. <code dir="auto">node index.js</code> runs your file, and <code dir="auto">npm install</code> followed by a name adds a package. If your code starts a server, its page opens on the right.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="on-your-own-computer-1">On your own computer</h3><a class="sl-anchor-link" href="#on-your-own-computer-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “On your own computer”</span></a></div>
+<ol>
+<li>Install the LTS version from <a href="https://nodejs.org">nodejs.org</a>.</li>
+<li>Make a folder, open it in <a href="https://code.visualstudio.com">VS Code</a> and choose <strong>Terminal > New Terminal</strong>.</li>
+<li>Run <code dir="auto">npm init -y</code>. It makes <code dir="auto">package.json</code>, the list of packages your project uses.</li>
+<li>Make <code dir="auto">index.js</code>, write your code in it, and run it with <code dir="auto">node index.js</code>.</li>
+</ol>
+<p>Stop a program that keeps running, such as a server, with <kbd>Ctrl</kbd>+<kbd>C</kbd>. Start it again after every change.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="keep-keys-secret">Keep keys secret</h3><a class="sl-anchor-link" href="#keep-keys-secret"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Keep keys secret”</span></a></div>
+<p>Passwords and API keys never go in your code. Put each on its own line in a file called <code dir="auto">.env</code>:</p>
+<div class="expressive-code"><figure class="frame has-title not-content"><figcaption class="header"><span class="title">.env</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span class="tk6">API_KEY</span><span class="tk0">=</span><span class="tk11">paste-your-key-here</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!"><div></div></button></div></figure></div>
+<p>Run your program with <code dir="auto">node --env-file=.env index.js</code>, and read the key with <code dir="auto">process.env.API_KEY</code>. If your project is on GitHub, add <code dir="auto">.env</code> to a file called <code dir="auto">.gitignore</code> before your first commit.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="python">Python</h2><a class="sl-anchor-link" href="#python"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Python”</span></a></div>
+<p>Python comes with its own small editor, IDLE, which is all you need. It can open windows too, so <a href="https://docs.python.org/3/library/turtle.html">turtle</a> drawings work.</p>
+<ol>
+<li>Install Python from <a href="https://www.python.org/downloads/">python.org</a>. On Windows, use the Python install manager. Open a fresh terminal and run <code dir="auto">py --version</code> to install or check your Python runtime.</li>
+<li>Open <strong>IDLE</strong> (on Windows, run <code dir="auto">py -m idlelib</code>) and choose <strong>File > New File</strong>.</li>
+<li>Save the empty file as <code dir="auto">main.py</code>, in a new folder of its own.</li>
+<li>Write your code, save, and press <kbd>F5</kbd> to run it.</li>
+</ol>
+<p>If the workshop has more files, save them in the same folder so they can find each other. Never call your own file <code dir="auto">turtle.py</code> or <code dir="auto">random.py</code>: Python would load it in place of the real one.</p>
+<p>On Linux, IDLE and turtle can be separate. On Ubuntu and Debian, <code dir="auto">sudo apt install idle python3-tk</code> adds both.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="add-a-package">Add a package</h3><a class="sl-anchor-link" href="#add-a-package"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Add a package”</span></a></div>
+<p>Open a terminal in your project’s folder and make a place for its packages:</p>
+<table>
+<thead>
+<tr>
+<th>Computer</th>
+<th>Make it</th>
+<th>Turn it on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mac and Linux</td>
+<td><code dir="auto">python3 -m venv .venv</code></td>
+<td><code dir="auto">source .venv/bin/activate</code></td>
+</tr>
+<tr>
+<td>Windows PowerShell</td>
+<td><code dir="auto">py -m venv .venv</code></td>
+<td><code dir="auto">.\.venv\Scripts\Activate.ps1</code></td>
+</tr>
+<tr>
+<td>Windows Command Prompt</td>
+<td><code dir="auto">py -m venv .venv</code></td>
+<td><code dir="auto">.venv\Scripts\activate.bat</code></td>
+</tr>
+</tbody>
+</table>
+<p>If Ubuntu or Debian says <code dir="auto">venv</code> is missing, run <code dir="auto">sudo apt install python3-venv</code> and try again.</p>
+<p>Now <code dir="auto">python -m pip install requests</code> adds a package, here <code dir="auto">requests</code>, and <code dir="auto">python main.py</code> runs your code with it. Turn it on again each time you open a new terminal.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="c">C#</h2><a class="sl-anchor-link" href="#c"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “C#”</span></a></div>
+<ol>
+<li>Install the <a href="https://dotnet.microsoft.com/download">.NET SDK</a>.</li>
+<li>Open a terminal and run <code dir="auto">dotnet new console -o my-game</code>, with your own project’s name at the end.</li>
+<li>Open the <code dir="auto">my-game</code> folder in <a href="https://code.visualstudio.com">VS Code</a>. Your code goes in <code dir="auto">Program.cs</code>. Delete what’s in it when a workshop gives you a whole file.</li>
+<li>Run it with <code dir="auto">dotnet run</code>, in a terminal inside that folder.</li>
+</ol>
+<p>Older workshops call the file <code dir="auto">main.cs</code>. It’s the same file with another name.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="java">Java</h2><a class="sl-anchor-link" href="#java"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Java”</span></a></div>
+<ol>
+<li>Install a <a href="https://adoptium.net">Java JDK</a>.</li>
+<li>Make a folder, open it in <a href="https://code.visualstudio.com">VS Code</a> and make a file called <code dir="auto">Main.java</code>.</li>
+<li>Paste this in, so you can see that it works:</li>
+</ol>
+<div class="expressive-code"><figure class="frame has-title not-content"><figcaption class="header"><span class="title">Main.java</span></figcaption><pre data-language="java"><code><div class="ec-line"><div class="code"><span class="tk0">public class </span><span class="tk24">Main</span> {</div></div><div class="ec-line"><div class="code">    <span class="tk0">public static void </span><span class="tk2">main</span><span class="tk1">(</span><span class="tk0">String</span>[] <span class="tk8">args</span><span class="tk1">)</span> {</div></div><div class="ec-line"><div class="code">        <span class="tk6">System</span>.<span class="tk19">out</span>.<span class="tk2">println</span><span class="tk1">("</span><span class="tk7">Hello!</span><span class="tk1">")</span>;</div></div><div class="ec-line"><div class="code">    }</div></div><div class="ec-line"><div class="code">}</div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!"><div></div></button></div></figure></div>
+<ol start="4">
+<li>Choose <strong>Terminal > New Terminal</strong> and run <code dir="auto">javac *.java</code>, then <code dir="auto">java Main</code>. The first turns your code into something Java can run, so do both after every change.</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="rust">Rust</h2><a class="sl-anchor-link" href="#rust"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Rust”</span></a></div>
+<ol>
+<li>Install Rust with <a href="https://rustup.rs">rustup</a>.</li>
+<li>Run <code dir="auto">cargo new my-project</code> in a terminal, with your own project’s name.</li>
+<li>Open the <code dir="auto">my-project</code> folder in <a href="https://code.visualstudio.com">VS Code</a>. Your code goes in <code dir="auto">src/main.rs</code>.</li>
+<li>Run it with <code dir="auto">cargo run</code>.</li>
+</ol>
+<p>The first run is slow because Rust builds every package you use. The next ones take a second or two.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="no-way-to-install-things">No way to install things?</h2><a class="sl-anchor-link" href="#no-way-to-install-things"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “No way to install things?”</span></a></div>
+<p>On a Chromebook or a locked school computer, <a href="https://github.com/features/codespaces">GitHub Codespaces</a> gives you a whole computer in a browser tab, with a free allowance each month. Python, Node.js, C#, Java and Rust programs that print text all run there. Turtle drawings don’t, because there’s no screen for the window to open on.</p>b:X
+10:X
+10:C
+0:{"buildId":"MVxvIj5OeoMIZ0Lkn1ALH","data":[{"rsc":["$","$1","c",{"children":[["$","$2",null,{"enter":"page","exit":"page","default":"none","children":["$","div",null,{"className":"lg:sl-flex","children":[["$","$L3",null,{"items":[{"slug":"_top","text":"Overview","children":[]},{"slug":"a-web-page","text":"A web page","children":[{"slug":"in-your-browser","text":"In your browser","children":[]},{"slug":"on-your-own-computer","text":"On your own computer","children":[]},{"slug":"the-starter","text":"The starter","children":[]},{"slug":"put-your-page-online","text":"Put your page online","children":[]}]},{"slug":"nodejs","text":"Node.js","children":[{"slug":"in-your-browser-1","text":"In your browser","children":[]},{"slug":"on-your-own-computer-1","text":"On your own computer","children":[]},{"slug":"keep-keys-secret","text":"Keep keys secret","children":[]}]},{"slug":"python","text":"Python","children":[{"slug":"add-a-package","text":"Add a package","children":[]}]},{"slug":"c","text":"C#","children":[]},{"slug":"java","text":"Java","children":[]},{"slug":"rust","text":"Rust","children":[]},{"slug":"no-way-to-install-things","text":"No way to install things?","children":[]}]}],["$","div",null,{"className":"main-pane","children":["$","main",null,{"data-pagefind-body":"","lang":"en","dir":"ltr","children":[["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":["$","h1",null,{"id":"_top","children":"Set up a place to code"}]}]}],["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":[["$","div",null,{"className":"page-body","children":[["$","div",null,{"className":"sl-markdown-content","dangerouslySetInnerHTML":{"__html":"$4"}}],"$L5"]}],"$L6"]}]}]]}]}]]}]}],["$L7","$L8"],"$L9"]}],"isPartial":"$@a","staleTime":"$b","varyParams":null},{"rsc":"$Lc","isPartial":"$@d","staleTime":"$b","varyParams":null},{"rsc":"$Le","isPartial":"$@f","staleTime":"$b","varyParams":"$10"}],"isUpgradeableISRFallback":false,"a":"$@11","rootVaryParams":null,"needsRuntimeRequest":"$@12"}
+13:I[94620,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"ArticleScripts"]
+14:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"OutletBoundary"]
+15:"$Sreact.suspense"
+17:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"ViewportBoundary"]
+18:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"MetadataBoundary"]
+19:I[27201,["/_next/static/chunks/2pbjei0e5584b.js"],"IconMark"]
+1a:I[39756,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+1b:I[37457,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+5:["$","$L13",null,{"id":"docs/place-to-code"}]
+6:["$","footer",null,{"className":"sl-flex","children":["$","div",null,{"className":"meta sl-flex","children":[["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides/edit/main/src/content/docs/docs/place-to-code.md","className":"sl-flex print:hidden","children":[["$","svg",null,{"className":"sl-icon","style":{"--sl-icon-size":"1.2em"},"aria-hidden":"true","viewBox":"0 0 24 24"}],"Edit page"]}],["$","p",null,{"children":["Last updated: ",["$","time",null,{"dateTime":"2026-12-27T17:56:40.000Z","children":"Dec 27, 2026"}]]}]]}]}]
+7:["$","script","script-0",{"src":"/_next/static/chunks/1_lkskm9u056r.js","async":true}]
+8:["$","script","script-1",{"src":"/_next/static/chunks/15tifxfsbqmeu.js","async":true}]
+9:["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]
+c:["$","$1","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L18",null,{"children":["$","$15",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Set up a place to code | Hack Club Workshops"}],["$","meta","1",{"name":"description","content":"Pick the language your workshop uses and get from nothing to a running file, in the browser or on your own computer."}],["$","meta","2",{"name":"application-name","content":"Hack Club Workshops"}],["$","link","3",{"rel":"canonical","href":"https://guides.dino.icu/docs/place-to-code/"}],["$","link","4",{"rel":"alternate","type":"text/markdown","href":"https://guides.dino.icu/docs/place-to-code.md"}],["$","meta","5",{"property":"og:title","content":"Set up a place to code"}],["$","meta","6",{"property":"og:description","content":"Pick the language your workshop uses and get from nothing to a running file, in the browser or on your own computer."}],["$","meta","7",{"property":"og:url","content":"https://guides.dino.icu/docs/place-to-code/"}],["$","meta","8",{"property":"og:site_name","content":"Hack Club Workshops"}],["$","meta","9",{"property":"og:locale","content":"en"}],["$","meta","10",{"property":"og:image","content":"https://guides.dino.icu/og/docs/place-to-code.jpg"}],["$","meta","11",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"Set up a place to code, on Hack Club Workshops"}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"Set up a place to code"}],["$","meta","18",{"name":"twitter:description","content":"Pick the language your workshop uses and get from nothing to a running file, in the browser or on your own computer."}],["$","meta","19",{"name":"twitter:image","content":"https://guides.dino.icu/og/docs/place-to-code.jpg"}],["$","meta","20",{"name":"twitter:image:alt","content":"Set up a place to code, on Hack Club Workshops"}],["$","meta","21",{"name":"twitter:image:type","content":"image/jpeg"}],["$","meta","22",{"name":"twitter:image:width","content":"1200"}],["$","meta","23",{"name":"twitter:image:height","content":"630"}],["$","link","24",{"rel":"icon","href":"/favicon.png","type":"image/png"}],["$","$L19","25",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+e:["$","$1","c",{"children":[null,["$","$L1a",null,{"parallelRouterKey":"children","template":["$","$L1b",null,{}]}]]}]
+12:true
+16:null
+b:300
+b:C
+11:0
+d:"$undefined"
+f:"$undefined"
+a:"$undefined"

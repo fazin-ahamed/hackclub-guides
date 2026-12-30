@@ -1,0 +1,53 @@
+{
+  "slug": "guides/running-a-sprig-workshop",
+  "title": "Running a Sprig Workshop",
+  "description": "Spice up your club meetings or hackathon with Sprig.",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/running-a-sprig-workshop/",
+  "external": null,
+  "authors": [
+    {
+      "name": "leomcelroy",
+      "github": "leomcelroy"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Clubs"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "45 minutes",
+  "minutes": 45,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/sprig/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a294f2-945d-78a1-8bfb-ebffd539599b/192053140-3bf9cc19-0aa4-4cdb-9845-e4fdf04f2286.jpg",
+  "cover": "https://cdn.hackclub.com/01a294f2-945d-78a1-8bfb-ebffd539599b/192053140-3bf9cc19-0aa4-4cdb-9845-e4fdf04f2286.jpg",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [
+    {
+      "locale": "es-xl",
+      "url": "https://guides.dino.icu/guides/running-a-sprig-workshop/es-xl/"
+    },
+    {
+      "locale": "pt-br",
+      "url": "https://guides.dino.icu/guides/running-a-sprig-workshop/pt-br/"
+    }
+  ],
+  "buildNext": [],
+  "finish": false
+}

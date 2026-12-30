@@ -1,0 +1,18 @@
+{
+  "slug": "polygon",
+  "name": "Polygon",
+  "description": "Build a 3D website with three.js, get a grant for the movies.",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/polygon/",
+  "site": null,
+  "icon": null,
+  "logo": null,
+  "art": null,
+  "color": "#1b1b2f",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/polygon-3d-website"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "downscale",
+  "name": "Downscale",
+  "description": "Make a retro game with PICO-8.",
+  "status": "running",
+  "url": "https://guides.dino.icu/ysws/downscale/",
+  "site": "https://downscale.hackclub.com",
+  "icon": null,
+  "logo": null,
+  "art": null,
+  "color": "#1d2b53",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/pico-8-space-shooter"
+  ]
+}

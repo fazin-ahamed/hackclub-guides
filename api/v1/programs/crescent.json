@@ -1,0 +1,16 @@
+{
+  "slug": "crescent",
+  "name": "Crescent",
+  "description": "Four different challenges each week. Pick a card, then ship something!",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/crescent/",
+  "site": "https://crescent.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/crescent/icon.png",
+  "logo": "https://guides.dino.icu/programs/crescent/logo-api.webp",
+  "art": "Name and details from the Hack Club events API (hackclub.com/api/v1/events).",
+  "color": "#2b1d4f",
+  "submit": null,
+  "help": null,
+  "guideCount": 0,
+  "guideSlugs": []
+}

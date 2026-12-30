@@ -1,0 +1,44 @@
+{
+  "slug": "guides/godot-platformer",
+  "title": "Build a Godot Platformer",
+  "description": "Create a platformer game using Godot, beginner-friendly.",
+  "type": "jam",
+  "url": "https://guides.dino.icu/guides/godot-platformer/",
+  "external": null,
+  "authors": [
+    {
+      "name": "themagicfrog",
+      "github": "themagicfrog"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Games"
+  ],
+  "languages": [
+    "GDScript"
+  ],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "100 minutes",
+  "minutes": 100,
+  "ysws": null,
+  "program": null,
+  "source": "https://jams.hackclub.com/jam/godot-platformer",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/019d2a83-a7c4-7bfd-a973-828dde0cbf11/Screenshot%202025-08-14%20at%209.16.19%E2%80%AFPM%20(1).png",
+  "cover": "https://cdn.hackclub.com/019d2a83-a7c4-7bfd-a973-828dde0cbf11/Screenshot%202025-08-14%20at%209.16.19%E2%80%AFPM%20(1).png",
+  "slides": "https://www.figma.com/deck/j0xld5JL1PLVmndZPV6YSi",
+  "slidesSource": "https://www.figma.com/slides/j0xld5JL1PLVmndZPV6YSi/Godot-Platformer-Guide--Jumpstart-?node-id=1-42",
+  "slidesPdf": "https://cdn.hackclub.com/01a2b5be-52f0-766c-9267-980b5cfc12cc/uc",
+  "notes": null,
+  "poster": null,
+  "video": "https://www.youtube.com/embed/G7iZHazD4wo",
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": true
+}

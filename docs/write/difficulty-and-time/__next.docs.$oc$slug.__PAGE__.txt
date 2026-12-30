@@ -1,0 +1,197 @@
+1:"$Sreact.fragment"
+2:"$Sreact.view_transition"
+3:I[84646,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"Toc"]
+4:T2f01,<p>You finish a guide, run through it once in 25 minutes, and write <code dir="auto">time: "25 minutes"</code>. But is that the time for you or for someone who’s never opened the tool before? It’s not the same number, and it’s the question this page answers. Every guide has two ratings at the top, a <code dir="auto">difficulty</code> and a <code dir="auto">time</code>, and readers use them to decide whether a guide fits their skills and the hour they have free. A rating only helps if everyone means the same thing by it, so here’s what each one means.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-beginner-reader">The beginner reader</h2><a class="sl-anchor-link" href="#the-beginner-reader"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “The beginner reader”</span></a></div>
+<p>Both ratings are written for a beginner reader. That’s someone who:</p>
+<ul>
+<li>uses a computer and a web browser every day,</li>
+<li>can follow written instructions to install a program,</li>
+<li>has never used this tool, language or hardware before,</li>
+<li>has not written code, or has written only a little.</li>
+</ul>
+<p>A beginner doesn’t know the words a guide uses until the guide explains them. So if a step needs a skill the guide doesn’t teach, the guide isn’t for beginners. That’s the test to keep in mind for everything below.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="difficulty">Difficulty</h2><a class="sl-anchor-link" href="#difficulty"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Difficulty”</span></a></div>
+<p>Difficulty is about skills, not length. A long guide with easy steps is still <code dir="auto">beginner</code>, and a five-minute guide that needs soldering isn’t.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What it means for a beginner reader</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">beginner</code></td>
+<td>No skill beyond using a computer and a browser is needed. Every step is one action, or a short change to code with the result shown. Every new term is explained the first time it appears. Nothing needs debugging.</td>
+</tr>
+<tr>
+<td><code dir="auto">intermediate</code></td>
+<td>One real skill is needed, and the guide assumes it: basic programming, basic CAD, basic electronics, or using a terminal. Some steps need a choice. Problems are likely, and the guide says what to check.</td>
+</tr>
+<tr>
+<td><code dir="auto">advanced</code></td>
+<td>Several skills are needed at once, or one hard skill, such as surface-mount soldering, PCB design, firmware, or building a server. Steps often have no single answer. Debugging is expected and isn’t walked through.</td>
+</tr>
+</tbody>
+</table>
+<p>If you can’t decide between two levels, pick the harder one. Why? A reader who finds a guide easier than it said is pleased, and a reader who gets stuck gives up.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="what-raises-the-difficulty">What raises the difficulty</h3><a class="sl-anchor-link" href="#what-raises-the-difficulty"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “What raises the difficulty”</span></a></div>
+<ul>
+<li>A tool with a steep learning curve, such as a full CAD program or a PCB editor.</li>
+<li>A step that needs a skill the guide doesn’t teach (soldering, wiring mains power, reading a datasheet).</li>
+<li>Several parts that must all work before anything runs, so an error can come from any of them.</li>
+<li>Debugging that the guide expects you to do on your own.</li>
+<li>Choices with no single correct answer.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="what-lowers-the-difficulty">What lowers the difficulty</h3><a class="sl-anchor-link" href="#what-lowers-the-difficulty"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “What lowers the difficulty”</span></a></div>
+<ul>
+<li>Every step is one action with a visible result.</li>
+<li>A screenshot or the exact output is shown for each step.</li>
+<li>The tools are installed in the first step, and the guide shows how to check they work.</li>
+<li>Starter files or templates are provided.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="time">Time</h2><a class="sl-anchor-link" href="#time"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Time”</span></a></div>
+<p>Time is the active time a beginner reader needs to finish the guide once, from opening it to the last required step. It isn’t how long you took, and it isn’t how long an expert would take.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="what-the-time-includes">What the time includes</h3><a class="sl-anchor-link" href="#what-the-time-includes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “What the time includes”</span></a></div>
+<ul>
+<li>Reading the required parts of the guide. Count about 200 words a minute for prose. Leave out the optional parts.</li>
+<li>Setup: installing tools, making accounts, and signing up for services.</li>
+<li>Each step, at the rates below.</li>
+<li>Waiting the reader can’t skip: a download, a build, a 3D print. Count it at its real length.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="what-the-time-leaves-out">What the time leaves out</h3><a class="sl-anchor-link" href="#what-the-time-leaves-out"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “What the time leaves out”</span></a></div>
+<ul>
+<li>Optional extras. Mark them “optional” in the guide and don’t count them.</li>
+<li>Waiting for shipping, or for a service to make a PCB or part. Say in the guide that this isn’t included.</li>
+<li>Debugging a problem the guide doesn’t mention.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="rates-for-each-step">Rates for each step</h3><a class="sl-anchor-link" href="#rates-for-each-step"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Rates for each step”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>What the step asks for</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Click, copy or paste one thing, or follow one clear instruction</td>
+<td>1 minute</td>
+</tr>
+<tr>
+<td>Type or change a few lines of code, with the result shown</td>
+<td>5 minutes</td>
+</tr>
+<tr>
+<td>Install one tool using the guide’s instructions</td>
+<td>10 minutes</td>
+</tr>
+<tr>
+<td>Make an account or sign up for a service</td>
+<td>5 minutes</td>
+</tr>
+<tr>
+<td>Make a choice or a design decision</td>
+<td>15 minutes</td>
+</tr>
+<tr>
+<td>Build one part of the project from scratch (a model, a circuit, a function)</td>
+<td>30 to 60 minutes</td>
+</tr>
+<tr>
+<td>Assemble hardware, per stage</td>
+<td>15 minutes</td>
+</tr>
+</tbody>
+</table>
+<p>Add the steps up, then add setup and any waiting. Then read the total as a beginner would, and ask whether it feels right. If a step is harder than its rate, raise it.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="rounding">Rounding</h3><a class="sl-anchor-link" href="#rounding"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Rounding”</span></a></div>
+<ul>
+<li>Under 15 minutes: round to the nearest 5 minutes, such as <code dir="auto">"5 minutes"</code> or <code dir="auto">"10 minutes"</code>. There’s no 30-minute minimum. A short guide is fine as a short guide, so don’t pad it.</li>
+<li>15 minutes to under 1 hour: round to the nearest 15 minutes, such as <code dir="auto">"30 minutes"</code> or <code dir="auto">"45 minutes"</code>.</li>
+<li>1 to 4 hours: round to the nearest 30 minutes, such as <code dir="auto">"2 hours"</code> or <code dir="auto">"2.5 hours"</code>.</li>
+<li>Over 4 hours: round to the nearest hour, such as <code dir="auto">"5 hours"</code>.</li>
+</ul>
+<p>If the fastest and slowest paths differ by half or more, give a range, such as <code dir="auto">"2-3 hours"</code>. The home page’s Time filter and the “Shortest first” sort read a range as its lower end.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="examples">Examples</h2><a class="sl-anchor-link" href="#examples"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Examples”</span></a></div>
+<p>These are five real kinds of guide, with the rating each would get and the reason.</p>
+<table>
+<thead>
+<tr>
+<th>Guide</th>
+<th>Difficulty</th>
+<th>Time</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Change a colour in a web page</td>
+<td><code dir="auto">beginner</code></td>
+<td><code dir="auto">"15 minutes"</code></td>
+<td>Two or three changes, one browser, and the result shows at once.</td>
+</tr>
+<tr>
+<td>Add one button that shows a message</td>
+<td><code dir="auto">beginner</code></td>
+<td><code dir="auto">"10 minutes"</code></td>
+<td>Copy one block of code, change one line, and see the result.</td>
+</tr>
+<tr>
+<td>Print a cookie cutter from a model you have made</td>
+<td><code dir="auto">beginner</code></td>
+<td><code dir="auto">"1 hour"</code></td>
+<td>The model is done. Most of the time is the 3D print, which is waiting.</td>
+</tr>
+<tr>
+<td>Build a small JavaScript tool</td>
+<td><code dir="auto">intermediate</code></td>
+<td><code dir="auto">"2 hours"</code></td>
+<td>Needs basic JavaScript and a terminal, plus setup and a publish step.</td>
+</tr>
+<tr>
+<td>Design and solder a custom PCB</td>
+<td><code dir="auto">advanced</code></td>
+<td><code dir="auto">"4-6 hours"</code></td>
+<td>Several skills at once, plus a review loop before fabrication.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="checking-your-rating">Checking your rating</h2><a class="sl-anchor-link" href="#checking-your-rating"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Checking your rating”</span></a></div>
+<p>One last pass before you open the pull request. Check that:</p>
+<ul>
+<li>the difficulty matches the skills listed at the top of this page,</li>
+<li>the time comes from the step rates above, for a beginner reader, and not from how long you took,</li>
+<li>setup and waiting are counted,</li>
+<li>optional extras are marked as optional and left out,</li>
+<li>shipping and fabrication lead times are left out, and the guide says so.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-this-doesnt-cover">What this doesn’t cover</h2><a class="sl-anchor-link" href="#what-this-doesnt-cover"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “What this doesn’t cover”</span></a></div>
+<p>The rates are a starting point, not a stopwatch. A guide with an odd step, like a long download or a fiddly part, can need more than they add up to, and then you should raise the time. They also say nothing about how good a guide is. A <code dir="auto">beginner</code> guide isn’t a lesser one.</p>b:X
+10:X
+10:C
+0:{"buildId":"MVxvIj5OeoMIZ0Lkn1ALH","data":[{"rsc":["$","$1","c",{"children":[["$","$2",null,{"enter":"page","exit":"page","default":"none","children":["$","div",null,{"className":"lg:sl-flex","children":[["$","$L3",null,{"items":[{"slug":"_top","text":"Overview","children":[]},{"slug":"the-beginner-reader","text":"The beginner reader","children":[]},{"slug":"difficulty","text":"Difficulty","children":[{"slug":"what-raises-the-difficulty","text":"What raises the difficulty","children":[]},{"slug":"what-lowers-the-difficulty","text":"What lowers the difficulty","children":[]}]},{"slug":"time","text":"Time","children":[{"slug":"what-the-time-includes","text":"What the time includes","children":[]},{"slug":"what-the-time-leaves-out","text":"What the time leaves out","children":[]},{"slug":"rates-for-each-step","text":"Rates for each step","children":[]},{"slug":"rounding","text":"Rounding","children":[]}]},{"slug":"examples","text":"Examples","children":[]},{"slug":"checking-your-rating","text":"Checking your rating","children":[]},{"slug":"what-this-doesnt-cover","text":"What this doesn’t cover","children":[]}]}],["$","div",null,{"className":"main-pane","children":["$","main",null,{"data-pagefind-body":"","lang":"en","dir":"ltr","children":[["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":["$","h1",null,{"id":"_top","children":"Difficulty and time"}]}]}],["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":[["$","div",null,{"className":"page-body","children":[["$","div",null,{"className":"sl-markdown-content","dangerouslySetInnerHTML":{"__html":"$4"}}],"$L5"]}],"$L6"]}]}]]}]}]]}]}],["$L7","$L8"],"$L9"]}],"isPartial":"$@a","staleTime":"$b","varyParams":null},{"rsc":"$Lc","isPartial":"$@d","staleTime":"$b","varyParams":null},{"rsc":"$Le","isPartial":"$@f","staleTime":"$b","varyParams":"$10"}],"isUpgradeableISRFallback":false,"a":"$@11","rootVaryParams":null,"needsRuntimeRequest":"$@12"}
+13:I[94620,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"ArticleScripts"]
+14:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"OutletBoundary"]
+15:"$Sreact.suspense"
+17:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"ViewportBoundary"]
+18:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"MetadataBoundary"]
+19:I[27201,["/_next/static/chunks/2pbjei0e5584b.js"],"IconMark"]
+1a:I[39756,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+1b:I[37457,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+5:["$","$L13",null,{"id":"docs/write/difficulty-and-time"}]
+6:["$","footer",null,{"className":"sl-flex","children":["$","div",null,{"className":"meta sl-flex","children":[["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides/edit/main/src/content/docs/docs/write/difficulty-and-time.md","className":"sl-flex print:hidden","children":[["$","svg",null,{"className":"sl-icon","style":{"--sl-icon-size":"1.2em"},"aria-hidden":"true","viewBox":"0 0 24 24"}],"Edit page"]}],["$","p",null,{"children":["Last updated: ",["$","time",null,{"dateTime":"2026-12-20T20:30:50.000Z","children":"Dec 20, 2026"}]]}]]}]}]
+7:["$","script","script-0",{"src":"/_next/static/chunks/1_lkskm9u056r.js","async":true}]
+8:["$","script","script-1",{"src":"/_next/static/chunks/15tifxfsbqmeu.js","async":true}]
+9:["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]
+c:["$","$1","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L18",null,{"children":["$","$15",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Difficulty and time | Hack Club Workshops"}],["$","meta","1",{"name":"description","content":"What the difficulty and time of a guide mean, how to measure the time, and how to pick the difficulty level."}],["$","meta","2",{"name":"application-name","content":"Hack Club Workshops"}],["$","link","3",{"rel":"canonical","href":"https://guides.dino.icu/docs/write/difficulty-and-time/"}],["$","link","4",{"rel":"alternate","type":"text/markdown","href":"https://guides.dino.icu/docs/write/difficulty-and-time.md"}],["$","meta","5",{"property":"og:title","content":"Difficulty and time"}],["$","meta","6",{"property":"og:description","content":"What the difficulty and time of a guide mean, how to measure the time, and how to pick the difficulty level."}],["$","meta","7",{"property":"og:url","content":"https://guides.dino.icu/docs/write/difficulty-and-time/"}],["$","meta","8",{"property":"og:site_name","content":"Hack Club Workshops"}],["$","meta","9",{"property":"og:locale","content":"en"}],["$","meta","10",{"property":"og:image","content":"https://guides.dino.icu/og/docs/write/difficulty-and-time.jpg"}],["$","meta","11",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"Difficulty and time, on Hack Club Workshops"}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"Difficulty and time"}],["$","meta","18",{"name":"twitter:description","content":"What the difficulty and time of a guide mean, how to measure the time, and how to pick the difficulty level."}],["$","meta","19",{"name":"twitter:image","content":"https://guides.dino.icu/og/docs/write/difficulty-and-time.jpg"}],["$","meta","20",{"name":"twitter:image:alt","content":"Difficulty and time, on Hack Club Workshops"}],["$","meta","21",{"name":"twitter:image:type","content":"image/jpeg"}],["$","meta","22",{"name":"twitter:image:width","content":"1200"}],["$","meta","23",{"name":"twitter:image:height","content":"630"}],["$","link","24",{"rel":"icon","href":"/favicon.png","type":"image/png"}],["$","$L19","25",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+e:["$","$1","c",{"children":[null,["$","$L1a",null,{"parallelRouterKey":"children","template":["$","$L1b",null,{}]}]]}]
+12:true
+16:null
+b:300
+b:C
+11:0
+d:"$undefined"
+f:"$undefined"
+a:"$undefined"

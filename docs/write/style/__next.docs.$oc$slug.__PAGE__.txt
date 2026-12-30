@@ -1,0 +1,62 @@
+1:"$Sreact.fragment"
+2:"$Sreact.view_transition"
+3:I[84646,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"Toc"]
+4:T1648,<p>Picture your reader. They’re a beginner with a half-finished project in another window. They read one step, do it, and come back for the next. Everything below comes from writing for that person.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="pick-something-small">Pick something small</h2><a class="sl-anchor-link" href="#pick-something-small"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Pick something small”</span></a></div>
+<p>Most guides that don’t work are too big. “Build a website” can’t be a guide. “Put your name on a page and make it red” can. If the reader can’t finish it in one sitting, it’s probably two guides, so split it and link them.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="open-with-a-reason">Open with a reason</h2><a class="sl-anchor-link" href="#open-with-a-reason"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Open with a reason”</span></a></div>
+<p>Start with the moment that made you want to build it, or the question a beginner is stuck on. “My plants kept dying, so I built a sensor that texts me” pulls people in. “This guide covers moisture sensing” doesn’t. Two or three sentences is plenty, and then you get on with it.</p>
+<p>Give each section one idea and a short, plain heading, like “The wiring” or “When it won’t connect”. Headings don’t need to be clever. They need to tell someone skimming the page where to look.</p>
+<p>End honestly. If the guide leaves something out, or only works on one setup, say so in a short “What this doesn’t cover” section. A reader trusts a guide that admits its edges.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="write-it-like-youd-say-it">Write it like you’d say it</h2><a class="sl-anchor-link" href="#write-it-like-youd-say-it"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Write it like you’d say it”</span></a></div>
+<p>Talk to the reader. Say “you”, keep your sentences short, and use the words you’d use at the next desk. If it sounds like a textbook or a product page, read it out loud and rewrite whatever makes you wince.</p>
+<p>A few things that help:</p>
+<ul>
+<li>Explain a new word the first time you use it, or link to a guide that does.</li>
+<li>Ask the question the reader is about to ask, then answer it. “Why does the page not change? Because the browser kept the old file. Hit refresh.”</li>
+<li>Say why, not only what. “Save the file first, otherwise the preview shows the old version” beats “Save the file”.</li>
+<li>Be honest about the rough bits. If a step is fiddly, say so. If something only works on one system, say that too.</li>
+<li>Skip the cheering. “Now we harness the full power of CSS” tells the reader nothing. “Add this line and the heading turns red” tells them everything.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="steps">Steps</h2><a class="sl-anchor-link" href="#steps"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Steps”</span></a></div>
+<ul>
+<li>Use the template’s sections: What you’ll build, What you need, Steps, Test it and What’s next. Sections get <code dir="auto">##</code> headings and steps get <code dir="auto">###</code>.</li>
+<li>Give every step its own numbered heading, like <code dir="auto">### 1. Wire the LED</code> and then <code dir="auto">### 2. Make it blink</code>. The numbers show in the table of contents, so readers can find their place again.</li>
+<li>Keep to one idea a step. If a step needs more than a screen, split it in two.</li>
+<li>Say what to do, then what the reader should see. Start with the action (“Open <code dir="auto">index.html</code> and add this line”), show the code or a picture, and finish with the result: “Save and refresh. Your name shows in red.” That’s how readers know they’re on track.</li>
+<li>Say what to do when it goes wrong. Under Test it, list the two or three mistakes people make most, and how to spot each one.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="pictures-and-code">Pictures and code</h2><a class="sl-anchor-link" href="#pictures-and-code"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Pictures and code”</span></a></div>
+<ul>
+<li>Write alt text for every picture, describing what it shows: “the LED glowing red on the breadboard”. “Image” tells nobody anything.</li>
+<li>Give every code block a language and, for a file, its name: <code dir="auto">```js title="script.js"</code>.</li>
+<li>If you took code, art or a tutorial from someone, say so under Credits and link to it.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="timing">Timing</h2><a class="sl-anchor-link" href="#timing"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Timing”</span></a></div>
+<p>Time the guide for a beginner, reading and mistakes included. Your own quick run will always be faster than theirs, and <a href="/docs/write/difficulty-and-time/">Difficulty and time</a> has the rates.</p>b:X
+10:X
+10:C
+0:{"buildId":"MVxvIj5OeoMIZ0Lkn1ALH","data":[{"rsc":["$","$1","c",{"children":[["$","$2",null,{"enter":"page","exit":"page","default":"none","children":["$","div",null,{"className":"lg:sl-flex","children":[["$","$L3",null,{"items":[{"slug":"_top","text":"Overview","children":[]},{"slug":"pick-something-small","text":"Pick something small","children":[]},{"slug":"open-with-a-reason","text":"Open with a reason","children":[]},{"slug":"write-it-like-youd-say-it","text":"Write it like you’d say it","children":[]},{"slug":"steps","text":"Steps","children":[]},{"slug":"pictures-and-code","text":"Pictures and code","children":[]},{"slug":"timing","text":"Timing","children":[]}]}],["$","div",null,{"className":"main-pane","children":["$","main",null,{"data-pagefind-body":"","lang":"en","dir":"ltr","children":[["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":["$","h1",null,{"id":"_top","children":"Writing style"}]}]}],["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":[["$","div",null,{"className":"page-body","children":[["$","div",null,{"className":"sl-markdown-content","dangerouslySetInnerHTML":{"__html":"$4"}}],"$L5"]}],"$L6"]}]}]]}]}]]}]}],["$L7","$L8"],"$L9"]}],"isPartial":"$@a","staleTime":"$b","varyParams":null},{"rsc":"$Lc","isPartial":"$@d","staleTime":"$b","varyParams":null},{"rsc":"$Le","isPartial":"$@f","staleTime":"$b","varyParams":"$10"}],"isUpgradeableISRFallback":false,"a":"$@11","rootVaryParams":null,"needsRuntimeRequest":"$@12"}
+13:I[94620,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"ArticleScripts"]
+14:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"OutletBoundary"]
+15:"$Sreact.suspense"
+17:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"ViewportBoundary"]
+18:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"MetadataBoundary"]
+19:I[27201,["/_next/static/chunks/2pbjei0e5584b.js"],"IconMark"]
+1a:I[39756,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+1b:I[37457,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+5:["$","$L13",null,{"id":"docs/write/style"}]
+6:["$","footer",null,{"className":"sl-flex","children":["$","div",null,{"className":"meta sl-flex","children":[["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides/edit/main/src/content/docs/docs/write/style.md","className":"sl-flex print:hidden","children":[["$","svg",null,{"className":"sl-icon","style":{"--sl-icon-size":"1.2em"},"aria-hidden":"true","viewBox":"0 0 24 24"}],"Edit page"]}],["$","p",null,{"children":["Last updated: ",["$","time",null,{"dateTime":"2026-12-20T20:30:50.000Z","children":"Dec 20, 2026"}]]}]]}]}]
+7:["$","script","script-0",{"src":"/_next/static/chunks/1_lkskm9u056r.js","async":true}]
+8:["$","script","script-1",{"src":"/_next/static/chunks/15tifxfsbqmeu.js","async":true}]
+9:["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]
+c:["$","$1","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L18",null,{"children":["$","$15",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Writing style | Hack Club Workshops"}],["$","meta","1",{"name":"description","content":"How to write a guide that a beginner can follow: scope, steps, sentences, pictures and code."}],["$","meta","2",{"name":"application-name","content":"Hack Club Workshops"}],["$","link","3",{"rel":"canonical","href":"https://guides.dino.icu/docs/write/style/"}],["$","link","4",{"rel":"alternate","type":"text/markdown","href":"https://guides.dino.icu/docs/write/style.md"}],["$","meta","5",{"property":"og:title","content":"Writing style"}],["$","meta","6",{"property":"og:description","content":"How to write a guide that a beginner can follow: scope, steps, sentences, pictures and code."}],["$","meta","7",{"property":"og:url","content":"https://guides.dino.icu/docs/write/style/"}],["$","meta","8",{"property":"og:site_name","content":"Hack Club Workshops"}],["$","meta","9",{"property":"og:locale","content":"en"}],["$","meta","10",{"property":"og:image","content":"https://guides.dino.icu/og/docs/write/style.jpg"}],["$","meta","11",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"Writing style, on Hack Club Workshops"}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"Writing style"}],["$","meta","18",{"name":"twitter:description","content":"How to write a guide that a beginner can follow: scope, steps, sentences, pictures and code."}],["$","meta","19",{"name":"twitter:image","content":"https://guides.dino.icu/og/docs/write/style.jpg"}],["$","meta","20",{"name":"twitter:image:alt","content":"Writing style, on Hack Club Workshops"}],["$","meta","21",{"name":"twitter:image:type","content":"image/jpeg"}],["$","meta","22",{"name":"twitter:image:width","content":"1200"}],["$","meta","23",{"name":"twitter:image:height","content":"630"}],["$","link","24",{"rel":"icon","href":"/favicon.png","type":"image/png"}],["$","$L19","25",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+e:["$","$1","c",{"children":[null,["$","$L1a",null,{"parallelRouterKey":"children","template":["$","$L1b",null,{}]}]]}]
+12:true
+16:null
+b:300
+b:C
+11:0
+d:"$undefined"
+f:"$undefined"
+a:"$undefined"

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8c37"/><stop offset="1" stop-color="#e06a12"/></linearGradient>
+<pattern id="d" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#fff" opacity="0.16"/></pattern>
+</defs>
+<rect width="800" height="450" fill="url(#g)"/>
+<rect width="800" height="450" fill="url(#d)"/>
+<circle transform="translate(157 314) rotate(62)" r="35.5" fill="#ffffff" opacity="0.20"/>
+<path transform="translate(674 364) rotate(8)" d="M0 -57.77777777777778L52 32.5L-52 32.5Z" fill="#ffffff" stroke="#ffffff" stroke-width="13" stroke-linejoin="round" opacity="0.16"/>
+<path transform="translate(7 217) rotate(79)" d="M0 -53.888888888888886L48.5 30.3125L-48.5 30.3125Z" fill="#f1c40f" stroke="#f1c40f" stroke-width="12.125" stroke-linejoin="round" opacity="0.9"/>
+<circle transform="translate(697 141) rotate(51)" r="52.91666666666667" fill="none" stroke="#ffffff" stroke-width="18.142857142857142" opacity="0.12"/>
+<rect transform="translate(180 394) rotate(0)" x="-95.71428571428572" y="-26.8" width="187.6" height="53.6" rx="26.8" fill="#ffffff" opacity="0.22"/>
+<circle cx="406" cy="235" r="86" fill="#000" opacity="0.12"/>
+<circle cx="400" cy="225" r="86" fill="#fff"/>
+<svg x="354" y="179" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="92" height="92" fill="none" overflow="visible" style="color:#ff8c37"><g data-l="all"><g data-l="cube"><path d="M21.25 14.223C21.25 15.51 21.25 16.412 20.848 17.108C20.446 17.805 19.665 18.256 18.55 18.899L14.7 21.122C13.585 21.766 12.804 22.217 12 22.217C11.196 22.217 10.415 21.766 9.3 21.122L5.45 18.899C4.336 18.256 3.554 17.805 3.152 17.108C2.75 16.412 2.75 15.51 2.75 14.223L2.75 9.777C2.75 8.49 2.75 7.588 3.152 6.892C3.554 6.195 4.336 5.744 5.45 5.101L9.3 2.878C10.414 2.234 11.196 1.783 12 1.783C12.804 1.783 13.585 2.234 14.7 2.878L18.55 5.101C19.664 5.744 20.446 6.195 20.848 6.892C21.25 7.588 21.25 8.49 21.25 9.777Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></g><g data-l="edges"><path d="M3.152 6.892L12 12L20.848 6.892M12 12L12 22.217" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></g></g></svg>
+</svg>

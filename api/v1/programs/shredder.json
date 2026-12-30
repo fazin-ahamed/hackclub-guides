@@ -1,0 +1,21 @@
+{
+  "slug": "shredder",
+  "name": "Shredder",
+  "description": "Make rhythm games and play other people's.",
+  "status": "running",
+  "url": "https://guides.dino.icu/ysws/shredder/",
+  "site": "https://shredder.hackclub.com",
+  "icon": "https://guides.dino.icu/programs/shredder/icon.png",
+  "logo": "https://guides.dino.icu/programs/shredder/logo-api.webp",
+  "art": "The icon is the program's own site icon.",
+  "color": "#DD1440",
+  "submit": null,
+  "help": null,
+  "guideCount": 4,
+  "guideSlugs": [
+    "guides/basic-music-theory-for-game-makers",
+    "guides/build-a-rhythm-game-in-godot",
+    "guides/map-notes-to-a-song-with-godot-s-midi-plugin",
+    "guides/shredder-beepbox-guide"
+  ]
+}

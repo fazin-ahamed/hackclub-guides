@@ -1,0 +1,451 @@
+1:"$Sreact.fragment"
+2:"$Sreact.view_transition"
+3:I[84646,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"Toc"]
+4:T3c6f,<p>You’re writing the code that reads a guide, and you keep asking the same two things. Can this field be <code dir="auto">null</code>? And what does it hold when a guide leaves it out? This page is a lookup table for exactly that. For the same fields with longer explanations and an example record, read <a href="/docs/api/guides/">What a guide looks like</a>.</p>
+<p>The “Missing today” numbers are counts out of the 428 guides (or 94 programs) that the API had on 30 December 2026. They’ll drift. They’re here so you can see which fields are rare, and which are the rule.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="guide-fields">Guide fields</h2><a class="sl-anchor-link" href="#guide-fields"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Guide fields”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>When it’s empty</th>
+<th>Comes from</th>
+<th>Missing today</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">slug</code></td>
+<td>string</td>
+<td>never empty</td>
+<td>the file name, as <code dir="auto">guides/&lt;name></code></td>
+<td>none</td>
+</tr>
+<tr>
+<td><code dir="auto">title</code></td>
+<td>string</td>
+<td>never empty</td>
+<td><code dir="auto">title</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td><code dir="auto">description</code></td>
+<td>string</td>
+<td><code dir="auto">""</code></td>
+<td><code dir="auto">description</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td><code dir="auto">type</code></td>
+<td>string</td>
+<td><code dir="auto">"guide"</code></td>
+<td><code dir="auto">type</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td><code dir="auto">url</code></td>
+<td>string</td>
+<td>never empty</td>
+<td>built from the slug</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code dir="auto">external</code></td>
+<td>string or null</td>
+<td><code dir="auto">null</code></td>
+<td><code dir="auto">url</code>, for link guides only</td>
+<td>428, so all of them</td>
+</tr>
+<tr>
+<td><code dir="auto">authors</code></td>
+<td>array</td>
+<td>holds Hack Club</td>
+<td><code dir="auto">authors</code>, or <code dir="auto">author</code></td>
+<td>none (140 credit only Hack Club)</td>
+</tr>
+<tr>
+<td><code dir="auto">credits</code></td>
+<td>array</td>
+<td><code dir="auto">[]</code></td>
+<td><code dir="auto">credits</code></td>
+<td>380</td>
+</tr>
+<tr>
+<td><code dir="auto">topics</code></td>
+<td>string array</td>
+<td><code dir="auto">[]</code></td>
+<td><code dir="auto">topics</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td><code dir="auto">languages</code></td>
+<td>string array</td>
+<td><code dir="auto">[]</code></td>
+<td><code dir="auto">languages</code></td>
+<td>117</td>
+</tr>
+<tr>
+<td><code dir="auto">tags</code></td>
+<td>string array</td>
+<td><code dir="auto">[]</code></td>
+<td><code dir="auto">tags</code></td>
+<td>377</td>
+</tr>
+<tr>
+<td><code dir="auto">difficulty</code></td>
+<td>string or null</td>
+<td><code dir="auto">null</code></td>
+<td><code dir="auto">difficulty</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td><code dir="auto">time</code></td>
+<td>string or null</td>
+<td><code dir="auto">null</code></td>
+<td><code dir="auto">time</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td><code dir="auto">minutes</code></td>
+<td>number or null</td>
+<td><code dir="auto">null</code></td>
+<td>worked out from <code dir="auto">time</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td><code dir="auto">ysws</code></td>
+<td>string or null</td>
+<td><code dir="auto">null</code></td>
+<td><code dir="auto">ysws</code></td>
+<td>203</td>
+</tr>
+<tr>
+<td><code dir="auto">program</code></td>
+<td>object or null</td>
+<td><code dir="auto">null</code></td>
+<td>looked up from <code dir="auto">ysws</code></td>
+<td>203</td>
+</tr>
+<tr>
+<td><code dir="auto">source</code></td>
+<td>string or null</td>
+<td><code dir="auto">null</code></td>
+<td><code dir="auto">source</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td><code dir="auto">license</code></td>
+<td>string or null</td>
+<td><code dir="auto">null</code></td>
+<td><code dir="auto">license</code></td>
+<td>118</td>
+</tr>
+<tr>
+<td><code dir="auto">lastChecked</code></td>
+<td>string or null</td>
+<td><code dir="auto">null</code></td>
+<td><code dir="auto">last_checked</code></td>
+<td>343</td>
+</tr>
+<tr>
+<td><code dir="auto">unverified</code></td>
+<td>boolean</td>
+<td><code dir="auto">true</code> when <code dir="auto">lastChecked</code> is <code dir="auto">null</code></td>
+<td>worked out</td>
+<td>343 are <code dir="auto">true</code></td>
+</tr>
+<tr>
+<td><code dir="auto">outdated</code></td>
+<td>boolean</td>
+<td><code dir="auto">false</code></td>
+<td>worked out from <code dir="auto">lastChecked</code></td>
+<td>none are <code dir="auto">true</code></td>
+</tr>
+<tr>
+<td><code dir="auto">thumbnail</code></td>
+<td>string or null</td>
+<td><code dir="auto">null</code></td>
+<td><code dir="auto">thumbnail</code></td>
+<td>317</td>
+</tr>
+<tr>
+<td><code dir="auto">cover</code></td>
+<td>string</td>
+<td>never empty</td>
+<td><code dir="auto">thumbnail</code>, or a drawn picture</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code dir="auto">slides</code></td>
+<td>string or null</td>
+<td><code dir="auto">null</code></td>
+<td><code dir="auto">slides</code></td>
+<td>417</td>
+</tr>
+<tr>
+<td><code dir="auto">slidesSource</code></td>
+<td>string or null</td>
+<td><code dir="auto">null</code></td>
+<td><code dir="auto">slides_source</code></td>
+<td>418</td>
+</tr>
+<tr>
+<td><code dir="auto">slidesPdf</code></td>
+<td>string or null</td>
+<td><code dir="auto">null</code></td>
+<td><code dir="auto">slides_pdf</code></td>
+<td>418</td>
+</tr>
+<tr>
+<td><code dir="auto">notes</code></td>
+<td>string or null</td>
+<td><code dir="auto">null</code></td>
+<td><code dir="auto">notes</code></td>
+<td>426</td>
+</tr>
+<tr>
+<td><code dir="auto">poster</code></td>
+<td>string or null</td>
+<td><code dir="auto">null</code></td>
+<td><code dir="auto">poster</code></td>
+<td>425</td>
+</tr>
+<tr>
+<td><code dir="auto">video</code></td>
+<td>string or null</td>
+<td><code dir="auto">null</code></td>
+<td><code dir="auto">video</code></td>
+<td>423</td>
+</tr>
+<tr>
+<td><code dir="auto">parts</code></td>
+<td>array</td>
+<td><code dir="auto">[]</code></td>
+<td><code dir="auto">parts</code></td>
+<td>426</td>
+</tr>
+<tr>
+<td><code dir="auto">translations</code></td>
+<td>array</td>
+<td><code dir="auto">[]</code></td>
+<td>the files in <code dir="auto">src/content/translations/</code></td>
+<td>398</td>
+</tr>
+<tr>
+<td><code dir="auto">buildNext</code></td>
+<td>string array</td>
+<td><code dir="auto">[]</code></td>
+<td><code dir="auto">build_next</code>, with <code dir="auto">guides/</code> added</td>
+<td>406</td>
+</tr>
+<tr>
+<td><code dir="auto">finish</code></td>
+<td>boolean</td>
+<td><code dir="auto">true</code>, or <code dir="auto">false</code> for a link guide</td>
+<td><code dir="auto">finish</code></td>
+<td>188 are <code dir="auto">false</code></td>
+</tr>
+</tbody>
+</table>
+<p>A few things in that table need a second look.</p>
+<p><code dir="auto">authors</code> is the one array that’s never empty. A guide that names nobody gets a single author, Hack Club, with the GitHub username <code dir="auto">hackclub</code>. That’s the site’s choice, not the writer’s, so it can’t tell you who really wrote a guide with no author line.</p>
+<p><code dir="auto">languages</code> is empty for 117 guides, because many hardware and CAD guides don’t name one. Don’t treat an empty list as a mistake.</p>
+<p><code dir="auto">time</code> is the writer’s words, and <code dir="auto">minutes</code> is the number the site could read from them, so they can disagree. A range like <code dir="auto">"2-3 hours"</code> gives its lower end, 120. A link guide can leave out both.</p>
+<p><code dir="auto">buildNext</code> is empty for most guides, because writers leave “What to build next” to the site. The site still shows three suggestions on the guide’s page. Those aren’t in the API, so only an author’s own choices are in <code dir="auto">buildNext</code>.</p>
+<p><code dir="auto">outdated</code> is <code dir="auto">false</code> for any guide with no date, because the API can only measure time since a recorded check. <code dir="auto">unverified</code> and <code dir="auto">outdated</code> are never both <code dir="auto">true</code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="program-inside-a-guide"><code dir="auto">program</code> inside a guide</h2><a class="sl-anchor-link" href="#program-inside-a-guide"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “program inside a guide”</span></a></div>
+<p>When it isn’t <code dir="auto">null</code>, it’s a short record with <code dir="auto">slug</code>, <code dir="auto">name</code>, <code dir="auto">status</code>, <code dir="auto">url</code>, <code dir="auto">site</code>, <code dir="auto">icon</code>, <code dir="auto">logo</code>, <code dir="auto">art</code> and <code dir="auto">color</code>. It’s a copy of part of the full program record, so a guide list is enough to show a program’s name and logo. It leaves out the description, the guide counts, <code dir="auto">submit</code> and <code dir="auto">help</code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="program-fields">Program fields</h2><a class="sl-anchor-link" href="#program-fields"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Program fields”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>When it’s empty</th>
+<th>Missing today</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">slug</code></td>
+<td>string</td>
+<td>never empty</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code dir="auto">name</code></td>
+<td>string</td>
+<td>never empty</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code dir="auto">description</code></td>
+<td>string</td>
+<td><code dir="auto">""</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td><code dir="auto">status</code></td>
+<td><code dir="auto">running</code>, <code dir="auto">upcoming</code> or <code dir="auto">ended</code></td>
+<td>never empty</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code dir="auto">url</code></td>
+<td>string</td>
+<td>never empty</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code dir="auto">site</code></td>
+<td>string or null</td>
+<td><code dir="auto">null</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td><code dir="auto">icon</code></td>
+<td>string or null</td>
+<td><code dir="auto">null</code></td>
+<td>32</td>
+</tr>
+<tr>
+<td><code dir="auto">logo</code></td>
+<td>string or null</td>
+<td><code dir="auto">null</code></td>
+<td>44</td>
+</tr>
+<tr>
+<td><code dir="auto">art</code></td>
+<td>string or null</td>
+<td><code dir="auto">null</code></td>
+<td>28</td>
+</tr>
+<tr>
+<td><code dir="auto">color</code></td>
+<td>string</td>
+<td>a color picked for it</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code dir="auto">submit</code></td>
+<td>string or null</td>
+<td><code dir="auto">null</code></td>
+<td>92</td>
+</tr>
+<tr>
+<td><code dir="auto">help</code></td>
+<td>object or null</td>
+<td><code dir="auto">null</code></td>
+<td>78</td>
+</tr>
+<tr>
+<td><code dir="auto">guideCount</code></td>
+<td>number</td>
+<td><code dir="auto">0</code></td>
+<td>18 programs have no guides</td>
+</tr>
+<tr>
+<td><code dir="auto">guideSlugs</code></td>
+<td>string array</td>
+<td><code dir="auto">[]</code></td>
+<td>the same 18</td>
+</tr>
+</tbody>
+</table>
+<p><code dir="auto">color</code> always has a value, even for a program whose page doesn’t set one. The site picks one from Hack Club’s palette by the program’s name.</p>
+<p><code dir="auto">submit</code> is <code dir="auto">null</code> for nearly every program. When present, the URL belongs to the program. Readers can finish a guide without submitting a project.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="topic-fields">Topic fields</h2><a class="sl-anchor-link" href="#topic-fields"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Topic fields”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>When it’s empty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">slug</code></td>
+<td>string</td>
+<td>never empty. The name in lower case.</td>
+</tr>
+<tr>
+<td><code dir="auto">name</code></td>
+<td>string</td>
+<td>never empty</td>
+</tr>
+<tr>
+<td><code dir="auto">description</code></td>
+<td>string</td>
+<td><code dir="auto">""</code> for topics the site has no description for</td>
+</tr>
+<tr>
+<td><code dir="auto">url</code></td>
+<td>string</td>
+<td>never empty. The home page with the topic picked.</td>
+</tr>
+<tr>
+<td><code dir="auto">guideCount</code></td>
+<td>number</td>
+<td>at least 1</td>
+</tr>
+<tr>
+<td><code dir="auto">guideSlugs</code></td>
+<td>string array</td>
+<td>never empty</td>
+</tr>
+</tbody>
+</table>
+<p>Every topic in <code dir="auto">src/lib/topics.ts</code> has a description. A topic a guide uses that isn’t listed there gets <code dir="auto">""</code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="which-file-has-what">Which file has what</h2><a class="sl-anchor-link" href="#which-file-has-what"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Which file has what”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Guide fields</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">guides.json</code>, <code dir="auto">catalog.json</code>, <code dir="auto">guides/{slug}.json</code>, <code dir="auto">by-program</code> and <code dir="auto">by-topic</code></td>
+<td>All of them</td>
+<td></td>
+</tr>
+<tr>
+<td><code dir="auto">search-index.json</code></td>
+<td><code dir="auto">slug</code>, <code dir="auto">title</code>, <code dir="auto">description</code>, <code dir="auto">url</code>, <code dir="auto">external</code>, <code dir="auto">topics</code>, <code dir="auto">languages</code>, <code dir="auto">tags</code>, <code dir="auto">difficulty</code>, <code dir="auto">time</code>, <code dir="auto">minutes</code>, <code dir="auto">ysws</code>, <code dir="auto">program</code></td>
+<td><code dir="auto">program</code> shrinks to <code dir="auto">{ slug, name }</code> or <code dir="auto">null</code></td>
+</tr>
+</tbody>
+</table>
+<p>The lists are wrapped in <code dir="auto">apiVersion</code>, <code dir="auto">generatedAt</code>, <code dir="auto">count</code> and an array named after what’s in it. The single-record files have no wrapper. <a href="/docs/api/endpoints/">What you can get</a> shows both.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-this-doesnt-cover">What this doesn’t cover</h2><a class="sl-anchor-link" href="#what-this-doesnt-cover"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “What this doesn’t cover”</span></a></div>
+<p>It doesn’t say what the values mean in a guide’s own words, like what counts as <code dir="auto">beginner</code>. <a href="/docs/write/difficulty-and-time/">Difficulty and time</a> has that, and it’s what the writers follow. It also doesn’t promise the numbers in the last column. If one of them matters to your code, read the live file and count.</p>b:X
+10:X
+10:C
+0:{"buildId":"MVxvIj5OeoMIZ0Lkn1ALH","data":[{"rsc":["$","$1","c",{"children":[["$","$2",null,{"enter":"page","exit":"page","default":"none","children":["$","div",null,{"className":"lg:sl-flex","children":[["$","$L3",null,{"items":[{"slug":"_top","text":"Overview","children":[]},{"slug":"guide-fields","text":"Guide fields","children":[]},{"slug":"program-inside-a-guide","text":"program inside a guide","children":[]},{"slug":"program-fields","text":"Program fields","children":[]},{"slug":"topic-fields","text":"Topic fields","children":[]},{"slug":"which-file-has-what","text":"Which file has what","children":[]},{"slug":"what-this-doesnt-cover","text":"What this doesn’t cover","children":[]}]}],["$","div",null,{"className":"main-pane","children":["$","main",null,{"data-pagefind-body":"","lang":"en","dir":"ltr","children":[["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":["$","h1",null,{"id":"_top","children":"Fields at a glance"}]}]}],["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":[["$","div",null,{"className":"page-body","children":[["$","div",null,{"className":"sl-markdown-content","dangerouslySetInnerHTML":{"__html":"$4"}}],"$L5"]}],"$L6"]}]}]]}]}]]}]}],["$L7","$L8"],"$L9"]}],"isPartial":"$@a","staleTime":"$b","varyParams":null},{"rsc":"$Lc","isPartial":"$@d","staleTime":"$b","varyParams":null},{"rsc":"$Le","isPartial":"$@f","staleTime":"$b","varyParams":"$10"}],"isUpgradeableISRFallback":false,"a":"$@11","rootVaryParams":null,"needsRuntimeRequest":"$@12"}
+13:I[94620,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"ArticleScripts"]
+14:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"OutletBoundary"]
+15:"$Sreact.suspense"
+17:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"ViewportBoundary"]
+18:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"MetadataBoundary"]
+19:I[27201,["/_next/static/chunks/2pbjei0e5584b.js"],"IconMark"]
+1a:I[39756,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+1b:I[37457,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+5:["$","$L13",null,{"id":"docs/api/field-reference"}]
+6:["$","footer",null,{"className":"sl-flex","children":["$","div",null,{"className":"meta sl-flex","children":[["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides/edit/main/src/content/docs/docs/api/field-reference.md","className":"sl-flex print:hidden","children":[["$","svg",null,{"className":"sl-icon","style":{"--sl-icon-size":"1.2em"},"aria-hidden":"true","viewBox":"0 0 24 24"}],"Edit page"]}],["$","p",null,{"children":["Last updated: ",["$","time",null,{"dateTime":"2026-12-30T10:14:36.000Z","children":"Dec 30, 2026"}]]}]]}]}]
+7:["$","script","script-0",{"src":"/_next/static/chunks/1_lkskm9u056r.js","async":true}]
+8:["$","script","script-1",{"src":"/_next/static/chunks/15tifxfsbqmeu.js","async":true}]
+9:["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]
+c:["$","$1","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L18",null,{"children":["$","$15",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Fields at a glance | Hack Club Workshops"}],["$","meta","1",{"name":"description","content":"Every field of a guide, program and topic in one table each, with its type, what it looks like when it's empty, and which front matter line it comes from."}],["$","meta","2",{"name":"application-name","content":"Hack Club Workshops"}],["$","link","3",{"rel":"canonical","href":"https://guides.dino.icu/docs/api/field-reference/"}],["$","link","4",{"rel":"alternate","type":"text/markdown","href":"https://guides.dino.icu/docs/api/field-reference.md"}],["$","meta","5",{"property":"og:title","content":"Fields at a glance"}],["$","meta","6",{"property":"og:description","content":"Every field of a guide, program and topic in one table each, with its type, what it looks like when it's empty, and which front matter line it comes from."}],["$","meta","7",{"property":"og:url","content":"https://guides.dino.icu/docs/api/field-reference/"}],["$","meta","8",{"property":"og:site_name","content":"Hack Club Workshops"}],["$","meta","9",{"property":"og:locale","content":"en"}],["$","meta","10",{"property":"og:image","content":"https://guides.dino.icu/og/docs/api/field-reference.jpg"}],["$","meta","11",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"Fields at a glance, on Hack Club Workshops"}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"Fields at a glance"}],["$","meta","18",{"name":"twitter:description","content":"Every field of a guide, program and topic in one table each, with its type, what it looks like when it's empty, and which front matter line it comes from."}],["$","meta","19",{"name":"twitter:image","content":"https://guides.dino.icu/og/docs/api/field-reference.jpg"}],["$","meta","20",{"name":"twitter:image:alt","content":"Fields at a glance, on Hack Club Workshops"}],["$","meta","21",{"name":"twitter:image:type","content":"image/jpeg"}],["$","meta","22",{"name":"twitter:image:width","content":"1200"}],["$","meta","23",{"name":"twitter:image:height","content":"630"}],["$","link","24",{"rel":"icon","href":"/favicon.png","type":"image/png"}],["$","$L19","25",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+e:["$","$1","c",{"children":[null,["$","$L1a",null,{"parallelRouterKey":"children","template":["$","$L1b",null,{}]}]]}]
+12:true
+16:null
+b:300
+b:C
+11:0
+d:"$undefined"
+f:"$undefined"
+a:"$undefined"

@@ -1,0 +1,18 @@
+{
+  "slug": "atlantis",
+  "name": "Atlantis",
+  "description": "Ship 5 hours of CAD each week and get a 3D printer!",
+  "status": "ended",
+  "url": "https://guides.dino.icu/ysws/atlantis/",
+  "site": "https://atlantis.hackclub.com",
+  "icon": null,
+  "logo": null,
+  "art": null,
+  "color": "#0b3d5c",
+  "submit": null,
+  "help": null,
+  "guideCount": 1,
+  "guideSlugs": [
+    "guides/designing-for-3d-printing"
+  ]
+}

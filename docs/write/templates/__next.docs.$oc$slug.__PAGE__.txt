@@ -1,0 +1,69 @@
+1:"$Sreact.fragment"
+2:"$Sreact.view_transition"
+3:I[84646,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"Toc"]
+4:T17a9,<p>Staring at an empty file is the worst part of writing a guide. So we made two templates. Each one is a guide with the headings already in place and a few notes telling you what goes where. You fill it in, delete the notes, and you’re done. They live in <code dir="auto">.github/templates/</code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="which-one-do-i-use">Which one do I use?</h2><a class="sl-anchor-link" href="#which-one-do-i-use"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Which one do I use?”</span></a></div>
+<p>Ask yourself one thing: could someone finish this page without making anything?</p>
+<p>If they couldn’t, because the whole point is to build a weather station or a Discord bot, you want <code dir="auto">build.md</code>. It’s the default. If they could, because the page explains how Git commits work or lists the commands you need, you want <code dir="auto">reference.md</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Template</th>
+<th>Sections</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">build.md</code></td>
+<td>What you’ll build, What you need, numbered Steps, Test it, What this doesn’t cover, What’s next, Credits. The guide ends with a “You built it” card.</td>
+</tr>
+<tr>
+<td><code dir="auto">reference.md</code></td>
+<td>What it is, Why it matters, How it works, What this doesn’t cover, Words to know, Try it, Common mistakes, What to read next, Credits. It sets <code dir="auto">finish: false</code>, so there’s no “You built it” card.</td>
+</tr>
+</tbody>
+</table>
+<p>A guide that lives on another site doesn’t use a template at all. The script writes one line with the link, and the card opens that site.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="keep-it-small">Keep it small</h2><a class="sl-anchor-link" href="#keep-it-small"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Keep it small”</span></a></div>
+<p>Pretty much every guide that goes wrong goes wrong the same way: it tries to cover too much. “Learn JavaScript” is a course. “Make a button that counts your clicks” is a guide.</p>
+<p>Here’s a quick test. Can you say what the reader ends up with in one sentence, without the word “and”? If you can’t, split it into two guides and link them. Two short guides are easier to finish than one long one, and people actually finish them.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="with-the-script">With the script</h2><a class="sl-anchor-link" href="#with-the-script"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “With the script”</span></a></div>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span class="tk2">npm </span><span class="tk11">run new-guide </span><span class="tk2">-- --template </span><span class="tk11">reference</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!"><div></div></button></div></figure></div>
+<p>Leave the flag out and the script asks “Kind of guide”. Press Enter and you get build. It copies the template into <code dir="auto">src/content/docs/guides/&lt;your-guide>.md</code>, under the front matter, and drops the long note at the top of the template. Then you open the file and start writing.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="by-hand">By hand</h2><a class="sl-anchor-link" href="#by-hand"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “By hand”</span></a></div>
+<ol>
+<li>Create <code dir="auto">src/content/docs/guides/your-guide.md</code>.</li>
+<li>Paste the front matter from <a href="/docs/write/front-matter/">the fields page</a>. For a reference guide, add <code dir="auto">finish: false</code> on a line of its own.</li>
+<li>Paste the body of <code dir="auto">.github/templates/build.md</code> (or <code dir="auto">reference.md</code>), starting at the first <code dir="auto">##</code> heading.</li>
+</ol>
+<p>Delete the <code dir="auto">&lt;!-- ... --></code> notes as you go. Readers never see them, but the <a href="/docs/write/checklist/">checklist</a> asks you to remove them before you open the pull request. And if there’s a section you don’t need, delete that too. Nobody checks that you used all of them.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="adding-a-new-template">Adding a new template</h2><a class="sl-anchor-link" href="#adding-a-new-template"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Adding a new template”</span></a></div>
+<p>Say you keep writing guides for a club project or a hardware kit, and they all need the same sections. Then it’s worth having a template for them.</p>
+<p>Put a Markdown file in <code dir="auto">.github/templates/</code>, like <code dir="auto">club.md</code>, with your notes for the writer in an HTML comment at the top, the way the others do. After that, teach the script about it. In <code dir="auto">scripts/new-guide.mjs</code>, add the file to the <code dir="auto">templates</code> object and to the list of kinds in the <code dir="auto">template</code> check, then add a line for it to the question text and to <code dir="auto">--help</code>.</p>
+<p>And when you open the pull request, say what the template is for. Otherwise people will use it for the wrong guides.</p>b:X
+10:X
+10:C
+0:{"buildId":"MVxvIj5OeoMIZ0Lkn1ALH","data":[{"rsc":["$","$1","c",{"children":[["$","$2",null,{"enter":"page","exit":"page","default":"none","children":["$","div",null,{"className":"lg:sl-flex","children":[["$","$L3",null,{"items":[{"slug":"_top","text":"Overview","children":[]},{"slug":"which-one-do-i-use","text":"Which one do I use?","children":[]},{"slug":"keep-it-small","text":"Keep it small","children":[]},{"slug":"with-the-script","text":"With the script","children":[]},{"slug":"by-hand","text":"By hand","children":[]},{"slug":"adding-a-new-template","text":"Adding a new template","children":[]}]}],["$","div",null,{"className":"main-pane","children":["$","main",null,{"data-pagefind-body":"","lang":"en","dir":"ltr","children":[["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":["$","h1",null,{"id":"_top","children":"Start from a template"}]}]}],["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":[["$","div",null,{"className":"page-body","children":[["$","div",null,{"className":"sl-markdown-content","dangerouslySetInnerHTML":{"__html":"$4"}}],"$L5"]}],"$L6"]}]}]]}]}]]}]}],["$L7","$L8"],"$L9"]}],"isPartial":"$@a","staleTime":"$b","varyParams":null},{"rsc":"$Lc","isPartial":"$@d","staleTime":"$b","varyParams":null},{"rsc":"$Le","isPartial":"$@f","staleTime":"$b","varyParams":"$10"}],"isUpgradeableISRFallback":false,"a":"$@11","rootVaryParams":null,"needsRuntimeRequest":"$@12"}
+13:I[94620,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"ArticleScripts"]
+14:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"OutletBoundary"]
+15:"$Sreact.suspense"
+17:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"ViewportBoundary"]
+18:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"MetadataBoundary"]
+19:I[27201,["/_next/static/chunks/2pbjei0e5584b.js"],"IconMark"]
+1a:I[39756,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+1b:I[37457,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+5:["$","$L13",null,{"id":"docs/write/templates"}]
+6:["$","footer",null,{"className":"sl-flex","children":["$","div",null,{"className":"meta sl-flex","children":[["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides/edit/main/src/content/docs/docs/write/templates.md","className":"sl-flex print:hidden","children":[["$","svg",null,{"className":"sl-icon","style":{"--sl-icon-size":"1.2em"},"aria-hidden":"true","viewBox":"0 0 24 24"}],"Edit page"]}],["$","p",null,{"children":["Last updated: ",["$","time",null,{"dateTime":"2026-12-20T20:30:50.000Z","children":"Dec 20, 2026"}]]}]]}]}]
+7:["$","script","script-0",{"src":"/_next/static/chunks/1_lkskm9u056r.js","async":true}]
+8:["$","script","script-1",{"src":"/_next/static/chunks/15tifxfsbqmeu.js","async":true}]
+9:["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]
+c:["$","$1","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L18",null,{"children":["$","$15",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Start from a template | Hack Club Workshops"}],["$","meta","1",{"name":"description","content":"The guide templates, what each is for, and how to start a new guide from one."}],["$","meta","2",{"name":"application-name","content":"Hack Club Workshops"}],["$","link","3",{"rel":"canonical","href":"https://guides.dino.icu/docs/write/templates/"}],["$","link","4",{"rel":"alternate","type":"text/markdown","href":"https://guides.dino.icu/docs/write/templates.md"}],["$","meta","5",{"property":"og:title","content":"Start from a template"}],["$","meta","6",{"property":"og:description","content":"The guide templates, what each is for, and how to start a new guide from one."}],["$","meta","7",{"property":"og:url","content":"https://guides.dino.icu/docs/write/templates/"}],["$","meta","8",{"property":"og:site_name","content":"Hack Club Workshops"}],["$","meta","9",{"property":"og:locale","content":"en"}],["$","meta","10",{"property":"og:image","content":"https://guides.dino.icu/og/docs/write/templates.jpg"}],["$","meta","11",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"Start from a template, on Hack Club Workshops"}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"Start from a template"}],["$","meta","18",{"name":"twitter:description","content":"The guide templates, what each is for, and how to start a new guide from one."}],["$","meta","19",{"name":"twitter:image","content":"https://guides.dino.icu/og/docs/write/templates.jpg"}],["$","meta","20",{"name":"twitter:image:alt","content":"Start from a template, on Hack Club Workshops"}],["$","meta","21",{"name":"twitter:image:type","content":"image/jpeg"}],["$","meta","22",{"name":"twitter:image:width","content":"1200"}],["$","meta","23",{"name":"twitter:image:height","content":"630"}],["$","link","24",{"rel":"icon","href":"/favicon.png","type":"image/png"}],["$","$L19","25",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+e:["$","$1","c",{"children":[null,["$","$L1a",null,{"parallelRouterKey":"children","template":["$","$L1b",null,{}]}]]}]
+12:true
+16:null
+b:300
+b:C
+11:0
+d:"$undefined"
+f:"$undefined"
+a:"$undefined"

@@ -1,0 +1,51 @@
+{
+  "slug": "guides/printboard-tinker-skadis-hook",
+  "title": "Design a Pegboard Hook in Tinkercad",
+  "description": "Make your first IKEA Skadis hook with basic shapes in Tinkercad.",
+  "type": "guide",
+  "url": "https://guides.dino.icu/guides/printboard-tinker-skadis-hook/",
+  "external": null,
+  "authors": [
+    {
+      "name": "isaacfonner"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "CAD"
+  ],
+  "languages": [],
+  "tags": [],
+  "difficulty": "beginner",
+  "time": "30 minutes",
+  "minutes": 30,
+  "ysws": "printboard",
+  "program": {
+    "slug": "printboard",
+    "name": "PrintBoard",
+    "status": "ended",
+    "url": "https://guides.dino.icu/ysws/printboard/",
+    "site": "https://printboard.hackclub.com",
+    "icon": null,
+    "logo": null,
+    "art": null,
+    "color": "#338eda"
+  },
+  "source": "https://github.com/hackclub/printboard/blob/main/guides/tinker.html",
+  "license": null,
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": null,
+  "cover": "https://guides.dino.icu/covers/printboard-tinker-skadis-hook.svg",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": false
+}

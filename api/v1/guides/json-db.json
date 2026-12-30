@@ -1,0 +1,44 @@
+{
+  "slug": "guides/json-db",
+  "title": "JsonDB",
+  "description": "Create your own persistent database with JavaScript!",
+  "type": "workshop",
+  "url": "https://guides.dino.icu/guides/json-db/",
+  "external": null,
+  "authors": [
+    {
+      "name": "safinsingh",
+      "github": "safinsingh"
+    }
+  ],
+  "credits": [],
+  "topics": [
+    "Web"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [],
+  "difficulty": "intermediate",
+  "time": "1 hour",
+  "minutes": 60,
+  "ysws": null,
+  "program": null,
+  "source": "https://workshops.hackclub.com/json_db/",
+  "license": "CC BY-SA 4.0",
+  "lastChecked": null,
+  "unverified": true,
+  "outdated": false,
+  "thumbnail": "https://cdn.hackclub.com/01a28fec-506c-77df-b69d-1357fc2b3da2/0image.png",
+  "cover": "https://cdn.hackclub.com/01a28fec-506c-77df-b69d-1357fc2b3da2/0image.png",
+  "slides": null,
+  "slidesSource": null,
+  "slidesPdf": null,
+  "notes": null,
+  "poster": null,
+  "video": null,
+  "parts": [],
+  "translations": [],
+  "buildNext": [],
+  "finish": true
+}

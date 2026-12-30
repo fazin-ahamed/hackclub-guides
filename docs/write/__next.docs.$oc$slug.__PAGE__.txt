@@ -1,0 +1,82 @@
+1:"$Sreact.fragment"
+2:"$Sreact.view_transition"
+3:I[84646,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"Toc"]
+4:T1c1d,<p>You built something last weekend, a game or a little circuit or a bot, and a friend asked how you did it. That’s a guide waiting to happen. It’s one plain Markdown file in <code dir="auto">src/content/docs/guides/</code>, with no imports or components to learn. You fill in a few fields at the top, write the steps underneath and open a pull request.</p>
+<p>So what does the site check? The build reads the fields and fails with a list if one is missing or wrong. It doesn’t read your writing, so that part is up to you and the person who reviews it.</p>
+<p>If this is your first time, fork <a href="https://github.com/fazin-ahamed/hackclub-guides">the repo</a>, clone your fork and run <code dir="auto">npm install</code> once.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="four-ways-in">Four ways in</h2><a class="sl-anchor-link" href="#four-ways-in"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Four ways in”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Way</th>
+<th>Good for</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The script</td>
+<td>Most people</td>
+<td>Run <code dir="auto">npm run new-guide</code> and answer its questions. It checks each answer and writes the file with the fields filled in.</td>
+</tr>
+<tr>
+<td>A template</td>
+<td>Writing by hand</td>
+<td>Copy the front matter from <a href="/docs/write/front-matter/">the fields page</a> and the body from a <a href="/docs/write/templates/">template</a> into a new file.</td>
+</tr>
+<tr>
+<td>GitHub.com</td>
+<td>Working in the browser with nothing installed</td>
+<td>Open <code dir="auto">src/content/docs/guides/</code> on GitHub, choose <strong>Add file</strong>, then <strong>Create new file</strong>. Name it <code dir="auto">your-guide.md</code>, paste in the front matter and body, and open a pull request. You can’t preview the page this way, so the build is your only check.</td>
+</tr>
+<tr>
+<td>A link</td>
+<td>A guide that already lives on another site</td>
+<td>Answer <code dir="auto">y</code> to the script’s link question, or set <code dir="auto">type: link</code> and <code dir="auto">url:</code> yourself. The guide’s card opens that link.</td>
+</tr>
+</tbody>
+</table>
+<p>The script takes flags too, for people who’d rather type one long command. Run <code dir="auto">npm run new-guide -- --help</code> to see them. The one worth knowing is <code dir="auto">--template reference</code>, which starts a guide that explains an idea instead of building something. <a href="/docs/write/templates/">Start from a template</a> says which one to pick.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="idea-to-pull-request">Idea to pull request</h2><a class="sl-anchor-link" href="#idea-to-pull-request"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Idea to pull request”</span></a></div>
+<ol>
+<li>Pick a topic. Every guide has a main one, like Web, Hardware or Games, and the script lists them all. Search the library first, though. If a guide like yours already exists, <a href="/docs/write/update/">update that one</a> instead.</li>
+<li>Make the file, with one of the four ways above. A <a href="/docs/write/templates/">template</a> gives you the sections to fill in.</li>
+<li>Write it. Follow the <a href="/docs/write/style/">writing style</a>, <a href="/docs/write/formatting/">format the text</a> and add pictures and videos as <a href="/docs/write/media/">the media page</a> says. Put a picture next to the guide, or drag it into your pull request and paste the link GitHub gives you. After merge, both move to the Hack Club CDN by themselves.</li>
+<li>Check it. Run <code dir="auto">npm run dev</code> and open <code dir="auto">http://localhost:4321/guides/your-guide-name/</code>.</li>
+<li>Open the pull request and go through the <a href="/docs/write/checklist/">checklist</a>. The pull request form has the same boxes.</li>
+</ol>
+<p>Say the build fails. What now? The log names the file and the field, so you fix that one thing, push again and it runs again.</p>
+<aside aria-label="Not sure what a field means?" class="starlight-aside starlight-aside--tip"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" class="starlight-aside__icon"></svg>Not sure what a field means?</p><div class="starlight-aside__content"><p>Each one has a row on <a href="/docs/write/front-matter/">the front matter page</a>, with the values it accepts and an example.</p></div></aside>
+<div class="sl-heading-wrapper level-h2"><h2 id="nothing-to-write-about">Nothing to write about</h2><a class="sl-anchor-link" href="#nothing-to-write-about"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Nothing to write about”</span></a></div>
+<p>Pick an older guide and follow it from the first step. If a step no longer matches what you see, that’s your contribution: <a href="/docs/write/update/">Update a guide</a> says how to send the fix. Guides with no “checked” date are the best place to start.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="adding-a-program">Adding a program</h2><a class="sl-anchor-link" href="#adding-a-program"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Adding a program”</span></a></div>
+<p>A YSWS program has its own page in <code dir="auto">src/content/docs/ysws/</code>. Add <code dir="auto">&lt;program>.mdx</code> there and put its icon and wordmark in <code dir="auto">public/programs/&lt;program>/</code>. Under <code dir="auto">program:</code> in the front matter, set <code dir="auto">icon</code>, <code dir="auto">logo</code> and <code dir="auto">color</code>, which is the background the logo sits on.</p>
+<p>The icon appears in the sidebar next to the program and its guides, and the logo appears on its card and on its guides. <code dir="auto">src/content/docs/ysws/tty.mdx</code> is a complete example, and the <a href="/docs/website/programs/">programs page</a> lists the other fields. Once the page exists, the script offers the program in its list.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-this-doesnt-cover">What this doesn’t cover</h2><a class="sl-anchor-link" href="#what-this-doesnt-cover"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “What this doesn’t cover”</span></a></div>
+<p>This section is about guides. It doesn’t say how the site is built or how to change its code, and <a href="/docs/website/">the website pages</a> do. It also can’t tell you what’s worth writing. If you’re unsure, <a href="/docs/write/templates/">Start from a template</a> has a quick test: can you say what the reader ends up with in one sentence?</p>b:X
+10:X
+10:C
+0:{"buildId":"MVxvIj5OeoMIZ0Lkn1ALH","data":[{"rsc":["$","$1","c",{"children":[["$","$2",null,{"enter":"page","exit":"page","default":"none","children":["$","div",null,{"className":"lg:sl-flex","children":[["$","$L3",null,{"items":[{"slug":"_top","text":"Overview","children":[]},{"slug":"four-ways-in","text":"Four ways in","children":[]},{"slug":"idea-to-pull-request","text":"Idea to pull request","children":[]},{"slug":"nothing-to-write-about","text":"Nothing to write about","children":[]},{"slug":"adding-a-program","text":"Adding a program","children":[]},{"slug":"what-this-doesnt-cover","text":"What this doesn’t cover","children":[]}]}],["$","div",null,{"className":"main-pane","children":["$","main",null,{"data-pagefind-body":"","lang":"en","dir":"ltr","children":[["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":["$","h1",null,{"id":"_top","children":"Write a guide"}]}]}],["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":[["$","div",null,{"className":"page-body","children":[["$","div",null,{"className":"sl-markdown-content","dangerouslySetInnerHTML":{"__html":"$4"}}],"$L5"]}],"$L6"]}]}]]}]}]]}]}],["$L7","$L8"],"$L9"]}],"isPartial":"$@a","staleTime":"$b","varyParams":null},{"rsc":"$Lc","isPartial":"$@d","staleTime":"$b","varyParams":null},{"rsc":"$Le","isPartial":"$@f","staleTime":"$b","varyParams":"$10"}],"isUpgradeableISRFallback":false,"a":"$@11","rootVaryParams":null,"needsRuntimeRequest":"$@12"}
+13:I[94620,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"ArticleScripts"]
+14:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"OutletBoundary"]
+15:"$Sreact.suspense"
+17:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"ViewportBoundary"]
+18:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"MetadataBoundary"]
+19:I[27201,["/_next/static/chunks/2pbjei0e5584b.js"],"IconMark"]
+1a:I[39756,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+1b:I[37457,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+5:["$","$L13",null,{"id":"docs/write"}]
+6:["$","footer",null,{"className":"sl-flex","children":["$","div",null,{"className":"meta sl-flex","children":[["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides/edit/main/src/content/docs/docs/write/index.md","className":"sl-flex print:hidden","children":[["$","svg",null,{"className":"sl-icon","style":{"--sl-icon-size":"1.2em"},"aria-hidden":"true","viewBox":"0 0 24 24"}],"Edit page"]}],["$","p",null,{"children":["Last updated: ",["$","time",null,{"dateTime":"2026-12-27T05:44:49.000Z","children":"Dec 27, 2026"}]]}]]}]}]
+7:["$","script","script-0",{"src":"/_next/static/chunks/1_lkskm9u056r.js","async":true}]
+8:["$","script","script-1",{"src":"/_next/static/chunks/15tifxfsbqmeu.js","async":true}]
+9:["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]
+c:["$","$1","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L18",null,{"children":["$","$15",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Write a guide | Hack Club Workshops"}],["$","meta","1",{"name":"description","content":"The ways to make a guide, the steps from idea to pull request, and where each part is explained."}],["$","meta","2",{"name":"application-name","content":"Hack Club Workshops"}],["$","link","3",{"rel":"canonical","href":"https://guides.dino.icu/docs/write/"}],["$","link","4",{"rel":"alternate","type":"text/markdown","href":"https://guides.dino.icu/docs/write.md"}],["$","meta","5",{"property":"og:title","content":"Write a guide"}],["$","meta","6",{"property":"og:description","content":"The ways to make a guide, the steps from idea to pull request, and where each part is explained."}],["$","meta","7",{"property":"og:url","content":"https://guides.dino.icu/docs/write/"}],["$","meta","8",{"property":"og:site_name","content":"Hack Club Workshops"}],["$","meta","9",{"property":"og:locale","content":"en"}],["$","meta","10",{"property":"og:image","content":"https://guides.dino.icu/og/docs/write.jpg"}],["$","meta","11",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"Write a guide, on Hack Club Workshops"}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"Write a guide"}],["$","meta","18",{"name":"twitter:description","content":"The ways to make a guide, the steps from idea to pull request, and where each part is explained."}],["$","meta","19",{"name":"twitter:image","content":"https://guides.dino.icu/og/docs/write.jpg"}],["$","meta","20",{"name":"twitter:image:alt","content":"Write a guide, on Hack Club Workshops"}],["$","meta","21",{"name":"twitter:image:type","content":"image/jpeg"}],["$","meta","22",{"name":"twitter:image:width","content":"1200"}],["$","meta","23",{"name":"twitter:image:height","content":"630"}],["$","link","24",{"rel":"icon","href":"/favicon.png","type":"image/png"}],["$","$L19","25",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+e:["$","$1","c",{"children":[null,["$","$L1a",null,{"parallelRouterKey":"children","template":["$","$L1b",null,{}]}]]}]
+12:true
+16:null
+b:300
+b:C
+11:0
+d:"$undefined"
+f:"$undefined"
+a:"$undefined"

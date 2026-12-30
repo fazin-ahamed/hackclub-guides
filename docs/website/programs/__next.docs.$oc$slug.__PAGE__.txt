@@ -1,0 +1,100 @@
+1:"$Sreact.fragment"
+2:"$Sreact.view_transition"
+3:I[84646,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"Toc"]
+4:T2521,<p>A new YSWS program launches, and someone wants to write guides for it. Before they can, the program needs a page. Or a program ended last week and the site still says it’s running. Both are small changes to one file.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="one-file-per-program">One file per program</h2><a class="sl-anchor-link" href="#one-file-per-program"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “One file per program”</span></a></div>
+<p>A program is a page such as <code dir="auto">src/content/docs/ysws/my-program.mdx</code>. The file name is the program’s slug, which is what guides put in their <code dir="auto">ysws</code> field and what the API calls it. The details go in <code dir="auto">program:</code> in the front matter:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml"><code><div class="ec-line"><div class="code">---</div></div><div class="ec-line"><div class="code"><span class="tk23">title</span>: <span class="tk11">My Program</span></div></div><div class="ec-line"><div class="code"><span class="tk23">pagefind</span>: <span class="tk21">false</span></div></div><div class="ec-line"><div class="code"><span class="tk23">description</span>: <span class="tk11">Build and share a project with this YSWS.</span></div></div><div class="ec-line"><div class="code"><span class="tk23">program</span>:</div></div><div class="ec-line"><div class="code">  <span class="tk23">status</span>: <span class="tk11">running</span></div></div><div class="ec-line"><div class="code">  <span class="tk23">site</span>: <span class="tk11">https://example.com</span></div></div><div class="ec-line"><div class="code">  <span class="tk23">icon</span>: <span class="tk11">/programs/my-program/icon.png</span></div></div><div class="ec-line"><div class="code">  <span class="tk23">logo</span>: <span class="tk11">/programs/my-program/logo.webp</span></div></div><div class="ec-line"><div class="code">  <span class="tk23">color</span>: <span class="tk1">"</span><span class="tk7">#1f2d3d</span><span class="tk1">"</span></div></div><div class="ec-line"><div class="code">  <span class="tk23">submit</span>: <span class="tk11">https://example.com/submit</span></div></div><div class="ec-line"><div class="code">---</div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="tk11">Two sentences about the program.</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="tk16">## Guides</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="tk11">&lt;Library ysws="my-program" /></span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!"><div></div></button></div></figure></div>
+<p>Copy the body from an existing page such as <code dir="auto">tty.mdx</code> and change the slug in the <code dir="auto">&lt;Library></code> line. That line lists the program’s guides. <code dir="auto">pagefind: false</code> keeps the page out of the text search, since the program already shows up in the header search by name.</p>
+<p>Put the icon and logo in <code dir="auto">public/programs/my-program/</code>. After that, set a guide’s <code dir="auto">ysws</code> to <code dir="auto">my-program</code> and the program, its sidebar entry, the badge on the guide and the API all pick it up. If a guide names a slug with no page, the build fails and lists the slugs that do exist.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-fields">The fields</h2><a class="sl-anchor-link" href="#the-fields"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “The fields”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">status</code></td>
+<td>Required. <code dir="auto">running</code>, <code dir="auto">upcoming</code> or <code dir="auto">ended</code>. It decides which sidebar group the program is in, the label in the Program filter and the <code dir="auto">status</code> in the API.</td>
+</tr>
+<tr>
+<td><code dir="auto">site</code></td>
+<td>The program’s own website. It shows as a “Program site” link on the page.</td>
+</tr>
+<tr>
+<td><code dir="auto">icon</code></td>
+<td>A small square picture. It’s drawn in the sidebar next to the program and next to each of its guides.</td>
+</tr>
+<tr>
+<td><code dir="auto">logo</code></td>
+<td>The program’s wordmark, for the page header and its card. Without one, the header shows the icon and the name.</td>
+</tr>
+<tr>
+<td><code dir="auto">color</code></td>
+<td>The background the icon and logo sit on, so pick one they’re readable against. Without it, the site picks one from Hack Club’s palette from the program’s name.</td>
+</tr>
+<tr>
+<td><code dir="auto">background</code></td>
+<td>The program’s own background picture for the page header, such as <code dir="auto">/programs/tty/background.webp</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">art</code></td>
+<td>Who made the artwork. It’s shown at the bottom of the program’s header and returned by the API.</td>
+</tr>
+<tr>
+<td><code dir="auto">submit</code></td>
+<td>The program’s optional submission URL, available through the API. Workshop steps stay independent of program entry requirements.</td>
+</tr>
+<tr>
+<td><code dir="auto">help</code></td>
+<td>The program’s Slack help channel, as <code dir="auto">channel</code> (the name) and <code dir="auto">id</code> (the channel ID, which starts with <code dir="auto">C</code>).</td>
+</tr>
+</tbody>
+</table>
+<p><code dir="auto">icon</code> and <code dir="auto">logo</code> can be a path in <code dir="auto">public/</code> or a full <code dir="auto">https://</code> address. Some programs point at the picture in their own repository. A path that starts with anything else is ignored.</p>
+<p>About <code dir="auto">help</code>: the API returns it as <code dir="auto">help: { channel, url }</code>, with the link built from the ID. The comment in <code dir="auto">src/lib/content.ts</code> says it’s meant for a “Stuck?” link on the program’s guides, but nothing on the site draws that link yet. If you add the link, this is the field to read.</p>
+<p>A program with no guides still has a page, and the page says so and points at the writing docs. It’s left out of the Program filter, and out of the header search too once it has ended.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-weekly-status-check">The weekly status check</h2><a class="sl-anchor-link" href="#the-weekly-status-check"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “The weekly status check”</span></a></div>
+<p>Statuses go out of date. Who notices? A scheduled GitHub Action, in <code dir="auto">.github/workflows/sync-program-status.yml</code>. Every Monday at 12:00 UTC it runs <code dir="auto">scripts/sync-program-status.mjs --write</code>, which compares each program’s <code dir="auto">status</code> with Hack Club’s events API at <code dir="auto">https://hackclub.com/api/v1/events</code>, matched by slug. The API says <code dir="auto">ongoing</code> where the site says <code dir="auto">running</code>.</p>
+<p>If any statuses differ, the Action opens a pull request on a branch called <code dir="auto">sync-program-status</code>, labeled <code dir="auto">automated</code>. A person reviews it. Nothing goes live on its own.</p>
+<p>The script is careful, because the events API is useful but not always right:</p>
+<ul>
+<li>A program the API doesn’t list is never changed.</li>
+<li>A program marked running whose end date has passed isn’t changed either. It’s listed as “check”, for a person to look at.</li>
+<li><code dir="auto">--write</code> only changes a status to one the API states outright: <code dir="auto">ongoing</code>, <code dir="auto">upcoming</code> or <code dir="auto">ended</code>.</li>
+</ul>
+<p>You can run it yourself. <code dir="auto">node scripts/sync-program-status.mjs</code> prints what it would change and writes nothing. Add <code dir="auto">--write</code> to change the files. It looks for a line that is exactly <code dir="auto">  status: running</code> (two spaces, then the word), so keep <code dir="auto">status</code> on a line of its own, indented under <code dir="auto">program:</code>, with no comment after it.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-this-doesnt-cover">What this doesn’t cover</h2><a class="sl-anchor-link" href="#what-this-doesnt-cover"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “What this doesn’t cover”</span></a></div>
+<p>The check can’t create a program. When the events API lists one you don’t have, that’s still a pull request from a person, with an icon, a logo and a few words about it. It also doesn’t check <code dir="auto">site</code>, <code dir="auto">submit</code> or any picture.</p>b:X
+10:X
+10:C
+0:{"buildId":"MVxvIj5OeoMIZ0Lkn1ALH","data":[{"rsc":["$","$1","c",{"children":[["$","$2",null,{"enter":"page","exit":"page","default":"none","children":["$","div",null,{"className":"lg:sl-flex","children":[["$","$L3",null,{"items":[{"slug":"_top","text":"Overview","children":[]},{"slug":"one-file-per-program","text":"One file per program","children":[]},{"slug":"the-fields","text":"The fields","children":[]},{"slug":"the-weekly-status-check","text":"The weekly status check","children":[]},{"slug":"what-this-doesnt-cover","text":"What this doesn’t cover","children":[]}]}],["$","div",null,{"className":"main-pane","children":["$","main",null,{"data-pagefind-body":"","lang":"en","dir":"ltr","children":[["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":["$","h1",null,{"id":"_top","children":"Programs"}]}]}],["$","div",null,{"className":"content-panel","children":["$","div",null,{"className":"sl-container","children":[["$","div",null,{"className":"page-body","children":[["$","div",null,{"className":"sl-markdown-content","dangerouslySetInnerHTML":{"__html":"$4"}}],"$L5"]}],"$L6"]}]}]]}]}]]}]}],["$L7","$L8"],"$L9"]}],"isPartial":"$@a","staleTime":"$b","varyParams":null},{"rsc":"$Lc","isPartial":"$@d","staleTime":"$b","varyParams":null},{"rsc":"$Le","isPartial":"$@f","staleTime":"$b","varyParams":"$10"}],"isUpgradeableISRFallback":false,"a":"$@11","rootVaryParams":null,"needsRuntimeRequest":"$@12"}
+13:I[94620,["/_next/static/chunks/2pbjei0e5584b.js","/_next/static/chunks/3tuj-y5g2fp72.js","/_next/static/chunks/1e21_xfvjqtlk.js","/_next/static/chunks/1_lkskm9u056r.js","/_next/static/chunks/15tifxfsbqmeu.js"],"ArticleScripts"]
+14:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"OutletBoundary"]
+15:"$Sreact.suspense"
+17:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"ViewportBoundary"]
+18:I[97367,["/_next/static/chunks/2pbjei0e5584b.js"],"MetadataBoundary"]
+19:I[27201,["/_next/static/chunks/2pbjei0e5584b.js"],"IconMark"]
+1a:I[39756,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+1b:I[37457,["/_next/static/chunks/2pbjei0e5584b.js"],"default"]
+5:["$","$L13",null,{"id":"docs/website/programs"}]
+6:["$","footer",null,{"className":"sl-flex","children":["$","div",null,{"className":"meta sl-flex","children":[["$","a",null,{"href":"https://github.com/fazin-ahamed/hackclub-guides/edit/main/src/content/docs/docs/website/programs.md","className":"sl-flex print:hidden","children":[["$","svg",null,{"className":"sl-icon","style":{"--sl-icon-size":"1.2em"},"aria-hidden":"true","viewBox":"0 0 24 24"}],"Edit page"]}],["$","p",null,{"children":["Last updated: ",["$","time",null,{"dateTime":"2026-12-27T17:56:40.000Z","children":"Dec 27, 2026"}]]}]]}]}]
+7:["$","script","script-0",{"src":"/_next/static/chunks/1_lkskm9u056r.js","async":true}]
+8:["$","script","script-1",{"src":"/_next/static/chunks/15tifxfsbqmeu.js","async":true}]
+9:["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]
+c:["$","$1","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L18",null,{"children":["$","$15",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Programs | Hack Club Workshops"}],["$","meta","1",{"name":"description","content":"How to add or update a YSWS program page, what each field does, and how the weekly status check works."}],["$","meta","2",{"name":"application-name","content":"Hack Club Workshops"}],["$","link","3",{"rel":"canonical","href":"https://guides.dino.icu/docs/website/programs/"}],["$","link","4",{"rel":"alternate","type":"text/markdown","href":"https://guides.dino.icu/docs/website/programs.md"}],["$","meta","5",{"property":"og:title","content":"Programs"}],["$","meta","6",{"property":"og:description","content":"How to add or update a YSWS program page, what each field does, and how the weekly status check works."}],["$","meta","7",{"property":"og:url","content":"https://guides.dino.icu/docs/website/programs/"}],["$","meta","8",{"property":"og:site_name","content":"Hack Club Workshops"}],["$","meta","9",{"property":"og:locale","content":"en"}],["$","meta","10",{"property":"og:image","content":"https://guides.dino.icu/og/docs/website/programs.jpg"}],["$","meta","11",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","12",{"property":"og:image:width","content":"1200"}],["$","meta","13",{"property":"og:image:height","content":"630"}],["$","meta","14",{"property":"og:image:alt","content":"Programs, on Hack Club Workshops"}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"Programs"}],["$","meta","18",{"name":"twitter:description","content":"How to add or update a YSWS program page, what each field does, and how the weekly status check works."}],["$","meta","19",{"name":"twitter:image","content":"https://guides.dino.icu/og/docs/website/programs.jpg"}],["$","meta","20",{"name":"twitter:image:alt","content":"Programs, on Hack Club Workshops"}],["$","meta","21",{"name":"twitter:image:type","content":"image/jpeg"}],["$","meta","22",{"name":"twitter:image:width","content":"1200"}],["$","meta","23",{"name":"twitter:image:height","content":"630"}],["$","link","24",{"rel":"icon","href":"/favicon.png","type":"image/png"}],["$","$L19","25",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+e:["$","$1","c",{"children":[null,["$","$L1a",null,{"parallelRouterKey":"children","template":["$","$L1b",null,{}]}]]}]
+12:true
+16:null
+b:300
+b:C
+11:0
+d:"$undefined"
+f:"$undefined"
+a:"$undefined"
