@@ -10,7 +10,7 @@ topics: [Games]
 languages: ["Lua"]
 ysws: downscale
 difficulty: beginner
-time: "2 hours"
+time: "3 hours"
 finish: false
 imported: true
 ---

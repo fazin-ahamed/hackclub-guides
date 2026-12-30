@@ -10,10 +10,11 @@ topics: [Web]
 category: "Web apps"
 languages: ["HTML", "JavaScript", "CSS"]
 difficulty: beginner
-time: "1 hour"
+time: "1.5 hours"
 thumbnail: "https://cdn.hackclub.com/01a28ff3-22d7-7c4e-8ae2-9e81d6c9fedd/0weather-app.png"
 imported: true
-last_checked: 2026-12-19
+last_checked: 2026-12-30
+changed: improved
 ---
 
 Are you a beginner in JavaScript and don't know where to get started? If yes, you're in the right place! Being a beginner in coding and having to learn the fundamentals can be very painful—but the best way to learn is to make fun, simple projects! In this workshop, you'll build an app that uses web APIs to get the weather for any city.
@@ -21,8 +22,6 @@ Are you a beginner in JavaScript and don't know where to get started? If yes, yo
 Here's what the final version looks like:
 
 ![final_app](https://cdn.hackclub.com/01a29051-306f-7596-9160-4128fc4e5fcb/0screenshot_from_2020-10-23_19-26-13.png)
-
-Here’s the [original source code](https://github.com/gautamjajoo/BasicWeather). We'll use the browser's built-in date formatting and a separate city lookup.
 
 By the end of this workshop, you'll have learned how to use web APIs, which you could expand to use even more creatively in future projects. You'll also learn some fundamentals of JavaScript, as well as some nice CSS tricks for making beautiful designs.
 
@@ -34,7 +33,7 @@ If you don't know any of the above, don't worry! This workshop will guide you th
 
 ## 2. Setting up the project
 
-Follow the **On your own computer** steps in [Set up a web page](/docs/place-to-code/#a-web-page) for `index.html`, `style.css` and `script.js`. Keep this project local while you're using your API key.
+Follow the **On your own computer** steps in [Set up a web page](/docs/place-to-code/#a-web-page) for `index.html`, `style.css` and `script.js`.
 
 ## 3. Making a skeleton of the app
 
@@ -330,38 +329,25 @@ API stands for Application Programming Interface. An API is a messenger that del
 
 Developers use APIs to make their jobs more efficient by reusing code and only changing the part that is relevant to the process they want to improve.
 
-For this project, we will be using a weather API which is given by [OpenWeather](https://openweathermap.org/api).
+For this project, we use [Open-Meteo](https://open-meteo.com/), a free weather API. You don't need an account or a secret key, so you can put your app online later without giving anything away.
 
-To start with, you will have to create an account on OpenWeather to generate an API key for yourself.
-
-![login](https://cdn.hackclub.com/01a28ff3-14c4-7a8d-9c89-857c655e2ea7/0login.gif)
-
-After registering, open [API keys](https://home.openweathermap.org/api_keys) in your profile. A new key may take some time to activate.
-
-Let's look at the two requests we'll make. OpenWeather's [Geocoding API](https://openweathermap.org/api/geocoding-api) finds a city's latitude and longitude. The [Current Weather Data API](https://openweathermap.org/api/current) looks up the weather at those coordinates.
+We'll make two requests. The first one finds a city's place on the map, and the second one gets the weather there. Paste the first one into your browser to see what comes back:
 
 ```text
-https://api.openweathermap.org/geo/1.0/direct?q={city name}&limit=1&appid={API key}
-https://api.openweathermap.org/data/2.5/weather?lat={latitude}&lon={longitude}&appid={API key}&units=metric
+https://geocoding-api.open-meteo.com/v1/search?name=London&count=1
+https://api.open-meteo.com/v1/forecast?latitude=51.5&longitude=-0.13&current=temperature_2m,weather_code&daily=temperature_2m_min,temperature_2m_max&timezone=auto&forecast_days=1
 ```
 
-We'll keep both base URLs and our key in an object called `api`.
+We'll keep the start of both addresses in an object called `api`.
 
 Navigate to the `script.js` file and add:
 
 ```js
 const api = {
-  key: 'YOUR_API_KEY',
-  geo: 'https://api.openweathermap.org/geo/1.0/direct?',
-  base: 'https://api.openweathermap.org/data/2.5/weather?',
+  geo: 'https://geocoding-api.open-meteo.com/v1/search?count=1',
+  base: 'https://api.open-meteo.com/v1/forecast?current=temperature_2m,weather_code&daily=temperature_2m_min,temperature_2m_max&timezone=auto&forecast_days=1',
 };
 ```
-
-Replace the `key` with your API key present in the profile section.
-
-:::caution[Keep your API key private]
-Any API key placed in browser JavaScript is visible to people who load the page. Do not publish or commit a real key. For a public app, send requests through a server-side proxy or use provider settings that restrict the key.
-:::
 
 Listen for the Enter key in our city field. `trim()` removes extra spaces so we can ignore blank searches.
 
@@ -383,15 +369,16 @@ async function getWeather(city) {
   card.style.display = 'none';
   Input.disabled = true;
   try {
-    const search = await fetch(`${api.geo}q=${encodeURIComponent(city)}&limit=1&appid=${api.key}`);
-    if (!search.ok) throw new Error(`City lookup failed (${search.status}). Check your API key.`);
-    const [place] = await search.json();
-    if (!place) throw new Error('City not found. Try adding a country code.');
+    const search = await fetch(`${api.geo}&name=${encodeURIComponent(city)}`);
+    if (!search.ok) throw new Error(`City lookup failed (${search.status}).`);
+    const { results } = await search.json();
+    if (!results) throw new Error('City not found. Check the spelling.');
+    const place = results[0];
 
-    const response = await fetch(`${api.base}lat=${place.lat}&lon=${place.lon}&appid=${api.key}&units=metric`);
+    const response = await fetch(`${api.base}&latitude=${place.latitude}&longitude=${place.longitude}`);
     if (!response.ok) throw new Error(`Weather request failed (${response.status}).`);
     const details = await response.json();
-    showWeather(details);
+    showWeather(place, details);
     document.getElementById('date').textContent = new Date().toLocaleString();
     card.style.display = 'block';
   } catch (error) {
@@ -403,95 +390,89 @@ async function getWeather(city) {
 }
 ```
 
-`encodeURIComponent` keeps spaces and symbols in the city name from changing the URL. `limit=1` asks for the first match. Try `London,GB` to narrow the search. Each `await` waits for a [promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises) to finish. `fetch` can return an HTTP error, so we check `ok` before reading the data. `finally` turns the input back on even if a request fails.
+- `encodeURIComponent` keeps spaces and symbols in the city name from changing the URL.
+- `count=1` in the address asks for the first match only. If there is none, `results` is missing and we say so.
+- Each `await` waits for a [promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises) to finish.
+- `fetch` can also bring back an error, so we check `ok` before reading the data.
+- `finally` turns the input back on, even if a request fails.
 
-We will also add `units=metric` at the end to request temperatures in Celsius. OpenWeather returns Kelvin when the `units` parameter is omitted; use `units=imperial` to request Fahrenheit. See the [API documentation](https://openweathermap.org/current#data).
-
-As we fetch the weather details, the parameters are stored in the `JSON` format of `details`. These details are then passed to function `showWeather` so
-that we can display it to the user.
-
-Now we are on the last step of creating our app, where we need to create a function `showWeather` to display the details we have received from the
-API.
+Now we need the function `showWeather`, which puts the details on the page. Before you write it, look at what you get. Add this for a moment and search for a city:
 
 ```js
-function showWeather(details) {
-  //Taking the received values from API into this function
+function showWeather(place, details) {
+  console.log(place, details);
 }
 ```
 
-Here we pass the `details` received from API to the `showWeather` function.
-
-Before coding further we should try seeing what we obtain from the API using `console.log()`.
-
-```js
-function showWeather(details) {
-  //Taking the received values from API into this function
-  console.log(details);
-}
-```
-
-The API should return something like:
+Open your browser's console with F12. `place` holds the name and the country. `details` looks about like this:
 
 ```json
 {
-  "coord": { "lon": -0.13, "lat": 51.51 },
-  "weather": [{ "main": "Clouds" }],
-  "main": {
-    "feels_like": 6.93,
-    "humidity": 71,
-    "pressure": 1022,
-    "temp": 11.99,
-    "temp_max": 12.22,
-    "temp_min": 11.62
-  },
-  "name": "London",
-  "sys": { "country": "GB" }
+  "current": { "temperature_2m": 11.9, "weather_code": 3 },
+  "daily": {
+    "temperature_2m_min": [8.4],
+    "temperature_2m_max": [12.6]
+  }
 }
 ```
 
-And we can use these details in our app!
+To get something out of it, follow the names: `details.current.temperature_2m` is the temperature right now. The daily values are lists with one entry per day, so `[0]` is today.
+
+The weather itself is only a number. [Open-Meteo's page](https://open-meteo.com/en/docs) says what each one means, and we turn them into words. Put this under `api`:
 
 ```js
-function showWeather(details) {
-  //Taking the received values from API into this function
+const words = {
+  0: 'Clear', 1: 'Mostly clear', 2: 'Partly cloudy', 3: 'Cloudy',
+  45: 'Fog', 48: 'Fog',
+  51: 'Drizzle', 53: 'Drizzle', 55: 'Drizzle', 56: 'Freezing drizzle', 57: 'Freezing drizzle',
+  61: 'Light rain', 63: 'Rain', 65: 'Heavy rain', 66: 'Freezing rain', 67: 'Freezing rain',
+  71: 'Light snow', 73: 'Snow', 75: 'Heavy snow', 77: 'Snow',
+  80: 'Showers', 81: 'Showers', 82: 'Heavy showers', 85: 'Snow showers', 86: 'Snow showers',
+  95: 'Thunderstorm', 96: 'Thunderstorm with hail', 99: 'Thunderstorm with hail',
+};
+```
 
-  // console.log(details);
+Now replace `showWeather` with the real one:
+
+```js
+function showWeather(place, details) {
   let city = document.getElementById('city');
-  city.textContent = `${details.name}, ${details.sys.country}`;
+  city.textContent = `${place.name}, ${place.country_code}`;
 
   let temperature = document.getElementById('temp');
-  temperature.textContent = `${Math.round(details.main.temp)}°C`;
+  temperature.textContent = `${Math.round(details.current.temperature_2m)}°C`;
 
   let minMax = document.getElementById('min-max');
-  const { temp_min, temp_max } = details.main;
-  minMax.textContent = temp_min == null || temp_max == null
-    ? ''
-    : `${Math.round(temp_min)}°C (Min) and ${Math.round(temp_max)}°C (Max)`;
+  const min = details.daily.temperature_2m_min[0];
+  const max = details.daily.temperature_2m_max[0];
+  minMax.textContent = `${Math.round(min)}°C (Min) and ${Math.round(max)}°C (Max)`;
 
   let weatherType = document.getElementById('weather-type');
-  weatherType.textContent = `${details.weather[0].main}`;
+  weatherType.textContent = words[details.current.weather_code] ?? 'Unknown';
 }
 ```
 
-Since we are using `JSON` for accessing the details, the format of getting the details is something like this `details.property`
-where `details` is our `JSON` object and `property` could be any element of that object. For choosing the correct `property` we have to see
-the console log of the details we receive from the API.
-Use `textContent` to write the result as plain text. `temp_min` and `temp_max` describe the current range across the area. If either is missing, we'll leave the range blank.
+`Math.round()` takes off the decimals, and `textContent` writes the result as plain text. If a number isn't in our list, `??` shows `Unknown` instead.
 
-To round off the temperature we are using the `Math.round()` function.
+Want Fahrenheit? Add `&temperature_unit=fahrenheit` to the end of `base` and change `°C` to `°F`.
 
-The JS code would look something like this:
+Here's the whole `script.js`:
 
 ```js
-/*---------------------------------------API--------------------------------------------*/
-
 const api = {
-  key: 'YOUR_API_KEY',
-  geo: 'https://api.openweathermap.org/geo/1.0/direct?',
-  base: 'https://api.openweathermap.org/data/2.5/weather?',
+  geo: 'https://geocoding-api.open-meteo.com/v1/search?count=1',
+  base: 'https://api.open-meteo.com/v1/forecast?current=temperature_2m,weather_code&daily=temperature_2m_min,temperature_2m_max&timezone=auto&forecast_days=1',
 };
 
-/*-----------------------FUNCTION TO TAKE THE VALUES WHEN ENTERED------------------------*/
+const words = {
+  0: 'Clear', 1: 'Mostly clear', 2: 'Partly cloudy', 3: 'Cloudy',
+  45: 'Fog', 48: 'Fog',
+  51: 'Drizzle', 53: 'Drizzle', 55: 'Drizzle', 56: 'Freezing drizzle', 57: 'Freezing drizzle',
+  61: 'Light rain', 63: 'Rain', 65: 'Heavy rain', 66: 'Freezing rain', 67: 'Freezing rain',
+  71: 'Light snow', 73: 'Snow', 75: 'Heavy snow', 77: 'Snow',
+  80: 'Showers', 81: 'Showers', 82: 'Heavy showers', 85: 'Snow showers', 86: 'Snow showers',
+  95: 'Thunderstorm', 96: 'Thunderstorm with hail', 99: 'Thunderstorm with hail',
+};
 
 const Input = document.getElementById('input');
 
@@ -501,22 +482,21 @@ Input.addEventListener('keydown', (event) => {
   }
 });
 
-/*-------------------------------FUNCTION TO GET WEATHER--------------------------------*/
-
 async function getWeather(city) {
   const card = document.querySelector('.main-weather');
   card.style.display = 'none';
   Input.disabled = true;
   try {
-    const search = await fetch(`${api.geo}q=${encodeURIComponent(city)}&limit=1&appid=${api.key}`);
-    if (!search.ok) throw new Error(`City lookup failed (${search.status}). Check your API key.`);
-    const [place] = await search.json();
-    if (!place) throw new Error('City not found. Try adding a country code.');
+    const search = await fetch(`${api.geo}&name=${encodeURIComponent(city)}`);
+    if (!search.ok) throw new Error(`City lookup failed (${search.status}).`);
+    const { results } = await search.json();
+    if (!results) throw new Error('City not found. Check the spelling.');
+    const place = results[0];
 
-    const response = await fetch(`${api.base}lat=${place.lat}&lon=${place.lon}&appid=${api.key}&units=metric`);
+    const response = await fetch(`${api.base}&latitude=${place.latitude}&longitude=${place.longitude}`);
     if (!response.ok) throw new Error(`Weather request failed (${response.status}).`);
     const details = await response.json();
-    showWeather(details);
+    showWeather(place, details);
     document.getElementById('date').textContent = new Date().toLocaleString();
     card.style.display = 'block';
   } catch (error) {
@@ -527,27 +507,20 @@ async function getWeather(city) {
   }
 }
 
-/*-------------------------------FUNCTION TO SHOW WEATHER--------------------------------*/
-
-function showWeather(details) {
-  //Taking the received values from API into this function
-
-  console.log(details);
-
+function showWeather(place, details) {
   let city = document.getElementById('city');
-  city.textContent = `${details.name}, ${details.sys.country}`;
+  city.textContent = `${place.name}, ${place.country_code}`;
 
   let temperature = document.getElementById('temp');
-  temperature.textContent = `${Math.round(details.main.temp)}°C`; //Rounding off the temp using math function
+  temperature.textContent = `${Math.round(details.current.temperature_2m)}°C`;
 
   let minMax = document.getElementById('min-max');
-  const { temp_min, temp_max } = details.main;
-  minMax.textContent = temp_min == null || temp_max == null
-    ? ''
-    : `${Math.round(temp_min)}°C (Min) and ${Math.round(temp_max)}°C (Max)`;
+  const min = details.daily.temperature_2m_min[0];
+  const max = details.daily.temperature_2m_max[0];
+  minMax.textContent = `${Math.round(min)}°C (Min) and ${Math.round(max)}°C (Max)`;
 
   let weatherType = document.getElementById('weather-type');
-  weatherType.textContent = `${details.weather[0].main}`;
+  weatherType.textContent = words[details.current.weather_code] ?? 'Unknown';
 }
 ```
 
@@ -557,23 +530,27 @@ To see the result, save your files and look at your page.
 
 ![app](https://cdn.hackclub.com/01a28ff3-1d87-7ea3-a84b-903b60a849dc/0repl.gif)
 
-## 6. Hacking
+Try a small town, then a word that isn't a city. You should see a message instead of a broken card.
+
+## 6. Put it online
+
+Your app has no secrets in it, so anyone may see the code. [Put your page online](/docs/place-to-code/#put-your-page-online) and open the link on your phone. The weather data is free for projects like this one that don't make money. Open-Meteo asks you to name them, so add this line under your card:
+
+```html
+<p>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a></p>
+```
+
+## 7. Hacking
 
 Here are some things which you should consider to improve your knowledge of APIs and make some changes in this project as well.
 
-- You could add different images / [icons](https://erikflowers.github.io/weather-icons/) depending upon the weather type(sunny, rainy etc). The [API](https://openweathermap.org/weather-conditions#Icon-list) itself provides you with the information about displaying the icons.
+- You could add different images / [icons](https://erikflowers.github.io/weather-icons/) depending upon the weather type(sunny, rainy etc). You can pick one by the number in `weather_code`.
 
 - Try to make another card besides the weather card where you could display the map of the city entered. (You will get to know about new APIs of Maps)
 
-- In your browser's console, look at the `details` object we logged. Can you display humidity or pressure too?
+- Open-Meteo knows a lot more. Add `relative_humidity_2m` or `wind_speed_10m` after `weather_code` in the address and show it too.
 
 - Add a search button beside the input that calls `getWeather()` so you can use it without pressing Enter.
-
-### Examples of Hacked Projects
-
-1. Project including other details from the API like Humidity, Pressure etc.
-
-2. Project with some icons based on the weather type of the place.
 
 Last but not the least, be as creative and dynamic as possible. This is only a headstart and I am sure after this workshop you will create
 some amazing projects.

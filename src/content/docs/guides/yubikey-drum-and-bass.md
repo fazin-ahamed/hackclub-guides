@@ -9,9 +9,10 @@ topics: [Web]
 languages: ["JavaScript"]
 ysws: pulsewidth
 difficulty: advanced
-time: "4 hours"
+time: "5 hours"
 finish: false
 imported: true
+changed: improved
 ---
 
 this guide walks you through building [yubidnb](https://yubidnb.vercel.app/). it's a web app i made that turns text into drum and bass music! use a made-up phrase like `rainy-day` in the demo and this project. never type a real one-time password or any other secret into either.
@@ -1054,6 +1055,34 @@ export default playSample;
 `scene.samples[track]` says which file and how loud. if the buffer isn't loaded yet we return null and the note is skipped.
 
 pitched notes have a `pitch` field. drums don't so they use the scene wide rate. `node.start(when, offset)` takes when to play and where in the file to begin. the node is returned so the sequencer can stop it when the next slice arrives.
+
+### hear it for the first time
+
+enough reading, let's hear if it works. make a `src/main.jsx` just for this test. you replace it with the real one in step 14.
+
+```jsx
+import createAudioEngine, { addMixer } from "./audioengine";
+import loadSample from "./loadsample";
+import playSample from "./player";
+
+const button = document.createElement("button");
+button.textContent = "play a drum break";
+document.getElementById("root").append(button);
+
+button.addEventListener("click", async () => {
+  const engine = createAudioEngine();
+  engine.scene.samples = { drumloop: { name: "amen1", gain: 1 } };
+  engine.scene.playbackRate = 1;
+  await loadSample(engine.context, engine.buffers, "impulse1");
+  await loadSample(engine.context, engine.buffers, "amen1");
+  addMixer(engine);
+  playSample(engine, null, "drumloop");
+});
+```
+
+turn your volume down a bit, run `npm run dev`, open the address it prints and press the button. you should hear one drum break.
+
+no sound? open the browser console with F12. a 404 means the file isn't in `public/samples/` or has another name. an error with a file name in it means there's a typo in that file.
 
 ## step 11: the heartbeat - `src/worker.js` and `src/sequencer.js`
 

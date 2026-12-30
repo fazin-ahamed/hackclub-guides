@@ -11,7 +11,7 @@ topics: ["Games", "Tools"]
 category: "Music and sound"
 languages: []
 difficulty: beginner
-time: "30 minutes"
+time: "45 minutes"
 finish: false
 imported: true
 changed: improved
@@ -40,7 +40,7 @@ You can also change the layout and theme to your liking.
 
 Above Preferences are the song settings:
 
-- **Scale:** the "easy :)" scale is the pentatonic scale from the [music theory guide](https://shredder.hackclub.com/guides/music/theory). With the key set to C, the "normal :)" scale uses the notes of C major.
+- **Scale:** the "easy :)" scale is the pentatonic scale from the [music theory guide](/guides/basic-music-theory-for-game-makers/). With the key set to C, the "normal :)" scale uses the notes of C major.
 - **Tempo:** how fast the song is, in BPM. Change the number to change the speed. When you use the song in your rhythm game, keep the BPM in mind: it tells you how many beats happen each minute, which helps you line notes up with the song.
 
 To keep things simple, ignore the key and rhythm settings for now.

@@ -9,7 +9,7 @@ license: "CC BY-SA 4.0"
 topics: [Web]
 languages: ["HTML", "JavaScript", "CSS"]
 difficulty: beginner
-time: "30 minutes"
+time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a29d4e-44b2-71bb-8cfd-11b4ab9b626e/0unknown.png"
 imported: true
 last_checked: "2026-12-27"

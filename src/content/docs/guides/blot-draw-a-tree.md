@@ -12,7 +12,7 @@ tags: ["blot"]
 category: "Blot drawings"
 languages: ["JavaScript"]
 difficulty: beginner
-time: "30 minutes"
+time: "45 minutes"
 finish: false
 imported: true
 changed: improved

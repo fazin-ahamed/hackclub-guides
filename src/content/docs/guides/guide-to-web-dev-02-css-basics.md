@@ -6,7 +6,7 @@ category: "Start here"
 order: 2
 languages: [CSS]
 difficulty: beginner
-time: "1 hour"
+time: "45 minutes"
 source: https://github.com/hackclub/guide-to-web-dev/blob/main/guide/02-css-basics.md
 license: none
 ---

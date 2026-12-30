@@ -10,7 +10,7 @@ category: "Boards to build"
 languages: []
 ysws: haxmas
 difficulty: beginner
-time: "1-2 hours"
+time: "1 hour"
 finish: false
 imported: true
 ---

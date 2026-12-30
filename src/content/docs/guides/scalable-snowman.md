@@ -10,7 +10,7 @@ topics: ["Software"]
 category: "Graphics and art"
 languages: ["Python"]
 difficulty: beginner
-time: "1 hour"
+time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28ff0-8f2f-7af2-8785-f6aa9d9d64f2/0image.png"
 imported: true
 last_checked: 2026-12-19

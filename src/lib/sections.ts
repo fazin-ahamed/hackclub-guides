@@ -20,7 +20,7 @@ export const GITHUB_GUIDES = new Set([
   'guides/guide-to-web-dev-04-git-and-github',
   'guides/stardance-good-git-commits',
   'guides/markdown-files',
-  'guides/stardance-github-repository',
+  'guides/embassy-git-and-github',
 ]);
 
 export type SectionPage = {

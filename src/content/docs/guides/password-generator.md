@@ -10,7 +10,7 @@ topics: [Web]
 category: "Web apps"
 languages: ["HTML", "JavaScript", "CSS"]
 difficulty: beginner
-time: "1 hour"
+time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28fed-c717-77df-b485-d8905bb2cb9f/0sample-demo.png"
 imported: true
 changed: improved
@@ -84,7 +84,7 @@ Now we will navigate out of our first section. Your code block will look somethi
 ```
 ## 2) CSS
 
-Navigate to the `style.css` file appearing on your sidebar.
+Open your `style.css` file.
 
 Now add the following code:
 ```css
@@ -99,7 +99,7 @@ body{
 }
 ```
 #### Explanation:
-Here we opened a new section (code block) using `{`. In line 2 & 3, `padding` and `margin` is marked as zero. After that in line 4 (`font-family: Comic sans MS;`), we described the specific font that should be used on our webpage.
+Here we opened a new section (code block) using `{`. `padding` and `margin` are set to zero. With `font-family: Comic sans MS;`, we described the specific font that should be used on our webpage.
 
 Now we have applied a background to our webpage. You can use any solid color or gradient of your choice.
 
@@ -142,7 +142,7 @@ Here in the first block that is `.inputBox`,  we described the `position` and `w
 
 In the second block that is `.inputBox h2`, we specified the size of the `<h2>` tag  and its `color`, you are free to replace those values and customize it differently.
 
-Then in the third block that is `.inputBox input`, we have customized the box which will return (show) the generated passwords. We marked its height as `60px` and removed its border. In the line number 14, margin of the box is changed to (`15px 0 20px`). After that in line 15, we have changed the background color of the box, you can set any color of your choice. Later we have customized its `padding`, `font-size`, and `box-sizing` according to our requirements. `border-radius` specifies the amount of curve in corners. In line 21, `color` represents the font color of the password text. `box-shadow` specifies the direction of shadow in the `x` and `y`-axis respectively.
+Then in the third block that is `.inputBox input`, we have customized the box which will return (show) the generated passwords. We marked its height as `60px` and removed its border. `margin` leaves `15px` above the box and `20px` below it. With `background`, we have changed the color of the box, you can set any color of your choice. Later we have customized its `padding`, `font-size`, and `box-sizing` according to our requirements. `border-radius` specifies the amount of curve in corners. `color` represents the font color of the password text. `box-shadow` specifies the direction of shadow in the `x` and `y`-axis respectively.
 
 In the fourth block that is `.inputBox input::placeholder`, we described the space that is to be given between the letters for prefilled text in that box that is “Create Password”. In the third block, we have specified that space as `4px` as we want to keep the password text separated from each other.
 
@@ -196,6 +196,112 @@ function getPassword() {
 Each byte is a number from 0 through 255. The `%` operator gives the remainder after division. For example, `65 % 64` gives 1, so we pick `chars[1]`, the digit `1`. Since 256 divides evenly by 64, every character has four possible byte values. Keep the alphabet at 64 characters so the choices stay evenly distributed.
 
 The loop adds one character per byte. Setting the input’s `value` displays the result. Click **Generate Password** twice and check that each result has 20 characters. The second result replaces the first.
+
+Does something look different? Compare your files with these.
+
+<details>
+<summary>The whole index.html</summary>
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Random Password Generator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <img src="https://cdn.hackclub.com/01a28fed-dd58-7478-ac0c-4bcde64d23bf/0image.png" width="250" height="250">
+    <h2> Welcome! 👋 Let's make a random password. </h2>
+    <br>
+    <div class="inputBox">
+      <h2><u> Random Password Generator </u></h2>
+      <input type="text" placeholder="Create Password" id="password" readonly="">
+      <button id="btn" onclick="getPassword()">Generate Password</button>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
+```
+
+</details>
+
+<details>
+<summary>The whole style.css</summary>
+
+```css
+*{
+  margin: 0;
+  padding: 0;
+  font-family: Comic sans MS;
+}
+body{
+  background: rgb(133,255,147);
+  background: radial-gradient(circle, rgba(133,255,147,1) 16%, rgba(34,193,195,1) 55%, rgba(255,153,0,0.9110994739692753) 86%);
+}
+
+.inputBox{
+  position: relative;
+  width: min(450px, 90vw);
+}
+.inputBox h2{
+  font-size: 28px;
+  color:rgb(47, 0, 255);
+}
+.inputBox input{
+  position: relative;
+  width: 100%;
+  height: 60px;
+  border: none;
+  margin: 15px 0 20px;
+  background: rgb(255, 217, 0);
+  padding: 0 20px;
+  font-size: 24px;
+  Letter-spacing: 4px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  color: rgb(0, 0, 0);
+  box-shadow: 10px 10px;
+}
+.inputBox input::placeholder{
+  Letter-spacing: 0px;
+}
+
+.inputBox #btn{
+  position: relative;
+  cursor: pointer;
+  color: #fff;
+  background: #333;
+  font-size: 24px;
+  display: inline-block;
+  padding: 10px 15px;
+  border-radius: 8px;
+}
+.inputBox #btn:active{
+  background: #9c27b0;
+}
+```
+
+</details>
+
+<details>
+<summary>The whole script.js</summary>
+
+```js
+const chars = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
+
+function getPassword() {
+  const bytes = crypto.getRandomValues(new Uint8Array(20))
+  let password = ''
+  for (const byte of bytes) {
+    password += chars[byte % chars.length]
+  }
+  document.getElementById('password').value = password
+}
+```
+
+</details>
 
 ## Congratulations
 ![congratulations for completing your project](https://cdn.hackclub.com/01a28fed-da21-7b49-ae3f-9609a3f25404/0finally_we_are_done__1_.gif)

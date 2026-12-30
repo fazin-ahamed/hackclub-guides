@@ -9,11 +9,12 @@ source: "https://workshops.hackclub.com/quotes_generator/"
 license: "CC BY-SA 4.0"
 topics: [Web]
 languages: ["JavaScript"]
-difficulty: beginner
-time: "1 hour"
+difficulty: intermediate
+time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28fef-c1cf-7db5-aed3-e27e874c3911/0quotes-generator.png"
 imported: true
-last_checked: "2026-12-19"
+last_checked: 2026-12-30
+changed: improved
 ---
 
 In this workshop, we'll build a random quotes generator in React that fetches its quotes from an API. By the end, you'll have handled API data in React and used two React Hooks, `useState` and `useEffect`.
@@ -28,7 +29,7 @@ A single page with a title, a random quote, the quote's author (or "Anonymous" w
 
 ## What you need
 
-- Some basic React knowledge. The guide suggests following the [Next.js starter workshop](https://workshops.hackclub.com/nextjs_starter/) first. If you get stuck, ask in the [Hack Club Slack](https://hackclub.com/slack/).
+- Some basic React knowledge. New to it? Follow [Starting with Next.js](/guides/nextjs-starter/) first. If you get stuck, ask in the [Hack Club Slack](https://hackclub.com/slack/).
 - A browser. We'll use [Vite's React starter](https://vite.new/react) on StackBlitz. Sign in if you want to save your copy.
 
 Some words used in this guide:
@@ -282,4 +283,3 @@ Other Hack Clubbers have built:
 2. [Aaryan Porwal](https://codesandbox.io/s/quotesgenerator-sdqkm)
 3. Jason Antwi-Appah, with a food suggestion app that uses a food API.
 
-For a Python server version of this project, try the [KanyeRest Quote Generator](/guides/kanye-rest-quote-generator/), a separate workshop by s1ntaxe770r using Flask, Jinja templates, and CSS.

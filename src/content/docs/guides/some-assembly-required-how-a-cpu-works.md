@@ -14,7 +14,7 @@ order: 11
 build_next: [some-assembly-required-math]
 languages: ["Assembly"]
 difficulty: beginner
-time: "1 hour"
+time: "30 minutes"
 finish: false
 imported: true
 license: "CC BY-SA 4.0, code MIT"

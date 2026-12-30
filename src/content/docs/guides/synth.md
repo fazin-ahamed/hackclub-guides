@@ -12,12 +12,13 @@ difficulty: beginner
 time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28ff1-f3ab-7ce7-a366-51de53aada8c/0demo-6.png"
 imported: true
-last_checked: "2026-12-27"
+last_checked: 2026-12-30
+changed: improved
 ---
 
 Let's make a synth pad, using simple HTML and a fun JavaScript package called Tone.js.
 
-Note to club leaders: This workshop is noisy, so **remind people to bring headphones!** Bring some extra pairs if you can.
+This gets noisy, so **grab your headphones!** Turn the volume down a bit before you start.
 
 ![Dragging across the Synth](https://cdn.hackclub.com/01a28ff1-e7c8-7422-b5db-77c9a150a2f7/0color_synth.gif)
 

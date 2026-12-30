@@ -13,8 +13,8 @@ topics: ["Hardware", "Terminal"]
 category: "Robotics"
 order: 1
 languages: [Bash]
-difficulty: beginner
-time: "30 minutes"
+difficulty: intermediate
+time: "30 minutes plus the download"
 imported: true
 finish: false
 ---

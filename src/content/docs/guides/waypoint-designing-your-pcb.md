@@ -9,7 +9,7 @@ license: MIT
 ysws: waypoint
 topics: ["Hardware"]
 languages: []
-difficulty: advanced
+difficulty: intermediate
 time: "6 hours"
 finish: false
 imported: true

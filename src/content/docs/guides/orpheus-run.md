@@ -10,7 +10,7 @@ topics: [Games, Web]
 category: "Classic games"
 languages: ["JavaScript", "CSS", "HTML"]
 difficulty: beginner
-time: "45 minutes"
+time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fed-7572-7a04-b50f-e2fd758c32cb/0image.png"
 imported: true
 changed: improved

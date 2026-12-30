@@ -8,10 +8,11 @@ source: "https://workshops.hackclub.com/react_calculator/"
 license: "CC BY-SA 4.0"
 topics: [Web]
 languages: ["JavaScript"]
-difficulty: beginner
-time: "1 hour"
+difficulty: intermediate
+time: "1.5 hours"
 thumbnail: "https://cdn.hackclub.com/01a28fef-d0d9-7151-b225-4f338d39cfca/0screen_shot_2020-11-30_at_5.43.36_pm.png"
 imported: true
+changed: improved
 ---
 
 Today, We'll be building a simple yet fun calculator in React.
@@ -152,7 +153,7 @@ We use `fragments` as the parent element of the `jsx`. Fragments let you group a
 
 Then we have used [`ternary operators`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_Operator) to render different `div` accordingly. If the `isInput` is true, it will render the `div` with the `className` of `input` or else it will render another `div`.
 
-Notice that in the second `div`, we have again used `ternary operators` to determine that `div`'s `className`. We call the `isEqual` function passing it the value of `children` and if it returns `true`, it will add a `className` of `equal-btn` to the `div`. We have also called the `isNum` function passing it the same value of `children` and if it returns `true`, it will add a classname of `operator` to the `div`.
+Notice that in the second `div`, we have again used `ternary operators` to determine that `div`'s `className`. We call the `isEqual` function passing it the value of `children` and if it returns `true`, it will add a `className` of `equal-btn` to the `div`. We have also called the `isNum` function passing it the same value of `children`. If it returns `false`, the button isn't a number, so the `div` gets the classname `operator` and another color.
 
 Next we give an `onClick` attribute to the `div` which will simply call the `onClick` function which also takes in the `children` as an argument.
 
@@ -363,7 +364,7 @@ Explanation: We first create a function `inputOperator` which also takes in a `v
 
 First, we split the expression at the arithmetic operators and check the last number. If it already has a decimal point, we ignore another one. Next we check whether `input` is empty. (We definitely don't want the user to click on the operator if there's no number present in the `input`). If this condition is not true, then it moves ahead to the next condition.
 
-`input[input.length - 1]` means the last value of the `input` string. Suppose `input` is `12%2*`, then the last value here is `*`, therefore `input[input.length - 1]` here is equal to `*`. Also, `operatorsArr.includes()` is a function which checks whether a certain value is in an array or not.
+`input[input.length - 1]` means the last value of the `input` string. Suppose `input` is `12+2*`, then the last value here is `*`, therefore `input[input.length - 1]` here is equal to `*`. Also, `operatorsArr.includes()` is a function which checks whether a certain value is in an array or not.
 
 So we basically check whether the `operatorsArr` includes the last value of the `input` or not. If this condition is true, it again moves to the next condition which checks whether the `val` argument is included in the `operatorsArr` or not.
 
@@ -467,6 +468,82 @@ return (
     </div>
   </div>
 );
+```
+
+</details>
+
+<details>
+<summary>The whole App.jsx</summary>
+
+```jsx
+import React, { useState } from 'react'
+import * as math from 'mathjs'
+import Button from './components/Button'
+import './styles.css'
+
+const operatorsArr = ['*', '/', '+', '.', '-']
+
+export default function App() {
+  const [input, setInput] = useState('')
+
+  function inputNum(val) {
+    setInput(input + val)
+  }
+
+  function inputOperator(val) {
+    const currentNumber = input.split(/[-+*/]/).pop()
+    if (val === '.' && currentNumber.includes('.')) return
+    if (input === '' || (operatorsArr.includes(input[input.length - 1]) && operatorsArr.includes(val))) {
+      return
+    } else {
+      setInput(input + val)
+    }
+  }
+
+  function evaluate() {
+    if (input === '' || operatorsArr.includes(input[input.length - 1])) {
+      return input
+    } else {
+      setInput(String(math.evaluate(input)))
+    }
+  }
+
+  return (
+    <div className="App">
+      <h1>React Calculator</h1>
+      <div className="calc-wrapper">
+        <Button isInput>{input}</Button>
+        <div className="row">
+          <Button onClick={inputNum}>7</Button>
+          <Button onClick={inputNum}>8</Button>
+          <Button onClick={inputNum}>9</Button>
+          <Button onClick={inputOperator}>/</Button>
+        </div>
+        <div className="row">
+          <Button onClick={inputNum}>4</Button>
+          <Button onClick={inputNum}>5</Button>
+          <Button onClick={inputNum}>6</Button>
+          <Button onClick={inputOperator}>*</Button>
+        </div>
+        <div className="row">
+          <Button onClick={inputNum}>1</Button>
+          <Button onClick={inputNum}>2</Button>
+          <Button onClick={inputNum}>3</Button>
+          <Button onClick={inputOperator}>+</Button>
+        </div>
+        <div className="row">
+          <Button onClick={inputOperator}>.</Button>
+          <Button onClick={inputNum}>0</Button>
+          <Button onClick={() => setInput('')}>C</Button>
+          <Button onClick={inputOperator}>-</Button>
+        </div>
+        <div className="row">
+          <Button onClick={evaluate}>=</Button>
+        </div>
+      </div>
+    </div>
+  )
+}
 ```
 
 </details>

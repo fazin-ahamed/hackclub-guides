@@ -12,6 +12,7 @@ difficulty: beginner
 time: "2 hours"
 finish: false
 imported: true
+changed: improved
 ---
 
 ## heidi jump!
@@ -251,12 +252,119 @@ go to the sprite **sPlayer** and change the center to **Bottom Centre**
 
 ![The sprite editor with the origin set to Bottom Centre](https://cdn.hackclub.com/01a2b498-5ad1-72bc-84af-800814baa35e/sprite-center.png)
 
+## winning
+
+the flag doesn't do anything yet, so let's make it end the game!
+
+add one more variable to the **Create** event:
+
+```gml
+has_won = false;
+```
+
+at the very top of the **Step** event, stop everything once you've won, until someone presses R:
+
+```gml
+if (has_won) {
+    if (keyboard_check_pressed(ord("R"))) {
+        room_restart();
+    }
+    exit; // skip the rest of the Step event
+}
+```
+
+at the very bottom of the **Step** event, check for the flag:
+
+```gml
+if (place_meeting(x, y, oFlag)) {
+    has_won = true;
+}
+```
+
+now the message! in **oPlayer**, click **Add Event** and pick **Draw -> Draw GUI**. this event draws on top of the game:
+
+```gml
+if (has_won) {
+    draw_set_halign(fa_center);
+    draw_text(display_get_gui_width() / 2, 40, "you win! press R to play again");
+}
+```
+
+hit play and run to the flag. can you make it?
+
+something acting weird? here's all the code in **oPlayer**:
+
+<details>
+<summary>The whole Create event</summary>
+
+```gml
+x_speed = 0;
+y_speed = 0;
+walk_speed = 1;
+has_won = false;
+```
+
+</details>
+
+<details>
+<summary>The whole Step event</summary>
+
+```gml
+// you already won: wait for R to start again
+if (has_won) {
+    if (keyboard_check_pressed(ord("R"))) {
+        room_restart();
+    }
+    exit;
+}
+
+x_speed = 0; // reset horizontal speed
+y_speed += .5; // add gravity to y_speed
+
+// walk left and right
+if keyboard_check(vk_right) {
+    x_speed = walk_speed;
+    image_xscale = -1; // flip heidi's sprite so she faces right
+} else if keyboard_check(vk_left) {
+    x_speed = -walk_speed;
+    image_xscale = 1; // reset her sprite so she faces left
+}
+
+// jump from the ground
+if (place_meeting(x, y + 1, oSolid)) {
+    if (keyboard_check_pressed(vk_up)) {
+        y_speed = -10;
+    } else {
+        y_speed = 0;
+    }
+}
+
+move_and_collide(x_speed, y_speed, oSolid);
+
+// spikes restart the level
+if (place_meeting(x, y, oSpikes)) {
+    room_restart();
+}
+
+// so does leaving the room
+if (y > room_height or y < 0 or x > room_width or x < 0) {
+    room_restart();
+}
+
+// the flag wins the game
+if (place_meeting(x, y, oFlag)) {
+    has_won = true;
+}
+```
+
+</details>
+
 ## next steps
 
-so now what happens when the player reaches the flag?
+you've got a whole level you can win! what comes next? you could:
 
-they could get a win screen, go to another level, or watch a super epic cutscene
-
-there are so many possibilities! this guide was meant to be a short introduction to gamemaker, so this isn't a completed game
+- draw your own heidi
+- make a second room and call `room_goto_next()` at the flag
+- show a super epic cutscene when you win
 
 [Video of the result](https://raw.githubusercontent.com/hackclub/campfire-overdrive/main/platformer/assets/game.mp4)

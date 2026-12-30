@@ -12,7 +12,8 @@ difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fec-4612-7d2e-afea-a90e122d0bea/0image.png"
 imported: true
-last_checked: 2026-12-19
+last_checked: 2026-12-30
+changed: improved
 ---
 
 In this workshop, you'll learn how to make a very simple image editor using [CSS Filters](https://www.w3.org/TR/filter-effects/) and [Bootstrap](https://getbootstrap.com/docs/4.5/getting-started/introduction/). Follow along with me and see how easy it is!
@@ -38,7 +39,7 @@ We're going to use [Bootstrap](https://getbootstrap.com), a library that makes C
 Add the following code inside of your `<head>` tag. This links the HTML file to the Bootstrap CSS file, and it'll give our app a little bit of cool styling without us having to do it ourselves.
 
 ```html
-<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootswatch/4.5.2/cerulean/bootstrap.min.css" integrity="sha384-3fdgwJw17Bi87e1QQ4fsLn4rUFqWw//KU0g8TvV6quvahISRewev6/EocKNuJmEw" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@4.5.2/dist/cerulean/bootstrap.min.css">
 ```
 [Bootstrap’s grid system](https://getbootstrap.com/docs/4.1/layout/grid/) uses a series of containers, rows, and columns to layout and align content. Our website will be full of them:
 ![Div Containers](https://cdn.hackclub.com/01a28fec-3069-7031-b123-0dfb018b49f4/0image.png)
@@ -324,7 +325,7 @@ The classes ```btn``` & ```btn-primary``` are used to style the button.
 # CSS
 The Boostrap stylesheet we added at the beginning of this workshop gives us most of the styling we need. But let's do a little bit of our own customizing.
 
-Open the `style.css` file on the sidebar on the left. Then, add:
+Open your `style.css` file and add:
 
 ```css
 img {
@@ -353,7 +354,7 @@ If your styles don't show up, make sure this line is in the `<head>` of your `in
 # JavaScript
 This is my favorite part of the workshop, because this part makes the website actually work.
 
-Navigate to the `script.js` file in your sidebar. Then, create these 3 variables:
+Open your `script.js` file and create these 3 variables:
 
 ```javascript
 let myForm = document.getElementById('imgurl');
@@ -450,6 +451,56 @@ Let's break it down:
 Let's try it:
 
 ![Image displaying gif](https://cdn.hackclub.com/01a28fec-437f-71b4-9bda-9f15a84d6c3d/0screen_recording_2020-11-08_at_11.35.41_pm.gif)
+
+Doesn't work yet? Compare your file with this one.
+
+<details>
+<summary>The whole script.js</summary>
+
+```js
+let myForm = document.getElementById('imgurl');
+let targetImage = document.getElementById('targetimage');
+let inputRange = document.querySelectorAll('.slider');
+
+myForm.addEventListener('submit', function(e) {
+  let urlImage = document.getElementById('onlineurl');
+  let urlImageval = urlImage.value;
+  if(urlImageval.length){
+    targetImage.setAttribute('src',urlImageval);
+      urlImage.value = '';
+  }
+    
+  e.preventDefault();
+  console.log('Image displayed');
+});
+
+for (let i = 0; i < inputRange.length; i++) {
+  inputRange[i].addEventListener('input', editImage);
+}
+
+function editImage() {
+  let gs = document.getElementById('gs');
+  let blur = document.getElementById('blur');
+  let huerotate = document.getElementById('hue-rotate');
+  let sepia = document.getElementById('sepia');
+
+  let gsval = gs.value;
+  let blurval = blur.value;
+  let huerotateval = huerotate.value;
+  let sepiaval = sepia.value;
+
+  targetImage.style.filter = 'grayscale('+gsval+'%) blur('+blurval+'px) hue-rotate('+huerotateval+'deg) sepia('+sepiaval+'%)';
+}
+
+let sliderForm = document.getElementById('slider-form');
+sliderForm.addEventListener('reset', function() {
+  setTimeout(function() {
+    editImage();
+  }, 0)
+})
+```
+
+</details>
 
 ## Hack it
 Congratulations! You just made an amazing image editor. 

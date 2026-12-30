@@ -221,14 +221,15 @@ LDA $04
 
 **Variables**
 
-Here, the addresses include a variable which can change. If this was written in Javascript, it migth look something like this:
-```
+Here, the addresses include a variable which can change. If you think of the memory as an array in JavaScript, it looks something like this:
+```js
+const memory = [7, 42, 0, 5]
+
 let x = 1
 
-let a = 0 + x
+let a = memory[0 + x]
 ```
-_Here, we set variable x to 1 then set a to the value of 0 plus variable x. a = 1_
-(NOTE: NOT SUPER HAPPPY WITH JS EXAMPLE, ANY IDEAS?)
+_Every number in the array sits at its own address: the 7 is at address 0 and the 42 at address 1. We set variable x to 1, then read the value at address 0 plus x. So a = 42, not 1._
 
 In 6502:
 ```
@@ -300,7 +301,7 @@ Next, we need something that can tell us whether to loop the section of the prog
 1. An instruction that tests a condition and sets a flag. This could be an instruction that compares such as `CPX` mentioned above.
 2. An instruction that checks the status of a flag and calls the label. Check out the [full instruction set](https://www.masswerk.at/6502/6502_instruction_set.html#BVC)
 
-In Javascript, a while loop that addings to variable x until it reaches 3 would look like this:
+In JavaScript, a while loop that keeps adding 1 to variable x until it reaches 3 would look like this:
 ```
 let x = 1
 

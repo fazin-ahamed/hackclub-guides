@@ -11,11 +11,11 @@ topics: ["Software"]
 category: "Build a language or engine"
 order: 1
 languages: [JavaScript]
-difficulty: advanced
+difficulty: intermediate
 time: "30 minutes"
 imported: true
 build_next: [easel-writing-a-lexer]
-last_checked: "2026-12-19"
+last_checked: 2026-12-30
 changed: improved
 ---
 
@@ -201,6 +201,6 @@ Continue with [Easel: write a lexer](/guides/easel-writing-a-lexer/) to create `
 
 ## Going further
 
-If you'd like to build the rest of the interpreter, the original Easel course continues on Hack Club's site. [Orpheus writes a parser](https://easel.hackclub.com/orpheus-writes-parser) turns tokens into a syntax tree. [Orpheus writes an interpreter](https://easel.hackclub.com/orpheus-writes-interpreter) runs the tree, and [Orpheus decodes the program](https://easel.hackclub.com/orpheus-decodes-program) adds a canvas. The course uses its own version of `easel.js`, so compare the file-reading code before you follow along.
+The lexer is only the start. After it, [write a parser](/guides/easel-writing-a-parser/) that turns the tokens into a syntax tree. Then [write an interpreter](/guides/easel-writing-an-interpreter/) that runs the tree, and your language works!
 
 Adapted from the [Easel](https://easel.hackclub.com/orpheus-finds-easel) course by Hack Club.

@@ -8,8 +8,8 @@ source: "https://fabricate.hackclub.com/docs/hackpad/resources"
 ysws: fabricate
 topics: [Hardware]
 languages: []
-difficulty: beginner
-time: "15 minutes"
+difficulty: intermediate
+time: "30 minutes"
 finish: false
 imported: true
 changed: rewritten

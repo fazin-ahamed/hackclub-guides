@@ -9,11 +9,12 @@ license: "CC BY-SA 4.0"
 topics: [Games, Web]
 category: "Classic games"
 languages: ["JavaScript", "HTML"]
-difficulty: beginner
-time: "45 minutes"
+difficulty: intermediate
+time: "1.5 hours"
 thumbnail: "https://cdn.hackclub.com/01a28fe7-e862-72bd-acee-417cb1a40dc4/0atari_breakout_workshop_cover_image.png"
 imported: true
-last_checked: "2026-12-19"
+last_checked: 2026-12-30
+changed: improved
 ---
 
 In this workshop, we'll be making the classic Atari Breakout game! This workshop is aimed towards anyone who wants an introduction to basic game development in JavaScript. Game development is one of the best ways to learn coding-- it strengthens your problem solving skills in a rewarding and exciting way!
@@ -22,7 +23,7 @@ This is what we'll build by the end of the workshop:
 
 ![GIF Demo of Atari Breakout Game](https://cdn.hackclub.com/01a28fe7-e0b4-7e03-9787-cbdd0f9bb3d6/0atari_breakout_workshop_gif.gif)    
 
-*This workshop will take about 45 minutes to complete.*
+*This workshop will take about 1.5 hours to complete.*
 
 ### Prerequisites
 
@@ -438,17 +439,201 @@ Your final product should look like this:
 
 Congratulations, you just built Atari Breakout in JavaScript!  
 
+Something doesn't work? Compare your file with this one.
+
+<details>
+<summary>The whole script.js</summary>
+
+```javascript
+const windowWidth = 600;
+const windowHeight = 400;
+
+const rows = 6;
+const cols = 10;
+
+let rightDown = false; // Right arrow key.
+let leftDown = false; // Left arrow key.
+let alive = true; 
+
+const brickWidth = Math.round(windowWidth / cols - 4);
+const brickHeight = Math.round((windowHeight * 1/3) / rows - 10);
+
+let bricks = [];
+let score = 0;
+
+let paddle = {
+  x: windowWidth / 2 - 50,
+  y: windowHeight - 15,
+  width: 100,
+  height: 10
+}
+
+let ball = {
+  x: paddle.x - 25,
+  y: paddle.y - 50,
+  speedX: 6,
+  speedY: 6,
+  diameter: 15,
+}
+
+function setup() {
+  createCanvas(windowWidth, windowHeight);
+  generateBricks(); // We'll implement this function later. 
+}
+
+function generateBricks() {
+  for(let i = 0; i < rows; i++) { // Rows
+    for(let j = 0; j < cols; j++) { // Columns
+      let brickData = {
+        x: j * (brickWidth + 2) + 10, // "+ 10" => 10px left margin from the left border. 
+        y: i * (brickHeight + 2) + 30, // "+ 30" => 30px top margin from the top border. 
+        width: brickWidth,
+        height: brickHeight
+      }
+      bricks.push(brickData); // Add the object to array of bricks.
+    }
+  }
+}
+
+function drawBricks() {
+  bricks.forEach(brick => {
+    fill('red');
+    rect(brick.x, brick.y, brick.width, brick.height);
+    noStroke();
+  })
+}
+
+function draw() {
+  background("black");
+  if(bricks.length === 0) {
+    endScreen("You Win!");
+  }
+  if(!alive && bricks.length != 0) endScreen("GAME OVER");
+  if(alive) {
+    drawBricks();
+    drawPaddle();
+    drawBall();
+    displayScore();
+  }
+}
+
+function keyPressed() {
+  if(keyCode === RIGHT_ARROW) { // Right arrow pressed. 
+    rightDown = true;
+  }
+  if(keyCode === LEFT_ARROW) { // Left arrow pressed.
+    leftDown = true;
+  }
+// Restart game using the spacebar when the player loses the game.
+  if(keyCode === 32 && !alive) { // Keycode 32 => Spacebar. 
+    alive = true;
+    paddle.x = windowWidth / 2 - 50,
+    ball.x = paddle.x - 25,
+    ball.y = paddle.y - 50,
+    ball.speedX = 6;
+    ball.speedY = 6;
+    bricks.splice(0, bricks.length); // Clean the array of bricks    
+    score = 0;
+    generateBricks();
+  }
+}
+
+function keyReleased() {
+  if(keyCode === RIGHT_ARROW) {
+    rightDown = false;
+  }
+  if(keyCode === LEFT_ARROW) {
+    leftDown = false;
+  }
+}
+
+function drawPaddle() {
+  fill('green');
+  rect(paddle.x, paddle.y, paddle.width, paddle.height);
+  if(rightDown && paddle.x + paddle.width < windowWidth) { 
+    paddle.x += 10;
+  }
+  if(leftDown && paddle.x > 0) {
+    paddle.x -= 10;
+  }
+}
+
+function drawBall() {
+  fill('white');
+  circle(ball.x, ball.y, ball.diameter);
+  // Bounce the ball off the top of the screen.
+  if(ball.y - ball.diameter / 2 <= 0) {
+    ball.speedY = -ball.speedY;
+  }
+  // The game is over at the bottom of the screen.
+  if(ball.y + ball.diameter / 2 >= windowHeight) {
+    alive = false;
+  }
+  // Collision on left and right of screen.
+  if(ball.x - ball.diameter / 2 <= 0  || ball.x + ball.diameter / 2 >= windowWidth) {
+    ball.speedX = -ball.speedX;
+  }
+  // Ball collision for the first half of the paddle.
+  if(ball.y + ball.diameter / 2 >= paddle.y && ball.x >= paddle.x && ball.x < paddle.x + paddle.width / 2) {
+    ball.speedY = -ball.speedY;
+    if(ball.speedX > 0) {
+      ball.speedX = -ball.speedX;
+    }    
+  }
+  // Ball collision for the second half of the paddle.
+  if(ball.y + ball.diameter / 2 >= paddle.y && ball.x >= paddle.x + paddle.width / 2 && ball.x < paddle.x + paddle.width) {
+    ball.speedY = -ball.speedY;
+    if(ball.speedX < 0) {
+      ball.speedX = -ball.speedX;
+    }    
+  }
+  // Brick collision.
+  for (let index = bricks.length - 1; index >= 0; index--) {
+    const brick = bricks[index];
+    const ballLeft = ball.x - ball.diameter / 2;
+    const ballRight = ball.x + ball.diameter / 2;
+    const ballTop = ball.y - ball.diameter / 2;
+    const ballBottom = ball.y + ball.diameter / 2;
+
+    if (ballRight >= brick.x && ballLeft <= brick.x + brick.width &&
+        ballBottom >= brick.y && ballTop <= brick.y + brick.height) {
+      ball.speedY = -ball.speedY;
+      bricks.splice(index, 1); // Remove brick from array. 
+      score++; // Increase score.
+      if(bricks.length === 0) alive = false; // End the game if we broke all the bricks.
+      break;
+    }
+  }
+  // Change the position of the ball using its speed.
+  ball.x += ball.speedX;
+  ball.y += ball.speedY;
+}
+
+function displayScore() {
+  fill("white");
+  textAlign(CENTER);
+  textSize(20)
+  text(`Score: ${score}`, windowWidth / 2, 22); // Draw score to the top-middle of the screen. 
+}
+
+function endScreen(message) {
+  fill('white');
+  textAlign(CENTER);
+  textSize(38);
+  text(message, 300, 170);
+  text('Press Spacebar To Restart Game', 300, 225);
+  text(`Score: ${score}`, 300, 280);
+}
+```
+
+</details>
+
 ## Extending the Project   
-Now it's your turn to apply what you know to make this game even more fun! I've linked some resources that you can use below which provide further depth into basic game development with JavaScript. Here's some creative ways to extend this game!     
+Now it's your turn to apply what you know to make this game even more fun! Here are some ideas:
 
-### Bullets and Powerups    
-In this version, a powerup apple ocassionally moves across the screen. You can use the spacebar to shoot bullets at the powerup. If they hit, your paddle and ball size will be doubled for 9 seconds.    
-
-### Targets and Trajectory    
-In this version, the trajectory of the ball will randomly change every time it hits a wall, making the game much more challenging. An occasional target region on the paddle will appear, which will act as a powerup. If the player positions the paddle such that the ball lands in the target region, then the paddle's width will be tripled for 8 seconds.   
-
-### Magnet Paddle
-In this version, the paddle will act as a magnet to the ball. The trajectory of the ball will be constantly adjusted such that it will be impossible for the paddle to miss the ball.    
+- **A powerup:** a gift falls from a brick you hit. Catch it and your paddle gets wider for a few seconds.
+- **Strong bricks:** some bricks need two hits and change their color after the first one.
+- **More levels:** when all bricks are gone, build a new wall and make the ball a little faster.
 
 I hope that this workshop has provided some insight into basic game development in JavaScript. We've only used a mere fraction of everything p5.js has to offer, and I highly recommend that you try to play around with its other features. Happy hacking!    
 

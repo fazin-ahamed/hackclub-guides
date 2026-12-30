@@ -8,14 +8,14 @@ source: "https://github.com/hackclub/haxmas/blob/main/src/content/day-11.md"
 topics: ["Web"]
 languages: ["TypeScript", "CSS"]
 ysws: haxmas
-difficulty: beginner
-time: "2-3 hours"
+difficulty: intermediate
+time: "2 hours"
 finish: false
 imported: true
 changed: improved
 ---
 
-This workshop will _hopefully_ teach you how to make a simple blog using [Astro](https://astro.build) in about 2 to 3 hours :3
+This workshop will _hopefully_ teach you how to make a simple blog using [Astro](https://astro.build) in about 2 hours :3
 
 The example project for this workshop can be found here: [https://haxmas-day-11.shymike.dev](https://haxmas-day-11.shymike.dev)
 
@@ -50,18 +50,59 @@ You should now be able to head over to `http://localhost:4321` and see your new 
 
 ## 2) Prepare the stylesheets
 
-Open the `my-blog` folder in your editor. Create `src/styles/global.css` and `src/styles/post.css` now. Our pages import both files, so they need to exist even if you're saving the styling for later.
+Open the `my-blog` folder in your editor. Create `src/styles/global.css` and `src/styles/post.css` now. Our pages import both files, so they need to exist from the start.
 
 ```css title="src/styles/global.css"
-body { font: 1.1rem/1.6 system-ui, sans-serif; margin: 0; }
-.page-shell { max-width: 42rem; margin: 3rem auto; padding: 0 1rem; }
+body {
+  margin: 0;
+  background: #f3f0ff;
+  color: #2b2b3a;
+  font: 1.05rem/1.6 system-ui, sans-serif;
+}
+
+h1, h2, h3 { color: #2e2553; line-height: 1.2; }
 img { max-width: 100%; height: auto; }
+
+.page-shell { max-width: 52rem; margin: 0 auto; padding: 2rem 1rem; }
+.page-header { text-align: center; }
+.page-header h1 { margin: 0; font-size: 2.4rem; }
+.tagline { margin: 0.75rem 0 2rem; color: #5a5470; }
+
+/* The homepage sits in the middle of the screen */
+.home { min-height: 80vh; display: grid; place-items: center; }
+
+.posts-link {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  background: #5144b5;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* The cards on the list of posts */
+.posts { display: grid; gap: 1.5rem; }
+.post-card { padding: 1rem; background: white; box-shadow: 0 10px 30px rgb(46 37 83 / 0.12); }
+.post-card p { margin: 0.4rem 0 0; }
+.title-link { color: #2e2553; font-size: 1.3rem; font-weight: bold; text-decoration: none; }
+.meta { color: #6b6580; font-size: 0.9rem; font-weight: bold; }
 ```
 
 ```css title="src/styles/post.css"
-.post header { border-bottom: 1px solid currentColor; }
-.post .date { font-size: 0.9rem; }
+.post header {
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid #6b6580;
+  text-align: center;
+}
+
+.post header h1 { margin: 0; font-size: 2.4rem; }
+.post header p { margin: 0.75rem 0; }
+.post .date { color: #6b6580; font-weight: bold; }
+.post .body { padding: 1rem 1.5rem; }
 ```
+
+With these two files your blog looks like the one in the pictures. Change the colors whenever you like!
 
 ## 3) The structure
 
@@ -87,7 +128,7 @@ src
 └── content.config.ts
 ```
 
-Create the remaining folders as you go. I'm using extra styling in the screenshots, so your pages may look simpler.
+Create the remaining folders as you go.
 
 Don't worry about the contents of each file yet, that will be done later :P
 
@@ -290,8 +331,6 @@ You can now head over to `http://localhost:4321/posts/hello-world` (or whatever 
 _(if you see an error about missing content or incorrect types, stop the dev server and start it again with `npm run dev`)_
 
 ![blog post](https://cdn.hackclub.com/01a2b487-68d3-70b8-af19-51d545588cde/post.png)
-
-### The styling is currently very basic and you need to tweak it and make it your own!
 
 You may have noticed that we're missing a page to list all blog posts, let's add that next!
 

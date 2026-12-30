@@ -8,8 +8,8 @@ authors:
 source: "https://github.com/hackclub/ship/blob/main/content/docs/browser-extensions/chrome.mdx"
 topics: [Web, Software]
 languages: ["JavaScript"]
-difficulty: beginner
-time: "1 hour"
+difficulty: intermediate
+time: "45 minutes plus the review"
 finish: false
 imported: true
 changed: rewritten
@@ -19,6 +19,9 @@ Chrome Extensions can be made available to the public by publishing them in the 
 This guide shows how to package your extension as a ZIP file and publish it through the Chrome Web Store Developer Dashboard, so people can install it like any other extension.
 
 You’ll need a working Manifest V3 extension. You can do the local checks and make the ZIP for free. Registration is only needed to publish in the store.
+
+> [!IMPORTANT]
+> Google only takes developers who are old enough to sign a contract where they live. If you're not, ask a parent before you start. They can make the account and publish your extension with you.
 
 ## Before you publish
 Before uploading, double-check to ensure every part of your extension works as intended.

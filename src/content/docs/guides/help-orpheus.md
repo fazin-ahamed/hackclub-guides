@@ -9,7 +9,7 @@ license: "CC BY-SA 4.0"
 topics: [Web]
 languages: ["SQL"]
 difficulty: beginner
-time: "45 minutes"
+time: "30 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28feb-f7f2-7e59-a563-63d6645c4d9d/0demo.png"
 imported: true
 ---

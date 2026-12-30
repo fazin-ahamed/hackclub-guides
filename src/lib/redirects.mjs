@@ -154,7 +154,7 @@ const REVIEWED = {
   '/?topic=Clubs#guides': `
     rick-roll-leader`,
   '/?topic=Games#guides': `
-    save-hack-club-bank wizard-orpheus`,
+    craps-simulator save-hack-club-bank wizard-orpheus`,
   '/?topic=Hardware#guides': `
     balloon-payload-build hackxpansion-first-app hackxpansion-first-driver`,
   '/?topic=PCB#guides': `
@@ -165,7 +165,7 @@ const REVIEWED = {
   '/?topic=Tools#guides': `
     bittorrent hardware-codex-troubleshooting the-checklist-for-making-mass-produced-pcbs`,
   '/?topic=Web#guides': `
-    express-backend rick-roll webos webos/el-gr`,
+    express-backend make-a-web-app-load-faster rick-roll shrink-setting-up-data-uri-app webos webos/el-gr`,
   '/docs/learning-resources/': `
     learning-resources preface`,
   '/docs/place-to-code/': `
@@ -180,12 +180,17 @@ const REVIEWED = {
     jus-study-stationery-organiser`,
   '/guides/bash-conditionals': `
     how-to-fish`,
+  '/guides/blinky-board-easyeda': `
+    macondo-docs-en-usb-hub-index macondo-docs-en-usb-hub-ordering macondo-docs-en-usb-hub-pcb
+    macondo-docs-en-usb-hub-schematics usb-hub`,
   '/guides/blinky-board-kicad': `
     sleepover-first-pcb-heart solder-advanced-tutorial timer-555-circuit`,
+  '/guides/blot-square-disarray': `
+    blot-cubic-disarray`,
   '/guides/bootos-make-a-bootloader': `
     bootos-global-descriptor-table bootos-x86-cpu-modes`,
   '/guides/braize-browser-extension': `
-    popup-chrome-extension`,
+    popup-chrome-extension widget-page-color-picker widget-rust-improvement-engine`,
   '/guides/clicker-game': `
     react-christmas-clicker`,
   '/guides/cloudfall-self-hosting-basics': `
@@ -205,16 +210,21 @@ const REVIEWED = {
   '/guides/designing-for-3d-printing': `
     decorative-cad`,
   '/guides/discord-message-bot': `
-    pyramid-discord-bot`,
+    hello-bot pyramid-discord-bot`,
   '/guides/drawing-shapes': `
     python-turtle`,
+  '/guides/embassy-git-and-github': `
+    set-up-git-and-push-your-first-project`,
+  '/guides/fabricate-midi-keypad': `
+    midi-keyboard`,
   '/guides/fallen-tamagotchi-how-to-make-your-own-tamagotchi-pet': `
     fallen-tamagotchi-tutorial jolts-guides-tamagotchi-01-getting-started jolts-guides-tamagotchi-02-schematic
-    jolts-guides-tamagotchi-03-pcb-layout jolts-guides-tamagotchi-04-footprint-fixes
-    jolts-guides-tamagotchi-05-routing jolts-guides-tamagotchi-06-order-your-board
-    jolts-guides-tamagotchi-07-enclosure jolts-guides-tamagotchi-index`,
+    jolts-guides-tamagotchi-03-pcb-layout jolts-guides-tamagotchi-04-footprint-fixes jolts-guides-tamagotchi-05-routing
+    jolts-guides-tamagotchi-06-order-your-board jolts-guides-tamagotchi-07-enclosure jolts-guides-tamagotchi-index`,
   '/guides/flask-login': `
     passwordcracker`,
+  '/guides/go-first-program': `
+    go-setup`,
   '/guides/guide-first-meeting': `
     club-first-meeting-prep club-first-meeting-talk`,
   '/guides/guide-second-meeting': `
@@ -235,40 +245,48 @@ const REVIEWED = {
     create-your-own-efidget hackpad-adding-components hackpad-macropad`,
   '/guides/jellyfin': `
     dvd-and-blu-ray-ripping`,
+  '/guides/jlcpcb-order-settings': `
+    hardware-codex-ordering ordering-your-pcb twisted-docs-jlc-ordering`,
   '/guides/jolts-guides-keeb-01-planning': `
     keyboard mechanical-keyboard`,
   '/guides/jolts-guides-split-keyboard-index': `
-    split-keyboard twisted-docs-split-keyboard`,
+    jolts-guides-split-keyboard-01-libraries jolts-guides-split-keyboard-02-schematic
+    jolts-guides-split-keyboard-03-footprints jolts-guides-split-keyboard-04-layout-and-firmware split-keyboard
+    twisted-docs-split-keyboard`,
   '/guides/kaboom-game': `
     kaboom`,
   '/guides/kicad-tutorial': `
     solder-getting-started`,
+  '/guides/led-circuit-with-a-button': `
+    led-resistor-circuit`,
   '/guides/lora-puck': `
     stasis-meshtastic-lora`,
-  '/guides/macondo-docs-en-usb-hub-index': `
-    usb-hub`,
   '/guides/macondo-hardware-tools-and-software': `
     stasis-design-resources`,
   '/guides/make-a-bom': `
     hardware-codex-part-sourcing`,
-  '/guides/make-a-web-app-load-faster': `
-    shrink-setting-up-data-uri-app`,
+  '/guides/markdown-files': `
+    coral-writing-a-readme`,
   '/guides/oled-screens-guide': `
     stasis-hermes-i2c-sensor-board`,
-  '/guides/ordering-your-pcb': `
-    hardware-codex-ordering`,
   '/guides/persisting-container-data': `
     how-compose-works`,
   '/guides/pico-8-maze': `
     pacman-game`,
   '/guides/pixl-130-first-site': `
-    boba-drops stardance-personal-site tribute`,
+    boba-drops macondo-personal-website stardance-personal-site tribute`,
   '/guides/pixl-280-react-native': `
     dicegamereactnative`,
   '/guides/pixl-300-hackatime': `
     twisted-docs-hackatime`,
+  '/guides/playground-godot-pet-extras': `
+    playground-particles playground-second-window playground-throw`,
   '/guides/python-snake': `
     circuitpython-pet-game`,
+  '/guides/quotes-generator': `
+    kanye-rest-quote-generator`,
+  '/guides/raycast-extension-macos': `
+    raycast-extension-windows`,
   '/guides/react-calendar': `
     getting-started-with-react`,
   '/guides/react-hooks': `
@@ -279,8 +297,10 @@ const REVIEWED = {
     linux-on-a-stick`,
   '/guides/shipfinity-freecad': `
     shipfinity-onshape`,
+  '/guides/snowglobe-renpy-visual-novel': `
+    asset-libraries-sprites-backgrounds-etc storyboard-quickstart-guide`,
   '/guides/software-setup': `
-    coral-starting-a-software-project`,
+    battletown-github-desktop coral-starting-a-software-project making-your-first-commit stardance-github-repository`,
   '/guides/some-assembly-required-6502': `
     arm-assembly-with-armlite`,
   '/guides/some-assembly-required-writing-code': `
@@ -290,17 +310,19 @@ const REVIEWED = {
   '/guides/sprig-first-game': `
     sprig`,
   '/guides/stardance-good-git-commits': `
-    a-guide-to-git-commits`,
+    a-guide-to-git-commits coral-good-git-commits`,
   '/guides/stardance-make-a-slack-bot': `
-    ship-docs-chat-bots-slack`,
-  '/guides/storyboard-quickstart-guide': `
-    asset-libraries-sprites-backgrounds-etc`,
+    pixl-260-slack ship-docs-chat-bots-slack`,
+  '/guides/stressed-ball': `
+    reverse-workshop-generative-art`,
   '/guides/teachable-machine': `
     artificial-intelligence image-classifier-website`,
   '/guides/the-anicept-vex-my-adventures-with-a-corexy-3d-printer': `
     plan-a-3d-printer`,
   '/guides/tic-tac-toe': `
     rock-paper-scissors`,
+  '/guides/trek-journaling': `
+    carnival-devlog`,
   '/guides/tty-bubbletea': `
     ssh-app`,
   '/guides/unreal-engine-getting-started': `
@@ -311,8 +333,6 @@ const REVIEWED = {
     read-the-internet`,
   '/guides/what-is-a-container': `
     docker-basics`,
-  '/guides/widget-rust-improvement-engine': `
-    widget-page-color-picker`,
   '/ysws/cloudfall/': `
     hardlinks-and-instant-moves-atomic-moves`,
   '/ysws/fallen/': `

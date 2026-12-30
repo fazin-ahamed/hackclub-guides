@@ -13,7 +13,7 @@ category: "Tamagotchi"
 order: 9
 languages: ["C++"]
 difficulty: intermediate
-time: "1 hour"
+time: "45 minutes"
 build_next: [fallen-firmware-draw-it-and-run-it]
 imported: true
 changed: improved

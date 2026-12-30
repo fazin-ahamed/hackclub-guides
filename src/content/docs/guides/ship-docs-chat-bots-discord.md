@@ -8,8 +8,8 @@ authors:
 source: "https://github.com/hackclub/ship/blob/main/content/docs/chat-bots/discord.mdx"
 topics: [Bots]
 languages: ["JavaScript", "Python"]
-difficulty: beginner
-time: "1-2 hours"
+difficulty: intermediate
+time: "1 hour"
 finish: false
 imported: true
 changed: rewritten

@@ -10,7 +10,7 @@ ysws: tty
 topics: [Terminal]
 category: "Terminal apps"
 languages: ["Go"]
-difficulty: beginner
+difficulty: intermediate
 time: "1 hour"
 imported: true
 changed: improved
@@ -346,6 +346,131 @@ case "enter":
 ```
 
 Run `go run .`. Type a task and press Enter. Press Down until you reach it, Space to tick it off, and `d` to delete it. Go back up to write a second task, then press Ctrl+C to quit.
+
+Something off? Compare your file with this one.
+
+<details>
+<summary>The whole main.go</summary>
+
+```go
+package main
+
+import (
+	"charm.land/bubbles/v2/textinput"
+	tea "charm.land/bubbletea/v2"
+	"fmt"
+	"os"
+)
+
+type task struct {
+	title  string
+	marked bool
+}
+
+type model struct {
+	textInput textinput.Model
+	tasks     []task
+	cursor    int
+}
+
+func initialModel() model {
+	ti := textinput.New()
+	ti.Placeholder = "Enter The Task"
+	ti.Focus()
+
+	return model{
+		textInput: ti,
+		tasks: []task{
+			{
+				title:  "Task 1",
+				marked: false,
+			},
+			{
+				title:  "Task 2",
+				marked: false,
+			},
+			{
+				title:  "Task 3",
+				marked: false,
+			},
+		},
+		cursor: 0,
+	}
+}
+
+func (m model) Init() tea.Cmd {
+	return nil
+}
+
+func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+	var cmd tea.Cmd
+	switch msg := msg.(type) {
+	case tea.KeyPressMsg:
+		switch msg.String() {
+		case "ctrl+c":
+			return m, tea.Quit
+
+		case "enter":
+			if m.cursor == 0 && m.textInput.Value() != "" {
+				m.tasks = append(m.tasks, task{m.textInput.Value(), false})
+				m.textInput.SetValue("")
+			}
+
+		case "up":
+			if m.cursor > 0 {
+				m.cursor--
+			}
+		case "down":
+			if m.cursor < len(m.tasks) {
+				m.cursor++
+			}
+		case "space":
+			if m.cursor > 0 {
+				m.tasks[m.cursor-1].marked = !m.tasks[m.cursor-1].marked
+			}
+		case "d":
+			if m.cursor > 0 {
+				m.tasks = append(m.tasks[:m.cursor-1], m.tasks[m.cursor:]...)
+				m.cursor--
+			}
+		}
+
+	}
+	if m.cursor == 0 {
+		m.textInput.Focus()
+	} else {
+		m.textInput.Blur()
+	}
+	m.textInput, cmd = m.textInput.Update(msg)
+	return m, cmd
+}
+
+func (m model) View() tea.View {
+	s := ""
+	for i, task := range m.tasks {
+		c := " "
+		if m.cursor == i+1 {
+			c = ">"
+		}
+		mark := "[ ]"
+		if task.marked {
+			mark = "[x]"
+		}
+		s += fmt.Sprintf("\n%s %d. %s %s", c, i+1, mark, task.title)
+	}
+	return tea.NewView("TODO\n" + m.textInput.View() + s + "\n Press CTRL+C to EXIT")
+}
+
+func main() {
+	p := tea.NewProgram(initialModel())
+	if _, err := p.Run(); err != nil {
+		fmt.Printf("There has been an err:\n%s", err)
+		os.Exit(1)
+	}
+}
+```
+
+</details>
 
 ## Part 5: Conclusion
 We've now reached the end of this guide! Congrats on making it to the end. You're now left with a very simple TODO application made in Go + Bubble Tea.

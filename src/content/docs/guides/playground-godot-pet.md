@@ -15,6 +15,7 @@ difficulty: intermediate
 time: "3 hours"
 finish: false
 imported: true
+changed: improved
 ---
 
 You’ll build a little pet that lives on your desktop: a Godot game with no window frame and no background, just your sprite. It walks along your screen, turns around at the edges, stops for a rest now and then, and you can pick it up and drag it around.
@@ -227,7 +228,6 @@ var direction = Vector2(1,0)
 func _physics_process(delta: float) -> void:
 	var window_position = Vector2(DisplayServer.window_get_position())
 	window_position += direction * speed * delta
-	print(window_position)
 	DisplayServer.window_set_position(Vector2i(window_position))
 ```
 
@@ -281,7 +281,7 @@ func _physics_process(delta: float) -> void:
 Now we can use `clamp` to stop the position going past the edges. Add these two lines in `_physics_process`
 
 ```gdscript
-	print(window_position)
+	window_position += direction * speed * delta
 	window_position.x = clamp(window_position.x, 0, screen_size.x - window_size.x)
 	window_position.y = clamp(window_position.y, 0, screen_size.y - window_size.y)
 	DisplayServer.window_set_position(Vector2i(window_position))
@@ -298,11 +298,9 @@ Just having it stop is boring, so let's make it turn around instead! Add this co
 
 	if window_position.x <= 0 or window_position.x >= screen_size.x - window_size.x:
 		direction.x *= -1
-	if window_position.y <= 0 or window_position.y >= screen_size.y - window_size.y:
-		direction.y *= -1
 ```
 
-If the pet hits the left or right edge, we flip its horizontal direction. If it hits the top or bottom, we flip its vertical direction. Multiplying by -1 turns 1 into -1 and -1 into 1.
+If the pet hits the left or right edge, we flip its horizontal direction. The pet only walks sideways, so we don't need to check the top and bottom. Multiplying by -1 turns 1 into -1 and -1 into 1.
 
 Click play and you should see it move back and forth!
 
@@ -347,20 +345,17 @@ var idle_timer = 0.0
 var is_idling = false
 ```
 
-Add a function that gives the pet a 30% chance of resting and picks a random resting animation
+Add a function that gives the pet a 30% chance of resting
 
 ```gdscript
 func maybe_idle():
 	if randf() < 0.3:
 		is_idling = true
 		idle_timer = randf_range(1.0, 3.0)
-		var r = randi() % 3
-		if r == 0:
-			animated_sprite.play("Idle")
-			speed = 0
+		animated_sprite.play("Idle")
 ```
 
-`randf_range(1.0, 3.0)` means it rests for 1 to 3 seconds. `randi() % 3` gives a random 0, 1 or 2, which we use to choose an animation.
+`randf_range(1.0, 3.0)` means it rests for 1 to 3 seconds.
 
 Call `maybe_idle()` whenever the pet bounces. Update your bounce code from “Bounce off the edges” so it looks like this:
 
@@ -368,9 +363,6 @@ Call `maybe_idle()` whenever the pet bounces. Update your bounce code from “Bo
 	if window_position.x <= 0 or window_position.x >= screen_size.x - window_size.x:
 		direction.x *= -1
 		animated_sprite.flip_h = !animated_sprite.flip_h
-		maybe_idle()
-	if window_position.y <= 0 or window_position.y >= screen_size.y - window_size.y:
-		direction.y *= -1
 		maybe_idle()
 ```
 
@@ -382,7 +374,6 @@ func _physics_process(delta: float) -> void:
 		idle_timer -= delta
 		if idle_timer <= 0:
 			is_idling = false
-			speed = 300
 			animated_sprite.play("Walk")
 		return
 ```
@@ -419,7 +410,7 @@ func _on_area_input(_viewport, event, _shape_idx):
 			is_dragging = false
 ```
 
-When you press the left mouse button, dragging starts and we remember the offset. When you let go, dragging stops and the pet wanders off in a new direction.
+When you press the left mouse button, dragging starts and we remember the offset. When you let go, dragging stops and the pet walks on.
 
 Connect this function to the Area2D's `input_event` signal, so Godot calls it on a click. Add this to `_ready()`:
 
@@ -445,6 +436,77 @@ func _physics_process(delta: float) -> void:
 
 This goes first because dragging should win over everything else. If you're holding the pet, it shouldn't be resting or walking.
 
+Something doesn't work? Compare your script with this one.
+
+<details>
+<summary>The whole script</summary>
+
+```gdscript
+extends Node2D
+
+var speed = 300
+var direction = Vector2(1,0)
+var screen_size = Vector2()
+var window_size = Vector2(200, 200)
+
+var idle_timer = 0.0
+var is_idling = false
+
+var is_dragging = false
+var drag_offset = Vector2()
+
+@onready var animated_sprite = $AnimatedSprite2D
+@onready var area = $Area2D
+
+func _ready():
+	screen_size = Vector2(DisplayServer.screen_get_size())
+	animated_sprite.play("Walk")
+	area.input_event.connect(_on_area_input)
+
+func _physics_process(delta: float) -> void:
+	if is_dragging:
+		var mouse_pos = Vector2(DisplayServer.mouse_get_position())
+		var new_win_pos = mouse_pos - drag_offset
+		DisplayServer.window_set_position(Vector2i(new_win_pos))
+		return
+
+	if is_idling:
+		idle_timer -= delta
+		if idle_timer <= 0:
+			is_idling = false
+			animated_sprite.play("Walk")
+		return
+
+	var window_position = Vector2(DisplayServer.window_get_position())
+	window_position += direction * speed * delta
+	window_position.x = clamp(window_position.x, 0, screen_size.x - window_size.x)
+	window_position.y = clamp(window_position.y, 0, screen_size.y - window_size.y)
+	DisplayServer.window_set_position(Vector2i(window_position))
+
+	if window_position.x <= 0 or window_position.x >= screen_size.x - window_size.x:
+		direction.x *= -1
+		animated_sprite.flip_h = !animated_sprite.flip_h
+		maybe_idle()
+
+func maybe_idle():
+	if randf() < 0.3:
+		is_idling = true
+		idle_timer = randf_range(1.0, 3.0)
+		animated_sprite.play("Idle")
+
+func _on_area_input(_viewport, event, _shape_idx):
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			is_dragging = true
+			var mouse_pos = Vector2(DisplayServer.mouse_get_position())
+			var win_pos = Vector2(DisplayServer.window_get_position())
+			drag_offset = mouse_pos - win_pos
+		else:
+			is_dragging = false
+```
+
+</details>
+
 If you set up GitHub, commit your changes now.
 
 ```shell
@@ -455,7 +517,7 @@ git push
 
 ## Make it your own
 
-Don't stop at the pet from this guide. Change the sprite, the speed, the way it moves and what it does, and try something different. Here are things you can add, each one a small change to the script you already have:
+Don't stop at the pet from this guide. Change the sprite, the speed, the way it moves and what it does, and try something different. Here are things you can add, each one a small change to the script you already have. [Godot desktop pet extras](/guides/playground-godot-pet-extras/) shows you how to do every one of them:
 
 - Click the pet
 - Double click

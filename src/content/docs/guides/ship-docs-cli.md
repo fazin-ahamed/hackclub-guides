@@ -9,7 +9,7 @@ source: "https://github.com/hackclub/ship/blob/main/content/docs/cli/cli.mdx"
 topics: [Terminal, Software]
 languages: ["JavaScript", "Python", "Rust", "Go"]
 difficulty: intermediate
-time: "1 hour"
+time: "30 minutes per language"
 finish: false
 imported: true
 changed: improved

@@ -8,7 +8,7 @@ source: "https://docs.ai.hackclub.com/api/chat-completions.html"
 topics: [AI]
 languages: ["Python", "JavaScript"]
 difficulty: intermediate
-time: "30 minutes"
+time: "10 minutes"
 finish: false
 imported: true
 changed: improved
@@ -798,7 +798,7 @@ GET  /proxy/v1/jev/models
 
 These proxy TypeSafe's API. Send the same JSON body you would send to TypeSafe, but authenticate with your Hack Club AI API key instead of a TypeSafe key.
 
-::: tip Using the official SDKs
+:::tip[Using the official SDKs]
 The proxy also serves `/proxy/v1/jev/v1/systemone` and `/proxy/v1/jev/v1/models`, which mirror TypeSafe's own paths. Point the [TypeSafe JavaScript or Python SDK](https://docs.typesafe.ai/sdk) at `https://ai.hackclub.com/proxy/v1/jev` as the base URL and everything works unchanged. See the examples below.
 ### Authentication
 
@@ -1193,7 +1193,7 @@ POST /proxy/v1/ocr
 }
 ```
 
-::: tip
+:::tip
 To process a local file, send it as a base64 data URI, e.g. `"document_url": "data:application/pdf;base64,..."` or `"image_url": "data:image/png;base64,..."`. Requests are capped at 20 MB, so for larger files, upload them to a public HTTPS URL instead.
 ### Response Formats
 
@@ -1738,7 +1738,7 @@ const response = await fetch('https://ai.hackclub.com/proxy/v1/responses', {
 });
 ```
 
-::: info
+:::note
 The `id` and `status` fields are required for any `assistant` role messages in conversation history.
 ## Token Stats
 

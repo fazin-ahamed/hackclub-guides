@@ -8,8 +8,8 @@ source: "https://jams.hackclub.com/batch/3d-armory"
 topics: [CAD]
 category: "Learn CAD"
 languages: ["CAD"]
-difficulty: intermediate
-time: "1-2 hours"
+difficulty: beginner
+time: "1.5 hours"
 thumbnail: "https://cdn.hackclub.com/01a28fe6-959e-7a3d-90ae-15aae36dfce2/0000image__4___1__50.webp"
 imported: true
 parts:
@@ -46,10 +46,6 @@ changed: improved
 8. **Forging the Blade (but actually this time)** *(making the bone of your sword)*
 9. **Sharpening the Tip** *(creating the top of the blade)*
 10. **Save the blade** *(keeping a copy of your model)*
-
-#### A Handout
-
-<a href="https://docs.google.com/document/d/1MsnPHKdCjI5Qz-b-30BlTOcyaVMjJLMo8Am--FTmLgA/edit"> Here </a>'s a one-page handout that includes a lot of the most important functions that you'll need to remember, and also includes all of the really helpful keyboard shortcuts! Make sure you at least take a look at it! It will be very helpful later!
 
 ### An Introduction to Smithing: So what's CAD, and why CAD?
 
@@ -160,8 +156,6 @@ Did you think moving your cursor all the way to a button to click it took way to
 
 (Team Tinkercad, 06-25-2019, "Keyboard Shortcuts for the 3D Editor," https://www.tinkercad.com/blog/keyboard-shortcuts-for-the-3d-editor)
 
-This should also be in your Handouts page!
-
 ### Forging by Parts:
 
 TinkerCAD's assistants already made the base materials for our sword, so that you (the master blacksmith) won't need to concern yourself with the basics.
@@ -233,8 +227,6 @@ We need a Rhombus/Diamond pyramid shape! 10 more (virtual) blacksmith points if 
 Now that we have that, all we need is to actually make it.
 
 ### Forging the Blade (but actually this time)
-
-**If at any point in this section you get confused, there are demo videos in the slides up top!**
 
 Now we will make the bone of your sword.
 
@@ -396,8 +388,6 @@ And for ease of communication, from now on I will just call the longer non-heigh
 
 I'm also going to stop giving you rigid length measurements, to force you to be creative and find lengths and proportions you like.
 
-Remember to use the handout from last time!
-
 ###  **Outline:**
 
 1. **Deconstructing the Hilt** *(planning how to model the hilt)*
@@ -414,7 +404,7 @@ When you are modeling (like when you are programming), it's always helpful to br
 
 As such, let's break the hilt itself into the three key parts: the cross-guard, grip, and pommel.
 
-Again, we have videos in the slides up top to guide you if you want to see how to make a basic hilt. But don't stick to the tutorial! We encourage putting as much creativity as you can muster into this project!
+Don't stick too closely to my hilt! We encourage putting as much creativity as you can muster into this project!
 
 For inspiration, browse the [Met’s collection of arms and armor](https://www.metmuseum.org/art/collection/search?department=4). Look at where each grip meets the guard.
 

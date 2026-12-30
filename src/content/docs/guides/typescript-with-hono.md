@@ -12,13 +12,16 @@ license: none
 ysws: raspapi
 topics: [Web]
 languages: ["TypeScript", "SQL", "Bash"]
-difficulty: beginner
+difficulty: intermediate
 time: "1 hour"
 imported: true
-last_checked: 2026-12-19
+last_checked: 2026-12-30
+changed: improved
 ---
 
 It's time to build an API with TypeScript! Before we get started, make sure you've [installed](https://bun.com/docs/installation) `bun`. You can use `node`, but `bun` is lighter & is easier to work with in my experience.
+
+You'll also need a free [Cloudflare account](https://dash.cloudflare.com/sign-up), because your API and its database will live there. You can build and test most of it on your own computer first.
 
 Run `bun create hono@latest`, choose the `cloudflare-workers` template and install its dependencies with Bun. The database steps below use Workers and D1. Change into the new project directory and open `src/index.ts`. You should see something like this:
 

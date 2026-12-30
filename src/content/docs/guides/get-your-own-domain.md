@@ -7,7 +7,7 @@ authors:
 ysws: macondo
 topics: [Web]
 difficulty: beginner
-time: "30 minutes"
+time: "30 minutes plus the review"
 source: "https://macondo.hackclub.com/docs/pull-request-guide"
 changed: rewritten
 ---

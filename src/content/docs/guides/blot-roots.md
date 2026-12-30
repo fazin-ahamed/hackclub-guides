@@ -18,8 +18,6 @@ imported: true
 changed: improved
 ---
 
-(Written by @profsucrose, if you have any issues or questions)
-
 Let's walk through the process of how the following image was generated:
 
 <img
@@ -194,6 +192,104 @@ if (thickness > 0.01) {
   src="https://cdn.hackclub.com/01a2b487-b1c2-7c9b-821f-fb58b11ffb82/0final_roots.png"
   width="400"
 />
+
+Got lost somewhere? Compare your code with this.
+
+<details>
+<summary>The whole program</summary>
+
+```js
+const t = new bt.Turtle()
+t.right(90)
+const lines = []
+
+function makeBranch(turtle, length = 0.1, startingT = 0) {
+  const n = 185
+  for (let i = 0; i < n; i++) {
+    const target = gaussianRandom(-90, 50)
+    const difference = ((target - turtle.angle + 180) % 360 + 360) % 360 - 180
+    const curl = difference / 20
+    turtle.left(curl)
+    turtle.forward(length)
+  }
+
+  if (length > 0.05) {
+    const path = turtle.lines()
+    const count = bt.randIntInRange(1, 3)
+    for (let i = 0; i < count; i++) {
+      const t = bt.randInRange(0.1, 0.8)
+      const [x, y] = bt.getPoint(path, t)
+      const angle = bt.getAngle(path, t) + (bt.rand() < 0.5 ? -90 : 90)
+      const radians = angle * Math.PI / 180
+      const offset = thicknessAt(t, startingT)
+      const child = new bt.Turtle()
+      child.jump([x + offset * Math.cos(radians), y + offset * Math.sin(radians)])
+      child.setAngle(angle)
+      const childStart = startingT + (1 - startingT) * t
+      makeBranch(child, length * (1 - t) * 0.9, childStart)
+    }
+  }
+
+  thicken(turtle, startingT)
+}
+
+function gaussianRandom(mean = 0, stdev = 1) {
+  const u = 1 - Math.random() // Converting [0,1) to (0,1]
+  const v = Math.random()
+  const z = Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v)
+  // Transform to the desired mean and standard deviation:
+  return z * stdev + mean
+}
+
+function smoothstep(edge0, edge1, x) {
+  const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)))
+  return t * t * (3 - 2 * t)
+}
+
+function thicknessAt(t, startingT) {
+  const progress = startingT + (1 - startingT) * t
+  return 0.4 * (1 - smoothstep(0, 1, progress))
+}
+
+function thicken(turtle, startingT) {
+  const path = turtle.lines()
+  const left = []
+  const right = []
+  bt.iteratePoints(path, ([x, y], t) => {
+    const angle = bt.getAngle(path, t) * Math.PI / 180
+    const thickness = thicknessAt(t, startingT)
+    const dx = thickness * Math.sin(angle)
+    const dy = thickness * Math.cos(angle)
+    left.push([x - dx, y + dy])
+    right.push([x + dx, y - dy])
+
+    if (thickness > 0.01) {
+      const ring = []
+      for (let i = 0; i <= 20; i++) {
+        const u = i / 20
+        const across = 2 * u - 1
+        const fade = smoothstep(0, 0.5, Math.min(u, 1 - u))
+        const bend = (bt.noise([2 * u, t * 10]) - 0.5) * thickness * fade
+        ring.push([
+          x + across * dx + bend * Math.cos(angle),
+          y - across * dy + bend * Math.sin(angle)
+        ])
+      }
+      lines.push(ring)
+    }
+  })
+  lines.push(left, right)
+}
+
+makeBranch(t)
+const { width, height, cc } = bt.bounds(lines)
+bt.scale(lines, 115 / Math.max(width, height), cc)
+bt.translate(lines, [62.5, 62.5], cc)
+setDocDimensions(125, 125)
+drawLines(lines)
+```
+
+</details>
 
 That's it! But you can still add a lot of features from here, if you're up to it:
 

@@ -15,6 +15,7 @@ difficulty: beginner
 time: "30 minutes"
 finish: false
 imported: true
+changed: improved
 ---
 
 > You can follow along in [this editor](https://blot.hackclub.com/editor?guide=square-disarray).
@@ -22,6 +23,8 @@ imported: true
 Let's draw something like this!
 
 <img alt="square disarray" src="https://cdn.hackclub.com/01a2b487-b7d7-7ba7-a81c-cedbba1f0b49/0260524306-bcaf04e7-a00e-4f98-aaed-01eeebf2c79c.webp" width="50%"/>
+
+Georg Nees, a pioneer of digital art, made a famous picture like this called *Schotter*, or *Cubic Disarray*, in the 1960s. A computer worked out where every square goes: the rows start out neat, and then the squares tumble more and more. In his picture the mess grows towards the bottom. In ours it grows towards the right.
 
 # Setting Up Workarea
 
@@ -235,10 +238,63 @@ bt.rotate(square, bt.randInRange(-1, 1) * 2 * i)
 
 </details>
 
-And that's our piece!
+And that's our piece! Here's the whole program, to compare with yours.
+
+<details>
+<summary>The whole program</summary>
+
+```js
+const width = 120;
+const height = 120;
+
+setDocDimensions(width, height);
+
+const finalLines = []; // we will put our shapes here
+
+function rect(w, h) {
+  return [
+    [
+      [-w/2, h/2],
+      [w/2, h/2],
+      [w/2, -h/2],
+      [-w/2, -h/2],
+      [-w/2, h/2],
+    ]
+  ]
+}
+
+const squareWidth = 10
+const squareHeight = 10
+
+for (let i = 0; i < 10; i++) {
+  for (let j = 0; j < 10; j++) {
+    const square = rect(squareWidth, squareHeight);
+    bt.translate(square, [squareWidth * i, squareHeight * j]);
+
+    // the further right, the messier
+    bt.translate(square, [(bt.randInRange(-1, 1) * i) / 6, (bt.randInRange(-1, 1) * i) / 6])
+    bt.rotate(square, bt.randInRange(-1, 1) * 2 * i)
+
+    bt.join(finalLines, square);
+  }
+}
+
+// move the drawing to the center of the document
+const finalLinesBounds = bt.bounds(finalLines);
+bt.translate(
+  finalLines,
+  [ width / 2, height / 2 ],
+  finalLinesBounds.cc
+);
+
+drawLines(finalLines);
+```
+
+</details>
 
 # Extensions
 
+- Can you make the mess grow towards the bottom, like Georg Nees did?
 - Can you adjust transformations based on x and y?
 - Can you add scale to the transformations?
 - Can you change the rectangle sizes?

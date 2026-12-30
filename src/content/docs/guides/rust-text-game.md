@@ -11,7 +11,7 @@ topics: [Games]
 category: "Games in the terminal"
 languages: ["Rust", "Bash"]
 difficulty: beginner
-time: "1-2 hours"
+time: "1 hour"
 imported: true
 last_checked: 2026-12-19
 changed: improved

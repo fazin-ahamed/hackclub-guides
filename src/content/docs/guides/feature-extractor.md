@@ -11,7 +11,8 @@ languages: ["JavaScript"]
 difficulty: intermediate
 time: "1 hour"
 imported: true
-last_checked: "2026-12-27"
+last_checked: 2026-12-30
+changed: improved
 ---
 ![The finished feature extractor app classifying video](https://cdn.hackclub.com/01a29d47-d5e0-7e52-a256-7f17f3c4c309/1main.gif)
 
@@ -275,7 +276,87 @@ function gotResults(err, result) {
 }
 ```
 
-That's all the code we have to write to build the example feature extractor. I highly recommend going through your code once more so that you can see how everything fits together well - I know there are quite a few functions too keep track of, but I've commented everything to make it easier 😅
+That's all the code we have to write to build the example feature extractor. Here it is in one piece:
+
+<details>
+<summary>The whole script.js</summary>
+
+```js
+var featureExtractor, classifier, video, loss, redCount, blueCount
+
+redCount = blueCount = 0
+
+function setup() {
+  // Tells p5 to not automatically create a canvas element.
+  noCanvas()
+
+  // Starts capturing a video feed from the webcam
+  video = createCapture(VIDEO)
+
+  // Puts the video stream into the div in our html, with ID `video`
+  video.parent('video')
+
+  // Initializes a feature extractor, yet to be trained - from ml5.js
+  featureExtractor = ml5.featureExtractor('MobileNet')
+  classifier = featureExtractor.classification(video)
+
+  // What we're doing next - setting up buttons!
+  setupButtons()
+}
+
+// A function to create the buttons
+function setupButtons() {
+  const buttonA = select('#red')
+  const buttonB = select('#blue')
+  buttonA.mousePressed(function () {
+    redCount++
+    classifier.addImage('red')
+    select('#redCount').html(redCount)
+  })
+  buttonB.mousePressed(function () {
+    blueCount++
+    classifier.addImage('blue')
+    select('#blueCount').html(blueCount)
+  })
+
+  const train = select('#train')
+  train.mousePressed(function () {
+    classifier.train(function (lossValue) {
+      // This is where we're actually training our model
+
+      if (lossValue !== null) {
+        loss = lossValue
+        select('#info').html('Loss: ' + loss)
+      } else {
+        select('#info').html('Done Training! Final Loss: ' + loss)
+        select('#train').style('display', 'none')
+        select('#predict').style('display', 'inline')
+      }
+    })
+  })
+
+  // Predict Button
+  const buttonPredict = select('#predict')
+  buttonPredict.mousePressed(classify)
+}
+
+function classify() {
+  classifier.classify(gotResults)
+}
+
+function gotResults(err, result) {
+  if (err) {
+    console.log(err)
+    return
+  }
+  select('body').style('background', result[0].label) // set background to most likely color
+  classify()
+}
+```
+
+</details>
+
+I highly recommend going through your code once more so that you can see how everything fits together well - I know there are quite a few functions to keep track of, but I've commented everything to make it easier 😅
 
 Now go ahead, try it out! Here are some things I did to see if the feature extractor would work (it did!) 👇
 
@@ -303,5 +384,3 @@ ml5.js can do crazy things! You can integrate image classification into your own
 ![mepaint](https://cdn.hackclub.com/01a29d48-0098-7635-9151-fc4600b8283e/2painted-sam.png)
 
 You should take a look at the many [feature extractor examples for this version of ml5.js](https://github.com/ml5js/ml5-library/tree/0.12.2/examples/p5js/FeatureExtractor) - or take a look at [Dan Shiffman's videos on ml5.js](https://www.youtube.com/playlist?list=PLRqwX-V7Uu6YPSwT06y_AEYTqIwbeam3y), he covers loads of things you can do with it - and explains everything with a ton of energy. I highly recommend watching his videos on the [Coding Train](https://www.youtube.com/user/shiffman) YouTube!
-
-If you have any questions or need any help with a project you're building, feel free to ping @jajoosam on the hackclub slack :)

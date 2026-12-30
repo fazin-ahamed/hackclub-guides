@@ -11,9 +11,10 @@ category: "Web apps"
 languages: ["JavaScript", "HTML", "CSS"]
 difficulty: beginner
 time: "1 hour"
-last_checked: "2026-12-19"
+last_checked: 2026-12-30
 thumbnail: "https://cdn.hackclub.com/01a28fec-8c27-7ad6-aaa8-1147c7ec3522/0image.png"
 imported: true
+changed: improved
 ---
 
 Do you like memes? Ever wanted to make your own, but didn't know which apps to install? Don't worry because in this workshop, you'll be creating your own ***Meme Generator***—or as I like to call it, the *Meme-Genie*.
@@ -455,7 +456,7 @@ Here are some things you can try to add:
 
 To share your meme generator, [put it online](/docs/place-to-code/#put-your-page-online).
 
-If you're stuck, ask your club leader or someone on the [Hack Club Slack](https://hackclub.com/slack)!
+If you're stuck, ask someone on the [Hack Club Slack](https://hackclub.com/slack)!
 
 ### Some More Examples
 
@@ -474,6 +475,6 @@ If you're stuck, ask your club leader or someone on the [Hack Club Slack](https:
 
 Now that you have finished building an awesome project, you should share it with your friends or with our world wide Hack Club Community!
 
-In a new tab, open and follow [these](https://slack.hackclub.com/) directions to sign up for our Slack. Then, post the link to the `#ship` channel to share it with everyone!
+Not on our Slack yet? [Join here](https://hackclub.com/slack). Then post the link in the `#ship` channel to share it with everyone!
 
 P.S I'm @Aaryan Porwal on Hack Club's Slack.

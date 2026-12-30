@@ -9,20 +9,20 @@ license: "CC BY-SA 4.0"
 topics: [Web]
 category: "Frameworks"
 languages: ["JavaScript"]
-difficulty: beginner
+difficulty: intermediate
 time: "45 minutes"
 imported: true
-last_checked: "2026-12-19"
+last_checked: 2026-12-30
 changed: improved
 ---
 
 ## Before You Start
 
-There are a few important concepts you should be familiar with before you start working with the React Hooks API.
+You need three small ideas for this guide:
 
-1.  Array Destructuring
-2.  Lexical Scoping
-3.  Basic React
+- **Array destructuring:** `const [a, b] = [1, 2]` takes a list apart, so `a` is 1 and `b` is 2.
+- **Lexical scoping:** a function can use the variables around it, but nobody outside can use the ones inside it.
+- **Basic React:** you know what a component is and how it returns something that looks like HTML. If not, do [Starting with Next.js](/guides/nextjs-starter/) first.
 
 You’ll make a counter, then use the same idea to build a color picker. If you have [Node.js](/docs/place-to-code/#nodejs) on your computer, open a terminal and run these commands, one at a time. If the installer offers to install and start immediately, decline so you can do those steps yourself.
 
@@ -37,7 +37,7 @@ Open the local URL that Vite prints. Each code block below replaces all of `src/
 
 ## The State Hook
 
-A "hook" simply gives you access to some part of React. The state hook is the most basic hook, giving you access to React component state. It allows you to bestow a functional component (which is normally stateless) with state without using bulky ES6 classes with several functions on them.
+A "hook" simply gives you access to some part of React. The state hook is the most basic hook, giving you access to React component state. State is what a component remembers, like the number on a counter. When it changes, React draws the component again.
 
 To use the state hook, you simply need to import `useState` from React. We will start with a simple counter component and show how to augment with state via Hooks. Start with the `import` statement and a `function` component.
 

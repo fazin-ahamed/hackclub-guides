@@ -11,7 +11,7 @@ topics: ["Web"]
 category: "Websites and CSS"
 languages: ["TypeScript"]
 difficulty: advanced
-time: "7 hours"
+time: "4 hours"
 finish: false
 imported: true
 changed: improved
@@ -654,7 +654,9 @@ We will be using Vercel, the company that built Next.js itself, as the hosting s
 
 Before deploying, add `MONGO_URI`, `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL` under **Environment Variables**. Use the full production address, including `https://`, for `BETTER_AUTH_URL`. Leave `ALLOW_SIGNUP` unset.
 
-Allow the deployment's outbound address in Atlas too. [Vercel Static IPs](https://vercel.com/docs/networking/static-ips) are one option if your plan supports them. If you don't have a fixed outgoing address, use a host with one or keep testing locally. Check that the database and the owner account are the ones you set up earlier.
+Now your live site has to reach the database. On the free plan, Vercel uses a different address all the time, so your own IP address in Atlas isn't enough anymore. In Atlas, open **Database & Network Access > IP Access List**, click **Add IP Address** and choose **Allow Access from Anywhere** (`0.0.0.0/0`). MongoDB's own [Vercel connection](https://www.mongodb.com/docs/atlas/reference/partner-integrations/vercel/) does the same, and it's free too. You can use it instead if you'd like a new database that Vercel sets up for you. It saves the address as `MONGODB_URI`, so change that name in `lib/mongoose.ts`.
+
+From then on, only the password protects your database. Give the database user a long, random password, never put it in your code, and use this database only for your blog.
 
 Click **Deploy**. If the final address differs, update `BETTER_AUTH_URL` and redeploy. Open `/blogs`, sign in at `/signin` and publish a new post. Now open `/blogs` in a private window. Your new post should appear without another deployment, and visiting `/post` while signed out should take you home.
 

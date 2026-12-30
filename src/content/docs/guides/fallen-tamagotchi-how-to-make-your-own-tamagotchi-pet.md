@@ -13,7 +13,7 @@ category: "Tamagotchi"
 order: 1
 languages: []
 difficulty: beginner
-time: "30 minutes"
+time: "5 minutes"
 build_next: [fallen-tamagotchi-setup]
 imported: true
 ---

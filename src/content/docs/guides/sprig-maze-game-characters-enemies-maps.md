@@ -11,7 +11,7 @@ topics: ["Games"]
 category: "Sprig"
 languages: ["JavaScript"]
 difficulty: beginner
-time: "1 hour 30 minutes"
+time: "1 hour"
 finish: false
 imported: true
 changed: improved
@@ -238,3 +238,83 @@ afterInput(() => {
 Hit **Run**. Walk into a wall with WASD and check that it stops you. Press **J** halfway through a maze to reset just that level. Reach the first goal to load the second maze, then reach the second goal. You should see “You win!” and the player should stay put until you press **J** to play again.
 
 Try adding a third map to the array. Can you finish it without changing the code that handles the goals?
+
+Something doesn't work? Here's everything together. The `bitmap` parts are empty, so click each one and draw your own pictures.
+
+<details>
+<summary>The whole game</summary>
+
+```js
+const player = "p";
+const wall = "w";
+const goal = "g";
+
+setLegend(
+    [ player, bitmap`.`],
+    [ wall, bitmap`.`],
+    [ goal, bitmap`.`]
+);
+
+setSolids([ player, wall ]); // sprites cannot go inside of these blocks
+
+let level = 0;
+let won = false;
+
+const levels = [
+    map`
+p.w..
+w.w.w
+..w.g
+....w`,
+    map`
+..w.g
+.w.w.
+.w...
+p..ww`
+];
+
+setMap(levels[level]);
+
+onInput("w", () => {
+    if (won) return;
+    getFirst(player).y -= 1; // negative y is upwards
+});
+
+onInput("a", () => {
+    if (won) return;
+    getFirst(player).x -= 1;
+});
+
+onInput("s", () => {
+    if (won) return;
+    getFirst(player).y += 1; // positive y is downwards
+});
+
+onInput("d", () => {
+    if (won) return;
+    getFirst(player).x += 1;
+});
+
+onInput("j", () => {
+    if (won) level = 0;
+    won = false;
+    clearText();
+    setMap(levels[level]);
+});
+
+afterInput(() => {
+    if (won || tilesWith(player, goal).length === 0) return;
+
+    if (level + 1 < levels.length) {
+        level += 1;
+        setMap(levels[level]);
+    } else {
+        won = true;
+        addText("You win!", { y: 4, color: color`7` });
+    }
+});
+```
+
+</details>
+
+Ready for keys, traps and portals? Go on with [Maze Game: adding gameplay mechanics](/guides/sprig-maze-game-mechanics/).

@@ -10,7 +10,7 @@ source: "https://github.com/qcoral/hardware-docs/blob/main/site/src/content/docs
 license: MIT
 topics: ["PCB", "Hardware"]
 category: "Learn PCB design"
-difficulty: beginner
+difficulty: intermediate
 time: "30 minutes"
 imported: true
 changed: rewritten

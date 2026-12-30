@@ -13,7 +13,7 @@ category: "Websites and CSS"
 languages: [HTML, CSS, JavaScript]
 tags: [UI, visual design, accessibility, responsive design]
 difficulty: beginner
-time: "1 hour"
+time: "45 minutes"
 finish: false
 changed: improved
 ---

@@ -4,7 +4,7 @@ description: "Upload your finished Sprig game so it runs on your physical Sprig 
 topics: [Games]
 category: "Sprig"
 difficulty: beginner
-time: "30 minutes"
+time: "15 minutes"
 source: https://github.com/hackclub/sprig/blob/main/docs/UPLOAD.md
 license: MIT
 ysws: sprig

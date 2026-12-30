@@ -8,13 +8,13 @@ source: "https://jams.hackclub.com/jam/kaboom-game"
 topics: [Games, Web]
 languages: ["JavaScript"]
 difficulty: intermediate
-time: "30 minutes"
+time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a29d47-f458-753b-959e-7a2d8e2aeb2f/0kaboom.gif"
 imported: true
 changed: improved
 ---
 
-Hello!! In this Jam, you will be designing and building a web game. When you're all done, it'll look a bit like this:
+Hello!! In this guide, you will be designing and building a web game. When you're all done, it'll look a bit like this:
 ![A demonstration of a completed platformer game](https://cdn.hackclub.com/01a29d47-e74c-7ed9-b0a1-9dfde0887c10/0screen_recording_2023-08-04_at_11.06.53_am.gif)
 
 ## So how are we gonna do this?
@@ -278,6 +278,122 @@ player.onCollide("portal", () => {
 The level is the parent of all its tiles, including the player. Destroying the previous level clears those tiles before the next map appears. The `if` checks that another map exists before switching.
 
 Reload the page, jump over the spike, collect a coin and walk into the gate. You should see the second map with gaps in the floor. Try adding another map and a gate at the end of the second one.
+
+Something doesn't work? Compare your code with this one.
+
+<details>
+<summary>The whole game.js</summary>
+
+```js
+kaplay()
+
+// Load the sprites
+loadSprite("bean", "https://kaboomjs.com/sprites/bean.png")
+loadSprite("coin", "https://kaboomjs.com/sprites/coin.png")
+loadSprite("spike", "https://kaboomjs.com/sprites/spike.png")
+loadSprite("grass", "https://kaboomjs.com/sprites/grass.png")
+
+setGravity(1600) // lower number, more floaty
+
+const SPEED = 480
+
+const levels = [
+  [
+    // Design the level layout with symbols
+    "@  ^ $$ >",
+    "=========",
+  ],
+  [
+    "  $  $   ",
+    "@        ",
+    "== == ===",
+  ],
+]
+
+let levelID = 0
+let player
+
+function renderNewLevel(id) {
+  if (player) player.parent.destroy() // remove the previous level and its children
+
+  const level = addLevel(levels[id], {
+    tileWidth: 64,
+    tileHeight: 64,
+    pos: vec2(100, 200),
+    // What each symbol means
+    tiles: {
+      "@": () => [
+        sprite("bean"),
+        area(),
+        body(),
+        anchor("bot"),
+        "player",
+      ],
+      "=": () => [
+        sprite("grass"),
+        area(),
+        body({ isStatic: true }),
+        anchor("bot"),
+      ],
+      "$": () => [
+        sprite("coin"),
+        area(),
+        anchor("bot"),
+        "coin",
+      ],
+      ">": () => [
+        rect(28, 56),
+        color(145, 70, 230),
+        area(),
+        anchor("bot"),
+        "portal",
+      ],
+      "^": () => [
+        sprite("spike"),
+        area(),
+        anchor("bot"),
+        "danger",
+      ],
+    },
+  })
+
+  player = level.get("player")[0]
+  const start = player.pos.clone()
+
+  // Back to the start if you touch a spike, or fall off the level
+  player.onCollide("danger", () => {
+    addKaboom(player.worldPos())
+    player.pos = start.clone()
+  })
+  player.onUpdate(() => {
+    if (player.pos.y > 1000) player.pos = start.clone()
+  })
+
+  // What happens when you touch a coin?
+  player.onCollide("coin", (coin) => {
+    coin.destroy()
+  })
+
+  // Through the gate to the next level
+  player.onCollide("portal", () => {
+    if (levelID + 1 < levels.length) {
+      levelID++
+      renderNewLevel(levelID)
+    }
+  })
+}
+
+renderNewLevel(levelID)
+
+// Controls
+onKeyPress("space", () => {
+  if (player.isGrounded()) player.jump()
+})
+onKeyDown("left", () => player.move(-SPEED, 0))
+onKeyDown("right", () => player.move(SPEED, 0))
+```
+
+</details>
 
 ## Add more stuff!
 

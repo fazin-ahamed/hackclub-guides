@@ -10,7 +10,7 @@ topics: [Hardware]
 tags: ["arduino uno"]
 category: "Arduino and microcontrollers"
 languages: ["JavaScript", "C++", "HTML"]
-difficulty: beginner
+difficulty: intermediate
 time: "1.5 hours"
 imported: true
 last_checked: 2026-12-19

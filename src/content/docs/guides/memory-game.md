@@ -9,7 +9,7 @@ license: "CC BY-SA 4.0"
 topics: [Games, Web]
 category: "Classic games"
 languages: ["JavaScript", "HTML"]
-difficulty: beginner
+difficulty: intermediate
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/019e0335-b171-7622-9cc4-209aaadda0f3/unknown-9.png"
 imported: true
@@ -330,8 +330,8 @@ function flipCard() {
 <details>
 <summary> Here's what the code looks like so far: </summary>
 
- ```js
-  document.addEventListener('DOMContentLoaded', () => {
+```js
+document.addEventListener('DOMContentLoaded', () => {
   const cardArray = [ /* the 12 cards we created before */ ]
 
   const board = document.querySelector('.board')
@@ -611,6 +611,137 @@ Reload the page and check that the pairs have moved. Click three cards quickly. 
 ![Hooray!!!](https://cdn.hackclub.com/01a28fec-aa91-797c-90c7-b1832d8923e0/0hooray.gif)
 
 ![final output](https://cdn.hackclub.com/01a28fec-ae15-7132-b6a4-cc569a500e24/0final-memory-game.gif)
+
+<details>
+<summary>The whole script.js with the shuffle</summary>
+
+```js
+document.addEventListener('DOMContentLoaded', () => {
+  const cardArray = [
+    {
+      name: '1',
+      img: 'https://cdn.hackclub.com/01a2b5be-b905-7994-b05a-40d6fb5100d4/11.png'
+    },
+    {
+      name: '2',
+      img: 'https://cdn.hackclub.com/01a2b5be-c74a-7fdf-a364-8035993321b7/22.png'
+    },
+    {
+      name: '3',
+      img: 'https://cdn.hackclub.com/01a2b5be-d78c-7e0b-858d-8c71b1ed9aeb/33.png'
+    },
+    {
+      name: '4',
+      img: 'https://cdn.hackclub.com/01a2b5be-ea66-7569-a9cc-84ff3aad8c95/44.png'
+    },
+    {
+      name: '5',
+      img: 'https://cdn.hackclub.com/01a2b5ca-1bd6-7495-a877-70ecd4f3d89d/55.png'
+    },
+    {
+      name: '6',
+      img: 'https://cdn.hackclub.com/01a2b5ca-3f08-7032-a3c8-a7a5a298aaba/06.png'
+    },
+    {
+      name: '1',
+      img: 'https://cdn.hackclub.com/01a2b5be-b905-7994-b05a-40d6fb5100d4/11.png'
+    },
+    {
+      name: '2',
+      img: 'https://cdn.hackclub.com/01a2b5be-c74a-7fdf-a364-8035993321b7/22.png'
+    },
+    {
+      name: '3',
+      img: 'https://cdn.hackclub.com/01a2b5be-d78c-7e0b-858d-8c71b1ed9aeb/33.png'
+    },
+    {
+      name: '4',
+      img: 'https://cdn.hackclub.com/01a2b5be-ea66-7569-a9cc-84ff3aad8c95/44.png'
+    },
+    {
+      name: '5',
+      img: 'https://cdn.hackclub.com/01a2b5ca-1bd6-7495-a877-70ecd4f3d89d/55.png'
+    },
+    {
+      name: '6',
+      img: 'https://cdn.hackclub.com/01a2b5ca-3f08-7032-a3c8-a7a5a298aaba/06.png'
+    }
+  ]
+
+  // shuffle the cards
+  for (let i = cardArray.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    const saved = cardArray[i]
+    cardArray[i] = cardArray[j]
+    cardArray[j] = saved
+  }
+
+  const board = document.querySelector('.board')
+  const result = document.querySelector('#score')
+  const placeholder = "https://cdn.hackclub.com/01a2b5ca-4e42-7050-8d1c-8fb1bb232199/7placeholder.png"
+  const blank = "https://cdn.hackclub.com/01a2b5ca-5d3f-7f60-8581-f42c19c3791f/6blank.png"
+  let cardsClicked = []
+  let cardsClickedId = []
+  const cardsMatched = []
+
+  //creating game board
+  function createBoard() {
+    for (let i = 0; i < cardArray.length; i++) {
+      const card = document.createElement('img')
+      card.setAttribute('src', placeholder)
+      card.setAttribute('data-id', i)
+      card.addEventListener('click', flipCard)
+      board.appendChild(card)
+    }
+  }
+
+  //flip the card
+  function flipCard() {
+    if (cardsClicked.length === 2) return
+    const cardId = this.getAttribute('data-id')
+    cardsClicked.push(cardArray[cardId].name)
+    cardsClickedId.push(cardId)
+    this.setAttribute('src', cardArray[cardId].img)
+    if (cardsClicked.length === 2) {
+      setTimeout(checkForMatch, 500)
+    }
+  }
+
+  //check for match
+  function checkForMatch() {
+    const cards = board.querySelectorAll('img')
+    const firstCard = cardsClickedId[0]
+    const secondCard = cardsClickedId[1]
+
+    if (firstCard === secondCard) {
+      cards[firstCard].setAttribute('src', placeholder)
+      cards[secondCard].setAttribute('src', placeholder)
+      alert('You have clicked the same image!')
+    }
+    else if (cardsClicked[0] === cardsClicked[1]) {
+      cards[firstCard].setAttribute('src', blank)
+      cards[secondCard].setAttribute('src', blank)
+      cards[firstCard].removeEventListener('click', flipCard)
+      cards[secondCard].removeEventListener('click', flipCard)
+      cardsMatched.push(cardsClicked)
+    }
+    else {
+      cards[firstCard].setAttribute('src', placeholder)
+      cards[secondCard].setAttribute('src', placeholder)
+    }
+    cardsClicked = []
+    cardsClickedId = []
+    result.textContent = cardsMatched.length
+    if (cardsMatched.length === cardArray.length / 2) {
+      result.textContent = 'Congratulations! You found them all!'
+    }
+  }
+
+  createBoard()
+})
+```
+
+</details>
 
 ## Hacking
 

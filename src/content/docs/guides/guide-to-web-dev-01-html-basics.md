@@ -8,7 +8,7 @@ languages: [HTML]
 credits:
   - { name: "Pixl", for: "original guide and MIT copyright holder (2026)", url: "https://github.com/hackclub/pixl" }
 difficulty: beginner
-time: "1 hour"
+time: "30 minutes"
 source: https://github.com/hackclub/guide-to-web-dev/blob/main/guide/01-html-basics.md
 license: none
 ---

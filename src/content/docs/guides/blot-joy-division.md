@@ -18,11 +18,13 @@ imported: true
 changed: rewritten
 ---
 
-Here's the cover to Joy Division's first album. The image is based on [real data](https://www.scientificamerican.com/blog/sa-visual/pop-culture-pulsar-origin-story-of-joy-division-s-unknown-pleasures-album-cover-video/), but we'll try to make a simpler version.
+The cover of Joy Division's first album shows white waves stacked on black. It's based on [real data](https://www.scientificamerican.com/blog/sa-visual/pop-culture-pulsar-origin-story-of-joy-division-s-unknown-pleasures-album-cover-video/), but we'll try to make a simpler version.
 
-<img alt="The cover of Joy Division's Unknown Pleasures: white stacked waves on black" src="https://cdn.hackclub.com/01a2b487-8071-74e3-b7c3-529599568f5e/iu" width="512"/>
+![Seven colored wave lines above each other, nearly flat on the left and right, with tall peaks in the middle that hide the lines behind them](./blot-joy-division-waves.png)
 
-First, let's start by noticing what we see in the image. It seems to be composed of several horizontal lines, each vertically distorted randomly. More specifically, the distortion closer to the center is more extreme, while it's flattened farther out. There's also another, smaller amount of random distortion evenly distributed across each line.
+*Not the cover, but a drawing of the idea behind it.*
+
+Let's look at how such a picture works. It seems to be composed of several horizontal lines, each vertically distorted randomly. More specifically, the distortion closer to the center is more extreme, while it's flattened farther out. There's also another, smaller amount of random distortion evenly distributed across each line.
 
 ## Draw straight lines
 

@@ -13,6 +13,7 @@ difficulty: intermediate
 time: "2 hours"
 finish: false
 imported: true
+changed: improved
 ---
 
 Hi, I’m Niko! Let’s build an advent calendar you can open in your terminal using Textual.
@@ -117,13 +118,11 @@ That was long, but heres a TLDR for you:
 4. Create UI elements
 5. Run our app!
 
-In the terminal with your virtual environment active, run `python main.py`. Press **D** to toggle the theme and **Ctrl+C** to exit.
+In the terminal with your virtual environment active, run `python main.py`. Press **D** to toggle the theme and **Ctrl+Q** to exit.
 
 Here's what your app should look like:
 
 ![Image of app](https://cdn.hackclub.com/01a2b5bd-ab30-741d-a757-1b798d4825c9/c83e3c275d0f57c5_screenshot_2025-12-20_at_23.22.06.avif)
-
-To quit, use `ctrl + q` instead of `ctrl + c`!
 
 Looking quite empty, no? That's fine! Now, we're going to create some custom widgets in order to actually create our advent calendar! Let's start by adding this to your code. Ideally, after your imports and before your app is defined. Let's replace your code with this:
 

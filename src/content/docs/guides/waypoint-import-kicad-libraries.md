@@ -11,7 +11,7 @@ topics: ["PCB", "Hardware"]
 category: "Learn PCB design"
 languages: []
 difficulty: intermediate
-time: "30 minutes"
+time: "10 minutes"
 finish: false
 imported: true
 ---

@@ -74,13 +74,6 @@ Given that the processor on my MacBook Pro is an Intel X86 64 bit processor, I w
 
 ---
 
-<a href="https://github.com/hackclub/some-assembly-required/blob/main/guide/cpu/physical-world.md">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.hackclub.com/019c1b78-0beb-7c82-9479-51e12c90a5b4/image.png">
-    <img alt="A blue Back button" align="left" width="70" src="https://cdn.hackclub.com/019c1b78-0beb-7c82-9479-51e12c90a5b4/image.png" />
-  </picture>
-</a>
-
 ## Data
 
 We gotta talk about data before we continue. So far, we've been sidestepping around it, talking about it as 1s and 0s, or just _data_. But how data is stored is important for writing assembly.
@@ -132,13 +125,6 @@ _Note: For more information on number systems and converting to binary, see [the
 
 ---
 
-<a href="https://github.com/hackclub/some-assembly-required/blob/main/guide/writing-code/multitude.md">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.hackclub.com/019c1b78-0beb-7c82-9479-51e12c90a5b4/image.png">
-    <img alt="A blue Back button" align="left" width="70" src="https://cdn.hackclub.com/019c1b78-0beb-7c82-9479-51e12c90a5b4/image.png" />
-  </picture>
-</a>
-
 ## Registers
 
 Now that we know about data, we should talk about storing data. In our brief mention of registers previously, we learned that registers are for storing data temporarily for later use.
@@ -180,7 +166,7 @@ Have you heard of **32-bit** or **64-bit**? That's referring to the size of the 
 Whereas 32 bit would be:
 
 ```
-000010101111100001100011010100
+00001010111110000110001101010001
 ```
 
 64-bit registers can hold a number up to a whopping $18,446,744,073,709,551,615$.
@@ -208,13 +194,6 @@ So, another way to refer to the register size is as a quadruple word, or **qword
 <br />
 
 ---
-
-<a href="https://github.com/hackclub/some-assembly-required/blob/main/guide/writing-code/data.md">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.hackclub.com/019c1b78-0beb-7c82-9479-51e12c90a5b4/image.png">
-    <img alt="A blue Back button" align="left" width="70" src="https://cdn.hackclub.com/019c1b78-0beb-7c82-9479-51e12c90a5b4/image.png" />
-  </picture>
-</a>
 
 ## I Like The Way You Mov
 
@@ -299,13 +278,6 @@ mov rax, rbx;
 <br />
 
 ---
-
-<a href="https://github.com/hackclub/some-assembly-required/blob/main/guide/writing-code/registers.md">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.hackclub.com/019c1b78-0beb-7c82-9479-51e12c90a5b4/image.png">
-    <img alt="A blue Back button" align="left" width="70" src="https://cdn.hackclub.com/019c1b78-0beb-7c82-9479-51e12c90a5b4/image.png" />
-  </picture>
-</a>
 
 ## In Addition
 
@@ -473,13 +445,6 @@ Thanks for sticking with me to re-learn a little math. I think it's important to
 
 ---
 
-<a href="https://github.com/hackclub/some-assembly-required/blob/main/guide/writing-code/instructions/mov.md">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.hackclub.com/019c1b78-0beb-7c82-9479-51e12c90a5b4/image.png">
-    <img alt="A blue Back button" align="left" width="70" src="https://cdn.hackclub.com/019c1b78-0beb-7c82-9479-51e12c90a5b4/image.png" />
-  </picture>
-</a>
-
 ## Jumping For Joy
 
 Assembly code executes sequentially, meaning that after executing an instruction, the computer moves to the next instruction to execute. The computer is able to keep track of which line of code it's executing with something called **the instruction pointer**.
@@ -543,13 +508,6 @@ As a note, memory addresses are in <a href="https://github.com/hackclub/some-ass
 <br />
 
 ---
-
-<a href="https://github.com/hackclub/some-assembly-required/blob/main/guide/writing-code/instructions/math.md">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.hackclub.com/019c1b78-0beb-7c82-9479-51e12c90a5b4/image.png">
-    <img alt="A blue Back button" align="left" width="70" src="https://cdn.hackclub.com/019c1b78-0beb-7c82-9479-51e12c90a5b4/image.png" />
-  </picture>
-</a>
 
 ## Conditionals
 
@@ -684,13 +642,6 @@ _In assembly, we're subtracting `1` to the contents of the register `rax`. At th
 
 ---
 
-<a href="https://github.com/hackclub/some-assembly-required/blob/main/guide/writing-code/instructions/jumps.md">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.hackclub.com/019c1b78-0beb-7c82-9479-51e12c90a5b4/image.png">
-    <img alt="A blue Back button" align="left" width="70" src="https://cdn.hackclub.com/019c1b78-0beb-7c82-9479-51e12c90a5b4/image.png" />
-  </picture>
-</a>
-
 ## Loop de Loop
 
 Often in programming, we need to execute the same code over a set of values, or in a **loop**, changing something each time the loop runs.
@@ -759,13 +710,6 @@ Now we `cmp` compare our `rdx` counter with our `rax` exponent, which in the Jav
 <br />
 
 ---
-
-<a href="https://github.com/hackclub/some-assembly-required/blob/main/guide/writing-code/instructions/conditionals.md">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.hackclub.com/019c1b78-0beb-7c82-9479-51e12c90a5b4/image.png">
-    <img alt="A blue Back button" align="left" width="70" src="https://cdn.hackclub.com/019c1b78-0beb-7c82-9479-51e12c90a5b4/image.png" />
-  </picture>
-</a>
 
 ## How It All Stacks Up
 
@@ -869,13 +813,6 @@ Using the stack is much faster, because the memory in the stack was already sect
 
 <br />
 
-<a href="https://github.com/hackclub/some-assembly-required/blob/main/guide/writing-code/instructions/functions.md">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.hackclub.com/019c1b78-0beb-7c82-9479-51e12c90a5b4/image.png">
-    <img alt="A blue Back button" align="left" width="70" src="https://cdn.hackclub.com/019c1b78-0beb-7c82-9479-51e12c90a5b4/image.png" />
-  </picture>
-</a>
-
 ## Let's Get Functional
 
 So now in assembly we can do a lot! We can save "variables", we can do math, we can jump around the code. But we don't have anything that resembles our dear friend, the [function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions). We can jump to a particular section of the code with `jmp` and other instructions like it, but when we're finished executing that area of code, we can't get back to where we were when we called that code!
@@ -945,13 +882,6 @@ Let's get back to the stack. What the heck is this pushing and popping business?
 <br />
 
 ---
-
-<a href="https://github.com/hackclub/some-assembly-required/blob/main/guide/writing-code/instructions/loops.md">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.hackclub.com/019c1b78-0beb-7c82-9479-51e12c90a5b4/image.png">
-    <img alt="A blue Back button" align="left" width="70" src="https://cdn.hackclub.com/019c1b78-0beb-7c82-9479-51e12c90a5b4/image.png" />
-  </picture>
-</a>
 
 ## How Conventional
 
@@ -1117,9 +1047,3 @@ However, if you break these conventions too often, you'll end up overwriting val
 
 ---
 
-<a href="https://github.com/hackclub/some-assembly-required/blob/main/guide/writing-code/instructions/stack.md">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.hackclub.com/019c1b78-0beb-7c82-9479-51e12c90a5b4/image.png">
-    <img alt="A blue Back button" align="left" width="70" src="https://cdn.hackclub.com/019c1b78-0beb-7c82-9479-51e12c90a5b4/image.png" />
-  </picture>
-</a>

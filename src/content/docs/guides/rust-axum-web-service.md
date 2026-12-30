@@ -8,7 +8,7 @@ source: "https://rust.resolution.hackclub.com/guides/web-service"
 ysws: resolution
 topics: [Web]
 languages: ["Rust", "SQL"]
-difficulty: intermediate
+difficulty: advanced
 time: "3 hours"
 finish: false
 imported: true

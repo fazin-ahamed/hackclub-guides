@@ -13,6 +13,7 @@ difficulty: beginner
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a29d4a-1311-7701-ac8f-66127fe51346/0image.png"
 imported: true
+changed: improved
 ---
 Let's make our first game in Sprig!
 
@@ -356,6 +357,8 @@ For inspiration, check out some of the cool games other Hack Clubbers have made!
 -   [Sokoban](https://sprig.hackclub.com/gallery/sokoban)
 -   [Penguin Slide](https://sprig.hackclub.com/gallery/penguin_slide)
 -   [Nomis](https://sprig.hackclub.com/gallery/nomis)
+
+Ready for more? In the [Sokoban tutorial](/guides/sprig-sokoban-tutorial/) you get the same kind of game, but it's broken and you repair it.
 
 ## Everything Together
 

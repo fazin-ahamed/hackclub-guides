@@ -4,12 +4,14 @@ description: "Install Git, clone a repository, commit, branch and fix common mis
 type: guide
 authors:
   - { name: "cloudglides" }
+credits:
+  - { name: "Utkarsh Chandel", for: "the .gitignore example, from Alchemize's Git guide", url: "https://github.com/hackclub/Alchemize" }
 source: "https://github.com/hackclub/embassy/blob/main/content/guides/git-and-github.md"
 ysws: embassy
 topics: [Tools]
 languages: ["Git"]
 difficulty: beginner
-time: "20 minutes"
+time: "30 minutes"
 finish: false
 imported: true
 changed: rewritten
@@ -49,7 +51,14 @@ Cloning downloads the files and history. Git remembers the original repository a
 
 ### The project is only on your computer
 
-Create an **empty** GitHub repository. Skip the README, license and ignore file options. In your existing project folder, add any private files like `.env` and generated folders like `node_modules/` to a local `.gitignore`, one pattern per line. Check `git status` for anything private before staging.
+Create an **empty** GitHub repository. Skip the README, license and ignore file options. In your existing project folder, create a file called `.gitignore` and list what Git should leave out, one pattern per line. For a new JavaScript project, these keep your secrets and the installed packages out:
+
+```text
+.env
+node_modules/
+```
+
+Do this before your first commit, because ignoring a file won't remove it from Git once you've committed it. Then check `git status` for anything private before staging.
 
 ```sh
 git init

@@ -8,7 +8,7 @@ source: "https://fabricate.hackclub.com/docs/guides-midi-keypad"
 ysws: fabricate
 topics: [Hardware]
 languages: ["KiCad"]
-difficulty: beginner
+difficulty: intermediate
 time: "4-8 hours"
 finish: false
 imported: true

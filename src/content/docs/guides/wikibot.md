@@ -8,8 +8,8 @@ source: "https://workshops.hackclub.com/wikibot/"
 license: "CC BY-SA 4.0"
 topics: [Bots]
 languages: ["JavaScript"]
-difficulty: beginner
-time: "30 minutes"
+difficulty: intermediate
+time: "1 hour"
 imported: true
 last_checked: "2026-12-27"
 changed: rewritten

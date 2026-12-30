@@ -9,9 +9,10 @@ license: "CC BY-SA 4.0"
 topics: [Web]
 languages: ["JavaScript", "HTML"]
 difficulty: beginner
-time: "1 hour"
+time: "1.5 hours"
 thumbnail: "https://cdn.hackclub.com/01a28feb-278e-7f07-a680-0a17bd02cad5/1sample1.png"
 imported: true
+changed: improved
 ---
 
 What you'll build
@@ -164,7 +165,17 @@ Great, now that we've drawn one row of circles in the middle, we have to draw th
 
 Just kidding! There's a construct in programming called a loop, and it repeats a set of instructions as many times as you decide.
 
-**Here's a quick [example loop](https://github.com/hackclub/hackclub/blob/master/workshops/geometric_pattern/loops.md).**
+Here's a tiny example that counts to 5:
+
+```js
+var number = 1
+while (number <= 5) {
+  console.log(number)
+  number = number + 1
+}
+```
+
+As long as `number` is 5 or less, the code between the braces runs again. Each time, `number` grows by 1. Without that last line, it would never stop.
 
 Let's remove all those repetitive lines and add a loop into our `draw()` function. We'll be using a type of loop called a **while-loop**, like so:
 
@@ -297,7 +308,7 @@ function draw() {
 }
 ```
 
-To differentiate between rows, we should add a line to flip the flag at the bottom of the `y` while-loop, underneath the line that flips `isShifted`. This is because each pass through the `y` while-loop creates a new row, thus it would be appropriate after the creation of each row to flip the flag.
+To differentiate between rows, we should add a line to flip the flag at the bottom of the `y` while-loop, underneath the line that changes `y`. This is because each pass through the `y` while-loop creates a new row, thus it would be appropriate after the creation of each row to flip the flag.
 
 We'll using the negation operator (`!`) to flip from `false` to `true` and vice versa:
 
@@ -400,8 +411,6 @@ function draw() {
 }
 ```
 
-Save and check it out!
-
 Save and refresh the page to see your updated website!
 
 ### Reversing Direction
@@ -438,8 +447,6 @@ function draw() {
 If your page has frozen, you've probably introduced an infinite loop. Close the tab, find the loop that never ends, and open the page again.
 
 Save to see the changes!
-
-Now we've done some more work, look at your page again.
 
 ## Part III: Adding Color
 
@@ -525,8 +532,6 @@ stroke(color(rVal, gVal, bVal))
 ```
 
 Now, save and see the gradient effect you've applied throughout the pattern! Yay!
-
-We've got another feature done, so let's save and refresh again!
 
 ## Part IV: Publishing and Sharing
 
@@ -707,6 +712,4 @@ Ideas:
 **Examples:**
 
 - [Orpheus Remix](http://prophetorpheus.github.io/geometric_pattern/version2.html)
-- Sophie's Internet Party
-- Anthony's Amplitude Simulation (use arrow keys)
 - [Irene's Bouncing Ball](https://strik0za.github.io/geometric_pattern/)

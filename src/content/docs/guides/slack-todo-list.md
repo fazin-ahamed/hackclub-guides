@@ -9,17 +9,14 @@ license: "CC BY-SA 4.0"
 topics: [Bots]
 languages: ["JavaScript"]
 difficulty: intermediate
-time: "2 hours"
+time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a29d4e-5b70-791f-a0ec-a5420ee5d546/0screenshot_2020-11-16_at_1.00.14_pm.png"
 imported: true
+changed: improved
 ---
 Ever wanted a todo list that's simple, easy, and integrated into your favorite messaging service? Well, today, we're building one!
 
 Today, we'll be creating a Slack bot that maintains a todo list using [Bolt.js](https://docs.slack.dev/tools/bolt-js/) and [Node.js](https://nodejs.org/)
-
-Here's the [original code](https://github.com/khrj/hackclub-workshops/tree/main/showcase/TodoSlackApp). It was written for an online editor that no longer has a free plan, so it starts up and stores its lists a little differently from what you'll build here.
-
-If you get stuck anywhere in this workshop, feel free to ask me questions! I'm @KhushrajRathod.
 
 ## Part 1: Preparing your environment
 ### Part 1.1: Preparing Node.js
@@ -260,6 +257,86 @@ app.command('/todolistremove', async ({ command, ack, respond }) => {
 
 We're done setting up the bot! Stop it with <kbd>Ctrl</kbd>+<kbd>C</kbd>, run it again and go to your Slack workspace, you should be able to run `/todolist`, `/todolistadd` and `/todolistremove`!
 
+Something off? Compare your file with this one.
+
+<details>
+<summary>The whole index.js</summary>
+
+```js
+const { App } = require('@slack/bolt')
+const fs = require('fs')
+
+const app = new App({
+    token: process.env.SLACK_BOT_TOKEN,
+    appToken: process.env.SLACK_APP_TOKEN,
+    socketMode: true,
+})
+
+function getTodos (user) {
+    if (!fs.existsSync('todos.json')) return []
+    const all = JSON.parse(fs.readFileSync('todos.json', 'utf8'))
+    return all[user] || []
+}
+
+function setTodos (user, todos) {
+    const all = fs.existsSync('todos.json')
+        ? JSON.parse(fs.readFileSync('todos.json', 'utf8'))
+        : {}
+    all[user] = todos
+    fs.writeFileSync('todos.json', JSON.stringify(all, null, 2))
+}
+
+async function main () {
+    await app.start()
+
+    app.command('/todolist', async ({ command, ack, respond }) => {
+        await ack()
+
+        let currentUserTodo = getTodos(command.user_id) // Get the user's array, and if the user has never used this todo list before, use an empty array
+
+        // Nicely format the array as a list with numbers
+        let response = ""
+        currentUserTodo.forEach((todo, index) => {
+            response += `\n${index + 1}. ${todo}`
+        })
+
+        // If the user has items in the todo list, respond with it. Otherwise, send a message stating the list is empty
+        if (response) {
+            await respond("Your todo list:" + response)
+        } else {
+            await respond(`Your todo list is currently empty!`)
+        }
+    })
+
+    app.command('/todolistadd', async ({ command, ack, respond }) => {
+        await ack()
+        let currentUserTodo = getTodos(command.user_id) // Same as previous command, get the array, if it doesn't exist, use an empty one
+        if (!command.text.trim()) return respond('Type an item to add.')
+        currentUserTodo.push(command.text) // Add the new item to the array
+        setTodos(command.user_id, currentUserTodo) // Save the array
+        await respond(`Added\n• ${command.text}\n to your todo list`) // Confirm adding the item to the user
+    })
+
+    app.command('/todolistremove', async ({ command, ack, respond }) => {
+        await ack()
+        let currentUserTodo = getTodos(command.user_id) // Same as previous command
+        const number = Number(command.text)
+        if (!Number.isInteger(number) || number < 1 || number > currentUserTodo.length) {
+            return respond('Enter an item number from your list.')
+        }
+        const [removed] = currentUserTodo.splice(number - 1, 1)
+        setTodos(command.user_id, currentUserTodo) // Save the array
+        await respond(`Removed\n• ${removed}\n from your todo list`)
+    })
+
+    console.log('⚡️ Server ready')
+}
+
+main()
+```
+
+</details>
+
 ## Keeping it online
 
 At the moment, your bot goes offline when you close the terminal or your laptop. To keep it running, put it on a server that never sleeps. [Nest](/guides/nest/) is Hack Club's free one. Copy your files there, except `node_modules`, run `npm install`, and start the bot the same way.
@@ -270,8 +347,6 @@ At the moment, your bot goes offline when you close the terminal or your laptop.
 
 Now that you've managed to build a simple Todo list bot, build upon it and MAKE IT EXTREMELY USEFUL! This is for you to hack on, but here's some inspiration:
 
-| Code  | Original bot name | Description |
-| ------------- | -------------------------------- | ----------- |
-| [Here](https://github.com/khrj/hackclub-workshops/tree/main/showcase/TodoSlackApp-Markable) | "@Todo List Plus" | This todo list bot let's you mark items as done (and un-mark them) without removing them from the todo list by striking through them. |
-| [Here](https://github.com/khrj/hackclub-workshops/tree/main/showcase/TodoSlackApp-Random) | "@Todo List Random" | This todo list bot simply doesn't like listening to it's users and keeps replying with random messages. |
-| [Here](https://github.com/khrj/hackclub-workshops/tree/main/showcase/TodoSlackApp-Community) | "@Todo List Community" | This todo list bot maintains a generic todo list that everyone can add to and remove from |
+- **Tick things off:** let people mark an item as done, and show it crossed out instead of removing it. In Slack, text between two `~` is crossed out.
+- **A list with a mind of its own:** a bot that doesn't like listening to its users and sometimes replies with a random message.
+- **One list for everyone:** a shared list that everyone in a channel can add to and remove from.

@@ -9,9 +9,10 @@ topics: [Web, Games]
 languages: ["HTML", "CSS", "JavaScript"]
 ysws: onekey
 difficulty: beginner
-time: "1 hour"
+time: "1.5 hours"
 finish: false
 imported: true
+changed: improved
 ---
 
 let's go gambling! _ding ding ding_ aw dang it _ding ding ding_ aw dang it
@@ -372,6 +373,63 @@ document.addEventListener("keydown", (event) => {
 });
 ```
 An `if` statement runs its code only when the condition inside the parentheses is true - and `else` gives you a backup, for when it isn't! Try it out - press "o" a bunch of times until you land on 7!
+
+<details>
+<summary>Here's the whole index.html so far</summary>
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+	body {
+		background-color: skyblue;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 100vh;
+		margin: 0;
+	}
+	h1 {
+		color: black;
+		font-size: 67px;
+		font-family: sans-serif;
+	}
+</style>
+</head>
+<body>
+	<h1 id="display">Press "o" to start</h1>
+	<script>
+		const display = document.getElementById("display");
+		let random_number = 0;
+		let coins = 0;
+		document.addEventListener("keydown", (event) => {
+			if (event.key == "o") {
+				random_number = Math.floor(Math.random() * 10) + 1;
+				if (random_number == 7) {
+					coins += random_number * 2; // lucky! double coins
+					display.innerHTML = "Lucky 7! Coins: " + coins;
+				} else {
+					coins += random_number;
+					display.innerHTML = "Rolled " + random_number + "! Coins: " + coins;
+				}
+
+				if (coins >= 100) {
+					document.body.style.backgroundColor = "gold";
+				} else if (coins >= 50) {
+					document.body.style.backgroundColor = "orchid";
+				} else if (coins >= 20) {
+					document.body.style.backgroundColor = "lightgreen";
+				}
+			}
+		});
+	</script>
+</body>
+</html>
+```
+
+</details>
+
 ### The pattern to reuse
 Here's the actual trick we just pulled: we checked if something was true (was `random_number` 7?), and changed something because of it (your coins, and the message). That's genuinely it - that's the whole secret behind every idea below! A lot of games stop at just swapping text around, but the exact same trick works for images, animations, and sound too - so try leaning into those first, if you can. Here's how you'd use that same trick for each one:
 - **Swap your unlock colors for images**: instead of just changing `backgroundColor`, try adding an `<img>` tag to your HTML with an id like `mascot`, and swap its `src` at each coin milestone (an egg image → a chick image → a hen image, for example) - way more visual than a plain color change!

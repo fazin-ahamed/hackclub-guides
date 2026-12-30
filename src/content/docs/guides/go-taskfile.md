@@ -10,7 +10,7 @@ ysws: go-ship
 topics: ["Software"]
 category: "Programs to build"
 languages: [Go, YAML, Bash]
-difficulty: beginner
+difficulty: intermediate
 time: "30 minutes"
 finish: false
 imported: true

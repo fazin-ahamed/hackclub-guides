@@ -9,7 +9,7 @@ ysws: alchemize
 topics: [Games]
 languages: []
 difficulty: beginner
-time: "1 hour"
+time: "1 hour plus the download"
 finish: false
 imported: true
 changed: rewritten

@@ -8,7 +8,7 @@ source: "https://workshops.hackclub.com/discord_message_bot/"
 license: "CC BY-SA 4.0"
 topics: [Bots]
 languages: ["JavaScript"]
-difficulty: beginner
+difficulty: intermediate
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fea-0d89-7663-89a5-d347202d31b4/examplebot.png"
 imported: true

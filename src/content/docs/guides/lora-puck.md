@@ -103,7 +103,7 @@ Here's what a typical balun circuit looks like:
 This lets us directly connect the two differential pins of the SX1262 to an antenna frontend!
 
 ### Impedance Matching 
-We also need impedance-matching. Here's my attempt to explain this best as possible :sob:
+We also need impedance-matching. Here's my attempt to explain this as well as possible.
 
 **Impedance**:
 Essentially, impedance is defined as opposition to an AC signal at a specific frequency. Impedance is defined as a complex number composed of two parts: real resistance + imaginary reactance.

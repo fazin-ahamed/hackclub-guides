@@ -9,7 +9,7 @@ license: "CC BY-SA 4.0"
 topics: [Bots]
 languages: ["JavaScript"]
 difficulty: intermediate
-time: "1 hour"
+time: "1.5 hours"
 thumbnail: "https://cdn.hackclub.com/01a28ff1-0946-7098-bb75-e3cf773470e3/0screen_shot_2020-12-08_at_9.38.36_am.png"
 imported: true
 changed: rewritten

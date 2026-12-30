@@ -15,8 +15,8 @@ tags: ["rp2040", "qmk"]
 category: "Keyboards and macropads"
 order: 7
 languages: [C]
-difficulty: beginner
-time: "2-3 hours"
+difficulty: intermediate
+time: "2 hours"
 imported: true
 changed: rewritten
 ---

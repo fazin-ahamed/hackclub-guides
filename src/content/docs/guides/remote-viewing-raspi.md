@@ -11,7 +11,7 @@ tags: ["raspberry pi"]
 category: "Raspberry Pi"
 languages: ["Bash"]
 difficulty: beginner
-time: "45 minutes"
+time: "30 minutes"
 imported: true
 last_checked: "2026-12-19"
 changed: rewritten

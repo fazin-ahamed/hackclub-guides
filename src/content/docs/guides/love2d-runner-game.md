@@ -9,17 +9,17 @@ topics: [Games]
 languages: ["Lua"]
 ysws: hackmas
 difficulty: beginner
-time: "1-2 hours"
+time: "1 hour"
 finish: false
 imported: true
 changed: improved
 ---
 
-*Some screenshots from the original are no longer available, so they have been left out here.*
-
 Hi chat! I'm Ivie, and today I'm gonna be showing yall how to make a simple game in Love2d using Lua :3
 
 You’ll use Space to jump over cacti and earn points for every second you survive. Hit a cactus and you can try again to beat your high score.
+
+![A drawing of the finished game: a dinosaur jumps over a cactus on a white background, with the score and the high score in the corner](./love2d-runner-game.png)
 
 ## Requirements
 
@@ -135,7 +135,107 @@ end
    - `ground.y = love.graphics.getHeight() - ground.height` puts the ground at the bottom
    - `player.y = ground.y - player.height + 1` places the player just above the ground line (the +1 prevents a tiny gap)
 
-## Step 4: Game Loop
+## Step 4: Rendering
+
+`love.draw()` runs every frame after `love.update()`. This is where we display everything on screen. There are no cacti in the list yet, so for now it draws the dinosaur, the ground and the score.
+
+```lua
+function love.draw()
+    love.graphics.clear(1, 1, 1)
+    
+    love.graphics.setColor(0, 0, 0)
+    love.graphics.line(0, ground.y, love.graphics.getWidth(), ground.y)
+    
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.draw(images.dino, player.x, player.y, 0, dinoScale, dinoScale)
+    
+    for _, obs in ipairs(obstacles) do
+        love.graphics.draw(images.cactus, obs.x, obs.y, 0,
+            obs.width / images.cactus:getWidth(),
+            obs.height / images.cactus:getHeight())
+    end
+    
+    love.graphics.setColor(0, 0, 0)
+    love.graphics.print("Score: " .. math.floor(score), 10, 10)
+    love.graphics.print("High Score: " .. math.floor(highScore), 10, 35)
+    
+    if gameOver then
+        love.graphics.setColor(0, 0, 0, 0.7)
+        love.graphics.rectangle("fill", 0, 0, love.graphics.getWidth(), love.graphics.getHeight())
+        
+        love.graphics.setColor(1, 1, 1)
+        love.graphics.print("GAME OVER", love.graphics.getWidth() / 2 - 60, love.graphics.getHeight() / 2 - 30)
+        love.graphics.print("Press SPACE to restart", love.graphics.getWidth() / 2 - 100, love.graphics.getHeight() / 2 + 10)
+    end
+end
+```
+
+**Details:**
+
+### Background and Floor
+```lua
+love.graphics.clear(1, 1, 1)
+love.graphics.setColor(0, 0, 0)
+love.graphics.line(0, ground.y, love.graphics.getWidth(), ground.y)
+```
+- `clear(1, 1, 1)` fills the screen with white 
+- Makes simple line for ground
+
+### Drawing Sprites
+```lua
+love.graphics.draw(images.dino, player.x, player.y, 0, dinoScale, dinoScale)
+```
+- `love.graphics.draw()` parameters: image, x, y, rotation, scaleX, scaleY
+
+### Game Over Screen
+```lua
+love.graphics.setColor(0, 0, 0, 0.7)
+love.graphics.rectangle("fill", 0, 0, love.graphics.getWidth(), love.graphics.getHeight())
+```
+- Draw a semi-transparent black overlay for game overs
+
+### Test it
+
+Time for a first look! Save both Lua files. [LÖVE runs the whole game folder](https://love2d.org/wiki/Getting_Started), so make sure `main.lua` is directly inside `game`.
+
+- On Windows, drag the `game` folder onto `love.exe` or its shortcut.
+- On macOS, drag the folder onto the LÖVE app.
+- On Linux, open a terminal in `game` and run `love .`.
+
+You should see your dinosaur standing on a line, and a score of 0. Nothing moves yet. An error with `assets/dino.png` in it means the picture isn't in the `assets` folder, or it has another name.
+
+## Step 5: Spawning Obstacles 
+
+```lua
+function spawnObstacle()
+    local obstacle = {
+        x = love.graphics.getWidth(),
+        width = 30,
+        height = 50
+    }
+    obstacle.y = ground.y - obstacle.height + 1
+    table.insert(obstacles, obstacle)
+end
+```
+
+**How this works:**
+- Creates a new obstacle at the right edge 
+- Add it to the obstacles table for tracking
+
+## Step 6: Collision Detection 
+
+```lua
+function checkCollision(a, b)
+    return a.x < b.x + b.width and
+           a.x + a.width > b.x and
+           a.y < b.y + b.height and
+           a.y + a.height > b.y
+end
+```
+
+Each sprite has a rectangular hitbox. The first two comparisons check that the boxes overlap horizontally, and the last two check vertically. All four must be true for a collision, so you can jump over a cactus even when it’s directly below you.
+
+## Step 7: Game Loop
 
 `love.update(dt)` runs every frame (typically 60 times per second). The `dt` parameter is "delta time" which means the seconds elapsed since the last frame. Using `dt` makes movement smooth regardless of frame rate.
 
@@ -234,68 +334,30 @@ if obs.x + obs.width < 0 then
     table.remove(obstacles, i)
 end
 ```
-- Remove obstacles that have moved off-screen 
+- Remove obstacles that have moved off-screen
 
-## Step 5: Rendering
+### Test it
 
-`love.draw()` runs every frame after `love.update()`. This is where we display everything on screen.
+Run the game again. Cacti should come at you from the right and the score should go up. You can't jump yet, so the first cactus ends the game. That's right! Close the window with its X.
+
+## Step 8: Restarting the Game (restartGame)
 
 ```lua
-function love.draw()
-    love.graphics.clear(1, 1, 1)
-    
-    love.graphics.setColor(0, 0, 0)
-    love.graphics.line(0, ground.y, love.graphics.getWidth(), ground.y)
-    
-    love.graphics.setColor(1, 1, 1)
-    love.graphics.draw(images.dino, player.x, player.y, 0, dinoScale, dinoScale)
-    
-    for _, obs in ipairs(obstacles) do
-        love.graphics.draw(images.cactus, obs.x, obs.y, 0,
-            obs.width / images.cactus:getWidth(),
-            obs.height / images.cactus:getHeight())
-    end
-    
-    love.graphics.setColor(0, 0, 0)
-    love.graphics.print("Score: " .. math.floor(score), 10, 10)
-    love.graphics.print("High Score: " .. math.floor(highScore), 10, 35)
-    
-    if gameOver then
-        love.graphics.setColor(0, 0, 0, 0.7)
-        love.graphics.rectangle("fill", 0, 0, love.graphics.getWidth(), love.graphics.getHeight())
-        
-        love.graphics.setColor(1, 1, 1)
-        love.graphics.print("GAME OVER", love.graphics.getWidth() / 2 - 60, love.graphics.getHeight() / 2 - 30)
-        love.graphics.print("Press SPACE to restart", love.graphics.getWidth() / 2 - 100, love.graphics.getHeight() / 2 + 10)
-    end
+function restartGame()
+    gameOver = false
+    score = 0
+    obstacles = {}
+    spawnTimer = 0
+    gameSpeed = 300
+    player.y = ground.y - player.height + 1
+    player.isJumping = false
+    player.velocityY = 0
 end
 ```
 
-**Details:**
+This clears the obstacles and score while keeping the high score for your next attempt.
 
-### Background and Floor
-```lua
-love.graphics.clear(1, 1, 1)
-love.graphics.setColor(0, 0, 0)
-love.graphics.line(0, ground.y, love.graphics.getWidth(), ground.y)
-```
-- `clear(1, 1, 1)` fills the screen with white 
-- Makes simple line for ground
-
-### Drawing Sprites
-```lua
-love.graphics.draw(images.dino, player.x, player.y, 0, dinoScale, dinoScale)
-```
-- `love.graphics.draw()` parameters: image, x, y, rotation, scaleX, scaleY
-
-### Game Over Screen
-```lua
-love.graphics.setColor(0, 0, 0, 0.7)
-love.graphics.rectangle("fill", 0, 0, love.graphics.getWidth(), love.graphics.getHeight())
-```
-- Draw a semi-transparent black overlay for game overs
-
-## Step 6: Input Handling
+## Step 9: Input Handling
 
 `love.keypressed(key)` is called once when a key is pressed down.
 
@@ -322,63 +384,9 @@ end
 3. If game is not over and is not already jumping then do a jump 
 4. Escape key quits the game
 
-## Step 7: Spawning Obstacles 
+### Test it
 
-```lua
-function spawnObstacle()
-    local obstacle = {
-        x = love.graphics.getWidth(),
-        width = 30,
-        height = 50
-    }
-    obstacle.y = ground.y - obstacle.height + 1
-    table.insert(obstacles, obstacle)
-end
-```
-
-**How this works:**
-- Creates a new obstacle at the right edge 
-- Add it to the obstacles table for tracking
-
-## Step 8: Collision Detection 
-
-```lua
-function checkCollision(a, b)
-    return a.x < b.x + b.width and
-           a.x + a.width > b.x and
-           a.y < b.y + b.height and
-           a.y + a.height > b.y
-end
-```
-
-Each sprite has a rectangular hitbox. The first two comparisons check that the boxes overlap horizontally, and the last two check vertically. All four must be true for a collision, so you can jump over a cactus even when it’s directly below you.
-
-## Step 9: Restarting the Game (restartGame)
-
-```lua
-function restartGame()
-    gameOver = false
-    score = 0
-    obstacles = {}
-    spawnTimer = 0
-    gameSpeed = 300
-    player.y = ground.y - player.height + 1
-    player.isJumping = false
-    player.velocityY = 0
-end
-```
-
-This clears the obstacles and score while keeping the high score for your next attempt.
-
-## Step 10: Run your game
-
-Save both Lua files. [LÖVE runs the whole game folder](https://love2d.org/wiki/Getting_Started), so make sure `main.lua` is directly inside `game`.
-
-- On Windows, drag the `game` folder onto `love.exe` or its shortcut.
-- On macOS, drag the folder onto the LÖVE app.
-- On Linux, open a terminal in `game` and run `love .`.
-
-Press Space or ↑ to jump. Try running into a cactus. The score should freeze and the game-over message should appear. Press Space to restart and check that the high score stays. Escape closes the window.
+Run it one more time. Press Space or ↑ to jump. Try running into a cactus. The score should freeze and the game-over message should appear. Press Space to restart and check that the high score stays. Escape closes the window.
 
 Now personalize it! Draw your own player or change `jumpForce` and see how it affects the jump.
 

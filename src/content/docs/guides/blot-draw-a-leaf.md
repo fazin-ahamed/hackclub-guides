@@ -11,10 +11,11 @@ topics: ["Software"]
 tags: ["blot"]
 category: "Blot drawings"
 languages: ["JavaScript"]
-difficulty: beginner
-time: "30 minutes"
+difficulty: intermediate
+time: "45 minutes"
 finish: false
 imported: true
+changed: improved
 ---
 
 > You can follow along in this editor: https://blot.hackclub.com/editor?guide=leaf
@@ -321,6 +322,137 @@ And now we have a leaf!
   alt="The finished leaf, bent slightly upwards"
   src="https://cdn.hackclub.com/01a29d45-b935-7e1c-bb68-c77ae95ac137/ced13771-b8e6-4eb0-a035-5528c9e38cde.png"
 />
+
+Does yours look different? Compare your code with this.
+
+<details>
+<summary>The whole program</summary>
+
+```js
+// welcome to blot!
+
+const width = 125;
+const height = 125;
+
+setDocDimensions(width, height);
+
+const leafLength = 5
+const leafW = 1.8
+
+const finalLines = [];
+
+const topEdge = [
+  bt.nurbs([
+    [0, 0],
+    [leafLength*0.3, leafW],
+    [leafLength*0.8, leafW*.01],
+    [leafLength, 0]
+  ])
+]
+
+const bottomEdge = bt.copy(topEdge);
+bt.scale(bottomEdge, [1, -1], [0, 0]);
+bt.join(finalLines, bottomEdge);
+
+// wobble the edges
+bt.iteratePoints(topEdge, (pt, t) => {
+  const [x, y] = pt;
+  const dy = bt.noise(t * 20.4, { octaves: 2 }) * 0.15 * (t === 0 || t === 1 ? 0 : 1)
+  return [x, y + dy]
+})
+
+bt.iteratePoints(bottomEdge, (pt, t) => {
+  const [x, y] = pt;
+  const dy = bt.noise(t * 20.8, { octaves: 2 }) * -0.2 * (t === 0 || t === 1 ? 0 : 1)
+  return [x, y + dy]
+})
+
+bt.join(finalLines, topEdge);
+
+function makeVeins() {
+  const veins = [];
+
+  let littleLinesMax = 61
+  for (let i = 4; i < littleLinesMax - 5; i++) {
+    const t = i / (littleLinesMax - 1);
+    const x0 = t * leafLength;
+    const y0 = 0;
+
+    const y = bt.getPoint(topEdge, t + 0.1)[1]
+
+    const angle = (-70 + t * 37 + bt.randInRange(-4, 4)) / 180 * Math.PI;
+    let r = y * 0.8;
+
+    const line = [
+      bt.nurbs([
+        [x0, y0],
+        [
+          x0 + Math.cos(angle) * r / 2 - y / 4,
+          -(y0 + Math.sin(angle) * r / 2)
+        ],
+        [
+          x0 + Math.cos(angle) * r,
+          -(y0 + Math.sin(angle) * r)
+        ]
+      ])
+    ];
+
+    if (r < 0.01) continue;
+
+    // every fifth vein is longer
+    const trimTo = (i % 5 === 0) ?
+      bt.randInRange(0.7, 0.9) :
+      bt.randInRange(0.1, 0.7);
+
+    bt.trim(line, 0, trimTo);
+
+    // break the veins into dashes
+    bt.resample(line, .03);
+
+    bt.iteratePoints(line, pt => {
+      return Math.random() < (i % 5 === 0 ? 0.28 : 0.40) ? 'BREAK' : pt;
+    });
+
+    bt.join(veins, line);
+  }
+
+  return veins;
+}
+
+bt.join(finalLines, makeVeins());
+
+const bottomVeins = makeVeins();
+bt.scale(bottomVeins, [1, -1], [0, 0]);
+bt.join(finalLines, bottomVeins);
+
+const stem = [
+  [
+    [-leafLength*.2, 0],
+    [leafLength, 0]
+  ]
+];
+bt.resample(stem, 0.01);
+bt.join(finalLines, stem);
+
+// bend everything upwards
+bt.iteratePoints(finalLines, pt => {
+  let [x, y] = pt
+  y += x * x * 0.02
+  y += bt.noise([x * 0.2]) * 0.3
+  return [x, y]
+});
+
+// center piece
+const finalBounds = bt.bounds(finalLines);
+const finalScale = width/finalBounds.width*.85;
+bt.scale(finalLines, finalScale);
+bt.translate(finalLines, [width / 2, height / 2], bt.bounds(finalLines).cc);
+
+// draw it
+drawLines(finalLines);
+```
+
+</details>
 
 ## Acknowledgements
 

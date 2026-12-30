@@ -17,9 +17,48 @@ changed: improved
 
 This guide will teach you to make a script that turns a .mid file into a level, which makes charting easier! You just tell it the lowest and highest notes in your song. By the end you'll have a 4-lane rhythm game: notes fall toward a hit line in time with a song, you press 1 / 2 / 3 / 4 to hit them, and you get Perfect / Good / Miss plus a score and combo. The note chart is a MIDI file, so you can make levels in any music editor.
 
+## Install Godot MIDI
+
+#### What you need
+
+  * Godot 4.2.2 or newer
+  * [Godot MIDI](https://github.com/nlaha/godot-midi) by nlaha, from the Asset Library or its GitHub releases page
+
+
+
+### Set up the project and install Godot MIDI
+
+  1. Create a new Godot project, or open the one you want the game in. The Compatibility or Forward+ renderer both work.
+  2. Download the compiled ZIP from the [Godot MIDI 0.3.0 release](https://github.com/nlaha/godot-midi/releases/tag/0.3.0). Extract the .zip.
+  3. Copy the `godot_midi` folder into `res://addons/`.
+
+
+
+![addons folder](https://cdn.hackclub.com/01a2b494-ef03-733a-b1c2-eacd01a09c1b/addons.png)
+
+  4. Open **Project → Project Settings → Plugins** and tick **Enabled** next to Godot MIDI.
+
+
+
+![plugin menu](https://cdn.hackclub.com/01a2b494-f9ff-70d6-bda1-285345b68415/plugin.png)
+
+  5. Restart Godot if the MidiPlayer node doesn't show up in the Add Node dialog.
+
+### Test the plugin first
+
+Do this before you make a song, so you know that it works on your computer.
+
+> **On a Mac?** The plugin may not load. In the 0.3.0 download, the macOS files don't have the names that the plugin's settings file asks for. The [Godot MIDI issues page](https://github.com/nlaha/godot-midi/issues) shows if there's a fix. If it doesn't load, use a Windows or Linux computer, or [build a rhythm game without the plugin](/guides/build-a-rhythm-game-in-godot/).
+
+  1. Make a new scene with a `Node2D` and press **Ctrl+A** (**Cmd+A** on a Mac) to add a node.
+  2. Search for `MidiPlayer` and add it.
+  3. Look at the **Output** panel at the bottom.
+
+If the node is there and you see no red errors, you're ready. You don't need to save this scene.
+
 ## Map Your Song
 
-Before you start your game, let's make a song! You can do this various ways. You need two files of the same music: the audio (`.ogg`, `.wav` or `.mp3`) that the player hears, and a `.mid` file that tells the game when each note falls.
+Now let's make a song! You can do this various ways. You need two files of the same music: the audio (`.ogg`, `.wav` or `.mp3`) that the player hears, and a `.mid` file that tells the game when each note falls.
 
 Use a short original track with a steady tempo. In your music editor, leave at least two seconds of silence before the first note, then export the same section as audio and MIDI. Keep the silence in both files. That's how long the first note needs to fall! Start with one note at a time so you can hit them all.
 
@@ -41,38 +80,9 @@ For example, **A#3** = (3 + 1) × 12 + 10 = **58**.
 
 **Heads up:** music editors don't all number octaves the same way, so your numbers might be 12 off. If all your notes end up in one lane later, add `print(event["note"])` at the top of `_on_midi_note`, run the game, and use the smallest and biggest numbers from the Output panel instead.
 
-## Install Godot MIDI
+### Put the song into your project
 
-#### What you need
-
-  * Godot 4.2.2 or newer
-  * [Godot MIDI](https://github.com/nlaha/godot-midi) by nlaha, from the Asset Library or its GitHub releases page
-  * Your song as `.ogg` or `.wav` or `.mp3` and your chart as `.mid`, from [Map Your Song](#map-your-song)
-
-
-
-### Set up the project and install Godot MIDI
-
-  1. Create a new Godot project, or open the one you want the game in. The Compatibility or Forward+ renderer both work.
-  2. Download the compiled ZIP from the [Godot MIDI 0.3.0 release](https://github.com/nlaha/godot-midi/releases/tag/0.3.0). Extract the .zip.
-  3. Copy the `godot_midi` folder into `res://addons/`.
-
-
-
-![addons folder](https://cdn.hackclub.com/01a2b494-ef03-733a-b1c2-eacd01a09c1b/addons.png)
-
-  4. Open **Project → Project Settings → Plugins** and tick **Enabled** next to Godot MIDI.
-
-
-
-![plugin menu](https://cdn.hackclub.com/01a2b494-f9ff-70d6-bda1-285345b68415/plugin.png)
-
-  5. Restart Godot if the MidiPlayer node doesn't show up in the Add Node dialog.
-  6. Make a `res://songs/` folder and drag in your audio file and MIDI file. This guide calls them `song.ogg` and `song.mid`. Godot imports the `.mid` automatically through the addon.
-
-If Godot says it can't load the plugin's library on a Mac, check the [Godot MIDI issues page](https://github.com/nlaha/godot-midi/issues): in the 0.3.0 download, the macOS files don't have the names the plugin's settings file asks for.
-
-
+Make a `res://songs/` folder and drag in your audio file and MIDI file. This guide calls them `song.ogg` and `song.mid`. Godot imports the `.mid` automatically through the addon.
 
 ## Building the Scenes
 
@@ -215,7 +225,7 @@ There's a lot to unpack here, so I'm going to go chunk by chunk. Attach a new sc
 
 
 
-**Setting `LOWEST_NOTE` and `HIGHEST_NOTE`:** these split your song's notes into 4 lanes. Low notes go to the left lane and high notes go to the right. Open your `.mid` in your music editor and find the lowest and highest notes you used. Then convert them to MIDI note numbers, where middle C (C4) is 60 and each semitone up or down adds or subtracts 1. The example range below runs from D2 (38) to F#4 (66). If every note lands in one lane, these numbers are probably wrong.
+**Setting `LOWEST_NOTE` and `HIGHEST_NOTE`:** these split your song's notes into 4 lanes. Low notes go to the left lane and high notes go to the right. Put in the two numbers you wrote down in [Find your highest and lowest note](#find-your-highest-and-lowest-note). The example range below runs from D2 (38) to F#4 (66).
 ```gdscript
 extends Node2D
 

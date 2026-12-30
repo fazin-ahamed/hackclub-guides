@@ -13,8 +13,9 @@ ysws: highway
 topics: [CAD]
 category: "Things to design"
 difficulty: beginner
-time: "2-3 hours"
+time: "2 hours"
 imported: true
+changed: improved
 ---
 
 ### Ever wanted to spice up your keyboard/Hackpad/fidget toy/where ever you have a keyboard switch?
@@ -161,7 +162,7 @@ Additionally, if you already have a shape in mind, you can **preemptively** desi
 
 *You can do anything with custom keycaps!* <br/>
 
-* Do you want a ***whole ass cooking wok*** on your keycap? Model a wok separately, import it into the design, position it, and combine the two bodies together! <br/>
+* Do you want a ***whole cooking wok*** on your keycap? Model a wok separately, import it into the design, position it, and combine the two bodies together! <br/>
 
 ![i took the wooooook](https://cdn.hackclub.com/01a294f2-6162-795c-88fa-a7e35b4dc75e/fa53a4ec-1073-4249-b047-45fed80f3219.png)
 

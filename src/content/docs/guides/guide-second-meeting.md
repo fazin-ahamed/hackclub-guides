@@ -5,7 +5,7 @@ topics: [Clubs]
 category: "Start a club"
 order: 8
 difficulty: beginner
-time: "1 hour"
+time: "1.5 hours"
 source: https://github.com/hackclub/guide/blob/main/docs/meetings/second_meeting.md
 license: MIT
 finish: false

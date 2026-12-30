@@ -9,12 +9,11 @@ ysws: sprig
 topics: [Games]
 languages: ["JavaScript"]
 difficulty: beginner
-time: "30 minutes"
+time: "15 minutes"
 finish: false
 imported: true
+changed: improved
 ---
-
-# The Toolkit
 
 Sprig is a tiny construction kit to build tile based games. 
 The games are written in JavaScript.
@@ -29,7 +28,7 @@ Run games by hitting the `Run` button or pressing `Shift+Enter`.
 If this is your first time using Sprig, try playing through the [tutorial](https://sprig.hackclub.com/gallery/getting_started). From there, we suggest hacking on any of the [current games](https://sprig.hackclub.com/gallery) or starting from scratch.
 
 
-If you ever need help, have ideas, or want to meet other game-makers, join the community in the [#sprig](https://hackclub.slack.com/archives/C02UN35M7LG) channel on the [Hack Club Slack](https://hackclub.com/slack). You can access this guide [here](https://github.com/hackclub/sprig/blob/main/docs/docs.md).
+If you ever need help, have ideas, or want to meet other game-makers, join the community in the [#sprig](https://hackclub.slack.com/archives/C02UN35M7LG) channel on the [Hack Club Slack](https://hackclub.com/slack).
 
 ## Level Design
 

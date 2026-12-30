@@ -11,7 +11,7 @@ topics: ["Tools"]
 category: "Software"
 languages: ["Python"]
 difficulty: beginner
-time: "45 minutes"
+time: "30 minutes"
 finish: false
 imported: true
 changed: rewritten

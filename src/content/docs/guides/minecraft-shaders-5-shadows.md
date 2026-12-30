@@ -15,6 +15,7 @@ difficulty: intermediate
 time: "1-2 hours"
 finish: false
 imported: true
+changed: improved
 ---
 
 For most Minecraft shaders, shadows are implemented via something called **shadow mapping**. We render the world from the perspective of the sun/moon, storing color and depth information (how far a block is from the sun/moon).
@@ -52,11 +53,11 @@ void main() {
 }
 ```
 
-These are basically the same as `gbuffers_terrain`! Notice how there's no `RENDERTARGETS` declaration in the fragment shader. This is because the buffers you write to from the shadow pass are predetermined, and you cannot write to `colortex` buffers from it. `By` writing to location 0, we are writing to `shadowcolor0`. By default, we can write to `shadowcolor0` and shadowcolor1.
+These are basically the same as `gbuffers_terrain`! Notice how there's no `RENDERTARGETS` declaration in the fragment shader. This is because the buffers you write to from the shadow pass are predetermined, and you cannot write to `colortex` buffers from it. By writing to location 0, we are writing to `shadowcolor0`. By default, we can write to `shadowcolor0` and shadowcolor1.
 
 We now have Iris rendering a shadow map from the perspective of the sun/moon!
 
-## How does it look like?
+## What does it look like?
 Glad you asked. Let's go to our `final.fsh` program to take a look. The shadow map is stored in `shadowtex0` - so let's add that to our final program and see how it looks like:
 
 ```diff title="final.fsh"
@@ -186,9 +187,9 @@ void main() {
 Now, `shadowScreenPos` gives us the proper coordinate in the shadow map that will tell us whether the part of the world we're currently processing is in shadow!
 
 ## Sampling the Shadow Map
-Recall that the shadow map contains the distance between the nearest thing and the sun/moon in a given position. If the distance is close to `1.0` (maximum), then that *thing* must be in shadow.
+Recall that the shadow map contains the distance between the sun/moon and the first thing its light hits, at each position. Anything further away than that is behind something else, so it's in shadow.
 
-We can compare the depth in the shadow map at our shadow position's `xy` component to the `z` component of our shadow position. If the `z` component (which stores depth!) is not greater than the depth, then it must be in sunlight. We can do this using the `step(x, edge)` function, which returns `0.0` if `x < edge` - and `1.0` otherwise.
+We can compare the depth in the shadow map at our shadow position's `xy` component to the `z` component of our shadow position. If the `z` component (which stores depth!) is not greater than the depth in the map, nothing is in the way and the pixel is in sunlight. We can do this using the `step(edge, x)` function, which returns `0.0` if `x < edge`, and `1.0` otherwise. Our `z` is the edge and the depth from the map is `x`, so we get `1.0` in sunlight and `0.0` in shadow.
 
 ```diff title="composite.fsh"
 #version 330 compatibility
@@ -372,9 +373,9 @@ That's better - but still not ideal. The easy way to go around this is to increa
 ## Shadow Distortion
 Since stuff that is closer to us is what we can see most clearly, and thus what matters the most, we can dedicate more of the shadow map to regions closer to the camera.
 
-We'll squash the stuff that's further away from the camera furhter away towards the edges. Let's create a function to get the "distorted" shadow map coordinates from the "regular" ones. We'll re-use this function, so let's make use of GLSL's `#include` feature!
+We'll squash the stuff that's further away from the camera towards the edges. Let's create a function to get the "distorted" shadow map coordinates from the "regular" ones. We'll re-use this function, so let's make use of GLSL's `#include` feature!
 
-`#include` practically "pastes in" the contents of the file you provide it. This is *really* useful for keeping your shaderpack source code tidy. Let's make a file called `shadowDistort.glsl` and the reference it with `#include`. For the sake of organization, we'll place it in a folder called `lib`.
+`#include` practically "pastes in" the contents of the file you provide it. This is *really* useful for keeping your shaderpack source code tidy. Let's make a file called `shadowDistort.glsl` and then reference it with `#include`. For the sake of organization, we'll place it in a folder called `lib`.
 
 ```
 .

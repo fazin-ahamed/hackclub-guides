@@ -13,7 +13,7 @@ ysws: blueprint
 topics: ["Tools", "Hardware"]
 category: "Hardware"
 difficulty: beginner
-time: "30 minutes"
+time: "20 minutes"
 last_checked: "2026-12-19"
 imported: true
 ---
@@ -108,4 +108,4 @@ This calculation represents the cumulative total of purchases including sales ta
 
 Keep your original spreadsheet so you can update the formulas. In your GitHub repository, choose **Add file → Upload files**, select the CSV, and commit the change.
 
-For the next step, see the [ordering guide](/guides/ordering-your-pcb/) and the [JLCPCB cost guide](/guides/jlcpcb-cost-optimizing/).
+For the next step, see the [ordering guide](/guides/jlcpcb-order-settings/) and the [JLCPCB cost guide](/guides/jlcpcb-cost-optimizing/).

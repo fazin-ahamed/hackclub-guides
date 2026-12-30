@@ -4,7 +4,7 @@ description: "Set up Hackatime so your coding hours are tracked automatically wh
 topics: ["Tools"]
 category: "Software"
 difficulty: beginner
-time: "20 minutes"
+time: "10 minutes"
 source: https://github.com/hackclub/pixl/blob/main/docs/300-hackatime.md
 license: MIT
 ysws: pixl

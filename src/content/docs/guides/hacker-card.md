@@ -111,7 +111,7 @@ Choose **Design → Convert to PCB**. If EasyEDA warns about unfinished nets, go
 
 This will open up the PCB editor, as well as a popup window to specify the board's dimensions. (If the popup window doesn't show up for any reason, you can find it through `Tools` > `Set Board Outline`.)
 
-Here are the dimensions I'll be using, but feel free to make your business card a different size! Bonus: try making your business card a custom shape (not circular or rectangular). You should have the tools to do that by the end of the jam.
+Here are the dimensions I'll be using, but feel free to make your business card a different size! Bonus: try making your business card a custom shape (not circular or rectangular). You should have the tools to do that by the end of this guide.
 
 - Board Outline: Round Rectangular
 - Width: 88.9mm

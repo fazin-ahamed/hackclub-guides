@@ -73,7 +73,7 @@ Now we have to get our repository on our own computer!
 
 ## Downloading GitHub Desktop
 
-> If you struggle to download GitHub Desktop on your device, I recommend checking out [this guide](/guides/stardance-github-repository/) for alternatives!
+> If you struggle to download GitHub Desktop on your device, I recommend checking out [this guide](/guides/embassy-git-and-github/) for alternatives!
 
 We need to download GitHub Desktop so we can actively save our work from our own computer. Go to [https://desktop.github.com/download/](https://desktop.github.com/download/). Click the download button that fits for your operating system.
 

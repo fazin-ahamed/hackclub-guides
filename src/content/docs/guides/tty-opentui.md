@@ -10,8 +10,8 @@ ysws: tty
 topics: [Terminal, Web]
 category: "Terminal apps"
 languages: ["TypeScript", "Bash"]
-difficulty: beginner
-time: "30 minutes"
+difficulty: intermediate
+time: "45 minutes"
 imported: true
 changed: improved
 ---
@@ -166,6 +166,61 @@ bun src/index.tsx
 ```
 
 ![the terminal prompt back after pressing esc](https://cdn.hackclub.com/01a2b5bd-e454-7170-a7f5-006a30c2434d/06-esc.png)
+
+Here's the whole file to compare with yours. The first and last lines come from the starter project, so if yours look a little different there, keep your own.
+
+<details>
+<summary>The whole src/index.tsx</summary>
+
+```tsx
+import { createCliRenderer } from "@opentui/core";
+import { createRoot, useKeyboard, useRenderer } from "@opentui/react";
+import { useState } from "react";
+
+function App() {
+  const renderer = useRenderer();
+
+  useKeyboard((key) => {
+    if (key.name === "escape") {
+      renderer.destroy();
+    }
+  });
+
+  const [value, setValue] = useState("");
+  const [todos, setTodos] = useState<string[]>([]);
+
+  return (
+    <box alignItems="center" justifyContent="center" flexGrow={1}>
+      <box justifyContent="center" alignItems="center" gap={1}>
+        <ascii-font font="tiny" text="OpenTUI" />
+        <box width={40} borderStyle="rounded" padding={1}>
+          <input
+            placeholder="add a todo..."
+            value={value}
+            onInput={setValue}
+            onSubmit={() => {
+              if (!value.trim()) return;
+              setTodos([...todos, value]);
+              setValue("");
+            }}
+            focused
+          />
+        </box>
+        <box width={40}>
+          {todos.map((todo, i) => (
+            <text key={i}>- {todo}</text>
+          ))}
+        </box>
+      </box>
+    </box>
+  );
+}
+
+const renderer = await createCliRenderer();
+createRoot(renderer).render(<App />);
+```
+
+</details>
 
 ## Next steps
 

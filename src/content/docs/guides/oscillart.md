@@ -8,7 +8,7 @@ source: "https://jams.hackclub.com/batch/oscillart"
 topics: [Web]
 languages: ["JavaScript"]
 difficulty: intermediate
-time: "6 hours"
+time: "4 hours"
 thumbnail: "https://cdn.hackclub.com/019d2aa3-7ee7-73e0-9120-3612498d8ee4/2026_03_26_0i5_Kleki%20(1).png"
 video: "https://cdn.hackclub.com/01a2b69c-9e43-79e9-866b-f635816fe58d/DEMO.mp4"
 imported: true
@@ -81,7 +81,7 @@ There’s way more to learn about acoustics, but all you really need to understa
 
 ### Workshop Layout
 
-This workshop is laid out in **6 main parts (excluding intro)** (including deployment). Each part should take about an hour to complete, meaning if you’re running this through a Hack Club, you’ll probably wanna dedicate at least 6 club meetings to this project. If you’re doing this on your own, this project should take about 6 hours. The parts will include:
+This workshop is laid out in **6 main parts**. Each part should take about an hour, so you can do one a day. The parts will include:
 
 1. Using sine-wave frequencies to play sounds from our computer
 2. Drawing those sine-waves on the Javascript canvas
@@ -862,7 +862,7 @@ Let’s do a quick rundown on what we’re gonna do in this section. We are goin
 
 ### Section 1: Let’s make a RAVE
 
-Ok, we’re not really gonna make a rave. But we are gonna add some color today! One requirement of your Oscillart project is that **you allow the user to make a different art/music project every time;** the way we’re gonna do that is with customization! Every time you run your project, your user should be able to change at least one thing about the art produced, and one thing about the music produced.
+Ok, we’re not really gonna make a rave. But we are gonna add some color today! The goal is that **people can make different art and music every time**. So they should be able to change at least one thing about the art and one thing about the music.
 
 First, let’s go into our index.html file, and under our submit button, add the following code:
 
@@ -889,7 +889,7 @@ Answer:
 
 Great! Now, let’s look at the methods we’re going to be using here:
 
-`ctx.strokeStyle = #00000;`
+`ctx.strokeStyle = "#000000";`
 > this sets the color of the line that we’re drawing in the line() function
 
 `color_picker.value`
@@ -1234,6 +1234,202 @@ Congrats!! You’ve added a feature to record your beautiful music and art! Chec
 Here’s your challenge (don’t worry, this one’s all fun and games, no work):
 
 Click **Start recording**, play a few of your own notes, then click **Stop Recording**. Open the downloaded file and check for both sound and moving lines. Try a second recording with a different color to check that each file starts fresh.
+
+If something doesn’t work, compare your files with these.
+
+<details>
+<summary>The whole main.js</summary>
+
+```js
+const input = document.getElementById('input');
+const color_picker = document.getElementById('color');
+const vol_slider = document.getElementById('vol-slider');
+const recording_toggle = document.getElementById('record');
+
+// create web audio api elements
+const audioCtx = new AudioContext();
+const gainNode = audioCtx.createGain();
+const volume = audioCtx.createGain();
+
+// create Oscillator node
+const oscillator = audioCtx.createOscillator();
+oscillator.connect(volume);
+volume.connect(gainNode);
+gainNode.connect(audioCtx.destination);
+oscillator.type = "sine";
+
+gainNode.gain.value = 0;
+oscillator.start();
+
+function changeVolume() {
+  volume.gain.value = 0.1 * Number(vol_slider.value) / 100;
+}
+changeVolume();
+vol_slider.addEventListener("input", changeVolume);
+
+// define canvas variables
+var canvas = document.getElementById("canvas");
+var ctx = canvas.getContext("2d");
+var width = ctx.canvas.width;
+var height = ctx.canvas.height;
+let x = 0, y = height / 2, freq = 0;
+
+var counter = 0;
+var interval = null;
+let repeat;
+let reset = false;
+var timepernote = 0;
+var noteCount = 0;
+
+const notenames = new Map();
+notenames.set("C", 261.6);
+notenames.set("D", 293.7);
+notenames.set("E", 329.6);
+notenames.set("F", 349.2);
+notenames.set("G", 392.0);
+notenames.set("A", 440);
+notenames.set("B", 493.9);
+
+function frequency(pitch) {
+  freq = pitch / 10000;
+  const now = audioCtx.currentTime;
+  gainNode.gain.cancelScheduledValues(now);
+  gainNode.gain.setValueAtTime(1, now);
+  oscillator.frequency.setValueAtTime(pitch, now);
+  gainNode.gain.setValueAtTime(0, now + timepernote / 1000 - 0.1);
+}
+
+function line() {
+  y = height / 2 + Number(vol_slider.value) * Math.sin(x * 2 * Math.PI * freq * (0.5 * noteCount));
+  ctx.lineTo(x, y);
+  ctx.strokeStyle = color_picker.value;
+  ctx.stroke();
+  x = x + 1;
+  counter++;
+
+  if (counter >= timepernote / 20) {
+    clearInterval(interval);
+  }
+}
+
+function drawWave() {
+  clearInterval(interval);
+  if (reset) {
+    ctx.clearRect(0, 0, width, height);
+    x = 0;
+    y = height / 2;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+  }
+  counter = 0;
+  interval = setInterval(line, 20);
+  reset = false;
+}
+
+function handle() {
+  audioCtx.resume();
+  gainNode.gain.value = 0;
+  reset = true;
+
+  var usernotes = input.value.trim().toUpperCase();
+  if (!/^[A-G]{1,24}$/.test(usernotes)) {
+    alert("Enter 1 to 24 note letters from A to G, without spaces.");
+    return;
+  }
+  noteCount = usernotes.length;
+  timepernote = 6000 / noteCount;
+
+  var noteslist = [];
+  for (let i = 0; i < usernotes.length; i++) {
+    noteslist.push(notenames.get(usernotes.charAt(i)));
+  }
+
+  clearInterval(repeat);
+  let j = 0;
+  repeat = setInterval(() => {
+    if (j < noteslist.length) {
+      frequency(noteslist[j]);
+      drawWave();
+      j++;
+    } else {
+      clearInterval(repeat);
+    }
+  }, timepernote);
+}
+
+let recorder = null;
+var is_recording = false;
+
+function startRecording() {
+  const chunks = []; // A fresh array for this recording
+  const canvasStream = canvas.captureStream(20);
+  const audioDestination = audioCtx.createMediaStreamDestination();
+  const combinedStream = new MediaStream();
+  canvasStream.getVideoTracks().forEach(track => combinedStream.addTrack(track));
+  audioDestination.stream.getAudioTracks().forEach(track => combinedStream.addTrack(track));
+  gainNode.connect(audioDestination);
+
+  recorder = new MediaRecorder(combinedStream, { mimeType: 'video/webm' });
+  recorder.ondataavailable = e => {
+    if (e.data.size > 0) {
+      chunks.push(e.data);
+    }
+  };
+  recorder.onstop = () => {
+    const blob = new Blob(chunks, { type: 'video/webm' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'recording.webm';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    gainNode.disconnect(audioDestination);
+    combinedStream.getTracks().forEach(track => track.stop());
+  };
+  recorder.start();
+}
+
+function toggle() {
+  is_recording = !is_recording;
+  if (is_recording) {
+    recording_toggle.innerHTML = "Stop Recording";
+    startRecording();
+  } else {
+    recording_toggle.innerHTML = "Start Recording";
+    recorder.stop();
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>The whole index.html</summary>
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oscillart</title>
+  <link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+  <div id="container">
+    <canvas id="canvas"></canvas>
+    <input type="text" id="input">
+    <button id="submit" onclick="handle()">Submit me why dontcha</button>
+    <input type="color" id="color" value="#ff0000">
+    <input type="range" min="0" max="100" value="40" id="vol-slider">
+    <button id="record" onclick="toggle()">Start recording</button>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>
+```
+
+</details>
 
 ## Part 7: Styling and Shipping
 

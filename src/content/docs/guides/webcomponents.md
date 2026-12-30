@@ -8,8 +8,8 @@ source: "https://workshops.hackclub.com/webcomponents/"
 license: "CC BY-SA 4.0"
 topics: [Web]
 languages: ["JavaScript", "CSS", "HTML"]
-difficulty: beginner
-time: "45 minutes"
+difficulty: intermediate
+time: "1 hour"
 imported: true
 finish: false
 changed: improved

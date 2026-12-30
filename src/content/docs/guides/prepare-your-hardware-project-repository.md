@@ -9,7 +9,7 @@ ysws: voyage
 topics: [Hardware]
 languages: []
 difficulty: beginner
-time: "1 hour"
+time: "30 minutes"
 imported: true
 changed: rewritten
 ---

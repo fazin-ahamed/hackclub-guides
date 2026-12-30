@@ -11,7 +11,7 @@ category: "Build a language or engine"
 order: 6
 languages: ["Rust"]
 difficulty: advanced
-time: "4 hours"
+time: "3 hours"
 finish: false
 imported: true
 ---

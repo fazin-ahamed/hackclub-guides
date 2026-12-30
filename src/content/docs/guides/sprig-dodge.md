@@ -10,7 +10,7 @@ topics: [Games]
 category: "Sprig"
 languages: ["JavaScript"]
 difficulty: beginner
-time: "45 minutes"
+time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28ff1-63f5-75b6-ab62-9010e3a8e3d9/0image.png"
 imported: true
 ---

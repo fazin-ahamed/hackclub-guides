@@ -303,7 +303,7 @@ Here, we will make our navbar vertical instead of horizontal and we'll push it o
     align-items: center;
     position: absolute;
     margin: 0;
-    padding: 20px;
+    padding: 80px 20px 20px;
     width: 35%;
     height: 100%;
     box-sizing: border-box;
@@ -315,7 +315,7 @@ Here, we will make our navbar vertical instead of horizontal and we'll push it o
 
 Explanation: When the screen resolution becomes less than 450px, these styles will get applied. So here, we make the `flex-direction` of the navbar to `column`, we align the items to center and we make the `position` to `absolute` so it can somewhat float on the browser screen without disturbing other elements on the page.
 
-All the `margins` are removed and a `padding` of 20px is applied. The `width` is set to 35% so it will take 35% width of the screen. `height` is 100% so the navbar is spread throughout the page vertically. 
+All the `margins` are removed. The `padding` is 20px, but 80px at the top, so the first link starts below the menu button and not behind it. The `width` is set to 35% so it will take 35% width of the screen. `height` is 100% so the navbar is spread throughout the page vertically. 
 
 A `transform` property is applied which specifies the element's x position on the screen. The element is -100% in the x direction (which is offscreen).
 
@@ -396,7 +396,7 @@ That is pretty much it for the media query and let's test it out. We'll see that
     align-items: center;
     position: absolute;
     margin: 0;
-    padding: 20px;
+    padding: 80px 20px 20px;
     width: 35%;
     height: 100%;
     box-sizing: border-box;
@@ -507,6 +507,118 @@ button.addEventListener("click", toggler);
 ```
 
 Explanation: Now, whenever the button will be clicked, the `toggler()` function will be called.
+
+Something doesn't work? Compare your files with these.
+
+<details>
+<summary>The whole style.css</summary>
+
+```css
+* {
+  margin: 0;
+  padding: 0;
+}
+
+.elements {
+  display: flex;
+  justify-content: space-evenly;
+  list-style: none;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  color: whitesmoke;
+  font-weight: 500;
+  font-size: 20px;
+  background-color: #405780;
+  transition: 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+.nav-el a {
+  color: inherit;
+}
+
+.rows {
+  position: relative;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.span {
+  display: block;
+  width: 30px;
+  height: 4px;
+  background-color: black;
+  margin-bottom: 5px;
+  border-radius: 2px;
+  transition: 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+.burgerDiv {
+  display: none;
+}
+
+@media (max-width: 450px) {
+  .elements {
+    flex-direction: column;
+    align-items: center;
+    position: absolute;
+    margin: 0;
+    padding: 80px 20px 20px;
+    width: 35%;
+    height: 100%;
+    box-sizing: border-box;
+    visibility: hidden;
+    transform: translateX(-100%);
+  }
+  .burgerDiv {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-left: 20px;
+    padding-top: 20px;
+  }
+}
+
+.sidebar {
+  visibility: visible;
+  transform: translateX(0px);
+}
+
+.line-0 {
+  transform: rotate(45deg) translate(4.5px, 12px);
+}
+
+.line-1 {
+  transform: scale(0);
+}
+
+.line-2 {
+  transform: rotate(-45deg) translateY(-7.5px);
+}
+```
+
+</details>
+
+<details>
+<summary>The whole script.js</summary>
+
+```js
+const nav = document.querySelector(".elements");
+const button = document.querySelector(".rows");
+const lines = document.querySelectorAll(".span");
+
+function toggler() {
+  const open = nav.classList.toggle("sidebar");
+  button.setAttribute("aria-expanded", String(open));
+  lines[0].classList.toggle("line-0");
+  lines[1].classList.toggle("line-1");
+  lines[2].classList.toggle("line-2");
+}
+
+button.addEventListener("click", toggler);
+```
+
+</details>
 
 **_And with this, we finish our project! Check out what you've just built!_**
 

@@ -8,7 +8,7 @@ source: "https://jams.hackclub.com/jam/story-game"
 topics: [Games, Terminal]
 languages: ["Python"]
 difficulty: beginner
-time: "2-3 hours"
+time: "2 hours"
 thumbnail: "https://cdn.hackclub.com/01a28fe5-d5ed-7dcc-a6b1-bfecf67eaf28/story-game.webp"
 slides: "https://www.figma.com/proto/GzkGDAybZ9hO1AHfWMMvAR/CYOA-New-Jam-Presentation?node-id=5-2343&scaling=min-zoom&page-id=0%3A1"
 slides_source: "https://www.figma.com/file/GzkGDAybZ9hO1AHfWMMvAR/CYOA-New-Jam-Presentation?node-id=0%3A1"
@@ -180,7 +180,7 @@ with family and friends, and play!
 Let's add some music and customization options (like colors and text animation!)
 Go to the next level now!
 
-##  Level 2: Sonic Sagas
+## Level 2: Sonic Sagas
 ### Adding Music and Style to your Text-Based Adventure Game
 
 ![Adding music and style](https://cdn.hackclub.com/01a28ff1-c646-719c-b3b6-7e273aa8f77d/0copy_of_arial.gif)
@@ -233,6 +233,60 @@ Replace the welcome message inside the loop with `typewriter("Welcome to La Mia 
 ## Colour the text
 
 If you like, install `termcolor` with `python -m pip install termcolor`. Add `import termcolor` at the top of `main.py` and change the message in the `else` branch to `termcolor.cprint("Sorry, we do not have that item.", "red")`. Try ordering something off the menu in a terminal that supports colour.
+
+Lost track of where things go? Here's the whole game with points, sound and typing text.
+
+<details>
+<summary>The whole pizza game</summary>
+
+```python
+import time
+
+import pygame
+
+pygame.mixer.init()
+pygame.mixer.music.load("background.wav")
+pygame.mixer.music.play(-1)
+pop = pygame.mixer.Sound("pop.wav")
+
+gameStart = "yes"
+points = 0
+
+def typewriter(text):
+    for letter in text:
+        print(letter, end="", flush=True)
+        time.sleep(0.05)
+    print()
+
+def add_points(number_of_points):
+    global points
+    points += number_of_points
+
+def print_points():
+    print("You have {} adventure points.".format(points))
+
+while gameStart == "yes":
+    typewriter("Welcome to La Mia Pizzeria Preferita!")
+    typewriter("What would you like for your toppings? Potatoes or Champignon Mushrooms")
+
+    pizza_choice = input("Please choose one > ")
+    pop.play()
+
+    if pizza_choice == "Potatoes":
+        print("You chose " + pizza_choice + "! That's delicious! Coming right up!")
+        add_points(30)
+        print_points()
+
+    elif pizza_choice == "Champignon Mushrooms":
+        print("You chose " + pizza_choice + "! It is a fan favorite!")
+
+    else:
+        print("Sorry we do not have that item. Come back another time.")
+
+    gameStart = input("Would you like to restart? ")
+```
+
+</details>
 
 ## Level 3: GUI, the Final Boss
 
@@ -464,6 +518,115 @@ window.mainloop()
 ```
 
 Run `python camp.py`. Click Start, type your name, choose Swimming and try a typo before entering `SOS`. You should finish with 50 points. Close the window, run it again and pick Hiking. What changed?
+
+Something doesn't work? Compare your file with the whole camp game.
+
+<details>
+<summary>The whole camp game</summary>
+
+```python
+import tkinter as tk
+
+points = 0
+
+def add_points(amount):
+    global points
+    points += amount
+    points_label.config(text=f"Adventure points: {points}")
+
+def tell(text):
+    output_text.config(state=tk.NORMAL)
+    output_text.insert(tk.END, text + "\n")
+    output_text.see(tk.END)
+    output_text.config(state=tk.DISABLED)
+
+def start_game():
+    welcome_frame.pack_forget()
+    name_frame.pack()
+
+def submit_name():
+    name = name_entry.get().strip()
+    if not name:
+        tell("Enter your name first.")
+        return
+    add_points(10)
+    tell(f"Hey {name}, choose a morning activity!")
+    name_frame.pack_forget()
+    activity_frame.pack()
+
+def select_activity(activity):
+    activity_frame.pack_forget()
+    if activity == "swimming":
+        add_points(10)
+        tell("The beach is closed, so you join a boat trip. The motor stops!")
+        tell("Do you signal for help or ask the skipper to fix it?")
+        helpSwim_frame.pack()
+    elif activity == "hiking":
+        add_points(5)
+        tell("You reach the lookout just in time for sunrise. The end!")
+    else:
+        add_points(5)
+        tell("You help set up the camp library and find a favourite book. The end!")
+
+def submit_helpSwim():
+    choice = helpSwim_entry.get().strip().lower()
+    if choice == "sos":
+        tell("Another boat spots your flag and tows you back. The end!")
+    elif choice == "fix":
+        tell("The skipper finds a loose cable. You're back in time for lunch! The end!")
+    else:
+        tell("Type SOS or fix, then press Submit.")
+        return
+    helpSwim_frame.pack_forget()
+    add_points(30)
+
+window = tk.Tk()
+
+window.title("Camp Wildwood Adventure")
+window.geometry("600x400")
+window.resizable(False, False)
+
+welcome_frame = tk.Frame(window)
+name_frame = tk.Frame(window)
+activity_frame = tk.Frame(window)
+helpSwim_frame = tk.Frame(window)
+
+points_label = tk.Label(window, text="Adventure points: 0")
+points_label.pack()
+tk.Button(welcome_frame, text="Start", command=start_game).pack()
+
+tk.Label(name_frame, text="What's your name?").pack()
+name_entry = tk.Entry(name_frame)
+name_entry.pack()
+tk.Button(name_frame, text="Continue", command=submit_name).pack()
+
+for activity in ("swimming", "hiking", "volunteer"):
+    tk.Button(activity_frame, text=activity.title(),
+              command=lambda choice=activity: select_activity(choice)).pack()
+
+helpSwim_label = tk.Label(helpSwim_frame,
+                        text="SOS (signal for help) or fix (ask the skipper)?")
+
+helpSwim_label.pack()
+
+helpSwim_entry = tk.Entry(helpSwim_frame)
+helpSwim_entry.pack()
+
+helpSwim_button = tk.Button(helpSwim_frame, text="Submit", command=submit_helpSwim, bg="purple")
+
+helpSwim_button.pack()
+
+output_text = tk.Text(window, height=10,
+                     width=50, wrap=tk.WORD)
+
+output_text.config(state=tk.DISABLED)
+output_text.pack()
+
+welcome_frame.pack()
+window.mainloop()
+```
+
+</details>
 
 #### What's next from here?
 

@@ -33,6 +33,11 @@ test('every redirect to this site leads to a page', () => {
   assert.deepEqual(broken, []);
 });
 
+test('the old workshop and jam address of every cut guide leads somewhere', () => {
+  const lost = readCutGuides('.').map((g) => /^https:\/\/(?:workshops|jams)\.hackclub\.com(\/[^#?]+?)\/?$/.exec(g.original_address)?.[1]).filter((p) => p && !leads(p));
+  assert.deepEqual(lost, []);
+});
+
 test('no redirect puts a slash after a #section', () => {
   const { redirects: served } = JSON.parse(readFileSync('.next/routes-manifest.json', 'utf8'));
   assert.deepEqual(served.map((r) => r.destination).filter((to) => /#.*\/$/.test(to)), []);

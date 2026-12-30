@@ -10,7 +10,7 @@ topics: [Web]
 category: "Web apps"
 languages: ["HTML", "JavaScript"]
 difficulty: beginner
-time: "1 hour"
+time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28ff3-5d30-799f-8da3-b97e1c516f2e/0screen_shot_2021-01-19_at_9.58.49_pm.png"
 imported: true
 changed: improved
@@ -292,6 +292,9 @@ async function generateMockup() {
 }
 
 create.addEventListener("click", generateMockup);
+color.addEventListener("input", () => {
+  document.getElementById("color_demo").style.background = color.value;
+});
 download.addEventListener("click", () => {
   const link = document.createElement("a");
   link.href = resultImg.src;
@@ -303,6 +306,10 @@ download.addEventListener("click", () => {
 #### Get the screenshot
 
 `screenshot.files[0]` gives us the first file the visitor picked. If they skipped that step, we stop and ask for a file. [`createImageBitmap`](https://developer.mozilla.org/en-US/docs/Web/API/Window/createImageBitmap) decodes it. The `await` tells JavaScript to wait until we have an image to draw.
+
+#### Show the color
+
+The `input` event runs each time someone picks another color. We give the small `color_demo` square the same color, so that's what the empty div was for.
 
 #### Make a frame
 
@@ -326,7 +333,7 @@ Here are a couple of ideas for other frames you could try.
 
 ![Mockup of Hack Club website](https://cdn.hackclub.com/01a28ff3-5a5f-702b-afda-281422ae1c75/0mockup1.png)
 
-What mockups can you make? Share a few with the rest of your club.
+What mockups can you make? Share a few with your friends.
 
 ## Hacking 🚀
 
@@ -337,6 +344,6 @@ Now it's your turn to play around and make this project your own! Here are a few
 - A retro style mockup generator
 - A minimalistic mockup generator
 - A dark themed mockup generator
-- Also, right now the colored square in `color_demo` is hardcoded, so it remains a mustard yellow even when you change the color. Try changing the color of that square based on the color inputted in the color input!
+- A second color input that changes the bar at the top of the frame
 
 I would love to hear from you and take a look at your own mockup generators! You can share it in the `#scrapbook` channel on Hack Club Slack or send it to me directly via DM (@Guru). Thanks and happy hacking!

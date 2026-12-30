@@ -115,3 +115,35 @@ Don't save all your work for one giant commit at the end. Commit each small, wor
 ## What if I already have a repo on GitHub?
 
 If you already have a repo on GitHub (or someone shared one with you), you can download it with GitHub Desktop. Click **File -> Clone Repository**, find the repo in the list (or paste the URL), pick where to save it, and click **Clone**. Then open it in VS Code the same way as before.
+
+## What if I can't install anything?
+
+Use **Codespaces**, which gives you VS Code in the browser. On [github.com](https://github.com), click the green **New** button, give the repository a name, tick the README and click **Create repository**. Then click **Code -> Codespaces -> Create codespace on main**. The repo opens in a browser editor, ready to use, and you commit as described in the next part.
+
+## Can I commit right inside VS Code?
+
+Yes, and it works the same in Codespaces. On your own computer you need [Git](https://git-scm.com/downloads) installed for it.
+
+First check which name and email Git will put on your commits. Choose **Terminal -> New Terminal** and run:
+
+```bash
+git config user.name
+git config user.email
+```
+
+If one of them is missing or wrong, set it for this repo. The email goes into the commit history, so use the no-reply address from GitHub's email settings if you want to keep yours private.
+
+```bash
+git config user.name "Your Name"
+git config user.email "you@example.com"
+```
+
+Now make a commit:
+
+1. Open `README.md`, add a sentence and save the file.
+2. Open **Source Control** on the left and click `README.md` to see your edit highlighted. Click **+** beside the file to stage it. Only staged changes go into the commit.
+3. Type a message like `Describe the project in the README` in the message box and click **Commit**.
+4. Choose **... -> Push** in Source Control, and sign in to GitHub if it asks.
+5. Refresh the repo page on GitHub. You should see your sentence and your commit message. Click the message to see exactly what changed.
+
+Want to do the same with commands? Continue with [Git and GitHub from the terminal](/guides/embassy-git-and-github/).
