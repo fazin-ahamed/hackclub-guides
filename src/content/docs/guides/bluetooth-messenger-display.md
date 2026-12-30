@@ -158,7 +158,7 @@ This is perfectly functional, but you can go further! Add your name, graphics, o
 
 ## Step 3: Order and solder the board
 
-1. Export the board files and order it. [Ordering your PCB](/guides/ordering-your-pcb/) shows every click.
+1. Export the board files and order it. [What the JLCPCB order settings mean](/guides/jlcpcb-order-settings/) shows every click.
 2. When it arrives, put the pin headers into the board first, then the WEMOS and the display on top. Check that each part is the right way round before you solder.
 3. Solder one pin of each part, check that it sits flat, then do the rest. Each pin should look like a small shiny cone.
 4. Look for blobs that touch two pins, and remove them before you plug the board in.

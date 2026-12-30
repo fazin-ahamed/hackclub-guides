@@ -44,7 +44,7 @@ On this site: [HTML Basics](/guides/guide-to-web-dev-01-html-basics/), [CSS Basi
 
 On this site, start with [Starting a hardware project](/guides/coral-starting-a-hardware-project/). For design feedback and references, see [Design tips](/guides/hardware-codex-design-tips/) and [Hardware tools and software](/guides/macondo-hardware-tools-and-software/).
 
-When you're ready to order, [Make a Bill of Materials](/guides/make-a-bom/) helps you list and find the parts, and [Ordering your PCB](/guides/ordering-your-pcb/) covers the board. Prices change, so check them before you pay.
+When you're ready to order, [Make a Bill of Materials](/guides/make-a-bom/) helps you list and find the parts, and [What the JLCPCB order settings mean](/guides/jlcpcb-order-settings/) covers the board. Prices change, so check them before you pay.
 
 ## CAD and 3D printing
 

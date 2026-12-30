@@ -246,5 +246,5 @@ The pet lives only in the board’s memory, so resetting the board starts a new 
 
 ## What's next
 
-- **Get the board made:** [Ordering your PCB](/guides/ordering-your-pcb/) shows you how to send your files to a factory.
+- **Get the board made:** [What the JLCPCB order settings mean](/guides/jlcpcb-order-settings/) shows you how to send your files to a factory.
 - **Give it a case:** [Design a case](/guides/design-a-case/) shows you how to draw one around your board and 3D print it.

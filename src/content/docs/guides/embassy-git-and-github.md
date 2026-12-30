@@ -4,6 +4,8 @@ description: "Install Git, clone a repository, commit, branch and fix common mis
 type: guide
 authors:
   - { name: "cloudglides" }
+credits:
+  - { name: "Utkarsh Chandel", for: "the .gitignore example, from Alchemize's Git guide", url: "https://github.com/hackclub/Alchemize" }
 source: "https://github.com/hackclub/embassy/blob/main/content/guides/git-and-github.md"
 ysws: embassy
 topics: [Tools]

@@ -159,4 +159,4 @@ Search up "Fabrication Toolkit" and install it. Now go back to the PCB editor, y
 
 ![The Fabrication Toolkit button in the PCB Editor's toolbar](https://cdn.hackclub.com/01a2b495-198e-7cbf-8313-098e6ad0d88f/fabrication-toolkit.png)
 
-Look for the ZIP file in the `production` folder inside your project. Before ordering, open the Gerber and drill files in KiCad’s Gerber Viewer and check the outline, pads and holes. The [ordering guide](/guides/ordering-your-pcb/) shows how to preview the board at the manufacturer.
+Look for the ZIP file in the `production` folder inside your project. Before ordering, open the Gerber and drill files in KiCad’s Gerber Viewer and check the outline, pads and holes. The [ordering guide](/guides/jlcpcb-order-settings/) shows how to preview the board at the manufacturer.
