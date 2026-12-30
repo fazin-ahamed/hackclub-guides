@@ -8,6 +8,7 @@ source: "https://waveform.hackclub.com/tutorial"
 license: none
 topics: [Web]
 languages: ["HTML", "JavaScript"]
+ysws: waveform
 difficulty: intermediate
 time: "1 hour"
 last_checked: "2026-12-19"

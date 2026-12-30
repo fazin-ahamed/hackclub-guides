@@ -8,6 +8,7 @@ source: "https://github.com/hackclub/haxmas/blob/main/src/content/day-9.md"
 topics: ["Terminal"]
 category: "Terminal apps"
 languages: ["Python"]
+ysws: haxmas
 difficulty: intermediate
 time: "2 hours"
 finish: false

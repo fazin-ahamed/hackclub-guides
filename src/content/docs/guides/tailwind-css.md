@@ -7,6 +7,7 @@ authors:
 source: "https://docs.google.com/presentation/d/e/2PACX-1vRzZoNoMDwq340x6XvRoZqSOLxQ2tJk3w-t1_hH9CI4XRNzF-34hydf4bZ1lEFX9gKyxp1ANrnfSxDR/pub"
 topics: [Web]
 languages: ["HTML", "CSS"]
+ysws: grub
 difficulty: beginner
 time: "45 minutes"
 finish: false

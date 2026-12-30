@@ -8,6 +8,7 @@ source: "https://dongle.hackclub.com/guide"
 topics: ["PCB", "Hardware"]
 category: "Boards to build"
 languages: ["C++"]
+ysws: dongle
 difficulty: intermediate
 time: "5 hours"
 finish: false

@@ -7,6 +7,7 @@ authors:
 source: "https://github.com/hackclub/bitstream/blob/main/website/app/tutorials/stripes/page.tsx"
 topics: [Hardware, Software]
 languages: ["Verilog"]
+ysws: bitstream
 difficulty: beginner
 time: "45 minutes"
 finish: false

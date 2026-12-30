@@ -8,6 +8,7 @@ source: "https://keyframe.hackclub.com/docs/p5js/"
 topics: ["Web"]
 category: "Graphics and animation"
 languages: ["JavaScript"]
+ysws: keyframe
 difficulty: beginner
 time: "1 hour"
 imported: true

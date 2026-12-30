@@ -8,6 +8,7 @@ source: "https://github.com/hackclub/cmd-k/blob/main/src/routes/guide/windows/+p
 topics: ["Software"]
 category: "Programs to build"
 languages: ["TypeScript", "React"]
+ysws: cmd-k
 difficulty: beginner
 time: "1 hour"
 finish: false

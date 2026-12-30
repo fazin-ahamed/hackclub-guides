@@ -7,6 +7,7 @@ authors:
 source: "https://github.com/hackclub/printboard/blob/main/guides/tinker.html"
 topics: [CAD]
 languages: []
+ysws: printboard
 difficulty: beginner
 time: "30 minutes"
 finish: false

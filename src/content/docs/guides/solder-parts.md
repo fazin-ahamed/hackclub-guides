@@ -9,6 +9,7 @@ topics: ["PCB", "Hardware"]
 category: "Learn PCB design"
 order: 12
 languages: []
+ysws: solder
 difficulty: beginner
 time: "10 minutes"
 finish: false

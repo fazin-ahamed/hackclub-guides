@@ -7,6 +7,7 @@ authors:
 source: "https://waffles-guide.my.canva.site/"
 topics: [Web]
 languages: ["JavaScript", "HTML"]
+ysws: waffles
 difficulty: beginner
 time: "1 hour"
 finish: false

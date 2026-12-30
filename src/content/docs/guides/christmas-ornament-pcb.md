@@ -8,6 +8,7 @@ source: "https://github.com/hackclub/haxmas/blob/main/src/content/day-2.md"
 topics: ["PCB", "Hardware"]
 category: "Boards to build"
 languages: []
+ysws: haxmas
 difficulty: beginner
 time: "1-2 hours"
 finish: false

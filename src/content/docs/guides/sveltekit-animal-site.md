@@ -7,6 +7,7 @@ authors:
 source: "https://github.com/hackclub/The-Zoo/blob/main/zoo.pdf"
 topics: [Web]
 languages: ["Svelte", "JavaScript", "HTML"]
+ysws: the-zoo
 difficulty: intermediate
 time: "2 hours"
 finish: false

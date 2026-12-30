@@ -8,6 +8,7 @@ source: "https://github.com/hackclub/apex/blob/main/real-website/src/content/res
 license: none
 topics: ["Hardware"]
 languages: []
+ysws: apex
 difficulty: beginner
 time: "10 minutes plus test runs"
 finish: false

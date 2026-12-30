@@ -7,6 +7,7 @@ authors:
 source: "https://github.com/hackclub/campfire-overdrive/blob/main/platformer/index.html"
 topics: [Games]
 languages: ["GML"]
+ysws: campfire
 difficulty: beginner
 time: "2 hours"
 finish: false

@@ -7,6 +7,7 @@ authors:
 source: "https://github.com/hackclub/atlantis/blob/main/atlantis/atlantis_site/templates/atlantis_site/guides/designing-for-3dp.html"
 topics: [CAD, Hardware]
 languages: []
+ysws: atlantis
 difficulty: beginner
 time: "30 minutes"
 finish: false

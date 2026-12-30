@@ -8,6 +8,7 @@ source: "https://docs.google.com/document/d/15haQAF_CrDK76eX_rkcP0wP0LHIMHzZbkuA
 topics: ["Web"]
 category: "Graphics and animation"
 languages: ["JavaScript"]
+ysws: polygon
 difficulty: intermediate
 time: "2 hours"
 changed: improved

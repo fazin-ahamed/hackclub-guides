@@ -7,6 +7,7 @@ authors:
 source: "https://github.com/hackclub/haxmas/blob/main/src/content/day-11.md"
 topics: ["Web"]
 languages: ["TypeScript", "CSS"]
+ysws: haxmas
 difficulty: beginner
 time: "2-3 hours"
 finish: false

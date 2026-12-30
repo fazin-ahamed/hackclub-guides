@@ -9,6 +9,7 @@ topics: [Software]
 category: "How computers work"
 order: 21
 languages: ["Assembly"]
+ysws: boot
 difficulty: advanced
 time: "2 hours"
 finish: false

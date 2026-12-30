@@ -8,6 +8,7 @@ authors:
 source: "https://github.com/hackclub/downscale/blob/main/src/routes/guide/+page.svx"
 topics: [Games]
 languages: ["Lua"]
+ysws: downscale
 difficulty: beginner
 time: "2 hours"
 finish: false

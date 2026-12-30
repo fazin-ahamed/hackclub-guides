@@ -4,6 +4,7 @@ description: "Build a Chrome extension that changes Rust to Blazing Fast in the 
 topics: [Web]
 languages: ["JavaScript"]
 tags: ["JavaScript", "Chrome extension", "browser extension"]
+ysws: widget
 difficulty: beginner
 time: "1 hour"
 source: https://github.com/hackclub/widget/blob/main/docs/guides/rust-improvement-engine.md

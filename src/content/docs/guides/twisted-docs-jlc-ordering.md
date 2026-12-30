@@ -3,6 +3,7 @@ title: "Order a PCB with Assembly from JLCPCB"
 description: "Export your EasyEDA design, match the parts and check their placement before ordering an assembled board."
 topics: ["Tools", "Hardware"]
 category: "Hardware"
+ysws: twisted
 difficulty: beginner
 time: "1 hour"
 source: https://github.com/hackclub/twisted-docs/blob/main/content/Hardware/Resources/jlc-ordering.md

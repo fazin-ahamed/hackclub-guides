@@ -10,6 +10,7 @@ credits:
   - { name: "Hack Club Embassy", for: "additional Flask examples and review checklist (MIT)", url: "https://github.com/hackclub/embassy/blob/main/content/guides/flask.md" }
 topics: [Web]
 languages: [Python, Flask]
+ysws: phantom
 difficulty: beginner
 time: "2-3 hours"
 license: MIT

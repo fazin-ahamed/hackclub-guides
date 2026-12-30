@@ -7,6 +7,7 @@ authors:
 source: "https://github.com/hackclub/haxmas/blob/main/src/content/day-6.md"
 topics: ["CAD"]
 languages: []
+ysws: haxmas
 difficulty: beginner
 time: "2 hours"
 finish: false

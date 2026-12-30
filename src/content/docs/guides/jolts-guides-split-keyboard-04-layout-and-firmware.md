@@ -6,6 +6,7 @@ authors:
   - { name: "Aarav J", github: "aaravjhamb" }
 topics: [Hardware, CAD]
 category: "Keyboards and macropads"
+ysws: forge
 difficulty: intermediate
 time: "3 hours"
 source: https://github.com/hackclub/forge/blob/main/guides/split-keyboard/guide.md

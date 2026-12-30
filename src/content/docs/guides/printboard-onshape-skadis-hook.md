@@ -8,6 +8,7 @@ authors:
 source: "https://github.com/hackclub/printboard/blob/main/guides/onshape.html"
 topics: [CAD]
 languages: []
+ysws: printboard
 difficulty: beginner
 time: "30 minutes"
 finish: false

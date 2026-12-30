@@ -7,6 +7,7 @@ authors:
 source: "https://bytebeat.hackclub.com/guide"
 topics: [Software]
 languages: ["JavaScript"]
+ysws: bytebeat
 difficulty: beginner
 time: "1 hour"
 finish: false
