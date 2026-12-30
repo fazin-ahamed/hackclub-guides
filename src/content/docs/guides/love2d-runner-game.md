@@ -9,7 +9,7 @@ topics: [Games]
 languages: ["Lua"]
 ysws: hackmas
 difficulty: beginner
-time: "1-2 hours"
+time: "1 hour"
 finish: false
 imported: true
 changed: improved

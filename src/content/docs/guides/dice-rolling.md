@@ -10,7 +10,7 @@ topics: ["Games"]
 category: "Classic games"
 languages: ["Python"]
 difficulty: beginner
-time: "1 hour"
+time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28fe9-97fc-7c28-8f72-c3db4e9ab140/0screenshot__1424_.png"
 imported: true
 changed: rewritten

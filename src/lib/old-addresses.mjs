@@ -102,7 +102,7 @@ const REVIEWED = {
     /dawgshop /functional_programming_1`,
   '/guides/kaboom-game/': `
     /kaboom`,
-  '/guides/macondo-docs-en-usb-hub-index/': `
+  '/guides/blinky-board-easyeda/': `
     /batch/usb-hub /batch/usb-hub/part-1 /batch/usb-hub/part-2`,
   '/guides/pico-8-maze/': `
     /pacman_game`,

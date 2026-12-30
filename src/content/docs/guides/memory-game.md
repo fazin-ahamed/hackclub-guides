@@ -9,7 +9,7 @@ license: "CC BY-SA 4.0"
 topics: [Games, Web]
 category: "Classic games"
 languages: ["JavaScript", "HTML"]
-difficulty: beginner
+difficulty: intermediate
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/019e0335-b171-7622-9cc4-209aaadda0f3/unknown-9.png"
 imported: true

@@ -7,8 +7,8 @@ authors:
 source: "https://jams.hackclub.com/jam/particle-physics"
 topics: [Web]
 languages: ["JavaScript", "HTML"]
-difficulty: beginner
-time: "30-45 minutes"
+difficulty: intermediate
+time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fed-c4ab-74ac-9dc8-44b537ede360/0particle-physics-summary.png"
 imported: true
 changed: improved

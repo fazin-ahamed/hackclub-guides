@@ -12,7 +12,7 @@ tags: ["xiao esp32-c3"]
 category: "Tamagotchi"
 order: 4
 languages: []
-difficulty: intermediate
+difficulty: beginner
 time: "1 hour"
 build_next: [fallen-tamagotchi-customize-your-board]
 imported: true

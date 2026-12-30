@@ -12,8 +12,8 @@ license: none
 ysws: raspapi
 topics: [Web, Terminal]
 languages: ["Bash", "Python"]
-difficulty: beginner
-time: "30 minutes"
+difficulty: intermediate
+time: "1 hour plus the wait to get in"
 imported: true
 changed: improved
 ---

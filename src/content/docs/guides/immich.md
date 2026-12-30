@@ -12,8 +12,8 @@ ysws: cloudfall
 topics: ["Web"]
 category: "Servers and self-hosting"
 languages: ["Bash"]
-difficulty: beginner
-time: "30 minutes"
+difficulty: intermediate
+time: "45 minutes"
 imported: true
 ---
 

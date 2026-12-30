@@ -13,7 +13,7 @@ ysws: highway
 topics: [CAD]
 category: "Things to design"
 difficulty: beginner
-time: "2-3 hours"
+time: "2 hours"
 imported: true
 ---
 

@@ -10,7 +10,7 @@ topics: ["Software"]
 category: "Data and charts"
 languages: ["Python"]
 difficulty: beginner
-time: "1 hour"
+time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28fef-a6a7-716f-a816-a86acd14ce65/0545f63e3d1003e629450f6017d83582d.jpg"
 imported: true
 changed: improved

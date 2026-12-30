@@ -8,7 +8,7 @@ source: "https://jams.hackclub.com/jam/story-game"
 topics: [Games, Terminal]
 languages: ["Python"]
 difficulty: beginner
-time: "2-3 hours"
+time: "2 hours"
 thumbnail: "https://cdn.hackclub.com/01a28fe5-d5ed-7dcc-a6b1-bfecf67eaf28/story-game.webp"
 slides: "https://www.figma.com/proto/GzkGDAybZ9hO1AHfWMMvAR/CYOA-New-Jam-Presentation?node-id=5-2343&scaling=min-zoom&page-id=0%3A1"
 slides_source: "https://www.figma.com/file/GzkGDAybZ9hO1AHfWMMvAR/CYOA-New-Jam-Presentation?node-id=0%3A1"

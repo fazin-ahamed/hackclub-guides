@@ -9,7 +9,7 @@ topics: [Bots, Tools]
 languages: ["Python"]
 ysws: hackmas
 difficulty: beginner
-time: "30-60 minutes"
+time: "45 minutes"
 finish: false
 imported: true
 changed: rewritten

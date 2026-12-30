@@ -4,7 +4,7 @@ description: Lay out the keyboard switches and route the key matrix traces on yo
 topics: ["Hardware"]
 category: "Keyboards and macropads"
 order: 5
-difficulty: advanced
+difficulty: intermediate
 time: "3 hours"
 source: https://github.com/hackclub/jolts/blob/main/content/guides/keeb/05-pcb.mdx
 license: none

@@ -8,7 +8,7 @@ source: "https://jams.hackclub.com/jam/3d-website"
 topics: [Web]
 languages: ["HTML", "CSS", "JavaScript"]
 difficulty: beginner
-time: "90 minutes"
+time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28fe7-3bbc-742f-afe3-3fcaecd786d0/0slide_16_9_-_1thumbnail.png"
 imported: true
 slides: "https://www.figma.com/proto/mxwZ1xrkPSWKDvU3VTX9Au/Hackaccino-Slides?page-id=0%3A1&node-id=1-2&scaling=contain&content-scaling=fixed"

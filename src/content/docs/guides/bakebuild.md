@@ -9,7 +9,7 @@ source: "https://jams.hackclub.com/jam/bakebuild"
 topics: [CAD]
 category: "Things to design"
 difficulty: beginner
-time: "1-2 hours"
+time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fe8-06d1-77cd-82bd-804fe686c3dd/0slide1.jpg"
 video: "https://youtu.be/-7EXgKwnPW8"
 imported: true

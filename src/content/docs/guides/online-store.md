@@ -9,7 +9,7 @@ topics: [Web]
 category: "Websites and CSS"
 languages: ["Figma"]
 difficulty: beginner
-time: "45 minutes"
+time: "2 hours"
 thumbnail: "https://cdn.hackclub.com/01a28fed-53a4-710e-bc09-bf139fc9bdfa/0000image__3___1__50.webp"
 imported: true
 slides: "https://www.figma.com/proto/ZZtBSywMbFgI8T3NWVWXP7/Online-Store-Odyssey?page-id=0%3A1&node-id=8-2&scaling=contain"

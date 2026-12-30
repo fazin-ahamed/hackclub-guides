@@ -9,7 +9,7 @@ license: "CC BY-SA 4.0"
 topics: [Web]
 category: "Frameworks"
 languages: ["JavaScript"]
-difficulty: beginner
+difficulty: intermediate
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28fee-93b5-7159-a41f-179ebf8ed469/0image.png"
 imported: true

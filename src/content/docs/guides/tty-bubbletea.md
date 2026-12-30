@@ -10,7 +10,7 @@ ysws: tty
 topics: [Terminal]
 category: "Terminal apps"
 languages: ["Go"]
-difficulty: beginner
+difficulty: intermediate
 time: "1 hour"
 imported: true
 changed: improved

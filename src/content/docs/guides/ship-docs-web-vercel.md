@@ -8,7 +8,7 @@ source: "https://github.com/hackclub/ship/blob/main/content/docs/web/vercel.mdx"
 topics: [Web]
 languages: []
 difficulty: beginner
-time: "30 minutes"
+time: "15 minutes"
 finish: false
 imported: true
 ---

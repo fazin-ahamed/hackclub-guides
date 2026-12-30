@@ -9,8 +9,8 @@ source: "https://workshops.hackclub.com/quotes_generator/"
 license: "CC BY-SA 4.0"
 topics: [Web]
 languages: ["JavaScript"]
-difficulty: beginner
-time: "1 hour"
+difficulty: intermediate
+time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28fef-c1cf-7db5-aed3-e27e874c3911/0quotes-generator.png"
 imported: true
 last_checked: "2026-12-19"

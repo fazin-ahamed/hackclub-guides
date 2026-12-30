@@ -11,7 +11,7 @@ topics: ["Tools"]
 category: "Hardware"
 languages: []
 difficulty: beginner
-time: "20 minutes"
+time: "30 minutes"
 finish: false
 imported: true
 changed: rewritten

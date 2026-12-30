@@ -10,7 +10,7 @@ topics: [Web]
 category: "Web apps"
 languages: ["HTML", "CSS", "JavaScript"]
 difficulty: beginner
-time: "1 hour"
+time: "45 minutes"
 imported: true
 ---
 

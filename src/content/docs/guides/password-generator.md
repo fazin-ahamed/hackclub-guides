@@ -10,7 +10,7 @@ topics: [Web]
 category: "Web apps"
 languages: ["HTML", "JavaScript", "CSS"]
 difficulty: beginner
-time: "1 hour"
+time: "45 minutes"
 thumbnail: "https://cdn.hackclub.com/01a28fed-c717-77df-b485-d8905bb2cb9f/0sample-demo.png"
 imported: true
 changed: improved

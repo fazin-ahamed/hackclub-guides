@@ -9,7 +9,7 @@ topics: [Web]
 languages: ["JavaScript"]
 ysws: pulsewidth
 difficulty: advanced
-time: "4 hours"
+time: "5 hours"
 finish: false
 imported: true
 ---

@@ -10,7 +10,7 @@ topics: [Games]
 category: "Games in the terminal"
 languages: ["C#"]
 difficulty: beginner
-time: "1 hour"
+time: "1.5 hours"
 thumbnail: "https://cdn.hackclub.com/01a28fe8-09aa-7b91-b9f2-9222e9a150a9/0screenshot__1442_.png"
 imported: true
 changed: improved

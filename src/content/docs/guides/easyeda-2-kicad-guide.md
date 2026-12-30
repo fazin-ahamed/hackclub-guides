@@ -12,7 +12,7 @@ ysws: highway
 topics: ["PCB", "Hardware"]
 category: "Learn PCB design"
 languages: [Bash]
-difficulty: beginner
+difficulty: intermediate
 time: "30 minutes"
 imported: true
 changed: rewritten

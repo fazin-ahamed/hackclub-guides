@@ -6,7 +6,7 @@ category: "Start here"
 order: 3
 languages: [JavaScript]
 difficulty: beginner
-time: "1 hour"
+time: "45 minutes"
 source: https://github.com/hackclub/guide-to-web-dev/blob/main/guide/03-javascript-basics.md
 license: none
 ---

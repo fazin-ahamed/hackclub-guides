@@ -4,7 +4,7 @@ description: "Build an editor extension that tracks your coding time for Hackati
 topics: ["Tools"]
 category: "Software"
 difficulty: advanced
-time: "3-5 hours"
+time: "1.5 hours"
 source: https://github.com/hackclub/ship/blob/main/content/docs/extenstions/hackatime.mdx
 license: none
 changed: improved

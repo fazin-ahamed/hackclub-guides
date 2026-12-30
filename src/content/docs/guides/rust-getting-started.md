@@ -8,8 +8,8 @@ source: "https://rust.resolution.hackclub.com/guides/getting-started"
 ysws: resolution
 topics: [Terminal]
 languages: ["Rust"]
-difficulty: beginner
-time: "2 hours"
+difficulty: intermediate
+time: "1 hour"
 finish: false
 imported: true
 ---

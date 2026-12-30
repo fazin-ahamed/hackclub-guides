@@ -10,7 +10,7 @@ topics: [Web]
 category: "Web apps"
 languages: ["HTML", "JavaScript", "CSS"]
 difficulty: beginner
-time: "1 hour"
+time: "1.5 hours"
 thumbnail: "https://cdn.hackclub.com/01a28ff3-22d7-7c4e-8ae2-9e81d6c9fedd/0weather-app.png"
 imported: true
 last_checked: 2026-12-19

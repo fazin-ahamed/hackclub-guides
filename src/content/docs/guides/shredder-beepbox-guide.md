@@ -11,7 +11,7 @@ topics: ["Games", "Tools"]
 category: "Music and sound"
 languages: []
 difficulty: beginner
-time: "30 minutes"
+time: "45 minutes"
 finish: false
 imported: true
 changed: improved

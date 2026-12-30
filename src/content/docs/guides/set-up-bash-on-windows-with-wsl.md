@@ -10,7 +10,7 @@ ysws: bashed
 topics: [Terminal]
 category: "Start here"
 difficulty: beginner
-time: "30 minutes"
+time: "1 hour"
 imported: true
 ---
 

@@ -12,7 +12,7 @@ license: none
 ysws: raspapi
 topics: [Web]
 languages: ["TypeScript", "SQL", "Bash"]
-difficulty: beginner
+difficulty: intermediate
 time: "1 hour"
 imported: true
 last_checked: 2026-12-19

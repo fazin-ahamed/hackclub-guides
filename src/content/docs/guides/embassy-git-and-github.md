@@ -9,7 +9,7 @@ ysws: embassy
 topics: [Tools]
 languages: ["Git"]
 difficulty: beginner
-time: "20 minutes"
+time: "30 minutes"
 finish: false
 imported: true
 changed: rewritten

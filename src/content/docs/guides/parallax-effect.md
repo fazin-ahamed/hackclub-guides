@@ -10,7 +10,7 @@ topics: [Web]
 category: "Websites and CSS"
 languages: ["JavaScript", "HTML"]
 difficulty: beginner
-time: "45 minutes"
+time: "30 minutes"
 thumbnail: "https://cdn.hackclub.com/01a2b494-fc81-749f-8513-93013577881c/image_from_ios.jpg"
 imported: true
 last_checked: "2026-12-27"

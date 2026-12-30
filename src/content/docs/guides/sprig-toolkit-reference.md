@@ -9,7 +9,7 @@ ysws: sprig
 topics: [Games]
 languages: ["JavaScript"]
 difficulty: beginner
-time: "30 minutes"
+time: "15 minutes"
 finish: false
 imported: true
 ---

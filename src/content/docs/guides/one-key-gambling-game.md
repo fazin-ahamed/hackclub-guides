@@ -9,7 +9,7 @@ topics: [Web, Games]
 languages: ["HTML", "CSS", "JavaScript"]
 ysws: onekey
 difficulty: beginner
-time: "1 hour"
+time: "1.5 hours"
 finish: false
 imported: true
 ---

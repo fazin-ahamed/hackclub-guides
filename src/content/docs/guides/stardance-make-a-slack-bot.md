@@ -10,7 +10,7 @@ ysws: stardance
 topics: ["Bots"]
 languages: ["JavaScript"]
 difficulty: intermediate
-time: "1 hour 30 minutes"
+time: "2 hours"
 finish: false
 imported: true
 ---

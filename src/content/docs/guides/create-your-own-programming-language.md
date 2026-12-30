@@ -11,7 +11,7 @@ topics: ["Software"]
 category: "Build a language or engine"
 order: 1
 languages: [JavaScript]
-difficulty: advanced
+difficulty: intermediate
 time: "30 minutes"
 imported: true
 build_next: [easel-writing-a-lexer]

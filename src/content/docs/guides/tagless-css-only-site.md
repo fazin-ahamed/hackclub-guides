@@ -9,7 +9,7 @@ ysws: tagless
 topics: [Web]
 languages: ["CSS"]
 difficulty: intermediate
-time: "45 minutes"
+time: "1 hour"
 finish: false
 imported: true
 ---

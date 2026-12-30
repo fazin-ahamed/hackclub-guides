@@ -10,7 +10,7 @@ topics: ["Software"]
 category: "Programs to build"
 languages: ["Python"]
 difficulty: beginner
-time: "45-60 minutes"
+time: "1 hour"
 imported: true
 last_checked: 2026-12-18
 changed: improved

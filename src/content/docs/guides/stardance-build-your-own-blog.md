@@ -11,7 +11,7 @@ topics: ["Web"]
 category: "Websites and CSS"
 languages: ["TypeScript"]
 difficulty: advanced
-time: "7 hours"
+time: "4 hours"
 finish: false
 imported: true
 changed: improved

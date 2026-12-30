@@ -12,8 +12,8 @@ tags: ["xiao esp32-c3", "arduino"]
 category: "Tamagotchi"
 order: 7
 languages: ["C++"]
-difficulty: intermediate
-time: "30 minutes"
+difficulty: beginner
+time: "15 minutes"
 build_next: [fallen-firmware-set-up-the-pet]
 imported: true
 changed: rewritten

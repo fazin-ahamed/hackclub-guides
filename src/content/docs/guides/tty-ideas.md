@@ -11,7 +11,7 @@ topics: [Terminal]
 category: "Terminal apps"
 tags: ["Project ideas", "Reference"]
 difficulty: beginner
-time: "30 minutes"
+time: "10 minutes"
 imported: true
 finish: false
 last_checked: 2026-12-19

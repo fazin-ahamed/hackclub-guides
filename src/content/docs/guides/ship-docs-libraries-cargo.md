@@ -8,7 +8,7 @@ source: "https://github.com/hackclub/ship/blob/main/content/docs/libraries/cargo
 topics: [Software]
 languages: ["Rust"]
 difficulty: intermediate
-time: "1 hour"
+time: "45 minutes"
 finish: false
 imported: true
 changed: rewritten

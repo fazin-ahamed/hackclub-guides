@@ -13,7 +13,7 @@ topics: ["Hardware", "Terminal"]
 category: "Robotics"
 order: 3
 languages: [Bash, Python]
-difficulty: beginner
+difficulty: intermediate
 time: "1 hour"
 imported: true
 finish: false

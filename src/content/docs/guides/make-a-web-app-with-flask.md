@@ -11,8 +11,8 @@ credits:
 topics: [Web]
 languages: [Python, Flask]
 ysws: phantom
-difficulty: beginner
-time: "2-3 hours"
+difficulty: intermediate
+time: "2 hours"
 license: MIT
 source: "https://github.com/purestellenium/phantom"
 last_checked: 2026-12-19

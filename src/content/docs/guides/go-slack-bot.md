@@ -10,7 +10,7 @@ ysws: go-ship
 topics: [Bots]
 languages: [Go]
 difficulty: intermediate
-time: "3-4 hours"
+time: "2 hours"
 imported: true
 ---
 

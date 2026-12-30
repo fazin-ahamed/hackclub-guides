@@ -9,7 +9,7 @@ topics: [Web]
 languages: ["Svelte", "JavaScript", "HTML"]
 ysws: the-zoo
 difficulty: intermediate
-time: "2 hours"
+time: "1 hour"
 finish: false
 imported: true
 changed: rewritten

@@ -10,7 +10,7 @@ license: "CC BY-SA 4.0"
 topics: [Games]
 category: "Games in the terminal"
 languages: ["Java"]
-difficulty: beginner
+difficulty: intermediate
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a28feb-c757-729d-abbf-8c0d55adef6a/0screen_shot_2020-11-18_at_5.48.30_pm.png"
 imported: true

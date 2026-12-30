@@ -4,7 +4,7 @@ description: "Build a React Native app that runs on your phone, from setup to yo
 topics: [Web]
 languages: ["JavaScript"]
 difficulty: intermediate
-time: "3 hours"
+time: "1 hour"
 source: https://github.com/hackclub/pixl/blob/main/docs/280-react-native.md
 license: MIT
 ysws: pixl

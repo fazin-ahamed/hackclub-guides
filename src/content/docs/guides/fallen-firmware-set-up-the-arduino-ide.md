@@ -12,7 +12,7 @@ tags: ["xiao esp32-c3", "arduino"]
 category: "Tamagotchi"
 order: 6
 languages: ["C++"]
-difficulty: intermediate
+difficulty: beginner
 time: "30 minutes"
 build_next: [fallen-firmware-match-the-pins-to-your-schematic]
 imported: true

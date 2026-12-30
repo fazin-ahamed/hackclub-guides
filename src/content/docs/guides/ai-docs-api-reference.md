@@ -8,7 +8,7 @@ source: "https://docs.ai.hackclub.com/api/chat-completions.html"
 topics: [AI]
 languages: ["Python", "JavaScript"]
 difficulty: intermediate
-time: "30 minutes"
+time: "10 minutes"
 finish: false
 imported: true
 changed: improved

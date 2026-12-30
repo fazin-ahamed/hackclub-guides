@@ -11,7 +11,7 @@ topics: ["Games"]
 category: "Sprig"
 languages: ["JavaScript"]
 difficulty: beginner
-time: "1 hour 30 minutes"
+time: "1 hour"
 finish: false
 imported: true
 changed: improved

@@ -11,7 +11,7 @@ license: none
 ysws: cloudfall
 topics: [Web, Terminal]
 languages: ["Bash", "YAML"]
-difficulty: beginner
+difficulty: intermediate
 time: "30 minutes"
 imported: true
 changed: rewritten

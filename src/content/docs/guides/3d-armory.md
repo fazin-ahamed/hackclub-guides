@@ -8,8 +8,8 @@ source: "https://jams.hackclub.com/batch/3d-armory"
 topics: [CAD]
 category: "Learn CAD"
 languages: ["CAD"]
-difficulty: intermediate
-time: "1-2 hours"
+difficulty: beginner
+time: "1.5 hours"
 thumbnail: "https://cdn.hackclub.com/01a28fe6-959e-7a3d-90ae-15aae36dfce2/0000image__4___1__50.webp"
 imported: true
 parts:

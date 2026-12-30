@@ -10,7 +10,7 @@ ysws: go-ship
 topics: [Web]
 languages: [Go, HTML, CSS, SQL]
 difficulty: intermediate
-time: "2-3 hours"
+time: "2 hours"
 imported: true
 last_checked: 2026-12-19
 ---

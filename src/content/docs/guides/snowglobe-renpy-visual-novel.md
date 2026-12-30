@@ -9,7 +9,7 @@ ysws: snowglobe
 topics: [Games]
 languages: ["Python", "Ren'Py"]
 difficulty: beginner
-time: "2 to 3 hours"
+time: "2 hours"
 finish: false
 imported: true
 changed: improved

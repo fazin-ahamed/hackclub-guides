@@ -11,8 +11,8 @@ license: none
 ysws: raspapi
 topics: [Web]
 languages: ["Go", "Bash", "HTML"]
-difficulty: beginner
-time: "30 minutes"
+difficulty: intermediate
+time: "1 hour"
 imported: true
 last_checked: 2026-12-19
 changed: improved

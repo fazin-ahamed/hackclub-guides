@@ -11,7 +11,7 @@ tags: ["raspberry pi"]
 category: "Raspberry Pi"
 order: 1
 difficulty: beginner
-time: "1.5 hours"
+time: "1 hour"
 imported: true
 changed: rewritten
 ---

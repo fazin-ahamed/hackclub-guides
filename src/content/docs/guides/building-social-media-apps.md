@@ -8,7 +8,7 @@ source: "https://jams.hackclub.com/jam/building-social-media-apps"
 topics: [Web]
 languages: ["JavaScript", "HTML"]
 difficulty: intermediate
-time: "2 hours"
+time: "1.5 hours"
 thumbnail: "https://cdn.hackclub.com/01a28fe8-5564-741f-8b6f-21eb51df2b93/0000slide_16_9_-_3__1__50.webp"
 imported: true
 last_checked: "2026-12-19"

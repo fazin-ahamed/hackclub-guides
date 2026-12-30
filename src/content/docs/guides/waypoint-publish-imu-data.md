@@ -12,7 +12,7 @@ category: "Robotics"
 order: 7
 languages: ["Python"]
 difficulty: advanced
-time: "3 hours"
+time: "2 hours"
 finish: false
 imported: true
 ---

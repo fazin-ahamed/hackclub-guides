@@ -9,7 +9,7 @@ ysws: playground
 topics: [Games]
 languages: ["GDScript"]
 difficulty: intermediate
-time: "1 hour"
+time: "10 minutes per feature"
 finish: false
 imported: true
 ---

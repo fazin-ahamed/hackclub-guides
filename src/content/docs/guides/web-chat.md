@@ -8,7 +8,7 @@ source: "https://workshops.hackclub.com/web_chat/"
 license: "CC BY-SA 4.0"
 topics: [Web]
 languages: ["JavaScript", "HTML", "CSS"]
-difficulty: advanced
+difficulty: intermediate
 time: "2 hours"
 thumbnail: "https://cdn.hackclub.com/01a29d4e-6e91-7227-a4a1-9434e4be4b1b/2cover.png"
 imported: true

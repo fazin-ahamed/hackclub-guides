@@ -8,7 +8,7 @@ ysws: trek
 topics: ["Tools", "Hardware"]
 category: "Other"
 difficulty: beginner
-time: "30 minutes"
+time: "15 minutes"
 changed: improved
 ---
 

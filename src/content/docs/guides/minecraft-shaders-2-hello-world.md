@@ -11,8 +11,8 @@ category: "Minecraft"
 order: 12
 languages: ["GLSL"]
 ysws: lumen
-difficulty: beginner
-time: "30 minutes"
+difficulty: intermediate
+time: "45 minutes"
 finish: false
 imported: true
 ---

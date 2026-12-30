@@ -9,7 +9,7 @@ topics: [AI, Clubs]
 category: "Use AI in your apps"
 languages: ["HTML", "JavaScript"]
 difficulty: intermediate
-time: "1.5-2 hours"
+time: "1.5 hours"
 thumbnail: "https://cdn.hackclub.com/01a28fe7-65c1-7c95-bd71-d8e020addff5/00000image__2___1_-2_50.webp"
 imported: true
 slides: "https://www.figma.com/proto/eT0znn6hYdESlhCSfmmwBG/Untitled?node-id=1-2&scaling=contain&page-id=0%3A1"

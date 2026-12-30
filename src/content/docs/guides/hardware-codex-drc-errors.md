@@ -11,7 +11,7 @@ license: MIT
 topics: ["PCB", "Hardware"]
 category: "Learn PCB design"
 difficulty: beginner
-time: "1 hour"
+time: "15 minutes"
 imported: true
 finish: false
 ---

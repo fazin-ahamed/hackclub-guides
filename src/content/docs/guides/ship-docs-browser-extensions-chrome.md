@@ -8,8 +8,8 @@ authors:
 source: "https://github.com/hackclub/ship/blob/main/content/docs/browser-extensions/chrome.mdx"
 topics: [Web, Software]
 languages: ["JavaScript"]
-difficulty: beginner
-time: "1 hour"
+difficulty: intermediate
+time: "45 minutes plus the review"
 finish: false
 imported: true
 changed: rewritten

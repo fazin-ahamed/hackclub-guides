@@ -12,7 +12,7 @@ ysws: highway
 topics: ["Tools", "Hardware"]
 category: "Hardware"
 difficulty: beginner
-time: "30 minutes"
+time: "20 minutes"
 imported: true
 finish: false
 changed: rewritten

@@ -8,7 +8,7 @@ source: "https://workshops.hackclub.com/kuizzy/"
 license: "CC BY-SA 4.0"
 topics: [Web]
 languages: ["JavaScript"]
-difficulty: beginner
+difficulty: intermediate
 time: "2-3 hours"
 last_checked: "2026-12-19"
 imported: true

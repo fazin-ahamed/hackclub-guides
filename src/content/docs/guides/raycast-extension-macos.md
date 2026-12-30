@@ -10,7 +10,7 @@ category: "Programs to build"
 languages: ["TypeScript", "React"]
 ysws: cmd-k
 difficulty: beginner
-time: "1 hour"
+time: "45 minutes"
 finish: false
 imported: true
 changed: improved

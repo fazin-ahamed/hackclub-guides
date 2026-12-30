@@ -8,7 +8,7 @@ source: "https://workshops.hackclub.com/whackamole/"
 license: "CC BY-SA 4.0"
 topics: [Games]
 languages: ["JavaScript", "HTML", "CSS"]
-difficulty: beginner
+difficulty: intermediate
 time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a29d4e-2270-7a90-b390-224421d629a2/0whackamole_.png"
 imported: true

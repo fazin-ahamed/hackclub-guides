@@ -6,7 +6,7 @@ topics: ["Hardware"]
 category: "Keyboards and macropads"
 order: 1
 difficulty: beginner
-time: "1 hour"
+time: "30 minutes"
 source: https://github.com/hackclub/jolts/blob/main/content/guides/keeb/01-planning.mdx
 license: none
 changed: improved

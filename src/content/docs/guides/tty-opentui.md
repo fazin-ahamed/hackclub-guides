@@ -10,8 +10,8 @@ ysws: tty
 topics: [Terminal, Web]
 category: "Terminal apps"
 languages: ["TypeScript", "Bash"]
-difficulty: beginner
-time: "30 minutes"
+difficulty: intermediate
+time: "45 minutes"
 imported: true
 changed: improved
 ---

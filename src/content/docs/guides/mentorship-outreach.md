@@ -9,7 +9,7 @@ license: "CC BY-SA 4.0"
 topics: [Clubs]
 category: "Meetings and events"
 difficulty: beginner
-time: "45 minutes"
+time: "30 minutes"
 imported: true
 finish: false
 changed: improved

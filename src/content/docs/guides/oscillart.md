@@ -8,7 +8,7 @@ source: "https://jams.hackclub.com/batch/oscillart"
 topics: [Web]
 languages: ["JavaScript"]
 difficulty: intermediate
-time: "6 hours"
+time: "4 hours"
 thumbnail: "https://cdn.hackclub.com/019d2aa3-7ee7-73e0-9120-3612498d8ee4/2026_03_26_0i5_Kleki%20(1).png"
 video: "https://cdn.hackclub.com/01a2b69c-9e43-79e9-866b-f635816fe58d/DEMO.mp4"
 imported: true

@@ -11,7 +11,7 @@ topics: ["Hardware"]
 category: "Start here"
 languages: []
 difficulty: beginner
-time: "1 hour"
+time: "30 minutes"
 finish: false
 imported: true
 changed: improved

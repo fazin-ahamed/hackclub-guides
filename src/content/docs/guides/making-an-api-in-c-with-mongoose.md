@@ -12,8 +12,8 @@ license: none
 ysws: raspapi
 topics: [Web]
 languages: ["C", "Bash"]
-difficulty: beginner
-time: "1 hour"
+difficulty: intermediate
+time: "1.5 hours"
 last_checked: "2026-12-19"
 imported: true
 changed: improved

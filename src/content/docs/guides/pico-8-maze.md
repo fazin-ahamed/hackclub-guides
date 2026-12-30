@@ -10,7 +10,7 @@ topics: [Games]
 category: "Game engines"
 languages: ["Lua"]
 difficulty: beginner
-time: "45 minutes"
+time: "30 minutes"
 thumbnail: "https://cdn.hackclub.com/019e032e-4562-7e70-ac42-1b314388f49a/maze.png"
 imported: true
 ---

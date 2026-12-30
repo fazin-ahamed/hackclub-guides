@@ -9,7 +9,7 @@ license: "CC BY-SA 4.0"
 topics: [Bots]
 languages: ["Rust"]
 difficulty: advanced
-time: "2 hours"
+time: "4 hours"
 thumbnail: "https://cdn.hackclub.com/01a28fe9-e06f-7622-b2c7-e8f1c71f8ba3/0poll-bot-example.gif"
 imported: true
 ---

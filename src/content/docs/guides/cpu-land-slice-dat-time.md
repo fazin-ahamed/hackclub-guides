@@ -11,7 +11,7 @@ category: "How computers work"
 order: 2
 languages: []
 difficulty: intermediate
-time: "1 hour"
+time: "15 minutes"
 finish: false
 imported: true
 license: MIT

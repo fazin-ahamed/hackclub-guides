@@ -8,7 +8,7 @@ source: "https://jams.hackclub.com/jam/kaboom-game"
 topics: [Games, Web]
 languages: ["JavaScript"]
 difficulty: intermediate
-time: "30 minutes"
+time: "1 hour"
 thumbnail: "https://cdn.hackclub.com/01a29d47-f458-753b-959e-7a2d8e2aeb2f/0kaboom.gif"
 imported: true
 changed: improved

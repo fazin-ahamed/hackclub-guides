@@ -11,8 +11,8 @@ topics: ["Software"]
 tags: ["blot"]
 category: "Blot drawings"
 languages: ["JavaScript"]
-difficulty: beginner
-time: "30 minutes"
+difficulty: intermediate
+time: "45 minutes"
 finish: false
 imported: true
 ---

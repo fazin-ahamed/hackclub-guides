@@ -6,8 +6,8 @@ authors:
   - { name: "Macondo" }
 ysws: macondo
 topics: [Web]
-difficulty: beginner
-time: "1-1.5 hours"
+difficulty: intermediate
+time: "1.5 hours"
 source: "https://macondo.hackclub.com/docs/api-homepage"
 last_checked: "2026-12-19"
 ---

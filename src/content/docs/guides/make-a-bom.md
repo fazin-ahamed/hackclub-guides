@@ -13,7 +13,7 @@ ysws: blueprint
 topics: ["Tools", "Hardware"]
 category: "Hardware"
 difficulty: beginner
-time: "30 minutes"
+time: "20 minutes"
 last_checked: "2026-12-19"
 imported: true
 ---

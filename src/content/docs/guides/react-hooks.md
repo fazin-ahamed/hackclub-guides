@@ -9,7 +9,7 @@ license: "CC BY-SA 4.0"
 topics: [Web]
 category: "Frameworks"
 languages: ["JavaScript"]
-difficulty: beginner
+difficulty: intermediate
 time: "45 minutes"
 imported: true
 last_checked: "2026-12-19"

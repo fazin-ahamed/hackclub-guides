@@ -9,7 +9,7 @@ ysws: stardance
 topics: [Tools]
 languages: ["Shell"]
 difficulty: beginner
-time: "10 minutes"
+time: "15 minutes"
 finish: false
 imported: true
 ---

@@ -10,7 +10,7 @@ topics: [CAD]
 languages: []
 ysws: printboard
 difficulty: beginner
-time: "30 minutes"
+time: "1 hour"
 finish: false
 imported: true
 changed: rewritten

@@ -11,7 +11,7 @@ topics: [Web]
 languages: ["HTML", "CSS", "Ruby"]
 ysws: tonic
 difficulty: beginner
-time: "3 hours"
+time: "2 hours"
 finish: false
 imported: true
 license: MIT

@@ -11,7 +11,7 @@ license: MIT
 topics: ["Tools", "Hardware"]
 category: "Hardware"
 difficulty: beginner
-time: "30 minutes"
+time: "15 minutes"
 imported: true
 finish: false
 ---

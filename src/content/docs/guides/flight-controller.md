@@ -13,7 +13,7 @@ languages: [C, Python]
 category: "Boards to build"
 tags: ["stm32"]
 difficulty: advanced
-time: "4+ hours"
+time: "15 hours"
 imported: true
 changed: improved
 ---

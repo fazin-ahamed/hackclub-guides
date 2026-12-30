@@ -8,8 +8,8 @@ source: "https://workshops.hackclub.com/react_calculator/"
 license: "CC BY-SA 4.0"
 topics: [Web]
 languages: ["JavaScript"]
-difficulty: beginner
-time: "1 hour"
+difficulty: intermediate
+time: "1.5 hours"
 thumbnail: "https://cdn.hackclub.com/01a28fef-d0d9-7151-b225-4f338d39cfca/0screen_shot_2020-11-30_at_5.43.36_pm.png"
 imported: true
 ---

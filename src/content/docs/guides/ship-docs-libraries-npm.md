@@ -9,7 +9,7 @@ source: "https://github.com/hackclub/ship/blob/main/content/docs/libraries/npm.m
 topics: [Software]
 languages: ["JavaScript"]
 difficulty: beginner
-time: "1 hour"
+time: "45 minutes"
 finish: false
 imported: true
 changed: improved

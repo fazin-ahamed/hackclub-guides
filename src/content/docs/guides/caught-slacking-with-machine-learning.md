@@ -9,7 +9,7 @@ ysws: haggle
 topics: [AI]
 languages: [Python]
 difficulty: advanced
-time: "6-10 hours"
+time: "6 hours"
 imported: true
 changed: improved
 ---

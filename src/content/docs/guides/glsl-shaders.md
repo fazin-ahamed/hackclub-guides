@@ -9,7 +9,7 @@ topics: ["Software"]
 category: "Graphics and art"
 languages: ["GLSL", "C"]
 difficulty: advanced
-time: "60 minutes"
+time: "1.5 hours"
 thumbnail: "https://cdn.hackclub.com/01a28feb-7904-706c-a845-d166c5bd85fe/00render-min.gif"
 imported: true
 slides: "https://www.figma.com/proto/KTFep6bY1tTuoI72RPVKrJ/GLSL-Fractals?page-id=0%3A1&node-id=103-2&scaling=contain"

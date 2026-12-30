@@ -9,7 +9,7 @@ source: "https://hackcraft.hackclub.com/guide"
 ysws: hackcraft
 topics: [Games]
 languages: ["Java"]
-difficulty: beginner
+difficulty: intermediate
 time: "1 hour"
 finish: false
 imported: true

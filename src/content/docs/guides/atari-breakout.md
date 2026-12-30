@@ -9,8 +9,8 @@ license: "CC BY-SA 4.0"
 topics: [Games, Web]
 category: "Classic games"
 languages: ["JavaScript", "HTML"]
-difficulty: beginner
-time: "45 minutes"
+difficulty: intermediate
+time: "1.5 hours"
 thumbnail: "https://cdn.hackclub.com/01a28fe7-e862-72bd-acee-417cb1a40dc4/0atari_breakout_workshop_cover_image.png"
 imported: true
 last_checked: "2026-12-19"
