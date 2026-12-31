@@ -392,7 +392,7 @@ const Picture = ({ g, flies }: { g: Card; flies?: boolean }) => {
 const Facts = ({ g, program }: { g: Card; program?: CardProgram }) => (
   <span className="sub">
     {[levelName(g.difficulty), g.time].filter(Boolean).map((x) => <span key={x}>{x}</span>)}
-    {program && <span className="mark" title={`A ${program.name} guide`}>{program.icon && <Plate p={program} />}{program.name}</span>}
+    {program && <span className="mark" title={`Made for ${program.name}`}>{program.icon && <Plate p={program} />}{program.name}</span>}
   </span>
 );
 

@@ -173,15 +173,16 @@ nav.sidebar {
 nav.sidebar ul a.docs-button {
   display: inline-flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box;
   margin-top: 0.5rem; padding: 0.6rem 1rem; border: 1.5px solid var(--hc-red); border-radius: var(--hc-radius-pill);
-  color: var(--hc-red); font-weight: 600; text-decoration: none;
+  color: var(--g-red-text); font-weight: 600; text-decoration: none;
 }
-nav.sidebar ul a.docs-button:hover { background: var(--hc-red); color: var(--g-canvas); }
+nav.sidebar ul a.docs-button > span { flex: none; }
+nav.sidebar ul a.docs-button:hover { background: var(--hc-red-button); color: #fff; }
 /* "Back to the guides" at the foot of the docs sidebar: the same red outline pill, in place of a group of one link. */
 nav.sidebar a.docs-back {
   display: flex; align-items: center; justify-content: center; box-sizing: border-box; margin: 1.5rem 0 0; padding: 0.6rem 1rem;
-  border: 1.5px solid var(--hc-red); border-radius: var(--hc-radius-pill); color: var(--hc-red); font-weight: 600; text-decoration: none;
+  border: 1.5px solid var(--hc-red); border-radius: var(--hc-radius-pill); color: var(--g-red-text); font-weight: 600; text-decoration: none;
 }
-nav.sidebar a.docs-back:hover { background: var(--hc-red); color: var(--g-canvas); }
+nav.sidebar a.docs-back:hover { background: var(--hc-red-button); color: #fff; }
 /* A slim rounded thumb with no arrows, instead of the system's grey bar with its arrow at the top. */
 .sidebar-pane::-webkit-scrollbar { width: 8px; }
 .sidebar-pane::-webkit-scrollbar-track { background: transparent; }
@@ -743,7 +744,7 @@ h2[id], h3[id] { scroll-margin-top: 5rem; }
 :root[data-sheet-open] { overflow: hidden; }
 
 /* Sidebar: the link at the end of a long category, opens the home page filtered to the rest. */
-a.show-more { color: var(--hc-red); font-weight: 600; }
+a.show-more { color: var(--g-red-text); font-weight: 600; }
 
 /* ---------- Phones ----------
    Everything below only applies on a phone-sized screen, so the desktop layout stays as it is. */
