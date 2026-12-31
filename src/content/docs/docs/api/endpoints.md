@@ -3,7 +3,7 @@ title: What you can get
 description: Every address in the guides API and what each one returns.
 ---
 
-Congrats, so you know what an API is now, and don't just need to nod along, but you still don't know how ours works and which address you actually need? No worries, there aren't that many! This page shows you every address, what you get back and which one is the best for your project.
+Congrats, so you know what an API is now, and don't just need to nod along to your friend, but you still don't know how ours works and which address you actually need? No worries, there aren't that many! This page shows you every address, what you get back and which one is the best for your project.
 
 All of them start with `https://workshops.hackclub.com`, and you can see them all in one place by opening [`/api/v1/index.json`](/api/v1/index.json), it's basically the menu of the API. Your code can read it too, so it can find every address by itself.
 
@@ -21,9 +21,11 @@ You want everything at once? (me too) Then you need one of these:
 | [`/api/v1/stats.json`](/api/v1/stats.json) | Only the counts, like how many guides there are and how many of them are for beginners. |
 | [`/api/v1/programs/status/running.json`](/api/v1/programs/status/running.json) | Only the programs that are running right now. Swap `running` for `upcoming` or `ended` to get the others. |
 
-You're wondering what YSWS means? It's short for "You Ship, We Ship". You build a project and ship it, and Hack Club ships you something back, so basically you just build a project and get rewards for building it (very great concept).
+If you're wondering what YSWS means, it's short for "You Ship, We Ship". You build a project and ship it, and Hack Club ships you something back, so basically you just build a project and get rewards for building it (very great concept).
 
-The lists all look the same. The things you asked for are in the square brackets, and there's a bit of extra information above them:
+### What's inside a list
+
+Let's say you open `guides.json`. The first thing you see looks like this:
 
 ```json
 {
@@ -34,9 +36,13 @@ The lists all look the same. The things you asked for are in the square brackets
 }
 ```
 
-`count` tells you how many there are, and `generatedAt` tells you when the site was last built.
+The guides you asked for are all in the square brackets at the bottom. The lines above just tell you something about the list, so `generatedAt` is when the site was last built, and `count` is how many guides are in there. And then there's some more info you don't need to know right now.
 
-`stats.json` looks a bit different, because it has no list in it, just the counts:
+The best part is that `programs.json` and `topics.json` look exactly the same, only `guides` turns into `programs` or `topics`. So once your code can read one list, it can read all of them.
+
+### What's inside stats.json
+
+But what if you don't need the guides at all, and just want to know how many there are? Then downloading the whole list would be a waste, and that's why we have `stats.json`. It leaves out the list and only gives you the counts:
 
 ```json
 {
@@ -54,13 +60,15 @@ The lists all look the same. The things you asked for are in the square brackets
 }
 ```
 
-And yes, the counts you see here are the real ones, they update by themselves, cool right? In `catalog.json` you get the same counts under `stats`, and then the three lists below them.
+These are the real counts by the way, they update by themselves, live on the site, cool right?
 
-You added up `byDifficulty` and it's less than `guideCount` for some reason? Then the site has some guides that are just links to other pages. Those don't need a difficulty, so they only show up in `byType` as `link`.
+At the top you get the totals, like {{guideCount}} guides. The three lines at the bottom then split those totals up, so `byDifficulty` tells you that {{byDifficulty.beginner}} of the guides are for beginners. Sometimes the three difficulties add up to less than `guideCount`, and that's not a bug. Some guides are just a link to another page, and those don't need a difficulty.
+
+And if you want both, the lists and the counts, then `catalog.json` is the one for you. It starts with the same counts, and all three lists come right after them. Great, right? APIs really are the greatest invention of all time.
 
 ### How big is each one?
 
-You just want to know how many guides there are? Then please use `stats.json`, it's tiny. For a search box I would advise you to use `search-index.json`, because it's less than half the size of `guides.json`. You can find the exact sizes in [How fresh is the data](/docs/api/how-fresh-is-the-data/), and it also shows you how to download less.
+With everything in it, `catalog.json` is also the biggest file, so please only download it if you really need all of it. `stats.json` is tiny, so you can call that one without thinking about it. For a search box I would advise you to use `search-index.json`, because it's less than half the size of `guides.json`. You can find the exact sizes in [How fresh is the data](/docs/api/how-fresh-is-the-data/), and it also shows you how to download less.
 
 ## One item
 
@@ -97,9 +105,9 @@ One more thing, a guide can have more than one topic, and then it shows up in th
 
 ## The text of a guide
 
-You don't just want to know about a guide, you want the whole text? Sure! Every guide has an address under `markdown`, and there you get all of it as plain text. It's just the normal address of the guide with `.md` at the end, like [`/guides/atari-breakout.md`](/guides/atari-breakout.md). Great if you want to read guides in your terminal, or give one to an AI.
+You don't just want to know about a guide, you want the whole text, for some reason? Sure! Every guide has an address under `markdown`, and there you get all of it as plain text. It's just the normal address of the guide with `.md` at the end, like [`/guides/atari-breakout.md`](/guides/atari-breakout.md). Great if you want to read guides in your terminal, or give one to an AI to do agentic stuff with.
 
-You want to show the text on your own site? Then please look at the `license` of the guide first, and always say who wrote it.
+You want to show the text on your own site? Then please look at the `license` of the guide first, and always say who wrote it. Crediting the people who make guides is important, so please do it.
 
 ## Which one to use
 
@@ -120,4 +128,4 @@ You're wondering why we don't just redirect them? The new files look a bit diffe
 
 ## What this doesn't cover
 
-You tried to add something like `?topic=web` to the address? Sadly that does nothing, you just get the same file again. You have to filter in your own code, you're a Hack Clubber after all.
+You tried to add something like `?topic=web` to the address? Yeah, sorry, but that doesn't do anything, you just get the same file again. You have to filter in your own code, you're a Hack Clubber after all.
