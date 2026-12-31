@@ -11,6 +11,7 @@ difficulty: beginner
 time: "45 minutes"
 imported: true
 last_checked: 2026-12-18
+changed: improved
 ---
 
 Updated for current tools (checked 2026-12-18).
@@ -22,8 +23,10 @@ _This workshop has been retired and is no longer maintained or recommended._
 Welcome! In this workshop you will set up a GitHub Pages Website!
 
 To start you need a GitHub account and either a
+[Hack Club Space](/docs/place-to-code/#open-a-space), a
 [GitHub Codespace](https://github.com/features/codespaces) or Git installed on
-your computer with an editor such as [VS Code](https://code.visualstudio.com).
+your computer with an editor such as [VS Code](https://code.visualstudio.com). In
+Spaces, open **Settings** and click **Connect GitHub** first.
 
 # What is GitHub Pages?
 
@@ -45,17 +48,17 @@ So if your username is `supersam`, your repository would be `supersam.github.io`
 
 > ![GitHub's Create a new repository page with the name yourusername.github.io](https://cdn.hackclub.com/01a28feb-715c-7c23-8abf-5e6b26917655/2createrepo.gif)
 
-# Clone into Codespaces or Your Editor
+# Clone into Your Space or Editor
 
-Open your Codespace, or a terminal on your computer, and choose a folder to clone
+Open your Space or Codespace, or a terminal on your computer, and choose a folder to clone
 your repository into. Now that we have a place to put our code, we want to set up
 a way to edit our code.
 
 1. Get the link for cloning. Click the green **Code** button on your repository
    and copy the HTTPS link.
 
-2. Open a terminal (in Codespaces or VS Code, press Ctrl and the backtick key,
-   the one above Tab, or go to Terminal > New Terminal).
+2. Open a terminal (in a Space, Codespaces or VS Code, press Ctrl and the
+   backtick key, the one above Tab, or go to Terminal > New Terminal).
 
 3. In the terminal type: `git clone [then the link you just copied]`
 
@@ -109,7 +112,7 @@ changes on GitHub for the changes to show up on your site.
     GitHub under **Settings** → **Developer settings** → **Personal access
     tokens**, give it access to your repository, and paste it when git asks.
     (You can also set up an [SSH key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh).)
-    In Codespaces you're usually signed in already.
+    In Codespaces, or a Space with GitHub connected, you're usually signed in already.
     :::
 
     Note: When you type your token it won't show up in the terminal.

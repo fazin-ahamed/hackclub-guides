@@ -1,11 +1,11 @@
 ---
 title: "Set up a place to code"
-description: "Pick the language your workshop uses and get from nothing to a running file, in the browser or on your own computer."
+description: "Pick the language your guide uses and get from nothing to a running file, in the browser or on your own computer."
 ---
 
-Choose the language your workshop uses. Once you have a file that runs, return to the workshop.
+So a guide asks you to run some code or create a file, but you have never done that before? No problem, this page will teach you how to set up your own coding environment. Just pick what your guide makes and follow along till your first file runs, and then continue the guide.
 
-| The workshop makes | Go to |
+| The guide makes | Go to |
 | --- | --- |
 | A web page or a browser game | [A web page](#a-web-page) |
 | A server, a bot or a command-line tool in JavaScript | [Node.js](#nodejs) |
@@ -14,24 +14,39 @@ Choose the language your workshop uses. Once you have a file that runs, return t
 | A Java program | [Java](#java) |
 | A Rust program | [Rust](#rust) |
 
+## Open a Space
+
+You don't want to install anything, and just want to code? Then I would advise you to use [Hack Club Spaces](https://spaces.hackclub.com). It gives you VS Code right in your browser, it's free, and it even works on a Chromebook.
+
+1. Go to [spaces.hackclub.com](https://spaces.hackclub.com) and click **Continue with HCA** to sign in with your Hack Club account.
+2. Click **New space**, choose **VS Code**, give it a name and click **Create VS Code space**.
+3. Open it from your dashboard. You will see your files on the left. If you need a terminal, go to **☰ > Terminal > New Terminal**.
+
+Spaces might ask you to verify your identity first. You can just use one of the other ways on this page while you wait.
+
+You can only run one Space at a time, and it stops after 30 minutes if you're not using it. Don't worry, your files are kept and autosave, so just start it again from the dashboard.
+
 ## A web page
 
-You need three files that know about each other: `index.html` for what's on the page, `style.css` for how it looks and `script.js` for what it does.
+You want to make a website or a browser game? Great, all you need is three files: `index.html` for what's on the page, `style.css` for how it looks and `script.js` for what it does.
 
 ### In your browser
 
-1. Open a [blank web page on StackBlitz](https://stackblitz.com/fork/web-platform). Your files are on the left, and the page itself is on the right.
-2. Delete `page2.html`, and rename `styles.css` to `style.css`. Empty `style.css` and `script.js`.
-3. Replace everything in `index.html` with the starter below.
-4. Save with <kbd>Ctrl</kbd>+<kbd>S</kbd> (<kbd>Cmd</kbd>+<kbd>S</kbd> on a Mac). The page on the right updates each time you save.
+1. [Open a Space](#open-a-space).
+2. Make the three files `index.html`, `style.css` and `script.js`, and paste [the starter](#the-starter) into `index.html`.
+3. Run `python3 -m http.server 3000` in the terminal.
+4. Open the **Ports** tab next to the terminal and click **Open in Browser** on port 3000. Your page opens in a new tab.
+5. Changed something? Save it and reload that tab.
 
-Sign in to StackBlitz if you want to keep your project. To add a picture or a sound, drag it from your computer onto the list of files.
+You want to use a picture or a sound? Sure, just go ahead and drag it from your computer onto the list of files.
+
+You don't have a Space yet? Then please check out this [blank web page on StackBlitz](https://stackblitz.com/fork/web-platform) (an alternative to Spaces). It works without signing in and you can run it easily in your browser. Go ahead and delete `page2.html`, rename `styles.css` to `style.css`, delete the code in `style.css` and `script.js`, and paste the starter into `index.html`. If you want to keep your project, create an account and sign in there.
 
 ### On your own computer
 
 1. Install [VS Code](https://code.visualstudio.com), make a new folder and open it with **File > Open Folder**.
-2. Make three files in it: `index.html`, `style.css` and `script.js`. Paste the starter below into `index.html`.
-3. Install the [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) extension, then click **Go Live** in the bottom right corner. Your page opens in the browser and reloads each time you save.
+2. Make the three files `index.html`, `style.css` and `script.js`, and paste the starter code into `index.html`.
+3. Install the [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) extension and click **Go Live** in the bottom right corner. Your page opens in the browser and reloads every time you save.
 
 ### The starter
 
@@ -50,57 +65,76 @@ Sign in to StackBlitz if you want to keep your project. To add a picture or a so
 </html>
 ```
 
-The `<script>` line stays last in the `<body>`, so the page is there before your code goes looking for it.
+Please keep the `<script>` line as the last thing in the `<body>`, so your page is already there when your code starts.
 
-**Page not changing?** Save the file, then reload. **Code not running?** Press <kbd>F12</kbd> (<kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>I</kbd> on a Mac) and open **Console**. The mistake is written there in red, with its line number.
+Your page doesn't change? Save your file and reload. Your code doesn't run? Press <kbd>F12</kbd> (<kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>I</kbd> on a Mac) and open **Console**. It shows you the mistake in red, with the line number.
 
 ### Put your page online
 
-Download your project first if it's on StackBlitz: the cloud with an arrow, above the list of files. Then drop the unzipped folder on [Netlify Drop](https://app.netlify.com/drop), which gives you an address to share. If your code is on GitHub, [GitHub Pages](https://docs.github.com/en/pages/quickstart) does the same from your repository.
+You're done and want to show it to your friends and other Hack Clubbers? Great! If you made it in the browser, download it first. In a Space, right-click your files and choose **Download**. On StackBlitz, click the cloud with an arrow above the list of files, and unzip what you get.
+
+Then drop the folder on [Netlify Drop](https://app.netlify.com/drop), and you get a link you can share. If your code is on GitHub, you can also use [GitHub Pages](https://docs.github.com/en/pages/quickstart).
 
 ## Node.js
 
-Node.js runs JavaScript outside the browser. Servers, bots and command-line tools need it.
+Node.js runs JavaScript outside the browser. You need it if you want to make a server, a bot or a command-line tool.
 
 ### In your browser
 
-Open a [blank Node.js project on StackBlitz](https://stackblitz.com/fork/node). Type commands in the terminal at the bottom. `node index.js` runs your file, and `npm install` followed by a name adds a package. If your code starts a server, its page opens on the right.
+1. [Open a Space](#open-a-space). Node.js is already installed there.
+2. Run `npm init -y` in the terminal. It makes `package.json`, which is the list of packages your project uses.
+3. Make the `index.js` file, write your code in it and run it with `node index.js`.
+
+You need a package? Run `npm install` followed by its name. If your code starts a server, open the **Ports** tab and click **Open in Browser** to see its page.
+
+You're making a React project with [Vite](https://vite.dev)? That one works a bit differently, because a Space blocks the page from `npm run dev`. Run `npm run build -- --watch --base ./` in one terminal and `python3 -m http.server 3000 -d dist` in a second one. Then open port 3000, and reload it after each change.
+
+You don't have a Space yet? Then please check out this [blank Node.js project on StackBlitz](https://stackblitz.com/fork/node), it works without signing in and has a terminal at the bottom.
 
 ### On your own computer
 
 1. Install the LTS version from [nodejs.org](https://nodejs.org).
 2. Make a folder, open it in [VS Code](https://code.visualstudio.com) and choose **Terminal > New Terminal**.
-3. Run `npm init -y`. It makes `package.json`, the list of packages your project uses.
-4. Make `index.js`, write your code in it, and run it with `node index.js`.
+3. Run `npm init -y`. It makes `package.json`, which is the list of packages your project uses.
+4. Make `index.js`, write your code in it and run it with `node index.js`.
 
-Stop a program that keeps running, such as a server, with <kbd>Ctrl</kbd>+<kbd>C</kbd>. Start it again after every change.
+Some programs keep running, like a server. You can stop them with <kbd>Ctrl</kbd>+<kbd>C</kbd>, and you have to start them again after every change.
 
 ### Keep keys secret
 
-Passwords and API keys never go in your code. Put each on its own line in a file called `.env`:
+Your project uses a password or an API key? Please never put it in your code, these are private keys and should never be leaked. Create a file called `.env` and put each one on its own line:
 
 ```sh title=".env"
 API_KEY=paste-your-key-here
 ```
 
-Run your program with `node --env-file=.env index.js`, and read the key with `process.env.API_KEY`. If your project is on GitHub, add `.env` to a file called `.gitignore` before your first commit.
+Then run your program with `node --env-file=.env index.js` and get the key with `process.env.API_KEY`. If your project is on GitHub, add `.env` to a file called `.gitignore` before your first commit, otherwise other people might see your keys.
 
 ## Python
 
-Python comes with its own small editor, IDLE, which is all you need. It can open windows too, so [turtle](https://docs.python.org/3/library/turtle.html) drawings work.
+### In your browser
 
-1. Install Python from [python.org](https://www.python.org/downloads/). On Windows, use the Python install manager. Open a fresh terminal and run `py --version` to install or check your Python runtime.
-2. Open **IDLE** (on Windows, run `py -m idlelib`) and choose **File > New File**.
-3. Save the empty file as `main.py`, in a new folder of its own.
-4. Write your code, save, and press <kbd>F5</kbd> to run it.
+[Open a Space](#open-a-space), Python is already installed there. Create `main.py`, write your code in it and run it with `python3 main.py` in the terminal.
 
-If the workshop has more files, save them in the same folder so they can find each other. Never call your own file `turtle.py` or `random.py`: Python would load it in place of the real one.
+You want to make turtle drawings (or other drawings)? Those don't work in a Space, because there's no screen where the window could open. Please use your own computer for them.
 
-On Linux, IDLE and turtle can be separate. On Ubuntu and Debian, `sudo apt install idle python3-tk` adds both.
+### On your own computer
+
+1. Install Python from [python.org](https://www.python.org/downloads/). On Windows, use the Python install manager, then open a new terminal and run `py --version` to install or check Python.
+2. Install [VS Code](https://code.visualstudio.com), make a new folder and open it with **File > Open Folder**.
+3. Install the [Python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python) for VS Code.
+4. Create `main.py` and write your code in it.
+5. Save it and click the play button in the top right corner to run it.
+
+[Turtle](https://docs.python.org/3/library/turtle.html) drawings work here too, they open in their own window.
+
+Your guide has more than one file? Save them all in the same folder, so they can find each other. And please never call your own file `turtle.py` or `random.py`, because Python would load yours instead of the real one.
+
+You're on Linux? There you might have to install turtle yourself. On Ubuntu and Debian, `sudo apt install python3-tk` gets you there.
 
 ### Add a package
 
-Open a terminal in your project's folder and make a place for its packages:
+Your guide requires you to use a package? Then open a terminal in your project's folder and make a place for your packages first:
 
 | Computer | Make it | Turn it on |
 | --- | --- | --- |
@@ -108,24 +142,24 @@ Open a terminal in your project's folder and make a place for its packages:
 | Windows PowerShell | `py -m venv .venv` | `.\.venv\Scripts\Activate.ps1` |
 | Windows Command Prompt | `py -m venv .venv` | `.venv\Scripts\activate.bat` |
 
-If Ubuntu or Debian says `venv` is missing, run `sudo apt install python3-venv` and try again.
+If Ubuntu or Debian tells you that `venv` is missing, run `sudo apt install python3-venv` and try again.
 
-Now `python -m pip install requests` adds a package, here `requests`, and `python main.py` runs your code with it. Turn it on again each time you open a new terminal.
+Now you can add a package with `python -m pip install requests`, just swap `requests` for the one you need. Then run your code with `python main.py`. You have to turn it on again every time you open a new terminal.
 
 ## C#
 
 1. Install the [.NET SDK](https://dotnet.microsoft.com/download).
-2. Open a terminal and run `dotnet new console -o my-game`, with your own project's name at the end.
-3. Open the `my-game` folder in [VS Code](https://code.visualstudio.com). Your code goes in `Program.cs`. Delete what's in it when a workshop gives you a whole file.
-4. Run it with `dotnet run`, in a terminal inside that folder.
+2. Open a terminal and run `dotnet new console -o my-game`. You can swap `my-game` for the name of your project.
+3. Open the `my-game` folder in [VS Code](https://code.visualstudio.com). Your code goes in `Program.cs`. If your guide gives you a whole file, delete what's in there first.
+4. Run it with `dotnet run` in a terminal inside that folder.
 
-Older workshops call the file `main.cs`. It's the same file with another name.
+Your guide talks about a file called `main.cs`? That's just the older name for the same file.
 
 ## Java
 
 1. Install a [Java JDK](https://adoptium.net).
 2. Make a folder, open it in [VS Code](https://code.visualstudio.com) and make a file called `Main.java`.
-3. Paste this in, so you can see that it works:
+3. Paste this in, so you can see if it works:
 
 ```java title="Main.java"
 public class Main {
@@ -135,17 +169,32 @@ public class Main {
 }
 ```
 
-4. Choose **Terminal > New Terminal** and run `javac *.java`, then `java Main`. The first turns your code into something Java can run, so do both after every change.
+4. Choose **Terminal > New Terminal** and run `javac *.java`, then `java Main`. The first one turns your code into something Java can run, so please do both after every change.
 
 ## Rust
 
 1. Install Rust with [rustup](https://rustup.rs).
-2. Run `cargo new my-project` in a terminal, with your own project's name.
+2. Run `cargo new my-project` in a terminal. You can swap `my-project` for the name of your project.
 3. Open the `my-project` folder in [VS Code](https://code.visualstudio.com). Your code goes in `src/main.rs`.
 4. Run it with `cargo run`.
 
-The first run is slow because Rust builds every package you use. The next ones take a second or two.
+The first run takes a while, because Rust builds every package you use. After that it only takes a second or two.
 
 ## No way to install things?
 
-On a Chromebook or a locked school computer, [GitHub Codespaces](https://github.com/features/codespaces) gives you a whole computer in a browser tab, with a free allowance each month. Python, Node.js, C#, Java and Rust programs that print text all run there. Turtle drawings don't, because there's no screen for the window to open on.
+You're on a Chromebook or a school computer that doesn't let you install anything? Then [open a Space](#open-a-space). Node.js and Python are ready to use there. For Java, run this in the terminal first:
+
+```sh
+sudo apt update && sudo apt install -y openjdk-21-jdk
+```
+
+For Rust, run these two:
+
+```sh
+sudo apt update && sudo apt install -y build-essential
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+```
+
+Then open a new terminal, and you're good to go. For C#, please check out [GitHub Codespaces](https://github.com/features/codespaces), which also gives you a computer in your browser, with some free time each month.
+
+Programs that open a window, like turtle drawings, sadly only work on your own computer.

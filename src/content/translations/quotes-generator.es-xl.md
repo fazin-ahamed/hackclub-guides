@@ -18,7 +18,20 @@ Te servirán los conceptos básicos de [React](https://es.react.dev/learn), como
 
 ## Parte 2: Setup
 
-Abre la [plantilla de React en Vite](https://vite.new/react). En `src/main.jsx` elimina la importación de `./index.css`. Crea `src/styles.css` con estos estilos.
+[Abre un Space](/docs/place-to-code/#open-a-space) y ejecuta estas líneas en su terminal. Crean un proyecto de React y lo vuelven a compilar cada vez que guardas:
+
+```sh
+npm create vite@latest frases -- --template react --no-interactive
+cd frases
+npm install
+npm run build -- --watch --base ./
+```
+
+Déjalo corriendo. Abre otra terminal y ejecuta `python3 -m http.server 3000 -d frases/dist`. Luego abre la pestaña **Ports** y haz clic en **Open in Browser** en el puerto 3000. Recarga esa página después de cada cambio.
+
+**¿Aún no tienes un Space?** Abre la [plantilla de React en Vite](https://vite.new/react) en StackBlitz.
+
+En `src/main.jsx` elimina la importación de `./index.css`. Crea `src/styles.css` con estos estilos.
 
 ```css title="src/styles.css"
 body { margin: 0; font-family: system-ui, sans-serif; background: #f4f5f8; }

@@ -118,11 +118,13 @@ If you already have a repo on GitHub (or someone shared one with you), you can d
 
 ## What if I can't install anything?
 
-Use **Codespaces**, which gives you VS Code in the browser. On [github.com](https://github.com), click the green **New** button, give the repository a name, tick the README and click **Create repository**. Then click **Code -> Codespaces -> Create codespace on main**. The repo opens in a browser editor, ready to use, and you commit as described in the next part.
+Use a [Hack Club Space](/docs/place-to-code/#open-a-space), which gives you VS Code in the browser. On [github.com](https://github.com), click the green **New** button, give the repository a name, tick the README, keep it **Public** and click **Create repository**. In Spaces, open **Settings** and click **Connect GitHub**. Then click **New space**, choose **VS Code** and paste the repo's link under **Start from a GitHub repo**. The repo opens in a browser editor, ready to use, and you commit as described in the next part.
+
+No Space yet? **Codespaces** works too. On your repo, click **Code -> Codespaces -> Create codespace on main**.
 
 ## Can I commit right inside VS Code?
 
-Yes, and it works the same in Codespaces. On your own computer you need [Git](https://git-scm.com/downloads) installed for it.
+Yes, and it works the same in a Space or Codespaces. On your own computer you need [Git](https://git-scm.com/downloads) installed for it.
 
 First check which name and email Git will put on your commits. Choose **Terminal -> New Terminal** and run:
 

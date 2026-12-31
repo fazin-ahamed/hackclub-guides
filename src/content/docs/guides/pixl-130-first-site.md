@@ -14,13 +14,14 @@ credits:
   - { name: "Pixl", for: "original guide and MIT copyright holder (2026)", url: "https://github.com/hackclub/pixl" }
   - { name: "cloudglides", for: "original website guide and MIT copyright holder (2026)", url: "https://github.com/cloudglides" }
 last_checked: "2026-12-19"
+changed: improved
 ---
 
 You're going to build a one-page personal site from two small files, then go through them line by line so you know what each part does. By the end you'll have a page you can change, check on a phone and put online.
 
 ## What you need
 
-- A code editor. [VS Code](https://code.visualstudio.com) is free, or use [vscode.dev](https://vscode.dev) in your browser.
+- A code editor. [VS Code](https://code.visualstudio.com) is free, or [open a Space](/docs/place-to-code/#open-a-space) to use it in your browser.
 - A web browser.
 - About an hour.
 
@@ -59,7 +60,7 @@ Paste this into `index.html`:
 </html>
 ```
 
-Double-click `index.html` to open it in your browser. It works, but it looks plain. Before we style it, here's what every line does.
+Double-click `index.html` to open it in your browser. In a Space, run `python3 -m http.server 3000` in the terminal, then click **Open in Browser** on port 3000 in the **Ports** tab. It works, but it looks plain. Before we style it, here's what every line does.
 
 ### The HTML, line by line
 

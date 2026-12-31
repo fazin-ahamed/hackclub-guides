@@ -29,7 +29,18 @@ In this workshop, we'll be building a clicker game! By the end of this workshop,
 
 ## Getting started
 
-Open the [starter project in StackBlitz](https://stackblitz.com/github/fazin-ahamed/hackclub-guides/tree/main/examples/clicker-game/starter). It installs everything and starts the game in a preview on the right. Press **Fork** at the top to save your own copy (you'll need a free StackBlitz account to keep it). If you'd rather work on your own computer, download the [starter folder](https://github.com/fazin-ahamed/hackclub-guides/tree/main/examples/clicker-game/starter) and run `npm install` and then `npm run dev` in it.
+[Open a Space](/docs/place-to-code/#open-a-space) and run these lines in its terminal. They copy the starter project and build it again every time you save:
+
+```sh
+npx degit hackclub/workshops/examples/clicker-game/starter clicker-game
+cd clicker-game
+npm install
+npm run build -- --watch
+```
+
+Leave that running. Open a second terminal and run `python3 -m http.server 3000 -d clicker-game/dist`. Then open the **Ports** tab and click **Open in Browser** on port 3000. After each change, reload that tab.
+
+**No Space yet?** Open the [starter project in StackBlitz](https://stackblitz.com/github/fazin-ahamed/hackclub-guides/tree/main/examples/clicker-game/starter). It installs everything and starts the game in a preview on the right. Press **Fork** at the top to save your own copy (you'll need a free StackBlitz account to keep it). If you'd rather work on your own computer, download the [starter folder](https://github.com/fazin-ahamed/hackclub-guides/tree/main/examples/clicker-game/starter) and run `npm install` and then `npm run dev` in it.
 
 If you see a red screen with some white text in the center, you're good to go! Right now, the game doesn't really do a whole lot - if we click the screen or press any keys, nothing happens.  
 

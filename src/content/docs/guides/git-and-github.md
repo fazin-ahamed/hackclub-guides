@@ -15,6 +15,7 @@ difficulty: beginner
 time: "1 hour"
 imported: true
 last_checked: 2026-12-18
+changed: improved
 ---
 
 Updated for current tools (checked 2026-12-18).
@@ -44,9 +45,12 @@ will take you through setting the workspace up.
 
 1. Open a workspace.
 
-- The easiest option is **GitHub Codespaces**. Create a new repository on
-  [GitHub](https://github.com/new), then click **Code** → **Codespaces** →
-  **Create codespace on main**.
+- The easiest option is a [Hack Club Space](/docs/place-to-code/#open-a-space). Create a new repository on
+  [GitHub](https://github.com/new). In Spaces, open **Settings** and click
+  **Connect GitHub**. Then make a new **VS Code** space and paste the
+  repository's link under **Start from a GitHub repo**.
+- No Space yet? Use **GitHub Codespaces**. On your repository, click **Code** →
+  **Codespaces** → **Create codespace on main**.
 - Or use your own editor: install [VS Code](https://code.visualstudio.com) and
   [Git](https://git-scm.com/downloads), then make a new folder for your project.
 - Give the repository a good name that conveys what it's used for quickly, and
@@ -213,7 +217,7 @@ on their servers (https://pages.github.com/).
   **won't host your files without one**
 
 2. Your workspace is connected to a **GitHub repository** (for example, a
-   Codespace you created from your repo).
+   Space or Codespace you created from your repo).
 
 Nah, not familiar? Follow the steps in
 **[Git and GitHub Pages w/o provided link](#git-and-github-pages-wo-provided-link)
@@ -224,8 +228,8 @@ in heading below**
 1. Open your terminal
 
 - Depending on your editor setup, it might already be opened.
-- In Codespaces or VS Code, press Ctrl and the backtick key (the one above Tab;
-  Cmd on Mac), or go to **Terminal** → **New Terminal**.
+- In a Space, Codespaces or VS Code, press Ctrl and the backtick key (the one
+  above Tab; Cmd on Mac), or go to **Terminal** → **New Terminal**.
 
 2. Type the command: `git add [file]` OR `git add .`.
 
@@ -272,7 +276,8 @@ access token** instead: on GitHub, go to **Settings** → **Developer settings**
 **Personal access tokens**, create a token with access to your repository, and
 copy it. When git asks for your password, paste the token. (You can also set up
 an [SSH key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh)
-instead.) In Codespaces you're usually signed in already.
+instead.) In Codespaces, or a Space with GitHub connected, you're usually signed
+in already.
 :::
 
 - The characters for the token won't show up in the terminal for security
@@ -316,8 +321,8 @@ Congrats, now you're a Git (6) God!
 1. Open your terminal.
 
 - Depending on your editor setup, it might already be opened!
-- In Codespaces or VS Code, press Ctrl and the backtick key (the one above Tab;
-  Cmd on Mac), or go to **Terminal** → **New Terminal**.
+- In a Space, Codespaces or VS Code, press Ctrl and the backtick key (the one
+  above Tab; Cmd on Mac), or go to **Terminal** → **New Terminal**.
 
 2. In the terminal, type: `git init`.
 

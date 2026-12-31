@@ -381,7 +381,7 @@ And now its finally time to turn this into an extension!
 
 ### 6) Adding your extension to Chrome
 
-If you wrote your code in the browser, download the project now and unzip it. On StackBlitz, that's the cloud with an arrow above the list of files. If you worked on your own computer, you already have the folder.
+If you wrote your code in the browser, download the project now and unzip it. In a Space, right-click your files and choose **Download**. On StackBlitz, that's the cloud with an arrow above the list of files. If you worked on your own computer, you already have the folder.
 
 Next, navigate to `chrome://extensions` in your chrome browser. You'll see a list of all your installed extensions!
 

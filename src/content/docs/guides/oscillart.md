@@ -98,7 +98,7 @@ And that’s it! Let’s get started, shall we?
 
 ### Setup
 
-We’re going to be coding our site in GitHub Codespaces, which runs in your browser. You can also use a local editor if you’d rather save your Codespaces hours. To do this, you need a GitHub account. If you don’t have one yet, go to [Github.com](https://github.com/) and create one! It’s super easy.
+We’re going to be coding our site in a [Hack Club Space](/docs/place-to-code/#open-a-space), which is VS Code in your browser. You can also use GitHub Codespaces or a local editor. To save your code and put it online, you need a GitHub account. If you don’t have one yet, go to [Github.com](https://github.com/) and create one! It’s super easy.
 
 Now that you’re logged into your GitHub account, let’s create a repository. A repository is where you can store code online, so that other people can view it (and/or make changes to it if you’re collaborating on a project.)
 
@@ -112,13 +112,21 @@ Enter a name, description, make sure it’s a public repo, click the “Add a Re
 
 ![New blank repository with codespace button](https://cdn.hackclub.com/019d2aa7-e00c-7df2-a35a-f6842fee92cd/Screenshot%202025-06-06%20at%2011.52.24%E2%80%AFAM%20(1).png)
 
-Congrats on creating your repository! Now, click the green button on the left that says “Code”, click to the rightmost tab that pops up that says “Codespaces”, and finally hit the plus button.
+Congrats on creating your repository! Now, let’s open it in a Space:
+
+1. On [spaces.hackclub.com](https://spaces.hackclub.com), open **Settings** and click **Connect GitHub**, so your Space can save to your repository.
+2. Click **New space**, choose **VS Code** and paste your repository’s link under **Start from a GitHub repo**.
+3. Click **Create VS Code space**, then open it from your dashboard. This is where you’re gonna do all your programming!
+
+**No Space yet?** Use Codespaces. On your repository, click the green button that says “Code”, click to the rightmost tab that pops up that says “Codespaces”, and finally hit the plus button.
 
 ![Codespaces blank open](https://cdn.hackclub.com/019d2aa8-0f49-7317-8322-12da07a04f0b/Screenshot%202025-06-06%20at%2011.52.56%E2%80%AFAM%20(1).png)
 
-Then, click on the name of your codespace. This is where you’re gonna do all your programming!
+Then, click on the name of your codespace.
 
-One last thing: to edit your site in real-time, before you’ve fully deployed it, we’re going to use an extension called **Live Server**. In Codespaces, go to the left and click the extensions button.
+One last thing: you’ll want to see your site before you’ve fully deployed it. In your Space, choose **☰ > Terminal > New Terminal** and run `python3 -m http.server 3000`. When you have some code, open the **Ports** tab next to the terminal and click **Open in Browser** on port 3000. Reload that page after each change.
+
+In Codespaces or a local editor, use an extension called **Live Server** instead. Go to the left and click the extensions button.
 
 ![Live server extension selected](https://cdn.hackclub.com/019d2aa8-05d2-7993-af63-e060800e7324/Screenshot%202025-06-06%20at%2011.53.17%E2%80%AFAM%20(1).png)
 
@@ -144,9 +152,9 @@ Now that we’re in our programming environment, let’s do a quick rundown on w
 
 First, let’s create our HTML page. HTML is a **tag-based language**, which means that you’ll usually see the following process for adding elements to our webpage:
 
-All HTML pages have a specific template with elements such as a body for content that the user sees (`<body>...</body>`), and a head for info that the user doesn’t have to see, like the title (`<head>...</head>`). Luckily, Codespaces can create this template for you! 
+All HTML pages have a specific template with elements such as a body for content that the user sees (`<body>...</body>`), and a head for info that the user doesn’t have to see, like the title (`<head>...</head>`). Luckily, VS Code can create this template for you! 
 
-First, go to the left side of the codespaces environment, where all your project files are listed (there are none right now). Hover over your title and hit the button that looks like a sheet of paper and a plus. Then name it “index.html” - this tells the browser that this is the main page of our website, the one it should start with every time. Finally, when you create the file, you should see some text on your file editor. Hit “fill with template”, and then choose “html doc”, and there you go!
+First, go to the left side of your editor, where all your project files are listed (there’s only your README right now). Hover over your title and hit the button that looks like a sheet of paper and a plus. Then name it “index.html” - this tells the browser that this is the main page of our website, the one it should start with every time. Finally, when you create the file, you should see some text on your file editor. Hit “fill with template”, and then choose “html doc”, and there you go!
 
 Pssst, here’s a quick screenshare if you missed any of that:
 
@@ -308,7 +316,7 @@ Now, all we have to do is call the handle function whenever the button is presse
 ```
 
 
-Now, press the **Go Live** button at the bottom toolbar. And now, in your site, type in the number of hertz in a note (aka the frequency) into your textbox. For example, to play the note A in the middle of your piano, you use the frequency of 440 Hz. So type that into your textbox, and hit the button. You should hear that note played coming out of your browser for one second! Now, change the number so it’s higher, maybe 600 or so. Hit the button again. Is the tone that got played higher-pitched than the last one? It should be! Here's what mine looks like:
+Now, open your site from the **Ports** tab, or press the **Go Live** button if you’re using Live Server. And now, in your site, type in the number of hertz in a note (aka the frequency) into your textbox. For example, to play the note A in the middle of your piano, you use the frequency of 440 Hz. So type that into your textbox, and hit the button. You should hear that note played coming out of your browser for one second! Now, change the number so it’s higher, maybe 600 or so. Hit the button again. Is the tone that got played higher-pitched than the last one? It should be! Here's what mine looks like:
 
 <video src="https://cdn.hackclub.com/019c2582-9c9c-74cd-8041-d298473a8d7e/020eee5f6f011c8875ac2adc5f3fabae75093591_part1.mp4" width="100%" controls></video>
 
@@ -1535,7 +1543,7 @@ Now that I’ve gone through my suggestions, here are some ideas on what you cou
 
 You’ve done it! If you want a link you can share, let’s put the finished project on GitHub Pages.
 
-Before publishing, save all your files. In Codespaces, open **Source Control**, stage the files with **+**, write a message and click **Commit**. Click **Sync Changes** or choose **Push**. Check that `index.html`, `main.js` and `style.css` all appear on GitHub.
+Before publishing, save all your files. In your editor, open **Source Control**, stage the files with **+**, write a message and click **Commit**. Click **Sync Changes** or choose **Push**. Check that `index.html`, `main.js` and `style.css` all appear on GitHub.
 
 We’re going to publish our sites to a URL using **GitHub Pages**. To do so, follow these steps:
 

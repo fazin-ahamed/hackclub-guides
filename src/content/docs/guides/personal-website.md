@@ -33,9 +33,9 @@ This workshop should take around 45 minutes.
 
 ## Part I: Setup
 
-### Getting ready to code it on Codespaces
+### Getting ready to code it in a Space
 
-[GitHub Codespaces](https://github.com/features/codespaces) is an online code editor. It's similar to Google Docs, but has some important features that make it much better for typing code than a regular text editor.
+A [Hack Club Space](/docs/place-to-code/#open-a-space) is an online code editor. It's similar to Google Docs, but has some important features that make it much better for typing code than a regular text editor.
 
 To get started, make a GitHub account (or login if you have one) at [https://github.com/signup](https://github.com/signup).
 
@@ -45,7 +45,13 @@ Name your repository `my-site` and set its visibility to **Public** so you can u
 
 ![Input fields for creating a repository](https://cdn.hackclub.com/01a28fee-0298-7197-9d49-50567c87bb95/0image.png)
 
-Next, go to [https://github.com/codespaces/new](https://github.com/codespaces/new).
+Next, open it in a Space:
+
+1. On [spaces.hackclub.com](https://spaces.hackclub.com), open **Settings** and click **Connect GitHub**, so your Space can save to your repository.
+2. Click **New space**, choose **VS Code** and paste your repository's link under **Start from a GitHub repo**.
+3. Click **Create VS Code space**, then open it from your dashboard. This is where you will write the code for your website.
+
+**No Space yet?** Use [GitHub Codespaces](https://github.com/features/codespaces). Go to [https://github.com/codespaces/new](https://github.com/codespaces/new).
 
 ![Create codespace](https://cdn.hackclub.com/01a28fee-05ab-7573-a3b4-c088e275590f/0image.png)
 
@@ -55,7 +61,7 @@ Wait a bit for the codespace to load and then you should see this:
 
 ![New codespace](https://cdn.hackclub.com/01a28fee-0853-7d4c-9e0a-8bae5fe074d6/1screenshot9.png)
 
-Congrats! You created a codespace. This is where you will write the code for your website.
+Congrats! You created a codespace. The rest of the workshop is the same in both, apart from the preview.
 
 ## Part II: The HTML File
 
@@ -91,9 +97,11 @@ HTML works by storing information inside tags. `<html></html>` is an example of 
 
 ### 2) Previewing the Page
 
-Let's check out what our HTML file looks like in Live Preview!
+Let's check out what our HTML file looks like!
 
-To do this, click on the extensions button in the left pane
+In your Space, choose **☰ > Terminal > New Terminal** and run `python3 -m http.server 3000`. Then open the **Ports** tab next to the terminal and click **Open in Browser** on port 3000. Reload that page every time you save.
+
+In Codespaces, use Live Preview instead. To do this, click on the extensions button in the left pane
 
 ![Left pane](https://cdn.hackclub.com/01a28fee-0f5f-7df9-9992-173ce844a131/0screenshot_extensions.png)
 
@@ -154,7 +162,7 @@ If your description was a few paragraphs, or had line breaks, you may have notic
 </html>
 ```
 
-Save your `index.html` and look at the Live Preview. Yay!
+Save your `index.html` and look at the preview. Yay!
 
 ### 4) Adding Images to the Body
 
@@ -323,7 +331,7 @@ Under **Changes**, click the `+` beside `index.html` and `style.css` to stage th
 
 ![Git panel](https://cdn.hackclub.com/01a28fee-22d8-76a2-ae17-57b7213443f3/0screenshot6.png)
 
-That saves a snapshot in your codespace. To send it to GitHub, click **Sync Changes** and confirm, or open the **…** menu in Source Control and choose **Push**.
+That saves a snapshot in your editor. To send it to GitHub, click **Sync Changes** and confirm, or open the **…** menu in Source Control and choose **Push**.
 
 Open the repository on GitHub and check that `index.html` and `style.css` appear on your branch. Under **Settings → Pages**, choose **Deploy from a branch** as the source. Pick that branch (usually `main`) and `/ (root)`, then click **Save**. [GitHub’s Pages instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) show where to find each setting.
 
