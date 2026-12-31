@@ -11,7 +11,10 @@ export async function withLiveNumbers(entry: Entry): Promise<Entry> {
   if (!/^docs(\/|$)/.test(entry.id) || !entry.body.includes('{{')) return entry;
   const stats = await getApiStats(SITE);
   const body = entry.body.replace(NUMBER, (written, name: string) => {
-    const value = name.split('.').reduce<unknown>((from, key) => (from as Record<string, unknown> | undefined)?.[key], stats);
+    const [key, inside] = name.split('.');
+    const found = stats[key as keyof typeof stats];
+    // A kind nobody has right now, like "upcoming" programs, isn't in the file at all. That is a 0, not a mistake.
+    const value = inside && typeof found === 'object' ? (found[inside] ?? 0) : found;
     if (typeof value !== 'number' && typeof value !== 'string') throw new Error(`${entry.filePath}: ${written} is not in /api/v1/stats.json`);
     return String(value);
   });
