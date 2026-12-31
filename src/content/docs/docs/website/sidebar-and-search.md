@@ -57,6 +57,8 @@ The build writes one file, `/library.json`, with every guide's title, descriptio
 
 Every word you type has to match the start of a word in the guide. A guide ranks better the nearer the match is to its title: a word in the title first, then a topic, language, tag or program, then the description. Results are added up across your words, and ties go to the title. Up to 7 guides show, and when there are more, a "See all N matching guides" link opens the home page with your words in `q`, which finds the same N. Up to 3 programs show under them.
 
+A word that no guide has may have one typo: one letter wrong, missing or extra, or two swapped. So `discord bto` finds the Discord bots, under "Close matches". In a word under five letters only a swap counts, because too many short words look alike. `spell` in `src/lib/library.ts` does this for the bar and the home page.
+
 With nothing typed, the bar offers beginner guides, the full list and a chip for each topic.
 
 ### Then the text

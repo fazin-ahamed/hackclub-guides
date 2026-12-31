@@ -68,7 +68,7 @@ A guide with no readable time has no minutes, so no band matches it. A time filt
 
 ### How typed words match
 
-Every word you type has to match the start of a word somewhere in the guide's title, description, topics, languages, tags or program name. They can be in any order. So `ard led` finds an Arduino LED guide, but `rduino` finds nothing, because it doesn't start a word. The header search matches the same way, which is why its count and the home page's count agree.
+Every word you type has to match the start of a word somewhere in the guide's title, description, topics, languages, tags or program name. They can be in any order. So `ard led` finds an Arduino LED guide, but `uino` finds nothing, because it doesn't start a word. A word that no guide has may have one typo, so `discrod` finds Discord. The header search matches the same way, which is why its count and the home page's count agree.
 
 The list shows 24 guides at a time, and a button under it adds 24 more. Any change to the filters starts the list again from the top.
 
