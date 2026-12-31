@@ -3,15 +3,16 @@ title: "Learning resources"
 description: "Free places to keep learning, grouped by topic: web, games, graphics, hardware, CAD and 3D printing, Python and the terminal, servers, APIs, AI, and shipping your project."
 ---
 
-So you finished a guide and want to learn more? Great! Here are the places I would advise you to check out next. Everything here is free to use, but some sites ask you to sign up first. Just jump to the topic you're working on.
+So you finished a guide and built something cool, and now you're hungry for more? Great! Here are the places I would advise you to check out next, to build cool projects and gain skills. Everything here is free to use, but some sites ask you to sign up first. Just jump to the topic you're working on.
 
-You found something great that isn't here? Then please [add it](/docs/write/update/), we want this list to grow.
+You found something great that isn't here? Then please [add it](/docs/write/update/), we want this list to grow, and every PR is valuable.
 
 ## Web
 
-You want to get better at making websites? You will probably always come back to MDN, and the two games are a fun way to learn layout.
+You want to get better at making websites? You will probably always come back to MDN (goated), and the two games are a fun way to learn layout.
 
 - [MDN Web Docs](https://developer.mozilla.org/): explains every part of HTML, CSS and JavaScript. You don't know what a tag or property does? Look here first.
+- [W3Schools](https://www.w3schools.com/): short tutorials for HTML, CSS, JavaScript and more, with examples you can change and run right on the page.
 - [web.dev Learn CSS](https://web.dev/learn/css/): a free CSS course, from the basics to layout.
 - [javascript.info](https://javascript.info): the whole JavaScript language, one short chapter at a time.
 - [The Odin Project](https://www.theodinproject.com) and [freeCodeCamp](https://www.freecodecamp.org/learn): full courses that take you from your first page to full web apps.
@@ -32,7 +33,7 @@ You're making a game and need art, music or help with your engine? Then please c
 
 ## Graphics and rendering
 
-You want to know how a game gets its pixels on the screen? These explain it step by step.
+You want to know how a game gets its pixels on the screen and how graphics actually work? These explain it step by step and are a great way to start.
 
 - [The Book of Shaders](https://thebookofshaders.com): a gentle introduction to fragment shaders. Start here if you're new to this.
 - [Shadertoy](https://www.shadertoy.com): thousands of shaders you can read and change in your browser.
@@ -42,7 +43,7 @@ You want to know how a game gets its pixels on the screen? These explain it step
 
 ## Hardware and electronics
 
-You want to build something you can hold in your hands? Then I would advise you to start with our guide [Starting a hardware project](/guides/coral-starting-a-hardware-project/), and use these along the way.
+You want to build something you can hold in your hands and actually touch? Then I would advise you to start with our guide [Starting a hardware project](/guides/coral-starting-a-hardware-project/), and use these along the way.
 
 - [Hack Club hardware docs](https://hwdocs.hackclub.dev/): a collection of hardware guides.
 - [KiCad documentation](https://docs.kicad.org/): everything about drawing schematics and circuit boards in KiCad.
@@ -50,9 +51,9 @@ You want to build something you can hold in your hands? Then I would advise you 
 - [Arduino docs](https://docs.arduino.cc/) and [Raspberry Pi documentation](https://www.raspberrypi.com/documentation/): the official docs for both boards.
 - [Falstad circuit simulator](https://www.falstad.com/circuit/): try your circuit in your browser before you build it.
 
-Your design is almost done? [Design tips](/guides/hardware-codex-design-tips/) and [Hardware tools and software](/guides/macondo-hardware-tools-and-software/) help you improve it.
+Your design is almost done, but you feel like it still needs work? Then [Design tips](/guides/hardware-codex-design-tips/) and [Hardware tools and software](/guides/macondo-hardware-tools-and-software/) are the perfect places to help you improve it.
 
-You're ready to order? [Make a Bill of Materials](/guides/make-a-bom/) helps you list and find your parts, and [What the JLCPCB order settings mean](/guides/jlcpcb-order-settings/) explains the settings for your board. Prices change, so please check them before you pay.
+You have finished designing everything and want to order it? [Make a Bill of Materials](/guides/make-a-bom/) helps you list and find your parts, and [What the JLCPCB order settings mean](/guides/jlcpcb-order-settings/) explains the settings for your board. Prices change, so please check them before you pay.
 
 ## CAD and 3D printing
 
@@ -110,9 +111,9 @@ You need to keep a journal for your project? Then please check out [Keep a Usefu
 
 ## Hack Club
 
-You're stuck or want to show what you made? Then come and say hi!
+You're stuck or want to show what you made? Want to meet other people interested in Hack Club and build cool stuff together? Then please come and say hi!
 
-- [Hack Club Slack](https://hackclub.com/slack/): ask questions and share what you build with thousands of teenagers who code.
+- [Hack Club Slack](https://hackclub.com/slack/): ask questions and share what you build with thousands of teenagers who code and do hardware projects.
 - [Hack Club YouTube channel](https://www.youtube.com/@hackclubhq): videos of projects and recorded workshops.
 
 You don't know what to build next? How about [your first site](/guides/pixl-130-first-site/), [a Godot platformer](/guides/godot-platformer/) or [a GameMaker platformer](/guides/make-a-game-in-gamemaker/)?
