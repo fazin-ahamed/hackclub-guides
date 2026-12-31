@@ -3,66 +3,79 @@ title: Your first request
 description: What JSON is, what a request is, and how to read your first guide from the API in a browser, a terminal, JavaScript and Python.
 ---
 
-Somebody in your club says "use the API" and you nod, because asking what that means feels like admitting you don't know. So let's do it slowly, once. By the end you'll have asked the site a question four different ways and read the answer, and none of it needs an account or a key.
+Ok so someone in your club or your friend told you to "just use the API", you nodded as if you knew what that meant, and now you're here because you have no idea what that means? No worries, we have all been there! This page goes through it slowly, and at the end you will have asked the site for data in four different ways. After this you will be able to explain what an API is.
+
+## What even is an API (the greatest invention in the world)?
+
+API is short for **Application Programming Interface**. Sounds complicated, but it's really just a way for one program to ask another one for something. Programmers love to exaggerate names, us included.
+
+Imagine you're in a restaurant. You don't walk into the kitchen and cook your food yourself, do you? You just tell the waiter what you want and they bring it to you. You don't even have to know how the kitchen works, and that's what makes APIs so great.
+
+An API is that waiter, he is the person transferring the food (data) to you. Your code is the guest, this site is the kitchen (preparing the data/food) and the guides are the food. So your code says "I would like all the guides please", and the API brings them to you.
 
 ## What you'll build
 
-Nothing that lasts. You'll make one request to the API and read what comes back, in a browser, in a terminal, in JavaScript and in Python. Then you'll ask for one guide by name.
+Nothing big yet, but everything you build later starts with this, it starts small and sometimes becomes something huge. You will ask the API for data in your browser, in the terminal, in JavaScript and in Python. After that you ask it for one single guide.
 
 ## What you need
 
-A browser. For the code parts, Node 18 or newer (check with `node --version`) or Python 3. You can skip whichever one you don't use.
+Just a browser. If you want to try the code too, you need Node.js 18 or newer (check it with `node --version`) or Python 3. You don't have to do both, just skip the one you don't use. You have neither? Then please check out [Set up a place to code](/docs/place-to-code/) to get a quick introduction into setting up your coding environment.
 
 ## 1. Open an address
 
-An API like this one is a set of web addresses. Each one returns a file of data instead of a web page, and asking for it is called making a request. What you get back is the response.
+An API like this one is just a bunch of web addresses. A normal address gives you a web page, and these give you a file with data. When you ask for one, that's called a request, and what you get back is called the response. That's it, now you know more than most people who nod.
 
-Paste this into your browser's address bar:
+You want to try it? Paste this into your browser:
 
 ```txt
 https://workshops.hackclub.com/api/v1/stats.json
 ```
 
-You should see a block of text that starts with `{` and has words and numbers in it. Some browsers show it as a tree you can fold open, and some show it as plain text. Either is fine. That's your first request, and the browser made it for you.
+You should see some text that starts with `{` and has words and numbers in it. It might look a bit different in your browser, some show it as plain text and some let you fold it open and closed. Both are fine. And congrats, that was your first request!
 
 ## 2. Read the JSON
 
-The text is JSON, which is a way of writing down data so every language can read it. It has only a few parts.
+The text you just saw is called JSON (seems like a lot, it's really not). It's a way to write down data so that every programming language can read it, and it only has a few rules:
 
-Curly braces `{ }` hold things that have names, like `"guideCount": 428`. The name is on the left, in quotes, and the value is on the right. Square brackets `[ ]` hold a list. Text goes in double quotes, numbers don't, and `null` means "there's nothing here". Here's the start of what you opened a moment ago:
+- **Curly braces `{ }`:** hold things that have a name, like `"guideCount": {{guideCount}}`. The name is on the left and the value is on the right.
+- **Square brackets `[ ]`:** hold a list.
+- **Quotes:** go around text. Numbers don't need them.
+- **`null`:** means that there's nothing here.
+
+Here's a part of what you just opened:
 
 ```json
 {
-  "apiVersion": "1.1.0",
-  "generatedAt": "2026-12-30T10:14:21.101Z",
-  "guideCount": 428,
-  "programCount": 94,
-  "topicCount": 11,
-  "byDifficulty": { "beginner": 279, "intermediate": 125, "advanced": 24 }
+  "apiVersion": "{{apiVersion}}",
+  "generatedAt": "{{generatedAt}}",
+  "guideCount": {{guideCount}},
+  "programCount": {{programCount}},
+  "topicCount": {{topicCount}},
+  "byDifficulty": { "beginner": {{byDifficulty.beginner}}, "intermediate": {{byDifficulty.intermediate}}, "advanced": {{byDifficulty.advanced}} }
 }
 ```
 
-Your numbers will be different, since guides get added. `generatedAt` is when the site was last built, and the numbers are the site's counts at that moment. The curly braces inside `byDifficulty` hold their own names and values, which is how JSON nests one thing inside another.
+The counts on this page update by themselves, so they should be the same as yours. They're a bit different? Then just reload both pages, one of them is probably an older copy. `generatedAt` tells you when the site was last built, and the counts are from that moment. You can also see that `byDifficulty` has its own curly braces with more names and values in them. You can put as many of these inside each other as you want.
 
 ## 3. Ask from a terminal
 
-If you have a terminal, `curl` makes the same request. It prints the response and nothing else:
+You like the terminal (everybody does)? Then `curl` does the same thing your browser just did:
 
 ```sh
 curl https://workshops.hackclub.com/api/v1/stats.json
 ```
 
-You should see the same JSON, probably all squashed onto a few lines. To make it easier to read, pass it through Python's formatter:
+You get the same JSON, but probably all squished together. If you want it to look nice, let Python format it for you:
 
 ```sh
 curl -s https://workshops.hackclub.com/api/v1/stats.json | python -m json.tool
 ```
 
-`-s` hides curl's progress bar. On some computers the command is `python3`, not `python`.
+The `-s` just hides the progress bar of curl. It can't find `python`? Then try `python3` instead.
 
 ## 4. Ask from JavaScript
 
-Make a file called `first.mjs` and put this in it:
+Now let's do it in code. Create a file called `first.mjs` and put this in it:
 
 ```js title="first.mjs"
 const res = await fetch('https://workshops.hackclub.com/api/v1/stats.json');
@@ -70,13 +83,13 @@ const stats = await res.json();
 console.log(`${stats.guideCount} guides, ${stats.programCount} programs, ${stats.topicCount} topics`);
 ```
 
-Run it with `node first.mjs`. You should see a line like `428 guides, 94 programs, 11 topics`.
+Run it with `node first.mjs`, and you should see something like `{{guideCount}} guides, {{programCount}} programs, {{topicCount}} topics`.
 
-Two steps happen there. `fetch` makes the request and gives you a response. `res.json()` reads the body of that response and turns the text into an object, so `stats.guideCount` is a number you can use. The `.mjs` ending matters, because it lets the file use `await` at the top.
+So what happens here? `fetch` sends the request and gives you the response. Then `res.json()` turns the text into something your code can work with, so `stats.guideCount` is now a normal number. Please don't change the `.mjs` at the end of the file name, because older versions of Node.js need it to use `await` like this.
 
 ## 5. Ask from Python
 
-The same thing, with nothing to install. Make `first.py`:
+You're more of a Python person? Great, it works the same way and you don't have to install anything. Create `first.py`:
 
 ```python title="first.py"
 import json
@@ -88,11 +101,11 @@ with urlopen("https://workshops.hackclub.com/api/v1/stats.json") as response:
 print(stats["guideCount"], "guides,", stats["programCount"], "programs,", stats["topicCount"], "topics")
 ```
 
-Run it with `python first.py`. It prints the same line as the JavaScript one. In Python, `stats["guideCount"]` is how you read a name out of the JSON, where JavaScript uses a dot.
+Run it with `python first.py`, and you get the same line as in JavaScript. The only real difference is how you read a value. JavaScript uses a dot, and Python uses `stats["guideCount"]`.
 
 ## 6. Ask for one guide
 
-So far you've asked for counts. Now ask for a guide. Every guide has an address that ends in its name, and the name is the file name of the guide without the `.md`:
+So far you only got some numbers, so let's get a real guide now. Every guide has its own address, and it ends with the name of the guide. Create `one.mjs` and put this in it:
 
 ```js title="one.mjs"
 const res = await fetch('https://workshops.hackclub.com/api/v1/guides/atari-breakout.json');
@@ -102,21 +115,23 @@ console.log(guide.difficulty, guide.time);
 console.log(guide.url);
 ```
 
-Run it with `node one.mjs`. You should see:
+Run it with `node one.mjs`, and you should see this:
 
 ```txt
 Atari Breakout
-beginner 45 minutes
+intermediate 1.5 hours
 https://workshops.hackclub.com/guides/atari-breakout/
 ```
 
-That's a whole guide record, with its authors, topics, languages and more. [What a guide looks like](/docs/api/guides/) lists all of it. To find out what other names exist, ask for [`guides.json`](/api/v1/guides.json), which has every guide in one list, and read the `slug` of the ones you want. A slug looks like `guides/atari-breakout`, and the address uses what comes after the slash.
+There's a lot more in there, like who wrote it, its topics and its languages. You can find all of it in [What a guide looks like](/docs/api/guides/).
+
+You want a different guide? Then open [`guides.json`](/api/v1/guides.json), which has every guide in one big list, and look for its `slug`. A slug is just the short name of a guide in its web address, with hyphens instead of spaces. The slug of Atari Breakout is `guides/atari-breakout`, and you only need the part after the slash.
 
 ## Test it
 
-Ask for a guide that doesn't exist. Change the name to `javascript-snak` and run the code again. You'll see an error like `Unexpected token '<', "<!DOCTYPE "... is not valid JSON`.
+Now let's break it on purpose! Change the name in `one.mjs` to `javascript-snak`, which doesn't exist, and run it again. You will get an error like `Unexpected token '<', "<!DOCTYPE "... is not valid JSON`.
 
-Why? Because the site answered with its "Page not found" page, which is HTML, and `res.json()` tried to read HTML as JSON. The server told you something was wrong, in the status code. The code didn't look. Check `res.ok` first:
+Why does that happen? The site couldn't find the guide, so it sent its "Page not found" page. That's a web page and not JSON, so `res.json()` has no idea what to do with it. The site did tell you that something was wrong, but our code never checked. So please always look at `res.ok` first:
 
 ```js title="careful.mjs"
 const res = await fetch('https://workshops.hackclub.com/api/v1/guides/javascript-snak.json');
@@ -127,14 +142,14 @@ if (!res.ok) {
 }
 ```
 
-You should see `No such guide (404). Check the slug.` The 404 means "not found", and for this API it almost always means a typo in the address.
+Now you should see `No such guide (404). Check the slug.` The 404 means "not found", and with this API it's almost always just a typo in the address.
 
-In Python, a 404 raises an `HTTPError` that you can catch with `except urllib.error.HTTPError`.
+You're using Python? There a 404 gives you an `HTTPError`, and you can catch it with `except urllib.error.HTTPError`. Just add `import urllib.error` at the top first.
 
 ## What this doesn't cover
 
-It doesn't cover calling the API from a web page on another site. That works, since the live site sends the header browsers ask for, and [Tips and troubleshooting](/docs/api/tips/#from-a-web-page) has the details. It also doesn't cover filtering. The API can't do that for you, so you download a list and filter it yourself.
+You want to use the API on your own website? That works, and [Tips and troubleshooting](/docs/api/tips/#from-a-web-page) shows you how. And if you want to filter the guides, you have to do that in your own code, because the API can't do it for you.
 
 ## What's next
 
-Pick the list you want from [What you can get](/docs/api/endpoints/), then try a few [filtering and sorting recipes](/docs/api/recipes/). Or make something: [a search box](/docs/api/build-a-search-box/) is about 40 lines of HTML.
+You made it, and now you know how to use an API! Next I would advise you to check out [What you can get](/docs/api/endpoints/) and pick the list you need, and then try some of the [filtering and sorting recipes](/docs/api/recipes/). Or you just start building, [a search box](/docs/api/build-a-search-box/) only takes about 40 lines of HTML.
