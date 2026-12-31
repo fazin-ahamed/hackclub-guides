@@ -16,6 +16,7 @@ This is a real record, from [`/api/v1/guides/atari-breakout.json`](/api/v1/guide
   "description": "Build the classic Atari Breakout game using p5.js.",
   "type": "workshop",
   "url": "https://workshops.hackclub.com/guides/atari-breakout/",
+  "markdown": "https://workshops.hackclub.com/guides/atari-breakout.md",
   "external": null,
   "authors": [{ "name": "shayanhalder", "github": "shayanhalder" }],
   "credits": [],
@@ -58,6 +59,7 @@ Every guide in `guides.json`, `catalog.json`, `guides/{slug}.json` and the `by-p
 | `description` | string | A one-line summary. It can be an empty string. |
 | `type` | string | `guide`, `workshop`, `jam`, `batch` or `link`. Everything except `link` is a normal guide page. |
 | `url` | string | The guide's page on this site. |
+| `markdown` | string or null | An address with the guide's whole text as Markdown. `null` for `type: "link"`. |
 | `external` | string or null | For `type: "link"`, the address the card opens. `null` for every other type. |
 | `authors` | array | One entry per author, each with a `name` and, when the author has one, a `github` username. A guide that names no author is credited to Hack Club. |
 | `credits` | array | Other contributions. Each has `name`, `for` (what the person did) and, if there is one, a `url`. Empty when there are none. |
@@ -99,6 +101,7 @@ A card can also open another site, and that record looks a little different: its
   "title": "A guide on another site",
   "type": "link",
   "url": "https://workshops.hackclub.com/guides/example-link/",
+  "markdown": null,
   "external": "https://example.com/guide",
   "difficulty": null,
   "time": null,
@@ -125,4 +128,4 @@ Three things to take from it. `external` is where the card really goes, so link 
 
 ## What this doesn't cover
 
-The record describes a guide. It doesn't hold the guide's text, its steps or its pictures, apart from the cover. For those, send people to `url`. And it can't tell you whether a guide is good, only the things its writer and the site have filled in.
+The record describes a guide. It doesn't hold the guide's text itself, but `markdown` is an address that gives you all of it. And it can't tell you whether a guide is good, only the things its writer and the site have filled in.

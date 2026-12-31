@@ -250,7 +250,7 @@ export function openApiDocument(site?: URL) {
         Guide: {
           type: 'object',
           required: [
-            'slug', 'title', 'description', 'type', 'url', 'external', 'authors', 'credits',
+            'slug', 'title', 'description', 'type', 'url', 'markdown', 'external', 'authors', 'credits',
             'topics', 'languages', 'tags', 'difficulty', 'time', 'minutes', 'ysws', 'program',
             'source', 'license', 'lastChecked', 'unverified', 'outdated', 'thumbnail', 'cover',
             'slides', 'slidesSource', 'slidesPdf', 'notes', 'poster', 'video', 'parts', 'translations', 'buildNext', 'finish',
@@ -261,6 +261,7 @@ export function openApiDocument(site?: URL) {
             description: { type: 'string' },
             type: { type: 'string', enum: ['guide', 'jam', 'batch', 'workshop', 'link'] },
             url: { type: 'string', format: 'uri-reference' },
+            markdown: { type: ['string', 'null'], format: 'uri-reference', description: "The guide's whole text as Markdown. Null for a link guide." },
             external: { type: ['string', 'null'], format: 'uri' },
             authors: { type: 'array', items: { $ref: '#/components/schemas/Author' } },
             credits: { type: 'array', items: { $ref: '#/components/schemas/Credit' } },
@@ -414,16 +415,16 @@ export function openApiDocument(site?: URL) {
           },
         },
         LegacyGuideList: {
-          type: 'object', required: ['count', 'guides'],
-          properties: { count: { type: 'integer' }, guides: { type: 'array', items: { type: 'object', additionalProperties: true } } },
+          type: 'object', required: ['newer', 'count', 'guides'],
+          properties: { newer: { type: 'string', format: 'uri' }, count: { type: 'integer' }, guides: { type: 'array', items: { type: 'object', additionalProperties: true } } },
         },
         LegacyProgramList: {
-          type: 'object', required: ['count', 'programs'],
-          properties: { count: { type: 'integer' }, programs: { type: 'array', items: { type: 'object', additionalProperties: true } } },
+          type: 'object', required: ['newer', 'count', 'programs'],
+          properties: { newer: { type: 'string', format: 'uri' }, count: { type: 'integer' }, programs: { type: 'array', items: { type: 'object', additionalProperties: true } } },
         },
         LegacyTopicList: {
-          type: 'object', required: ['count', 'topics'],
-          properties: { count: { type: 'integer' }, topics: { type: 'array', items: { type: 'object', additionalProperties: true } } },
+          type: 'object', required: ['newer', 'count', 'topics'],
+          properties: { newer: { type: 'string', format: 'uri' }, count: { type: 'integer' }, topics: { type: 'array', items: { type: 'object', additionalProperties: true } } },
         },
       },
     },

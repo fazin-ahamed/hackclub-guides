@@ -27,5 +27,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ path: stri
   if (d.ysws) lines.push(`Program: ${d.ysws}`);
   if (d.type === 'link' && d.url) lines.push(`Opens: ${d.url}`);
   lines.push('', markdownOf(await withLiveNumbers(entry)), '');
-  return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });
+  // The API links to these, so a page on another site can read them too, like the API itself.
+  const headers = { 'Content-Type': 'text/markdown; charset=utf-8', 'Access-Control-Allow-Origin': '*' };
+  return new Response(lines.join('\n'), { headers });
 }

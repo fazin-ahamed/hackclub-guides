@@ -16,6 +16,7 @@ The "Missing today" numbers are counts out of the 428 guides (or 94 programs) th
 | `description` | string | `""` | `description` | none |
 | `type` | string | `"guide"` | `type` | none |
 | `url` | string | never empty | built from the slug | none |
+| `markdown` | string or null | `null`, for link guides only | built from the slug | none |
 | `external` | string or null | `null` | `url`, for link guides only | 428, so all of them |
 | `authors` | array | holds Hack Club | `authors`, or `author` | none (140 credit only Hack Club) |
 | `credits` | array | `[]` | `credits` | 380 |
