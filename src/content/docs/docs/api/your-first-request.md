@@ -118,9 +118,9 @@ console.log(guide.url);
 Run it with `node one.mjs`, and you should see this:
 
 ```txt
-Atari Breakout
-intermediate 1.5 hours
-https://workshops.hackclub.com/guides/atari-breakout/
+{{guide:atari-breakout.title}}
+{{guide:atari-breakout.difficulty}} {{guide:atari-breakout.time}}
+{{guide:atari-breakout.url}}
 ```
 
 There's a lot more in there, like who wrote it, its topics and its languages. You can find all of it in [What a guide looks like](/docs/api/guides/).

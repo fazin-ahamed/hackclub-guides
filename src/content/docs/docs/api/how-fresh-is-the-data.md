@@ -1,127 +1,113 @@
 ---
 title: How fresh is the data
-description: When the API's files change, how to tell whether you have the latest, and how to keep a local copy without downloading half a megabyte every time.
+description: When the files of the API change, and how to keep your own copy without downloading everything again and again.
 ---
 
-A guide was merged an hour ago and your bot still doesn't list it. Is the API broken? Almost certainly not. The files change when the site is rebuilt, and your program is looking at a copy that's older than that. This page explains how the copy gets old, and how to keep yours new without being annoying about it.
+Your guide just got merged (congrats, we appreciate it!), but now you start your bot, and the guide isn't there. So is the API broken? No worries, most likely not (at least we hope so). A new guide needs a moment until it shows up, and maybe your bot is still using an old copy. So let's look at when the data changes, and how you always get the newest one.
 
-## When the files change
+## When does it change?
 
-There's no database behind the API. Every file is written when the site is built, and then it sits there. A build runs when someone merges a pull request into `main`, and when the daily picture job commits new image links and starts one. After the build, a deploy step publishes the files. Between builds, nothing changes. That's why the API can't tell you what happened a minute ago, and why it's quick to answer.
+Many APIs look into a database every time you ask them something. Ours doesn't have one (simple is better, right?). All the files get made once, when the site gets built, and then they just sit there and wait for you. And the site only gets built again when something new gets merged. So on some days the files change a lot, and on other days not at all, it really depends on how lazy our dev team is.
 
-Every list and `stats.json` carry a `generatedAt`, which is the time of the build. All the files from one build share the same value. So you can tell whether anything new has been published by comparing it with the value you saw last time.
+That means for your new guide, just wait a few minutes until the site is done. And if you look at it in your browser, give it five minutes more, because browsers like to keep the old file for a while (that's the cache).
 
-A new `generatedAt` doesn't promise that a guide changed. A build can come from a code change and leave the guides as they were. It only says "there's a newer set of files".
+You want to know how old your data is (for some reason)? Every list has a `generatedAt`, and that's the moment when the site was last built. Right now that's `{{generatedAt}}` (this updates live, so it's always up to date, cool right?). If it's different from the last time you looked (which it most likely won't be), there's something new. But don't get too excited, sometimes somebody only fixed a button and the guides are still the same.
 
-## What it costs to ask
+## How big are the files?
 
-These are the uncompressed sizes from a local build.
+They're all tiny, even the biggest one is only {{size:catalog}}:
 
 | File | Size |
 | --- | --- |
-| [`stats.json`](/api/v1/stats.json) | 471 bytes |
-| [`topics.json`](/api/v1/topics.json) | 22 KB |
-| [`programs.json`](/api/v1/programs.json) | 65 KB |
-| [`search-index.json`](/api/v1/search-index.json) | 240 KB |
-| [`guides.json`](/api/v1/guides.json) | 639 KB |
-| [`catalog.json`](/api/v1/catalog.json) | 726 KB |
+| [`stats.json`](/api/v1/stats.json) | {{size:stats}} |
+| [`topics.json`](/api/v1/topics.json) | {{size:topics}} |
+| [`programs.json`](/api/v1/programs.json) | {{size:programs}} |
+| [`search-index.json`](/api/v1/search-index.json) | {{size:search-index}} |
+| [`guides.json`](/api/v1/guides.json) | {{size:guides}} |
+| [`catalog.json`](/api/v1/catalog.json) | {{size:catalog}} |
 
-They grow as guides are added. A bot that downloads `guides.json` every minute moves about 900 MB a day to learn nothing new, so please don't. The next sections show a better way.
-
-## What the host sends
-
-Open the headers of a live response with `curl -I https://workshops.hackclub.com/api/v1/stats.json` and you'll see `Content-Type`, an `ETag`, a `Last-Modified` and a `Cache-Control`.
-
-That `Cache-Control` is `public, max-age=300, s-maxage=3600, stale-while-revalidate=86400`, which means five minutes in a browser, an hour in a shared cache, and up to a day of serving an old copy while a new one is fetched. The site's code and `vercel.json` ask for the same, and the live host's Caddy config adds it to every API file. So a file you fetched can be up to five minutes old in your browser, and longer behind a shared cache.
-
-What you can count on is the `ETag`. It changes when the file changes, and you can send it back:
-
-```sh
-curl -s -o /dev/null -w "%{http_code}\n" -H 'If-None-Match: "the-etag-you-saw"' https://workshops.hackclub.com/api/v1/stats.json
-```
-
-If the file is the same, the host answers `304 Not Modified` with no body. We tried this against the live site, and it works. Browsers and many HTTP libraries do it for you. A plain `fetch` in Node doesn't keep a cache, so there you do the checking yourself.
+Downloading `guides.json` once is no problem at all. But now imagine a bot that does it every minute. That's 1,440 times a day, for a file that most of the time didn't even change. So please don't do that (for both our sanity), there's a much smarter way.
 
 ## Keep a copy
 
-Here's the plan that costs the least. Ask `stats.json` first, since it's tiny and has the `generatedAt`. If it matches the one you saved, use your saved list. If not, download `guides.json` and save it.
+Did you see how small `stats.json` is? It also has the `generatedAt` in it, and that's the whole trick. You ask the tiny file first if there's something new, and only if there is, you download the big one. The rest of the time you use the copy you already have.
+
+In JavaScript it looks like this:
 
 ```js title="load-guides.mjs"
 import { readFile, writeFile } from 'node:fs/promises';
 
-const BASE = 'https://workshops.hackclub.com/api/v1';
-const FILE = 'guides-copy.json';
+const API = 'https://workshops.hackclub.com/api/v1';
+const get = async (name) => (await fetch(`${API}/${name}.json`)).json();
 
-export async function loadGuides() {
-  // stats.json is tiny and carries the same generatedAt as every other file from that build.
-  const stats = await (await fetch(`${BASE}/stats.json`)).json();
+async function loadGuides() {
+  // 1. Ask the tiny file when the site was last built.
+  const { generatedAt } = await get('stats');
 
-  try {
-    const copy = JSON.parse(await readFile(FILE, 'utf8'));
-    if (copy.generatedAt === stats.generatedAt) {
-      console.log(`Using the copy from ${copy.generatedAt}`);
-      return copy.guides;
-    }
-  } catch {
-    // No copy yet, or it can't be read. Download a fresh one.
+  // 2. Your copy is from the same build? Then just use it.
+  const copy = await readFile('guides-copy.json', 'utf8').then(JSON.parse).catch(() => null);
+  if (copy?.generatedAt === generatedAt) {
+    console.log('Nothing new, using your copy');
+    return copy.guides;
   }
 
-  const { generatedAt, guides } = await (await fetch(`${BASE}/guides.json`)).json();
-  await writeFile(FILE, JSON.stringify({ generatedAt, guides }));
-  console.log(`Downloaded ${guides.length} guides from ${generatedAt}`);
-  return guides;
+  // 3. There's something new, so download it and save it for the next time.
+  const fresh = await get('guides');
+  await writeFile('guides-copy.json', JSON.stringify(fresh));
+  console.log(`Downloaded ${fresh.guides.length} guides`);
+  return fresh.guides;
 }
 
 const guides = await loadGuides();
-console.log(guides[0].title);
 ```
 
-Run it twice with `node load-guides.mjs`. The first time you see `Downloaded 428 guides from ...`, and the second time `Using the copy from ...`. The guide list and the date will be whatever is current for you.
-
-The same thing in Python:
+And in Python:
 
 ```python title="load_guides.py"
 import json
 from pathlib import Path
 from urllib.request import urlopen
 
-BASE = "https://workshops.hackclub.com/api/v1"
-FILE = Path("guides-copy.json")
+API = "https://workshops.hackclub.com/api/v1"
+COPY = Path("guides-copy.json")
 
 
 def get(name):
-    with urlopen(f"{BASE}/{name}.json") as response:
+    with urlopen(f"{API}/{name}.json") as response:
         return json.load(response)
 
 
 def load_guides():
-    # stats.json is tiny and carries the same generatedAt as every other file from that build.
-    stamp = get("stats")["generatedAt"]
+    # 1. Ask the tiny file when the site was last built.
+    generated_at = get("stats")["generatedAt"]
 
-    if FILE.exists():
-        copy = json.loads(FILE.read_text(encoding="utf-8"))
-        if copy["generatedAt"] == stamp:
-            print("Using the copy from", copy["generatedAt"])
+    # 2. Your copy is from the same build? Then just use it.
+    if COPY.exists():
+        copy = json.loads(COPY.read_text(encoding="utf-8"))
+        if copy["generatedAt"] == generated_at:
+            print("Nothing new, using your copy")
             return copy["guides"]
 
-    data = get("guides")
-    FILE.write_text(json.dumps({"generatedAt": data["generatedAt"], "guides": data["guides"]}), encoding="utf-8")
-    print("Downloaded", len(data["guides"]), "guides from", data["generatedAt"])
-    return data["guides"]
+    # 3. There's something new, so download it and save it for the next time.
+    fresh = get("guides")
+    COPY.write_text(json.dumps(fresh), encoding="utf-8")
+    print("Downloaded", len(fresh["guides"]), "guides")
+    return fresh["guides"]
 
 
 guides = load_guides()
-print(guides[0]["title"])
 ```
 
-Why compare `generatedAt` and not `guideCount`? A count only changes when guides are added or removed. A guide that was edited, or got a new `lastChecked` date, keeps the same count and still changes the data.
+Now run it twice. The first time you should see `Downloaded {{guideCount}} guides`, and the second time `Nothing new, using your copy`. Cool right? After that you can use `guides` just like in the [recipes](/docs/api/recipes/).
 
-## How often to check
+Maybe you're thinking, why don't we just look if `guideCount` changed? Because then you would miss a lot. If somebody fixes a typo in a title, there are still the same number of guides, but your copy is old.
 
-Once when your program starts, or once a day, is plenty. Builds happen when people merge, which isn't every minute, and a check that costs 485 bytes is cheap anyway. If your app is a web page that many people open, don't have each visitor's browser download `guides.json` from the live site. Save a copy of the file with your own site, and refresh it on a schedule.
+## How often should you check?
+
+Once a day is enough, or every time your program starts. And because you ask the tiny file first, it's also no drama if you check a bit more often (but don't do it too much, we don't want to nuke this site).
+
+It's a different story if you have a website with a lot of visitors. Then please don't let every single browser download `guides.json` from us. Put a copy on your own site and update it once a day, that's also faster for your visitors.
 
 ## What this doesn't cover
 
-There's no way to be told when something changes. The API has no webhooks and no feed, so you have to ask. It also can't say what changed. You compare two lists yourself, and [Get told about new guides](/docs/api/watch-for-new-guides/) shows how. And there's no "date added" on a guide. Nothing in the content records one.
-
-The live host's cache and CORS headers are set where the files are served, not in this repository. [How the API is built](/docs/website/how-the-api-is-built/#headers) lists them.
+The API can't send you a message when there's something new, you always have to ask it yourself. And it only tells you that something changed, but not what. You want to know that too? Then please check out [Get told about new guides](/docs/api/watch-for-new-guides/), there you build exactly that.

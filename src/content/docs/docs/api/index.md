@@ -42,7 +42,7 @@ Every time the site gets rebuilt, it also saves its data as JSON files. There's 
 
 That makes it simple, but there are three things it can't do:
 
-- **Search or filter for you:** you download the whole list and filter it in your own code. The list of all guides is about 600 KB. [Filtering and sorting recipes](/docs/api/recipes/) has code you can copy for that.
+- **Search or filter for you:** you download the whole list and filter it in your own code. The list of all guides is {{size:guides}}. [Filtering and sorting recipes](/docs/api/recipes/) has code you can copy for that.
 - **Give you live data:** the files only change when the site gets rebuilt. Every list tells you when that was, just look for `generatedAt`. So I would advise you to call the API about once a day.
 - **Change the site:** you can only read from it, so don't worry, you can't break anything.
 
