@@ -19,7 +19,7 @@ Say a program wants every guide to say what age it's for, and writers should be 
 
 4. **The API, if it belongs there.** Add it to `ApiGuide` and to `guideApiRecord()` in `src/lib/api.ts`. Give it a value for every guide, using `null` when the field is missing, so clients can always rely on the key being there. Then add it to the `Guide` schema in `src/lib/openapi.ts`, in `properties` and in `required`. If search should use it, add it to `getApiSearchIndex()` and the search index schema too.
 
-5. **The docs.** Add a row to the table on [Front matter](/docs/write/front-matter/), and to [What a guide looks like](/docs/api/guides/) and [Fields at a glance](/docs/api/field-reference/) if you added it to the API.
+5. **The docs.** Add a row to the table on [Front matter](/docs/write/front-matter/), and to [What a guide looks like](/docs/api/guides/) if you added it to the API.
 
 6. **The new-guide script, if writers should be asked.** `scripts/new-guide.mjs` asks the questions and writes the front matter. A field that isn't in the script can still be added by hand, so this step is optional.
 

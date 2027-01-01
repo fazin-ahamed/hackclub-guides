@@ -54,14 +54,13 @@ You're new to the word API and its context? Then I would advise you to start wit
 
 1. [Your first request](/docs/api/your-first-request/): what JSON is, and four ways to ask for it.
 2. [What you can get](/docs/api/endpoints/): every address, and what it gives you.
-3. [What a guide looks like](/docs/api/guides/): every field of a guide, with a real example.
-4. [Fields at a glance](/docs/api/field-reference/): the same fields in a table, so you can look them up quickly.
-5. [Programs, topics and search](/docs/api/programs-and-topics/): what the other data looks like.
-6. [Filtering and sorting recipes](/docs/api/recipes/): lots of small snippets you can copy, in JavaScript and Python.
-7. [Examples you can copy](/docs/api/examples/): short programs for common jobs.
-8. [How fresh is the data](/docs/api/how-fresh-is-the-data/): when the files change, and how to keep your own copy.
-9. [Tips and troubleshooting](/docs/api/tips/): what to do about empty fields and errors.
-10. [Versions, OpenAPI and licences](/docs/api/versions/): what stays the same, and what you have to do if you reuse a guide.
+3. [What a guide looks like](/docs/api/guides/): every field of a guide, with a real example and what you get when it's empty.
+4. [Programs, topics and search](/docs/api/programs-and-topics/): what the other data looks like.
+5. [Filtering and sorting recipes](/docs/api/recipes/): lots of small snippets you can copy, in JavaScript and Python.
+6. [Examples you can copy](/docs/api/examples/): short programs for common jobs.
+7. [How fresh is the data](/docs/api/how-fresh-is-the-data/): when the files change, and how to keep your own copy.
+8. [Tips and troubleshooting](/docs/api/tips/): what to do about empty fields and errors.
+9. [Versions, OpenAPI and licences](/docs/api/versions/): what stays the same, and what you have to do if you reuse a guide.
 
 You learn better by building something? Me too, so we made these for you to check out:
 

@@ -17,7 +17,7 @@ Then there's a rarer one. A `time` can be text that isn't a time at all. One gui
 
 Most guides have `unverified: true`. Does that mean they're wrong? No. It means nobody has put a `lastChecked` date on them yet. And a `license` other than the site's own is the licence the original source states, so read it before you reuse text or pictures.
 
-[Fields at a glance](/docs/api/field-reference/) has a table of which field can be empty and how often.
+[What a guide looks like](/docs/api/guides/) shows which fields can be empty, and what you get then.
 
 ## Errors
 
