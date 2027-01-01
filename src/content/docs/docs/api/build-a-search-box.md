@@ -1,19 +1,21 @@
 ---
 title: Build a search box
-description: Make a small web page that searches every guide as you type, using one file from the API.
+description: Build your own little web page that searches all guides while you type.
 ---
 
-You've got a club site and you'd like people to find a guide without leaving it. The guides already have a search box, but it lives on our site. So let's make your own, in one HTML file, with no libraries.
+Let's build something you can actually use! You have a website for your club, and people there should find a guide without leaving it. Our site has a search box, but yours doesn't yet, so let's change that. You only need one HTML file, and it's done in a few minutes.
 
-It works because of one file. [`search-index.json`](/api/v1/search-index.json) is the whole guide list cut down to the fields a search box needs: title, description, topics, languages, tags, difficulty and time. It's much smaller than `guides.json`, so the page loads fast.
+## What you will build
 
-## What you'll have
+A page with a text box. You type `arduino led`, and while you're still typing, you see all the guides that fit, with a link to each of them. I kept the design very simple, so you can make it look the way you want.
 
-A page with a text box. Type `arduino led` and the matching guides appear underneath, with a link to each one.
+## What you need
 
-## 1. The page
+A bit of HTML and JavaScript, and a place to write it. You don't have one yet? Then please check out [Set up a place to code](/docs/place-to-code/#a-web-page) first.
 
-Make a file called `search.html` and paste this in:
+## 1. Make the page
+
+Create a file called `search.html` and put this in it:
 
 ```html title="search.html"
 <!doctype html>
@@ -24,11 +26,11 @@ Make a file called `search.html` and paste this in:
 <ul id="results"></ul>
 ```
 
-Open it in your browser. You'll see an empty box, which is fine for now.
+Now open it in your browser. You see an empty box, and nothing happens when you type. That's fine, because it doesn't know any guides yet.
 
-## 2. Load the list
+## 2. Get the guides
 
-Add a script at the bottom of the file. It downloads the index once, when the page opens:
+So let's give it some. Put this at the end of the file:
 
 ```html title="search.html"
 <script type="module">
@@ -38,56 +40,57 @@ Add a script at the bottom of the file. It downloads the index once, when the pa
 </script>
 ```
 
-Reload the page. You should see "{{guideCount}} guides loaded", or whatever the number is today.
+Save it and reload the page. Now you should see `{{guideCount}} guides loaded`, so all the guides are already in your browser.
 
-If you see nothing, open the browser console. Open the page through a local server, like `python -m http.server`, because most browsers won't let a page opened straight from disk `fetch` a file. A red message about CORS usually means the page fetches from an old address; the [tips page](/docs/api/tips/#from-a-web-page) has what to check.
+Why do we use `search-index.json` and not `guides.json`? It has the same guides in it, but only with the parts you need for a search, so it's only {{size:search-index}} and not {{size:guides}}. And you only download it once, when the page opens. After that the search doesn't need the internet anymore, and that's why it's so fast.
 
-## 3. Filter as you type
+## 3. Search while you type
 
-Now the part that does the searching. Replace the script with this one:
+This is the fun part. Delete the whole script from step 2, and put this one there instead (yup, I just wasted your time :)
 
 ```html title="search.html"
 <script type="module">
   const res = await fetch('https://workshops.hackclub.com/api/v1/search-index.json');
   const { guides } = await res.json();
 
-  // One lower-case string per guide, so each search is a quick text match.
+  // Put everything we want to search into one long text for each guide.
   const rows = guides.map((g) => ({
     guide: g,
     title: g.title.toLowerCase(),
-    text: [g.title, g.description, ...g.topics, ...g.languages, ...g.tags]
-      .join(' ')
-      .toLowerCase(),
+    text: [g.title, g.description, ...g.topics, ...g.languages, ...g.tags].join(' ').toLowerCase(),
   }));
 
   const box = document.querySelector('#q');
-  const list = document.querySelector('#results');
   const count = document.querySelector('#count');
+  const results = document.querySelector('#results');
 
   function search() {
-    const words = box.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const words = box.value.toLowerCase().split(' ').filter(Boolean);
+    results.replaceChildren();
+
     if (words.length === 0) {
-      list.replaceChildren();
       count.textContent = `${guides.length} guides to search`;
       return;
     }
 
-    const hits = rows
-      .filter((r) => words.every((w) => r.text.includes(w)))
-      .sort((a, b) => Number(words.every((w) => b.title.includes(w))) - Number(words.every((w) => a.title.includes(w))))
-      .slice(0, 20);
+    // Keep the guides that have every word in them.
+    const hits = rows.filter((row) => words.every((word) => row.text.includes(word)));
 
-    count.textContent = `${hits.length} shown`;
-    list.replaceChildren(
-      ...hits.map(({ guide }) => {
-        const li = document.createElement('li');
-        const a = document.createElement('a');
-        a.href = guide.url;
-        a.textContent = guide.title;
-        li.append(a, ` · ${guide.difficulty ?? 'any level'}, ${guide.time ?? 'time not set'}`);
-        return li;
-      }),
-    );
+    // Guides with all the words in the title go first.
+    const inTitle = (row) => words.every((word) => row.title.includes(word));
+    hits.sort((a, b) => inTitle(b) - inTitle(a));
+
+    count.textContent = `${hits.length} guides found`;
+
+    for (const { guide } of hits.slice(0, 20)) {
+      const link = document.createElement('a');
+      link.href = guide.external ?? guide.url;
+      link.textContent = guide.title;
+
+      const item = document.createElement('li');
+      item.append(link, ` (${guide.difficulty ?? 'any level'}, ${guide.time ?? 'no time'})`);
+      results.append(item);
+    }
   }
 
   box.addEventListener('input', search);
@@ -95,24 +98,32 @@ Now the part that does the searching. Replace the script with this one:
 </script>
 ```
 
-Type `arduino led`. A guide has to contain both words somewhere to show up, and a guide with them in its title comes first.
+Reload the page and type `arduino led`. You should see fewer guides with every letter. Cool, right? You just built your own search!
 
-## How it works
+## How does it work?
 
-Every guide becomes a row with one long lower-case string. Typing splits your words and keeps the guides that contain all of them. The sort puts guides with all the words in the title above the ones that only mention them in the description. After that, `slice(0, 20)` stops the list from growing to hundreds of lines.
+It looks like a lot of code, but it only does three things:
 
-We build the links with `textContent` and not by pasting strings into the page. Descriptions are written by many people, and building the page this way means a stray `<` in one can't break it.
+1. **It makes one long text for each guide.** The title, the description, the topics, the languages and the tags all go in there, in lower case. So it doesn't matter if you type `Arduino` or `arduino`.
+2. **It looks for your words in there.** With `every`, a guide only stays if it has all of them. If you want guides that have at least one of them, just change `words.every` to `words.some` in that line.
+3. **It shows the best ones.** If your words are in the title, the guide goes to the top. And `slice(0, 20)` only shows the first 20, because nobody reads 200 results anyway.
+
+Maybe you're asking yourself why we use `textContent` and not `innerHTML`. Everybody can write a guide, and if somebody puts HTML in a title, `innerHTML` would run it on your page. With `textContent` it's always just text, so you're safe.
 
 ## Test it
 
-- **Nothing shows up for a word you know exists.** Check the spelling. The match is on whole text, so `ardiuno` won't find anything.
-- **The count says 0 loaded.** The fetch failed. Look at the console.
-- **Some guides say "time not set".** Some guides really don't have a time or difficulty. It's null in the data, and the page handles it.
+- **You still see nothing after step 2?** Press <kbd>F12</kbd> (<kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>I</kbd> on a Mac) and open **Console**, the error is in there. [Tips and troubleshooting](/docs/api/tips/) tells you what it means.
+- **You can't find a guide that you know?** Check if you made a typo. This search is very strict, so with `ardiuno` you get nothing.
+- **Nothing happens when you type?** Then the script from step 2 is probably still in there. You have to delete it and use the one from step 3.
+
+## What's next?
+
+Now make it yours! Here are a few ideas:
+
+- Give it some CSS, because right now it looks like it's from 1995 (on purpose of course).
+- Add buttons for the difficulty. It's just one more filter: `hits.filter((row) => row.guide.difficulty === 'beginner')`.
+- Show a picture next to each guide. For that you have to use `guides.json`, because the pictures aren't in the search index.
 
 ## What this doesn't cover
 
-It's not a smart search. It doesn't forgive typos, it doesn't rank by how often a word appears, and it only looks at the fields in the index, not the text of the guides. If you need more, load `guides.json` and add your own rules, or look at the [search recipe](/docs/api/recipes/#words-in-the-title-description-or-tags).
-
-## What's next
-
-Add a dropdown for `difficulty`, or a row of buttons for topics, and filter on those too. Each is one more `.filter()` before the `.slice()`. Or show a thumbnail by switching from the index to `guides.json`, which has a `thumbnail` field.
+It doesn't forgive typos, and it doesn't look into the text of the guides, only into the things from above. It also finds your word in the middle of other words, so `led` finds "called" too. The search on our own site is better at all of this (of course it is), but it also has a lot more code. And if you would rather have a list where people pick a topic, [Build a topic page](/docs/api/build-a-topic-page/) is the next one.
