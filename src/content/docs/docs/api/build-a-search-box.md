@@ -111,7 +111,7 @@ We build the links with `textContent` and not by pasting strings into the page. 
 
 ## What this doesn't cover
 
-It's not a smart search. It doesn't forgive typos, it doesn't rank by how often a word appears, and it only looks at the fields in the index, not the text of the guides. If you need more, load `guides.json` and add your own rules, or look at how the examples page [searches with the index](/docs/api/examples/#search-with-the-index).
+It's not a smart search. It doesn't forgive typos, it doesn't rank by how often a word appears, and it only looks at the fields in the index, not the text of the guides. If you need more, load `guides.json` and add your own rules, or look at the [search recipe](/docs/api/recipes/#words-in-the-title-description-or-tags).
 
 ## What's next
 

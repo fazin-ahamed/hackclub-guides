@@ -5,6 +5,7 @@
 const moved = {
   '/contribute': '/docs/write/',
   '/docs/api/field-reference': '/docs/api/guides/',
+  '/docs/api/examples': '/docs/api/recipes/',
   ...Object.fromEntries(
     ['faq', 'ps-a-note', 'project-funding', 'travel-stipends', 'submit-ideas', 'submit-ship-it'].map((n) => [`/guides/fallen-${n}`, '/ysws/fallen/']),
   ),

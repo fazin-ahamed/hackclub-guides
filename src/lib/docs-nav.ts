@@ -50,7 +50,6 @@ export const docsNav: { label: string; items: { label: string; href: string }[] 
       { label: 'What a guide looks like', href: '/docs/api/guides/' },
       { label: 'Programs, topics and search', href: '/docs/api/programs-and-topics/' },
       { label: 'Filtering and sorting recipes', href: '/docs/api/recipes/' },
-      { label: 'Examples you can copy', href: '/docs/api/examples/' },
       { label: 'How fresh is the data', href: '/docs/api/how-fresh-is-the-data/' },
       { label: 'Tips and troubleshooting', href: '/docs/api/tips/' },
       { label: 'Versions, OpenAPI and licences', href: '/docs/api/versions/' },
