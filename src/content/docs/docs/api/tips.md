@@ -1,65 +1,99 @@
 ---
 title: Tips and troubleshooting
-description: Empty fields, errors, caching and calling the guides API from a browser.
+description: What the error messages mean, and what to do about empty fields, wrong addresses and old data.
 ---
 
-Your program ran fine yesterday and today it throws an error you don't understand. Or it runs, and a title comes out as `undefined`. Nearly every problem with this API is one of the four on this page: a field that was empty, an address with a typo, a copy that's out of date, or a browser rule.
+Your program worked fine yesterday, and today it only gives you a red error message you don't understand (same). We all know this feeling. But no worries, with this API it's almost always one of the same few problems, and most of them are fixed in a minute. So let's find yours.
+
+## What does your error mean?
+
+Look for your error in this list first:
+
+| What you see | What it means |
+| --- | --- |
+| `Unexpected token '<'` | You got a web page and not JSON, so there's most likely [a typo in the address](#wrong-address). |
+| `HTTP Error 404: Not Found` | The same thing, just in Python. |
+| `guides.filter is not a function` | You used the whole answer. The list is inside of it, so write `data.guides`. |
+| `Cannot read properties of null` | You wanted something from [an empty field](#empty-fields), like the name of a program when the guide has none. |
+| `'NoneType' object is not subscriptable` | The same thing, just in Python. |
+| `undefined` where the title should be | There's no field with that name. Please check it in [What a guide looks like](/docs/api/guides/), it's `title` and not `name`. |
+| `fetch failed` or `urlopen error` | Your program [couldn't reach the site](#no-connection) at all. |
+
+It's not in there? Then just keep reading, maybe one of these is your problem.
 
 ## Empty fields
 
-Many guides leave fields out, so check before you use them. `difficulty`, `time`, `minutes`, `ysws`, `program`, `source`, `license`, `lastChecked`, `thumbnail`, `slides` and `video` can all be `null`. `external` is `null` for every guide except the link guides. `minutes` is `null` when `time` is missing or can't be read as a length, so compare with `!== null` before you do any maths on it.
+Not every guide has everything. Some have no program, many have no video, and nobody has to write down how long a guide takes. Then you get `null`, or an empty list `[]`, and if your code doesn't expect that, it breaks. And the great part is that it works with one guide, and then the next one has no program. Cool, right? More work for you.
 
-`topics`, `languages`, `tags`, `credits` and `buildNext` are arrays, and they can be empty. Test them with `.includes()` or `.length`. A third of the guides have an empty `languages` list.
+So give your code something to say when there's nothing:
 
-Here's the trap people hit most. Say you want guides of an hour or less, and you write `g.minutes <= 60`. In JavaScript, `null <= 60` is `true`, so a guide with no time sneaks in. The same filter in Python raises an error, because `None <= 60` isn't allowed. Check for `null` first in both.
+```js
+const program = guide.program?.name ?? 'No program';
+const languages = guide.languages.join(', ') || 'No language';
+```
 
-Then there's a rarer one. A `time` can be text that isn't a time at all. One guide has `"n/a"`, and its `minutes` is `null`. Show `time` to readers and sort on `minutes`, and the two won't clash.
+The `?.` stops if there's no program, and the `??` or `||` puts your own text there. In Python you can do the same with `if`:
 
-Most guides have `unverified: true`. Does that mean they're wrong? No. It means nobody has put a `lastChecked` date on them yet. And a `license` other than the site's own is the licence the original source states, so read it before you reuse text or pictures.
+```py
+program = guide["program"]["name"] if guide["program"] else "No program"
+languages = ", ".join(guide["languages"]) or "No language"
+```
 
-[What a guide looks like](/docs/api/guides/) shows which fields can be empty, and what you get then.
+Be extra careful with `minutes`. JavaScript thinks that `null <= 60` is true, so a guide without a time suddenly counts as a quick one, and you don't even get an error. The [recipes](/docs/api/recipes/) show you how to do it right. And if you want to know which fields can be empty, [What a guide looks like](/docs/api/guides/) has a list of all of them.
 
-## Errors
+## Wrong address
 
-| What you ask for | What you get |
-| --- | --- |
-| A file that exists | `200 OK` with a JSON body |
-| A slug that doesn't exist, like `/api/v1/guides/nope.json`, or a status other than `running`, `upcoming` or `ended` | `404 Not Found`. The body is the site's normal "Page not found" page, as HTML, not JSON. |
-| An address without `.json`, or with a slash on the end | `404` |
-| A slug in capitals, like `/api/v1/topics/Hardware.json` | `404`. Slugs are lower case. |
-| `http://` instead of `https://` | A redirect to the `https://` address |
-| Anything but `GET` or `HEAD` | Not part of the API. The live host answers a `POST` with the same file and changes nothing. |
+If the address is wrong, you get a 404, and that's the normal "Page not found" page of our site. Your code wanted JSON, so it has no idea what to do with that. Open the address in your browser, then you see it right away. Most of the time it's one of these:
 
-The files are static, so there's no such thing as a bad request. A typo in the address is a 404, and that's the only error the server itself gives you. The rest come from your code or your network.
+- **The `.json` is missing:** it's `/api/v1/stats.json`, and not `/api/v1/stats`.
+- **There's a capital letter:** it's `topics/hardware.json`, and not `topics/Hardware.json`.
+- **The slug is wrong:** the slug of a guide is `guides/atari-breakout`, but in the address you only write `guides` once, so `/api/v1/guides/atari-breakout.json`.
 
-What does a 404 look like to your code? If you call `res.json()` on it, JavaScript throws an error that mentions `Unexpected token '<'`, because the body starts with `<!DOCTYPE html>`. Python's `urlopen` raises `HTTPError` first. In both cases the fix is the same: check the status before you read the body. [Your first request](/docs/api/your-first-request/#test-it) shows how.
+The address is right and it still gives you a 404? Then maybe somebody renamed or deleted the guide. Look for it in [`guides.json`](/api/v1/guides.json), and if it's not in there, it's gone. That's also why your code should always check if it worked, and [Your first request](/docs/api/your-first-request/#test-it) shows you how.
 
-### When the network fails
+## Old data
 
-A download can fail without a 404: the Wi-Fi drops, or the host is down for a minute. The request throws, and your program stops. For a script you run by hand, run it again. For something unattended, catch the error, wait, and try once or twice more before giving up. Keep the last good copy so a failed download doesn't leave the bot with nothing, and [How fresh is the data](/docs/api/how-fresh-is-the-data/#keep-a-copy) shows one way.
+You know that there's a new guide, but you haven't gotten it yet? Be patient and wait a few minutes first, because the site has to be built again. And if your program keeps its own copy, just delete it and try again. [How fresh is the data](/docs/api/how-fresh-is-the-data/) explains why that happens, and how your copy updates itself.
 
-## Fresh data
+## No connection
 
-The files change when the site is rebuilt, which happens whenever a guide is added or changed. If you want to know whether anything is new, compare `generatedAt` with the last time you fetched.
+Sometimes it's not your code and not us, it's just the Wi-Fi. If you started the program yourself, simply run it again. But a bot has to help itself when you're asleep, so let it wait a bit and try again:
 
-Keep a copy in your own app. Fetching `guides.json` when the app starts, or once a day, is plenty. [How fresh is the data](/docs/api/how-fresh-is-the-data/) has the details, including a script that downloads the big file only when something has changed.
+```js
+async function getWithRetry(url) {
+  for (let i = 1; i <= 3; i++) {
+    try {
+      const res = await fetch(url);
+      if (res.ok) return await res.json();
+      console.log(`Try ${i}: the site answered ${res.status}`);
+    } catch {
+      console.log(`Try ${i}: no connection`);
+    }
+    if (i < 3) await new Promise((resolve) => setTimeout(resolve, 5000));
+  }
+  return null;
+}
 
-The live host asks caches to hold an API file for five minutes in the browser and an hour in a shared cache (`Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400`). It also sends an `ETag` and a `Last-Modified`, so a cache can check cheaply whether a file changed.
+const stats = await getWithRetry('https://workshops.hackclub.com/api/v1/stats.json');
+console.log(stats ? stats.guideCount : 'It did not work, use your old copy');
+```
+
+It tries three times and waits five seconds in between. If it still doesn't work, you get `null`, and then your bot can just use the copy from last time.
 
 ## From a web page
 
-The API has no cookies and no logins, so any program can read it. A web page on another site is a different matter. Imagine you put a `fetch` in your club's page and the console fills with a CORS error. The browser only lets a page read a response from another site when the server sends an `Access-Control-Allow-Origin` header.
+You want to use the API on your own website (I can't possibly imagine why, but sure)? Normally a browser doesn't let a page read data from a different site, and then you get a CORS error in the console. Our API allows it for every site, so you don't have to do anything for that.
 
-The live host, `workshops.hackclub.com`, sends `Access-Control-Allow-Origin: *` on every API file, so a `fetch` from a page on any site works. You can check what it sends:
+You still get a CORS error? Then please check the address first. It has to start with `https://workshops.hackclub.com/api/v1/`, or be the `markdown` address of a guide, because the normal pages of our site don't allow this. If you want to see it yourself, ask for it in the terminal:
 
 ```sh
-curl -sI -H "Origin: https://example.com" https://workshops.hackclub.com/api/v1/stats.json
+curl -sI https://workshops.hackclub.com/api/v1/stats.json
 ```
 
-The output should have an `access-control-allow-origin: *` line. If a page still shows an error, read the message in the console: a 404 means the address is wrong, and a network error means the page couldn't reach the site at all.
+Somewhere in there you should see `access-control-allow-origin: *`, and the star means that every site is allowed.
 
-A page served from the same address as the API, such as a script you run in the console of `workshops.hackclub.com` itself, never needs the header at all.
+Nothing happens at all, not even an error? Press <kbd>F12</kbd> (<kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>I</kbd> on a Mac) and open **Console**, because on a web page the errors are hiding in there.
 
 ## What this doesn't cover
 
-There's no status page for the API, and we don't promise an uptime. It's a set of static files on the same host as the site. If the site is up, so is the API. If you find a field that's wrong or an address that's gone, open an issue on the [GitHub repository](https://github.com/fazin-ahamed/hackclub-guides).
+You tried everything and it still doesn't work? Or you found something in the data that's just wrong? Then please [open an issue on GitHub](https://github.com/fazin-ahamed/hackclub-guides/issues) and tell us which address you used and what you got. You're not annoying us with that, maybe you found a real bug (and then we have to say thanks).
