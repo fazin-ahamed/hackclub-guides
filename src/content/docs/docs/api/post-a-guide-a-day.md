@@ -1,107 +1,152 @@
 ---
 title: Post a guide a day
-description: A short Node script that picks a beginner guide and posts it to a Slack channel, plus a GitHub Action that runs it every morning.
+description: Build a little bot that posts a new guide in your Slack or Discord every morning.
 ---
 
-Your club's chat gets quiet in the middle of term. So here's a small trick: every morning, a bot posts one guide that somebody could finish in an hour. It takes one script and one scheduled job, and it never needs the site to know about you.
+Your club chat is a bit too quiet lately, and nobody knows what to build? Then let's build a bot that posts a guide every morning, a short one for beginners, so everybody could finish it on the same day. And the best part is that you only set it up once, and after that it runs all by itself.
 
-## What you'll build
+## What you will build
 
-A script that downloads the guide list, picks a random beginner guide that takes an hour or less, and sends it to a Slack channel. Then a GitHub Action runs it once a day.
+A small program that picks a random guide and sends it to a channel in Slack (or Discord, if your club uses that). Then GitHub runs it for you every morning, so your computer doesn't even have to be on.
 
 ## What you need
 
-- Node 18 or newer (it has `fetch` built in). Check with `node --version`.
-- A Slack incoming webhook for the channel. In Slack, create an app, turn on Incoming Webhooks and add one to a channel. It gives you a long address that starts with `https://hooks.slack.com/`. Treat it like a password, since anyone with it can post to your channel.
-- A GitHub repository for the bot, if you want it to run by itself.
+- Node.js, and [a place to write code](/docs/place-to-code/#nodejs).
+- A Slack or a Discord where you're allowed to add a bot. Please use a channel of your own club for it, nobody likes a bot that shows up out of nowhere.
+- A GitHub account for the last step.
 
 ## 1. Pick a guide
 
-Make a file called `post-guide.mjs`:
+Create a file called `post-guide.mjs` and put this in it:
 
 ```js title="post-guide.mjs"
 const res = await fetch('https://workshops.hackclub.com/api/v1/guides.json');
 const { guides } = await res.json();
 
-const options = guides.filter(
-  (g) =>
-    g.type !== 'link' &&
-    g.difficulty === 'beginner' &&
-    g.minutes !== null &&
-    g.minutes <= 60,
+// Only guides for beginners that take an hour or less.
+const short = guides.filter(
+  (g) => g.difficulty === 'beginner' && g.minutes !== null && g.minutes <= 60,
 );
 
-const pick = options[Math.floor(Math.random() * options.length)];
-console.log(pick.title);
-console.log(pick.url);
+const guide = short[Math.floor(Math.random() * short.length)];
+const link = guide.external ?? guide.url;
+
+console.log(guide.title, link);
 ```
 
-Run it with `node post-guide.mjs`. You get a title and a link. Run it again and you'll probably get a different one.
+Run it with `node post-guide.mjs`, and you should see the name of a guide and its link. Run it again and you get a different one (if not, you're just really lucky).
 
-Why is `g.minutes !== null` in there? Some guides don't have a time, and in JavaScript `null <= 60` is true. Without the check, a guide with no time would count as quick.
+Your club only does hardware? Then add `&& g.topics.includes('Hardware')` to the filter. You can put everything in there that you want, the [recipes](/docs/api/recipes/) have a lot more of these.
 
-## 2. Send it to Slack
+## 2. Get the address of your channel
 
-Slack's incoming webhooks take a POST with a JSON body. Replace the two `console.log` lines at the bottom with this:
+Your program needs to know where to send the guide. Slack and Discord both have something for that, it's called a webhook. That's just a secret address for one channel, and everything you send to it shows up there as a message.
+
+**In Slack:**
+
+1. Go to [api.slack.com/apps](https://api.slack.com/apps), click **Create New App**, choose **Pick features** and click **Continue**. Give it a name and pick your Slack.
+2. Open **Incoming Webhooks** in the settings of your app and switch it on.
+3. Click **Add New Webhook to Workspace**, pick your channel and click **Authorize**.
+4. Copy the address, it starts with `https://hooks.slack.com/`.
+
+**In Discord:**
+
+1. Open the settings of your channel and go to **Integrations**, then **Webhooks**.
+2. Click **New Webhook** and give it a name.
+3. Click **Copy Webhook URL**.
+
+Now create a file called `.env` next to your program and put the address in there:
+
+```sh title=".env"
+WEBHOOK_URL=paste-your-address-here
+```
+
+Please never put it in your code and never show it to anybody. Whoever has this address can write in your channel, and I promise you that somebody will do it. You use git already? Then write `.env` in your `.gitignore` too.
+
+## 3. Send it
+
+Let's send something! Put this at the end of `post-guide.mjs`:
 
 ```js title="post-guide.mjs"
-const hook = process.env.SLACK_WEBHOOK_URL;
-if (!hook) throw new Error('Set SLACK_WEBHOOK_URL first');
+const text = `Guide of the day: ${guide.title} (${guide.time ?? 'a short one'})
+${guide.description}
+${link}`;
 
-const text = `*${pick.title}* (${pick.time ?? 'a quick one'})\n${pick.description}\n${pick.url}`;
-
-const post = await fetch(hook, {
+const answer = await fetch(process.env.WEBHOOK_URL, {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ text }),
 });
-if (!post.ok) throw new Error(`Slack said ${post.status}`);
-console.log('Posted:', pick.title);
+
+if (!answer.ok) throw new Error(`It did not work: ${answer.status} ${await answer.text()}`);
+console.log('Sent!');
 ```
 
-Run it like this. On Windows PowerShell, set the variable first with `$env:SLACK_WEBHOOK_URL = '...'`:
+You use Discord? There the message is called `content` and not `text`, so change that one line to this:
+
+```js
+  body: JSON.stringify({ content: text }),
+```
+
+Now run it, but this time tell Node.js to read your `.env` file too:
 
 ```sh
-SLACK_WEBHOOK_URL="https://hooks.slack.com/services/..." node post-guide.mjs
+node --env-file=.env post-guide.mjs
 ```
 
-The message shows up in your channel. If you get `Slack said 404`, the webhook address is wrong or has been revoked.
+It should say `Sent!`, and now look at your channel. There's your first guide, cool right?
 
-## 3. Run it every morning
+## 4. Let GitHub do it every morning
 
-In your repository, add the webhook address as a secret: **Settings**, **Secrets and variables**, **Actions**, **New repository secret**, named `SLACK_WEBHOOK_URL`. Then make `.github/workflows/guide-of-the-day.yml`:
+You could start it yourself every morning, but you would forget it on day three (I would). So let's give this job to GitHub, it's free for public repositories.
+
+1. Put your `post-guide.mjs` in a repository on GitHub, but **not** the `.env` file.
+2. In the repository, go to **Settings > Secrets and variables > Actions** and click **New repository secret**. Call it `WEBHOOK_URL` and paste your address. Nobody can read it there, not even you.
+3. Create the file `.github/workflows/guide-of-the-day.yml` and put this in it:
 
 ```yaml title=".github/workflows/guide-of-the-day.yml"
 name: Guide of the day
+
 on:
   schedule:
-    - cron: '0 8 * * 1-5'
+    - cron: '17 7 * * 1-5'
   workflow_dispatch:
+
 jobs:
   post:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
       - run: node post-guide.mjs
         env:
-          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
 ```
 
-That cron line means 08:00 UTC, Monday to Friday. `workflow_dispatch` adds a **Run workflow** button in the Actions tab, so you can test it right now instead of waiting until morning.
+The weird line with `cron` says when it runs, so this one means 7:17 from Monday to Friday. It's always in UTC, so you have to change the 7 if you live somewhere else. And why 17 and not just 0? Everybody takes the full hour, so GitHub has a lot to do then, and your guide would come late.
+
+You don't have to wait until tomorrow to see if it works. Open **Actions** in your repository, pick **Guide of the day** and click **Run workflow**. That button is there because of `workflow_dispatch`.
 
 ## Test it
 
-- **The Action doesn't run on schedule.** GitHub can delay scheduled runs by several minutes, and it switches them off in a repository nobody has touched for 60 days. Use the Run workflow button to check the script itself works.
-- **The same guide keeps coming up.** There's no memory in this version, so a repeat is possible. With a few hundred beginner guides it's rare, but it happens.
-- **Nothing posts and there's no error.** Look at the Action's log. A missing secret shows up as "Set SLACK_WEBHOOK_URL first".
+- **It says `Failed to parse URL`?** Then it can't find your address. Check if the secret is really called `WEBHOOK_URL`, or if you forgot the `--env-file=.env`.
+- **It says `404`?** The address is wrong, or somebody deleted the webhook. Just make a new one.
+- **It says `400`?** Then you probably mixed up `text` and `content`. Slack wants `text`, and Discord wants `content`.
+- **It doesn't run in the morning?** GitHub can be a bit late, so give it some time. And if nobody changes anything in a public repository for 60 days, GitHub stops it, but you can switch it on again under **Actions**.
+
+## What's next?
+
+The bot doesn't remember what it already posted, so after a few weeks you will see a guide twice. You don't want that? Then take the next guide in the list every day, and not a random one:
+
+```js
+const day = Math.floor(Date.now() / (24 * 60 * 60 * 1000));
+const guide = short[day % short.length];
+```
+
+Now you don't see the same guide again for a very long time. Or you only post guides from one program, then download `/api/v1/guides/by-program/sprig.json` and not `guides.json`. There are a lot fewer of them, so please check first if your filter still finds some.
 
 ## What this doesn't cover
 
-The script doesn't remember what it posted, and it posts the same kind of guide every day. Discord works too, but it expects `{ "content": text }` and not `{ "text": text }`. And the site is rebuilt when guides change, so a guide can disappear between you picking and someone clicking. That's rare, but it can happen.
-
-## What's next
-
-Filter by a topic your club cares about with `g.topics.includes('Hardware')`. Or ask for `/api/v1/guides/by-program/embassy.json` to post only guides from one program. And if you'd like no repeats, save the last slug to a file and skip it next time.
+The bot can only talk, so it doesn't answer when somebody writes something. If you want a real one that does, we have guides for that: [Discord message bot](/guides/discord-message-bot/) and [Make a Slack bot](/guides/stardance-make-a-slack-bot/). And if you want to do this on paper for your next meeting, please check out [Make a workshop handout](/docs/api/make-a-workshop-handout/).
