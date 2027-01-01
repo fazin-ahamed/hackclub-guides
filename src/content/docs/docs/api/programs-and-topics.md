@@ -63,7 +63,7 @@ They come in the same order as on the home page, so you can just make a button f
 
 ## Search index
 
-Now the last one (finally). For a search box you need all the guides, because you never know what somebody is looking for. But `guides.json` is quite big, and nobody wants to wait for a search box, right? So we made [`search-index.json`](/api/v1/search-index.json), it has the same guides, but only the parts you can search or show in a result.
+Now the last one (finally). For a search box you need all the guides, because you never know what somebody is looking for. But `guides.json` is three times as big as it needs to be for that, and nobody wants to wait for a search box, right? So we made [`search-index.json`](/api/v1/search-index.json), it has the same guides, but only the parts you can search or show in a result.
 
 Remember how long Atari Breakout was on the last page? This is all that's left of it:
 
