@@ -110,4 +110,4 @@ It's a different story if you have a website with a lot of visitors. Then please
 
 ## What this doesn't cover
 
-The API can't send you a message when there's something new, you always have to ask it yourself. And it only tells you that something changed, but not what. You want to know that too? Then please check out [Get told about new guides](/docs/api/watch-for-new-guides/), there you build exactly that.
+The API can't send you a message when there's something new, you always have to ask it yourself. And it only tells you that something changed, but not what. You want to know that too? Then please check out [Get told about new guides](/guides/get-told-about-new-guides/), there you build exactly that.

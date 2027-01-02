@@ -58,11 +58,11 @@ export const docsNav: { label: string; items: { label: string; href: string }[] 
   {
     label: 'Make something with it',
     items: [
-      { label: 'Build a search box', href: '/docs/api/build-a-search-box/' },
-      { label: 'Build a topic page', href: '/docs/api/build-a-topic-page/' },
-      { label: 'Post a guide a day', href: '/docs/api/post-a-guide-a-day/' },
-      { label: 'Make a workshop handout', href: '/docs/api/make-a-workshop-handout/' },
-      { label: 'Get told about new guides', href: '/docs/api/watch-for-new-guides/' },
+      { label: 'Build a search box', href: '/guides/build-a-search-box/' },
+      { label: 'Build a topic page', href: '/guides/build-a-topic-page/' },
+      { label: 'Post a guide a day', href: '/guides/post-a-guide-a-day/' },
+      { label: 'Make a workshop handout', href: '/guides/make-a-workshop-handout/' },
+      { label: 'Get told about new guides', href: '/guides/get-told-about-new-guides/' },
     ],
   },
 ];

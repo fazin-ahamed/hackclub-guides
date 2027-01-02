@@ -63,6 +63,7 @@ const fields = z.object({
   tableOfContents: z.boolean().optional(), // false hides "On this page"
   editUrl: z.boolean().optional(), // false hides "Edit page"
   lastUpdated: z.boolean().optional(), // false hides the date
+  live_numbers: z.boolean().optional(), // {{guideCount}} and the like get filled in, as in the docs (src/lib/live-numbers.ts)
   pagefind: z.boolean().optional(), // false keeps a page out of the search
   // YSWS program pages
   program: z
@@ -116,11 +117,11 @@ export function readFolder<T extends z.ZodType>(root: string, schema: T) {
   if (problems.length) throw new Error(`Some pages need fixing:\n  ${problems.join('\n  ')}`);
   return entries;
 }
-// The API docs give addresses on workshops.hackclub.com. On a copy of the site that lives somewhere else (SITE_URL), they give
+// The API docs, and the guides that build something with the API, give addresses on workshops.hackclub.com. On a copy of the site that lives somewhere else (SITE_URL), they give
 // that copy's own, so an example you paste works.
 const ours = /(?<=https:\/\/|`)workshops\.hackclub\.com(?=\/(?:api|guides|ysws|programs|covers|\?)|['"`])/g;
 const read = (): Entry[] =>
-  readFolder(ROOT, fields).map((e) => (e.id.startsWith('docs/api') && SITE.origin !== HOME ? { ...e, body: e.body.replace(ours, SITE.host) } : e));
+  readFolder(ROOT, fields).map((e) => ((e.id.startsWith('docs/api') || e.data.live_numbers) && SITE.origin !== HOME ? { ...e, body: e.body.replace(ours, SITE.host) } : e));
 
 let all: Entry[] | undefined;
 let byId: Map<string, Entry> | undefined;

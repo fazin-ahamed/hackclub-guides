@@ -152,4 +152,4 @@ You want to use the API on your own website? That works, and [Tips and troublesh
 
 ## What's next
 
-You made it, and now you know how to use an API! Next I would advise you to check out [What you can get](/docs/api/endpoints/) and pick the list you need, and then try some of the [filtering and sorting recipes](/docs/api/recipes/). Or you just start building, [a search box](/docs/api/build-a-search-box/) only takes about 40 lines of HTML.
+You made it, and now you know how to use an API! Next I would advise you to check out [What you can get](/docs/api/endpoints/) and pick the list you need, and then try some of the [filtering and sorting recipes](/docs/api/recipes/). Or you just start building, [a search box](/guides/build-a-search-box/) only takes about 40 lines of HTML.

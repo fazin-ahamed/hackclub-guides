@@ -1,6 +1,19 @@
 ---
-title: Build a search box
-description: Build your own little web page that searches all guides while you type.
+title: "Build a search box"
+description: "Build your own little web page that searches all guides while you type."
+type: guide
+authors:
+  - { name: "jeremy341", github: "jeremy341" }
+license: "MIT"
+topics: ["Web"]
+category: "Workshops API"
+order: 1
+languages: ["JavaScript", "HTML"]
+tags: ["api", "search"]
+difficulty: beginner
+time: "30 minutes"
+live_numbers: true
+build_next: ["build-a-topic-page"]
 ---
 
 Let's build something you can actually use! You have a website for your club, and people there should find a guide without leaving it. Our site has a search box, but yours doesn't yet, so let's change that. You only need one HTML file, and it's done in a few minutes.
@@ -126,4 +139,4 @@ Now make it yours! Here are a few ideas:
 
 ## What this doesn't cover
 
-It doesn't forgive typos, and it doesn't look into the text of the guides, only into the things from above. It also finds your word in the middle of other words, so `led` finds "called" too. The search on our own site is better at all of this (of course it is), but it also has a lot more code. And if you would rather have a list where people pick a topic, [Build a topic page](/docs/api/build-a-topic-page/) is the next one.
+It doesn't forgive typos, and it doesn't look into the text of the guides, only into the things from above. It also finds your word in the middle of other words, so `led` finds "called" too. The search on our own site is better at all of this (of course it is), but it also has a lot more code. And if you would rather have a list where people pick a topic, [Build a topic page](/guides/build-a-topic-page/) is the next one.

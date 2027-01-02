@@ -137,7 +137,7 @@ for g in guides:
         found.append(g)
 ```
 
-You want a real search box where people can type? Then please check out [Build a search box](/docs/api/build-a-search-box/).
+You want a real search box where people can type? Then please check out [Build a search box](/guides/build-a-search-box/).
 
 ## Sort
 

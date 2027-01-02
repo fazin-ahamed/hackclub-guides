@@ -6,6 +6,12 @@ const moved = {
   '/contribute': '/docs/write/',
   '/docs/api/field-reference': '/docs/api/guides/',
   '/docs/api/examples': '/docs/api/recipes/',
+  // These five started as docs and are guides now.
+  '/docs/api/build-a-search-box': '/guides/build-a-search-box/',
+  '/docs/api/build-a-topic-page': '/guides/build-a-topic-page/',
+  '/docs/api/post-a-guide-a-day': '/guides/post-a-guide-a-day/',
+  '/docs/api/make-a-workshop-handout': '/guides/make-a-workshop-handout/',
+  '/docs/api/watch-for-new-guides': '/guides/get-told-about-new-guides/',
   ...Object.fromEntries(
     ['faq', 'ps-a-note', 'project-funding', 'travel-stipends', 'submit-ideas', 'submit-ship-it'].map((n) => [`/guides/fallen-${n}`, '/ysws/fallen/']),
   ),

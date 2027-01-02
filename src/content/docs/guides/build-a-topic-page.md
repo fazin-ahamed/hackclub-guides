@@ -1,6 +1,19 @@
 ---
-title: Build a topic page
-description: Build a page for your club where people pick a topic and a level, and get all the guides that fit.
+title: "Build a topic page"
+description: "Build a page for your club where people pick a topic and a level, and get all the guides that fit."
+type: guide
+authors:
+  - { name: "jeremy341", github: "jeremy341" }
+license: "MIT"
+topics: ["Web"]
+category: "Workshops API"
+order: 2
+languages: ["JavaScript", "HTML"]
+tags: ["api", "club website"]
+difficulty: beginner
+time: "45 minutes"
+live_numbers: true
+build_next: ["post-a-guide-a-day"]
 ---
 
 Somebody new joins your club and asks you what they should build first (we were all at that point once). You could send them a list of links, but next month half of it is old and you have to do it all over again. So let's build a page that does this for you! People pick what they like, and the list is always up to date.
@@ -11,7 +24,7 @@ A page with two menus, one for the topic and one for the level. You pick Hardwar
 
 ## What you need
 
-The same as for the [search box](/docs/api/build-a-search-box/), so a bit of HTML and JavaScript and [a place to write it](/docs/place-to-code/#a-web-page). You didn't build the search box? No worries, you don't need it for this one (still, go build it, it's a great intro).
+The same as for the [search box](/guides/build-a-search-box/), so a bit of HTML and JavaScript and [a place to write it](/docs/place-to-code/#a-web-page). You didn't build the search box? No worries, you don't need it for this one (still, go build it, it's a great intro).
 
 ## 1. Make the page
 
@@ -141,4 +154,4 @@ You have a lot of visitors? Then please don't let all of them download the files
 
 ## What this doesn't cover
 
-You can't search on this page, but you could put the [search box](/docs/api/build-a-search-box/) right on top of it. And if you want your club to get a new guide every day without opening a page at all, [Post a guide a day](/docs/api/post-a-guide-a-day/) is next.
+You can't search on this page, but you could put the [search box](/guides/build-a-search-box/) right on top of it. And if you want your club to get a new guide every day without opening a page at all, [Post a guide a day](/guides/post-a-guide-a-day/) is next.

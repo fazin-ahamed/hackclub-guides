@@ -3,7 +3,7 @@
 // {{guide:atari-breakout}} puts in everything the API gives for that guide, one field to a line. {{program:sprig}} and
 // {{topic:cad}} do the same, with only the first two guides of the list, and {{search:atari-breakout}} gives its search entry.
 // A field on its own works too: {{topic:web.guideCount}}. {{size:guides}} gives the size of /api/v1/guides.json.
-// Only the docs do this. Guides teach languages where {{ }} means something else.
+// The docs always do this. A guide only does it with `live_numbers: true`, because guides teach languages where {{ }} means something else.
 import { getApiCatalog, getApiSearchIndex, getApiStats } from './api';
 import type { Entry } from './content';
 import { SITE } from './site';
@@ -34,7 +34,8 @@ async function sizeOf(name: string) {
 }
 
 export async function withLiveNumbers(entry: Entry): Promise<Entry> {
-  if (!/^docs(\/|$)/.test(entry.id) || !entry.body.includes('{{')) return entry;
+  const live = /^docs(\/|$)/.test(entry.id) || entry.data.live_numbers;
+  if (!live || !entry.body.includes('{{')) return entry;
   const stats = await getApiStats(SITE);
   const { guides, programs, topics } = await getApiCatalog(SITE);
   const records = { guide: guides, program: programs, topic: topics, search: (await getApiSearchIndex(SITE)).guides };

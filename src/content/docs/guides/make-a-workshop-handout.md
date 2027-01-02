@@ -1,6 +1,19 @@
 ---
-title: Make a workshop handout
-description: A little Python script that makes a list of short beginner guides, ready to print for your next club meeting.
+title: "Make a workshop handout"
+description: "A little Python script that makes a list of short beginner guides, ready to print for your next club meeting."
+type: guide
+authors:
+  - { name: "jeremy341", github: "jeremy341" }
+license: "MIT"
+topics: ["Web", "Clubs"]
+category: "Workshops API"
+order: 4
+languages: ["Python"]
+tags: ["api", "print", "club meeting"]
+difficulty: beginner
+time: "30 minutes"
+live_numbers: true
+build_next: ["get-told-about-new-guides"]
 ---
 
 It's the night before your club meeting, and then you remember that new people are coming tomorrow. What should they build? You could go through the whole site now and copy the links one by one. Or you let Python do it and go to sleep (work smart, not hard).

@@ -73,7 +73,7 @@ Remember how long Atari Breakout was on the last page? This is all that's left o
 
 There's only one thing in here that's really different. `program` only has the `slug` and the `name` now, so somebody can type "Sprig" and find the guides for it.
 
-You need something that isn't in there, like the picture? Then you have to use `guides.json` after all, we can't do everything for you. And if you want to build the search box right now, [Build a search box](/docs/api/build-a-search-box/) does the whole thing with you, step by step.
+You need something that isn't in there, like the picture? Then you have to use `guides.json` after all, we can't do everything for you. And if you want to build the search box right now, [Build a search box](/guides/build-a-search-box/) does the whole thing with you, step by step.
 
 ## What this doesn't cover
 

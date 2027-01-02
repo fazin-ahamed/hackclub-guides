@@ -1,6 +1,19 @@
 ---
-title: Post a guide a day
-description: Build a little bot that posts a new guide in your Slack or Discord every morning.
+title: "Post a guide a day"
+description: "Build a little bot that posts a new guide in your Slack or Discord every morning."
+type: guide
+authors:
+  - { name: "jeremy341", github: "jeremy341" }
+license: "MIT"
+topics: ["Web", "Bots"]
+category: "Workshops API"
+order: 3
+languages: ["JavaScript", "Node.js"]
+tags: ["api", "slack", "discord", "webhook", "github actions"]
+difficulty: intermediate
+time: "1 hour"
+live_numbers: true
+build_next: ["make-a-workshop-handout"]
 ---
 
 Your club chat is a bit too quiet lately, and nobody knows what to build? Then let's build a bot that posts a guide every morning, a short one for beginners, so everybody could finish it on the same day. And the best part is that you only set it up once, and after that it runs all by itself.
@@ -149,4 +162,4 @@ Now you don't see the same guide again for a very long time. Or you only post gu
 
 ## What this doesn't cover
 
-The bot can only talk, so it doesn't answer when somebody writes something. If you want a real one that does, we have guides for that: [Discord message bot](/guides/discord-message-bot/) and [Make a Slack bot](/guides/stardance-make-a-slack-bot/). And if you want to do this on paper for your next meeting, please check out [Make a workshop handout](/docs/api/make-a-workshop-handout/).
+The bot can only talk, so it doesn't answer when somebody writes something. If you want a real one that does, we have guides for that: [Discord message bot](/guides/discord-message-bot/) and [Make a Slack bot](/guides/stardance-make-a-slack-bot/). And if you want to do this on paper for your next meeting, please check out [Make a workshop handout](/guides/make-a-workshop-handout/).

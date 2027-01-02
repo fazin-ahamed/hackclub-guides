@@ -63,11 +63,11 @@ You're new to the word API and its context? Then I would advise you to start wit
 
 You learn better by building something? Me too, so we made these for you to check out:
 
-- [Build a search box](/docs/api/build-a-search-box/): one HTML file that searches every guide while you type.
-- [Build a topic page](/docs/api/build-a-topic-page/): a page for your club's site where people can pick a topic and a level.
-- [Post a guide a day](/docs/api/post-a-guide-a-day/): a bot that posts a beginner guide in your Slack channel every morning.
-- [Make a workshop handout](/docs/api/make-a-workshop-handout/): a script that turns a topic into a list for your next meeting.
-- [Get told about new guides](/docs/api/watch-for-new-guides/): a script that tells you when there are new guides.
+- [Build a search box](/guides/build-a-search-box/): one HTML file that searches every guide while you type.
+- [Build a topic page](/guides/build-a-topic-page/): a page for your club's site where people can pick a topic and a level.
+- [Post a guide a day](/guides/post-a-guide-a-day/): a bot that posts a beginner guide in your Slack channel every morning.
+- [Make a workshop handout](/guides/make-a-workshop-handout/): a script that turns a topic into a list for your next meeting.
+- [Get told about new guides](/guides/get-told-about-new-guides/): a script that tells you when there are new guides.
 
 ## What this doesn't cover
 
