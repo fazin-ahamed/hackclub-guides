@@ -1,49 +1,57 @@
 ---
 title: Start from a template
-description: The guide templates, what each is for, and how to start a new guide from one.
+description: Two templates with all the headings already in them, and how to pick the right one for your guide.
 ---
 
-Staring at an empty file is the worst part of writing a guide. So we made two templates. Each one is a guide with the headings already in place and a few notes telling you what goes where. You fill it in, delete the notes, and you're done. They live in `.github/templates/`.
+So you finally want to write your guide, you open an empty file, and then you sit there for 20 minutes and look at it? Yeah, we have all been there, the start is always the worst part. That's why we made two templates for you. They already have all the headings in them, and under each one there's a little note that tells you what to write there, so you only have to fill it in.
 
-## Which one do I use?
+## Which one do you need?
 
-Ask yourself one thing: could someone finish this page without making anything?
+There are only two of them, so this won't take long. Just ask yourself one question: do people have something at the end that they built?
 
-If they couldn't, because the whole point is to build a weather station or a Discord bot, you want `build.md`. It's the default. If they could, because the page explains how Git commits work or lists the commands you need, you want `reference.md`.
+- **Yes, they do:** then you need `build`. It's for games, bots, keyboards and everything else you can show to your friends, so it's the right one for almost every guide here. You're not sure? Then just take this one.
+- **No, but they understand something now:** then you need `reference`. It's for guides that explain something, like how Git commits work, or a list of commands you will always come back to.
 
-| Template | Sections |
+And this is what you find in them:
+
+| Template | Headings |
 | --- | --- |
-| `build.md` | What you'll build, What you need, numbered Steps, Test it, What this doesn't cover, What's next, Credits. The guide ends with a "You built it" card. |
-| `reference.md` | What it is, Why it matters, How it works, What this doesn't cover, Words to know, Try it, Common mistakes, What to read next, Credits. It sets `finish: false`, so there's no "You built it" card. |
+| [`build.md`](https://github.com/fazin-ahamed/hackclub-guides/blob/main/.github/templates/build.md) | What you'll build, What you need, Steps, Test it, What this doesn't cover, What's next, Credits |
+| [`reference.md`](https://github.com/fazin-ahamed/hackclub-guides/blob/main/.github/templates/reference.md) | What it is, Why it matters, How it works, What this doesn't cover, Words to know, Try it, Common mistakes, What to read next, Credits |
 
-A guide that lives on another site doesn't use a template at all. The script writes one line with the link, and the card opens that site.
+That looks like a lot, but don't worry, you don't have to use all of them. A heading makes no sense for your guide? Then just delete it, nobody will be mad at you.
 
-## Keep it small
-
-Pretty much every guide that goes wrong goes wrong the same way: it tries to cover too much. "Learn JavaScript" is a course. "Make a button that counts your clicks" is a guide.
-
-Here's a quick test. Can you say what the reader ends up with in one sentence, without the word "and"? If you can't, split it into two guides and link them. Two short guides are easier to finish than one long one, and people actually finish them.
+There's one more difference between them. At the end of a `build` guide people get a card that says "You built it", and a `reference` guide doesn't have that (because you didn't build anything, sorry).
 
 ## With the script
+
+You're using the script from [Write a guide](/docs/write/#with-the-script)? Great, then you're already done here! It asks you which template you want and puts it into your new file for you.
+
+You already know which one you need and don't want to get asked? Then you can just tell it right away:
 
 ```sh
 npm run new-guide -- --template reference
 ```
 
-Leave the flag out and the script asks "Kind of guide". Press Enter and you get build. It copies the template into `src/content/docs/guides/<your-guide>.md`, under the front matter, and drops the long note at the top of the template. Then you open the file and start writing.
-
 ## By hand
 
-1. Create `src/content/docs/guides/your-guide.md`.
-2. Paste the front matter from [the fields page](/docs/write/front-matter/). For a reference guide, add `finish: false` on a line of its own.
-3. Paste the body of `.github/templates/build.md` (or `reference.md`), starting at the first `##` heading.
+You would rather do it yourself? No problem, it's only four steps:
 
-Delete the `<!-- ... -->` notes as you go. Readers never see them, but the [checklist](/docs/write/checklist/) asks you to remove them before you open the pull request. And if there's a section you don't need, delete that too. Nobody checks that you used all of them.
+1. Create a new file in `src/content/docs/guides/` and give it a short name, like `weather-station.md`. That name ends up in the address of your guide, so please don't call it `test2-final.md`.
+2. Copy the lines for the top from [Front matter](/docs/write/front-matter/) and change them, so they fit your guide. You took the `reference` template? Then also add a line with `finish: false`, that's what turns off the "You built it" card.
+3. Open your template and copy everything into your file, starting at the first `##`.
+4. Write your guide, and delete the notes when you don't need them anymore. They look like this: `<!-- a note -->`.
 
-## Adding a new template
+Nobody can see these notes on the site, so nothing breaks if you forget one. But please delete them anyway, because the next person who wants to fix something in your guide would be really confused.
 
-Say you keep writing guides for a club project or a hardware kit, and they all need the same sections. Then it's worth having a template for them.
+## Keep it small
 
-Put a Markdown file in `.github/templates/`, like `club.md`, with your notes for the writer in an HTML comment at the top, the way the others do. After that, teach the script about it. In `scripts/new-guide.mjs`, add the file to the `templates` object and to the list of kinds in the `template` check, then add a line for it to the question text and to `--help`.
+Here's the best advice I can give you: make your guide smaller than you want to. Most guides that nobody finishes have the same problem, they try to teach you everything at once. "Learn JavaScript" isn't a guide, that's a whole course. But "Make a button that counts your clicks" is a great one, because you can finish it in one evening and then show it to everybody.
 
-And when you open the pull request, say what the template is for. Otherwise people will use it for the wrong guides.
+You're not sure if yours is too big? Then try to say in one sentence what people have at the end, without using the word "and". It doesn't work? Then you probably have two guides there, and that's not a bad thing at all. Just make two short ones and link them, people are much more likely to finish those (and it looks like you did twice the work, win-win).
+
+## What this doesn't cover
+
+You want to see what a finished guide looks like, and not only the headings? Then please check out [A complete example](/docs/write/example/), there we go through a whole one.
+
+Your club writes lots of guides that all look the same, and you want your own template for that? That works too. Put it into `.github/templates/` and add it to `scripts/new-guide.mjs`, right next to the other two.
