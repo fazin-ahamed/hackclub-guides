@@ -7,6 +7,8 @@ Ok so let me guess, you're planning to build a bot or some kind of dashboard and
 
 It gives you every guide, program and topic on this site as data. It's free, you don't need a key and you don't have to sign up for anything. You could use it for a Slack or Discord bot, a search box on your own site, a dashboard for your club or a list you print out for your next meeting. The possibilities are endless, and we are really excited to see what you build with these endless possibilities.
 
+You already know how APIs work? Then you can skip all of this, everything you need is on one page: the [API reference](/api-reference/).
+
 ## Try it
 
 You want to see what it looks like? Just open [https://workshops.hackclub.com/api/v1/stats.json](https://workshops.hackclub.com/api/v1/stats.json) in your browser. It shows you how many guides, programs and topics the site has. And that's already the whole idea, every address of the API gives you a file with data in it. The format is called JSON.

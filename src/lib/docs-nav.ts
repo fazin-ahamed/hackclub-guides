@@ -45,6 +45,7 @@ export const docsNav: { label: string; items: { label: string; href: string }[] 
     label: 'Workshops API',
     items: [
       { label: 'Start here', href: '/docs/api/' },
+      { label: 'API reference', href: '/api-reference/' },
       { label: 'Your first request', href: '/docs/api/your-first-request/' },
       { label: 'What you can get', href: '/docs/api/endpoints/' },
       { label: 'What a guide looks like', href: '/docs/api/guides/' },

@@ -12,7 +12,7 @@ import { SidebarToggle } from './SidebarToggle';
 import { ThemeMenu } from './ThemeMenu';
 
 /** Hack Club's flag (from github.com/hackclub/assets) and the word "Workshops". */
-const Brand = () => (
+export const Brand = () => (
   <Link href="/" className="site-title brand">
     <img src={flag.src} width={flag.width} height={flag.height} alt="Hack Club" />
     <span translate="no">Workshops</span>
@@ -20,7 +20,7 @@ const Brand = () => (
 );
 
 /** GitHub and Slack, each in a new tab, so the guide you were reading stays where it is. */
-const SocialLinks = () => (
+export const SocialLinks = () => (
   <>
     <a href={REPO} rel="me noopener noreferrer" target="_blank" className="sl-flex">
       <span className="sr-only">GitHub</span>
