@@ -2,59 +2,82 @@
    colors, our sidebar, our code blocks and our buttons. Its class names can change with a new version of Scalar, so
    look at the page after you change the version in src/components/ApiReference.tsx. */
 
-/* The bar at the top */
+/* The top, laid out like every other page: the logo above the sidebar, and the search and the links beside it. */
 .api-header {
   position: sticky;
   top: 0;
   z-index: 20;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
   height: var(--sl-nav-height);
-  padding: 0 1.5rem;
-  border-bottom: 1px solid var(--g-rule-strong);
   background: var(--g-canvas);
 }
-.api-header nav,
-.api-icons {
+.api-brand {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--sl-sidebar-width);
+  padding: 1.5rem 0 0 1.6rem;
+  border-inline-end: 1px solid var(--g-rule);
+}
+.api-bar {
+  position: relative;
+  flex: 1;
   display: flex;
   align-items: center;
-  gap: 1.1rem;
+  justify-content: space-between;
+  padding-inline: 1.5rem;
+  border-bottom: 1px solid var(--g-rule);
 }
-.api-icons a {
-  color: var(--g-red-text);
-}
-.api-header nav > a {
-  color: var(--g-ink);
+.api-docs {
+  color: var(--g-muted);
+  font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
 }
-.api-header nav > a:hover {
+.api-docs:hover {
   color: var(--g-red-text);
 }
-.api-header nav > a.api-back {
-  padding: 0.35rem 1rem;
-  border: 1.5px solid var(--hc-red);
-  border-radius: var(--hc-radius-pill);
-  color: var(--hc-red);
+.api-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-inline-start: auto;
 }
-.api-header nav > a.api-back:hover {
-  background: var(--hc-red);
-  color: var(--g-canvas);
+.api-bar .find .bar {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: start;
+  cursor: text;
+}
+.api-find-text {
+  flex: 1;
+  color: var(--g-muted);
+  font-size: 0.925rem;
 }
 .api-plain {
   max-width: 40rem;
   margin: 4rem auto;
   padding: 0 1.25rem;
 }
-@media (max-width: 50rem) {
+/* Under 1000px Scalar folds its sidebar into a menu, which has a search of its own. */
+@media (max-width: 999.98px) {
   .api-header {
-    padding: 0 1rem;
+    border-bottom: 1px solid var(--g-rule);
   }
-  .api-icons,
-  .api-header nav > a.api-back {
+  .api-brand {
+    width: auto;
+    padding: 1rem 0 0 1rem;
+    border: 0;
+  }
+  .api-bar {
+    padding-inline: 1rem;
+    border: 0;
+  }
+  .api-bar .find,
+  .api-docs,
+  .api-links .social-icons {
     display: none;
   }
 }
@@ -69,13 +92,13 @@ html body .scalar-app .request-card {
   --scalar-font-code: var(--hc-font-mono);
   --scalar-custom-header-height: var(--sl-nav-height);
   --scalar-background-1: var(--g-canvas);
-  --scalar-background-2: var(--g-sunken);
+  --scalar-background-2: var(--ec-frm-edBg);
   --scalar-background-3: var(--g-fill);
   --scalar-color-1: var(--g-ink);
   --scalar-color-2: var(--g-soft);
   --scalar-color-3: var(--g-muted);
   --scalar-color-accent: var(--g-red-text);
-  --scalar-border-color: var(--g-rule-strong);
+  --scalar-border-color: var(--g-rule);
   --scalar-button-1: var(--hc-red-button);
   --scalar-button-1-hover: var(--hc-red-dark);
   --scalar-button-1-color: #fff;
@@ -84,7 +107,7 @@ html body .scalar-app .request-card {
   --scalar-radius-xl: 1rem;
   --scalar-sidebar-width: var(--sl-sidebar-width);
   --scalar-sidebar-background-1: var(--g-canvas);
-  --scalar-sidebar-border-color: var(--g-rule-strong);
+  --scalar-sidebar-border-color: var(--g-rule);
   --scalar-sidebar-color-1: var(--g-ink);
   --scalar-sidebar-color-2: var(--g-soft);
   --scalar-sidebar-color-active: var(--g-red-text);
@@ -157,11 +180,66 @@ html body .scalar-app .sidebar-heading-type-active {
   background: var(--hc-red-button);
   color: #fff;
 }
-/* The search is a pill, like the one in the site's header. */
-html body .scalar-app .t-doc__sidebar > div:first-child > button {
-  height: 2.5rem;
-  padding-inline: 0.9rem 0.5rem;
-  border-radius: var(--hc-radius-pill);
+/* The search is in the header (ApiSearch), so the sidebar starts with its first group. The phone menu keeps its own. */
+@media (min-width: 1000px) {
+  /* Only hidden, not gone: the open search lives in the same box, and Ctrl K only works while the button has a size. */
+  html body .scalar-app .t-doc__sidebar > div:first-child {
+    padding: 0;
+  }
+  html body .scalar-app .t-doc__sidebar > div:first-child > button {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    visibility: hidden;
+  }
+  html body .scalar-app .t-doc__sidebar .scalar-sidebar-items {
+    padding-top: 2rem;
+  }
+  html body .scalar-app .introduction-section {
+    padding-top: 2.5rem;
+  }
+}
+html body .scalar-app .scalar-sidebar-items ul .scalar-sidebar-button {
+  border-radius: 0.4rem;
+}
+
+/* The open search, in the place and the shape of the site's own */
+html body .t-doc__sidebar dialog.scalar-dialog {
+  --scalar-color-blue: var(--g-red-text); /* GET */
+  width: min(42.5rem, calc(100vw - 2rem));
+  max-width: none;
+  margin-top: 0.25rem;
+  border: 1px solid var(--g-rule);
+  border-radius: 1.1rem;
+  background: var(--g-paper);
+  box-shadow:
+    0 28px 70px -24px color-mix(in srgb, #000 55%, transparent),
+    0 6px 18px -8px color-mix(in srgb, #000 25%, transparent);
+}
+html body .t-doc__sidebar dialog.scalar-dialog label {
+  height: 3.25rem;
+  padding-inline: 0.85rem;
+  border-bottom: 1px solid var(--g-rule);
+  font-size: 0.925rem;
+  font-weight: 400;
+}
+html body .t-doc__sidebar dialog.scalar-dialog label > svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--hc-red);
+}
+html body .t-doc__sidebar dialog.scalar-dialog a {
+  margin-top: 0.15rem;
+  border-radius: 0.8rem;
+}
+@media (min-width: 1000px) {
+  html body .t-doc__sidebar dialog.scalar-dialog {
+    margin-inline: calc(
+        var(--sl-sidebar-width) + (100vw - var(--sl-sidebar-width) - 42.5rem) /
+          2
+      )
+      auto;
+  }
 }
 
 /* The text */
@@ -169,16 +247,19 @@ html body .scalar-app .section-header,
 html body .scalar-app h1,
 html body .scalar-app h2,
 html body .scalar-app h3 {
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
+}
+html body .scalar-app .introduction-section .section-header {
+  margin-top: 0.6rem;
 }
 html body .scalar-app .operation-title .section-header-label {
   font-size: 1.75rem;
 }
 html body .scalar-app .markdown :is(h1, h2, h3, h4) {
   color: var(--g-ink);
-  font-weight: 800;
+  font-weight: 700;
 }
 html body .scalar-app .markdown {
   --markdown-line-height: 1.75;

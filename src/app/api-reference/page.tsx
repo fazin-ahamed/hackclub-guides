@@ -2,7 +2,7 @@
 // src/lib/openapi.ts, and the text at the top in src/content/api-reference.md.
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ApiReference } from '../../components/ApiReference';
+import { ApiReference, ApiSearch } from '../../components/ApiReference';
 import { Brand, SocialLinks } from '../../components/Shell';
 import { ThemeMenu } from '../../components/ThemeMenu';
 import { abs } from '../../lib/site';
@@ -18,17 +18,21 @@ export default function ApiReferencePage() {
   return (
     <>
       <header className="api-header">
-        <Brand />
-        <nav aria-label="API">
-          <Link href="/docs/api/">Docs</Link>
-          <Link href="/" className="api-back">
-            Back to the guides
+        <div className="api-brand">
+          <Brand />
+        </div>
+        <div className="api-bar">
+          <Link href="/docs/api/" className="api-docs">
+            Back to the docs
           </Link>
-          <span className="api-icons">
-            <SocialLinks />
-          </span>
-          <ThemeMenu />
-        </nav>
+          <ApiSearch />
+          <div className="api-links">
+            <div className="sl-flex social-icons">
+              <SocialLinks />
+            </div>
+            <ThemeMenu />
+          </div>
+        </div>
       </header>
       <ApiReference />
       <noscript>

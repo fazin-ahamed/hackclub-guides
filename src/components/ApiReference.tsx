@@ -1,5 +1,7 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Search as Glass } from 'kubai-icons/line';
+import { Icon } from './Icon';
 
 // One fixed version of Scalar. The browser checks the file against the hash and won't run anything else. For a newer
 // version, change both: curl -sL <SCRIPT> | openssl dgst -sha384 -binary | openssl base64 -A
@@ -68,4 +70,28 @@ export function ApiReference() {
   }, []);
 
   return <div ref={place} />;
+}
+
+/** Looks like the site's own search (src/components/Search.tsx), and opens Scalar's, which searches this page. */
+export function ApiSearch() {
+  const [mac, setMac] = useState(false);
+  useEffect(() => setMac(/mac|iphone|ipad/i.test(navigator.platform)), []);
+  const open = () =>
+    document.querySelector<HTMLButtonElement>('.t-doc__sidebar button:has(.sidebar-search-placeholder)')?.click();
+  return (
+    <div className="find" data-state="closed">
+      <div className="shell">
+        <button type="button" className="bar" onClick={open}>
+          <span className="opener">
+            <Icon icon={Glass} size={18} strokeWidth={2} />
+          </span>
+          <span className="api-find-text">Search the API</span>
+          <span className="keys" aria-hidden="true">
+            <kbd>{mac ? '⌘' : 'Ctrl'}</kbd>
+            <kbd>K</kbd>
+          </span>
+        </button>
+      </div>
+    </div>
+  );
 }
