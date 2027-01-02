@@ -1,79 +1,118 @@
 ---
 title: Make a workshop handout
-description: A short Python script that turns one topic or program into a Markdown list you can print for a club meeting.
+description: A little Python script that makes a list of short beginner guides, ready to print for your next club meeting.
 ---
 
-It's the night before your meeting and somebody asks, "So what should the new people build?" You could scroll the site and copy links one by one. Or you could ask the API, and get a list in a few seconds.
+It's the night before your club meeting, and then you remember that new people are coming tomorrow. What should they build? You could go through the whole site now and copy the links one by one. Or you let Python do it and go to sleep (work smart, not hard).
 
-## What you'll build
+## What you will build
 
-A Python script that takes a topic, like `hardware`, and writes a Markdown file with the beginner guides for it, quickest first, each with its time and link.
+A Python script that makes a page with short beginner guides about one topic, like hardware. You print that page and put it on the table, and everybody can pick something and tick it off when it's done.
 
 ## What you need
 
-Python 3. The script uses only what comes with it, so there's nothing to install.
+Only Python and [a place to write code](/docs/place-to-code/#python). You don't have to install anything else, everything we use already comes with Python.
 
-## 1. Get one topic
+## 1. Get the guides
 
-You don't need to download every guide for this. [`/api/v1/guides/by-topic/{slug}.json`](/docs/api/endpoints/#the-guides-of-one-program-or-topic) hands you the full records for one topic. Make a file called `handout.py`:
+Create a file called `handout.py` and put this in it:
 
 ```python title="handout.py"
 import json
 import sys
+from html import escape
 from urllib.request import urlopen
 
 topic = sys.argv[1] if len(sys.argv) > 1 else "web"
 
-with urlopen(f"https://workshops.hackclub.com/api/v1/guides/by-topic/{topic}.json") as r:
-    guides = json.load(r)["guides"]
+with urlopen(f"https://workshops.hackclub.com/api/v1/guides/by-topic/{topic}.json") as answer:
+    guides = json.load(answer)["guides"]
 
-print(f"{len(guides)} guides in {topic}")
+print(f"Found {len(guides)} guides about {topic}")
 ```
 
-Run `python handout.py hardware`. The slug is the topic in lower case, so `Hardware` is `hardware` and `CAD` is `cad`. A topic that doesn't exist gives a 404, and Python raises an error.
+Now run it and write the topic behind it:
 
-## 2. Keep the beginner ones
+```sh
+python3 handout.py hardware
+```
 
-Add these lines after the `print`:
+You're on Windows? Then it's `py handout.py hardware`. It should tell you that it found {{topic:hardware.guideCount}} guides, or a few more if somebody wrote a new one.
+
+The topic is always in small letters, so `hardware` and not `Hardware`. You don't know which ones we have? They're all in [topics.json](/api/v1/topics.json), just look for the `slug`.
+
+## 2. Keep the short ones
+
+Nobody reads a list with {{topic:hardware.guideCount}} guides on it, so let's only keep the ones for beginners. Put this at the end of your file:
 
 ```python title="handout.py"
-easy = [
-    g for g in guides
-    if g["difficulty"] == "beginner" and g["type"] != "link"
-]
+easy = [g for g in guides if g["difficulty"] == "beginner"]
 
-# Guides without a time go last.
+# The shortest ones first, and the ones without a time at the end.
 easy.sort(key=lambda g: (g["minutes"] is None, g["minutes"] or 0))
+easy = easy[:10]
 ```
 
-The `sort` key is a pair. The first part is `True` for a guide with no time, which puts those at the end. The second part sorts the rest from shortest to longest. We skip link guides because they open another site and we can't tell how long that takes.
+Why do we need this weird line with `sort`? Some guides don't have a time, and Python can't compare nothing with a number, so it would just crash. This way those guides go to the end, and everybody is happy.
 
-## 3. Write the file
+We also stop after 10 guides, because that's how much fits on about one page. Your club is bigger? Then just change the number.
+
+## 3. Make the page
+
+Now we only need something that you can print. Put this at the end too:
 
 ```python title="handout.py"
-lines = [f"# Beginner {topic} guides", ""]
-for g in easy[:15]:
-    time = g["time"] or "time not set"
-    lines.append(f"- [{g['title']}]({g['url']}) ({time})")
+rows = ""
+for g in easy:
+    link = g["external"] or g["url"]
+    rows += f"""
+<li>
+  <b>{escape(g["title"])}</b> ({g["time"] or "no time given"})<br>
+  {escape(g["description"])}<br>
+  <small>{escape(link)}</small>
+</li>"""
 
-with open(f"{topic}-handout.md", "w", encoding="utf-8") as f:
-    f.write("\n".join(lines) + "\n")
+page = f"""<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>What do you want to build today?</title>
+<style>
+  body {{ font-family: sans-serif; max-width: 700px; margin: 24px auto; }}
+  ul {{ list-style: "☐  "; }}
+  li {{ margin-bottom: 14px; break-inside: avoid; }}
+</style>
+<h1>What do you want to build today?</h1>
+<ul>{rows}
+</ul>
+</html>"""
 
-print(f"Wrote {len(lines) - 2} guides to {topic}-handout.md")
+name = f"{topic}-handout.html"
+with open(name, "w", encoding="utf-8") as file:
+    file.write(page)
+
+print(f"Done! Open {name} in your browser.")
 ```
 
-Open `hardware-handout.md`. Any Markdown viewer shows it as a list with working links, and pasting it into a doc keeps the links. If you print it, the links don't work on paper, so print the title and add the address underneath, or use a QR code for the page.
+Run it again, and there's a new file called `hardware-handout.html` next to your script. Open it in your browser and press `Ctrl` + `P` (or `Cmd` + `P` on a Mac) to print it. Cool, right?
+
+And what's this `escape` for? Some titles have a `<` or a `&` in them, and your browser would think that's HTML. With `escape` it just shows them like normal text.
+
+## Nobody wants to type a link
+
+Yeah, I know, typing a long link from a piece of paper is no fun. So put a QR code next to it! Open [all the beginner guides about hardware](/?topic=Hardware&level=beginner#guides) in Chrome, right-click on the page and choose **Create QR Code for this page**. Print that too, and everybody can just scan it with their phone.
 
 ## Test it
 
-- **`HTTP Error 404`.** The topic slug is wrong. Check [`/api/v1/topics.json`](/api/v1/topics.json) for the real slugs.
-- **The file is empty.** The topic has no beginner guides. Try another one, or take out the `difficulty` check.
-- **Odd characters in the file.** Open it as UTF-8. The script already writes it that way.
+- **It says `HTTP Error 404`?** Then there's a typo in your topic. Look it up in [topics.json](/api/v1/topics.json).
+- **It says `CERTIFICATE_VERIFY_FAILED` on your Mac?** Open the Python folder in your Applications and double-click on **Install Certificates.command**, and then run your script again.
+- **The list is really short, or even empty?** Then there aren't many guides for beginners in it, `bots` is like that. Take another topic, or change `"beginner"` to `"intermediate"`.
+
+Please also read through the list yourself before you print it 20 times. The script only looks at the time, so it doesn't know if you have the parts for it at your club.
+
+## What's next?
+
+You have a meeting about only one program, like Sprig? Then change `by-topic` to `by-program` in the address and run `python3 handout.py sprig`. Done, now you have a handout with only Sprig guides.
 
 ## What this doesn't cover
 
-The list is sorted by time and not by what to learn first, so two guides about the same thing can sit next to each other. A person should look it over before it goes on the table. It also only lists what's in the data. A guide can be out of date even when it's listed (the `unverified` field says nobody has checked it recently).
-
-## What's next
-
-Change the topic to a program with `by-program/{slug}.json`, so the handout is all the Embassy guides. Or add a second list for `intermediate`. Both are one-line changes.
+The handout only knows what was there when you ran the script, so make a new one before every meeting. And it doesn't tell you how to run the meeting itself. We have guides for clubs for that, so please check out [the Clubs guides](/?topic=Clubs#guides).
