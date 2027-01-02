@@ -75,7 +75,7 @@ You want to show your guide in your club and made slides for it? Then put them h
 | Field | What it does | Example |
 | --- | --- | --- |
 | `video` | A video from YouTube, or the link to an `.mp4`, `.webm` or `.mov` file. | `"https://youtu.be/…"` |
-| `slides` | Your slides from Google Slides, Figma, Canva, Pitch or Slides.com, or a PowerPoint file. Everything else only gets a link. | `"https://docs.google.com/presentation/…"` |
+| `slides` | Your slides from Google Slides, Figma, Canva, Pitch or Slides.com, a PowerPoint file, or the embed link from OneDrive or SharePoint. Everything else only gets a link. | `"https://docs.google.com/presentation/…"` |
 | `slides_source` | The same slides, but where others can copy and change them. | `"https://www.figma.com/file/…"` |
 | `slides_pdf` | The slides as a PDF, because school wifi loves to block things. | `"https://cdn.hackclub.com/…"` |
 | `notes` | Your notes for the talk, or a sheet you hand out. | `"https://cdn.hackclub.com/…"` |
