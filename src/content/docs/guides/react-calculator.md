@@ -27,7 +27,18 @@ You’ll need the basics of React. Try the [Mini Calendar](/guides/react-calenda
 
 ## Part 2: Setup
 
-Open [Vite's React starter](https://vite.new/react). In its terminal, run `npm install mathjs`. If the preview is already running, open a second terminal for the install.
+[Open a Space](/docs/place-to-code/#open-a-space) and run these lines in its terminal. They make a React project and build it again every time you save:
+
+```sh
+npm create vite@latest calculator -- --template react --no-interactive
+cd calculator
+npm install mathjs
+npm run build -- --watch --base ./
+```
+
+Leave that running. Open a second terminal and run `python3 -m http.server 3000 -d calculator/dist`. Then open the **Ports** tab and click **Open in Browser** on port 3000. After each change, reload that tab.
+
+**No Space yet?** Open [Vite's React starter](https://vite.new/react) on StackBlitz. In its terminal, run `npm install mathjs`. If the preview is already running, open a second terminal for the install.
 
 ## Part 3: Building the project
 

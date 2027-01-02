@@ -70,7 +70,7 @@ Informe um e-mail seu e uma senha exclusiva para este teste. Confirme em **Adici
 
 ##  Projetando uma página web 🖊️
 
-[Prepare uma página web](/docs/place-to-code/#a-web-page) com `index.html`, `style.css` e `script.js`. Use a prévia do StackBlitz ou o Live Server para abrir a página por HTTP. O navegador pode bloquear módulos JavaScript se você abrir o arquivo com um clique duplo.
+[Prepare uma página web](/docs/place-to-code/#a-web-page) com `index.html`, `style.css` e `script.js`. Use a aba **Ports** do seu Space, a prévia do StackBlitz ou o Live Server para abrir a página por HTTP. O navegador pode bloquear módulos JavaScript se você abrir o arquivo com um clique duplo.
 
 ### Hora de programar
 

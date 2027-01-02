@@ -30,3 +30,29 @@ export const loadLibrary = () =>
 // lower case, no accents, and a word matches the start of a word ("ai" finds AI, not "Mail").
 const fold = (s: string) => s.normalize('NFKD').replace(/\p{M}/gu, '').replace(/[\s\u00a0]+/g, ' ').toLowerCase().trim();
 export const wordsOf = (s: string) => fold(s).split(/[^\p{L}\p{N}+#]+/u).filter(Boolean);
+
+/** One letter too many, missing or wrong, or two next to each other swapped. In a word under five letters only a swap counts: "wifi" isn't "wiki". */
+function oneTypo(a: string, b: string) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  const rest = (s: string, from: number) => s.slice(from);
+  if (a[i] !== undefined && a[i] === b[i + 1] && a[i + 1] === b[i] && rest(a, i + 2) === rest(b, i + 2)) return true;
+  return a.length > 4 && (rest(a, i + 1) === rest(b, i + 1) || rest(a, i + 1) === rest(b, i) || rest(a, i) === rest(b, i + 1));
+}
+
+/**
+ * What each typed word may stand for. That's the word itself when a guide has it. When no guide does ("bto"), it's the
+ * words that are one typo away ("bot"), or their beginnings, for a word you haven't finished typing.
+ */
+export function spell(typed: string[], known: Iterable<string>): string[][] {
+  const all = [...new Set(known)];
+  return typed.map((w) => {
+    if (w.length < 3 || all.some((k) => k.startsWith(w))) return [w];
+    const whole = all.filter((k) => oneTypo(w, k));
+    if (whole.length) return whole;
+    const starts = all.flatMap((k) =>
+      [w.length - 1, w.length, w.length + 1].filter((n) => n < k.length).map((n) => k.slice(0, n)).filter((k) => oneTypo(w, k)));
+    return starts.length ? [...new Set(starts)] : [w];
+  });
+}

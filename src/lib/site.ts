@@ -13,6 +13,11 @@ export const abs = (path: string) => new URL(path, SITE).href;
 export const REPO = 'https://github.com/fazin-ahamed/hackclub-guides';
 export const editUrl = (filePath: string) => `${REPO}/edit/main/${filePath}`;
 export const historyUrl = (filePath: string) => `${REPO}/commits/main/${filePath}`;
+/** A workshop's name on the old workshops.hackclub.com, from its address there. */
+const workshopName = (source?: string) => source?.match(/^https:\/\/workshops\.hackclub\.com\/([^/]+)/)?.[1];
+/** Where a guide's original is. A workshop's old address leads to its page here now, so its original is the file on GitHub. */
+export const originalUrl = (source: string) =>
+  workshopName(source) ? `https://github.com/hackclub/hackclub/tree/main/workshops/${workshopName(source)}` : source;
 /** The "guide update" issue form (.github/ISSUE_TEMPLATE/guide-update.yml), with the guide's address filled in. */
 export const reportUrl = (id: string) =>
   `${REPO}/issues/new?template=guide-update.yml&title=${encodeURIComponent(`Update ${id.replace(/^guides\//, '')}: `)}&guide=${encodeURIComponent(abs(`/${id}/`))}`;

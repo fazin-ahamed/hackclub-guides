@@ -1,104 +1,80 @@
 ---
 title: Programs, topics and search
-description: The program, topic and search index records in the guides API.
+description: What programs, topics and the search index look like in the guides API, and when to use them.
 ---
 
-A guide is only one of three kinds of record. Say you want to show a program's logo next to its guides, or list the topics as buttons. For that you need the other two, and the small search index that sits beside them. This page covers all three.
+So you know what a guide looks like now, and that's the biggest part done, so finally you understand what your colleague wants! But maybe you want to put the logo of a program next to its guides, or let people pick a topic, or build a search box (for some reason). The guides alone aren't enough for that, so we have three more things for you. Don't worry, they're a lot smaller than before, and they all work the same way.
 
 ## Programs
 
-A program is a YSWS ("You Ship, We Ship") program such as TTY or Embassy. Every program in `programs.json`, `programs/{slug}.json` and `programs/status/{status}.json` has these fields:
+A program is a YSWS, so you build something, ship it, and Hack Club sends you something back. We have {{programCount}} of them, and you find them all in [`programs.json`](/api/v1/programs.json). This is what one looks like, and like always it's the real one:
 
-| Field | Meaning |
-| --- | --- |
-| `slug`, `name`, `description` | Who the program is: its short name for addresses, its display name and a one-line summary. |
-| `status` | `running`, `upcoming` or `ended`. |
-| `url` | The program's page on this site. |
-| `site` | The program's own website, or `null`. |
-| `icon`, `logo` | Full image addresses, or `null` when the program has none. Most are on this site, but some point at the program's own repository. |
-| `art` | Who made the artwork, or `null`. |
-| `color` | The program's accent color as a hex code. |
-| `submit` | Where to submit a project, or `null`. |
-| `help` | `{ channel, url }`, the program's Slack help channel and a link to it, or `null`. |
-| `guideCount` | How many guides belong to the program. |
-| `guideSlugs` | Their slugs, to look up in `guides.json`. |
-
-Here's a real one, from [`/api/v1/programs/tty.json`](/api/v1/programs/tty.json), with its guide list shortened:
-
-```json
-{
-  "slug": "tty",
-  "name": "TTY",
-  "description": "Ship terminal apps and earn prizes in Hack Club's terminal app program.",
-  "status": "running",
-  "url": "https://workshops.hackclub.com/ysws/tty/",
-  "site": "https://tty.hackclub.com",
-  "icon": "https://workshops.hackclub.com/programs/tty/icon.png",
-  "logo": "https://workshops.hackclub.com/programs/tty/logo.webp",
-  "art": "Logo and icon are from the program's listing on hackclub.com/programs and its own site.",
-  "color": "#ec3750",
-  "submit": null,
-  "help": null,
-  "guideCount": 4,
-  "guideSlugs": ["guides/tty-bubbletea", "guides/tty-ideas", "..."]
-}
+```json title="/api/v1/programs/sprig.json"
+{{program:sprig}}
 ```
 
-How do you get a program's guides? You can look each `guideSlugs` entry up in `guides.json`, as [this example](/docs/api/examples/#load-one-program-and-its-guides) does. Or fetch [`/api/v1/guides/by-program/{slug}.json`](/docs/api/endpoints/#the-guides-of-one-program-or-topic) and get the full records in one request.
+I shortened the list of guides at the end, no worries, you get all of them of course. And here's a short explanation of what everything means:
 
-### Things that look odd
+| Field | What it is | When it's empty |
+| --- | --- | --- |
+| `slug` | The short name you use in addresses. | Never |
+| `name` | The name people know it by (it's a name). | Never |
+| `description` | What you build there, in one sentence. | `""` |
+| `status` | `running`, `upcoming` or `ended`. | Never |
+| `url` | The page of the program on our site. | Never |
+| `site` | Its own website. | `null` |
+| `icon` and `logo` | The pictures of the program. | `null` |
+| `art` | Who made these pictures. | `null` |
+| `color` | The color of the program. | Never |
+| `submit` | Where you hand in your project. | `null` |
+| `help` | The Slack channel where you can ask for help, with its name under `channel` and a link under `url`. | `null` |
+| `guideCount` | How many guides we have for it. | `0` |
+| `guideSlugs` | The slugs of those guides. | `[]` |
 
-A running program can still have `guideCount: 0`. Advent is one right now. A program page exists, but no guides are listed under it yet. Check the count before you show a list that might be empty.
+### Show a program
 
-Most programs leave `submit` and `help` empty. They're there for the programs that fill them in. Don't build something that needs either one to exist.
+If you want to show the cool icon or the logo of some YSWS, then please put the `color` behind it. Some logos are white, and what do you think a white logo on a white page looks like? And not every program has a logo, so if it's `null`, just write the name instead.
 
-`color` always has a value. It's the background the icon and logo sit on, so use it as their background if you show them, since a white logo on a white page disappears.
+You want a button for `submit` or `help` too? You could do that in theory, but sadly almost no program has filled them in yet, so check first if there's something in there.
 
-Programs come back with the running ones first, then the others by name. A program that's `ended` still has its page and its guides. [Programs](/docs/website/programs/) says how a status is chosen, for people who want to fix one.
+### Get its guides
+
+You could take every slug from `guideSlugs` and look for it in `guides.json`, but that's a lot of work for nothing, and we hackers are lazy, right? So rather just open `/api/v1/guides/by-program/sprig.json` and you get all the guides of Sprig, with everything in them. That also works for every other program, you only have to swap the slug.
+
+You got a running program with no guides at all? That's not a bug (in most cases), some programs keep their guides on their own site, some just don't have any, and some guides were removed for different reasons. So check `guideCount` before you present your project and show an empty list to your friends.
+
+### Only the running ones
+
+Most programs are already over, {{byProgramStatus.ended}} of them to be exact. Their guides are still great, but you can't get anything for them anymore, so you probably don't want to send people there. That's why the running ones always come first in the list. And if you only want those, there's an extra file for it: [`/api/v1/programs/status/running.json`](/api/v1/programs/status/running.json).
+
+Seems like a program has the wrong status? Please help us fix it, the [Programs](/docs/website/programs/) page explains how.
 
 ## Topics
 
-Every topic in `topics.json` and `topics/{slug}.json` has `slug`, `name`, `description`, `url`, `guideCount` and `guideSlugs`. The `url` is the home page with that topic picked, such as `https://workshops.hackclub.com/?topic=Hardware`. Here's one:
+Topics are what you see at the top of the home page, like Web or Games. There are only {{topicCount}} of them as of right now, and they're in [`topics.json`](/api/v1/topics.json):
 
-```json
-{
-  "slug": "cad",
-  "name": "CAD",
-  "description": "Design parts and cases, then print or cut them.",
-  "url": "https://workshops.hackclub.com/?topic=CAD",
-  "guideCount": 11,
-  "guideSlugs": ["guides/3d-armory", "guides/bakebuild", "..."]
-}
+```json title="/api/v1/topics/hardware.json"
+{{topic:hardware}}
 ```
 
-Not every topic has a description. One that isn't in the site's own topic list, like APIs or Writing, comes back with an empty string. Topics come in the order the home page shows them, with the unlisted ones last.
+You already know all of these fields from the programs, they mean the same thing here. Only `url` is a bit different, because a topic has no page of its own. It opens our home page with that topic already picked.
 
-A topic is every topic any guide uses, so a topic with only one or two guides still gets an entry. The home page leaves a few small ones off its tabs, but the API doesn't. So the list can be longer than the tabs you see.
+They come in the same order as on the home page, so you can just make a button for each one and you're done. And if somebody clicks on it, you get the guides the same way as before, from `/api/v1/guides/by-topic/hardware.json`.
 
 ## Search index
 
-`search-index.json` is made for search boxes. Each guide in it has `slug`, `title`, `description`, `url`, `external`, `topics`, `languages`, `tags`, `difficulty`, `time`, `minutes`, `ysws` and `program`, and `program` is cut down to `{ slug, name }` or `null`. Authors, credits, images and dates are left out, which is why the file is so much smaller than `guides.json`.
+Now the last one (finally). For a search box you need all the guides, because you never know what somebody is looking for. But `guides.json` is three times as big as it needs to be for that, and nobody wants to wait for a search box, right? So we made [`search-index.json`](/api/v1/search-index.json), it has the same guides, but only the parts you can search or show in a result.
+
+Remember how long Atari Breakout was on the last page? This is all that's left of it:
 
 ```json
-{
-  "slug": "guides/playground-godot-pet",
-  "title": "Build a Desktop Pet in Godot",
-  "description": "Make a little pet that lives on your desktop: a Godot game with no window frame and no background that walks around your screen and can be dragged.",
-  "url": "https://workshops.hackclub.com/guides/playground-godot-pet/",
-  "external": null,
-  "topics": ["Games"],
-  "languages": ["Godot"],
-  "tags": [],
-  "difficulty": "intermediate",
-  "time": "3 hours",
-  "minutes": 180,
-  "ysws": "playground",
-  "program": { "slug": "playground", "name": "Playground" }
-}
+{{search:atari-breakout}}
 ```
 
-To build a search with it, split what the person typed into words and keep a guide when every word appears in its `title`, `description`, `topics`, `languages`, `tags` or program name. The [examples](/docs/api/examples/#search-with-the-index) show it in a few lines, and [Build a search box](/docs/api/build-a-search-box/) makes a whole page of it. It's a plain text match, so it won't forgive a typo.
+There's only one thing in here that's really different. `program` only has the `slug` and the `name` now, so somebody can type "Sprig" and find the guides for it.
+
+You need something that isn't in there, like the picture? Then you have to use `guides.json` after all, we can't do everything for you. And if you want to build the search box right now, [Build a search box](/guides/build-a-search-box/) does the whole thing with you, step by step.
 
 ## What this doesn't cover
 
-The site's own search is a different thing. It matches the start of words, ranks title matches first and also looks inside the text of guides, and none of that is in the index. If you want what the site's search does, you can't get it from the API. If a field you need isn't in the index, such as `thumbnail`, switch to `guides.json`.
+The search on our own site can do more than this. It also looks inside the text of every guide, and it puts the best results first, it's quite impressive to say the least. You don't get that from the API, you only get the data, so the clever part and how you build it is up to you.

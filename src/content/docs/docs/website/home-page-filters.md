@@ -5,7 +5,13 @@ description: How the home page's tabs and filters work, what goes in the address
 
 Someone sends you a link to `/?topic=Hardware&section=PCB%20design&level=beginner`, and the home page opens already filtered. How does that work, and where would you change it? Every choice on the home page goes into the address, and the page reads the address when it loads. That's the whole trick.
 
-The code is `src/components/library/GuideLibrary.tsx`. The page itself arrives with the first 24 guides, so it shows right away, and the browser fetches the rest from `/library.json` when a filter or the search needs them.
+The code is `src/components/library/GuideLibrary.tsx`. The page itself arrives with its beginner guides and up to six guides for each topic, so it shows right away, and the browser fetches the rest from `/library.json` just after.
+
+## The three guides at the top
+
+"Never built anything? Start here" shows three guides, and three new ones every four hours. Everyone sees the same three. They're the beginner guides from the first table in `docs/high-quality-guides.md`, so to add or remove one, edit that table. Each guide gets a turn before the first ones come back.
+
+`src/lib/starters.ts` makes the sets of three when the site builds. All of them are in the page, and a small script shows the right one before you see anything. To change the four hours, edit `SET_LASTS` in `GuideLibrary.tsx`. A guide that's in the table but not on the site is skipped.
 
 ## The tabs and the bar
 
@@ -62,7 +68,7 @@ A guide with no readable time has no minutes, so no band matches it. A time filt
 
 ### How typed words match
 
-Every word you type has to match the start of a word somewhere in the guide's title, description, topics, languages, tags or program name. They can be in any order. So `ard led` finds an Arduino LED guide, but `rduino` finds nothing, because it doesn't start a word. The header search matches the same way, which is why its count and the home page's count agree.
+Every word you type has to match the start of a word somewhere in the guide's title, description, topics, languages, tags or program name. They can be in any order. So `ard led` finds an Arduino LED guide, but `uino` finds nothing, because it doesn't start a word. A word that no guide has may have one typo, so `discrod` finds Discord. The header search matches the same way, which is why its count and the home page's count agree.
 
 The list shows 24 guides at a time, and a button under it adds 24 more. Any change to the filters starts the list again from the top.
 

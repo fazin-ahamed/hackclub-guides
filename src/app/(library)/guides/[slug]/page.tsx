@@ -8,6 +8,7 @@ import { PageFrame } from '../../../../components/Shell';
 import { Toc } from '../../../../components/Toc';
 import { getCollection, getPage } from '../../../../lib/content';
 import { metadataFor } from '../../../../lib/head';
+import { withLiveNumbers } from '../../../../lib/live-numbers';
 import { redirectedGuides } from '../../../../lib/redirects.mjs';
 import { toToc } from '../../../../lib/toc';
 
@@ -27,7 +28,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function Guide(props: Props) {
   const entry = await entryOf(props);
   if (!entry) notFound();
-  const { html, headings } = await renderEntry(entry);
+  const { html, headings } = await renderEntry(await withLiveNumbers(entry));
   const real = entry.data.type !== 'link'; // a link to a guide on another site has no credits or next steps here
   return (
     <PageFrame entry={entry} indexed={entry.data.pagefind !== false} toc={entry.data.tableOfContents !== false && <Toc items={toToc(headings)} />} title={<GuideHead entry={entry} />}>

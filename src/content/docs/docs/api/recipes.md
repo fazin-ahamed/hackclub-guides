@@ -1,13 +1,15 @@
 ---
 title: Filtering and sorting recipes
-description: Short, copy-ready JavaScript and Python snippets for the questions people ask the guides API most, from "beginner guides under an hour" to a CSV for a spreadsheet.
+description: Short JavaScript and Python snippets to filter, sort and count the guides from the API.
 ---
 
-You have 428 guides in a list and you need ten of them for Saturday's workshop. Which ones? The API can't filter for you, since it only serves files, so you download the list once and ask your own questions of it. This page is a pile of those questions, each with a snippet you can paste.
+Ok so now you've got all {{guideCount}} guides, your club meets on Saturday and you want to present some of them, but you have no clue which ones to pick? You could read all of them, but then you wouldn't be done by Saturday (probably). And the API can't filter for you, because it only gives you files. So we get the whole list once, and then your code does the boring part.
 
-Every recipe starts from the same place, a `guides` list. Load it once at the top, then use whichever recipe you like. The numbers in the comments are from the day we wrote this, and yours will be a bit different.
+That's what these recipes are for. Each one is just a few lines, in JavaScript and in Python, so take the ones you need and mix them, adjust them or do whatever you like with them.
 
-## Load the list
+## Get the guides first
+
+Every recipe on this page needs the list of guides, so put this at the top of your file:
 
 ```js
 const res = await fetch('https://workshops.hackclub.com/api/v1/guides.json');
@@ -22,18 +24,20 @@ with urlopen("https://workshops.hackclub.com/api/v1/guides.json") as response:
     guides = json.load(response)["guides"]
 ```
 
-The JavaScript works in a Node 18 module (a file that ends in `.mjs`) or in the console of a page on this site. The Python needs nothing installed.
+For JavaScript your file has to end in `.mjs`, just like in [Your first request](/docs/api/your-first-request/). For Python you don't have to install anything (we love Python).
 
-One thing to know before you start. Some fields can be `null`, and a comparison with `null` can surprise you. In JavaScript, `null <= 60` is `true`. So any recipe that compares `minutes` checks for `null` first. [Tips and troubleshooting](/docs/api/tips/#empty-fields) lists which fields can be empty.
+There's one trap you should know about before we start. Some fields can be empty, so you get `null` instead of a number. JavaScript thinks that `null <= 60` is true, so a guide without a time would suddenly count as a quick one. Python doesn't even try, it just stops with an error. That's why the recipes always check first if there's a time at all. You can find more of these traps in [Tips and troubleshooting](/docs/api/tips/#empty-fields).
 
 ## Filter
 
-### Beginner guides under an hour
+### Quick guides for beginners
+
+Back to your Saturday. You have an hour, and most people there have never coded before, so you need something short and beginner friendly? Then this is the code for you:
 
 ```js
 const quick = guides.filter(
   (g) => g.difficulty === 'beginner' && g.minutes !== null && g.minutes <= 60,
-); // 241 guides
+);
 ```
 
 ```python
@@ -43,28 +47,41 @@ quick = [
 ]
 ```
 
-### One topic
-
-A guide can have several topics, and the first one is its main one. `includes` finds every guide that touches the topic. Comparing the first topic finds the guides filed under it.
+You have a little bit more time? Just change the 60. And if you want to see what you found, loop over it:
 
 ```js
-const anyHardware = guides.filter((g) => g.topics.includes('Hardware')); // 99
-const mainHardware = guides.filter((g) => g.topics[0] === 'Hardware'); // 65
+for (const g of quick) console.log(g.title, g.url);
+```
+
+```python
+for g in quick:
+    print(g["title"], g["url"])
+```
+
+That works for every list on this page, so we won't repeat it each time.
+
+### One topic
+
+A guide can have more than one topic, and the first one is its main topic. So you have to decide, do you want everything that has a bit of hardware in it, or only the real hardware guides?
+
+```js
+const anyHardware = guides.filter((g) => g.topics.includes('Hardware'));
+const mainHardware = guides.filter((g) => g.topics[0] === 'Hardware');
 ```
 
 ```python
 any_hardware = [g for g in guides if "Hardware" in g["topics"]]
-main_hardware = [g for g in guides if g["topics"][:1] == ["Hardware"]]
+main_hardware = [g for g in guides if g["topics"][0] == "Hardware"]
 ```
 
-Topic names are case sensitive here, so `Hardware`, not `hardware`. For a topic's whole list in one request, use [`/api/v1/guides/by-topic/hardware.json`](/api/v1/guides/by-topic/hardware.json).
+Please write the topic with a capital letter here, `hardware` finds nothing. And if you only need this one topic, you can skip the filter and download [`/api/v1/guides/by-topic/hardware.json`](/api/v1/guides/by-topic/hardware.json) instead.
 
 ### One language
 
-Some guides list `JS` and `JavaScript` side by side, and a few spell it only one way. Compare in lower case and you won't miss any.
+This works almost like the topics, but we make everything lower case first. Then it doesn't matter if somebody writes `JavaScript` or `javascript`, because you should always keep a good user experience in mind:
 
 ```js
-const js = guides.filter((g) => g.languages.some((l) => l.toLowerCase() === 'javascript')); // 140
+const js = guides.filter((g) => g.languages.some((l) => l.toLowerCase() === 'javascript'));
 ```
 
 ```python
@@ -73,34 +90,38 @@ js = [g for g in guides if any(l.lower() == "javascript" for l in g["languages"]
 
 ### Guides for a running program
 
-`program` is `null` for guides that aren't part of one, so look inside it carefully.
+You want people to get something for their project? Then only show them the guides of programs that are still running:
 
 ```js
-const live = guides.filter((g) => g.program?.status === 'running'); // 67
+const live = guides.filter((g) => g.program?.status === 'running');
 ```
 
 ```python
 live = [g for g in guides if g["program"] and g["program"]["status"] == "running"]
 ```
 
-### One author
+See the small `?` in the JavaScript one? Many guides don't belong to a program, and without it your code would crash at the first one of them.
 
-Authors are matched by their GitHub username, which not every author has.
+### Guides from one person
+
+You wrote some guides yourself and want to show them on your own website? Put your GitHub name in here:
 
 ```js
-const mine = guides.filter((g) => g.authors.some((a) => a.github === 'AD-Archer')); // 9
+const mine = guides.filter((g) => g.authors.some((a) => a.github === 'shayanhalder'));
 ```
 
 ```python
-mine = [g for g in guides if any(a.get("github") == "AD-Archer" for a in g["authors"])]
+mine = [g for g in guides if any(a.get("github") == "shayanhalder" for a in g["authors"])]
 ```
+
+Nothing found? Then the guide most likely only has your name and not your GitHub. Add it to the guide, and it works after the next update of the site.
 
 ### Words in the title, description or tags
 
-Every word has to appear somewhere, in any order.
+And sometimes you just want to search for something. This finds every guide that has all of your words in it, and the order doesn't matter:
 
 ```js
-const words = 'discord bot'.split(/\s+/);
+const words = 'discord bot'.split(' ');
 const found = guides.filter((g) => {
   const text = [g.title, g.description, ...g.tags].join(' ').toLowerCase();
   return words.every((w) => text.includes(w));
@@ -109,68 +130,48 @@ const found = guides.filter((g) => {
 
 ```python
 words = "discord bot".split()
-found = [
-    g for g in guides
-    if all(w in " ".join([g["title"], g["description"]] + g["tags"]).lower() for w in words)
-]
+found = []
+for g in guides:
+    text = " ".join([g["title"], g["description"]] + g["tags"]).lower()
+    if all(w in text for w in words):
+        found.append(g)
 ```
 
-For a faster version that you can run on every keypress, see [Build a search box](/docs/api/build-a-search-box/).
-
-### Guides with a video, or only the link guides
-
-```js
-const withVideo = guides.filter((g) => g.video !== null); // 5
-const linkGuides = guides.filter((g) => g.external !== null); // 0
-```
-
-```python
-with_video = [g for g in guides if g["video"] is not None]
-link_guides = [g for g in guides if g["external"] is not None]
-```
-
-A link guide is a card that opens another site, so `external` is its address and there's nothing to read on this one.
+You want a real search box where people can type? Then please check out [Build a search box](/guides/build-a-search-box/).
 
 ## Sort
 
+So now you have your guides, but they're still sorted by title, and nobody picks a guide by its first letter. You can use these on all the guides, or on a list you already filtered.
+
 ### Shortest first
 
-Put guides with no time at the end, and leave link guides out, since they never have one.
-
 ```js
-const shortest = guides
-  .filter((g) => g.type !== 'link')
-  .sort((a, b) => (a.minutes ?? Infinity) - (b.minutes ?? Infinity));
+const shortest = [...guides].sort((a, b) => (a.minutes ?? Infinity) - (b.minutes ?? Infinity));
 ```
 
 ```python
-shortest = sorted(
-    (g for g in guides if g["type"] != "link"),
-    key=lambda g: (g["minutes"] is None, g["minutes"] or 0),
-)
+shortest = sorted(guides, key=lambda g: (g["minutes"] is None, g["minutes"] or 0))
 ```
 
-A `time` can be words the site can't read as a length, and then `minutes` is `null`. Such a guide ends up last, and that's right.
+If a guide has no time, it goes to the end. Otherwise it would be the shortest one of all, and that's not really fair.
 
 ### Easiest first
 
-Difficulty is a word, so give each word a rank. A guide with no difficulty goes last.
+Your code doesn't know that "beginner" is easier than "advanced", for it these are just words. So we give each one a number first:
 
 ```js
 const rank = { beginner: 0, intermediate: 1, advanced: 2 };
-const easiest = [...guides].sort(
-  (a, b) => (rank[a.difficulty] ?? 3) - (rank[b.difficulty] ?? 3) || a.title.localeCompare(b.title),
-);
+const easiest = [...guides].sort((a, b) => (rank[a.difficulty] ?? 3) - (rank[b.difficulty] ?? 3));
 ```
 
 ```python
 rank = {"beginner": 0, "intermediate": 1, "advanced": 2}
-easiest = sorted(guides, key=lambda g: (rank.get(g["difficulty"], 3), g["title"]))
+easiest = sorted(guides, key=lambda g: rank.get(g["difficulty"], 3))
 ```
 
 ### Recently checked
 
-The `lastChecked` date is `YYYY-MM-DD`, so sorting it as text sorts it by date. Only some guides have one.
+You want to be sure that a guide still works? Then take one that somebody checked not too long ago. The dates look like `2026-12-30`, with the year first, so you can sort them like normal text:
 
 ```js
 const recent = guides
@@ -186,16 +187,18 @@ recent = sorted(
 )
 ```
 
-## Count and group
+## Count
 
 ### Guides per topic
+
+Which topic has the most guides? Let your code count them:
 
 ```js
 const perTopic = {};
 for (const g of guides) {
   for (const t of g.topics) perTopic[t] = (perTopic[t] ?? 0) + 1;
 }
-console.log(Object.entries(perTopic).sort((a, b) => b[1] - a[1]));
+console.log(perTopic);
 ```
 
 ```python
@@ -205,106 +208,129 @@ per_topic = Counter(t for g in guides for t in g["topics"])
 print(per_topic.most_common())
 ```
 
-A guide with two topics counts under both, so the numbers add up to more than the number of guides.
+Don't be surprised if you add them all up and get more than {{guideCount}}. A guide with two topics gets counted twice.
 
-### Guides per program
+### How long would all of it take?
+
+Just for fun, how long would you need for every beginner game on the site?
 
 ```js
-const perProgram = {};
-for (const g of guides) {
-  if (g.program) (perProgram[g.program.name] ??= []).push(g.title);
-}
+const games = guides.filter(
+  (g) => g.topics.includes('Games') && g.difficulty === 'beginner' && g.minutes !== null,
+);
+const hours = games.reduce((sum, g) => sum + g.minutes, 0) / 60;
+console.log(`${games.length} games, ${hours} hours`);
 ```
 
 ```python
-from collections import defaultdict
-
-per_program = defaultdict(list)
-for g in guides:
-    if g["program"]:
-        per_program[g["program"]["name"]].append(g["title"])
-```
-
-### Hours of beginner games guides
-
-How long would it take to work through all of them? Add up `minutes`, and skip the guides that don't have any.
-
-```js
-const hours =
-  guides
-    .filter((g) => g.topics.includes('Games') && g.difficulty === 'beginner' && g.minutes !== null)
-    .reduce((sum, g) => sum + g.minutes, 0) / 60; // 57.0
-```
-
-```python
-minutes = sum(
-    g["minutes"] for g in guides
+games = [
+    g for g in guides
     if "Games" in g["topics"] and g["difficulty"] == "beginner" and g["minutes"] is not None
-)
-hours = minutes / 60
+]
+hours = sum(g["minutes"] for g in games) / 60
+print(len(games), "games,", hours, "hours")
 ```
 
-A range like `"2-3 hours"` counts as 2, its lower end, so a total like this is the least a beginner would need.
+If the author wrote "2-3 hours", we only count 2, so in real life it takes you even longer. But hey, you'd have a lot of games, wouldn't you?
 
-## Pick and check
+## Do something with it
 
-### A random beginner guide
+Now let's use all of this for something real. These are a bit longer, and some are only in one language, but you can copy them just like the others.
+
+### A random guide
+
+Can't decide? Then let your code decide for you:
 
 ```js
-const pool = guides.filter((g) => g.type !== 'link' && g.difficulty === 'beginner');
+const pool = guides.filter((g) => g.difficulty === 'beginner');
 const pick = pool[Math.floor(Math.random() * pool.length)];
+console.log(pick.title, pick.url);
 ```
 
 ```python
 import random
 
-pool = [g for g in guides if g["type"] != "link" and g["difficulty"] == "beginner"]
+pool = [g for g in guides if g["difficulty"] == "beginner"]
 pick = random.choice(pool)
+print(pick["title"], pick["url"])
 ```
 
-### Guides nobody has checked
+### A plan for your meeting
 
-```js
-const unchecked = guides.filter((g) => g.unverified); // 343
-const stale = guides.filter((g) => g.outdated); // 0
-```
+You have 90 minutes, and you want to fill them with web guides for beginners. This takes the shortest one first, and then keeps adding guides until there's no time left:
 
 ```python
-unchecked = [g for g in guides if g["unverified"]]
-stale = [g for g in guides if g["outdated"]]
+time_left = 90
+beginners = [
+    g for g in guides
+    if g["topics"][0] == "Web" and g["difficulty"] == "beginner" and g["minutes"]
+]
+
+for g in sorted(beginners, key=lambda g: g["minutes"]):
+    if g["minutes"] <= time_left:
+        print(g["minutes"], "min:", g["title"])
+        time_left -= g["minutes"]
+
+print(time_left, "minutes left")
 ```
 
-`unverified` means there's no `lastChecked` date. It doesn't say the guide is broken. `outdated` means the date is more than a year old. That's the list to hand to someone who wants to fix guides, and [Update a guide](/docs/write/update/) says how.
+It's not the smartest plan, because it only picks the short ones and never the long one that would fit perfectly. But it's a good start, and you can still swap some of them.
 
-## Take it out of the code
+### A list for your README
 
-### A CSV for a spreadsheet
+Your club has a README and you want to put some guides in it? This gives you the five quickest CAD guides for beginners, already as Markdown, so you only have to paste it:
 
-A spreadsheet opens a CSV file. Quotes inside a cell get doubled, which is what the first helper does.
+```js
+const lines = guides
+  .filter((g) => g.topics.includes('CAD') && g.difficulty === 'beginner' && g.minutes !== null)
+  .sort((a, b) => a.minutes - b.minutes)
+  .slice(0, 5)
+  .map((g) => `- [${g.title}](${g.url}) (${g.time})`);
+
+console.log(lines.join('\n'));
+```
+
+### Guides sorted into programs
+
+And with this you get a box for every program, with its guides inside:
+
+```js
+const perProgram = {};
+for (const g of guides) {
+  const name = g.program?.name ?? 'No program';
+  perProgram[name] ??= [];
+  perProgram[name].push(g.title);
+}
+console.log(perProgram);
+```
+
+### A table for Google Sheets or Excel
+
+Not everybody in your club likes code, and that's fine. So give them a table instead. This saves all the guides in a file called `guides.csv`, and you can import that into Google Sheets or Excel:
 
 ```js
 import { writeFileSync } from 'node:fs';
 
-const cell = (v) => `"${String(v ?? '').replaceAll('"', '""')}"`;
+const cell = (value) => `"${String(value ?? '').replaceAll('"', '""')}"`;
 const rows = [
-  ['title', 'difficulty', 'time', 'url'],
+  ['Title', 'Difficulty', 'Time', 'Link'],
   ...guides.map((g) => [g.title, g.difficulty, g.time, g.url]),
 ];
-writeFileSync('guides.csv', rows.map((r) => r.map(cell).join(',')).join('\n') + '\n');
+writeFileSync('guides.csv', rows.map((row) => row.map(cell).join(',')).join('\n'));
 ```
 
 ```python
 import csv
 
-with open("guides.csv", "w", newline="", encoding="utf-8") as f:
-    out = csv.writer(f)
-    out.writerow(["title", "difficulty", "time", "url"])
+with open("guides.csv", "w", newline="", encoding="utf-8") as file:
+    table = csv.writer(file)
+    table.writerow(["Title", "Difficulty", "Time", "Link"])
     for g in guides:
-        out.writerow([g["title"], g["difficulty"] or "", g["time"] or "", g["url"]])
+        table.writerow([g["title"], g["difficulty"], g["time"], g["url"]])
 ```
-
-In Google Sheets or Excel, import the file. We haven't tried the spreadsheet formulas that read an address directly, such as `IMPORTDATA`, so we can't say how they cope with nested JSON. A file you make yourself is the safe route.
 
 ## What this doesn't cover
 
-These recipes work on a list you've already downloaded, so they're only as fresh as that download. [How fresh is the data](/docs/api/how-fresh-is-the-data/) says what to expect. They also don't rank by how well a guide matches, and they don't forgive a typo.
+This page can't keep your list fresh, you have to do that yourself. If you download it once and then forget about it for a month, you'll miss every new guide, and that would be sad. So just get it again every now and then. Once a day is more than enough, and [How fresh is the data](/docs/api/how-fresh-is-the-data/) explains why.
+
+And what if the download doesn't work? Then your code just crashes, because we never check for that here. If you run it yourself that's no problem, you see the error and try again. But a bot is all alone and nobody is watching it, so please teach it to look at `res.ok` first. You already did that in [Your first request](/docs/api/your-first-request/#test-it), remember?

@@ -132,18 +132,20 @@ function curly(quote: string, prev: string, next: string) {
 
 const el = (tagName: string, properties: Element['properties'], children: ElementContent[] = []): Element => ({ type: 'element', tagName, properties, children });
 
-/** Gives every heading an id and a # link beside it, and notes them down for "On this page". */
+/** Gives every heading an id and a # link beside it, and notes them down for "On this page". The page's title is its only
+ *  h1, so a "# Heading" in the text becomes an h2, which "On this page" lists too. */
 function rehypeHeadings(headings: Heading[]) {
   return () => (tree: Hast) => {
     const slugger = new GithubSlugger();
     visit(tree, 'element', (node, index, parent) => {
       const depth = Number(/^h([1-6])$/.exec(node.tagName)?.[1]);
       if (!depth || !parent || index === undefined) return;
+      if (depth === 1) node.tagName = 'h2';
       const text = toString(node).trim();
       if (!text) return;
       const id = typeof node.properties.id === 'string' ? node.properties.id : slugger.slug(text);
       node.properties.id = id;
-      headings.push({ depth, slug: id, text });
+      headings.push({ depth: Math.max(depth, 2), slug: id, text });
       parent.children[index] = el('div', { className: ['sl-heading-wrapper', `level-${node.tagName}`] }, [
         node,
         el('a', { className: ['sl-anchor-link'], href: `#${id}` }, [

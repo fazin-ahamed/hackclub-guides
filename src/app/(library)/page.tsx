@@ -9,6 +9,7 @@ import { getGuides, getPrograms, getSections } from '../../lib/guides';
 import { metadataFor, questionData } from '../../lib/head';
 import { toCard, toCardProgram } from '../../lib/library';
 import { getQuestions } from '../../lib/questions';
+import { getStarters } from '../../lib/starters';
 import { sortTopics } from '../../lib/topics';
 
 const PER_TOPIC = 6;
@@ -21,11 +22,6 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Home() {
   const entry = (await getPage('index'))!;
   const guides = await getGuides();
-  // Beginner guides with a picture first, the shortest ones.
-  const starters = guides
-    .filter((g) => g.difficulty === 'beginner' && !g.href)
-    .sort((a, b) => Number(!!b.thumbnail) - Number(!!a.thumbnail) || a.minutes - b.minutes)
-    .slice(0, 3);
   // The same topics as the sidebar: every topic that is some guide's main topic. A topic that is only ever second (like
   // APIs) is still searchable, but gets no tab of its own, just as it has no sidebar group.
   const rows = sortTopics([...new Set(guides.map((g) => g.sectionTopic).filter(Boolean))].sort()).map((topic): Row => {
@@ -36,7 +32,7 @@ export default async function Home() {
     <PageFrame entry={entry} title={<HomeHead />}>
       <div className="page-body">
         <div className="sl-markdown-content">
-          <GuideLibrary starters={starters.map(toCard)} rows={rows} total={guides.length} programs={(await getPrograms()).map(toCardProgram)} sections={await getSections()} />
+          <GuideLibrary starters={(await getStarters()).map((set) => set.map(toCard))} rows={rows} total={guides.length} programs={(await getPrograms()).map(toCardProgram)} sections={await getSections()} />
         </div>
         <Questions />
       </div>

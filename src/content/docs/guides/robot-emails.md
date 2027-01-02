@@ -23,7 +23,7 @@ In this workshop, you'll be using good ol' Python to send emails using a customi
 **Prerequisites**
 
 - A Google account with [2-Step Verification](https://www.google.com/landing/2step/) turned on (needed for the app password below)
-- Python 3 installed on your computer, and an editor such as [VS Code](https://code.visualstudio.com) (or a GitHub Codespace)
+- Python 3 installed on your computer, and an editor such as [VS Code](https://code.visualstudio.com) (or a [Hack Club Space](/docs/place-to-code/#open-a-space))
 - Beginner to intermediate knowledge of Python functions and lists
 
 ---
@@ -43,7 +43,7 @@ _Use this app password in your `.env` file in place of your Google account passw
 
 ## File Setup
 
-Create a folder called `robot-emails` on your computer (or in a Codespace) and open it in your editor. Create a `main.py` file, then create these three more files:
+Create a folder called `robot-emails` on your computer (or in your Space) and open it in your editor. Create a `main.py` file, then create these three more files:
 
 - `contacts.txt`
 - `message.txt`

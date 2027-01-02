@@ -244,7 +244,7 @@ Ahora asegúrate de actualizar la página para obtener la versión más reciente
 
 ## Parte IV: Publicación
 
-1. Guarda `index.html` y `style.css` en la misma carpeta, junto con las imágenes que uses. Si estás en StackBlitz, descarga el proyecto y descomprime el archivo.
+1. Guarda `index.html` y `style.css` en la misma carpeta, junto con las imágenes que uses. Si estás en un Space, haz clic derecho en tus archivos y elige **Download**. Si estás en StackBlitz, descarga el proyecto y descomprime el archivo.
 2. Entra a [Netlify Drop](https://app.netlify.com/drop), inicia sesión y arrastra la carpeta que contiene `index.html`. Revisa antes que solo contenga archivos que quieras hacer públicos.
 3. Abre la dirección que te da Netlify en otra pestaña. Si ves la imagen y los estilos, ¡ya puedes compartir el enlace!
 

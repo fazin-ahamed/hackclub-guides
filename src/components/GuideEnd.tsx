@@ -11,7 +11,7 @@ import { slidesFrame } from '../lib/embeds';
 import { authorsOf, getGuides, getPrograms, whatNext, type GuideCard, type Program } from '../lib/guides';
 import { sized } from '../lib/images';
 import type { Heading } from '../lib/markdown';
-import { editUrl, historyUrl } from '../lib/site';
+import { editUrl, historyUrl, originalUrl } from '../lib/site';
 import { Icon } from './Icon';
 import { Presenter, type Lesson } from './Presenter';
 
@@ -129,12 +129,12 @@ function Credits({ entry, program }: { entry: Entry; program?: Program }) {
             <ul>{d.credits.map((c) => <li key={`${c.name} ${c.for}`}>{c.url ? <a href={c.url}>{c.name}</a> : <strong>{c.name}</strong>}, for {c.for}</li>)}</ul>
           </Credit>
         )}
-        {d.source && <Credit icon={Globe} name="First published on"><a href={d.source}>{host(d.source)}</a></Credit>}
+        {d.source && <Credit icon={Globe} name="First published on"><a href={originalUrl(d.source)}>{host(d.source)}</a></Credit>}
         {d.license && (
           <Credit icon={Certificate} name="Licence">
             {d.license === 'none' ? (
               <>
-                None. The original has no open licence, so this copy stays its authors' work. It is here, {how}, so you can read it alongside the other guides{d.source && <>; the original is on <a href={d.source}>{host(d.source)}</a></>}.
+                None. The original has no open licence, so this copy stays its authors' work. It is here, {how}, so you can read it alongside the other guides{d.source && <>; the original is on <a href={originalUrl(d.source)}>{host(d.source)}</a></>}.
               </>
             ) : (
               <>
@@ -211,7 +211,7 @@ function WhatNext({ guides }: { guides: GuideCard[] }) {
               <span className="t">{g.title}</span>
               <span className="m">
                 {[level(g.difficulty), g.time].filter(Boolean).join(' · ')}
-                {g.program?.icon && <img className="plate" src={g.program.icon} alt={g.program.name} title={`A ${g.program.name} guide`} style={{ background: g.program.color }} loading="lazy" />}
+                {g.program?.icon && <img className="plate" src={g.program.icon} alt={g.program.name} title={`Made for ${g.program.name}`} style={{ background: g.program.color }} loading="lazy" />}
               </span>
             </Link>
           </li>

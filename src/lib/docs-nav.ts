@@ -45,13 +45,12 @@ export const docsNav: { label: string; items: { label: string; href: string }[] 
     label: 'Workshops API',
     items: [
       { label: 'Start here', href: '/docs/api/' },
+      { label: 'API reference', href: '/api-reference/' },
       { label: 'Your first request', href: '/docs/api/your-first-request/' },
       { label: 'What you can get', href: '/docs/api/endpoints/' },
       { label: 'What a guide looks like', href: '/docs/api/guides/' },
-      { label: 'Fields at a glance', href: '/docs/api/field-reference/' },
       { label: 'Programs, topics and search', href: '/docs/api/programs-and-topics/' },
       { label: 'Filtering and sorting recipes', href: '/docs/api/recipes/' },
-      { label: 'Examples you can copy', href: '/docs/api/examples/' },
       { label: 'How fresh is the data', href: '/docs/api/how-fresh-is-the-data/' },
       { label: 'Tips and troubleshooting', href: '/docs/api/tips/' },
       { label: 'Versions, OpenAPI and licences', href: '/docs/api/versions/' },
@@ -60,11 +59,11 @@ export const docsNav: { label: string; items: { label: string; href: string }[] 
   {
     label: 'Make something with it',
     items: [
-      { label: 'Build a search box', href: '/docs/api/build-a-search-box/' },
-      { label: 'Build a topic page', href: '/docs/api/build-a-topic-page/' },
-      { label: 'Post a guide a day', href: '/docs/api/post-a-guide-a-day/' },
-      { label: 'Make a workshop handout', href: '/docs/api/make-a-workshop-handout/' },
-      { label: 'Get told about new guides', href: '/docs/api/watch-for-new-guides/' },
+      { label: 'Build a search box', href: '/guides/build-a-search-box/' },
+      { label: 'Build a topic page', href: '/guides/build-a-topic-page/' },
+      { label: 'Post a guide a day', href: '/guides/post-a-guide-a-day/' },
+      { label: 'Make a workshop handout', href: '/guides/make-a-workshop-handout/' },
+      { label: 'Get told about new guides', href: '/guides/get-told-about-new-guides/' },
     ],
   },
 ];

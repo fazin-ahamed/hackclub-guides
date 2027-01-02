@@ -4,7 +4,7 @@
 
 A guide is on this list when you build or do something real, it explains why each step works, nothing you need is missing, and it's fun to read. The guides were read, but their code wasn't run.
 
-This is only a list for now. Nothing on the site shows it yet.
+The beginner guides in the first table are the ones at the top of the [home page](https://guides.dino.icu/), three at a time. Add or remove a row here and the home page follows. Only the link in the row counts, so for a series that's its first part.
 
 | No. | Guide | Topic | Level and time | Why it's high quality |
 | --- | --- | --- | --- | --- |

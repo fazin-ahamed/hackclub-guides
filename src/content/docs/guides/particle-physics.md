@@ -32,6 +32,13 @@ When you are done with this workshop, you should end up with something similar t
 
 First you need to set up your project. Open the [p5.js web editor](https://editor.p5js.org) and start a new sketch: it comes with the p5.js [boilerplate](https://en.wikipedia.org/wiki/Boilerplate_code) already set up, so you can start coding straight away.
 
+Want to use VS Code in your browser instead? You can [make a web page in a Space](/docs/place-to-code/#a-web-page) and name the script `sketch.js` instead of `script.js`. In `index.html`, replace the `script.js` line with these two:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
+<script src="sketch.js"></script>
+```
+
 ## Making a Particle
 
 The first step in this project is to create a class to manage the particles. Before you can do this, you should create a new file to store the class for easier readability.

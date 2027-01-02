@@ -242,7 +242,7 @@ Ah, é realmente bonito de se ver.
 
 ## Parte IV: Publicação
 
-1. Salve `index.html` e `style.css` na mesma pasta, junto com as imagens que você usou. Se estiver no StackBlitz, baixe o projeto e descompacte o arquivo.
+1. Salve `index.html` e `style.css` na mesma pasta, junto com as imagens que você usou. Se estiver em um Space, clique com o botão direito nos arquivos e escolha **Download**. Se estiver no StackBlitz, baixe o projeto e descompacte o arquivo.
 2. Acesse o [Netlify Drop](https://app.netlify.com/drop), entre na sua conta e arraste a pasta que contém o `index.html`. Antes, confira se só há arquivos que você quer tornar públicos.
 3. Abra o endereço gerado pelo Netlify em outra aba. Se a imagem e os estilos aparecerem, já dá pra compartilhar o link!
 

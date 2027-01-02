@@ -14,7 +14,20 @@ En este taller, ¡construiremos un clicker game! Al finalizar, tendrás un juego
 
 ## Empezando
 
-Abre la [plantilla de React en Vite](https://vite.new/react) en tu navegador. En `src/main.jsx` quita la importación de `./index.css`. Reemplaza el contenido de `src/App.css` por estos estilos.
+[Abre un Space](/docs/place-to-code/#open-a-space) y ejecuta estas líneas en su terminal. Crean un proyecto de React y lo vuelven a compilar cada vez que guardas:
+
+```sh
+npm create vite@latest clicker-game -- --template react --no-interactive
+cd clicker-game
+npm install
+npm run build -- --watch --base ./
+```
+
+Déjalo corriendo. Abre otra terminal y ejecuta `python3 -m http.server 3000 -d clicker-game/dist`. Luego abre la pestaña **Ports** y haz clic en **Open in Browser** en el puerto 3000. Recarga esa página después de cada cambio.
+
+**¿Aún no tienes un Space?** Abre la [plantilla de React en Vite](https://vite.new/react) en StackBlitz.
+
+En `src/main.jsx` quita la importación de `./index.css`. Reemplaza el contenido de `src/App.css` por estos estilos.
 
 ```css
 body { margin: 0; }

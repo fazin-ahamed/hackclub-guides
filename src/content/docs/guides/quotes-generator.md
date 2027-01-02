@@ -30,7 +30,7 @@ A single page with a title, a random quote, the quote's author (or "Anonymous" w
 ## What you need
 
 - Some basic React knowledge. New to it? Follow [Starting with Next.js](/guides/nextjs-starter/) first. If you get stuck, ask in the [Hack Club Slack](https://hackclub.com/slack/).
-- A browser. We'll use [Vite's React starter](https://vite.new/react) on StackBlitz. Sign in if you want to save your copy.
+- A [Hack Club Space](/docs/place-to-code/#open-a-space). No Space yet? Use [Vite's React starter](https://vite.new/react) on StackBlitz. Sign in there if you want to save your copy.
 
 Some words used in this guide:
 
@@ -41,7 +41,18 @@ Some words used in this guide:
 
 ## Step 1: Set up the starter code
 
-1. Open the [React starter](https://vite.new/react) and wait for the preview. `src/main.jsx` already renders the `App` component.
+1. Run these lines in your Space's terminal. They make a React project and build it again every time you save:
+
+   ```sh
+   npm create vite@latest quotes -- --template react --no-interactive
+   cd quotes
+   npm install
+   npm run build -- --watch --base ./
+   ```
+
+   Leave that running. Open a second terminal and run `python3 -m http.server 3000 -d quotes/dist`. Then open the **Ports** tab and click **Open in Browser** on port 3000. After each change, reload that tab.
+
+   On StackBlitz, open the [React starter](https://vite.new/react) and wait for the preview instead. Either way, `src/main.jsx` already renders the `App` component.
 2. Empty `src/index.css`. Create `src/styles.css` for the styles below. You can change the colors later.
 3. Replace the contents of `src/App.jsx` with the code in Step 2.
 

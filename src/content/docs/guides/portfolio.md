@@ -11,6 +11,7 @@ languages: ["HTML", "CSS"]
 difficulty: beginner
 time: "1 hour"
 imported: true
+changed: improved
 ---
 
 _This workshop has been retired and is no longer maintained or recommended._
@@ -39,6 +40,13 @@ To do this, you will be learning the basics of two languages: HTML and CSS.
 Every website that you have ever seen are written in these two languages.
 
 We will be building this website on an online code editor called JS Bin.
+
+Want to use a [Hack Club Space](/docs/place-to-code/#open-a-space) instead? Skip the two accounts below and
+[make a web page in it](/docs/place-to-code/#a-web-page). What goes in the HTML
+box goes inside the `<body>` of `index.html`, and what goes in the CSS box goes in
+`style.css`. The starter already has the tags from
+[the final changes](#now-for-the-final-changes), so skip that part. At the end,
+[put your page online](/docs/place-to-code/#put-your-page-online).
 
 [final_output]: https://jsbin.com/gist/81d45193dab5236afbba?output
 [final_output_code]: https://jsbin.com/gist/81d45193dab5236afbba?html,css,output

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   applicationName: NAME,
   title: { default: NAME, template: `%s | ${NAME}` },
   description: DESCRIPTION,
-  icons: { icon: { url: '/favicon.png', type: 'image/png' } },
+  icons: { icon: { url: '/favicon.png', type: 'image/png' }, apple: { url: '/apple-touch-icon.png', sizes: '180x180' } },
 };
 
 // Runs before the page paints, so the theme and a folded sidebar never flash the wrong way first.

@@ -2,6 +2,7 @@
 // /guides/blink/; next.config.ts sends those addresses here). Built for people and programs that want the text without
 // the page around it. Pages link to theirs (src/lib/head.ts), and /llms.txt lists them.
 import { getCollection, getPage } from '../../../lib/content';
+import { withLiveNumbers } from '../../../lib/live-numbers';
 import { markdownOf } from '../../../lib/markdown-source';
 import { redirects } from '../../../lib/redirects.mjs';
 import { abs } from '../../../lib/site';
@@ -25,6 +26,8 @@ export async function GET(_: Request, { params }: { params: Promise<{ path: stri
   if (d.time) lines.push(`Time: ${d.time}`);
   if (d.ysws) lines.push(`Program: ${d.ysws}`);
   if (d.type === 'link' && d.url) lines.push(`Opens: ${d.url}`);
-  lines.push('', markdownOf(entry), '');
-  return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });
+  lines.push('', markdownOf(await withLiveNumbers(entry)), '');
+  // The API links to these, so a page on another site can read them too, like the API itself.
+  const headers = { 'Content-Type': 'text/markdown; charset=utf-8', 'Access-Control-Allow-Origin': '*' };
+  return new Response(lines.join('\n'), { headers });
 }

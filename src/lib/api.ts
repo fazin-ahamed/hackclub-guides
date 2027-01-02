@@ -4,7 +4,7 @@ import { authorsOf, coverOf, toMinutes, toProgram } from './guides';
 import { blurbFor, sortTopics } from './topics';
 import { translationsOf } from './pages';
 
-export const API_VERSION = '1.1.0';
+export const API_VERSION = '1.2.0';
 
 type SiteUrl = URL | undefined;
 type Doc = Entry;
@@ -51,6 +51,7 @@ export type ApiGuide = ApiMaterials & {
   description: string;
   type: string;
   url: string;
+  markdown: string | null;
   external: string | null;
   authors: { name: string; github?: string }[];
   credits: { name: string; for: string; url?: string }[];
@@ -168,6 +169,8 @@ function guideApiRecord(
     description: data.description ?? '',
     type: data.type ?? 'guide',
     url: apiUrl(site, `${slug}/`),
+    // The guide's whole text (src/app/md). A link guide has none here: its text is on another site.
+    markdown: data.type === 'link' ? null : apiUrl(site, `${slug}.md`),
     external: data.type === 'link' ? data.url ?? null : null,
     authors: authorsOf(data).map(({ name, github }) => ({ name, ...(github ? { github } : {}) })),
     credits: (data.credits ?? []).map(({ name, for: purpose, url }) => ({ name, for: purpose, ...(url ? { url } : {}) })),

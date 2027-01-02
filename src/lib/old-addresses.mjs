@@ -27,6 +27,7 @@ const MOVED = {
   '/minecraft_modding': '/guides/hackcraft-first-mod/',
   '/particle_physics': '/guides/particle-physics/',
   '/personal_website_2': '/guides/personal-website/',
+  '/pomodoro_timer': '/guides/pomodoro-app/', // never ours, but another site sent someone to it
   '/portfolio': '/guides/personal-website/',
   '/preface': '/guides/learning-resources/',
   '/selenium': '/guides/selenium-cookie-clicker/',

@@ -1,7 +1,7 @@
 // What the home page can filter by, how a filter looks in the address (?topic=Hardware&level=beginner), and which
 // guides it leaves. Nothing here draws anything.
 import { topicLabel } from '../../lib/topics';
-import { wordsOf, type Card, type CardProgram, type Library } from '../../lib/library';
+import { spell, wordsOf, type Card, type CardProgram, type Library } from '../../lib/library';
 import type { Option } from './Dropdown';
 
 export type Filters = { q: string; topic: string; section: string; language: string; level: string; length: string; ysws: string; sort: string };
@@ -111,7 +111,9 @@ export function choose(guides: Card[], programs: CardProgram[], f: Filters): Car
     return w;
   };
   // Every typed word has to start a word somewhere in the guide's title, description, topics, languages, tags or program.
-  const matches = (g: Card) => { const has = words(g); return query.every((w) => has.some((x) => x.startsWith(w))); };
+  // A word that no guide has may have one typo.
+  const spelled = query.length ? spell(query, guides.flatMap(words)) : [];
+  const matches = (g: Card) => { const has = words(g); return spelled.every((ws) => ws.some((w) => has.some((x) => x.startsWith(w)))); };
   const list = guides.filter(
     (g) =>
       (!f.topic || g.topics.includes(f.topic)) &&

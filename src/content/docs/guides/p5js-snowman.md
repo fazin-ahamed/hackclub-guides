@@ -27,14 +27,22 @@ p5.js can be used to make art, animations, and even games! Their website, [p5js.
 
 ## Environment setup
 
-There are two ways to code with p5js:
+There are three ways to code with p5js:
 
 1. [p5.js web editor](https://editor.p5js.org/) (online text editor)
-2. p5.js with [VSCode](https://code.visualstudio.com) (local text editor)
+2. p5.js in a [Hack Club Space](/docs/place-to-code/#open-a-space) (VSCode in your browser)
+3. p5.js with [VSCode](https://code.visualstudio.com) (local text editor)
 
-The [p5.js tutorial page](https://p5js.org/tutorials/setting-up-your-environment/) has a good guide for setting up both these environments. For beginners, I recommend using the [p5js web editor](https://editor.p5js.org/).
+The [p5.js tutorial page](https://p5js.org/tutorials/setting-up-your-environment/) has a good guide for setting up the first and the last. For beginners, I recommend using the [p5js web editor](https://editor.p5js.org/).
 
-This sketch uses p5.js 2. In the editor’s file list, open `index.html` and find the script that loads `p5.js` or `p5.min.js`. Replace **that line** with this one, keeping the script for `sketch.js` below it.
+This sketch uses p5.js 2. In a Space, [make a web page](/docs/place-to-code/#a-web-page) and name the script `sketch.js` instead of `script.js`. In `index.html`, replace the `script.js` line with these two:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/p5@2.4.0/lib/p5.min.js"></script>
+<script src="sketch.js"></script>
+```
+
+In the web editor’s file list, open `index.html` and find the script that loads `p5.js` or `p5.min.js`. Replace **that line** with this one, keeping the script for `sketch.js` below it.
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/p5@2.4.0/lib/p5.min.js"></script>
@@ -232,6 +240,8 @@ If you're not in the mood to draw, download the example [hat.png](https://keyfra
 To upload your hat and bowtie pictures in the p5.js web editor, click the arrow under the play button to expand the left menu. Then click the plus button next to 'Sketch Files' and click 'Upload File'.
 
 ![Uploading an image into p5.js's web editor](https://cdn.hackclub.com/01a2b495-4a1f-78f1-9af1-74c19b91e4e1/image.gif)
+
+In a Space, drag your images onto the list of files.
 
 On Visual Studio Code, open the Explorer panel, then right-click on the empty space and click "Open Containing Folder". Upload your images into the folder and re-open VS Code.
 

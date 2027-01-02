@@ -18,7 +18,20 @@ Vale a pena conhecer os conceitos básicos do [React](https://pt-br.react.dev/le
 
 ## Parte 2: Configuração
 
-Abra o [modelo de React no Vite](https://vite.new/react). Em `src/main.jsx` remova a importação de `./index.css`. Crie `src/styles.css` com estes estilos.
+[Abra um Space](/docs/place-to-code/#open-a-space) e rode estas linhas no terminal dele. Elas criam um projeto React e o recompilam toda vez que você salva:
+
+```sh
+npm create vite@latest citacoes -- --template react --no-interactive
+cd citacoes
+npm install
+npm run build -- --watch --base ./
+```
+
+Deixe rodando. Abra outro terminal e rode `python3 -m http.server 3000 -d citacoes/dist`. Depois abra a aba **Ports** e clique em **Open in Browser** na porta 3000. Recarregue essa página a cada mudança.
+
+**Ainda não tem um Space?** Abra o [modelo de React no Vite](https://vite.new/react) no StackBlitz.
+
+Em `src/main.jsx` remova a importação de `./index.css`. Crie `src/styles.css` com estes estilos.
 
 ```css title="src/styles.css"
 body { margin: 0; font-family: system-ui, sans-serif; background: #f4f5f8; }

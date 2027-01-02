@@ -27,6 +27,15 @@ changed: improved
    4. **Preview:** shows what your game looks like.
    5. **Console:** shows errors, so look here when something breaks.
 
+Want to use VS Code in your browser instead? You can [make a web page in a Space](/docs/place-to-code/#a-web-page) and name the script `sketch.js` instead of `script.js`. In `index.html`, replace the `script.js` line with these two:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
+<script src="sketch.js"></script>
+```
+
+Where the guide says to click **Run**, save and reload your page.
+
 ## What is p5.js?
 
 p5.js is a JavaScript library that can be used for drawing and animating in the browser. You get a canvas, a rectangle of pixels, and simple functions like `ellipse()` and `rect()` to draw on it.

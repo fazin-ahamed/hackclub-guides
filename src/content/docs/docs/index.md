@@ -3,24 +3,26 @@ title: Workshops docs
 description: How to write a guide for Hack Club Workshops, how the site is built, and how to read its JSON API.
 ---
 
-You've finished a project, and you think somebody else could make it too. Or you spotted a broken step in a guide at midnight and you'd like to fix it before you forget. Or you want the list of guides in your own code. These pages are for all three, and they're split by what you came to do.
+Hi! If you have found this, that means you wish to either contribute to the guides or use its capabilities, such as the API. This site covers all kinds of cases, from fixing guides and opening your first PR to the site, to also writing your own guides and even contributing to the site itself.
 
 ## Set up your editor
 
-If a workshop asks you to create a file or run a program, [Set up a place to code](/docs/place-to-code/) has the setup steps for each language.
+So a page asks you to set up an editor? I would advise you to check out [Set up a place to code](/docs/place-to-code/), which covers the full process of setting it up, using StackBlitz and Spaces.
 
 ## Write or fix a guide
 
-Start with [Write a guide](/docs/write/). It goes from an idea to a pull request and links to everything you'll need on the way. Two pages you'll probably come back to are [Difficulty and time](/docs/write/difficulty-and-time/), which says how to rate a guide (even a 5-minute one), and [Update a guide](/docs/write/update/), for fixing a broken step or link with a small pull request. If you'd like to see what a finished guide looks like before you start, there's [a complete example](/docs/write/example/).
+You found a mistake or want to write your own guide? Great, we appreciate every pull request and we would love to see you contribute to Hack Club.
+
+If you want to just simply update a guide, please check out [Update a guide](/docs/write/update/). It shows you how to open a small pull request to fix simple stuff.
+
+You're planning to do more than that and want to write your own guide? Then please check out [Write a guide](/docs/write/). It links to everything you need to know and explains how your pull request should look. If you would like to see an example of a complete guide, we also got [a complete example](/docs/write/example/). A guide you will probably always come back to is [Difficulty and time](/docs/write/difficulty-and-time/), which explains how to rate guides, even the small ones.
 
 ## Change the website
 
-Read [Website](/docs/website/) to see how the site is put together. It's a short overview, and it points to a page for each part: running the site on your computer, where the files live, the home page filters, programs, the sidebar and search, embeds, the API's code, adding a field, and what GitHub does with your pull request.
+You found a bug in the site and want to fix it? Great, we couldn't be happier to see you contribute to Hack Club. You can read [Website](/docs/website/) to see how the site is put together. It's a short overview, and it points to a page for all parts making it up.
 
 ## Use the data
 
-Go to the [JSON API](/docs/api/) if you'd like the guides as data for a bot, a dashboard or a search box. If you've never made a request before, [Your first request](/docs/api/your-first-request/) starts from nothing. And if you'd like to build something, the "Make something with it" pages are short guides of their own.
+Got a cool project idea in mind which could utilise the API of the site? Then read the [JSON API](/docs/api/) guide. It explains everything and links to the page for your needs.
 
-## What this doesn't cover
-
-These pages aren't the guides. The guides themselves, the tutorials about building a game or a keyboard, are on the [home page](/).
+You have never used an API but want to use the guides API? Then please check out [Your first request](/docs/api/your-first-request/) and start building.

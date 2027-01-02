@@ -3,98 +3,129 @@ title: What you can get
 description: Every address in the guides API and what each one returns.
 ---
 
-You know the API has guides in it, but which address do you actually ask for? That depends on what you're doing, so this page lists every address, what comes back, and which one to pick.
+Congrats, so you know what an API is now, and don't just need to nod along to your friend, but you still don't know how ours works and which address you actually need? No worries, there aren't that many! This page shows you every address, what you get back and which one is the best for your project.
 
-Every address starts with `https://workshops.hackclub.com`. [`/api/v1/index.json`](/api/v1/index.json) lists all of them, so a program can find them without being told. It has the version, a link to the OpenAPI document, an `endpoints` object with each address (the ones that take a slug show a `{slug}` in it) and a `legacy` object with the older three.
+All of them start with `https://workshops.hackclub.com`, and you can see them all in one place by opening [`/api/v1/index.json`](/api/v1/index.json), it's basically the menu of the API. Your code can read it too, so it can find every address by itself.
 
 ## Lists
 
-These return everything of one kind at once.
+You want everything at once? (me too) Then you need one of these:
 
 | Address | What you get |
 | --- | --- |
-| [`/api/v1/guides.json`](/api/v1/guides.json) | Every guide, with all its fields. |
+| [`/api/v1/guides.json`](/api/v1/guides.json) | Every guide, with everything we know about it. |
 | [`/api/v1/programs.json`](/api/v1/programs.json) | Every YSWS program. |
-| [`/api/v1/topics.json`](/api/v1/topics.json) | Every topic, such as Web or Hardware. |
-| [`/api/v1/search-index.json`](/api/v1/search-index.json) | Every guide, with only the fields a search box needs. Much smaller than `guides.json`. |
-| [`/api/v1/catalog.json`](/api/v1/catalog.json) | The guides, programs, topics and stats in one file. |
-| [`/api/v1/stats.json`](/api/v1/stats.json) | Counts of guides, programs and topics, and how they split by type, difficulty and program status. |
-| [`/api/v1/programs/status/running.json`](/api/v1/programs/status/running.json) | Only the programs with one status. Swap `running` for `upcoming` or `ended`. |
+| [`/api/v1/topics.json`](/api/v1/topics.json) | Every topic, like Web or Hardware. |
+| [`/api/v1/search-index.json`](/api/v1/search-index.json) | Every guide, but only with the parts you need for a search box. Much smaller than `guides.json`. |
+| [`/api/v1/catalog.json`](/api/v1/catalog.json) | The guides, programs, topics and stats, all in one big file. |
+| [`/api/v1/stats.json`](/api/v1/stats.json) | Only the counts, like how many guides there are and how many of them are for beginners. |
+| [`/api/v1/programs/status/running.json`](/api/v1/programs/status/running.json) | Only the programs that are running right now. Swap `running` for `upcoming` or `ended` to get the others. |
 
-A list comes wrapped like this, with the items in an array named after what they are:
+If you're wondering what YSWS means, it's short for "You Ship, We Ship". You build a project and ship it, and Hack Club ships you something back, so basically you just build a project and get rewards for building it (very great concept).
+
+### What's inside a list
+
+Let's say you open `guides.json`. The first thing you see looks like this:
 
 ```json
 {
-  "apiVersion": "1.1.0",
-  "generatedAt": "2026-12-30T10:14:21.101Z",
-  "count": 428,
+  "apiVersion": "{{apiVersion}}",
+  "generatedAt": "{{generatedAt}}",
+  "count": {{guideCount}},
   "guides": [ ... ]
 }
 ```
 
-`count` is the length of the array, and `generatedAt` is when the site was built. These numbers will be different when you look, since guides get added.
+The guides you asked for are all in the square brackets at the bottom. The lines above just tell you something about the list, so `generatedAt` is when the site was last built, and `count` is how many guides are in there. And then there's some more info you don't need to know right now.
 
-`stats.json` has no array. It's the same wrapper without `count`, with the counts sitting beside `apiVersion`. This is the real file from the day we wrote this:
+The best part is that `programs.json` and `topics.json` look exactly the same, only `guides` turns into `programs` or `topics`. So once your code can read one list, it can read all of them.
+
+### What's inside stats.json
+
+But what if you don't need the guides at all, and just want to know how many there are? Then downloading the whole list would be a waste, and that's why we have `stats.json`. It leaves out the list and only gives you the counts:
 
 ```json
 {
-  "apiVersion": "1.1.0",
-  "generatedAt": "2026-12-30T10:14:21.101Z",
-  "guideCount": 428,
-  "programCount": 94,
-  "topicCount": 11,
-  "linkCount": 0,
-  "unverifiedGuideCount": 343,
-  "outdatedGuideCount": 0,
-  "byType": { "guide": 290, "workshop": 119, "jam": 17, "batch": 2 },
-  "byDifficulty": { "beginner": 279, "intermediate": 125, "advanced": 24 },
-  "byProgramStatus": { "running": 33, "ended": 58, "upcoming": 3 }
+  "apiVersion": "{{apiVersion}}",
+  "generatedAt": "{{generatedAt}}",
+  "guideCount": {{guideCount}},
+  "programCount": {{programCount}},
+  "topicCount": {{topicCount}},
+  "linkCount": {{linkCount}},
+  "unverifiedGuideCount": {{unverifiedGuideCount}},
+  "outdatedGuideCount": {{outdatedGuideCount}},
+  "byType": { "guide": {{byType.guide}}, "workshop": {{byType.workshop}}, "jam": {{byType.jam}}, "batch": {{byType.batch}} },
+  "byDifficulty": { "beginner": {{byDifficulty.beginner}}, "intermediate": {{byDifficulty.intermediate}}, "advanced": {{byDifficulty.advanced}} },
+  "byProgramStatus": { "running": {{byProgramStatus.running}}, "ended": {{byProgramStatus.ended}}, "upcoming": {{byProgramStatus.upcoming}} }
 }
 ```
 
-`byDifficulty` only counts guides that have a difficulty. A link guide doesn't need one, so when the site has link guides, `byDifficulty` adds up to less than `guideCount`. `byType` counts them under `link`.
+These are the real counts by the way, they update by themselves, live on the site, cool right?
 
-`catalog.json` has `apiVersion`, `generatedAt`, then `stats` (the same counts), `guides`, `programs` and `topics`. It leaves out the search index.
+At the top you get the totals, like {{guideCount}} guides. The three lines at the bottom then split those totals up, so `byDifficulty` tells you that {{byDifficulty.beginner}} of the guides are for beginners. Sometimes the three difficulties add up to less than `guideCount`, and that's not a bug. Some guides are just a link to another page, and those don't need a difficulty.
+
+And if you want both, the lists and the counts, then `catalog.json` is the one for you. It starts with the same counts, and all three lists come right after them. Great, right? APIs really are the greatest invention of all time.
 
 ### How big is each one?
 
-For a quick count, download `stats.json`. It’s under a kilobyte. For a search box, the smaller `search-index.json` skips fields you won’t display. [How fresh is the data](/docs/api/how-fresh-is-the-data/) has the exact numbers, and a way to download less.
+With everything in it, `catalog.json` is also the biggest file, so please only download it if you really need all of it. `stats.json` is tiny, so you can call that one without thinking about it. For a search box I would advise you to use `search-index.json`, because it's less than half the size of `guides.json`. You can find the exact sizes in [How fresh is the data](/docs/api/how-fresh-is-the-data/), and it also shows you how to download less.
 
 ## One item
 
-Put an item's slug in the address to get only that item. The record comes back by itself, with no wrapper.
+You only need one single guide, program or topic? Then just put its slug in the address:
 
 | Address | Example |
 | --- | --- |
 | `/api/v1/guides/{slug}.json` | [`/api/v1/guides/atari-breakout.json`](/api/v1/guides/atari-breakout.json) |
-| `/api/v1/programs/{slug}.json` | [`/api/v1/programs/embassy.json`](/api/v1/programs/embassy.json) |
+| `/api/v1/programs/{slug}.json` | [`/api/v1/programs/sprig.json`](/api/v1/programs/sprig.json) |
 | `/api/v1/topics/{slug}.json` | [`/api/v1/topics/hardware.json`](/api/v1/topics/hardware.json) |
 
-A guide's `slug` in the lists looks like `guides/atari-breakout`. Leave off the `guides/` when you use it in the address. A program's slug is the same as its `ysws` value on a guide, such as `embassy`. A topic's slug is its name in lower case, so `Hardware` is `hardware` and `CAD` is `cad`.
+A slug is just the short name of something in its web address, and each kind has its own:
 
-How do you find a slug you don't know? Open the list that has it, `guides.json` for a guide, and look for the title. Or search it in your own code, with a recipe from [Filtering and sorting recipes](/docs/api/recipes/#words-in-the-title-description-or-tags).
+- **Guides:** in the lists it looks like `guides/atari-breakout`. Leave out the `guides/` when you put it in the address.
+- **Programs:** it's just the name, like `sprig`. If a guide belongs to a program, you can find it there under `ysws`.
+- **Topics:** it's the name in small letters, so `Hardware` is `hardware` and `CAD` is `cad`.
+
+You don't know the slug? Then open the list, for example `guides.json`, and look for the title. Or let your code do the searching, [Filtering and sorting recipes](/docs/api/recipes/#words-in-the-title-description-or-tags) has something for that.
 
 ## The guides of one program or topic
 
-Say you only want the Embassy guides. You could filter `guides.json` yourself, but these return the full guide records for one program or topic in a single request.
+You only want the guides for Sprig, or everything about hardware? You could download all the guides and filter them yourself, but we already did that for you:
 
 | Address | Example |
 | --- | --- |
-| `/api/v1/guides/by-program/{slug}.json` | [`/api/v1/guides/by-program/embassy.json`](/api/v1/guides/by-program/embassy.json) |
+| `/api/v1/guides/by-program/{slug}.json` | [`/api/v1/guides/by-program/sprig.json`](/api/v1/guides/by-program/sprig.json) |
 | `/api/v1/guides/by-topic/{slug}.json` | [`/api/v1/guides/by-topic/hardware.json`](/api/v1/guides/by-topic/hardware.json) |
 
-Both are wrapped like the other lists, with `apiVersion`, `generatedAt`, `count` and a `guides` array. A program with no guides gives `count: 0` and an empty array, so a program like Advent, which has no guides here yet, answers with nothing in the list. A slug that doesn't exist gives a 404.
+You get a normal list back, just like the ones above.
 
-A guide with two topics turns up in both topics' lists, so the counts add up to more than the number of guides.
+You got an empty list with a `count` of 0? Then the program exists, but it has no guides here yet. You got a 404? Then there's most likely a typo in the slug.
+
+One more thing, a guide can have more than one topic, and then it shows up in the list of each one. So please don't add up all the topics to count the guides, you would get way too many and duplicates, and filtering them wouldn't be a great experience, trust me, we made the same mistake.
+
+## The text of a guide
+
+You don't just want to know about a guide, you want the whole text, for some reason? Sure! Every guide has an address under `markdown`, and there you get all of it as plain text. It's just the normal address of the guide with `.md` at the end, like [`/guides/atari-breakout.md`](/guides/atari-breakout.md). Great if you want to read guides in your terminal, or give one to an AI to do agentic stuff with.
+
+You want to show the text on your own site? Then please look at the `license` of the guide first, and always say who wrote it. Crediting the people who make guides is important, so please do it.
 
 ## Which one to use
 
-For showing or filtering guides, use `guides.json`. For a search box, use `search-index.json`, because it loads faster. For one guide's page in your app, use `guides/{slug}.json`. For a dashboard with several lists, use `catalog.json`, which is one download instead of three. And to check whether anything has changed before you download a big file, ask `stats.json`.
+Still not sure which one you want to use? Then just look for your project here:
+
+- **Show or filter guides:** `guides.json`
+- **Build a search box:** `search-index.json`, because it loads faster.
+- **Show one guide:** `guides/{slug}.json`
+- **Get the text of a guide:** the address under `markdown`
+- **Build a dashboard:** `catalog.json`, so you only have to download one file instead of three.
+- **Check if something is new:** `stats.json`. Look at it first, and only download the big files if something changed.
 
 ## Older addresses
 
-`/api/guides.json`, `/api/programs.json` and `/api/topics.json` are from before version 1, and they stay for apps that already use them. They have fewer fields and no `apiVersion` or `generatedAt`. A guide's `program` is only the program's name, and a program or topic has a `guides` count in place of `guideCount` and `guideSlugs`. New code should use `/api/v1/`.
+You found `/api/guides.json`, `/api/programs.json` or `/api/topics.json` somewhere? Those are from before version 1. They still work, but they give you less information, so if you're building something new, please use the ones with `/api/v1/`. Each old file tells you where the new one is, just look for `newer`.
+
+You're wondering why we don't just redirect them? The new files look a bit different inside, so a redirect could break old projects that still use them.
 
 ## What this doesn't cover
 
-It doesn't list query strings like `?topic=web`, because there aren't any. The files are fixed, and an address with a query on the end gives you the same file. And it can't give you a guide's text. The API describes guides, and the writing itself is on the guide's page, at the `url` in its record.
+You tried to add something like `?topic=web` to the address? Yeah, sorry, but that doesn't do anything, you just get the same file again. You have to filter in your own code, you're a Hack Clubber after all.

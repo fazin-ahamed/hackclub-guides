@@ -440,3 +440,25 @@ The numbers go on from the first check, in [Verdicts on the cut guides](cut-guid
 | 554 | [Leadership Team](https://guides.dino.icu/guides/leadership-team/) | **Before:** Brief opinion advice with little a leader could act on step by step. **Fixed:** Turned general advice into an exercise for assigning tasks, backups and handoffs. *Mostly new text* | Keep. | Beginner and 15 minutes are right. |
 | 555 | [The First Meeting](https://guides.dino.icu/guides/guide-first-meeting/) | **Before:** A leader could run it from the timed agenda, name game and demo reminders; the Canva, Google Slides and Spotify links are external and I could not confirm them. **Fixed:** Added a local workshop option for clubs that cannot open the Canva slides. | Keep. | Beginner is right. 1.5 hours, not 1, because that's what the schedule adds up to. |
 | 556 | [The Second Meeting](https://guides.dino.icu/guides/guide-second-meeting/) | **Before:** Runnable agenda with well explained demo logistics; blemishes are an unused link reference and an external demo video I could not confirm. **Fixed:** Clarified how to update and check the published site before demos. | Keep. | Beginner is right. 1.5 hours, not 1, because that's what the schedule adds up to. |
+
+## Hack Club Spaces added on December 31, 2026
+
+These guides opened another online editor. They now offer [Hack Club Spaces](https://spaces.hackclub.com) too. The editor they used before is still there as another way, unless the table says otherwise. The shared page [Set up a place to code](https://workshops.hackclub.com/docs/place-to-code/), which 98 guides link to, puts Spaces first and keeps StackBlitz for people who have no Space yet.
+
+The steps come from the code of Spaces. The previews were tried on a copy of how Spaces shows a page, not in a real Space, so no guide has a new `last_checked` date.
+
+| Guide | Used before | What changed |
+| --- | --- | --- |
+| [Clicker Game](https://workshops.hackclub.com/guides/clicker-game/) (and Spanish), [Tier List](https://workshops.hackclub.com/guides/tier-list/), [Quotes Generator](https://workshops.hackclub.com/guides/quotes-generator/) (and Spanish and Portuguese), [React Calculator](https://workshops.hackclub.com/guides/react-calculator/) | StackBlitz | Space first, with commands that get the starter, build it on every save and show it on port 3000. |
+| [Oscillart](https://workshops.hackclub.com/guides/oscillart/), [Personal Website](https://workshops.hackclub.com/guides/personal-website/), [Software Setup](https://workshops.hackclub.com/guides/software-setup/), [Git and GitHub](https://workshops.hackclub.com/guides/git-and-github/), [GitHub Pages](https://workshops.hackclub.com/guides/github-pages/) | GitHub Codespaces | Space first, connected to GitHub so it can push. The page is shown with Python’s web server instead of Live Server. |
+| [SvelteKit animal site](https://workshops.hackclub.com/guides/sveltekit-animal-site/) | GitHub Codespaces | Space added, with two settings its preview needs. |
+| [Jekyll theme](https://workshops.hackclub.com/guides/tonic-make-a-jekyll-theme/) | GitHub Codespaces | Space added as a second way, because Ruby has to be installed first. |
+| [Ghost game](https://workshops.hackclub.com/guides/p5js-ghost-game/), [Snowman](https://workshops.hackclub.com/guides/p5js-snowman/), [Particle Physics](https://workshops.hackclub.com/guides/particle-physics/) | p5.js web editor | Space added as a second way. The p5.js editor stays first, because it needs no setup. |
+| [Portfolio](https://workshops.hackclub.com/guides/portfolio/) | JS Bin | A note on doing it in a Space. The pictures still show JS Bin. |
+| [Your first site](https://workshops.hackclub.com/guides/pixl-130-first-site/), [Robotic Emails](https://workshops.hackclub.com/guides/robot-emails/) | vscode.dev, GitHub Codespaces | A Space instead, and how to open the page from one. |
+| [Bitex](https://workshops.hackclub.com/guides/bitex/), Personal Website in Spanish and Portuguese, Web Login in Portuguese | StackBlitz | How to download or preview from a Space. |
+
+Not changed:
+
+- [Handwriting Recognition](https://workshops.hackclub.com/guides/digit-recognition/): every step is a cell in a Google Colab notebook, and a Space has no notebook ready.
+- [Maze](https://workshops.hackclub.com/guides/maze/): it’s retired, and the files for using another editor load p5.play from RawGit, which has shut down.

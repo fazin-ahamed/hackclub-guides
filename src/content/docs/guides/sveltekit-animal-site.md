@@ -21,7 +21,10 @@ The steps are for SvelteKit 3. Older tutorials use a `svelte.config.js` file and
 
 ## 1. Set up SvelteKit
 
-Make a GitHub repository with the `.gitignore` set to **Node**. Clone it and open the repository folder in your editor, or use GitHub Codespaces. If you're not sure, use a codespace: click **Code**, **Codespaces**, **Create codespace on main**.
+Make a GitHub repository with the `.gitignore` set to **Node**. Clone it and open the repository folder in your editor, or work in your browser in a [Hack Club Space](/docs/place-to-code/#open-a-space) or GitHub Codespaces.
+
+- **Space:** in Spaces, open **Settings** and click **Connect GitHub**. Then make a new **VS Code** space and paste your repository's link under **Start from a GitHub repo**. The preview needs two extra settings, which are in step 2.
+- **Codespace:** on your repository, click **Code**, **Codespaces**, **Create codespace on main**.
 
 SvelteKit 3 needs Node.js 22.17 or newer, which `node -v` shows you. In the terminal run:
 
@@ -67,6 +70,20 @@ Save a picture as `static/alice.png`, then replace the contents of `src/routes/+
 ```bash
 npm run dev
 ```
+
+In a Space, first add two settings to `vite.config.js`, or the preview stays blocked. Put this line above `plugins`:
+
+```js
+server: { allowedHosts: true },
+```
+
+and this inside `sveltekit({ ... })`:
+
+```js
+paths: { base: process.argv.includes('dev') ? '/absproxy/5173' : '' },
+```
+
+Run `npm run dev`, open port 5173 from the **Ports** tab, and change `preview` in the address to `absproxy`.
 
 ## 3. Components and runes
 
@@ -150,7 +167,7 @@ export default defineConfig({
 });
 ```
 
-- Replace `your-repo-name` with your repository's name, matching the capitals. Your site is served from that subfolder. It stays empty while you run `npm run dev`.
+- Replace `your-repo-name` with your repository's name, matching the capitals. Your site is served from that subfolder. It stays empty while you run `npm run dev`. In a Space, keep your `server` line and put `'/absproxy/5173'` in place of the empty `''`.
 - `pages: 'docs'` builds the site into a `docs` folder, which GitHub Pages can publish. Every build replaces that folder, so don't keep your own files in it.
 
 Then finish off:

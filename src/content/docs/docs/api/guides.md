@@ -1,97 +1,139 @@
 ---
 title: What a guide looks like
-description: Every field of a guide in the guides API, with an example.
+description: Every field of a guide in the guides API, what it means and what you get when it's empty.
 ---
 
-You've downloaded `guides.json` and you're staring at a wall of braces. What's in one guide, and which parts can you count on? This page takes one real record apart, then goes through the fields that catch people out. For a quick lookup table, [Fields at a glance](/docs/api/field-reference/) has one.
+Ok so let me guess, you opened `guides.json` and now you're staring at a wall of brackets? (me too the first time) No worries, it looks way worse than it is. It's just the same thing {{guideCount}} times, one block for each guide. So once you understand one of them, you understand all of them, and that's exactly what we do here.
 
-## An example
+## A real guide
 
-This is a real record, from [`/api/v1/guides/atari-breakout.json`](/api/v1/guides/atari-breakout.json). Open the live file to see how it looks today.
+Let's take a guide you might know already, Atari Breakout. This is everything the API knows about it:
 
-```json
-{
-  "slug": "guides/atari-breakout",
-  "title": "Atari Breakout",
-  "description": "Build the classic Atari Breakout game using p5.js.",
-  "type": "workshop",
-  "url": "https://workshops.hackclub.com/guides/atari-breakout/",
-  "external": null,
-  "authors": [{ "name": "shayanhalder", "github": "shayanhalder" }],
-  "credits": [],
-  "topics": ["Games", "Web"],
-  "languages": ["JavaScript", "HTML"],
-  "tags": [],
-  "difficulty": "beginner",
-  "time": "45 minutes",
-  "minutes": 45,
-  "ysws": null,
-  "program": null,
-  "source": "https://workshops.hackclub.com/atari_breakout/",
-  "license": "CC BY-SA 4.0",
-  "lastChecked": "2026-12-19",
-  "unverified": false,
-  "outdated": false,
-  "thumbnail": "https://cdn.hackclub.com/01a28fe7-e862-72bd-acee-417cb1a40dc4/0atari_breakout_workshop_cover_image.png",
-  "cover": "https://cdn.hackclub.com/01a28fe7-e862-72bd-acee-417cb1a40dc4/0atari_breakout_workshop_cover_image.png",
-  "slides": null,
-  "slidesSource": null,
-  "slidesPdf": null,
-  "notes": null,
-  "poster": null,
-  "video": null,
-  "parts": [],
-  "translations": [],
-  "buildNext": [],
-  "finish": true
-}
+```json title="/api/v1/guides/atari-breakout.json"
+{{guide:atari-breakout}}
 ```
 
-## Fields
+And yes, this one is real too, it updates by itself just like the numbers. You can also [open it yourself](/api/v1/guides/atari-breakout.json) in your browser.
 
-Every guide in `guides.json`, `catalog.json`, `guides/{slug}.json` and the `by-program` and `by-topic` lists has these fields. Where a type says "or null", check the value before you use it.
+See all those `null` and `[]`? That's how the API tells you "there's nothing here". You get `null` when there could be one thing, and `[]` when there could be a whole list. The field itself is always there, so your code never has to check if it exists, only if there's something in it.
 
-| Field | Type | Meaning |
+Now let's go through all of it. I would advise you to read the first part, and then just come back for the others when you need them, it makes it a lot easier, considering this is a lot.
+
+## The basics
+
+With these basics you can already make a nice list of guides and build some cool projects:
+
+| Field | What it is | When it's empty |
 | --- | --- | --- |
-| `slug` | string | The page ID, such as `guides/atari-breakout`. For the single-guide address, drop the `guides/`. |
-| `title` | string | The title shown on the site. |
-| `description` | string | A one-line summary. It can be an empty string. |
-| `type` | string | `guide`, `workshop`, `jam`, `batch` or `link`. Everything except `link` is a normal guide page. |
-| `url` | string | The guide's page on this site. |
-| `external` | string or null | For `type: "link"`, the address the card opens. `null` for every other type. |
-| `authors` | array | One entry per author, each with a `name` and, when the author has one, a `github` username. A guide that names no author is credited to Hack Club. |
-| `credits` | array | Other contributions. Each has `name`, `for` (what the person did) and, if there is one, a `url`. Empty when there are none. |
-| `topics` | string array | The topics the guide belongs to, main one first, such as `["Web", "Games"]`. |
-| `languages` | string array | The languages and tools used, such as `["Python"]`. |
-| `tags` | string array | Extra search words from the guide's front matter. |
-| `difficulty` | string or null | `beginner`, `intermediate` or `advanced`. `null` when the guide doesn't say, which only happens for link guides. |
-| `time` | string or null | The author's own wording, such as `"2 hours"`. |
-| `minutes` | number or null | `time` as a number of minutes. A range like `"2-3 hours"` gives its lower end. `null` when `time` is missing or can't be read. |
-| `ysws` | string or null | The slug of the program the guide belongs to, such as `embassy`. |
-| `program` | object or null | A short program record: `slug`, `name`, `status`, `url`, `site`, `icon`, `logo`, `art` and `color`. [Programs, topics and search](/docs/api/programs-and-topics/) explains them. |
-| `source` | string or null | Where the guide first appeared, when it was moved here. |
-| `license` | string or null | The licence the source states, such as `"CC BY-SA 4.0"` or `"MIT"`. A source with no open licence says `"none"`. |
-| `lastChecked` | string or null | The date, as `YYYY-MM-DD`, when someone last checked that the guide works. |
-| `unverified` | boolean | `true` when there's no `lastChecked`. |
-| `outdated` | boolean | `true` when `lastChecked` is more than a year old. An unverified guide isn't marked outdated. |
-| `thumbnail` | string or null | The guide's own picture, as a full address, when it has one. |
-| `cover` | string | A picture to show for the guide: its `thumbnail`, or a drawing made for its topic when it has none. Always set. |
-| `slides` | string or null | A link to the slides people present. |
-| `slidesSource` | string or null | The same slides where they can be copied and edited. |
-| `slidesPdf` | string or null | The slides as a PDF. |
-| `notes` | string or null | Speaker notes or a sheet to hand out. |
-| `poster` | string or null | A poster to hang up before the workshop. |
-| `video` | string or null | A link to a video of the guide. |
-| `parts` | array | For a workshop in parts: one entry per part, with its number in `part` and the same six fields as above. Empty for every other guide. |
-| `translations` | array | The guide in other languages. Each has a `locale`, such as `pt-br`, and a `url`. Empty when there are none. |
-| `buildNext` | string array | Slugs, like `guides/dodge`, of guides the author suggests next. Empty when the author left it to the site to choose. |
-| `finish` | boolean | `false` when the guide has no "You built it" card at the end. Link guides have none. |
+| `slug` | The short name of the guide, like `guides/atari-breakout`. | Never |
+| `title` | The title you see on the site. | Never |
+| `description` | One sentence about what you build. | `""` |
+| `url` | The page of the guide, so this is what you link to. | Never |
+| `markdown` | The address with the whole text of the guide. | `null` |
+| `type` | What kind of guide it is. Most are `guide`, older ones can also be `workshop`, `jam` or `batch`. | Never |
+| `external` | Only for guides on another site, more about that [below](#guides-on-another-site). | `null` |
 
-Image addresses are full URLs, so you can use them as they are.
+You don't have to do anything special for the different types, they're all normal guides. The only one that's different is `link`, and we'll get to that one at the end, it has a special reason.
 
-## A link guide
+## What it's about
 
-A card can also open another site, and that record looks a little different: its `type` is `link`. No guide is one today, but writers can add them, so your code should expect them:
+So you have your list, and now you want people to find something they like. That's what these are for:
+
+| Field | What it is | When it's empty |
+| --- | --- | --- |
+| `topics` | The topics, like `["Games", "Web"]`. The first one is the main one. | Never |
+| `languages` | The languages and tools you use, like `["Python"]`. | `[]` |
+| `tags` | Extra words for the search. | `[]` |
+| `difficulty` | `beginner`, `intermediate` or `advanced`. | `null` |
+| `time` | How long it takes, in the words of the author, like `"2-3 hours"`. | `null` |
+| `minutes` | The same time, but as a number. | `null` |
+
+Why is the time in there twice? Because your code can't sort "2-3 hours", but it can sort 120. So show `time` to people, and use `minutes` for sorting and filtering (and yes, we could only show `minutes` and let you guys calculate, but we wanted to make it easier). If the author gave a range, you get the lower number, so please don't be mad if it takes you longer, not our fault.
+
+And if `languages` is empty, that's not a mistake. You don't need a programming language to 3D print something, or do you?
+
+## Who made it
+
+Crediting people is very important, so here's everyone who worked on it:
+
+| Field | What it is | When it's empty |
+| --- | --- | --- |
+| `authors` | The people who wrote it. Each one has a `name`, and often also a `github` username. | Never |
+| `credits` | Everyone else who helped, with a `name`, what they did under `for`, and sometimes a `url`. | `[]` |
+| `source` | Where the guide was first, if we moved it here. | `null` |
+| `license` | The license, like `"MIT"`. | `null` |
+
+Nobody put their name on a guide? Then you get Hack Club as the author, that's why `authors` is never empty.
+
+Please be careful with `license`. `null` means that the guide doesn't say it, and `"none"` means that the original has no open license. In both cases you should ask the author before you copy the guide.
+
+## The program it belongs to
+
+Some guides are made for a YSWS, and then you get these two:
+
+| Field | What it is | When it's empty |
+| --- | --- | --- |
+| `ysws` | The slug of the program, like `sprig`. | `null` |
+| `program` | The most important things about it: `slug`, `name`, `status`, `url`, `site`, `icon`, `logo`, `art` and `color`. | `null` |
+
+So if you want to show the logo of the program next to a guide, you don't need a second request, it's already in there. Everything else about programs is in [Programs, topics and search](/docs/api/programs-and-topics/).
+
+## Does it still work?
+
+Guides get old, but we do try our best to maintain them. These three little friends tell you if somebody looked at a guide lately:
+
+| Field | What it is | When it's empty |
+| --- | --- | --- |
+| `lastChecked` | The day somebody last checked that it works, like `"2026-12-30"`. | `null` |
+| `unverified` | `true` if nobody put a date there yet. | Never |
+| `outdated` | `true` if the last check is more than a year ago. | Never |
+
+You see `unverified: true` everywhere? Right now {{unverifiedGuideCount}} of our {{guideCount}} guides have it, so please don't hide them. It doesn't mean that the guide is broken, it only means that nobody wrote down a date. If you want to warn people, use `outdated` instead.
+
+## Pictures
+
+A list without pictures is boring, so you get two fields for them:
+
+| Field | What it is | When it's empty |
+| --- | --- | --- |
+| `thumbnail` | The picture the author added. | `null` |
+| `cover` | The same picture, or one we drew if there is none. | Never |
+
+Just use `cover`, then you always have something to show. You can put the address straight into your page, it's a full one.
+
+## Showing it to a group
+
+You want to run the guide at your club? Then look here, some guides come with everything you need for it:
+
+| Field | What it is | When it's empty |
+| --- | --- | --- |
+| `slides` | The slides to present. | `null` |
+| `slidesSource` | The same slides, but you can copy and edit them. | `null` |
+| `slidesPdf` | The slides as a PDF. | `null` |
+| `notes` | Notes for the person presenting, or a sheet to hand out. | `null` |
+| `poster` | A poster you can hang up before. | `null` |
+| `video` | A video of the guide. | `null` |
+| `parts` | For guides you do over a few meetings. Each part has its number under `part`, and its own six fields from above. | `[]` |
+
+Only a few guides have these, so always check before you show a button for them. A "Slides" button that does nothing is not really great, is it?
+
+## What comes after
+
+And these are the last ones, promise:
+
+| Field | What it is | When it's empty |
+| --- | --- | --- |
+| `translations` | The guide in other languages. Each one has a `locale`, like `pt-br`, and a `url`. | `[]` |
+| `buildNext` | The slugs of the guides the author wants you to do next. | `[]` |
+| `finish` | `true` if the guide ends with a "You built it" card. | Never |
+
+You can see suggestions at the end of a guide, but `buildNext` is empty? Then the author didn't pick any, so the site picked them for you. Those aren't in the API, as they aren't really information we thought you'd need.
+
+And `finish` is `false` for guides you mostly read, like a reference page. But some real projects have it on `false` too, so please only use it as a hint.
+
+## Guides on another site
+
+There's one more kind of guide, and it's the only one where you have to be careful. A guide can also just be a link to another site, then its `type` is `link`. We have {{linkCount}} of those right now, but somebody could add one tomorrow, so your code should be ready for it. This is what's different (I made this one up):
 
 ```json
 {
@@ -99,6 +141,7 @@ A card can also open another site, and that record looks a little different: its
   "title": "A guide on another site",
   "type": "link",
   "url": "https://workshops.hackclub.com/guides/example-link/",
+  "markdown": null,
   "external": "https://example.com/guide",
   "difficulty": null,
   "time": null,
@@ -107,22 +150,14 @@ A card can also open another site, and that record looks a little different: its
 }
 ```
 
-Three things to take from it. `external` is where the card really goes, so link to that and not to `url`, which is a stub page on this site. `difficulty`, `time` and `minutes` can be `null`, because a link guide doesn't have to carry them. And `finish` is `false`, since there's no "You built it" card on a guide that lives somewhere else.
+The guide isn't on our site, so please send people to `external` and not to `url`. That's also why there's no `markdown`, we don't have the text. And `difficulty`, `time` and `minutes` can be empty here, on all the other guides `difficulty` and `time` are always filled in.
 
-## Fields that need a closer look
+If you want to be safe, this one line works for every guide:
 
-**`unverified` and `outdated`.** `unverified: true` is the normal state for most guides today. It only means nobody has put a `lastChecked` date on the guide. It says nothing about whether the guide works. `outdated: true` means a date exists and it's more than a year old, and it's the better signal that a guide needs a look.
-
-**`thumbnail` and `cover`.** A guide can have a picture of its own, and most don't. When `thumbnail` is `null`, `cover` is a drawing the site makes for the guide's topic, like `https://workshops.hackclub.com/covers/shipfinity-onshape.svg`. `cover` is never empty, so use it when you need something to show.
-
-**`buildNext`.** It lists the guides an author picked for "What to build next", with `guides/` added to each name. Most guides leave it to the site. The site's own suggestions on a guide's page aren't in the API, so an empty `buildNext` doesn't mean the page has no suggestions.
-
-**`finish`.** It's `true` for guides that end with a "You built it" card, and `false` for reference pages, tips and link guides. It's a good hint that a guide isn't a project to make. Nearly half of the guides have it set to `false`.
-
-**`minutes` and `time`.** They can disagree. `time` is the writer's words, so it can say something the site can't turn into a number, like `"a weekend"`. Then `minutes` is `null` and `time` isn't. Sort and filter on `minutes`, and show `time` to people.
-
-**`topics`.** The first one is the main one, and the guide's place in the sidebar is under it. A guide with two topics shows up in both topics' lists.
+```js
+const link = guide.external ?? guide.url;
+```
 
 ## What this doesn't cover
 
-The record describes a guide. It doesn't hold the guide's text, its steps or its pictures, apart from the cover. For those, send people to `url`. And it can't tell you whether a guide is good, only the things its writer and the site have filled in.
+The API can tell you a lot about a guide, but not if it's a good one. For that you have to open it and build it yourself, but isn't that the interesting part?

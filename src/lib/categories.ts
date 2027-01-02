@@ -32,7 +32,7 @@ export const topicCategories: Record<string, CategorySet> = {
       ['Graphics and animation', /\b(canvas|p5|three\.?js|3d|vr|ar|animat\w*|art|paint\w*|draw\w*|fractals?|particles?|patterns?|snow ?globe|sketch)\b/i],
       ['Websites and CSS', /\b(css|html|websites?|site|layouts?|landing|portfolio|blog|responsive|navbar|flexbox|tailwind|fonts?|parallax|scrapbook)\b/i],
     ],
-    order: ['Start here', 'Websites and CSS', 'Web apps', 'Frameworks', 'APIs and backends', 'Servers and self-hosting', 'Browser extensions', 'Graphics and animation', 'Music and sound'],
+    order: ['Start here', 'Websites and CSS', 'Web apps', 'Frameworks', 'APIs and backends', 'Workshops API', 'Servers and self-hosting', 'Browser extensions', 'Graphics and animation', 'Music and sound'],
     rest: 'Web apps',
   },
   Games: {

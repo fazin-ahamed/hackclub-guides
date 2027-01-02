@@ -43,6 +43,26 @@ test('no redirect puts a slash after a #section', () => {
   assert.deepEqual(served.map((r) => r.destination).filter((to) => /#.*\/$/.test(to)), []);
 });
 
+test('an old address also works with its underscores written as %5F', () => {
+  const old = oldAddresses().filter((r) => r.source.includes('_'));
+  assert.ok(old.length > 100, `only ${old.length} old addresses with an underscore`);
+  // The plain files of `npm run build:static` have no redirects. There each old address is a page, and a file server reads %5F as _.
+  if (JSON.parse(readFileSync('.next/required-server-files.json', 'utf8')).config.output === 'export') {
+    assert.deepEqual(old.map((r) => r.source).filter((from) => !existsSync(path.join('dist', from, 'index.html'))), []);
+    return;
+  }
+  const { redirects: served } = JSON.parse(readFileSync('.next/routes-manifest.json', 'utf8'));
+  const to = (address) => served.find((r) => new RegExp(r.regex).test(address))?.destination;
+  const lost = old.flatMap((r) => ['_', '%5F', '%5f'].map((_) => [`${r.source.replaceAll('_', _)}/`, r.destination])).filter(([from, dest]) => to(from) !== dest).map(([from]) => from);
+  assert.deepEqual(lost, []);
+});
+
+test('the APIs of the old workshops site are still made', () => {
+  const read = (address) => JSON.parse(readFileSync(path.join(APP, `${address}.body`), 'utf8'));
+  assert.ok(Object.keys(read('workshops.json')).length > 0);
+  assert.ok(Object.keys(read('api/locales/leadership_team.json')).length > 0);
+});
+
 test('every link and picture on this site exists', () => {
   const broken = new Map();
   for (const page of pages) {

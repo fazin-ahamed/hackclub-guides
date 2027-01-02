@@ -11,6 +11,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...pages.map((e) => ({ url: abs(e.id === 'index' ? '/' : `/${e.id}/`), lastModified: lastUpdated(e.filePath) })),
     ...getTranslations().map((t) => ({ url: abs(t.href) })),
-    ...['guides', 'orpheus', 'heidi', 'hackclub'].map((p) => ({ url: abs(`/${p}/`) })),
+    ...['guides', 'api-reference', 'orpheus', 'heidi', 'hackclub'].map((p) => ({ url: abs(`/${p}/`) })),
   ];
 }

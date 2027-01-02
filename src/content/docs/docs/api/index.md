@@ -3,15 +3,17 @@ title: Workshops API
 description: Get every guide, program and topic on this site as JSON, free and with no key. Start here.
 ---
 
-Say you run a club and you'd like a bot that suggests a beginner guide every Monday. You could copy guide titles into a spreadsheet by hand, and it would be out of date by the end of the month. Or your bot can ask this site for the list. It's free, there's nothing to sign up for, and it takes one line of code.
+Ok so let me guess, you're planning to build a bot or some kind of dashboard and want to use the Workshops API? Maybe some kind of bot that suggests a beginner guide every Monday? Then this is the perfect place! Instead of painstakingly copying and pasting every guide into a spreadsheet and feeding it to the bot, we will give you an API (the greatest invention of all time).
 
-People use it for club dashboards, for Slack or Discord bots that suggest a guide, for a search box on their own site, and for a printed list to hand out at a workshop.
+It gives you every guide, program and topic on this site as data. It's free, you don't need a key and you don't have to sign up for anything. You could use it for a Slack or Discord bot, a search box on your own site, a dashboard for your club or a list you print out for your next meeting. The possibilities are endless, and we are really excited to see what you build with these endless possibilities.
+
+You already know how APIs work? Then you can skip all of this, everything you need is on one page: the [API reference](/api-reference/).
 
 ## Try it
 
-Open [https://workshops.hackclub.com/api/v1/stats.json](https://workshops.hackclub.com/api/v1/stats.json) in your browser. You'll see how many guides, programs and topics the site has. That's the whole idea: the API is plain JSON files at web addresses.
+You want to see what it looks like? Just open [https://workshops.hackclub.com/api/v1/stats.json](https://workshops.hackclub.com/api/v1/stats.json) in your browser. It shows you how many guides, programs and topics the site has. And that's already the whole idea, every address of the API gives you a file with data in it. The format is called JSON.
 
-From code, fetch the address and read the JSON:
+You can do the same in your code. This gets the list of all guides and tells you how many there are:
 
 ```js
 const res = await fetch('https://workshops.hackclub.com/api/v1/guides.json');
@@ -28,47 +30,49 @@ with urlopen("https://workshops.hackclub.com/api/v1/guides.json") as r:
 print(len(guides), "guides")
 ```
 
+You would rather use the terminal? Then this one shows you the same file you just opened in your browser:
+
 ```bash
 curl https://workshops.hackclub.com/api/v1/stats.json
 ```
 
-If those lines don't mean much yet, [Your first request](/docs/api/your-first-request/) goes through it slowly, with no word left unexplained.
+You don't understand any of this yet? No worries, please check out [Your first request](/docs/api/your-first-request/). It goes through everything slowly and explains every word.
 
 ## How it works
 
-When the site is built, it also writes a JSON file for each list (all guides, all programs, all topics) and one for every single guide, program and topic. The API is those files, sitting on a web server. There's no program answering your question. It's a file, handed over.
+Every time the site gets rebuilt, it also saves its data as JSON files. There's one file for each list, so all guides, all programs and all topics, and one for every single guide, program and topic. When you ask the API for something, you just download one of those files, but no worries, most of them are very small.
 
-So what can't it do? Three things.
+That makes it simple, but there are three things it can't do:
 
-It can't search or filter on the server. You download the list you need (the full guide list is around 500 KB) and filter it in your own code, the way [the recipes](/docs/api/recipes/) do. It can't give you live data either. The files only change when the site is rebuilt, and every list says when that was in `generatedAt`. And it can't take writes. It's read-only, so nothing you send can change the site.
+- **Search or filter for you:** you download the whole list and filter it in your own code. The list of all guides is {{size:guides}}. [Filtering and sorting recipes](/docs/api/recipes/) has code you can copy for that.
+- **Give you live data:** the files only change when the site gets rebuilt. Every list tells you when that was, just look for `generatedAt`. So I would advise you to call the API about once a day.
+- **Change the site:** you can only read from it, so don't worry, you can't break anything.
 
-You can build a web page on it too. The live host sends the header that lets a page on another site read the API, so a `fetch` from your own site works. [Tips and troubleshooting](/docs/api/tips/#from-a-web-page) has the details.
+You want to use it on your own website? That works too, a page on any site is allowed to read the API. If you run into problems, please check out [Tips and troubleshooting](/docs/api/tips/#from-a-web-page).
 
 ## In this section
 
-The reference pages, in the order you'll probably want them:
+You're new to the word API and its context? Then I would advise you to start with the first two pages, which will bring you right into the world of the world's greatest invention. Afterwards you can read the rest to get a better overview of how the Workshops API works.
 
 1. [Your first request](/docs/api/your-first-request/): what JSON is, and four ways to ask for it.
-2. [What you can get](/docs/api/endpoints/): every address, and what each one returns.
-3. [What a guide looks like](/docs/api/guides/): every field of a guide, with a real example.
-4. [Fields at a glance](/docs/api/field-reference/): the same fields as a lookup table, with what each looks like when it's empty.
-5. [Programs, topics and search](/docs/api/programs-and-topics/): the other kinds of record.
-6. [Filtering and sorting recipes](/docs/api/recipes/): a pile of copy-ready snippets, in JavaScript and Python.
-7. [Examples you can copy](/docs/api/examples/): short programs for common jobs.
-8. [How fresh is the data](/docs/api/how-fresh-is-the-data/): when the files change, and how to keep a copy.
-9. [Tips and troubleshooting](/docs/api/tips/): empty fields, errors and calling the API from a web page.
-10. [Versions, OpenAPI and licences](/docs/api/versions/): what stays stable, typed clients, and reusing guide content.
+2. [What you can get](/docs/api/endpoints/): every address, and what it gives you.
+3. [What a guide looks like](/docs/api/guides/): every field of a guide, with a real example and what you get when it's empty.
+4. [Programs, topics and search](/docs/api/programs-and-topics/): what the other data looks like.
+5. [Filtering and sorting recipes](/docs/api/recipes/): lots of small snippets you can copy, in JavaScript and Python, and a few short programs.
+6. [How fresh is the data](/docs/api/how-fresh-is-the-data/): when the files change, and how to keep your own copy.
+7. [Tips and troubleshooting](/docs/api/tips/): what to do about empty fields and errors.
+8. [Versions, OpenAPI and licences](/docs/api/versions/): what stays the same, and what you have to do if you reuse a guide.
 
-Or learn by making something. Each of these is a short guide you can finish in one sitting:
+You learn better by building something? Me too, so we made these for you to check out:
 
-- [Build a search box](/docs/api/build-a-search-box/): one HTML file that searches every guide as you type.
-- [Build a topic page](/docs/api/build-a-topic-page/): a page for your club's site with a topic and a level dropdown.
-- [Post a guide a day](/docs/api/post-a-guide-a-day/): a bot that drops a beginner guide into your Slack channel every morning.
-- [Make a workshop handout](/docs/api/make-a-workshop-handout/): a script that turns a topic into a list for your next meeting.
-- [Get told about new guides](/docs/api/watch-for-new-guides/): a script that remembers what it saw and tells you what's new.
+- [Build a search box](/guides/build-a-search-box/): one HTML file that searches every guide while you type.
+- [Build a topic page](/guides/build-a-topic-page/): a page for your club's site where people can pick a topic and a level.
+- [Post a guide a day](/guides/post-a-guide-a-day/): a bot that posts a beginner guide in your Slack channel every morning.
+- [Make a workshop handout](/guides/make-a-workshop-handout/): a script that turns a topic into a list for your next meeting.
+- [Get told about new guides](/guides/get-told-about-new-guides/): a script that tells you when there are new guides.
 
 ## What this doesn't cover
 
-There is no API key to ask for, and there is no way to write to the site. If you want to add or fix a guide, that's a pull request, and [Write a guide](/docs/write/) is where to start. If you want to know how the API is built, [How the API is built](/docs/website/how-the-api-is-built/) is for people changing the site.
+You want to add or fix a guide? Sorry, wrong page for this, the API can't do that, but we would love to see your pull request! So please read [Write a guide](/docs/write/) first. If you want to know how the API itself is made, [How the API is built](/docs/website/how-the-api-is-built/) explains it.
 
-If something's missing or wrong, open an issue or a pull request on the [GitHub repository](https://github.com/fazin-ahamed/hackclub-guides).
+You found a mistake or something is missing? Then please open an issue or a pull request on [GitHub](https://github.com/fazin-ahamed/hackclub-guides).

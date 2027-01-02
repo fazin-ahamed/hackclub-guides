@@ -1,16 +1,20 @@
 // The first version of the JSON API: /api/guides.json, /api/programs.json and /api/topics.json. Bots, Slack tools and
-// program sites read it, so its shape stays as it is. The newer one is in src/app/api/v1.
+// program sites read it, so its shape stays as it is, and a redirect to the newer one (src/app/api/v1) would break them.
+// Instead each file says where the newer one is, in `newer`.
 import { apiJson } from '../../../lib/api';
 import { getGuides, getPrograms } from '../../../lib/guides';
 import { abs } from '../../../lib/site';
 import { sortTopics } from '../../../lib/topics';
 import { conductLanguages } from '../../../lib/workshops';
 
+const newer = (name: string) => abs(`/api/v1/${name}.json`);
+
 const files: Record<string, () => Promise<object>> = {
   // Every guide.
   'guides.json': async () => {
     const guides = await getGuides();
     return {
+      newer: newer('guides'),
       count: guides.length,
       guides: guides.map((g) => ({
         slug: g.slug,
@@ -37,6 +41,7 @@ const files: Record<string, () => Promise<object>> = {
   'programs.json': async () => {
     const programs = await getPrograms();
     return {
+      newer: newer('programs'),
       count: programs.length,
       programs: programs.map((p) => ({
         slug: p.slug, name: p.name, description: p.description, status: p.status, guides: p.guides, url: abs(`/ysws/${p.slug}/`), site: p.site ?? null,
@@ -47,7 +52,7 @@ const files: Record<string, () => Promise<object>> = {
   'topics.json': async () => {
     const guides = await getGuides();
     const topics = sortTopics([...new Set(guides.flatMap((g) => g.topics))]).map((name) => ({ name, guides: guides.filter((g) => g.topics.includes(name)).length }));
-    return { count: topics.length, topics };
+    return { newer: newer('topics'), count: topics.length, topics };
   },
   // The languages of the code of conduct, as workshops.hackclub.com named them: /conduct/<language>/.
   'conduct-languages.json': async () => ({ languages: conductLanguages() }),

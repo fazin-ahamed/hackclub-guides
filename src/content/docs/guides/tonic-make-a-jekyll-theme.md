@@ -66,6 +66,8 @@ A **commit** saves a snapshot. Pushing sends your commits to GitHub.
 
 We'll edit the theme in a **codespace**, GitHub's online development environment. You can also clone the repository and [install Jekyll locally](https://jekyllrb.com/docs/installation/).
 
+A [Hack Club Space](/docs/place-to-code/#open-a-space) works too, but takes a bit more setup. In Spaces, open **Settings** and click **Connect GitHub**. Then make a new **VS Code** space, paste your repository's link under **Start from a GitHub repo**, and go to [Jekyll setup](#jekyll-setup).
+
 So, how do you create a codespace?
 
 You'll want to go to your repository and click **"Code"**.
@@ -95,6 +97,13 @@ bundle --version
 
 Use Ruby 3.4 for the same setup as the publishing workflow below. If Ruby is missing, follow the [Jekyll installation guide](https://jekyllrb.com/docs/installation/). If only Bundler is missing, run `gem install bundler`.
 
+In a Space, neither is installed yet. These lines add them and keep your gems in your home folder. Ruby has to be 3.2 or newer.
+
+```sh
+sudo apt update && sudo apt install -y ruby-full ruby-bundler build-essential
+bundle config set --global path ~/.gems
+```
+
 The starter's `Gemfile` points Bundler to `tonic-starter.gemspec`. Before installing, give `spec.authors` and `spec.summary` real values and change the Jekyll dependency to these two lines. This gets us the Dart Sass converter that supports `@use`.
 
 ```ruby
@@ -112,6 +121,12 @@ bundle exec jekyll serve --watch
 `bundle exec jekyll serve --watch` is the command you'll use every time you want to see your theme in action!
 
 The **--watch** flag will allow you to see your changes every time you refresh the page.
+
+In a Space, use this command instead, so the page can find its styles. Open port **4000** from the **Ports** tab, then change `preview` in the address to `absproxy`.
+
+```
+bundle exec jekyll serve --watch --baseurl /absproxy/4000
+```
 
 If you're crafty, you'll have seen this popup in the bottom right corner.
 
